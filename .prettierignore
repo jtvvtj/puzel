@@ -1,0 +1,4 @@
+pnpm-lock.yaml
+dist
+packages/registry/src/**/vendor
+data/apps/**

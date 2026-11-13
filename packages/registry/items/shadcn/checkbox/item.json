@@ -1,0 +1,38 @@
+{
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "",
+  "library": "shadcn",
+  "categories": [
+    "input",
+    "toggle"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Checkbox",
+  "files": [
+    "checkbox.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/checkbox.json",
+    "license": "MIT",
+    "licenseKind": "permissive"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

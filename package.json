@@ -1,0 +1,32 @@
+{
+  "name": "tgh",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.16.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @tgh/studio dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "format": "prettier --write .",
+    "registry:validate": "pnpm --filter @tgh/registry validate",
+    "registry:build": "pnpm --filter @tgh/registry build:manifest",
+    "registry:smoke": "pnpm --filter @tgh/studio smoke",
+    "catalog:refresh": "pnpm --filter @tgh/catalog refresh",
+    "apps:clone": "pnpm --filter @tgh/catalog clone",
+    "apps:verify": "pnpm --filter @tgh/catalog verify"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^26.6.6",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "turbo": "^2.11.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

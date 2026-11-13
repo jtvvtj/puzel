@@ -1,0 +1,13 @@
+node_modules
+dist
+.turbo
+*.log
+.DS_Store
+coverage
+playwright-report
+test-results
+vendor-apps/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo

@@ -1,0 +1,56 @@
+{
+  "name": "shimmer-button",
+  "title": "Shimmer Button",
+  "description": "A button with a shimmering light which travels around the perimeter.",
+  "library": "magicui",
+  "categories": [
+    "button"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ShimmerButton",
+  "files": [
+    "shimmer-button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "shimmerColor": {
+      "type": "color"
+    },
+    "shimmerSize": {
+      "type": "text"
+    },
+    "borderRadius": {
+      "type": "text"
+    },
+    "shimmerDuration": {
+      "type": "text"
+    },
+    "background": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/r/shimmer-button.json",
+    "license": "MIT",
+    "licenseKind": "permissive"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

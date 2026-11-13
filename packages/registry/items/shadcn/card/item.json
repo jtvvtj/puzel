@@ -1,0 +1,35 @@
+{
+  "name": "card",
+  "title": "Card",
+  "description": "",
+  "library": "shadcn",
+  "categories": [
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Card",
+  "files": [
+    "card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/card.json",
+    "license": "MIT",
+    "licenseKind": "permissive"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}
