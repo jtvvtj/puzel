@@ -46,7 +46,7 @@ export function PropsForm({ fields, value, onChange }: { fields: Record<string, 
                   v ? 'bg-primary' : 'bg-input',
                 )}
               >
-                <span className={cn('absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow transition-transform', v && 'translate-x-4')} />
+                <span className={cn('absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow transition-transform', Boolean(v) && 'translate-x-4')} />
               </button>
             </div>
           )

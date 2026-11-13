@@ -1,0 +1,43 @@
+{
+  "name": "n8n-workflow-block",
+  "title": "N8N Workflow Block",
+  "description": "Visual workflow automation builder with animated nodes, connections, and real-time execution monitoring",
+  "library": "uitripled",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "N8nWorkflowBlock",
+  "files": [
+    "n8n-workflow-block.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -9,7 +9,19 @@ const SPRING = {
   type: "spring" as const,
 };
 
-export function CtaCentered() {
+export interface CtaCenteredProps {
+  title?: string;
+  description?: string;
+  primaryLabel?: string;
+  secondaryLabel?: string;
+}
+
+export function CtaCentered({
+  title = "Ready to build something amazing?",
+  description = "Start building with beautifully animated components today. Free, open source, and ready for production.",
+  primaryLabel = "Get Started",
+  secondaryLabel = "Learn More",
+}: CtaCenteredProps = {}) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -36,18 +48,17 @@ export function CtaCentered() {
             className="text-balance font-bold text-3xl tracking-tight md:text-4xl lg:text-5xl"
             id="cta-centered-heading"
           >
-            Ready to build something amazing?
+            {title}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-balance text-foreground/70 text-lg">
-            Start building with beautifully animated components today. Free,
-            open source, and ready for production.
+            {description}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <SmoothButton size="lg" variant="candy">
-              Get Started
+              {primaryLabel}
             </SmoothButton>
             <SmoothButton size="lg" variant="outline">
-              Learn More
+              {secondaryLabel}
             </SmoothButton>
           </div>
         </motion.div>

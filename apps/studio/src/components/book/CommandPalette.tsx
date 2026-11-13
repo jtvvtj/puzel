@@ -5,7 +5,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { ArrowRight, BookOpen, Boxes, CornerDownLeft, FolderOpen, Heart, History, LayoutTemplate, Library, Moon, Search, Sun } from 'lucide-react'
-import { create } from 'zustand'
 import type { ManifestEntry } from '@tgh/registry/schema'
 import { itemsById } from '@/lib/registry'
 import { useCollections } from '@/lib/collections'
@@ -16,35 +15,21 @@ import { catLabel, getRecent, highlightTerms, libTitle, searchItems, sortItems, 
 import { CategoryIcon } from './CategoryIcon'
 import { setLibraryView } from './view'
 
-export const usePalette = create<{ open: boolean }>(() => ({ open: false }))
-export const openPalette = () => usePalette.setState({ open: true })
+import { closePalette, usePalette } from './overlays'
+
+export { openPalette, usePalette } from './overlays'
 
 type Entry = { key: string; group: string; label: ReactNode; hint?: ReactNode; icon: ReactNode; run: () => void; text: string }
 
 export function CommandPalette() {
   const open = usePalette((s) => s.open)
-  const close = () => usePalette.setState({ open: false })
+  const close = closePalette
   const navigate = useNavigate()
   const collections = useCollections()
   const { theme, toggle } = useTheme()
   const [q, setQ] = useState('')
   const [active, setActive] = useState(0)
   const listRef = useRef<HTMLUListElement>(null)
-
-  // atajo global
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault()
-        usePalette.setState((s) => ({ open: !s.open }))
-      } else if (e.key === '/' && !isTyping(e.target)) {
-        e.preventDefault()
-        openPalette()
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
 
   useEffect(() => {
     if (open) {
@@ -197,7 +182,4 @@ export function CommandPalette() {
     </Dialog>
   )
 }
-
-const isTyping = (t: EventTarget | null) =>
-  t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || !!t.closest('.cm-editor'))
 

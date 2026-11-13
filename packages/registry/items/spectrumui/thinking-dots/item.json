@@ -1,0 +1,41 @@
+{
+  "name": "thinking-dots",
+  "title": "Thinking Dots",
+  "description": "A minimal typing indicator — bouncing dots or a sliding bar.",
+  "library": "spectrumui",
+  "categories": [
+    "text-animation",
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ThinkingDots",
+  "files": [
+    "thinking-dots.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

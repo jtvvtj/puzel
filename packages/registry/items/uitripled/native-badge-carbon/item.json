@@ -1,0 +1,52 @@
+{
+  "name": "native-badge-carbon",
+  "title": "Native Badge",
+  "description": "Animated badge component with glass, glow, and outline variants for native feel.",
+  "library": "uitripled",
+  "categories": [
+    "badge",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeBadge",
+  "files": [
+    "native-badge-carbon.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "animate": {
+      "type": "boolean"
+    },
+    "tag": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

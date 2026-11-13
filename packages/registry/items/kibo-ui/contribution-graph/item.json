@@ -1,0 +1,62 @@
+{
+  "name": "contribution-graph",
+  "title": "Contribution Graph",
+  "description": "A GitHub-style contribution graph component that displays activity levels over time.",
+  "library": "kibo-ui",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContributionGraph",
+  "files": [
+    "contribution-graph.tsx"
+  ],
+  "dependencies": [
+    "date-fns"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "blockMargin": {
+      "type": "number"
+    },
+    "blockRadius": {
+      "type": "number"
+    },
+    "blockSize": {
+      "type": "number"
+    },
+    "fontSize": {
+      "type": "number"
+    },
+    "maxLevel": {
+      "type": "number"
+    },
+    "totalCount": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/contribution-graph",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

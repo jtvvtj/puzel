@@ -1,0 +1,61 @@
+{
+  "name": "invite-empty",
+  "title": "Invite Teammates",
+  "description": "A one-seat team with an avatar rail, live invite field and copyable join link.",
+  "library": "spectrumui",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InviteEmpty",
+  "files": [
+    "invite-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "inviteLink": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "sendLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

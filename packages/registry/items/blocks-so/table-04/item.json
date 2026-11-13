@@ -1,0 +1,42 @@
+{
+  "name": "table-04",
+  "title": "Table with Grouped Rows",
+  "description": "A table with grouped rows block.",
+  "library": "blocks-so",
+  "categories": [
+    "table"
+  ],
+  "tags": [
+    "tables"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Table04",
+  "files": [
+    "table-04.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/avatar",
+    "shadcn/badge",
+    "shadcn/table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

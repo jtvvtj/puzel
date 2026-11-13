@@ -1,0 +1,71 @@
+{
+  "name": "portal-transition",
+  "title": "8-bit Portal Transition",
+  "description": "Interactive CTA with clickable portal and traveling state.",
+  "library": "8bitcn",
+  "categories": [
+    "cta"
+  ],
+  "tags": [
+    "game"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PortalTransition",
+  "files": [
+    "portal-transition.tsx",
+    "next-image.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "8bitcn/badge",
+    "8bitcn/button"
+  ],
+  "props": {
+    "badge": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "href": {
+      "type": "text"
+    },
+    "hrefSecondary": {
+      "type": "text"
+    },
+    "imageSrc": {
+      "type": "text"
+    },
+    "primaryLabel": {
+      "type": "text"
+    },
+    "secondaryLabel": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "travelingText": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/portal-transition",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

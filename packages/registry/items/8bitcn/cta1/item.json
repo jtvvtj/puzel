@@ -1,0 +1,55 @@
+{
+  "name": "cta1",
+  "title": "8-bit CTA1",
+  "description": "Us vs them comparison table.",
+  "library": "8bitcn",
+  "categories": [
+    "cta",
+    "table"
+  ],
+  "tags": [
+    "cta"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CTA1",
+  "files": [
+    "cta1.tsx",
+    "card.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "theirsLabel": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "yoursLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/cta1",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

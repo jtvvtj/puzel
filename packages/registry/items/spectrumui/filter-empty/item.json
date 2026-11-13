@@ -1,0 +1,57 @@
+{
+  "name": "filter-empty",
+  "title": "No Matching Filters",
+  "description": "Filter chips you can drop one at a time, with the match count coming back as you do.",
+  "library": "spectrumui",
+  "categories": [
+    "badge"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FilterEmpty",
+  "files": [
+    "filter-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "total": {
+      "type": "number"
+    },
+    "clearLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

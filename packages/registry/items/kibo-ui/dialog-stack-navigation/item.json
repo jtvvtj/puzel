@@ -1,0 +1,43 @@
+{
+  "name": "dialog-stack-navigation",
+  "title": "Dialog Stack · Navigation",
+  "description": "Variante «Navigation» de Dialog Stack (Kibo UI).",
+  "library": "kibo-ui",
+  "categories": [
+    "form",
+    "dialog",
+    "navigation"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Example",
+  "files": [
+    "dialog-stack-navigation.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "kibo-ui/dialog-stack",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/dialog-stack",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

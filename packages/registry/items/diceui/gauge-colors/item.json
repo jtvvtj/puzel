@@ -1,0 +1,40 @@
+{
+  "name": "gauge-colors",
+  "title": "Gauge Colors",
+  "description": "Variante de Gauge (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GaugeColorsDemo",
+  "files": [
+    "gauge-colors.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/gauge"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/gauge",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

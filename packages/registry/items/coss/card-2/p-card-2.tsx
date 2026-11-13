@@ -12,17 +12,25 @@ import { Field, FieldLabel } from "@reg/coss/field/field";
 import { Form } from "@reg/coss/form/form";
 import { Input } from "@reg/coss/input/input";
 
-export function Card2() {
+export function Card2({
+  title = "Inicia sesión en tu cuenta",
+  signUpLabel = "Regístrate",
+  buttonLabel = "Entrar",
+}: {
+  title?: string;
+  signUpLabel?: string;
+  buttonLabel?: string;
+}) {
   return (
     <Card className="w-full max-w-xs">
       <CardHeader>
-        <CardTitle>Login to your account</CardTitle>
+        <CardTitle>{title}</CardTitle>
         <CardAction>
           <a
             className="text-muted-foreground text-sm leading-4.5 hover:underline"
             href="#"
           >
-            Sign up
+            {signUpLabel}
           </a>
         </CardAction>
       </CardHeader>
@@ -32,15 +40,15 @@ export function Card2() {
           onSubmit={(event) => event.preventDefault()}
         >
           <Field>
-            <FieldLabel>Email</FieldLabel>
-            <Input placeholder="Enter your email" type="email" />
+            <FieldLabel>Correo electrónico</FieldLabel>
+            <Input placeholder="tu@correo.com" type="email" />
           </Field>
           <Field>
-            <FieldLabel>Password</FieldLabel>
-            <Input placeholder="Enter your password" type="password" />
+            <FieldLabel>Contraseña</FieldLabel>
+            <Input placeholder="Introduce tu contraseña" type="password" />
           </Field>
           <Button className="w-full" type="submit">
-            Login
+            {buttonLabel}
           </Button>
         </Form>
       </CardPanel>

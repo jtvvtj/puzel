@@ -1,0 +1,50 @@
+{
+  "name": "native-tabs-carbon",
+  "title": "Native Tabs",
+  "description": "A sleek tabs component with a smooth sliding background indicator using Framer Motion layout animations.",
+  "library": "uitripled",
+  "categories": [
+    "background",
+    "tabs",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeTabs",
+  "files": [
+    "native-tabs-carbon.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "id": {
+      "type": "text"
+    },
+    "label": {
+      "type": "text"
+    },
+    "defaultValue": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

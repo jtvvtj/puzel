@@ -1,0 +1,56 @@
+{
+  "name": "ai-response-typing",
+  "title": "AI Response Typing Stream",
+  "description": "Character-by-character typing animation with natural pauses and thinking states",
+  "library": "uitripled",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AIResponseTyping",
+  "files": [
+    "ai-response-typing.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "showCursor": {
+      "type": "boolean"
+    },
+    "thinkingState": {
+      "type": "select",
+      "options": [
+        "idle",
+        "thinking",
+        "typing"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

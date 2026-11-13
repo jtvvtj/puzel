@@ -1,0 +1,74 @@
+{
+  "name": "market-chart",
+  "title": "Market Chart",
+  "description": "A trading-desk chart in pure SVG: OHLC candles, a volume pane, a snapping crosshair with axis-pinned price and time, a range selector that morphs the series, and a live tape.",
+  "library": "spectrumui",
+  "categories": [
+    "pricing",
+    "input",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MarketChart",
+  "files": [
+    "market-chart.tsx",
+    "chart-engine.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "symbol": {
+      "type": "text"
+    },
+    "name": {
+      "type": "text"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "candles",
+        "area"
+      ]
+    },
+    "showVolume": {
+      "type": "boolean"
+    },
+    "hollowUp": {
+      "type": "boolean"
+    },
+    "defaultRange": {
+      "type": "text"
+    },
+    "showRangeSelector": {
+      "type": "boolean"
+    },
+    "live": {
+      "type": "boolean"
+    },
+    "height": {
+      "type": "number"
+    },
+    "compactPrice": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -5,14 +5,18 @@ import {
   AlertTitle,
 } from "@reg/coss/alert/alert";
 
-export function Alert7() {
+export function Alert7({
+  title = "No se pudo guardar",
+  description = "Revisa tu conexión a internet e inténtalo de nuevo.",
+}: {
+  title?: string;
+  description?: string;
+}) {
   return (
     <Alert variant="error">
       <CircleAlertIcon />
-      <AlertTitle>Heads up!</AlertTitle>
-      <AlertDescription>
-        Describe what can be done about it here.
-      </AlertDescription>
+      <AlertTitle>{title}</AlertTitle>
+      <AlertDescription>{description}</AlertDescription>
     </Alert>
   );
 }

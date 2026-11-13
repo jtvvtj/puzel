@@ -29,10 +29,14 @@
       "type": "text"
     },
     "wobbly": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Efecto elástico",
+      "default": true
     },
     "hover": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Resaltar al pasar",
+      "default": false
     }
   },
   "defaultProps": {},

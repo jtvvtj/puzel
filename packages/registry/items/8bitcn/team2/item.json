@@ -1,0 +1,52 @@
+{
+  "name": "team2",
+  "title": "8-bit Team 2",
+  "description": "Changelog feed with dates and badges.",
+  "library": "8bitcn",
+  "categories": [
+    "badge",
+    "list"
+  ],
+  "tags": [
+    "team"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Team2",
+  "files": [
+    "team2.tsx",
+    "badge.tsx",
+    "card.tsx",
+    "separator.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/team2",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

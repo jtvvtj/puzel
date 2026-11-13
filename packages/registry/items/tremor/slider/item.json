@@ -1,0 +1,66 @@
+{
+  "name": "slider",
+  "title": "Slider",
+  "description": "Deslizador de valor o rango (Radix Slider).",
+  "library": "tremor",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Slider",
+  "files": [
+    "slider.tsx",
+    "tremor-utils.ts"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "max": {
+      "type": "number",
+      "label": "Máximo",
+      "default": 100
+    },
+    "step": {
+      "type": "number",
+      "label": "Paso",
+      "default": 1
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
+  "defaultProps": {
+    "defaultValue": [
+      40
+    ],
+    "className": "w-72"
+  },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/ui/slider",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

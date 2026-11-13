@@ -25,7 +25,13 @@
   "registryDependencies": [
     "coss/badge"
   ],
-  "props": {},
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Verificado"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

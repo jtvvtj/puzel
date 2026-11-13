@@ -1,0 +1,38 @@
+{
+  "name": "face-rating-demo",
+  "title": "Face Rating Demo",
+  "description": "Demo usage for the Face Rating component",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FaceRatingDemo",
+  "files": [
+    "face-rating-demo.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "spectrumui/face-rating"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

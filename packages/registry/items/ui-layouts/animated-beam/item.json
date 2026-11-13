@@ -20,60 +20,10 @@
     "motion"
   ],
   "registryDependencies": [],
-  "props": {
-    "children": {
-      "type": "slot",
-      "label": "Contenido"
-    },
-    "curvature": {
-      "type": "number"
-    },
-    "reverse": {
-      "type": "boolean"
-    },
-    "pathColor": {
-      "type": "color"
-    },
-    "pathWidth": {
-      "type": "number"
-    },
-    "pathOpacity": {
-      "type": "number"
-    },
-    "gradientStartColor": {
-      "type": "color"
-    },
-    "gradientStopColor": {
-      "type": "color"
-    },
-    "delay": {
-      "type": "number"
-    },
-    "duration": {
-      "type": "number"
-    },
-    "startXOffset": {
-      "type": "number"
-    },
-    "startYOffset": {
-      "type": "number"
-    },
-    "endXOffset": {
-      "type": "number"
-    },
-    "endYOffset": {
-      "type": "number"
-    },
-    "dotted": {
-      "type": "boolean"
-    },
-    "dotSpacing": {
-      "type": "number"
-    }
-  },
+  "props": {},
   "defaultProps": {},
   "preview": {
-    "height": 480,
+    "height": 360,
     "layout": "fill",
     "theme": "both"
   },
@@ -84,6 +34,8 @@
     "repo": "https://github.com/ui-layouts/uilayouts",
     "author": "UI Layouts (naymurdev)"
   },
-  "status": "untested",
-  "addedAt": "2026-11-13"
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "%o\n\n%s\n\n%s\n TypeError: Cannot read properties of undefined (reading 'current')\n    at http://localhost:5600/@fs/ruta/al/proyecto/packages/registry/items/ui-layouts/animated-beam/animated-beam.tsx:690:20\n    at Object.react_stack_bottom_frame (http://localhost:5600/node_modules/.vite/deps/client-yqXsu",
+  "demo": "demo.tsx"
 }

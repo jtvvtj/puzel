@@ -21,7 +21,18 @@
     "@tsparticles/slim"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "UI-LAYOUTS"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Una librería de componentes moderna y minimalista para construir interfaces web responsivas y atractivas en minutos."
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 380,

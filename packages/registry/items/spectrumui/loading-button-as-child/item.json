@@ -1,0 +1,40 @@
+{
+  "name": "loading-button-as-child",
+  "title": "Loading Button As Child",
+  "description": "component for the Loading Button As Child",
+  "library": "spectrumui",
+  "categories": [
+    "button",
+    "loader"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoadingButtonAsChild",
+  "files": [
+    "loading-button-as-child.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "spectrumui/loading-button-dependencies"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

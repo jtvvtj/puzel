@@ -1,0 +1,45 @@
+{
+  "name": "command-stack-dialog",
+  "title": "Command Stack Dialog",
+  "description": "Variante de Command Stack (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "menu",
+    "layout"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CommandStackDialogDemo",
+  "files": [
+    "command-stack-dialog.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "diceui/command-stack",
+    "shadcn/button",
+    "shadcn/command"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/command-stack",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

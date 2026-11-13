@@ -1,0 +1,50 @@
+{
+  "name": "timeline3",
+  "title": "8-bit Timeline 3",
+  "description": "Zigzag roadmap with alternating cards.",
+  "library": "8bitcn",
+  "categories": [
+    "list",
+    "card"
+  ],
+  "tags": [
+    "timeline"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Timeline3",
+  "files": [
+    "timeline3.tsx",
+    "badge.tsx",
+    "card.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/timeline3",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

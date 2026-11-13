@@ -1,0 +1,41 @@
+{
+  "name": "image-slider-card",
+  "title": "Accessible Image Slider Card",
+  "description": "Image carousel card with keyboard support, reduced motion handling, and screen reader-friendly labels",
+  "library": "uitripled",
+  "categories": [
+    "input",
+    "carousel",
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ImageSliderCard",
+  "files": [
+    "image-slider-card.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

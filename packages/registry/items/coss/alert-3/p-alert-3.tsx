@@ -7,19 +7,27 @@ import {
 } from "@reg/coss/alert/alert";
 import { Button } from "@reg/coss/button/button";
 
-export function Alert3() {
+export function Alert3({
+  title = "Hay una actualización pendiente",
+  description = "Reinicia la aplicación para aplicar los últimos cambios.",
+  dismissLabel = "Ahora no",
+  actionLabel = "Reiniciar",
+}: {
+  title?: string;
+  description?: string;
+  dismissLabel?: string;
+  actionLabel?: string;
+}) {
   return (
     <Alert>
       <InfoIcon />
-      <AlertTitle>Heads up!</AlertTitle>
-      <AlertDescription>
-        Describe what can be done about it here.
-      </AlertDescription>
+      <AlertTitle>{title}</AlertTitle>
+      <AlertDescription>{description}</AlertDescription>
       <AlertAction>
         <Button size="xs" variant="ghost">
-          Dismiss
+          {dismissLabel}
         </Button>
-        <Button size="xs">Ok</Button>
+        <Button size="xs">{actionLabel}</Button>
       </AlertAction>
     </Alert>
   );

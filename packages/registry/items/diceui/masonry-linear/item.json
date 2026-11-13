@@ -1,0 +1,41 @@
+{
+  "name": "masonry-linear",
+  "title": "Masonry Linear",
+  "description": "Variante de Masonry (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MasonryLinearDemo",
+  "files": [
+    "masonry-linear.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/masonry",
+    "shadcn/skeleton"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/masonry",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

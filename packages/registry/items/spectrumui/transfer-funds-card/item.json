@@ -1,0 +1,71 @@
+{
+  "name": "transfer-funds-card",
+  "title": "Transfer Funds Card",
+  "description": "A money transfer form card with account pickers, a summary and a confirm action.",
+  "library": "spectrumui",
+  "categories": [
+    "form",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TransferFundsCard",
+  "files": [
+    "transfer-funds-card.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "amountLabel": {
+      "type": "text"
+    },
+    "currencySymbol": {
+      "type": "text"
+    },
+    "amount": {
+      "type": "text"
+    },
+    "fromLabel": {
+      "type": "text"
+    },
+    "fromAccount": {
+      "type": "text"
+    },
+    "toLabel": {
+      "type": "text"
+    },
+    "toAccount": {
+      "type": "text"
+    },
+    "buttonLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

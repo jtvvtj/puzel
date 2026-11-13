@@ -23,7 +23,13 @@
   "registryDependencies": [
     "coss/button"
   ],
-  "props": {},
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "En línea"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

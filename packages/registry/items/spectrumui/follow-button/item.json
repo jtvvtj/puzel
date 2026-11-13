@@ -1,0 +1,67 @@
+{
+  "name": "follow-button",
+  "title": "Follow Button",
+  "description": "A morphing follow/unfollow button with a spring width morph, animated check draw, and a hover-revealed unfollow state",
+  "library": "spectrumui",
+  "categories": [
+    "button",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FollowButton",
+  "files": [
+    "follow-button.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "following": {
+      "type": "boolean"
+    },
+    "defaultFollowing": {
+      "type": "boolean"
+    },
+    "followLabel": {
+      "type": "text"
+    },
+    "followingLabel": {
+      "type": "text"
+    },
+    "unfollowLabel": {
+      "type": "text"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "disabled": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

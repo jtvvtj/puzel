@@ -1,0 +1,40 @@
+{
+  "name": "bubble-alignment",
+  "title": "Bubble: Alignment",
+  "description": "The Alignment example from the Bubble docs.",
+  "library": "hextaui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BubbleAlignment",
+  "files": [
+    "bubble-alignment.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/bubble"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/bubble",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

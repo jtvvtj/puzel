@@ -1,0 +1,58 @@
+{
+  "name": "blueprint-tiers",
+  "title": "Blueprint Tiers",
+  "description": "A Swiss-style pricing table with crop marks, mono labels, and a royal-blue accent.",
+  "library": "spectrumui",
+  "categories": [
+    "pricing",
+    "table"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BlueprintTiers",
+  "files": [
+    "blueprint-tiers.tsx",
+    "price-figure.tsx",
+    "reveal.ts",
+    "types.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "eyebrow": {
+      "type": "text"
+    },
+    "heading": {
+      "type": "text"
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "freeNote": {
+      "type": "text"
+    },
+    "yearlyNote": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,7 +1,7 @@
 {
   "name": "random-letter-swap-pingpong-anim",
   "title": "Random Letter Swap Pingpong Anim",
-  "description": "Componente Random Letter Swap Pingpong Anim de Fancy Components.",
+  "description": "Intercambio aleatorio de letras de ida y vuelta al pasar el cursor.",
   "library": "fancy",
   "categories": [
     "text-animation"
@@ -15,15 +15,40 @@
   "files": [
     "random-letter-swap-pingpong-anim.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Pasa el cursor"
+    },
+    "reverse": {
+      "type": "boolean",
+      "label": "Invertir dirección",
+      "default": true
+    },
+    "staggerDuration": {
+      "type": "number",
+      "label": "Escalonado (s)",
+      "default": 0.03,
+      "min": 0,
+      "max": 0.3,
+      "step": 0.01
+    },
+    "className": {
+      "type": "text",
+      "label": "Clases",
+      "default": "text-5xl font-semibold cursor-pointer"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 420,
-    "layout": "fill",
+    "layout": "centered",
     "theme": "both"
   },
   "source": {
@@ -33,6 +58,7 @@
     "licenseKind": "permissive",
     "author": "Daniel Petho"
   },
-  "status": "untested",
-  "addedAt": "2026-11-13"
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "page.goto: Timeout 45000ms exceeded."
 }

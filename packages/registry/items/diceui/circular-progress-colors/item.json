@@ -1,0 +1,42 @@
+{
+  "name": "circular-progress-colors",
+  "title": "Circular Progress Colors",
+  "description": "Variante de Circular Progress (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CircularProgressColorsDemo",
+  "files": [
+    "circular-progress-colors.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "diceui/circular-progress"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/circular-progress",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

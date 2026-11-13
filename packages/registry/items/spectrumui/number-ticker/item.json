@@ -1,0 +1,71 @@
+{
+  "name": "number-ticker",
+  "title": "Number Ticker",
+  "description": "A rolling digit ticker that counts to a value with per-digit stagger, padding and blur.",
+  "library": "spectrumui",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NumberTicker",
+  "files": [
+    "number-ticker.tsx",
+    "ease.ts"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "value": {
+      "type": "number"
+    },
+    "pad": {
+      "type": "number"
+    },
+    "duration": {
+      "type": "number"
+    },
+    "stagger": {
+      "type": "number"
+    },
+    "startOnView": {
+      "type": "boolean"
+    },
+    "prefix": {
+      "type": "text"
+    },
+    "suffix": {
+      "type": "text"
+    },
+    "blur": {
+      "type": "boolean"
+    },
+    "digitClassName": {
+      "type": "text"
+    },
+    "locale": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

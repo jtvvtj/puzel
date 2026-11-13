@@ -1,0 +1,51 @@
+{
+  "name": "divider",
+  "title": "Divider",
+  "description": "Separador horizontal con texto o contenido centrado opcional.",
+  "library": "tremor",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Divider",
+  "files": [
+    "divider.tsx",
+    "tremor-utils.ts"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {
+    "children": "O continúa con",
+    "className": "w-80"
+  },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/ui/divider",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

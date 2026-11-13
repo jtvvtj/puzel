@@ -1,0 +1,41 @@
+{
+  "name": "avatar-group-truncation",
+  "title": "Avatar Group Truncation",
+  "description": "Variante de Avatar Group (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AvatarGroupTruncationDemo",
+  "files": [
+    "avatar-group-truncation.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/avatar-group",
+    "shadcn/avatar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/avatar-group",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

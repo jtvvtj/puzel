@@ -26,16 +26,25 @@
       "label": "Contenido"
     },
     "duration": {
-      "type": "number"
+      "type": "number",
+      "label": "Duración por slide (ms)",
+      "default": 5000,
+      "min": 1000,
+      "max": 20000,
+      "step": 500
     },
     "fastDuration": {
-      "type": "number"
+      "type": "number",
+      "label": "Duración rápida (ms)",
+      "default": 400,
+      "min": 100,
+      "max": 2000,
+      "step": 50
     },
     "vertical": {
-      "type": "boolean"
-    },
-    "activeSlider": {
-      "type": "text"
+      "type": "boolean",
+      "label": "Vertical",
+      "default": false
     }
   },
   "defaultProps": {},

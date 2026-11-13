@@ -26,7 +26,9 @@
       "label": "Contenido"
     },
     "isScale": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Escalar slide activo",
+      "default": false
     }
   },
   "defaultProps": {},

@@ -1,0 +1,75 @@
+{
+  "name": "account-access-card",
+  "title": "Account Access Card",
+  "description": "A credentials card that auto-fills email and password on a loop, with a danger zone.",
+  "library": "spectrumui",
+  "categories": [
+    "input",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AccountAccessCard",
+  "files": [
+    "account-access-card.tsx",
+    "use-typewriter.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "emailLabel": {
+      "type": "text"
+    },
+    "passwordLabel": {
+      "type": "text"
+    },
+    "forgotLabel": {
+      "type": "text"
+    },
+    "buttonLabel": {
+      "type": "text"
+    },
+    "dangerTitle": {
+      "type": "text"
+    },
+    "dangerDescription": {
+      "type": "text"
+    },
+    "animated": {
+      "type": "boolean"
+    },
+    "emailValue": {
+      "type": "text"
+    },
+    "passwordValue": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

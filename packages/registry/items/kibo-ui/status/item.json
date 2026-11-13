@@ -1,0 +1,53 @@
+{
+  "name": "status",
+  "title": "Status",
+  "description": "Status components are used to display the uptime of a service.",
+  "library": "kibo-ui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Status",
+  "files": [
+    "status.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/badge"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "status": {
+      "type": "select",
+      "options": [
+        "online",
+        "offline",
+        "maintenance",
+        "degraded"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/status",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

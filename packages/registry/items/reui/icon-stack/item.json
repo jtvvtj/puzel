@@ -1,0 +1,42 @@
+{
+  "name": "icon-stack",
+  "title": "Layered icon illustration container",
+  "description": "Layered icon illustration container",
+  "library": "reui",
+  "categories": [
+    "icon",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "IconStack",
+  "files": [
+    "icon-stack.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reui.io/docs/components/icon-stack",
+    "repo": "https://github.com/keenthemes/reui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Keenthemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

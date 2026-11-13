@@ -1,0 +1,76 @@
+{
+  "name": "not-found3",
+  "title": "8-bit 404 Undead",
+  "description": "Cursed 404 page with pixel undead character.",
+  "library": "8bitcn",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "layout"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NotFound3",
+  "files": [
+    "not-found3.tsx",
+    "next-image.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "8bitcn/badge",
+    "8bitcn/button"
+  ],
+  "props": {
+    "badge": {
+      "type": "text"
+    },
+    "cta": {
+      "type": "text"
+    },
+    "ctaSecondary": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "headingAs": {
+      "type": "select",
+      "options": [
+        "h1",
+        "h2",
+        "h3"
+      ]
+    },
+    "href": {
+      "type": "text"
+    },
+    "hrefSecondary": {
+      "type": "text"
+    },
+    "imageSrc": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/not-found3",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

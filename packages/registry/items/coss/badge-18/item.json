@@ -23,7 +23,13 @@
   "registryDependencies": [
     "coss/badge"
   ],
-  "props": {},
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Fallido"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

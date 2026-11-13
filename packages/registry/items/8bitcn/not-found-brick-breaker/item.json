@@ -1,0 +1,73 @@
+{
+  "name": "not-found-brick-breaker",
+  "title": "8-bit Brick Breaker 404",
+  "description": "A playable brick-breaker 404 page with keyboard, pointer, and touch controls.",
+  "library": "8bitcn",
+  "categories": [
+    "cursor",
+    "layout"
+  ],
+  "tags": [
+    "layout",
+    "gaming"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NotFoundBrickBreaker",
+  "files": [
+    "not-found-brick-breaker.tsx",
+    "badge.tsx",
+    "brick-breaker.ts",
+    "button.tsx",
+    "card.tsx",
+    "kbd.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "badge": {
+      "type": "text"
+    },
+    "cta": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "headingAs": {
+      "type": "select",
+      "options": [
+        "h1",
+        "h2",
+        "h3"
+      ]
+    },
+    "href": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/not-found-brick-breaker",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

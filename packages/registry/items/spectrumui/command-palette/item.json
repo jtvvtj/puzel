@@ -1,0 +1,45 @@
+{
+  "name": "command-palette",
+  "title": "Command Palette",
+  "description": "A fully customizable, smooth-animated Command Palette (Cmd+K) component",
+  "library": "spectrumui",
+  "categories": [
+    "menu"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CommandPalette",
+  "files": [
+    "command-palette.tsx",
+    "next-navigation.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "next-themes"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "isOpen": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,68 @@
+{
+  "name": "save-slots",
+  "title": "8-bit Save Slots",
+  "description": "A retro-styled save/load game interface with slot previews, timestamps, and empty slot handling.",
+  "library": "8bitcn",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [
+    "gaming"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SaveSlots",
+  "files": [
+    "save-slots.tsx",
+    "badge.tsx",
+    "button.tsx",
+    "card.tsx",
+    "separator.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "layout": {
+      "type": "select",
+      "options": [
+        "vertical",
+        "grid"
+      ]
+    },
+    "maxSlots": {
+      "type": "number"
+    },
+    "maxVisibleSlots": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    },
+    "showTimestamp": {
+      "type": "boolean"
+    },
+    "showPreview": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/save-slots",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

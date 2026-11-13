@@ -530,3 +530,49 @@ describe('snippets reales (forma típica)', () => {
     }
   })
 })
+
+describe('robustez', () => {
+  it('HTML mal formado (sin cerrar, cierres huérfanos) no lanza y produce JSX equilibrado', () => {
+    const out = jsx('<div><p>uno<p>dos</span><b>tres</div></i>')
+    expect(out).toBe('<div><p>uno</p><p>dos<b>tres</b></p></div>')
+  })
+
+  it('el default de una prop de texto con comillas, llaves y saltos queda escapado', () => {
+    const r = convertHtml('<button>Di "hola" {ya}</button>', { componentName: 'B', textProp: true })
+    expect(r.code).toContain('text = "Di \\"hola\\" {ya}"')
+    expect(r.jsx).toBe('<button>{text}</button>')
+  })
+
+  it('textProp con nombre personalizado y etiqueta', () => {
+    const r = convertHtml('<a href="#">Ver más</a>', {
+      componentName: 'L',
+      props: [{ name: 'label', label: 'Etiqueta' }],
+    })
+    expect(r.props).toEqual([{ name: 'label', type: 'string', default: 'Ver más', label: 'Etiqueta', source: 'text' }])
+    expect(r.code).toContain('/** Etiqueta */')
+  })
+
+  it('la salida es determinista', () => {
+    const a = htmlToJsx(flowbiteForm, { componentName: 'F', textProp: true })
+    const b = htmlToJsx(flowbiteForm, { componentName: 'F', textProp: true })
+    expect(a).toBe(b)
+  })
+
+  it.each([
+    '',
+    '   ',
+    '<',
+    '<<>>',
+    '<div',
+    '</div>',
+    '<!-->',
+    '<![CDATA[x]]>',
+    '<?xml version="1.0"?><svg></svg>',
+    '<div class=">',
+    '{{}}',
+    '<template><p>x</p></template>',
+    '<svg><foreignObject><svg><circle r="1"/></svg></foreignObject></svg>',
+  ])('entrada extraña %j no lanza', (html) => {
+    expect(() => convertHtml(html, { componentName: 'X', textProp: true, classNameProp: true })).not.toThrow()
+  })
+})

@@ -7,7 +7,7 @@ import { removeFromCollection, useCollections, useLibrary, startLibrary } from '
 import { cn } from '@/lib/cn'
 import { Button, Dialog, EmptyState, Kbd, btn, modKey } from '@/components/ui'
 import { CARD_H, CardButton, ComponentCard } from '@/components/book/ComponentCard'
-import { openPalette } from '@/components/book/CommandPalette'
+import { openPalette } from '@/components/book/overlays'
 import { setLibraryView, useLibraryView, type LibraryView } from '@/components/book/view'
 import {
   bookItems,

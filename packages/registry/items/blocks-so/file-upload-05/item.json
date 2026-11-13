@@ -1,0 +1,44 @@
+{
+  "name": "file-upload-05",
+  "title": "File Upload with Progress",
+  "description": "A file upload with progress block.",
+  "library": "blocks-so",
+  "categories": [
+    "input",
+    "feedback"
+  ],
+  "tags": [
+    "file-upload"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FileUpload05",
+  "files": [
+    "file-upload-05.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

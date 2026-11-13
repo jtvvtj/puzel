@@ -26,11 +26,10 @@
       "type": "slot",
       "label": "Contenido"
     },
-    "open": {
-      "type": "boolean"
-    },
     "direction": {
       "type": "select",
+      "label": "Dirección",
+      "default": "left",
       "options": [
         "left",
         "right",
@@ -39,7 +38,9 @@
       ]
     },
     "outsideClose": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Cerrar al hacer clic fuera",
+      "default": true
     }
   },
   "defaultProps": {},

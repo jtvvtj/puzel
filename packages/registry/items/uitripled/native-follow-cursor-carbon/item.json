@@ -1,0 +1,72 @@
+{
+  "name": "native-follow-cursor-carbon",
+  "title": "Native Follow Cursor",
+  "description": "Label that smoothly follows the cursor with spring physics and customizable variants.",
+  "library": "uitripled",
+  "categories": [
+    "cursor"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeFollowCursor",
+  "files": [
+    "native-follow-cursor-carbon.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "name": {
+      "type": "text"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "glass",
+        "solid",
+        "minimal"
+      ]
+    },
+    "stiffness": {
+      "type": "number"
+    },
+    "damping": {
+      "type": "number"
+    },
+    "showDot": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

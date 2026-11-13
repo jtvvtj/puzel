@@ -1,0 +1,45 @@
+{
+  "name": "expanding-search-dock",
+  "title": "Expanding Search Dock",
+  "description": "Minimal search icon that expands into full input with blur",
+  "library": "uitripled",
+  "categories": [
+    "input",
+    "navigation",
+    "icon"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ExpandingSearchDock",
+  "files": [
+    "expanding-search-dock.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "placeholder": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

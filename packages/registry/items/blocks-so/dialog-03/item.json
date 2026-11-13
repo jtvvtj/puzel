@@ -1,0 +1,44 @@
+{
+  "name": "dialog-03",
+  "title": "Dialog with Input Field",
+  "description": "A dialog with input field block.",
+  "library": "blocks-so",
+  "categories": [
+    "input",
+    "dialog"
+  ],
+  "tags": [
+    "dialogs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dialog02",
+  "files": [
+    "dialog-03.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/dialog"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

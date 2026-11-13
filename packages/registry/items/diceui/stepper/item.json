@@ -1,0 +1,62 @@
+{
+  "name": "stepper",
+  "title": "Stepper",
+  "description": "Componente Stepper de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Stepper",
+  "files": [
+    "stepper.tsx",
+    "use-ref-with-init.ts",
+    "use-value-as-ref.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "value": {
+      "type": "text"
+    },
+    "defaultValue": {
+      "type": "text"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "loop": {
+      "type": "boolean"
+    },
+    "nonInteractive": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/stepper",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

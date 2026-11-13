@@ -25,7 +25,18 @@
   "registryDependencies": [
     "coss/button"
   ],
-  "props": {},
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Agencia de talento"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Coincidencias para tu plantilla"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

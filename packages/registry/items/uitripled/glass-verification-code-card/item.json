@@ -1,0 +1,43 @@
+{
+  "name": "glass-verification-code-card",
+  "title": "Glass Verification Code Card",
+  "description": "Verification code entry with glassmorphic inputs, status messaging, and reduced-motion support",
+  "library": "uitripled",
+  "categories": [
+    "feedback",
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlassVerificationCodeCard",
+  "files": [
+    "glass-verification-code-card.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

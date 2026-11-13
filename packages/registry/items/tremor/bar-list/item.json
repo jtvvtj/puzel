@@ -1,0 +1,81 @@
+{
+  "name": "bar-list",
+  "title": "Bar List",
+  "description": "Lista de barras horizontales con nombre y valor, ordenable y clicable.",
+  "library": "tremor",
+  "categories": [
+    "chart",
+    "list",
+    "dashboard"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BarList",
+  "files": [
+    "bar-list.tsx",
+    "tremor-utils.ts"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "sortOrder": {
+      "type": "select",
+      "label": "Orden",
+      "options": [
+        "descending",
+        "ascending",
+        "none"
+      ],
+      "default": "descending"
+    },
+    "showAnimation": {
+      "type": "boolean",
+      "label": "Animación",
+      "default": false
+    }
+  },
+  "defaultProps": {
+    "data": [
+      {
+        "name": "/inicio",
+        "value": 843
+      },
+      {
+        "name": "/precios",
+        "value": 384
+      },
+      {
+        "name": "/blog",
+        "value": 109
+      },
+      {
+        "name": "/contacto",
+        "value": 46
+      }
+    ],
+    "className": "w-80"
+  },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/visualizations/bar-list",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

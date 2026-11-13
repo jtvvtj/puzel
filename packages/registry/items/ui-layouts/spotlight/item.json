@@ -24,13 +24,19 @@
       "label": "Contenido"
     },
     "ProximitySpotlight": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Foco por proximidad",
+      "default": true
     },
     "HoverFocusSpotlight": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Foco al pasar el cursor",
+      "default": false
     },
     "CursorFlowGradient": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Degradado que sigue al cursor",
+      "default": true
     }
   },
   "defaultProps": {},

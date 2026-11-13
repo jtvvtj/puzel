@@ -26,7 +26,23 @@
   "registryDependencies": [
     "coss/button"
   ],
-  "props": {},
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Copiar"
+    },
+    "copiedLabel": {
+      "type": "text",
+      "label": "Texto tras copiar",
+      "default": "Copiado"
+    },
+    "text": {
+      "type": "text",
+      "label": "Texto a copiar",
+      "default": "¡Texto copiado!"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

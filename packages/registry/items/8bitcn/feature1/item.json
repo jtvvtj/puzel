@@ -1,0 +1,44 @@
+{
+  "name": "feature1",
+  "title": "8-bit Feature 1",
+  "description": "Feature card grid with icons, titles, descriptions, and optional badges.",
+  "library": "8bitcn",
+  "categories": [
+    "feature",
+    "badge",
+    "icon"
+  ],
+  "tags": [
+    "features"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Feature1",
+  "files": [
+    "feature1.tsx",
+    "badge.tsx",
+    "card.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/feature1",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

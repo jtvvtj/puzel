@@ -1,0 +1,43 @@
+{
+  "name": "responsive-dialog-confirm",
+  "title": "Responsive Dialog Confirm",
+  "description": "Variante de Responsive Dialog (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ResponsiveDialogConfirmDemo",
+  "files": [
+    "responsive-dialog-confirm.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "diceui/responsive-dialog",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/responsive-dialog",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

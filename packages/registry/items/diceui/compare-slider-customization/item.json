@@ -1,0 +1,40 @@
+{
+  "name": "compare-slider-customization",
+  "title": "Compare Slider Customization",
+  "description": "Variante de Compare Slider (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CompareSliderCustomDemo",
+  "files": [
+    "compare-slider-customization.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/compare-slider"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/compare-slider",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

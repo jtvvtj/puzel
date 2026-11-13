@@ -23,7 +23,33 @@
   "registryDependencies": [
     "coss/frame"
   ],
-  "props": {},
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Ajustes del proyecto"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Configura cómo se comporta tu espacio de trabajo"
+    },
+    "panelTitle": {
+      "type": "text",
+      "label": "Título del panel",
+      "default": "Notificaciones"
+    },
+    "panelDescription": {
+      "type": "textarea",
+      "label": "Texto del panel",
+      "default": "Recibe un resumen diario con la actividad de tu equipo."
+    },
+    "footer": {
+      "type": "text",
+      "label": "Pie",
+      "default": "Última modificación hace 2 horas"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 400,

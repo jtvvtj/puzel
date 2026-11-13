@@ -27,7 +27,28 @@
     "coss/button",
     "coss/empty"
   ],
-  "props": {},
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "No tienes reuniones próximas"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Crea una reunión para empezar a organizar tu semana."
+    },
+    "primaryLabel": {
+      "type": "text",
+      "label": "Botón principal",
+      "default": "Crear reunión"
+    },
+    "secondaryLabel": {
+      "type": "text",
+      "label": "Botón secundario",
+      "default": "Ver documentación"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 400,

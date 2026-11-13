@@ -1,0 +1,42 @@
+{
+  "name": "table-03",
+  "title": "Table with Filters",
+  "description": "A table with filters block.",
+  "library": "blocks-so",
+  "categories": [
+    "table"
+  ],
+  "tags": [
+    "tables"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Table03",
+  "files": [
+    "table-03.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/select",
+    "shadcn/table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

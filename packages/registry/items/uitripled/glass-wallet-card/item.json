@@ -1,0 +1,66 @@
+{
+  "name": "glass-wallet-card",
+  "title": "Glass Wallet Card",
+  "description": "Glassmorphism crypto wallet card with balance, trend, and action buttons",
+  "library": "uitripled",
+  "categories": [
+    "button",
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlassWalletCard",
+  "files": [
+    "glass-wallet-card.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/card"
+  ],
+  "props": {
+    "balance": {
+      "type": "text"
+    },
+    "currency": {
+      "type": "text"
+    },
+    "address": {
+      "type": "text"
+    },
+    "trend": {
+      "type": "text"
+    },
+    "trendUp": {
+      "type": "boolean"
+    },
+    "cardHolder": {
+      "type": "text"
+    },
+    "expiry": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -5,14 +5,18 @@ import {
   AlertTitle,
 } from "@reg/coss/alert/alert";
 
-export function Alert4() {
+export function Alert4({
+  title = "Nueva versión disponible",
+  description = "La versión 2.4 incluye mejoras de rendimiento y nuevos atajos de teclado.",
+}: {
+  title?: string;
+  description?: string;
+}) {
   return (
     <Alert variant="info">
       <InfoIcon />
-      <AlertTitle>Heads up!</AlertTitle>
-      <AlertDescription>
-        Describe what can be done about it here.
-      </AlertDescription>
+      <AlertTitle>{title}</AlertTitle>
+      <AlertDescription>{description}</AlertDescription>
     </Alert>
   );
 }

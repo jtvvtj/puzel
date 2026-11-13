@@ -1,0 +1,98 @@
+{
+  "name": "time-picker",
+  "title": "Shadcn time picker with scrollable hour, minute, second and AM/PM columns, a typable input, steps, bounds and localized labels.",
+  "description": "Shadcn time picker with scrollable hour, minute, second and AM/PM columns, a typable input, steps, bounds and localized labels.",
+  "library": "reui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TimePicker",
+  "files": [
+    "time-picker.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input-group",
+    "shadcn/popover"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "hourStep": {
+      "type": "number"
+    },
+    "minuteStep": {
+      "type": "number"
+    },
+    "secondStep": {
+      "type": "number"
+    },
+    "min": {
+      "type": "text"
+    },
+    "max": {
+      "type": "text"
+    },
+    "requireConfirm": {
+      "type": "boolean"
+    },
+    "fade": {
+      "type": "boolean"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "readOnly": {
+      "type": "boolean"
+    },
+    "invalid": {
+      "type": "boolean"
+    },
+    "name": {
+      "type": "text"
+    },
+    "form": {
+      "type": "text"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "id": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reui.io/docs/components/time-picker",
+    "repo": "https://github.com/keenthemes/reui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Keenthemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

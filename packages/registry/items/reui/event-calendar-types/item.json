@@ -1,0 +1,41 @@
+{
+  "name": "event-calendar-types",
+  "title": "Public TypeScript contract for the headless event calendar: events, occurrences, segments, state, and callbacks.",
+  "description": "Public TypeScript contract for the headless event calendar: events, occurrences, segments, state, and callbacks.",
+  "library": "reui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EventCalendarTypes",
+  "files": [
+    "event-calendar-types.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reui.io/docs/components/event-calendar-types",
+    "repo": "https://github.com/keenthemes/reui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Keenthemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

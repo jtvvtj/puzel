@@ -1,0 +1,77 @@
+{
+  "name": "mask-input",
+  "title": "Mask Input",
+  "description": "Componente Mask Input de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "input",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MaskInput",
+  "files": [
+    "mask-input.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/label"
+  ],
+  "props": {
+    "value": {
+      "type": "text"
+    },
+    "defaultValue": {
+      "type": "text"
+    },
+    "validationMode": {
+      "type": "select",
+      "options": [
+        "onChange",
+        "onBlur",
+        "onSubmit",
+        "onTouched",
+        "all"
+      ]
+    },
+    "maskPlaceholder": {
+      "type": "text"
+    },
+    "currency": {
+      "type": "text"
+    },
+    "locale": {
+      "type": "text"
+    },
+    "asChild": {
+      "type": "boolean"
+    },
+    "invalid": {
+      "type": "boolean"
+    },
+    "withoutMask": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/mask-input",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

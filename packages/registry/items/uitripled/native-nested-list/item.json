@@ -1,0 +1,67 @@
+{
+  "name": "native-nested-list",
+  "title": "Native Nested List",
+  "description": "A nested list component with smooth expand/collapse animations, perfect for file explorers or navigation menus.",
+  "library": "uitripled",
+  "categories": [
+    "navigation",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeNestedList",
+  "files": [
+    "native-nested-list.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "activeId": {
+      "type": "text"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "showExpandIcon": {
+      "type": "boolean"
+    },
+    "defaultExpanded": {
+      "type": "boolean"
+    },
+    "indentSize": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

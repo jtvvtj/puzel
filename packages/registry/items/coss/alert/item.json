@@ -25,8 +25,27 @@
     "class-variance-authority"
   ],
   "registryDependencies": [],
-  "props": {},
-  "defaultProps": {},
+  "props": {
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "info",
+        "success",
+        "warning",
+        "error"
+      ],
+      "default": "info"
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {
+    "children": "Tus cambios se han guardado correctamente."
+  },
   "preview": {
     "height": 320,
     "layout": "centered",

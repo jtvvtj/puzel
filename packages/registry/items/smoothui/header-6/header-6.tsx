@@ -3,7 +3,19 @@
 import { cn } from "@reg/lib/utils";
 import { motion, useReducedMotion } from "motion/react";
 
-export function HeroMinimal() {
+export interface HeroMinimalProps {
+  title?: string;
+  description?: string;
+  linkText?: string;
+  linkHref?: string;
+}
+
+export function HeroMinimal({
+  title = "Less is more",
+  description = "Simple, elegant components that speak for themselves.",
+  linkText = "Explore components →",
+  linkHref = "#",
+}: HeroMinimalProps = {}) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -36,19 +48,19 @@ export function HeroMinimal() {
               shouldReduceMotion ? undefined : { letterSpacing: "0em" }
             }
           >
-            Less is more
+            {title}
           </motion.h1>
           <p className="mt-6 text-foreground/60 text-lg">
-            Simple, elegant components that speak for themselves.
+            {description}
           </p>
           <a
             className={cn(
               "mt-10 inline-flex items-center gap-1 font-medium text-foreground text-sm underline underline-offset-4 transition-colors hover:text-foreground/70",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             )}
-            href="#"
+            href={linkHref}
           >
-            Explore components →
+            {linkText}
           </a>
         </motion.div>
       </div>

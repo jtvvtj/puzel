@@ -1,0 +1,47 @@
+{
+  "name": "command",
+  "title": "8-bit Command",
+  "description": "A simple 8-bit command component",
+  "library": "8bitcn",
+  "categories": [
+    "menu"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Command",
+  "files": [
+    "command.tsx",
+    "separator.tsx"
+  ],
+  "dependencies": [
+    "cmdk",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "8bitcn/dialog"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/command",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

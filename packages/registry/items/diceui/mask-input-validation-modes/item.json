@@ -1,0 +1,44 @@
+{
+  "name": "mask-input-validation-modes",
+  "title": "Mask Input Validation Modes",
+  "description": "Variante de Mask Input (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "input",
+    "effect"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MaskInputValidationModesDemo",
+  "files": [
+    "mask-input-validation-modes.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/mask-input",
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/mask-input",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "native-magnetic-carbon",
+  "title": "Native Magnetic",
+  "description": "Magnetic wrapper that applies a cursor-following effect to any content.",
+  "library": "uitripled",
+  "categories": [
+    "cursor",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeMagnetic",
+  "files": [
+    "native-magnetic-carbon.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "strength": {
+      "type": "number"
+    },
+    "stiffness": {
+      "type": "number"
+    },
+    "damping": {
+      "type": "number"
+    },
+    "scaleOnHover": {
+      "type": "boolean"
+    },
+    "as": {
+      "type": "select",
+      "options": [
+        "div",
+        "button",
+        "a"
+      ]
+    },
+    "href": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

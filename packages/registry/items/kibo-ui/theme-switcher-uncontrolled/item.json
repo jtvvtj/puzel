@@ -1,0 +1,41 @@
+{
+  "name": "theme-switcher-uncontrolled",
+  "title": "Theme Switcher · Uncontrolled",
+  "description": "Variante «Uncontrolled» de Theme Switcher (Kibo UI).",
+  "library": "kibo-ui",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Example",
+  "files": [
+    "theme-switcher-uncontrolled.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "kibo-ui/theme-switcher"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/theme-switcher",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

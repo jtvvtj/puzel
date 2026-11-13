@@ -19,7 +19,13 @@
     "lucide-react"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Agendar llamada"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 380,

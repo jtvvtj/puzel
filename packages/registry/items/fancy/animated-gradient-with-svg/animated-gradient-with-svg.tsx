@@ -5,8 +5,10 @@ import React, { useMemo, useRef } from "react"
 import { cn } from "@reg/lib/utils"
 import { useDimensions } from "./use-debounced-dimensions"
 
+const DEFAULT_COLORS = ["#3B82F6", "#60A5FA", "#93C5FD", "#F472B6", "#A78BFA"]
+
 interface AnimatedGradientProps {
-  colors: string[]
+  colors?: string[]
   speed?: number
   blur?: "light" | "medium" | "heavy"
 }
@@ -16,7 +18,7 @@ const randomInt = (min: number, max: number) => {
 }
 
 const AnimatedGradient: React.FC<AnimatedGradientProps> = ({
-  colors,
+  colors = DEFAULT_COLORS,
   speed = 5,
   blur = "light",
 }) => {

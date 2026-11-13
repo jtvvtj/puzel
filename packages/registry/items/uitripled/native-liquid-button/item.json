@@ -1,0 +1,78 @@
+{
+  "name": "native-liquid-button",
+  "title": "Native Liquid Button",
+  "description": "Button with animated liquid fill effect, progress tracking, and multiple visual variants for engaging interactions.",
+  "library": "uitripled",
+  "categories": [
+    "button",
+    "feedback",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeLiquidButton",
+  "files": [
+    "native-liquid-button.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "uitripled/native-button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "progress": {
+      "type": "number"
+    },
+    "loading": {
+      "type": "boolean"
+    },
+    "liquidVariant": {
+      "type": "select",
+      "options": [
+        "default",
+        "gradient",
+        "glow",
+        "wave"
+      ]
+    },
+    "liquidColor": {
+      "type": "color"
+    },
+    "showPercentage": {
+      "type": "boolean"
+    },
+    "autoSimulate": {
+      "type": "boolean"
+    },
+    "success": {
+      "type": "boolean"
+    },
+    "error": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

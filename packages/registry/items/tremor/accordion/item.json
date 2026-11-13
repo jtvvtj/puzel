@@ -1,0 +1,49 @@
+{
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "Secciones plegables accesibles (Radix) con icono +/− animado.",
+  "library": "tremor",
+  "categories": [
+    "faq",
+    "list"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard",
+    "acordeón",
+    "radix"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Accordion",
+  "files": [
+    "accordion.tsx",
+    "tremor-utils.ts"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "radix-ui",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/ui/accordion",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

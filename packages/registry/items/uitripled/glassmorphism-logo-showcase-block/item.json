@@ -1,0 +1,42 @@
+{
+  "name": "glassmorphism-logo-showcase-block",
+  "title": "Glassmorphism Logo Showcase",
+  "description": "Glassmorphism partner grid with floating motion, brand hints, and collaborative call-to-action",
+  "library": "uitripled",
+  "categories": [
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlassmorphismLogoShowcaseBlock",
+  "files": [
+    "glassmorphism-logo-showcase-block.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

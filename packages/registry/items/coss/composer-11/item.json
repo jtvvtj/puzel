@@ -27,7 +27,13 @@
     "coss/button",
     "coss/composer"
   ],
-  "props": {},
+  "props": {
+    "placeholder": {
+      "type": "text",
+      "label": "Placeholder",
+      "default": "Escribe un mensaje…"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 400,

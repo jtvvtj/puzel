@@ -3,8 +3,8 @@ import { Marquee } from "@reg/magicui/marquee/marquee"
 
 const logos = [
   {
-    name: "Microsoft",
-    img: "https://cdn.simpleicons.org/microsoft/000/fff",
+    name: "Netflix",
+    img: "https://cdn.simpleicons.org/netflix/000/fff",
   },
   {
     name: "Apple",
@@ -19,12 +19,12 @@ const logos = [
     img: "https://cdn.simpleicons.org/facebook/000/fff",
   },
   {
-    name: "LinkedIn",
-    img: "https://cdn.simpleicons.org/linkedin/000/fff",
+    name: "Spotify",
+    img: "https://cdn.simpleicons.org/spotify/000/fff",
   },
   {
-    name: "Twitter",
-    img: "https://cdn.simpleicons.org/twitter/000/fff",
+    name: "X",
+    img: "https://cdn.simpleicons.org/x/000/fff",
   },
 ]
 

@@ -25,7 +25,24 @@
   "registryDependencies": [
     "coss/button"
   ],
-  "props": {},
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Empezar ahora"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "outline",
+        "secondary",
+        "ghost"
+      ],
+      "default": "default"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

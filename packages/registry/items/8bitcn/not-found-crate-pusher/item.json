@@ -1,0 +1,76 @@
+{
+  "name": "not-found-crate-pusher",
+  "title": "8-bit Crate Pusher 404",
+  "description": "A randomized crate-pushing 404 page with 20 curated, solver-verified puzzles.",
+  "library": "8bitcn",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "layout",
+    "gaming"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NotFoundCratePusher",
+  "files": [
+    "not-found-crate-pusher.tsx",
+    "badge.tsx",
+    "button.tsx",
+    "card.tsx",
+    "crate-pusher-levels.ts",
+    "crate-pusher.ts",
+    "kbd.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "badge": {
+      "type": "text"
+    },
+    "cta": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "headingAs": {
+      "type": "select",
+      "options": [
+        "h1",
+        "h2",
+        "h3"
+      ]
+    },
+    "href": {
+      "type": "text"
+    },
+    "seed": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/not-found-crate-pusher",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

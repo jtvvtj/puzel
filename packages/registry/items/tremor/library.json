@@ -1,0 +1,9 @@
+{
+  "library": "tremor",
+  "title": "Tremor",
+  "url": "https://tremor.so",
+  "repo": "https://github.com/tremorlabs/tremor",
+  "license": "Apache-2.0",
+  "licenseKind": "permissive",
+  "notes": "Tremor Raw: solo componentes gratuitos copy-paste (src/components). Excluidos Tremor Blocks/Templates (pago). tailwind-variants → shim propio; remixicon → lucide-react. Omitidos Calendar y DatePicker (react-day-picker v8 / react-aria no instalados)."
+}

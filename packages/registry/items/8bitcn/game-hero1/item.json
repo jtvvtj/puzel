@@ -1,0 +1,86 @@
+{
+  "name": "game-hero1",
+  "title": "8-bit game-hero1",
+  "description": "Health bar hero with progress indicator.",
+  "library": "8bitcn",
+  "categories": [
+    "hero",
+    "feedback"
+  ],
+  "tags": [
+    "game"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GameHero1",
+  "files": [
+    "game-hero1.tsx",
+    "badge.tsx",
+    "button.tsx",
+    "next-link.tsx",
+    "progress.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "href": {
+      "type": "text"
+    },
+    "label": {
+      "type": "text"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "destructive",
+        "ghost",
+        "outline",
+        "secondary"
+      ]
+    },
+    "description": {
+      "type": "text"
+    },
+    "headingAs": {
+      "type": "select",
+      "options": [
+        "h1",
+        "h2",
+        "h3"
+      ]
+    },
+    "xpLabel": {
+      "type": "text"
+    },
+    "xpValue": {
+      "type": "number"
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/game-hero1",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

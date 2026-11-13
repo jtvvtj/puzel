@@ -1,0 +1,48 @@
+{
+  "name": "tree-nav",
+  "title": "Tree Nav",
+  "description": "A nav list with a tree rail and a spring marker that follows hover and settles on the active link.",
+  "library": "spectrumui",
+  "categories": [
+    "navigation",
+    "list",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TreeNav",
+  "files": [
+    "tree-nav.tsx",
+    "use-typewriter.ts"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "activeHref": {
+      "type": "text"
+    },
+    "followHover": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

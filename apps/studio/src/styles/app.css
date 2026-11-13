@@ -1,9 +1,267 @@
 @import 'tailwindcss';
 @import './theme.css';
 
+/*
+ * Estilos del Studio (no llegan a los iframes de preview, que usan preview.css).
+ * Paleta cálida tipo "artefacto de Claude": papel crema, tinta casi negra y acento arcilla.
+ */
+
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Tiempos Text', 'Source Serif 4', 'Source Serif Pro', 'Iowan Old Style', 'Charter', Georgia, ui-serif, serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
 }
-html, body, #root { height: 100%; }
-body { -webkit-font-smoothing: antialiased; }
+
+:root {
+  --background: oklch(0.985 0.004 95);
+  --foreground: oklch(0.2 0.008 60);
+  --card: oklch(0.995 0.002 95);
+  --card-foreground: oklch(0.2 0.008 60);
+  --popover: oklch(0.995 0.002 95);
+  --popover-foreground: oklch(0.2 0.008 60);
+  --primary: oklch(0.62 0.135 42);
+  --primary-foreground: oklch(0.99 0.004 95);
+  --secondary: oklch(0.955 0.008 90);
+  --secondary-foreground: oklch(0.25 0.01 60);
+  --muted: oklch(0.955 0.008 90);
+  --muted-foreground: oklch(0.5 0.012 65);
+  --accent: oklch(0.945 0.01 88);
+  --accent-foreground: oklch(0.22 0.01 60);
+  --border: oklch(0.905 0.01 85);
+  --input: oklch(0.88 0.012 85);
+  --ring: oklch(0.62 0.135 42);
+  --sidebar: oklch(0.97 0.007 92);
+  --sidebar-border: oklch(0.905 0.01 85);
+  color-scheme: light;
+}
+
+.dark {
+  --background: oklch(0.205 0.004 75);
+  --foreground: oklch(0.94 0.006 85);
+  --card: oklch(0.235 0.005 75);
+  --card-foreground: oklch(0.94 0.006 85);
+  --popover: oklch(0.25 0.005 75);
+  --popover-foreground: oklch(0.94 0.006 85);
+  --primary: oklch(0.7 0.13 45);
+  --primary-foreground: oklch(0.18 0.01 60);
+  --secondary: oklch(0.28 0.006 75);
+  --secondary-foreground: oklch(0.94 0.006 85);
+  --muted: oklch(0.27 0.005 75);
+  --muted-foreground: oklch(0.7 0.01 80);
+  --accent: oklch(0.29 0.006 75);
+  --accent-foreground: oklch(0.95 0.006 85);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.7 0.13 45);
+  --sidebar: oklch(0.185 0.004 75);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv11', 'ss01';
+  text-rendering: optimizeLegibility;
+}
+::selection {
+  background: color-mix(in oklch, var(--primary) 24%, transparent);
+}
+
+/* transiciones suaves de color, desactivadas durante el cambio de tema */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* scrollbars discretas */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklch, var(--foreground) 18%, transparent) transparent;
+}
+
+@layer components {
+  /* fondo punteado de los escenarios de preview */
+  .tgh-dots {
+    background-image: radial-gradient(color-mix(in oklch, var(--foreground) 11%, transparent) 1px, transparent 1px);
+    background-size: 16px 16px;
+    background-position: -8px -8px;
+  }
+
+  /* select nativo con chevron propio */
+  .tgh-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 14px;
+    cursor: pointer;
+  }
+
+  /* checkbox */
+  .tgh-check {
+    appearance: none;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 0.3rem;
+    border: 1px solid var(--input);
+    background: var(--background);
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s;
+  }
+  .tgh-check::after {
+    content: '';
+    width: 0.55rem;
+    height: 0.3rem;
+    border-left: 2px solid var(--primary-foreground);
+    border-bottom: 2px solid var(--primary-foreground);
+    transform: translateY(-1px) rotate(-45deg) scale(0);
+    transition: transform 0.12s ease-out;
+  }
+  .tgh-check:checked {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  .tgh-check:checked::after {
+    transform: translateY(-1px) rotate(-45deg) scale(1);
+  }
+  .tgh-check:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* range */
+  .tgh-range {
+    appearance: none;
+    height: 1rem;
+    background: transparent;
+    cursor: pointer;
+    accent-color: var(--primary);
+  }
+  .tgh-range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--muted);
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+  .tgh-range::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--muted);
+  }
+  .tgh-range::-webkit-slider-thumb {
+    appearance: none;
+    margin-top: -6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: var(--background);
+    border: 2px solid var(--primary);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  }
+  .tgh-range::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--background);
+    border: 2px solid var(--primary);
+  }
+  .tgh-range:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* código resaltado (shiki) */
+  .tgh-code pre {
+    font-family: var(--font-mono);
+    tab-size: 2;
+  }
+  .tgh-code code {
+    counter-reset: line;
+  }
+
+  /* diálogos nativos */
+  .tgh-dialog {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+  .tgh-dialog:not([open]) {
+    display: none;
+  }
+  .tgh-dialog::backdrop {
+    animation: tgh-fade 0.18s ease-out;
+  }
+  .tgh-dialog-center[open] > div,
+  .tgh-dialog-top[open] > div {
+    animation: tgh-pop-in 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  }
+  .tgh-dialog-left[open] > div {
+    animation: tgh-slide-left 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .tgh-dialog-right[open] > div {
+    animation: tgh-slide-right 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .tgh-dialog-drawer {
+    width: auto;
+  }
+
+  .tgh-pop {
+    animation: tgh-pop-in 0.14s ease-out;
+    transform-origin: top right;
+  }
+  .tgh-toast {
+    animation: tgh-toast-in 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+}
+
+@keyframes tgh-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tgh-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@keyframes tgh-slide-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes tgh-slide-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes tgh-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}

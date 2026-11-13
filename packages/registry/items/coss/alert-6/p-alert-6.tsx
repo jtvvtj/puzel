@@ -5,14 +5,18 @@ import {
   AlertTitle,
 } from "@reg/coss/alert/alert";
 
-export function Alert6() {
+export function Alert6({
+  title = "Almacenamiento casi lleno",
+  description = "Has usado el 90 % de tu espacio. Libera archivos o amplía tu plan.",
+}: {
+  title?: string;
+  description?: string;
+}) {
   return (
     <Alert variant="warning">
       <TriangleAlertIcon />
-      <AlertTitle>Heads up!</AlertTitle>
-      <AlertDescription>
-        Describe what can be done about it here.
-      </AlertDescription>
+      <AlertTitle>{title}</AlertTitle>
+      <AlertDescription>{description}</AlertDescription>
     </Alert>
   );
 }

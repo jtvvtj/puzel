@@ -18,7 +18,7 @@ import { LicenseBadge } from '../LicenseBadge'
 import { Highlight, toast } from '../ui'
 import { catLabel, libTitle, missingThumbs, realId, thumbUrl } from './catalog'
 import { CategoryIcon } from './CategoryIcon'
-import { openSaveDialog } from './SaveDialog'
+import { openSaveDialog } from './overlays'
 
 /** Solo una tarjeta en vivo a la vez. */
 const useLive = create<{ id: string | null }>(() => ({ id: null }))

@@ -1,0 +1,40 @@
+{
+  "name": "color-swatch-sizes",
+  "title": "Color Swatch Sizes",
+  "description": "Variante de Color Swatch (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ColorSwatchSizesDemo",
+  "files": [
+    "color-swatch-sizes.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/color-swatch"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/color-swatch",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

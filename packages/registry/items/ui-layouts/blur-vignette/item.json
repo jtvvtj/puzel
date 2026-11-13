@@ -24,23 +24,25 @@
       "type": "slot",
       "label": "Contenido"
     },
-    "classname": {
-      "type": "text"
-    },
     "radius": {
-      "type": "text"
+      "type": "text",
+      "label": "Radio",
+      "default": "24px"
     },
     "inset": {
-      "type": "text"
+      "type": "text",
+      "label": "Margen interior",
+      "default": "20px"
     },
     "transitionLength": {
-      "type": "text"
+      "type": "text",
+      "label": "Longitud de transición",
+      "default": "44px"
     },
     "blur": {
-      "type": "text"
-    },
-    "blurclassname": {
-      "type": "text"
+      "type": "text",
+      "label": "Desenfoque",
+      "default": "6px"
     }
   },
   "defaultProps": {},
@@ -56,7 +58,8 @@
     "repo": "https://github.com/ui-layouts/uilayouts",
     "author": "UI Layouts (naymurdev)"
   },
-  "status": "untested",
+  "status": "broken",
   "addedAt": "2026-11-13",
-  "demo": "demo.tsx"
+  "demo": "demo.tsx",
+  "smokeError": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
 }

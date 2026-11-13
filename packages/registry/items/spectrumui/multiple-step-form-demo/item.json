@@ -1,0 +1,49 @@
+{
+  "name": "multiple-step-form-demo",
+  "title": "Multiple Step Form Demo",
+  "description": "component for the Multiple Step Form Demo",
+  "library": "spectrumui",
+  "categories": [
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "OnboardingForm",
+  "files": [
+    "multiple-step-form-demo.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "sonner"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/checkbox",
+    "shadcn/input",
+    "shadcn/label",
+    "shadcn/radio-group",
+    "shadcn/select",
+    "shadcn/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

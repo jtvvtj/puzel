@@ -25,9 +25,13 @@
   ],
   "registryDependencies": [],
   "props": {
-    "children": {
-      "type": "slot",
-      "label": "Contenido"
+    "value": {
+      "type": "number",
+      "label": "Valor (%)",
+      "default": 75,
+      "min": 0,
+      "max": 100,
+      "step": 1
     }
   },
   "defaultProps": {},

@@ -13,7 +13,11 @@ import {
   getComposerText,
 } from "@reg/coss/composer/composer";
 
-export function Composer11() {
+export function Composer11({
+  placeholder = "Escribe un mensaje…",
+}: {
+  placeholder?: string;
+}) {
   const [value, setValue] = useState<ComposerValue>([]);
   const [notice, setNotice] = useState("");
 
@@ -25,21 +29,21 @@ export function Composer11() {
         value={value}
         onValueChange={setValue}
         onSubmit={(draft) => {
-          setNotice(`Sent: ${getComposerText(draft)}`);
+          setNotice(`Enviado: ${getComposerText(draft)}`);
           setValue([]);
         }}
       >
         <ComposerInput
-          aria-label="Message"
+          aria-label="Mensaje"
           className="px-2"
-          placeholder="Write a message…"
+          placeholder={placeholder}
         />
         <ComposerActions className="mx-[calc(--spacing(1)-1px)]">
           <ComposerActionGroup align="end">
             <ComposerSubmit
               render={
                 <Button
-                  aria-label="Send message"
+                  aria-label="Enviar mensaje"
                   className="rounded-full"
                   size="icon"
                 >

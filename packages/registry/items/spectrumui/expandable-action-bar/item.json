@@ -1,0 +1,63 @@
+{
+  "name": "expandable-action-bar",
+  "title": "Expandable Action Bar",
+  "description": "Compact icon actions that expand into labeled controls on hover or focus with shared layout motion.",
+  "library": "spectrumui",
+  "categories": [
+    "icon",
+    "effect",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ExpandableActionBar",
+  "files": [
+    "expandable-action-bar.tsx",
+    "touch.ts",
+    "use-dismiss.ts",
+    "use-hover-gesture.ts",
+    "use-tap-gesture.ts"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "expanded": {
+      "type": "boolean"
+    },
+    "defaultExpanded": {
+      "type": "boolean"
+    },
+    "activeId": {
+      "type": "text"
+    },
+    "expandOnHover": {
+      "type": "boolean"
+    },
+    "expandOnFocus": {
+      "type": "boolean"
+    },
+    "collapseDelay": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

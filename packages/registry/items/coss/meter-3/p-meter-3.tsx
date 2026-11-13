@@ -8,12 +8,20 @@ import {
   MeterValue,
 } from "@reg/coss/meter/meter";
 
-export function Meter3() {
+export function Meter3({
+  label = "Valoración",
+  value = 3,
+  max = 5,
+}: {
+  label?: string;
+  value?: number;
+  max?: number;
+}) {
   return (
-    <Meter max={5} value={3}>
+    <Meter max={max} value={value}>
       <div className="flex items-center justify-between gap-2">
-        <MeterLabel>Rating</MeterLabel>
-        <MeterValue>{(_formatted, value) => `${value} / 5`}</MeterValue>
+        <MeterLabel>{label}</MeterLabel>
+        <MeterValue>{(_formatted, current) => `${current} / ${max}`}</MeterValue>
       </div>
       <MeterTrack>
         <MeterIndicator />

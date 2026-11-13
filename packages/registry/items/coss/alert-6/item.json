@@ -26,7 +26,18 @@
   "registryDependencies": [
     "coss/alert"
   ],
-  "props": {},
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Almacenamiento casi lleno"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Has usado el 90 % de tu espacio. Libera archivos o amplía tu plan."
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

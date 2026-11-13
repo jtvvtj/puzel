@@ -23,7 +23,21 @@
   "registryDependencies": [
     "coss/meter"
   ],
-  "props": {},
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Almacenamiento usado"
+    },
+    "value": {
+      "type": "number",
+      "label": "Valor (%)",
+      "default": 75,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

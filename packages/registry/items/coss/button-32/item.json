@@ -26,7 +26,21 @@
     "coss/badge",
     "coss/button"
   ],
-  "props": {},
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Mensajes"
+    },
+    "count": {
+      "type": "number",
+      "label": "Contador",
+      "default": 18,
+      "min": 0,
+      "max": 999,
+      "step": 1
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

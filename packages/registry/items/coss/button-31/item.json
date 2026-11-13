@@ -27,7 +27,18 @@
     "coss/button",
     "coss/kbd"
   ],
-  "props": {},
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Imprimir"
+    },
+    "shortcutKey": {
+      "type": "text",
+      "label": "Tecla del atajo",
+      "default": "P"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

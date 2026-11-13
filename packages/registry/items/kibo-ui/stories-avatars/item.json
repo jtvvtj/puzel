@@ -1,0 +1,43 @@
+{
+  "name": "stories-avatars",
+  "title": "Stories · Avatars",
+  "description": "Variante «Avatars» de Stories (Kibo UI).",
+  "library": "kibo-ui",
+  "categories": [
+    "carousel",
+    "media",
+    "card"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Example",
+  "files": [
+    "stories-avatars.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "kibo-ui/stories"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/stories",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

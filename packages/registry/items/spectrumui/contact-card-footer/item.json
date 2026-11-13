@@ -1,0 +1,64 @@
+{
+  "name": "contact-card-footer",
+  "title": "Contact Card Footer",
+  "description": "Copyable email, phone and address rows with opening hours and local time.",
+  "library": "spectrumui",
+  "categories": [
+    "footer",
+    "input",
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContactCardFooter",
+  "files": [
+    "contact-card-footer.tsx",
+    "footer-kit.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "brand": {
+      "type": "text"
+    },
+    "blurb": {
+      "type": "text"
+    },
+    "email": {
+      "type": "text"
+    },
+    "phone": {
+      "type": "text"
+    },
+    "address": {
+      "type": "text"
+    },
+    "hours": {
+      "type": "text"
+    },
+    "utcOffset": {
+      "type": "number"
+    },
+    "copyright": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

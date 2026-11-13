@@ -25,9 +25,30 @@
   ],
   "registryDependencies": [],
   "props": {
-    "children": {
-      "type": "slot",
-      "label": "Contenido"
+    "defaultValue": {
+      "type": "number",
+      "label": "Valor inicial",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "min": {
+      "type": "number",
+      "label": "Mínimo",
+      "default": 0,
+      "step": 1
+    },
+    "max": {
+      "type": "number",
+      "label": "Máximo",
+      "default": 100,
+      "step": 1
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
     }
   },
   "defaultProps": {},

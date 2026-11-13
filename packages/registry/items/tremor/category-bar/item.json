@@ -1,0 +1,71 @@
+{
+  "name": "category-bar",
+  "title": "Category Bar",
+  "description": "Barra segmentada por categorías con marcador y etiquetas de rango.",
+  "library": "tremor",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CategoryBar",
+  "files": [
+    "category-bar.tsx",
+    "tremor-utils.ts"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "tremor/tooltip"
+  ],
+  "props": {
+    "showLabels": {
+      "type": "boolean",
+      "label": "Etiquetas",
+      "default": true
+    }
+  },
+  "defaultProps": {
+    "values": [
+      40,
+      30,
+      20,
+      10
+    ],
+    "colors": [
+      "emerald",
+      "lime",
+      "amber",
+      "pink"
+    ],
+    "marker": {
+      "value": 72,
+      "tooltip": "72%",
+      "showAnimation": true
+    },
+    "className": "w-80"
+  },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/visualizations/category-bar",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

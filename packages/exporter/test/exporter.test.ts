@@ -15,7 +15,7 @@ import {
   zipFiles,
   type PuckData,
 } from '../src'
-import { loadSource, manifest, THEME } from './fixtures'
+import { loadSource, makeItem, manifest, THEME } from './fixtures'
 
 const tree: PuckData = {
   root: { props: { title: 'Landing de prueba' } },
@@ -124,6 +124,33 @@ describe('page.tsx', () => {
     expect(code).toContain('className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-8 items-start"')
     expect(code).toMatch(/<a\s+href="#precios"/)
     expect(code).toContain('whitespace-pre-line')
+  })
+})
+
+describe('items "fill"', () => {
+  const bg = makeItem({
+    library: 'acme',
+    name: 'aurora',
+    exportName: 'Aurora',
+    files: ['aurora.tsx'],
+    demo: 'demo.tsx',
+    props: { speed: { type: 'number', default: 1 } },
+    preview: { height: 400, layout: 'fill', theme: 'both' },
+  })
+  const m = { ...manifest, items: [...manifest.items, bg] }
+
+  it('envuelve en un contenedor con alto (480 px por defecto)', async () => {
+    const { code } = await generatePage({ content: [{ type: 'acme/aurora', props: { id: 'a', speed: 2 } }] }, m)
+    expect(code).toMatch(/<div className="relative w-full overflow-hidden h-\[480px\]">\s*<Aurora speed=\{2\} \/>\s*<\/div>/)
+  })
+
+  it('respeta la altura elegida, la vista demo y "auto" sin contenedor', async () => {
+    const screen = await generatePage({ content: [{ type: 'acme/aurora', props: { id: 'a', _tghHeight: 'screen', _tghView: 'demo' } }] }, m)
+    expect(screen.code).toContain('className="relative w-full overflow-hidden h-screen"')
+    expect(screen.code).toContain('<AuroraDemo />')
+    expect(screen.code).not.toContain('_tgh')
+    const auto = await generatePage({ content: [{ type: 'acme/aurora', props: { id: 'a', _tghHeight: 'auto' } }] }, m)
+    expect(auto.code).not.toContain('overflow-hidden')
   })
 })
 

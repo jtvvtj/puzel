@@ -26,7 +26,18 @@
   "registryDependencies": [
     "coss/alert"
   ],
-  "props": {},
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "No se pudo guardar"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Revisa tu conexión a internet e inténtalo de nuevo."
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

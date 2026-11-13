@@ -1,0 +1,54 @@
+{
+  "name": "native-typewriter",
+  "title": "Native Typewriter",
+  "description": "Typewriter effect with speed control, looping, and blinking cursor.",
+  "library": "uitripled",
+  "categories": [
+    "text-animation",
+    "cursor",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeTypewriter",
+  "files": [
+    "native-typewriter.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "cursor": {
+      "type": "boolean"
+    },
+    "loop": {
+      "type": "boolean"
+    },
+    "startDelay": {
+      "type": "number"
+    },
+    "morph": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

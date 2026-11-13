@@ -17,7 +17,13 @@
   ],
   "dependencies": [],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Pasa el cursor"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 380,

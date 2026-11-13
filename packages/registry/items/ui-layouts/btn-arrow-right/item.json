@@ -17,7 +17,13 @@
   ],
   "dependencies": [],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Contáctanos"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 380,
@@ -31,6 +37,7 @@
     "repo": "https://github.com/ui-layouts/uilayouts",
     "author": "UI Layouts (naymurdev)"
   },
-  "status": "untested",
-  "addedAt": "2026-11-13"
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "page.goto: Timeout 45000ms exceeded."
 }

@@ -1,0 +1,92 @@
+{
+  "name": "character-sheet",
+  "title": "8-bit Character Sheet",
+  "description": "A comprehensive RPG character stats page with attributes, equipment, and customizable sections.",
+  "library": "8bitcn",
+  "categories": [
+    "dialog",
+    "dashboard"
+  ],
+  "tags": [
+    "gaming"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CharacterSheet",
+  "files": [
+    "character-sheet.tsx",
+    "avatar.tsx",
+    "badge.tsx",
+    "card.tsx",
+    "health-bar.tsx",
+    "mana-bar.tsx",
+    "progress.tsx",
+    "separator.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "characterName": {
+      "type": "text"
+    },
+    "characterClass": {
+      "type": "text"
+    },
+    "characterTitle": {
+      "type": "text"
+    },
+    "characterLevel": {
+      "type": "number"
+    },
+    "avatarSrc": {
+      "type": "text"
+    },
+    "avatarFallback": {
+      "type": "text"
+    },
+    "showAvatar": {
+      "type": "boolean"
+    },
+    "showLevel": {
+      "type": "boolean"
+    },
+    "showHealth": {
+      "type": "boolean"
+    },
+    "showMana": {
+      "type": "boolean"
+    },
+    "showExperience": {
+      "type": "boolean"
+    },
+    "showAttributes": {
+      "type": "boolean"
+    },
+    "showSecondaryStats": {
+      "type": "boolean"
+    },
+    "showEquipment": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/character-sheet",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

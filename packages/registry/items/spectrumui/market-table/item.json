@@ -1,0 +1,40 @@
+{
+  "name": "market-table",
+  "title": "Market Watchlist Table",
+  "description": "A price watchlist with ticker tiles, signed 24h changes and seven-day inline sparklines.",
+  "library": "spectrumui",
+  "categories": [
+    "pricing",
+    "text-animation",
+    "table"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MarketTable",
+  "files": [
+    "market-table.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "spectrumui/data-table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

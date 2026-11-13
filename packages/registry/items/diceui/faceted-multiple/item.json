@@ -1,0 +1,41 @@
+{
+  "name": "faceted-multiple",
+  "title": "Faceted Multiple",
+  "description": "Variante de Faceted (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FacetedMultipleDemo",
+  "files": [
+    "faceted-multiple.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/faceted",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/faceted",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

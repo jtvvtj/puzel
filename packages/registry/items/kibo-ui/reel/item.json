@@ -1,0 +1,73 @@
+{
+  "name": "reel",
+  "title": "Reel",
+  "description": "A composable Reel component that looks like Instagram Stories - a full-height, 9:16 aspect ratio container with video playback and progress indicators.",
+  "library": "kibo-ui",
+  "categories": [
+    "media",
+    "feedback",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Reel",
+  "files": [
+    "reel.tsx",
+    "reel-controlled.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/progress"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "defaultIndex": {
+      "type": "number"
+    },
+    "index": {
+      "type": "number"
+    },
+    "defaultPlaying": {
+      "type": "boolean"
+    },
+    "playing": {
+      "type": "boolean"
+    },
+    "defaultMuted": {
+      "type": "boolean"
+    },
+    "muted": {
+      "type": "boolean"
+    },
+    "autoPlay": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/reel",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

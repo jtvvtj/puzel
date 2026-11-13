@@ -1,7 +1,7 @@
 import React from 'react';
 import { Sparkles } from './sparkles';
 
-function index() {
+function index({ title = 'UI-LAYOUTS', description = 'Una librería de componentes moderna y minimalista para construir interfaces web responsivas y atractivas en minutos.' }: { title?: string; description?: string }) {
   return (
     <>
       <div className='min-h-screen w-screen overflow-hidden bg-black'>
@@ -11,7 +11,7 @@ function index() {
           </div>
           <div className=' w-14 h-14 mx-auto bg-white rounded-lg before:absolute relative before:w-full before:h-full before:bg-white/40 before:rounded-lg before:-top-2 before:-left-2'></div>
           <h1 className='text-center text-5xl text-white font-medium pt-3'>
-            UI-LAYOUTS
+            {title}
           </h1>
         </div>
         <div className='relative -mt-32 h-80 w-screen overflow-hidden mask-[radial-gradient(50%_50%,white,transparent)] before:absolute before:inset-0 before:bg-[radial-gradient(circle_at_bottom_center,#369eff,transparent_90%)] before:opacity-80 after:absolute  after:-left-1/2 after:bottom-1/2 after:aspect-[1/0.7] after:w-[200%] after:rounded-[100%] after:border-b after:border-[#7876c566] after:bg-zinc-900'>
@@ -23,9 +23,7 @@ function index() {
           />
         </div>
         <article className='text-white  -mt-32 w-2/3 mx-auto block text-center '>
-          It is a modern and minimalist UI component library designed to
-          simplify the process of building responsive and visually appealing web
-          interfaces.
+          {description}
         </article>
 
         <div className='grid grid-cols-4 gap-4 w-3/4 mx-auto pt-8'>

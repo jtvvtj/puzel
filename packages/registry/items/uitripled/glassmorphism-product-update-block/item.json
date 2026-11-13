@@ -1,0 +1,45 @@
+{
+  "name": "glassmorphism-product-update-block",
+  "title": "Glassmorphism Product Updates",
+  "description": "Multi-state changelog cards with glass overlays, status badges, and GitHub integration banner",
+  "library": "uitripled",
+  "categories": [
+    "badge",
+    "feedback",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlassmorphismProductUpdateBlock",
+  "files": [
+    "glassmorphism-product-update-block.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}
