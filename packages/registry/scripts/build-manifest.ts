@@ -4,7 +4,14 @@
  *   tsx scripts/build-manifest.ts          → valida + escribe
  *   tsx scripts/build-manifest.ts --check  → solo valida (exit 1 si hay errores)
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync as writeRaw } from 'node:fs'
+
+/** escritura atómica (varios agentes regeneran el manifest en paralelo) */
+const writeFileSync = (p: string, data: string) => {
+  const tmp = `${p}.${process.pid}.tmp`
+  writeRaw(tmp, data)
+  renameSync(tmp, p)
+}
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { itemSchema, libraryLicenseSchema, type Manifest, type ManifestEntry, type LibraryInfo } from '../src/schema'

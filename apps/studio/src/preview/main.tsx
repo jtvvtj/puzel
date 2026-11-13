@@ -6,7 +6,7 @@
 import '../styles/preview.css'
 import { Component, StrictMode, useEffect, useState, type ComponentType, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { itemsById, initialProps, loadComponent, loadDemo, loadSource } from '../lib/registry'
+import { itemsById, initialProps, loadComponent, loadDemo, loadSource, sanitizeProps } from '../lib/registry'
 import type { FromPreview, ToPreview, PreviewMode } from './protocol'
 
 const params = new URLSearchParams(location.search)
@@ -14,7 +14,7 @@ const id = params.get('id') ?? ''
 const mode = (params.get('mode') as PreviewMode) ?? 'demo'
 const item = itemsById.get(id)
 
-const post = (msg: FromPreview) => parent !== window && parent.postMessage(msg, '*')
+const post = (msg: FromPreview) => parent !== window && parent.postMessage(msg, location.origin)
 const setTheme = (t: string) => document.documentElement.classList.toggle('dark', t === 'dark')
 setTheme(params.get('theme') ?? 'light')
 
@@ -62,7 +62,12 @@ function Preview() {
   const [C, setC] = useState<ComponentType<Record<string, unknown>> | null>(null)
   const [props, setProps] = useState<Record<string, unknown>>(() => {
     const fromUrl = params.get('props')
-    return item ? { ...initialProps(item), ...(fromUrl ? JSON.parse(fromUrl) : {}) } : {}
+    if (!item) return {}
+    let parsed: unknown = {}
+    try {
+      parsed = fromUrl ? JSON.parse(fromUrl) : {}
+    } catch {}
+    return { ...initialProps(item), ...sanitizeProps(item, parsed) }
   })
   const [resetKey, setResetKey] = useState(0)
   useIsolatedCss()
@@ -76,9 +81,10 @@ function Preview() {
     }
     load().catch((e) => post({ type: 'tgh:error', id, message: String(e?.message ?? e) }))
     const onMsg = (e: MessageEvent<ToPreview>) => {
+      if (e.origin !== location.origin || e.source !== window.parent) return
       const m = e.data
       if (!m || typeof m !== 'object') return
-      if (m.type === 'tgh:props') setProps(m.props), setResetKey((k) => k + 1)
+      if (m.type === 'tgh:props') setProps({ ...initialProps(item), ...sanitizeProps(item, m.props) }), setResetKey((k) => k + 1)
       else if (m.type === 'tgh:theme') setTheme(m.theme)
       else if (m.type === 'tgh:remount') setResetKey((k) => k + 1)
     }

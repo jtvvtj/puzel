@@ -35,11 +35,11 @@ export function PreviewFrame({ id, mode = 'demo', theme = 'light', props, width 
     return () => io.disconnect()
   }, [lazy, visible])
 
-  const send = (m: ToPreview) => ref.current?.contentWindow?.postMessage(m, '*')
+  const send = (m: ToPreview) => ref.current?.contentWindow?.postMessage(m, location.origin)
 
   useEffect(() => {
     const onMsg = (e: MessageEvent<FromPreview>) => {
-      if (e.source !== ref.current?.contentWindow) return
+      if (e.source !== ref.current?.contentWindow || e.origin !== location.origin) return
       const m = e.data
       if (m.type === 'tgh:ready') ready.current = true
       else if (m.type === 'tgh:error') onError?.(m.message)

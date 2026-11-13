@@ -67,3 +67,22 @@ export const CATEGORY_LABELS: Record<string, string> = {
   avatar: 'Avatares', feedback: 'Feedback', cursor: 'Cursores', scroll: 'Scroll', '3d': '3D', icon: 'Íconos',
   'mobile-screen': 'Pantallas móviles', misc: 'Otros',
 }
+
+/**
+ * Sanea props que llegan por URL o postMessage: solo keys declaradas en item.props/defaultProps,
+ * solo valores primitivos (string/number/boolean), sin handlers ni URLs javascript:.
+ */
+export function sanitizeProps(item: ManifestEntry, raw: unknown): Record<string, unknown> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
+  const allowed = new Set([...Object.keys(item.props), ...Object.keys(item.defaultProps)])
+  const out: Record<string, unknown> = {}
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (!allowed.has(k) || /^on[A-Z]/.test(k) || k === 'dangerouslySetInnerHTML' || k === 'ref' || k === 'key') continue
+    if (typeof v === 'string') {
+      if (/^\s*(javascript|vbscript|data:text\/html)/i.test(v)) continue
+      out[k] = v
+    } else if (typeof v === 'number' || typeof v === 'boolean') out[k] = v
+    else if (v === null || v === undefined) out[k] = undefined
+  }
+  return out
+}
