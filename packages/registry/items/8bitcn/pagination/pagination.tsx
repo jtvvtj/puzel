@@ -9,7 +9,7 @@ import {
   PaginationEllipsis as ShadcnPaginationEllipsis,
   PaginationItem as ShadcnPaginationItem,
   PaginationLink as ShadcnPaginationLink,
-} from "./pagination";
+} from "@reg/shadcn/pagination/pagination";
 
 import type { Button } from "@reg/8bitcn/button/button";
 import "./retro.css";

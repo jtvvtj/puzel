@@ -7,7 +7,7 @@ import {
   InputOTPGroup as ShadcnInputOTPGroup,
   InputOTPSeparator as ShadcnInputOTPSeparator,
   InputOTPSlot as ShadcnInputOTPSlot,
-} from "./input-otp";
+} from "@reg/shadcn/input-otp/input-otp";
 
 import "./retro.css";
 

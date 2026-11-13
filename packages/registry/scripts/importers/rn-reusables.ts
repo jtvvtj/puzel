@@ -17,7 +17,7 @@ const LIB = 'rn-reusables'
 const REPO = 'founded-labs/react-native-reusables'
 const SRC = 'packages/registry/src/nativewind/components/ui/'
 
-const variantBtn = { type: 'select', label: 'Variante', options: ['default', 'destructive', 'outline', 'secondary', 'ghost', 'link'], default: 'default' } as const
+const variantBtn = { type: 'select' as const, label: 'Variante', options: ['default', 'destructive', 'outline', 'secondary', 'ghost', 'link'], default: 'default' }
 
 export const META: Record<string, RnMeta> = {
   text: {

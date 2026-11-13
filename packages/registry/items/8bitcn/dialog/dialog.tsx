@@ -11,7 +11,7 @@ import {
   DialogHeader as ShadcnDialogHeader,
   DialogTitle as ShadcnDialogTitle,
   DialogTrigger as ShadcnDialogTrigger,
-} from "./dialog";
+} from "@reg/shadcn/dialog/dialog";
 
 import "./retro.css";
 

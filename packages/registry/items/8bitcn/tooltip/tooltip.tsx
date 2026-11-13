@@ -11,7 +11,7 @@ import {
   TooltipContent as ShadcnTooltipContent,
   TooltipProvider as ShadcnTooltipProvider,
   TooltipTrigger as ShadcnTooltipTrigger,
-} from "./tooltip";
+} from "@reg/shadcn/tooltip/tooltip";
 
 import "./retro.css";
 

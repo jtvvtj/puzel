@@ -6,7 +6,7 @@ import {
   ButtonGroup as ShadcnButtonGroup,
   ButtonGroupText as ShadcnButtonGroupText,
   buttonGroupVariants,
-} from "./button-group";
+} from "@reg/shadcn/button-group/button-group";
 
 import "./retro.css";
 

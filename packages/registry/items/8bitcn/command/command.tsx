@@ -13,7 +13,7 @@ import {
   CommandList as ShadcnCommandList,
   CommandSeparator as ShadcnCommandSeparator,
   CommandShortcut as ShadcnCommandShortcut,
-} from "./command";
+} from "@reg/shadcn/command/command";
 import {
   Dialog,
   DialogContent,

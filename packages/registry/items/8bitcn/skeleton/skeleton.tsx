@@ -1,6 +1,6 @@
 import { cn } from "@reg/lib/utils";
 
-import { Skeleton as ShadcnSkeleton } from "./skeleton";
+import { Skeleton as ShadcnSkeleton } from "@reg/shadcn/skeleton/skeleton";
 
 import "./retro.css";
 
