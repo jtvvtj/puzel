@@ -12,7 +12,7 @@ import { PRIMITIVES, PRIMITIVE_CATEGORY_LABELS, type ExportResult, type PuckData
 import { isRestricted } from '@tgh/exporter/registry-node'
 import frameCss from '@/lib/canvas/frame.css?inline'
 import { FrameDocContext } from '@/lib/canvas/frame-context'
-import { buildConfig, itemDefaultProps } from '@/lib/canvas/config'
+import { buildConfig, itemDefaultProps, sanitizeData } from '@/lib/canvas/config'
 import { buildProject, downloadBlob, downloadZip, pageSource } from '@/lib/canvas/export'
 import { items, itemsById, librariesById } from '@/lib/registry'
 import { Button, Dialog, toast } from '@/components/ui'
@@ -130,7 +130,7 @@ export function CanvasPage() {
   const search = useSearch({ from: '/canvas' })
   const navigate = useNavigate()
   const [data, setData] = useState<Data>(() => {
-    const base = loadSaved()
+    const base = sanitizeData(loadSaved(), config)
     const add = (search.add ?? '').split(',').filter((id) => config.components[id])
     if (!add.length) return base
     const nodes = add.map((id) => {
@@ -186,7 +186,7 @@ export function CanvasPage() {
       const d = JSON.parse(await file.text()) as Data
       if (!d || !Array.isArray(d.content)) throw new Error('no parece un proyecto del canvas')
       if (hasCustomJsx(d) && !window.confirm('Este proyecto trae bloques de JSX personalizado: su código se ejecutará en tu navegador. ¿Lo abres solo si confías en quien lo hizo?')) return
-      replaceData(d)
+      replaceData(sanitizeData(d, config))
       toast('Proyecto importado')
     } catch (e) {
       toast(`JSON inválido: ${(e as Error).message}`)

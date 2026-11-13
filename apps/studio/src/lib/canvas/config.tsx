@@ -211,3 +211,36 @@ export function buildConfig(): Config {
     },
   } as Config
 }
+
+/* ───────────────────────── saneo de datos cargados/importados ───────────────────────── */
+
+type Node = { type: string; props: AnyProps }
+const SCALAR = new Set(['string', 'number', 'boolean'])
+
+/**
+ * Reconstruye el árbol desde la config: descarta tipos desconocidos y deja solo los campos
+ * declarados de cada componente (+ id). Valores no-slot deben ser escalares; los slots se
+ * sanean recursivamente. Así un JSON importado no puede inyectar dangerouslySetInnerHTML,
+ * handlers on*, ref, etc.
+ */
+export function sanitizeData<T extends { content?: unknown; root?: unknown }>(data: T, config: Config): T {
+  const nodes = (v: unknown): Node[] => (Array.isArray(v) ? v.map(node).filter((n): n is Node => n !== null) : [])
+  const node = (v: unknown): Node | null => {
+    if (!v || typeof v !== 'object') return null
+    const { type, props } = v as { type?: unknown; props?: unknown }
+    if (typeof type !== 'string' || !Object.hasOwn(config.components, type)) return null
+    const fields = (config.components[type]!.fields ?? {}) as Record<string, { type: string }>
+    const src = props && typeof props === 'object' ? (props as AnyProps) : {}
+    const out: AnyProps = { id: typeof src.id === 'string' ? src.id : `${type}-${Math.random().toString(36).slice(2, 10)}` }
+    for (const [k, f] of Object.entries(fields)) {
+      if (!Object.hasOwn(src, k)) continue
+      const val = src[k]
+      if (f.type === 'slot') out[k] = nodes(val)
+      else if (val === null || SCALAR.has(typeof val)) out[k] = val
+    }
+    return { type, props: out }
+  }
+  const root = (data.root && typeof data.root === 'object' ? data.root : {}) as { props?: AnyProps }
+  const title = root.props?.title
+  return { ...data, root: { props: typeof title === 'string' ? { title } : {} }, content: nodes(data.content) } as T
+}
