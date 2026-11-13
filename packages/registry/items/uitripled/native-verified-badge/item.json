@@ -25,13 +25,43 @@
       "label": "Contenido"
     },
     "showLabel": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Mostrar etiqueta",
+      "default": true
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Verificado"
     },
     "tooltip": {
-      "type": "text"
+      "type": "text",
+      "label": "Tooltip",
+      "default": "Cuenta verificada"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "blue",
+        "gold",
+        "green",
+        "black"
+      ],
+      "default": "blue"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "xxl"
+      ],
+      "default": "lg"
     }
   },
   "defaultProps": {},

@@ -63,23 +63,35 @@
   "props": {
     "align": {
       "type": "select",
+      "label": "Alineación",
       "options": [
         "start",
         "end"
-      ]
+      ],
+      "default": "start"
     },
     "variant": {
       "type": "select",
+      "label": "Variante",
       "options": [
         "default",
         "muted"
-      ]
+      ],
+      "default": "default"
     },
     "grouped": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Agrupado",
+      "default": false
+    },
+    "children": {
+      "type": "slot",
+      "label": "Mensaje"
     }
   },
-  "defaultProps": {},
+  "defaultProps": {
+    "children": "¡Hola! ¿Nos vemos mañana a las 10 para revisar el diseño?"
+  },
   "preview": {
     "height": 560,
     "layout": "padded",

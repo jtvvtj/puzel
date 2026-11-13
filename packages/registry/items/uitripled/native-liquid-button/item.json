@@ -26,38 +26,58 @@
   ],
   "props": {
     "children": {
-      "type": "slot",
-      "label": "Contenido"
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Subir archivo"
     },
     "progress": {
-      "type": "number"
+      "type": "number",
+      "label": "Progreso (%)",
+      "default": 45,
+      "min": 0,
+      "max": 100,
+      "step": 1
     },
     "loading": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Cargando",
+      "default": false
     },
     "liquidVariant": {
       "type": "select",
+      "label": "Estilo del líquido",
       "options": [
         "default",
         "gradient",
         "glow",
         "wave"
-      ]
+      ],
+      "default": "wave"
     },
     "liquidColor": {
-      "type": "color"
+      "type": "color",
+      "label": "Color del líquido",
+      "default": "#6366f1"
     },
     "showPercentage": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Mostrar porcentaje",
+      "default": true
     },
     "autoSimulate": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Simular progreso al hacer clic",
+      "default": true
     },
     "success": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Éxito",
+      "default": false
     },
     "error": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Error",
+      "default": false
     }
   },
   "defaultProps": {},

@@ -1,0 +1,64 @@
+{
+  "name": "vstack",
+  "title": "VStack",
+  "description": "Columna con espaciado consistente (space xs–4xl).",
+  "library": "gluestack",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "VStack",
+  "files": [
+    "vstack.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "space": {
+      "type": "select",
+      "label": "Espacio",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "2xl"
+      ],
+      "default": "md"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/vstack",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -21,7 +21,18 @@
     "radix-ui"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "defaultChecked": {
+      "type": "boolean",
+      "label": "Marcado",
+      "default": true
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

@@ -32,6 +32,18 @@
       "min": 0,
       "max": 100,
       "step": 1
+    },
+    "min": {
+      "type": "number",
+      "label": "Mínimo",
+      "default": 0,
+      "step": 1
+    },
+    "max": {
+      "type": "number",
+      "label": "Máximo",
+      "default": 100,
+      "step": 1
     }
   },
   "defaultProps": {},

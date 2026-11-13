@@ -24,24 +24,34 @@
   ],
   "props": {
     "buttonText": {
-      "type": "text"
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Eliminar"
     },
     "confirmText": {
-      "type": "text"
+      "type": "text",
+      "label": "Texto de confirmación",
+      "default": "Confirmar"
     },
     "size": {
       "type": "select",
+      "label": "Tamaño",
       "options": [
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     },
     "showIcon": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Mostrar icono",
+      "default": true
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
     }
   },
   "defaultProps": {},

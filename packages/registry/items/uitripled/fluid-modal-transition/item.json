@@ -26,7 +26,9 @@
       "label": "Contenido"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "label": "Título",
+      "default": "Detalles del proyecto"
     }
   },
   "defaultProps": {},

@@ -18,7 +18,12 @@
   "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

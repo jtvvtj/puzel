@@ -19,7 +19,37 @@
   "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "placeholder": {
+      "type": "text",
+      "label": "Placeholder",
+      "default": "tu@correo.com"
+    },
+    "type": {
+      "type": "select",
+      "label": "Tipo",
+      "options": [
+        "text",
+        "email",
+        "password",
+        "number",
+        "search",
+        "tel",
+        "url"
+      ],
+      "default": "email"
+    },
+    "defaultValue": {
+      "type": "text",
+      "label": "Valor inicial",
+      "default": ""
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

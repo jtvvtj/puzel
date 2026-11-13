@@ -21,7 +21,20 @@
     "radix-ui"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "ratio": {
+      "type": "number",
+      "label": "Proporción (ancho/alto)",
+      "default": 1.7778,
+      "min": 0.25,
+      "max": 4,
+      "step": 0.0001
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,
@@ -35,6 +48,6 @@
     "licenseKind": "permissive",
     "author": "shadcn"
   },
-  "status": "untested",
+  "status": "ok",
   "addedAt": "2026-11-13"
 }

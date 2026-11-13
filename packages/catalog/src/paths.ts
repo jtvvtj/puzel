@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url'
-import { mkdirSync, readFileSync, writeFileSync, existsSync, renameSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync, existsSync, renameSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 export const PKG_DIR = fileURLToPath(new URL('..', import.meta.url))
@@ -12,6 +12,9 @@ export const P = {
   discovered: join(CACHE_DIR, 'discovered.json'),
   enriched: join(CACHE_DIR, 'enriched.json'),
   scorecard: join(CACHE_DIR, 'scorecard.json'),
+  /** Todas las entradas calculadas por `score` (T0 incluidos); `build` las fusiona con los YAML T1+. */
+  scored: join(CACHE_DIR, 'scored.json'),
+  raw: join(CACHE_DIR, 'raw'),
   top: join(DATA_DIR, 'top.yml'),
   index: join(DATA_DIR, 'index.json'),
   sqlite: join(DATA_DIR, 'index.sqlite'),
@@ -39,7 +42,7 @@ export function writeText(path: string, text: string): void {
 }
 
 /** Parseo mínimo de flags: --limit 200 --top --force posicional... */
-const BOOLEAN_FLAGS = new Set(['top', 'force', 'dry-run', 'no-scorecard', 'all', 'host', 'keep', 'json'])
+const BOOLEAN_FLAGS = new Set(['top', 'force', 'dry-run', 'no-scorecard', 'all', 'host', 'keep', 'json', 'merge', 'check', 'scanners-docker', 'no-docker'])
 
 export function parseArgs(argv = process.argv.slice(2)): { flags: Record<string, string | true>; positional: string[] } {
   const flags: Record<string, string | true> = {}
@@ -58,3 +61,36 @@ export function parseArgs(argv = process.argv.slice(2)): { flags: Record<string,
 }
 
 export const log = (...a: unknown[]) => console.log(...a)
+
+/** Tamaño total (bytes) de un directorio, recursivo. */
+export function dirSize(dir: string): number {
+  if (!existsSync(dir)) return 0
+  let total = 0
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name)
+    const st = statSync(p)
+    total += st.isDirectory() ? dirSize(p) : st.size
+  }
+  return total
+}
+
+/** Límite de la caché de la API (disco del host casi lleno: mantenerla chica). */
+export const CACHE_BUDGET_BYTES = 200 * 1024 * 1024
+
+/**
+ * Mantiene .cache bajo el presupuesto: primero borra descargas crudas (re-descargables),
+ * luego archivos temporales huérfanos. Nunca borra discovered/enriched/scorecard (son la caché útil).
+ */
+export function enforceCacheBudget(logFn: (m: string) => void = log, budget = CACHE_BUDGET_BYTES): number {
+  if (!existsSync(CACHE_DIR)) return 0
+  for (const f of readdirSync(CACHE_DIR)) if (f.endsWith('.tmp') || f.endsWith('.full.json')) rmSync(join(CACHE_DIR, f), { force: true })
+  let size = dirSize(CACHE_DIR)
+  if (size > budget * 0.5) {
+    rmSync(P.raw, { recursive: true, force: true })
+    size = dirSize(CACHE_DIR)
+  }
+  const mb = (size / 1024 / 1024).toFixed(1)
+  if (size > budget) logFn(`  ⚠ .cache ocupa ${mb} MB (> ${budget / 1024 / 1024} MB): revisa qué creció`)
+  else logFn(`  · .cache: ${mb} MB`)
+  return size
+}

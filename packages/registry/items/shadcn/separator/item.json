@@ -19,7 +19,22 @@
     "radix-ui"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "orientation": {
+      "type": "select",
+      "label": "Orientación",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    "decorative": {
+      "type": "boolean",
+      "label": "Decorativo",
+      "default": true
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

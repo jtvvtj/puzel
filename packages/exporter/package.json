@@ -4,7 +4,11 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./primitives": "./src/primitives.ts",
+    "./registry-node": "./src/registry-node.ts",
+    "./jsx": "./src/jsx.ts",
+    "./types": "./src/types.ts"
   },
   "scripts": {
     "test": "vitest run --passWithNoTests",

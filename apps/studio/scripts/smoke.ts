@@ -11,7 +11,7 @@
  */
 import { chromium, type Browser } from '@playwright/test'
 import { spawn, type ChildProcess } from 'node:child_process'
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, rmSync, statfsSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -24,6 +24,23 @@ const all = (k: string) => argv.flatMap((a, i) => (a === k && argv[i + 1] ? [arg
 const one = (k: string) => all(k)[0]
 const write = !argv.includes('--no-write')
 const concurrency = Number(one('--concurrency') ?? 3)
+
+// Guardia de disco: en WSL el disco virtual vive en C: y crece con cada escritura.
+// Si C: (o / fuera de WSL) tiene menos de TGH_MIN_FREE_GB libres, no corremos.
+const MIN_FREE_GB = Number(process.env.TGH_MIN_FREE_GB ?? 6)
+for (const mount of ['/mnt/c', '/']) {
+  try {
+    const s = statfsSync(mount)
+    const freeGb = (s.bavail * s.bsize) / 1024 ** 3
+    if (freeGb < MIN_FREE_GB) {
+      console.error(`✖ Disco casi lleno en ${mount}: ${freeGb.toFixed(1)} GB libres (< ${MIN_FREE_GB} GB). Smoke cancelado.`)
+      process.exit(2)
+    }
+    break
+  } catch {
+    // ese punto de montaje no existe: probar el siguiente
+  }
+}
 
 type Entry = { id: string; dir: string; status: string; library: string; preview: { height: number } }
 const manifest = JSON.parse(readFileSync(join(reg, 'dist', 'manifest.json'), 'utf8')) as { items: Entry[] }

@@ -27,10 +27,14 @@
       "label": "Contenido"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "label": "Título",
+      "default": "Tarjeta inteligente"
     },
     "description": {
-      "type": "text"
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Pasa el cursor para descubrir el efecto de luz que sigue al puntero."
     }
   },
   "defaultProps": {},

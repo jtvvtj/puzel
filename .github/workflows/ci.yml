@@ -1,0 +1,114 @@
+# CI de tgh: valida el registry, typecheck, tests y build en cada push/PR.
+# El smoke test (Playwright monta cada componente) es opcional y solo corre a mano (workflow_dispatch),
+# porque tarda y consume minutos de Actions del repo privado.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      smoke:
+        description: 'Correr también el smoke test de Playwright'
+        type: boolean
+        default: false
+      smoke_args:
+        description: 'Argumentos para el smoke (ej. "--lib magicui" o "--only untested")'
+        type: string
+        default: '--only untested'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Turborepo y Next/Vite sin telemetría en CI
+  TURBO_TELEMETRY_DISABLED: 1
+  DO_NOT_TRACK: 1
+  # cache local de Turborepo (se persiste con actions/cache)
+  TURBO_CACHE_DIR: .turbo/cache
+
+jobs:
+  check:
+    name: Validar, typecheck, test y build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # La versión de pnpm sale de "packageManager" en package.json
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Cache de Turborepo
+        uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ runner.os }}-${{ github.sha }}
+          restore-keys: turbo-${{ runner.os }}-
+
+      - name: Validar registry (schema, archivos, imports, licencias)
+        run: pnpm --filter @tgh/registry validate
+
+      - name: THIRD_PARTY_NOTICES al día
+        run: pnpm --filter @tgh/registry notices -- --check
+
+      - name: Generar manifest
+        run: pnpm --filter @tgh/registry build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Tests
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+  smoke:
+    name: Smoke test (Playwright)
+    needs: check
+    if: github.event_name == 'workflow_dispatch' && inputs.smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Instalar Chromium de Playwright
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Generar manifest
+        run: pnpm --filter @tgh/registry build
+
+      - name: Smoke
+        env:
+          # vía env (no interpolado en el script) para evitar inyección de comandos
+          SMOKE_ARGS: ${{ inputs.smoke_args }}
+        # sin comillas a propósito: los argumentos se separan por espacios
+        run: pnpm --filter @tgh/studio smoke -- --no-write $SMOKE_ARGS
+
+      - name: Subir reporte
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-report
+          path: apps/studio/smoke-report.json
+          if-no-files-found: ignore
+          retention-days: 7

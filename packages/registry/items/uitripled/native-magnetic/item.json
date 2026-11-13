@@ -24,31 +24,48 @@
   "registryDependencies": [],
   "props": {
     "children": {
-      "type": "slot",
-      "label": "Contenido"
+      "type": "text",
+      "label": "Contenido",
+      "default": "Pasa el cursor"
     },
     "strength": {
-      "type": "number"
+      "type": "number",
+      "label": "Fuerza",
+      "default": 0.3,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
     },
     "stiffness": {
-      "type": "number"
+      "type": "number",
+      "label": "Rigidez",
+      "default": 300,
+      "min": 10,
+      "max": 800,
+      "step": 10
     },
     "damping": {
-      "type": "number"
+      "type": "number",
+      "label": "Amortiguación",
+      "default": 30,
+      "min": 1,
+      "max": 80,
+      "step": 1
     },
     "scaleOnHover": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Escalar al pasar",
+      "default": true
     },
     "as": {
       "type": "select",
+      "label": "Elemento",
       "options": [
         "div",
         "button",
         "a"
-      ]
-    },
-    "href": {
-      "type": "text"
+      ],
+      "default": "button"
     }
   },
   "defaultProps": {},

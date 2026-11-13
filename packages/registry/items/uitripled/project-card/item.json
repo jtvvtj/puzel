@@ -27,19 +27,19 @@
   ],
   "props": {
     "title": {
-      "type": "text"
+      "type": "text",
+      "label": "Título",
+      "default": "Panel de analítica"
     },
     "description": {
-      "type": "text"
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Dashboard en tiempo real con gráficos interactivos, filtros y exportación a CSV."
     },
     "image": {
-      "type": "text"
-    },
-    "demo": {
-      "type": "text"
-    },
-    "github": {
-      "type": "text"
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
     }
   },
   "defaultProps": {},

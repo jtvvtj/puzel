@@ -288,6 +288,7 @@ class Converter {
     jel.children = this.convertChildren(el.children, childCtx)
 
     if (tag === 'select') this.applySelectedOptions(jel)
+    if (tag === 'table' && !childCtx.svg) jel.children = wrapLooseTableRows(jel.children)
     return jel
   }
 
@@ -488,7 +489,35 @@ class Converter {
   }
 }
 
-type AttrKindLike = 'string' | 'number' | 'boolean' | 'booleanish' | readonly string[]
+/**
+ * `<tr>` directamente dentro de `<table>`: el navegador inserta `<tbody>` al parsear HTML,
+ * pero React (DOM nesting) avisa y en SSR provoca errores de hidratación. Se agrupan
+ * los `<tr>` consecutivos (y comentarios/espacios entre ellos) en un `<tbody>` explícito.
+ */
+function wrapLooseTableRows(children: JNode[]): JNode[] {
+  if (!children.some((c) => c.type === 'element' && c.tag === 'tr')) return children
+  const out: JNode[] = []
+  let body: JElement | null = null
+  for (const c of children) {
+    const isRow = c.type === 'element' && c.tag === 'tr'
+    const transparent = c.type === 'comment' || (c.type === 'text' && c.value.trim() === '')
+    if (isRow) {
+      if (!body) {
+        body = { type: 'element', tag: 'tbody', attrs: [], spread: [], children: [], svg: false }
+        out.push(body)
+      }
+      body.children.push(c)
+    } else if (transparent && body) {
+      body.children.push(c)
+    } else {
+      body = null
+      out.push(c)
+    }
+  }
+  return out
+}
+
+type AttrKindLike ='string' | 'number' | 'boolean' | 'booleanish' | readonly string[]
 
 interface Ctx {
   svg: boolean

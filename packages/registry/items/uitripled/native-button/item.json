@@ -23,14 +23,41 @@
   ],
   "props": {
     "children": {
-      "type": "slot",
-      "label": "Contenido"
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Empezar ahora"
     },
     "loading": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Cargando",
+      "default": false
     },
     "glow": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Brillo",
+      "default": true
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "secondary",
+        "outline",
+        "ghost",
+        "destructive"
+      ],
+      "default": "default"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "default",
+        "lg"
+      ],
+      "default": "lg"
     }
   },
   "defaultProps": {},

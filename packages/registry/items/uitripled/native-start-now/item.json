@@ -25,35 +25,49 @@
   ],
   "props": {
     "label": {
-      "type": "text"
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Empezar ahora"
     },
     "loadingLabel": {
-      "type": "text"
+      "type": "text",
+      "label": "Etiqueta cargando",
+      "default": "Iniciando…"
     },
     "successLabel": {
-      "type": "text"
+      "type": "text",
+      "label": "Etiqueta éxito",
+      "default": "¡Vamos!"
     },
     "size": {
       "type": "select",
+      "label": "Tamaño",
       "options": [
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     },
     "showRocket": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Mostrar cohete",
+      "default": true
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
     },
     "variant": {
       "type": "select",
+      "label": "Variante",
       "options": [
         "gradient",
         "solid",
         "outline"
-      ]
+      ],
+      "default": "gradient"
     }
   },
   "defaultProps": {},

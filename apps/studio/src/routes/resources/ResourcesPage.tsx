@@ -19,13 +19,13 @@ import {
   Type,
   X,
 } from 'lucide-react'
-import { items } from '@/lib/registry'
+import { items, manifest } from '@/lib/registry'
 import { cn } from '@/lib/cn'
 import {
   CATEGORIES,
   LICENSE_KIND_INFO,
   PRICING_LABEL,
-  RESOURCES,
+  RESOURCES as CURATED,
   type LicenseKind,
   type Resource,
   type ResourceCategoryId,
@@ -90,6 +90,34 @@ const CATEGORY_CALLOUT: Partial<Record<ResourceCategoryId, ReactNode>> = {
   ),
 }
 
+/**
+ * Garantiza que TODAS las librerías del libro aparezcan: si una librería de packages/registry
+ * no tiene ficha curada en data.ts, se genera una a partir de su library.json.
+ */
+const KIND_FROM_REGISTRY: Record<string, LicenseKind> = { permissive: 'libre', attribution: 'atribucion', restricted: 'restringida' }
+const curatedLibraries = new Set(CURATED.flatMap((r) => (r.library ? [r.library] : [])))
+const RESOURCES: Resource[] = [
+  ...CURATED,
+  ...manifest.libraries
+    .filter((l) => !curatedLibraries.has(l.library))
+    .map(
+      (l): Resource => ({
+        id: `lib-${l.library}`,
+        name: l.title,
+        url: l.url,
+        category: 'componentes',
+        description: l.notes ?? `Librería incluida en el libro (${l.license}).`,
+        license: l.license,
+        licenseKind: KIND_FROM_REGISTRY[l.licenseKind] ?? 'varia',
+        licenseUrl: l.repo,
+        pricing: 'gratis',
+        tags: ['libro'],
+        links: l.repo && l.repo !== l.url ? [{ label: 'Repo', url: l.repo }] : undefined,
+        library: l.library,
+      }),
+    ),
+]
+
 const normalize = (s: string) =>
   s
     .normalize('NFD')
@@ -120,6 +148,7 @@ export function ResourcesPage() {
   const [licenses, setLicenses] = useState<Set<LicenseKind>>(new Set())
   const [onlyAssignment, setOnlyAssignment] = useState(false)
   const [onlyFree, setOnlyFree] = useState(false)
+  const [onlyInBook, setOnlyInBook] = useState(false)
   const searchRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -141,13 +170,14 @@ export function ResourcesPage() {
       if (licenses.size && !licenses.has(r.licenseKind)) return false
       if (onlyAssignment && !r.fromAssignment) return false
       if (onlyFree && r.pricing === 'pago') return false
+      if (onlyInBook && !(r.library && bookCountByLibrary.has(r.library))) return false
       if (tokens.length) {
         const h = haystack.get(r.id) ?? ''
         if (!tokens.every((t) => h.includes(t))) return false
       }
       return true
     })
-  }, [query, licenses, onlyAssignment, onlyFree])
+  }, [query, licenses, onlyAssignment, onlyFree, onlyInBook])
 
   const filtered = useMemo(() => (category ? baseFiltered.filter((r) => r.category === category) : baseFiltered), [baseFiltered, category])
 
@@ -159,13 +189,14 @@ export function ResourcesPage() {
 
   const sections = CATEGORIES.map((c) => ({ ...c, items: filtered.filter((r) => r.category === c.id) })).filter((s) => s.items.length > 0)
 
-  const activeFilters = (query ? 1 : 0) + (category ? 1 : 0) + licenses.size + (onlyAssignment ? 1 : 0) + (onlyFree ? 1 : 0)
+  const activeFilters = (query ? 1 : 0) + (category ? 1 : 0) + licenses.size + (onlyAssignment ? 1 : 0) + (onlyFree ? 1 : 0) + (onlyInBook ? 1 : 0)
   const clearAll = () => {
     setQuery('')
     setCategory(null)
     setLicenses(new Set())
     setOnlyAssignment(false)
     setOnlyFree(false)
+    setOnlyInBook(false)
   }
   const toggleLicense = (k: LicenseKind) =>
     setLicenses((prev) => {
@@ -239,6 +270,9 @@ export function ResourcesPage() {
               <Toggle active={onlyFree} onClick={() => setOnlyFree((v) => !v)}>
                 Sin pago
               </Toggle>
+              <Toggle active={onlyInBook} onClick={() => setOnlyInBook((v) => !v)} icon={BookOpen}>
+                En el libro
+              </Toggle>
             </div>
           </div>
           <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="group" aria-label="Filtros rápidos y licencia">
@@ -247,6 +281,9 @@ export function ResourcesPage() {
             </MiniToggle>
             <MiniToggle active={onlyFree} onClick={() => setOnlyFree((v) => !v)}>
               Sin pago
+            </MiniToggle>
+            <MiniToggle active={onlyInBook} onClick={() => setOnlyInBook((v) => !v)}>
+              <BookOpen className="size-3.5" /> En el libro
             </MiniToggle>
             <span className="mx-0.5 w-px shrink-0 self-stretch bg-border md:hidden" aria-hidden />
             <span className="mr-1 hidden shrink-0 items-center text-xs text-muted-foreground sm:flex">

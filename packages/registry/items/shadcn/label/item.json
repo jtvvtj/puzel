@@ -20,7 +20,13 @@
     "radix-ui"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Correo electrónico"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

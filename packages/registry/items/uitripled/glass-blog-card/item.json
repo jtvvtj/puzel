@@ -28,25 +28,29 @@
   ],
   "props": {
     "title": {
-      "type": "text"
+      "type": "text",
+      "label": "Título",
+      "default": "El futuro del diseño de interfaces"
     },
     "excerpt": {
-      "type": "text"
+      "type": "textarea",
+      "label": "Extracto",
+      "default": "Exploramos las tendencias en glassmorfismo, elementos 3D y microinteracciones que definirán la próxima década."
     },
     "image": {
-      "type": "text"
-    },
-    "name": {
-      "type": "text"
-    },
-    "avatar": {
-      "type": "text"
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80"
     },
     "date": {
-      "type": "text"
+      "type": "text",
+      "label": "Fecha",
+      "default": "2 dic 2025"
     },
     "readTime": {
-      "type": "text"
+      "type": "text",
+      "label": "Tiempo de lectura",
+      "default": "5 min de lectura"
     }
   },
   "defaultProps": {},

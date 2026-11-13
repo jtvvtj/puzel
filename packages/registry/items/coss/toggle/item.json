@@ -48,6 +48,16 @@
         "lg"
       ],
       "default": "default"
+    },
+    "defaultPressed": {
+      "type": "boolean",
+      "label": "Presionado",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
     }
   },
   "defaultProps": {

@@ -30,9 +30,6 @@
     },
     "defaultExpanded": {
       "type": "boolean"
-    },
-    "expanded": {
-      "type": "boolean"
     }
   },
   "defaultProps": {},

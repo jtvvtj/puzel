@@ -44,6 +44,35 @@
       "type": "boolean",
       "label": "Deshabilitado",
       "default": false
+    },
+    "type": {
+      "type": "select",
+      "label": "Tipo",
+      "options": [
+        "text",
+        "email",
+        "password",
+        "search",
+        "number",
+        "url",
+        "tel"
+      ],
+      "default": "email"
+    },
+    "defaultValue": {
+      "type": "text",
+      "label": "Valor inicial",
+      "default": ""
+    },
+    "aria-invalid": {
+      "type": "boolean",
+      "label": "Inválido",
+      "default": false
+    },
+    "readOnly": {
+      "type": "boolean",
+      "label": "Solo lectura",
+      "default": false
     }
   },
   "defaultProps": {},

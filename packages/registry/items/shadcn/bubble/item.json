@@ -22,7 +22,12 @@
     "radix-ui"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 380,
@@ -36,7 +41,7 @@
     "licenseKind": "permissive",
     "author": "shadcn"
   },
-  "status": "untested",
+  "status": "ok",
   "addedAt": "2026-11-13",
   "demo": "demo.tsx"
 }

@@ -22,8 +22,15 @@
   "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [],
-  "props": {},
-  "defaultProps": {},
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {
+    "children": "Contenido del marco"
+  },
   "preview": {
     "height": 400,
     "layout": "centered",
