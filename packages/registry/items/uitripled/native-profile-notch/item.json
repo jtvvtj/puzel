@@ -1,0 +1,70 @@
+{
+  "name": "native-profile-notch",
+  "title": "Native Profile Notch",
+  "description": "A dynamic expanding notch component for displaying user profiles with smooth spring animations.",
+  "library": "uitripled",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeProfileNotch",
+  "files": [
+    "native-profile-notch.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "imageSrc": {
+      "type": "text"
+    },
+    "name": {
+      "type": "text"
+    },
+    "username": {
+      "type": "text"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "overlay"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

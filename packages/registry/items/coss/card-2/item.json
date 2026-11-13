@@ -29,7 +29,23 @@
     "coss/form",
     "coss/input"
   ],
-  "props": {},
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Inicia sesión en tu cuenta"
+    },
+    "signUpLabel": {
+      "type": "text",
+      "label": "Enlace de registro",
+      "default": "Regístrate"
+    },
+    "buttonLabel": {
+      "type": "text",
+      "label": "Botón",
+      "default": "Entrar"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 400,

@@ -1,0 +1,38 @@
+{
+  "name": "empty",
+  "title": "8-bit Empty",
+  "description": "Displays an 8-bit empty component.",
+  "library": "8bitcn",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Empty",
+  "files": [
+    "empty.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/empty",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

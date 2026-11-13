@@ -1,0 +1,58 @@
+{
+  "name": "ask-docs-footer",
+  "title": "Ask Docs Footer",
+  "description": "A docs question box that streams a cited answer, over link columns.",
+  "library": "spectrumui",
+  "categories": [
+    "footer"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AskDocsFooter",
+  "files": [
+    "ask-docs-footer.tsx",
+    "footer-kit.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/input"
+  ],
+  "props": {
+    "brand": {
+      "type": "text"
+    },
+    "headline": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "answer": {
+      "type": "text"
+    },
+    "chunk": {
+      "type": "number"
+    },
+    "copyright": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

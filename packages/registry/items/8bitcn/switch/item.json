@@ -1,0 +1,38 @@
+{
+  "name": "switch",
+  "title": "8-bit Switch",
+  "description": "A simple 8-bit switch component",
+  "library": "8bitcn",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Switch",
+  "files": [
+    "switch.tsx"
+  ],
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/switch",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

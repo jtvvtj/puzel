@@ -1,0 +1,74 @@
+{
+  "name": "native-start-now",
+  "title": "Native Start Now",
+  "description": "Animated button with sparkle effects, loading states, and smooth transitions for starting actions.",
+  "library": "uitripled",
+  "categories": [
+    "button",
+    "loader"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeStartNow",
+  "files": [
+    "native-start-now.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "uitripled/native-button"
+  ],
+  "props": {
+    "label": {
+      "type": "text"
+    },
+    "loadingLabel": {
+      "type": "text"
+    },
+    "successLabel": {
+      "type": "text"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "showRocket": {
+      "type": "boolean"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "gradient",
+        "solid",
+        "outline"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

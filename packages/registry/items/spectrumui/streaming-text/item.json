@@ -1,0 +1,46 @@
+{
+  "name": "streaming-text",
+  "title": "Streaming Text",
+  "description": "A streamed answer with inline citations, sources, and follow-ups.",
+  "library": "spectrumui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StreamingText",
+  "files": [
+    "streaming-text.tsx",
+    "types.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text"
+    },
+    "streaming": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

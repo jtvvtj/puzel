@@ -22,34 +22,80 @@
   "registryDependencies": [],
   "props": {
     "size": {
-      "type": "number"
+      "type": "number",
+      "label": "Tamaño de partícula",
+      "default": 1.2,
+      "min": 0.2,
+      "max": 5,
+      "step": 0.1
     },
     "density": {
-      "type": "number"
+      "type": "number",
+      "label": "Densidad",
+      "default": 800,
+      "min": 50,
+      "max": 3000,
+      "step": 50
     },
     "speed": {
-      "type": "number"
+      "type": "number",
+      "label": "Velocidad",
+      "default": 1.5,
+      "min": 0,
+      "max": 10,
+      "step": 0.1
     },
     "opacity": {
-      "type": "number"
+      "type": "number",
+      "label": "Opacidad",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
     },
     "direction": {
-      "type": "text"
+      "type": "select",
+      "label": "Dirección",
+      "default": "none",
+      "options": [
+        "none",
+        "top",
+        "bottom",
+        "left",
+        "right",
+        "top-left",
+        "top-right",
+        "bottom-left",
+        "bottom-right"
+      ]
     },
     "opacitySpeed": {
-      "type": "number"
+      "type": "number",
+      "label": "Velocidad de parpadeo",
+      "default": 3,
+      "min": 0,
+      "max": 10,
+      "step": 0.5
     },
     "color": {
-      "type": "color"
+      "type": "color",
+      "label": "Color",
+      "default": "#ffffff"
     },
     "mousemove": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Reaccionar al ratón",
+      "default": false
     },
     "hover": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Interacción al pasar",
+      "default": false
     },
     "background": {
-      "type": "color"
+      "type": "color",
+      "label": "Fondo",
+      "default": "#000000"
     }
   },
   "defaultProps": {},

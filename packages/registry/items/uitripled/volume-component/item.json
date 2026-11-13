@@ -1,0 +1,38 @@
+{
+  "name": "volume-component",
+  "title": "Volume Component",
+  "description": "A smooth, draggable volume slider component with framer-motion animations and shadcn styling.",
+  "library": "uitripled",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VolumeComponent",
+  "files": [
+    "volume-component.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

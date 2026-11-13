@@ -1,0 +1,40 @@
+{
+  "name": "scroll-area-colored-surface",
+  "title": "Scroll area: On a colored surface",
+  "description": "The On a colored surface example from the Scroll area docs.",
+  "library": "hextaui",
+  "categories": [
+    "scroll"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollAreaColoredSurface",
+  "files": [
+    "scroll-area-colored-surface.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/scroll-area"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/scroll-area",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

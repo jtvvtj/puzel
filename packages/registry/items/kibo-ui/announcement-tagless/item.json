@@ -1,0 +1,43 @@
+{
+  "name": "announcement-tagless",
+  "title": "Announcement · Tagless",
+  "description": "Variante «Tagless» de Announcement (Kibo UI).",
+  "library": "kibo-ui",
+  "categories": [
+    "badge"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Example",
+  "files": [
+    "announcement-tagless.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "kibo-ui/announcement"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/announcement",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

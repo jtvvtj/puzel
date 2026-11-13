@@ -21,7 +21,13 @@
     "motion"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "GitHub"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 480,

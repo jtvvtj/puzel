@@ -1,0 +1,42 @@
+{
+  "name": "line-chart",
+  "title": "Line Chart",
+  "description": "Multi-series lines with solid, dashed, bump, step, gradient, and glow strokes.",
+  "library": "spectrumui",
+  "categories": [
+    "background",
+    "chart",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LineChart",
+  "files": [
+    "line-chart.tsx",
+    "chart-kit.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "recharts"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

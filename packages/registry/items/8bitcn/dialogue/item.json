@@ -1,0 +1,59 @@
+{
+  "name": "dialogue",
+  "title": "8-bit Dialogue",
+  "description": "A simple 8-bit dialogue component",
+  "library": "8bitcn",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "gaming"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dialogue",
+  "files": [
+    "dialogue.tsx",
+    "alert.tsx",
+    "avatar.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "avatarSrc": {
+      "type": "text"
+    },
+    "avatarFallback": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "player": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/dialogue",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

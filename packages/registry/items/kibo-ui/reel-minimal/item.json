@@ -1,0 +1,43 @@
+{
+  "name": "reel-minimal",
+  "title": "Reel · Minimal",
+  "description": "Variante «Minimal» de Reel (Kibo UI).",
+  "library": "kibo-ui",
+  "categories": [
+    "media",
+    "feedback",
+    "layout"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Example",
+  "files": [
+    "reel-minimal.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "kibo-ui/reel"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/reel",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

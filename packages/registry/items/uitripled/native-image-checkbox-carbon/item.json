@@ -1,0 +1,62 @@
+{
+  "name": "native-image-checkbox-carbon",
+  "title": "Native Image Checkbox",
+  "description": "Image checkbox component with grayscale filter and checkmark indicator.",
+  "library": "uitripled",
+  "categories": [
+    "toggle",
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeImageCheckbox",
+  "files": [
+    "native-image-checkbox-carbon.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "src": {
+      "type": "text"
+    },
+    "alt": {
+      "type": "text"
+    },
+    "selected": {
+      "type": "boolean"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ]
+    },
+    "imageClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

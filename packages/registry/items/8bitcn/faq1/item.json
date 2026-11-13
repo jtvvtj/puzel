@@ -1,0 +1,48 @@
+{
+  "name": "faq1",
+  "title": "8-bit FAQ1",
+  "description": "Simple accordion FAQ.",
+  "library": "8bitcn",
+  "categories": [
+    "faq"
+  ],
+  "tags": [
+    "faq"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FAQ1",
+  "files": [
+    "faq1.tsx",
+    "accordion.tsx"
+  ],
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/faq1",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

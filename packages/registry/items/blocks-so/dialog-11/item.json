@@ -1,0 +1,46 @@
+{
+  "name": "dialog-11",
+  "title": "Dialog Multi-Step Wizard",
+  "description": "A dialog multi-step wizard block.",
+  "library": "blocks-so",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "dialogs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dialog11",
+  "files": [
+    "dialog-11.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/dialog",
+    "shadcn/label",
+    "shadcn/select",
+    "shadcn/separator"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

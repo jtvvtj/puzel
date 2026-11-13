@@ -1,0 +1,40 @@
+{
+  "name": "key-value-validation",
+  "title": "Key Value Validation",
+  "description": "Variante de Key Value (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "KeyValueValidationDemo",
+  "files": [
+    "key-value-validation.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/key-value"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/key-value",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

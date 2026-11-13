@@ -32,7 +32,28 @@
     "coss/input",
     "coss/select"
   ],
-  "props": {},
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Crear proyecto"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Despliega tu nuevo proyecto en un clic."
+    },
+    "buttonLabel": {
+      "type": "text",
+      "label": "Botón",
+      "default": "Desplegar"
+    },
+    "note": {
+      "type": "text",
+      "label": "Nota al pie",
+      "default": "Esto tardará unos segundos en completarse."
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 400,

@@ -1,0 +1,43 @@
+{
+  "name": "relative-time-card-variants",
+  "title": "Relative Time Card Variants",
+  "description": "Variante de Relative Time Card (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RelativeTimeCardVariantsDemo",
+  "files": [
+    "relative-time-card-variants.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "diceui/relative-time-card",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/relative-time-card",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,154 @@
+{
+  "name": "bar-chart",
+  "title": "Bar Chart",
+  "description": "Gráfico de barras vertical u horizontal, apilado o porcentual, con leyenda y tooltip.",
+  "library": "tremor",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard",
+    "recharts",
+    "gráfico"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BarChart",
+  "files": [
+    "bar-chart.tsx",
+    "tremor-utils.ts"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "lucide-react",
+    "recharts"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "showLegend": {
+      "type": "boolean",
+      "label": "Leyenda",
+      "default": true
+    },
+    "showXAxis": {
+      "type": "boolean",
+      "label": "Eje X",
+      "default": true
+    },
+    "showYAxis": {
+      "type": "boolean",
+      "label": "Eje Y",
+      "default": true
+    },
+    "showGridLines": {
+      "type": "boolean",
+      "label": "Líneas de cuadrícula",
+      "default": true
+    },
+    "showTooltip": {
+      "type": "boolean",
+      "label": "Tooltip",
+      "default": true
+    },
+    "yAxisWidth": {
+      "type": "number",
+      "label": "Ancho eje Y",
+      "default": 56,
+      "min": 20,
+      "max": 120
+    },
+    "type": {
+      "type": "select",
+      "label": "Tipo",
+      "options": [
+        "default",
+        "stacked",
+        "percent"
+      ],
+      "default": "default"
+    },
+    "layout": {
+      "type": "select",
+      "label": "Orientación",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    "barCategoryGap": {
+      "type": "text",
+      "label": "Separación de categorías",
+      "default": "10%"
+    }
+  },
+  "defaultProps": {
+    "data": [
+      {
+        "mes": "Ene",
+        "Ventas": 2890,
+        "Gastos": 2338
+      },
+      {
+        "mes": "Feb",
+        "Ventas": 2756,
+        "Gastos": 2103
+      },
+      {
+        "mes": "Mar",
+        "Ventas": 3322,
+        "Gastos": 2194
+      },
+      {
+        "mes": "Abr",
+        "Ventas": 3470,
+        "Gastos": 2108
+      },
+      {
+        "mes": "May",
+        "Ventas": 3475,
+        "Gastos": 1812
+      },
+      {
+        "mes": "Jun",
+        "Ventas": 3129,
+        "Gastos": 1726
+      },
+      {
+        "mes": "Jul",
+        "Ventas": 3490,
+        "Gastos": 1982
+      },
+      {
+        "mes": "Ago",
+        "Ventas": 2903,
+        "Gastos": 2012
+      }
+    ],
+    "index": "mes",
+    "categories": [
+      "Ventas",
+      "Gastos"
+    ],
+    "className": "h-72 w-full"
+  },
+  "preview": {
+    "height": 360,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/visualizations/bar-chart",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

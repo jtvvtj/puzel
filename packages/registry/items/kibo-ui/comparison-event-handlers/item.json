@@ -1,0 +1,42 @@
+{
+  "name": "comparison-event-handlers",
+  "title": "Comparison · Event Handlers",
+  "description": "Variante «Event Handlers» de Comparison (Kibo UI).",
+  "library": "kibo-ui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Example",
+  "files": [
+    "comparison-event-handlers.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "kibo-ui/comparison"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/comparison",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

@@ -1,0 +1,53 @@
+{
+  "name": "credit-card",
+  "title": "Credit Card",
+  "description": "3D animated credit card with flip animation to show CVV",
+  "library": "uitripled",
+  "categories": [
+    "3d",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CreditCard",
+  "files": [
+    "credit-card.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "cardNumber": {
+      "type": "text"
+    },
+    "cardholderName": {
+      "type": "text"
+    },
+    "expiryDate": {
+      "type": "text"
+    },
+    "cvv": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

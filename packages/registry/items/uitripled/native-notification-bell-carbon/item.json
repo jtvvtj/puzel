@@ -1,0 +1,56 @@
+{
+  "name": "native-notification-bell-carbon",
+  "title": "Native Notification Bell",
+  "description": "Animated notification bell with badge and ringing effect.",
+  "library": "uitripled",
+  "categories": [
+    "badge",
+    "feedback",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeNotificationBell",
+  "files": [
+    "native-notification-bell-carbon.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "count": {
+      "type": "number"
+    },
+    "showBadge": {
+      "type": "boolean"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

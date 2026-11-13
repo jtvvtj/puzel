@@ -1,0 +1,42 @@
+{
+  "name": "choicebox-inline",
+  "title": "Choicebox · Inline",
+  "description": "Variante «Inline» de Choicebox (Kibo UI).",
+  "library": "kibo-ui",
+  "categories": [
+    "toggle",
+    "card"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Example",
+  "files": [
+    "choicebox-inline.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "kibo-ui/choicebox"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/choicebox",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

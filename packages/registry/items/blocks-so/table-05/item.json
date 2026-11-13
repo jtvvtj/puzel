@@ -1,0 +1,49 @@
+{
+  "name": "table-05",
+  "title": "Data Table",
+  "description": "A data table block.",
+  "library": "blocks-so",
+  "categories": [
+    "table"
+  ],
+  "tags": [
+    "tables"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Table05",
+  "files": [
+    "table-05.tsx"
+  ],
+  "dependencies": [
+    "@tanstack/react-table",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/checkbox",
+    "shadcn/dropdown-menu",
+    "shadcn/input",
+    "shadcn/select",
+    "shadcn/table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

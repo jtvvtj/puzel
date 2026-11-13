@@ -1,0 +1,46 @@
+{
+  "name": "dialog-07",
+  "title": "Dialog with Member List",
+  "description": "A dialog with member list block.",
+  "library": "blocks-so",
+  "categories": [
+    "dialog",
+    "list"
+  ],
+  "tags": [
+    "dialogs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dialog08",
+  "files": [
+    "dialog-07.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/alert-dialog",
+    "shadcn/button",
+    "shadcn/input",
+    "shadcn/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

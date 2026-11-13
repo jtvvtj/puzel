@@ -26,7 +26,28 @@
     "coss/alert",
     "coss/button"
   ],
-  "props": {},
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Hay una actualización pendiente"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Reinicia la aplicación para aplicar los últimos cambios."
+    },
+    "dismissLabel": {
+      "type": "text",
+      "label": "Botón secundario",
+      "default": "Ahora no"
+    },
+    "actionLabel": {
+      "type": "text",
+      "label": "Botón principal",
+      "default": "Reiniciar"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

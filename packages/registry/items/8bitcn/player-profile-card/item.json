@@ -1,0 +1,96 @@
+{
+  "name": "player-profile-card",
+  "title": "8-bit Player Profile Card",
+  "description": "A comprehensive player profile card component with stats, health/mana bars, and custom stats support.",
+  "library": "8bitcn",
+  "categories": [
+    "dashboard",
+    "media",
+    "card"
+  ],
+  "tags": [
+    "gaming"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PlayerProfileCard",
+  "files": [
+    "player-profile-card.tsx",
+    "avatar.tsx",
+    "badge.tsx",
+    "card.tsx",
+    "health-bar.tsx",
+    "mana-bar.tsx",
+    "progress.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "playerName": {
+      "type": "text"
+    },
+    "avatarSrc": {
+      "type": "text"
+    },
+    "avatarFallback": {
+      "type": "text"
+    },
+    "level": {
+      "type": "number"
+    },
+    "playerClass": {
+      "type": "text"
+    },
+    "showLevel": {
+      "type": "boolean"
+    },
+    "showHealth": {
+      "type": "boolean"
+    },
+    "showMana": {
+      "type": "boolean"
+    },
+    "showExperience": {
+      "type": "boolean"
+    },
+    "label": {
+      "type": "text"
+    },
+    "value": {
+      "type": "number"
+    },
+    "max": {
+      "type": "number"
+    },
+    "color": {
+      "type": "color"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "retro",
+        "default"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/player-profile-card",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

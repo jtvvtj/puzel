@@ -1,7 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
 
-const ButtonAnimatedGradient = () => {
+const ButtonAnimatedGradient = ({ label = 'Haz clic' }: { label?: string }) => {
   const divRef = useRef<HTMLButtonElement>(null);
   const [isFocused, setIsFocused] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -52,7 +52,7 @@ const ButtonAnimatedGradient = () => {
             background: `radial-gradient(100px circle at ${position.x}px ${position.y}px, #656fe288, #00000026)`,
           }}
         />
-        <span className='relative z-20'>Click Me</span>
+        <span className='relative z-20'>{label}</span>
       </button>
     </>
   );

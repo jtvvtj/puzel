@@ -1,0 +1,46 @@
+{
+  "name": "form-layout-04",
+  "title": "Form with Package Selection",
+  "description": "A form with package selection block.",
+  "library": "blocks-so",
+  "categories": [
+    "form",
+    "layout"
+  ],
+  "tags": [
+    "form-layout"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FormLayout04",
+  "files": [
+    "form-layout-04.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/field",
+    "shadcn/input",
+    "shadcn/radio-group",
+    "shadcn/select",
+    "shadcn/separator"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

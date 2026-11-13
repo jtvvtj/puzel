@@ -1,0 +1,44 @@
+{
+  "name": "icon-tile",
+  "title": "Square container that gives icons a consistent surface",
+  "description": "Square container that gives icons a consistent surface",
+  "library": "reui",
+  "categories": [
+    "icon",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "IconTile",
+  "files": [
+    "icon-tile.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "asChild": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reui.io/docs/components/icon-tile",
+    "repo": "https://github.com/keenthemes/reui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Keenthemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

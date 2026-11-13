@@ -1,0 +1,109 @@
+{
+  "name": "time-picker",
+  "title": "Time Picker",
+  "description": "Componente Time Picker de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TimePicker",
+  "files": [
+    "time-picker.tsx",
+    "use-ref-with-init.ts",
+    "use-value-as-ref.ts",
+    "visually-hidden-input.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/popover"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "value": {
+      "type": "text"
+    },
+    "defaultValue": {
+      "type": "text"
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "openOnFocus": {
+      "type": "boolean"
+    },
+    "inputGroupClickAction": {
+      "type": "select",
+      "options": [
+        "focus",
+        "open"
+      ]
+    },
+    "min": {
+      "type": "text"
+    },
+    "max": {
+      "type": "text"
+    },
+    "hourStep": {
+      "type": "number"
+    },
+    "minuteStep": {
+      "type": "number"
+    },
+    "secondStep": {
+      "type": "number"
+    },
+    "locale": {
+      "type": "text"
+    },
+    "name": {
+      "type": "text"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "invalid": {
+      "type": "boolean"
+    },
+    "readOnly": {
+      "type": "boolean"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "showSeconds": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/time-picker",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

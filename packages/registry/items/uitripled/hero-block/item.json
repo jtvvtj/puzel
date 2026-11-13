@@ -1,0 +1,43 @@
+{
+  "name": "hero-block",
+  "title": "Hero Block",
+  "description": "Personal portfolio hero section with animated avatar, staggered text, social links, and scroll indicator",
+  "library": "uitripled",
+  "categories": [
+    "hero",
+    "text-animation",
+    "avatar"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HeroBlock",
+  "files": [
+    "hero-block.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,38 @@
+{
+  "name": "multiple-selector-no-placeholder-when-selected",
+  "title": "Multiple Selector No Placeholder When Selected",
+  "description": "component for the Multiple Selector No Placeholder When Selected",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MultipleSelectorNoPlaceholderWhenSelected",
+  "files": [
+    "multiple-selector-no-placeholder-when-selected.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "spectrumui/multiple-selector-dependencies"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

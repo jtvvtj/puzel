@@ -1,7 +1,7 @@
 {
   "name": "simple-carousel",
   "title": "Simple Carousel",
-  "description": "Componente Simple Carousel de Fancy Components.",
+  "description": "Carrusel infinito arrastrable con inercia y frenado al pasar el cursor.",
   "library": "fancy",
   "categories": [
     "carousel"
@@ -15,6 +15,7 @@
   "files": [
     "simple-carousel.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],
@@ -23,6 +24,55 @@
     "children": {
       "type": "slot",
       "label": "Contenido"
+    },
+    "baseVelocity": {
+      "type": "number",
+      "label": "Velocidad base",
+      "default": 5,
+      "min": 0,
+      "max": 50,
+      "step": 1
+    },
+    "direction": {
+      "type": "select",
+      "label": "Dirección",
+      "options": [
+        {
+          "label": "Izquierda",
+          "value": "left"
+        },
+        {
+          "label": "Derecha",
+          "value": "right"
+        },
+        {
+          "label": "Arriba",
+          "value": "up"
+        },
+        {
+          "label": "Abajo",
+          "value": "down"
+        }
+      ],
+      "default": "left"
+    },
+    "repeat": {
+      "type": "number",
+      "label": "Repeticiones",
+      "default": 3,
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    "draggable": {
+      "type": "boolean",
+      "label": "Arrastrable",
+      "default": true
+    },
+    "slowdownOnHover": {
+      "type": "boolean",
+      "label": "Frenar al pasar el cursor",
+      "default": true
     }
   },
   "defaultProps": {},
@@ -38,6 +88,7 @@
     "licenseKind": "permissive",
     "author": "Daniel Petho"
   },
-  "status": "untested",
-  "addedAt": "2026-11-13"
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "page.goto: Timeout 45000ms exceeded."
 }

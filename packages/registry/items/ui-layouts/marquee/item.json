@@ -24,16 +24,26 @@
       "label": "Contenido"
     },
     "reverse": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Invertir sentido",
+      "default": false
     },
     "pauseOnHover": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Pausar al pasar el cursor",
+      "default": true
     },
     "vertical": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Vertical",
+      "default": false
     },
     "repeat": {
-      "type": "number"
+      "type": "number",
+      "label": "Repeticiones",
+      "default": 4,
+      "min": 1,
+      "max": 10
     }
   },
   "defaultProps": {},

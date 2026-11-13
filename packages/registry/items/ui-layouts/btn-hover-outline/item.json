@@ -19,7 +19,13 @@
     "lucide-react"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Saber más"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 380,

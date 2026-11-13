@@ -1,0 +1,46 @@
+{
+  "name": "query-builder-command-filter",
+  "title": "Query Builder Command Filter",
+  "description": "Variante de Query Builder (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "QueryBuilderCommandFilterDemo",
+  "files": [
+    "query-builder-command-filter.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "diceui/command-stack",
+    "diceui/query-builder",
+    "shadcn/button",
+    "shadcn/button-group",
+    "shadcn/popover"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/query-builder",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

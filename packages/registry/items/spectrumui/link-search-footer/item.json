@@ -1,0 +1,54 @@
+{
+  "name": "link-search-footer",
+  "title": "Link Search Footer",
+  "description": "Type-to-filter across every footer link, with arrow-key navigation.",
+  "library": "spectrumui",
+  "categories": [
+    "footer",
+    "input",
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LinkSearchFooter",
+  "files": [
+    "link-search-footer.tsx",
+    "footer-kit.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/input"
+  ],
+  "props": {
+    "brand": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "emptyLabel": {
+      "type": "text"
+    },
+    "copyright": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

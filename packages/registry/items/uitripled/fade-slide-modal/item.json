@@ -1,0 +1,41 @@
+{
+  "name": "fade-slide-modal",
+  "title": "Fade & Slide Modal",
+  "description": "Modal with fade backdrop and slide-up animation",
+  "library": "uitripled",
+  "categories": [
+    "background",
+    "dialog",
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FadeSlideModal",
+  "files": [
+    "fade-slide-modal.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

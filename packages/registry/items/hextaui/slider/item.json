@@ -1,0 +1,47 @@
+{
+  "name": "slider",
+  "title": "Slider",
+  "description": "Pick a value or a range by dragging, tapping the track or using the keys, with jumps that glide and an optional value bubble.",
+  "library": "hextaui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "forms"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Slider",
+  "files": [
+    "slider.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/slider",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

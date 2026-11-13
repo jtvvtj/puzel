@@ -1,0 +1,54 @@
+{
+  "name": "image-preview-dependencies",
+  "title": "Image Preview Dependencies",
+  "description": "component for the Image Preview Dependencies",
+  "library": "spectrumui",
+  "categories": [
+    "testimonial",
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ImagePreview",
+  "files": [
+    "image-preview-dependencies.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "src": {
+      "type": "text"
+    },
+    "alt": {
+      "type": "text"
+    },
+    "width": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

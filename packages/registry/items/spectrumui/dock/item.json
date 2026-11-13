@@ -1,0 +1,57 @@
+{
+  "name": "dock",
+  "title": "Dock",
+  "description": "A premium macOS-Style Animated Dock Menu component",
+  "library": "spectrumui",
+  "categories": [
+    "menu",
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dock",
+  "files": [
+    "dock.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "magnification": {
+      "type": "number"
+    },
+    "distance": {
+      "type": "number"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "normal",
+        "glass"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

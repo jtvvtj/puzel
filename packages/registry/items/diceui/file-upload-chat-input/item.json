@@ -1,0 +1,45 @@
+{
+  "name": "file-upload-chat-input",
+  "title": "File Upload Chat Input",
+  "description": "Variante de File Upload (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FileUploadChatInputDemo",
+  "files": [
+    "file-upload-chat-input.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "sonner"
+  ],
+  "registryDependencies": [
+    "diceui/file-upload",
+    "shadcn/button",
+    "shadcn/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/file-upload",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

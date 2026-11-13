@@ -1,0 +1,49 @@
+{
+  "name": "drawer",
+  "title": "Drawer",
+  "description": "Panel lateral deslizante (Radix Dialog) con cabecera, cuerpo y pie.",
+  "library": "tremor",
+  "categories": [
+    "dialog",
+    "navigation"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Drawer",
+  "files": [
+    "drawer.tsx",
+    "tremor-utils.ts"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "radix-ui",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "tremor/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/ui/drawer",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

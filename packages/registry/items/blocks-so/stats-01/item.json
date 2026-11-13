@@ -1,0 +1,40 @@
+{
+  "name": "stats-01",
+  "title": "Stats with Trending",
+  "description": "A stats with trending block.",
+  "library": "blocks-so",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [
+    "stats"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Stats01",
+  "files": [
+    "stats-01.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

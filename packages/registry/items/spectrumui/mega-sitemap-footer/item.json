@@ -1,0 +1,50 @@
+{
+  "name": "mega-sitemap-footer",
+  "title": "Mega Sitemap Footer",
+  "description": "A five-column sitemap with region and language selectors and mobile accordions.",
+  "library": "spectrumui",
+  "categories": [
+    "footer",
+    "faq"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MegaSitemapFooter",
+  "files": [
+    "mega-sitemap-footer.tsx",
+    "footer-kit.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "brand": {
+      "type": "text"
+    },
+    "tagline": {
+      "type": "text"
+    },
+    "copyright": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -20,7 +20,9 @@
   "registryDependencies": [],
   "props": {
     "editTag": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Permitir editar etiquetas",
+      "default": true
     }
   },
   "defaultProps": {},

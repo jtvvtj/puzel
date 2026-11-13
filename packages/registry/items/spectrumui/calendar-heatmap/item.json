@@ -1,0 +1,49 @@
+{
+  "name": "calendar-heatmap",
+  "title": "Calendar Heatmap",
+  "description": "A year of daily values as week columns — the contributions grid, with five quantised intensity steps, streak stats, and month rails.",
+  "library": "spectrumui",
+  "categories": [
+    "input",
+    "dashboard",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CalendarHeatmap",
+  "files": [
+    "calendar-heatmap.tsx",
+    "chart-engine.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "cell": {
+      "type": "number"
+    },
+    "label": {
+      "type": "text"
+    },
+    "hue": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

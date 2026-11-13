@@ -1,0 +1,42 @@
+{
+  "name": "price-chart",
+  "title": "Price Chart",
+  "description": "Ticker chrome with last price and signed delta. Use it for tokens, equities, or protocol TVL.",
+  "library": "spectrumui",
+  "categories": [
+    "pricing",
+    "text-animation",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PriceChart",
+  "files": [
+    "price-chart.tsx",
+    "chart-kit.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "recharts"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

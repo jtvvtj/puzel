@@ -4,25 +4,23 @@
  */
 import { useState } from 'react'
 import { Check, FolderPlus, Heart, Plus } from 'lucide-react'
-import { create } from 'zustand'
 import { createCollection, toggleFavorite, toggleInCollection, useCollections, useFavorites, updateCollection } from '@/lib/collections'
 import { itemsById } from '@/lib/registry'
 import { cn } from '@/lib/cn'
 import { Button, Dialog, toast } from '../ui'
-import { realId } from './catalog'
+import { closeSaveDialog, useSave } from './overlays'
 
-const useSave = create<{ ids: string[] | null }>(() => ({ ids: null }))
-export const openSaveDialog = (ids: string[]) => useSave.setState({ ids: ids.map(realId) })
+export { openSaveDialog } from './overlays'
 
 export function SaveDialog() {
   const ids = useSave((s) => s.ids)
-  const close = () => useSave.setState({ ids: null })
+  const close = closeSaveDialog
   const collections = useCollections()
   const favorites = useFavorites()
   const [name, setName] = useState('')
   const single = ids?.length === 1 ? itemsById.get(ids[0]!) : undefined
 
-  const create = async () => {
+  const createNew = async () => {
     if (!ids || !name.trim()) return
     const id = await createCollection(name, ids)
     if (id) toast(`Colección «${name.trim()}» creada`)
@@ -98,7 +96,7 @@ export function SaveDialog() {
           className="mt-2 flex gap-2 border-t px-1 pt-3"
           onSubmit={(e) => {
             e.preventDefault()
-            void create()
+            void createNew()
           }}
         >
           <label htmlFor="tgh-new-col" className="sr-only">

@@ -1,0 +1,40 @@
+{
+  "name": "stacked-card-carousel",
+  "title": "Stacked Card Carousel",
+  "description": "Three stacked cards that shift and tilt dynamically on hover",
+  "library": "uitripled",
+  "categories": [
+    "carousel",
+    "3d",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StackedCardCarousel",
+  "files": [
+    "stacked-card-carousel.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

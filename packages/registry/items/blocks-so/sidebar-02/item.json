@@ -1,0 +1,54 @@
+{
+  "name": "sidebar-02",
+  "title": "Sidebar Dashboard Inset",
+  "description": "A sidebar dashboard inset block.",
+  "library": "blocks-so",
+  "categories": [
+    "navigation",
+    "dashboard"
+  ],
+  "tags": [
+    "sidebar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sidebar02",
+  "files": [
+    "sidebar-02.tsx",
+    "app-sidebar.tsx",
+    "logo.tsx",
+    "nav-main.tsx",
+    "nav-notifications.tsx",
+    "next-link.tsx",
+    "team-switcher.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar",
+    "shadcn/button",
+    "shadcn/collapsible",
+    "shadcn/dropdown-menu",
+    "shadcn/sidebar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

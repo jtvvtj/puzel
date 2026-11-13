@@ -40,6 +40,7 @@
     "licenseKind": "permissive",
     "author": "Nolly Studio"
   },
-  "status": "untested",
-  "addedAt": "2026-11-13"
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "%o\n\n%s\n\n%s\n Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.\n\nCheck the render method of `Preview`.\n    at createFiberFromTypeAndProps (http://localhost:5428/node_modules/.vite/deps/client-yqXsuWCj.js?v=2ba5fc"
 }

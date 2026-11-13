@@ -1,0 +1,43 @@
+{
+  "name": "combobox-create-new",
+  "title": "Combobox · Create New",
+  "description": "Variante «Create New» de Combobox (Kibo UI).",
+  "library": "kibo-ui",
+  "categories": [
+    "input",
+    "menu",
+    "list"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Example",
+  "files": [
+    "combobox-create-new.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "kibo-ui/combobox"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/combobox",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

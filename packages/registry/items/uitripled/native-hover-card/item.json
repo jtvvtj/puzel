@@ -1,0 +1,79 @@
+{
+  "name": "native-hover-card",
+  "title": "Native Hover Card",
+  "description": "Avatar card that expands on hover to reveal profile information with smooth animations.",
+  "library": "uitripled",
+  "categories": [
+    "avatar",
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeHoverCard",
+  "files": [
+    "native-hover-card.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar",
+    "shadcn/button"
+  ],
+  "props": {
+    "imageSrc": {
+      "type": "text"
+    },
+    "imageAlt": {
+      "type": "text"
+    },
+    "name": {
+      "type": "text"
+    },
+    "username": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "buttonText": {
+      "type": "text"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ]
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "glass",
+        "bordered"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

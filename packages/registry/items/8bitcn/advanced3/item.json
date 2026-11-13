@@ -1,0 +1,63 @@
+{
+  "name": "advanced3",
+  "title": "8-bit Advanced 3",
+  "description": "Newsletter signup card with input and CTA.",
+  "library": "8bitcn",
+  "categories": [
+    "cta",
+    "auth",
+    "input"
+  ],
+  "tags": [
+    "advanced"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Advanced3",
+  "files": [
+    "advanced3.tsx",
+    "badge.tsx",
+    "button.tsx",
+    "card.tsx",
+    "input.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "badge": {
+      "type": "text"
+    },
+    "cta": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/advanced3",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

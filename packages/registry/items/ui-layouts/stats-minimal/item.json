@@ -24,7 +24,48 @@
     "motion"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "value1": {
+      "type": "text",
+      "label": "Cifra 1",
+      "default": "1.2M+"
+    },
+    "label1": {
+      "type": "text",
+      "label": "Etiqueta 1",
+      "default": "Usuarios activos"
+    },
+    "value2": {
+      "type": "text",
+      "label": "Cifra 2",
+      "default": "99.9%"
+    },
+    "label2": {
+      "type": "text",
+      "label": "Etiqueta 2",
+      "default": "Disponibilidad"
+    },
+    "value3": {
+      "type": "text",
+      "label": "Cifra 3",
+      "default": "42ms"
+    },
+    "label3": {
+      "type": "text",
+      "label": "Etiqueta 3",
+      "default": "Tiempo de respuesta"
+    },
+    "value4": {
+      "type": "text",
+      "label": "Cifra 4",
+      "default": "250+"
+    },
+    "label4": {
+      "type": "text",
+      "label": "Etiqueta 4",
+      "default": "Nodos globales"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 640,

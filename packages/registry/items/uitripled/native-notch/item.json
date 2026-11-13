@@ -1,0 +1,53 @@
+{
+  "name": "native-notch",
+  "title": "Native Notch",
+  "description": "Dynamic Island-inspired notch component with smooth spring animations, draggable physics, and expandable content area",
+  "library": "uitripled",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeNotch",
+  "files": [
+    "native-notch.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "draggable": {
+      "type": "boolean"
+    },
+    "defaultExpanded": {
+      "type": "boolean"
+    },
+    "expanded": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

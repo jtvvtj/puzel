@@ -1,0 +1,40 @@
+{
+  "name": "stepper-vertical",
+  "title": "Stepper Vertical",
+  "description": "Variante de Stepper (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StepperVerticalDemo",
+  "files": [
+    "stepper-vertical.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/stepper"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/stepper",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

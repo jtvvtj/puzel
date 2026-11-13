@@ -23,7 +23,7 @@ const COLORS: Colors = {
   color16: '#290ECB',
   color17: '#3F4CC0',
 };
-const GitHubButton: React.FC = () => {
+const GitHubButton = ({ label = 'GitHub' }: { label?: string }) => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
@@ -64,7 +64,7 @@ const GitHubButton: React.FC = () => {
         >
           <span className='flex items-center justify-center px-2 gap-1 rounded-lg group-hover:text-yellow-400 text-white text-xl font-semibold tracking-wide whitespace-nowrap'>
             <Github className='inline-block group-hover:fill-yellow-400 fill-white w-6 h-6 shrink-0' />{' '}
-            Github
+            {label}
           </span>
         </button>
       </a>

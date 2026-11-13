@@ -1,0 +1,41 @@
+{
+  "name": "status-custom",
+  "title": "Status · Custom",
+  "description": "Variante «Custom» de Status (Kibo UI).",
+  "library": "kibo-ui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Example",
+  "files": [
+    "status-custom.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "kibo-ui/status"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/status",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "feature-comparison-block",
+  "title": "Feature Comparison Table",
+  "description": "Interactive pricing comparison table with animated checkmarks and plan highlights",
+  "library": "uitripled",
+  "categories": [
+    "pricing",
+    "feature",
+    "table"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FeatureComparisonBlock",
+  "files": [
+    "feature-comparison-block.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

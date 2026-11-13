@@ -28,12 +28,22 @@ const frameworkOptions = [
   { label: "Astro", value: "astro" },
 ];
 
-export function Card1() {
+export function Card1({
+  title = "Crear proyecto",
+  description = "Despliega tu nuevo proyecto en un clic.",
+  buttonLabel = "Desplegar",
+  note = "Esto tardará unos segundos en completarse.",
+}: {
+  title?: string;
+  description?: string;
+  buttonLabel?: string;
+  note?: string;
+}) {
   return (
     <Card className="w-full max-w-xs">
       <CardHeader>
-        <CardTitle>Create project</CardTitle>
-        <CardDescription>Deploy your new project in one-click.</CardDescription>
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardPanel>
         <Form
@@ -41,8 +51,8 @@ export function Card1() {
           onSubmit={(event) => event.preventDefault()}
         >
           <Field>
-            <FieldLabel>Name</FieldLabel>
-            <Input placeholder="Name of your project" type="text" />
+            <FieldLabel>Nombre</FieldLabel>
+            <Input placeholder="Nombre de tu proyecto" type="text" />
           </Field>
           <Field>
             <FieldLabel>Framework</FieldLabel>
@@ -60,14 +70,14 @@ export function Card1() {
             </Select>
           </Field>
           <Button className="w-full" type="submit">
-            Deploy
+            {buttonLabel}
           </Button>
         </Form>
       </CardPanel>
       <CardFooter>
         <div className="flex gap-1 text-muted-foreground text-xs">
           <CircleAlertIcon className="size-3 h-lh shrink-0" />
-          <p>This will take a few seconds to complete.</p>
+          <p>{note}</p>
         </div>
       </CardFooter>
     </Card>

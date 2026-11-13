@@ -1,0 +1,72 @@
+{
+  "name": "sales-cta-footer",
+  "title": "Sales CTA Footer",
+  "description": "A seat slider that prices a tier live, beside the link grid.",
+  "library": "spectrumui",
+  "categories": [
+    "footer",
+    "cta",
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SalesCtaFooter",
+  "files": [
+    "sales-cta-footer.tsx",
+    "footer-kit.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "brand": {
+      "type": "text"
+    },
+    "headline": {
+      "type": "text"
+    },
+    "blurb": {
+      "type": "text"
+    },
+    "minSeats": {
+      "type": "number"
+    },
+    "maxSeats": {
+      "type": "number"
+    },
+    "defaultSeats": {
+      "type": "number"
+    },
+    "pricePerSeat": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "text"
+    },
+    "ctaLabel": {
+      "type": "text"
+    },
+    "copyright": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

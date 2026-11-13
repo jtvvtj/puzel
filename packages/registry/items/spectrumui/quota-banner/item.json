@@ -1,0 +1,51 @@
+{
+  "name": "quota-banner",
+  "title": "Quota Banner",
+  "description": "A message-quota banner with a live reset countdown.",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "QuotaBanner",
+  "files": [
+    "quota-banner.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "used": {
+      "type": "number"
+    },
+    "limit": {
+      "type": "number"
+    },
+    "resetsInSeconds": {
+      "type": "number"
+    },
+    "upgradeLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -4,17 +4,17 @@ const slugs = [
   "typescript",
   "javascript",
   "dart",
-  "java",
+  "python",
   "react",
   "flutter",
   "android",
   "html5",
-  "css3",
+  "css",
   "nodedotjs",
   "express",
   "nextdotjs",
   "prisma",
-  "amazonaws",
+  "vite",
   "postgresql",
   "firebase",
   "nginx",
@@ -27,15 +27,15 @@ const slugs = [
   "jira",
   "github",
   "gitlab",
-  "visualstudiocode",
+  "tailwindcss",
   "androidstudio",
-  "sonarqube",
+  "supabase",
   "figma",
 ]
 
 export default function IconCloudDemo() {
   const images = slugs.map(
-    (slug) => `https://cdn.simpleicons.org/${slug}/${slug}`
+    (slug) => `https://cdn.simpleicons.org/${slug}`
   )
 
   return (

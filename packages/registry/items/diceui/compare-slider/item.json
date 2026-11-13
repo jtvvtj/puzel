@@ -1,0 +1,56 @@
+{
+  "name": "compare-slider",
+  "title": "Compare Slider",
+  "description": "Componente Compare Slider de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CompareSlider",
+  "files": [
+    "compare-slider.tsx",
+    "use-ref-with-init.ts",
+    "use-value-as-ref.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "value": {
+      "type": "number"
+    },
+    "defaultValue": {
+      "type": "number"
+    },
+    "step": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/compare-slider",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

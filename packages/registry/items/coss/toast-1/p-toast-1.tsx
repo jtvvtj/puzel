@@ -3,18 +3,26 @@
 import { Button } from "@reg/coss/button/button";
 import { toastManager } from "@reg/coss/toast/toast";
 
-export function Toast1() {
+export function Toast1({
+  title = "Evento creado",
+  description = "Lunes, 3 de enero a las 18:00",
+  buttonLabel = "Mostrar notificación",
+}: {
+  title?: string;
+  description?: string;
+  buttonLabel?: string;
+}) {
   return (
     <Button
       onClick={() => {
         toastManager.add({
-          description: "Monday, January 3rd at 6:00pm",
-          title: "Event has been created",
+          description,
+          title,
         });
       }}
       variant="outline"
     >
-      Default Toast
+      {buttonLabel}
     </Button>
   );
 }

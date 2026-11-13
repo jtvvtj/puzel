@@ -7,7 +7,7 @@
  */
 import { jsxAttr, jsxElement, jsxText, isVoidTag } from './jsx'
 import { PRIMITIVES_BY_NAME, pascalCase, type ElementSpec, type SpecChild } from './primitives'
-import { INTERNAL_PROPS, resolveView, slotKeys } from './registry-node'
+import { fillWrapperClass, INTERNAL_PROPS, resolveView, slotKeys } from './registry-node'
 import type { ManifestEntry, ManifestLike, PuckData, PuckNode } from './types'
 
 export interface CustomComponentFile {
@@ -156,8 +156,12 @@ export function generatePageSource(data: PuckData, manifest: ManifestLike, opts:
     if (item.status === 'broken') warnings.push(`${item.id} está marcado como "broken" en el registry; revisa que compile.`)
     const view = resolveView(item, props)
     const local = registryLocal(item, view)
-    if (view === 'demo') return `<${local} />`
+    const wrap = fillWrapperClass(item, props)
+    const out = view === 'demo' ? `<${local} />` : emitRegistryElement(item, local, props)
+    return wrap ? jsxElement('div', [jsxAttr('className', wrap)], [out]) : out
+  }
 
+  const emitRegistryElement = (item: ManifestEntry, local: string, props: Record<string, unknown>): string => {
     const slots = new Set(slotKeys(item))
     const keys = [...new Set([...Object.keys(item.props), ...Object.keys(props)])]
     const attrs: (string | null)[] = []

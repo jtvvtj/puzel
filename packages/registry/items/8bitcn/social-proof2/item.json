@@ -1,0 +1,50 @@
+{
+  "name": "social-proof2",
+  "title": "8-bit Social Proof 2",
+  "description": "Two-column testimonial cards.",
+  "library": "8bitcn",
+  "categories": [
+    "testimonial",
+    "card"
+  ],
+  "tags": [
+    "social-proof"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SocialProof2",
+  "files": [
+    "social-proof2.tsx",
+    "badge.tsx",
+    "card.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/social-proof2",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

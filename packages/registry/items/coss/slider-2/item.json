@@ -24,7 +24,21 @@
     "coss/field",
     "coss/slider"
   ],
-  "props": {},
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Opacidad"
+    },
+    "defaultValue": {
+      "type": "number",
+      "label": "Valor inicial",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

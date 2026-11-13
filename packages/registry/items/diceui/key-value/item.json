@@ -1,0 +1,97 @@
+{
+  "name": "key-value",
+  "title": "Key Value",
+  "description": "Componente Key Value de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "KeyValue",
+  "files": [
+    "key-value.tsx",
+    "use-ref-with-init.ts",
+    "use-value-as-ref.ts",
+    "visually-hidden-input.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input",
+    "shadcn/textarea"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "id": {
+      "type": "text"
+    },
+    "maxItems": {
+      "type": "number"
+    },
+    "minItems": {
+      "type": "number"
+    },
+    "keyPlaceholder": {
+      "type": "text"
+    },
+    "valuePlaceholder": {
+      "type": "text"
+    },
+    "name": {
+      "type": "text"
+    },
+    "allowDuplicateKeys": {
+      "type": "boolean"
+    },
+    "enablePaste": {
+      "type": "boolean"
+    },
+    "trim": {
+      "type": "boolean"
+    },
+    "stripQuotes": {
+      "type": "boolean"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "readOnly": {
+      "type": "boolean"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "value": {
+      "type": "text"
+    },
+    "key": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/key-value",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

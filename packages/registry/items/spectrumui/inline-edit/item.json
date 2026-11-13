@@ -1,0 +1,54 @@
+{
+  "name": "inline-edit",
+  "title": "Inline Edit",
+  "description": "A selection-anchored AI edit: suggestion toolbar, word diff, accept or reject.",
+  "library": "spectrumui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InlineEdit",
+  "files": [
+    "inline-edit.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "before": {
+      "type": "text"
+    },
+    "selection": {
+      "type": "text"
+    },
+    "after": {
+      "type": "text"
+    },
+    "suggestion": {
+      "type": "text"
+    },
+    "actionLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

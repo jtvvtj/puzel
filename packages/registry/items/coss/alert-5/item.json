@@ -26,7 +26,18 @@
   "registryDependencies": [
     "coss/alert"
   ],
-  "props": {},
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Pago completado"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Hemos enviado el recibo a tu correo electrónico."
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

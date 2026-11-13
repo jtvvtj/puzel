@@ -5,6 +5,7 @@
 import MiniSearch, { type SearchResult } from 'minisearch'
 import type { ManifestEntry } from '@tgh/registry/schema'
 import { CATEGORY_LABELS, items as registryItems, librariesById } from '@/lib/registry'
+import { normalize } from './text'
 
 // ---------------------------------------------------------------- items
 
@@ -44,12 +45,7 @@ export const missingThumbs = new Set<string>()
 
 // ---------------------------------------------------------------- búsqueda
 
-/** minúsculas + sin tildes: "Botón" ≈ "boton" */
-export const normalize = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
+export { normalize }
 
 let index: MiniSearch<ManifestEntry> | null = null
 function getIndex() {

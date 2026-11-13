@@ -5,14 +5,18 @@ import {
   AlertTitle,
 } from "@reg/coss/alert/alert";
 
-export function Alert2() {
+export function Alert2({
+  title = "Atención",
+  description = "Tu sesión caducará en 5 minutos. Guarda los cambios para no perderlos.",
+}: {
+  title?: string;
+  description?: string;
+}) {
   return (
     <Alert>
       <InfoIcon />
-      <AlertTitle>Heads up!</AlertTitle>
-      <AlertDescription>
-        Describe what can be done about it here.
-      </AlertDescription>
+      <AlertTitle>{title}</AlertTitle>
+      <AlertDescription>{description}</AlertDescription>
     </Alert>
   );
 }

@@ -9,22 +9,32 @@ import {
   EmptyTitle,
 } from "@reg/coss/empty/empty";
 
-export function Empty1() {
+export function Empty1({
+  title = "No tienes reuniones próximas",
+  description = "Crea una reunión para empezar a organizar tu semana.",
+  primaryLabel = "Crear reunión",
+  secondaryLabel = "Ver documentación",
+}: {
+  title?: string;
+  description?: string;
+  primaryLabel?: string;
+  secondaryLabel?: string;
+}) {
   return (
     <Empty>
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <RouteIcon />
         </EmptyMedia>
-        <EmptyTitle>No upcoming meetings</EmptyTitle>
-        <EmptyDescription>Create a meeting to get started.</EmptyDescription>
+        <EmptyTitle>{title}</EmptyTitle>
+        <EmptyDescription>{description}</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <div className="flex gap-2">
-          <Button size="sm">Create meeting</Button>
+          <Button size="sm">{primaryLabel}</Button>
           <Button size="sm" variant="outline">
             <BookIcon />
-            View docs
+            {secondaryLabel}
           </Button>
         </div>
       </EmptyContent>

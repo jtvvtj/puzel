@@ -1,0 +1,40 @@
+{
+  "name": "scroll-area-both",
+  "title": "Scroll area: Both axes",
+  "description": "The Both axes example from the Scroll area docs.",
+  "library": "hextaui",
+  "categories": [
+    "scroll"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollAreaBoth",
+  "files": [
+    "scroll-area-both.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/scroll-area"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/scroll-area",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

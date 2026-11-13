@@ -1,0 +1,52 @@
+{
+  "name": "wordmark-spotlight-footer",
+  "title": "Wordmark Spotlight Footer",
+  "description": "A full-bleed wordmark lit by a spotlight that follows the pointer.",
+  "library": "spectrumui",
+  "categories": [
+    "footer",
+    "cursor",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WordmarkSpotlightFooter",
+  "files": [
+    "wordmark-spotlight-footer.tsx",
+    "footer-kit.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "wordmark": {
+      "type": "text"
+    },
+    "tagline": {
+      "type": "text"
+    },
+    "copyright": {
+      "type": "text"
+    },
+    "radius": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

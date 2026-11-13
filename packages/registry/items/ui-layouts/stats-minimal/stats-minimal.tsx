@@ -1,13 +1,32 @@
 import React from 'react'
 
-const stats = [
-  { label: 'Active Users', value: '1.2M+' },
-  { label: 'Uptime', value: '99.9%' },
-  { label: 'Response Time', value: '42ms' },
-  { label: 'Global Edge', value: '250+' },
-]
+type MinimalStatsProps = {
+  value1?: string
+  label1?: string
+  value2?: string
+  label2?: string
+  value3?: string
+  label3?: string
+  value4?: string
+  label4?: string
+}
 
-export const MinimalStats = () => {
+export const MinimalStats = ({
+  value1 = '1.2M+',
+  label1 = 'Usuarios activos',
+  value2 = '99.9%',
+  label2 = 'Disponibilidad',
+  value3 = '42ms',
+  label3 = 'Tiempo de respuesta',
+  value4 = '250+',
+  label4 = 'Nodos globales',
+}: MinimalStatsProps) => {
+  const stats = [
+    { label: label1, value: value1 },
+    { label: label2, value: value2 },
+    { label: label3, value: value3 },
+    { label: label4, value: value4 },
+  ]
   return (
     <section className="bg-white min-h-screen flex flex-col justify-center font-manrope">
       <div className="max-w-7xl mx-auto px-5">

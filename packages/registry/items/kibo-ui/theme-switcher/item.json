@@ -1,0 +1,58 @@
+{
+  "name": "theme-switcher",
+  "title": "Theme Switcher",
+  "description": "A component to switch between light, dark and system theme.",
+  "library": "kibo-ui",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ThemeSwitcher",
+  "files": [
+    "theme-switcher.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "value": {
+      "type": "select",
+      "options": [
+        "light",
+        "dark",
+        "system"
+      ]
+    },
+    "defaultValue": {
+      "type": "select",
+      "options": [
+        "light",
+        "dark",
+        "system"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/theme-switcher",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

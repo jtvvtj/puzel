@@ -1,0 +1,61 @@
+{
+  "name": "waitlist-footer",
+  "title": "Waitlist Footer",
+  "description": "Waitlist capture with an avatar stack and a live position counter.",
+  "library": "spectrumui",
+  "categories": [
+    "footer",
+    "text-animation",
+    "avatar"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WaitlistFooter",
+  "files": [
+    "waitlist-footer.tsx",
+    "footer-kit.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "brand": {
+      "type": "text"
+    },
+    "headline": {
+      "type": "text"
+    },
+    "blurb": {
+      "type": "text"
+    },
+    "count": {
+      "type": "number"
+    },
+    "ctaLabel": {
+      "type": "text"
+    },
+    "copyright": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

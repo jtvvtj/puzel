@@ -9,7 +9,17 @@ const SPRING = {
   type: "spring" as const,
 };
 
-export function CtaBanner() {
+export interface CtaBannerProps {
+  title?: string;
+  description?: string;
+  buttonText?: string;
+}
+
+export function CtaBanner({
+  title = "Start building today",
+  description = "Install any component with a single command.",
+  buttonText = "Get Started →",
+}: CtaBannerProps = {}) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -32,13 +42,13 @@ export function CtaBanner() {
                 className="font-bold text-xl md:text-2xl"
                 id="cta-banner-heading"
               >
-                Start building today
+                {title}
               </h2>
               <p className="mt-1 text-foreground/70 text-sm md:text-base">
-                Install any component with a single command.
+                {description}
               </p>
             </div>
-            <SmoothButton variant="candy">Get Started →</SmoothButton>
+            <SmoothButton variant="candy">{buttonText}</SmoothButton>
           </div>
         </motion.div>
       </div>

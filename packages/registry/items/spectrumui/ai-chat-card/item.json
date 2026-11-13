@@ -1,0 +1,59 @@
+{
+  "name": "ai-chat-card",
+  "title": "AI Chat Card",
+  "description": "An AI chat card that types prompts into its composer, with send, attach and reset actions.",
+  "library": "spectrumui",
+  "categories": [
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AIChatCard",
+  "files": [
+    "ai-chat-card.tsx",
+    "use-typewriter.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "greeting": {
+      "type": "text"
+    },
+    "prompt": {
+      "type": "text"
+    },
+    "autoType": {
+      "type": "boolean"
+    },
+    "placeholder": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

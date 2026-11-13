@@ -4,18 +4,21 @@ import {
   AvatarImage,
 } from "@reg/coss/avatar/avatar";
 
-export function Avatar12() {
+export function Avatar12({
+  src = "https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=128&h=128&dpr=2&q=80",
+  fallback = "LT",
+}: {
+  src?: string;
+  fallback?: string;
+}) {
   return (
     <div className="relative">
       <Avatar>
-        <AvatarImage
-          alt="User"
-          src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=128&h=128&dpr=2&q=80"
-        />
-        <AvatarFallback>LT</AvatarFallback>
+        <AvatarImage alt="Usuario" src={src} />
+        <AvatarFallback>{fallback}</AvatarFallback>
       </Avatar>
       <span className="absolute -end-1.5 -top-1.5">
-        <span className="sr-only">Verified</span>
+        <span className="sr-only">Verificado</span>
         <svg
           aria-hidden="true"
           height="20"

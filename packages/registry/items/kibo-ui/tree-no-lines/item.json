@@ -1,0 +1,41 @@
+{
+  "name": "tree-no-lines",
+  "title": "Tree · No Lines",
+  "description": "Variante «No Lines» de Tree (Kibo UI).",
+  "library": "kibo-ui",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TreeNoLinesExample",
+  "files": [
+    "tree-no-lines.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "kibo-ui/tree"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/tree",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

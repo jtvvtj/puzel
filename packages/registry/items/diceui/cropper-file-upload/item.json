@@ -1,0 +1,48 @@
+{
+  "name": "cropper-file-upload",
+  "title": "Cropper File Upload",
+  "description": "Variante de Cropper (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CropperFileUploadDemo",
+  "files": [
+    "cropper-file-upload.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "sonner"
+  ],
+  "registryDependencies": [
+    "diceui/cropper",
+    "diceui/file-upload",
+    "shadcn/button",
+    "shadcn/dialog",
+    "shadcn/label",
+    "shadcn/slider"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/cropper",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

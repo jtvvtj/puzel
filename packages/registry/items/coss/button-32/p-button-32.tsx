@@ -1,12 +1,18 @@
 import { Badge } from "@reg/coss/badge/badge";
 import { Button } from "@reg/coss/button/button";
 
-export function Button32() {
+export function Button32({
+  label = "Mensajes",
+  count = 18,
+}: {
+  label?: string;
+  count?: number;
+}) {
   return (
     <Button variant="outline">
-      Messages
+      {label}
       <Badge className="-me-1" variant="outline">
-        18
+        {count}
       </Badge>
     </Button>
   );

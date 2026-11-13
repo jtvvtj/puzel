@@ -24,7 +24,21 @@
     "lucide-react"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "size": {
+      "type": "number",
+      "label": "Tamaño (px)",
+      "default": 24,
+      "min": 12,
+      "max": 96,
+      "step": 1
+    },
+    "color": {
+      "type": "color",
+      "label": "Color",
+      "default": "#737373"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

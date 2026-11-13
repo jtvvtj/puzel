@@ -6,7 +6,7 @@ import { forwardRef, useEffect, useId, useRef, useState, type ButtonHTMLAttribut
 import { X } from 'lucide-react'
 import { create } from 'zustand'
 import { cn } from '@/lib/cn'
-import { normalize } from './book/catalog'
+import { normalize } from './book/text'
 
 // ---------------------------------------------------------------- botones
 

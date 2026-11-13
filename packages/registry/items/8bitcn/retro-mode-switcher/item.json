@@ -1,0 +1,43 @@
+{
+  "name": "retro-mode-switcher",
+  "title": "8-bit Retro Mode Switcher",
+  "description": "A retro-styled theme toggle component with pixel art sun and moon icons. Perfect for 8-bit themed applications that need a nostalgic theme switcher.",
+  "library": "8bitcn",
+  "categories": [
+    "toggle",
+    "icon"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RetroModeSwitcher",
+  "files": [
+    "retro-mode-switcher.tsx",
+    "button.tsx",
+    "theme-provider.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "next-themes",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/retro-mode-switcher",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

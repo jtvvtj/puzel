@@ -1,0 +1,41 @@
+import { Hitbox } from "@reg/diceui/hitbox/hitbox";
+import { Checkbox } from "@reg/shadcn/checkbox/checkbox";
+
+export default function HitboxRadiiDemo() {
+  return (
+    <div className="flex items-center gap-8">
+      <div className="flex flex-col items-center gap-4">
+        <Hitbox radius="none" debug>
+          <Checkbox />
+        </Hitbox>
+        <p className="text-sm text-muted-foreground">none</p>
+      </div>
+      <div className="flex flex-col items-center gap-4">
+        <Hitbox radius="sm" debug>
+          <Checkbox />
+        </Hitbox>
+        <p className="text-sm text-muted-foreground">sm</p>
+      </div>
+      <div className="flex flex-col items-center gap-4">
+        <Hitbox radius="md" debug>
+          <Checkbox />
+        </Hitbox>
+        <p className="text-sm text-muted-foreground">md</p>
+      </div>
+      <div className="flex flex-col items-center gap-4">
+        <Hitbox radius="lg" debug>
+          <Checkbox />
+        </Hitbox>
+        <p className="text-sm text-muted-foreground">lg</p>
+      </div>
+      <div className="flex flex-col items-center gap-4">
+        <Hitbox radius="full" debug>
+          <Checkbox />
+        </Hitbox>
+        <p className="text-sm text-muted-foreground">full</p>
+      </div>
+    </div>
+  );
+}
+
+export { HitboxRadiiDemo }

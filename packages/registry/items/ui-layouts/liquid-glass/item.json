@@ -25,25 +25,29 @@
       "label": "Contenido"
     },
     "draggable": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Arrastrable",
+      "default": true
     },
     "expandable": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Expandible",
+      "default": false
     },
     "width": {
-      "type": "text"
+      "type": "text",
+      "label": "Ancho",
+      "default": "320px"
     },
     "height": {
-      "type": "text"
-    },
-    "expandedWidth": {
-      "type": "text"
-    },
-    "expandedHeight": {
-      "type": "text"
+      "type": "text",
+      "label": "Alto",
+      "default": "200px"
     },
     "blurIntensity": {
       "type": "select",
+      "label": "Desenfoque",
+      "default": "xl",
       "options": [
         "sm",
         "md",
@@ -53,6 +57,8 @@
     },
     "shadowIntensity": {
       "type": "select",
+      "label": "Sombra",
+      "default": "md",
       "options": [
         "none",
         "xs",
@@ -63,10 +69,14 @@
       ]
     },
     "borderRadius": {
-      "type": "text"
+      "type": "text",
+      "label": "Radio del borde",
+      "default": "32px"
     },
     "glowIntensity": {
       "type": "select",
+      "label": "Brillo",
+      "default": "sm",
       "options": [
         "none",
         "xs",

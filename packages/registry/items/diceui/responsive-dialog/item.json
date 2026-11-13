@@ -1,0 +1,51 @@
+{
+  "name": "responsive-dialog",
+  "title": "Responsive Dialog",
+  "description": "Componente Responsive Dialog de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ResponsiveDialog",
+  "files": [
+    "responsive-dialog.tsx",
+    "use-ref-with-init.ts",
+    "use-value-as-ref.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/dialog",
+    "shadcn/drawer",
+    "shadcn/input",
+    "shadcn/label"
+  ],
+  "props": {
+    "breakpoint": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/responsive-dialog",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,70 @@
+{
+  "name": "game-cta1",
+  "title": "8-bit game-cta1",
+  "description": "Boss fight CTA with problem vs solution.",
+  "library": "8bitcn",
+  "categories": [
+    "cta"
+  ],
+  "tags": [
+    "game"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GameCTA1",
+  "files": [
+    "game-cta1.tsx",
+    "badge.tsx",
+    "button.tsx",
+    "card.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "bossDescription": {
+      "type": "text"
+    },
+    "bossTitle": {
+      "type": "text"
+    },
+    "ctaHref": {
+      "type": "text"
+    },
+    "ctaLabel": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "powerUpDescription": {
+      "type": "text"
+    },
+    "powerUpTitle": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/game-cta1",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

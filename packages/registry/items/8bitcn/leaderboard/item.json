@@ -1,0 +1,62 @@
+{
+  "name": "leaderboard",
+  "title": "8-bit Leaderboard",
+  "description": "A retro-styled leaderboard component for displaying player rankings with avatars and scores.",
+  "library": "8bitcn",
+  "categories": [
+    "avatar",
+    "media"
+  ],
+  "tags": [
+    "gaming"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Leaderboard",
+  "files": [
+    "leaderboard.tsx",
+    "avatar.tsx",
+    "badge.tsx",
+    "card.tsx",
+    "separator.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "maxPlayers": {
+      "type": "number"
+    },
+    "showRank": {
+      "type": "boolean"
+    },
+    "showAvatar": {
+      "type": "boolean"
+    },
+    "title": {
+      "type": "text"
+    },
+    "currentPlayerId": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/leaderboard",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

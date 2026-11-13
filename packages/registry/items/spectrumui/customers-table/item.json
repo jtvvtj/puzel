@@ -1,0 +1,40 @@
+{
+  "name": "customers-table",
+  "title": "Customers Table",
+  "description": "Accounts ranked by MRR with plan badges, churn-risk indicators and owner avatars.",
+  "library": "spectrumui",
+  "categories": [
+    "pricing",
+    "table",
+    "avatar"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CustomersTable",
+  "files": [
+    "customers-table.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "spectrumui/data-table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -25,7 +25,21 @@
   "registryDependencies": [
     "coss/button"
   ],
-  "props": {},
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Me gusta"
+    },
+    "count": {
+      "type": "number",
+      "label": "Contador",
+      "default": 86,
+      "min": 0,
+      "max": 99999,
+      "step": 1
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

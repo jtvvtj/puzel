@@ -1,0 +1,39 @@
+{
+  "name": "glimpse",
+  "title": "Glimpse",
+  "description": "A component that shows a preview of a URL when hovering over a link.",
+  "library": "kibo-ui",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Glimpse",
+  "files": [
+    "glimpse.tsx",
+    "server.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/hover-card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/glimpse",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

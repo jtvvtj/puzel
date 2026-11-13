@@ -9,7 +9,21 @@ const SPRING = {
   type: "spring" as const,
 };
 
-export function HeroSpotlight() {
+export interface HeroSpotlightProps {
+  title?: string;
+  description?: string;
+  primaryLabel?: string;
+  secondaryLabel?: string;
+  particleCount?: number;
+}
+
+export function HeroSpotlight({
+  title = "Build stunning interfaces",
+  description = "Beautifully animated components built with React, Motion, and Tailwind CSS. Open source and ready for production.",
+  primaryLabel = "Get Started",
+  secondaryLabel = "Documentation",
+  particleCount = 20,
+}: HeroSpotlightProps = {}) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -44,7 +58,7 @@ export function HeroSpotlight() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
         >
-          {Array.from({ length: 20 }, (_, i) => (
+          {Array.from({ length: Math.max(0, Math.round(particleCount)) }, (_, i) => (
             <div
               className="absolute h-1 w-1 rounded-full bg-white/20"
               key={`particle-${i}`}
@@ -80,25 +94,24 @@ export function HeroSpotlight() {
               className="bg-gradient-to-b from-white to-zinc-400 bg-clip-text font-bold text-4xl text-transparent tracking-tight md:text-6xl lg:text-7xl"
               id="hero-spotlight-heading"
             >
-              Build stunning interfaces
+              {title}
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-lg text-zinc-400">
-              Beautifully animated components built with React, Motion, and
-              Tailwind CSS. Open source and ready for production.
+              {description}
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <SmoothButton
                 className="bg-white text-zinc-900 hover:bg-zinc-200"
                 size="lg"
               >
-                Get Started
+                {primaryLabel}
               </SmoothButton>
               <SmoothButton
                 className="border-zinc-700 bg-transparent text-zinc-300 hover:bg-zinc-800"
                 size="lg"
                 variant="outline"
               >
-                Documentation
+                {secondaryLabel}
               </SmoothButton>
             </div>
           </motion.div>

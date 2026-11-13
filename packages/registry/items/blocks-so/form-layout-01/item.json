@@ -1,0 +1,44 @@
+{
+  "name": "form-layout-01",
+  "title": "Form with Workspace Fields",
+  "description": "A form with workspace fields block.",
+  "library": "blocks-so",
+  "categories": [
+    "form",
+    "layout"
+  ],
+  "tags": [
+    "form-layout"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FormLayout01",
+  "files": [
+    "form-layout-01.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/field",
+    "shadcn/input",
+    "shadcn/separator"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

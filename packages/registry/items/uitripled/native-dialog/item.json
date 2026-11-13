@@ -1,0 +1,49 @@
+{
+  "name": "native-dialog",
+  "title": "Native Dialog",
+  "description": "A glassmorphism-styled dialog component with backdrop blur and smooth animations, inspired by native OS modals.",
+  "library": "uitripled",
+  "categories": [
+    "background",
+    "dialog",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeDialog",
+  "files": [
+    "native-dialog.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/dialog"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

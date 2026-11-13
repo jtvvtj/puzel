@@ -1,0 +1,46 @@
+{
+  "name": "dropdown-menu",
+  "title": "Dropdown Menu",
+  "description": "Menú desplegable con submenús, casillas, radios y atajos.",
+  "library": "tremor",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DropdownMenu",
+  "files": [
+    "dropdown-menu.tsx",
+    "tremor-utils.ts"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "radix-ui",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/ui/dropdown-menu",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

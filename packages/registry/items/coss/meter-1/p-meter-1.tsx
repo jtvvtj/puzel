@@ -6,11 +6,17 @@ import {
   MeterValue,
 } from "@reg/coss/meter/meter";
 
-export function Meter1() {
+export function Meter1({
+  label = "Almacenamiento usado",
+  value = 75,
+}: {
+  label?: string;
+  value?: number;
+}) {
   return (
-    <Meter value={75}>
+    <Meter value={value}>
       <div className="flex items-center justify-between gap-2">
-        <MeterLabel>Storage usage</MeterLabel>
+        <MeterLabel>{label}</MeterLabel>
         <MeterValue />
       </div>
       <MeterTrack>

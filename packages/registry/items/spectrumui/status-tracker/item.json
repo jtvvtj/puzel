@@ -1,0 +1,49 @@
+{
+  "name": "status-tracker",
+  "title": "Status Tracker",
+  "description": "A staged progress tracker for long-running AI jobs.",
+  "library": "spectrumui",
+  "categories": [
+    "chart",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StatusTracker",
+  "files": [
+    "status-tracker.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "activeIndex": {
+      "type": "number"
+    },
+    "progress": {
+      "type": "number"
+    },
+    "detail": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

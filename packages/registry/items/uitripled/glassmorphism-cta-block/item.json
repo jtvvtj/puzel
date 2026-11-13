@@ -1,0 +1,41 @@
+{
+  "name": "glassmorphism-cta-block",
+  "title": "Glassmorphism CTA",
+  "description": "Call-to-action section with glassy card, gradient background, and animated buttons",
+  "library": "uitripled",
+  "categories": [
+    "cta",
+    "button",
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlassmorphismCTABlock",
+  "files": [
+    "glassmorphism-cta-block.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

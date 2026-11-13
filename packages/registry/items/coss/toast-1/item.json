@@ -24,7 +24,23 @@
     "coss/button",
     "coss/toast"
   ],
-  "props": {},
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título del aviso",
+      "default": "Evento creado"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción del aviso",
+      "default": "Lunes, 3 de enero a las 18:00"
+    },
+    "buttonLabel": {
+      "type": "text",
+      "label": "Botón",
+      "default": "Mostrar notificación"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

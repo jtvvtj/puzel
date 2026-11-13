@@ -1,0 +1,53 @@
+{
+  "name": "region-picker-footer",
+  "title": "Region Picker Footer",
+  "description": "A region popover with locale, currency, data residency and live local time.",
+  "library": "spectrumui",
+  "categories": [
+    "footer",
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RegionPickerFooter",
+  "files": [
+    "region-picker-footer.tsx",
+    "footer-kit.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/popover"
+  ],
+  "props": {
+    "brand": {
+      "type": "text"
+    },
+    "value": {
+      "type": "text"
+    },
+    "note": {
+      "type": "text"
+    },
+    "copyright": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

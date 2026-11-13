@@ -1,0 +1,42 @@
+{
+  "name": "segmented-input-form",
+  "title": "Segmented Input Form",
+  "description": "Variante de Segmented Input (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "input",
+    "tabs"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SegmentedInputFormDemo",
+  "files": [
+    "segmented-input-form.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/segmented-input",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/segmented-input",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "stats-05",
+  "title": "Stats with Links",
+  "description": "A stats with links block.",
+  "library": "blocks-so",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [
+    "stats"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Stats05",
+  "files": [
+    "stats-05.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

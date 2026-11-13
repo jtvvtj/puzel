@@ -10,7 +10,21 @@ const SPRING = {
   type: "spring" as const,
 };
 
-export function CtaSplit() {
+export interface CtaSplitProps {
+  title?: string;
+  description?: string;
+  primaryLabel?: string;
+  secondaryLabel?: string;
+  imageSrc?: string;
+}
+
+export function CtaSplit({
+  title = "Ship faster with animated components",
+  description = "Stop building UI from scratch. Use production-ready, beautifully animated components that work with your existing design system.",
+  primaryLabel = "Browse Components",
+  secondaryLabel = "View on GitHub",
+  imageSrc,
+}: CtaSplitProps = {}) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -31,18 +45,17 @@ export function CtaSplit() {
               className="text-balance font-bold text-3xl tracking-tight md:text-4xl"
               id="cta-split-heading"
             >
-              Ship faster with animated components
+              {title}
             </h2>
             <p className="mt-4 text-foreground/70 text-lg leading-relaxed">
-              Stop building UI from scratch. Use production-ready, beautifully
-              animated components that work with your existing design system.
+              {description}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <SmoothButton size="lg" variant="candy">
-                Browse Components
+                {primaryLabel}
               </SmoothButton>
               <SmoothButton size="lg" variant="outline">
-                View on GitHub
+                {secondaryLabel}
               </SmoothButton>
             </div>
           </motion.div>
@@ -63,7 +76,7 @@ export function CtaSplit() {
                 alt="Product preview showing animated UI components"
                 className="h-auto w-full object-cover"
                 draggable={false}
-                src={getImageKitUrl("/images/hero-smoothui.png", {
+                src={imageSrc || getImageKitUrl("/images/hero-smoothui.png", {
                   format: "auto",
                   quality: 85,
                   width: 800,

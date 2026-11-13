@@ -1,0 +1,52 @@
+{
+  "name": "advanced2",
+  "title": "8-bit Advanced 2",
+  "description": "KPI metrics dashboard with progress bars.",
+  "library": "8bitcn",
+  "categories": [
+    "dashboard",
+    "feedback"
+  ],
+  "tags": [
+    "advanced"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Advanced2",
+  "files": [
+    "advanced2.tsx",
+    "badge.tsx",
+    "card.tsx",
+    "progress.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/advanced2",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

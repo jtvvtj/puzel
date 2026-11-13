@@ -6,11 +6,17 @@ import {
   ProgressValue,
 } from "@reg/coss/progress/progress";
 
-export function Progress2() {
+export function Progress2({
+  label = "Exportando datos",
+  value = 60,
+}: {
+  label?: string;
+  value?: number;
+}) {
   return (
-    <Progress value={60}>
+    <Progress value={value}>
       <div className="flex items-center justify-between gap-2">
-        <ProgressLabel>Export data</ProgressLabel>
+        <ProgressLabel>{label}</ProgressLabel>
         <ProgressValue />
       </div>
       <ProgressTrack>
