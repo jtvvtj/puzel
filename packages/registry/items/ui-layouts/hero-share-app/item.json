@@ -1,0 +1,45 @@
+{
+  "name": "hero-share-app",
+  "title": "Hero Share App",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "hero"
+  ],
+  "tags": [
+    "block",
+    "section"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HeroShareApp",
+  "files": [
+    "hero-share-app.tsx",
+    "motion-drawer.tsx",
+    "timeline-animation.tsx",
+    "use-media-query.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/hero-share-app",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

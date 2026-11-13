@@ -1,0 +1,45 @@
+{
+  "name": "select-19",
+  "title": "Select with avatars",
+  "description": "Particle de Select de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input",
+    "avatar"
+  ],
+  "tags": [
+    "select",
+    "avatar",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Select19",
+  "files": [
+    "p-select-19.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/avatar",
+    "coss/select"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

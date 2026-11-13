@@ -1,0 +1,46 @@
+{
+  "name": "variable-font-and-cursor",
+  "title": "Variable Font And Cursor",
+  "description": "Componente Variable Font And Cursor de Fancy Components.",
+  "library": "fancy",
+  "categories": [
+    "cursor"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VariableFontAndCursor",
+  "files": [
+    "variable-font-and-cursor.tsx",
+    "use-mouse-position-ref.ts",
+    "use-mouse-position.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/variable-font-and-cursor",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

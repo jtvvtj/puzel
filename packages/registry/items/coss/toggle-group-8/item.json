@@ -1,0 +1,45 @@
+{
+  "name": "toggle-group-8",
+  "title": "Multiple selection toggle group",
+  "description": "Particle de Toggle Group de coss ui.",
+  "library": "coss",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "toggle group",
+    "toggle",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ToggleGroup8",
+  "files": [
+    "p-toggle-group-8.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/toggle-group"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

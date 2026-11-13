@@ -1,0 +1,106 @@
+{
+  "name": "orb",
+  "title": "Orb",
+  "description": "An Orb component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "3d"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "orb.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "aberration": {
+      "type": "number"
+    },
+    "balance": {
+      "type": "number"
+    },
+    "blobScale": {
+      "type": "number"
+    },
+    "chroma": {
+      "type": "number"
+    },
+    "contrast": {
+      "type": "number"
+    },
+    "duration": {
+      "type": "number"
+    },
+    "flow": {
+      "type": "number"
+    },
+    "glow": {
+      "type": "number"
+    },
+    "grain": {
+      "type": "number"
+    },
+    "inner": {
+      "type": "number"
+    },
+    "iridescence": {
+      "type": "number"
+    },
+    "lightX": {
+      "type": "number"
+    },
+    "lightY": {
+      "type": "number"
+    },
+    "paused": {
+      "type": "boolean"
+    },
+    "refraction": {
+      "type": "number"
+    },
+    "rim": {
+      "type": "number"
+    },
+    "shading": {
+      "type": "number"
+    },
+    "shift": {
+      "type": "number"
+    },
+    "softness": {
+      "type": "number"
+    },
+    "specular": {
+      "type": "number"
+    },
+    "turbulence": {
+      "type": "number"
+    },
+    "wobble": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/orb",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

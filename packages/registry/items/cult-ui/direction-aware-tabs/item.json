@@ -1,0 +1,49 @@
+{
+  "name": "direction-aware-tabs",
+  "title": "Direction Aware Tabs",
+  "description": "Tab component with direction-aware animations and smooth transitions",
+  "library": "cult-ui",
+  "categories": [
+    "tabs"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DirectionAwareTabs",
+  "files": [
+    "direction-aware-tabs.tsx",
+    "use-measure.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "cult-ui/bg-animate-button"
+  ],
+  "props": {
+    "rounded": {
+      "type": "text"
+    },
+    "roundedInner": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/direction-aware-tabs",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

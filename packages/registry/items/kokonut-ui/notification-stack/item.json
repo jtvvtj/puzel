@@ -1,0 +1,45 @@
+{
+  "name": "notification-stack",
+  "title": "Notification Stack",
+  "description": "Stacked notifications that fan out on hover and swipe away, built with React and Tailwind CSS.",
+  "library": "kokonut-ui",
+  "categories": [
+    "feedback",
+    "effect",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NotificationStack",
+  "files": [
+    "notification-stack.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/notification-stack",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

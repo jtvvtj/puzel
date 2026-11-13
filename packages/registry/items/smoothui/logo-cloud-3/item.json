@@ -1,0 +1,77 @@
+{
+  "name": "logo-cloud-3",
+  "title": "Logo Cloud 3",
+  "description": "Infinite scrolling logo marquee",
+  "library": "smoothui",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "logo-cloud-3.tsx",
+    "shared.ts",
+    "animated-group.tsx",
+    "animated-text.tsx",
+    "hero-header.tsx",
+    "logos.tsx",
+    "newsletter-form.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "smoothui/field",
+    "smoothui/input",
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "direction": {
+      "type": "select",
+      "options": [
+        "left",
+        "right"
+      ]
+    },
+    "name": {
+      "type": "text"
+    },
+    "pauseOnHover": {
+      "type": "boolean"
+    },
+    "speed": {
+      "type": "select",
+      "options": [
+        "slow",
+        "normal",
+        "fast"
+      ]
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/blocks",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

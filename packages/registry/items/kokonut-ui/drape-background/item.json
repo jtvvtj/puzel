@@ -1,0 +1,50 @@
+{
+  "name": "drape-background",
+  "title": "Drape Background",
+  "description": "A pleated curtain in a breeze that you can push and pull, built with React, WebGL and a cloth simulation.",
+  "library": "kokonut-ui",
+  "categories": [
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DrapeBackground",
+  "files": [
+    "drape-background.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "wind": {
+      "type": "number"
+    },
+    "pleat": {
+      "type": "number"
+    },
+    "interactive": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/drape-background",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "avatar-circles",
+  "title": "Avatar Circles",
+  "description": "Overlapping circles of avatars.",
+  "library": "magicui",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AvatarCircles",
+  "files": [
+    "avatar-circles.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "numPeople": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/avatar-circles",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

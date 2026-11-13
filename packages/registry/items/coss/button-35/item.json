@@ -1,0 +1,45 @@
+{
+  "name": "button-35",
+  "title": "Icon-only copy button with feedback",
+  "description": "Particle de Button de coss ui.",
+  "library": "coss",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "button",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Button35",
+  "files": [
+    "p-button-35.tsx",
+    "use-copy-to-clipboard.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

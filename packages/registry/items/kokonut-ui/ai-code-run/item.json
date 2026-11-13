@@ -1,0 +1,68 @@
+{
+  "name": "ai-code-run",
+  "title": "AI Code Run",
+  "description": "The assistant runs a short Python script in the reply. A marker steps down the lines, the output prints, and the chart it draws grows in.",
+  "library": "kokonut-ui",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AICodeRun",
+  "files": [
+    "ai-code-run.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "prompt": {
+      "type": "text"
+    },
+    "message": {
+      "type": "text"
+    },
+    "filename": {
+      "type": "text"
+    },
+    "code": {
+      "type": "text"
+    },
+    "stdout": {
+      "type": "text"
+    },
+    "activeLine": {
+      "type": "number"
+    },
+    "duration": {
+      "type": "number"
+    },
+    "lineMs": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/ai-code-run",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

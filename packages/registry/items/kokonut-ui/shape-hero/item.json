@@ -1,0 +1,50 @@
+{
+  "name": "shape-hero",
+  "title": "Shape Hero",
+  "description": "A landing hero where shapes drop in, pile up under the headline and can be grabbed and thrown.",
+  "library": "kokonut-ui",
+  "categories": [
+    "hero",
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ShapeHero",
+  "files": [
+    "shape-hero.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "as": {
+      "type": "select",
+      "options": [
+        "h1",
+        "h2",
+        "h3",
+        "p"
+      ]
+    },
+    "fill": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/shape-hero",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

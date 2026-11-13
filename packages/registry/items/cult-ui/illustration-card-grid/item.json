@@ -1,0 +1,58 @@
+{
+  "name": "illustration-card-grid",
+  "title": "Illustration Card Grid",
+  "description": "Grid of cards with gateway illustrations",
+  "library": "cult-ui",
+  "categories": [
+    "background",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "IllustrationCardGrid",
+  "files": [
+    "illustration-card-grid.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "cult-ui/gateway-endpoint-illustration",
+    "cult-ui/gateway-route-illustration",
+    "cult-ui/gateway-svg-illustration"
+  ],
+  "props": {
+    "cardClassName": {
+      "type": "text"
+    },
+    "contentClassName": {
+      "type": "text"
+    },
+    "titleClassName": {
+      "type": "text"
+    },
+    "descriptionClassName": {
+      "type": "text"
+    },
+    "illustrationClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/illustration-card-grid",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

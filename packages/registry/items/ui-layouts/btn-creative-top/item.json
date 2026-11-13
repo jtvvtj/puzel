@@ -1,0 +1,36 @@
+{
+  "name": "btn-creative-top",
+  "title": "Button Creative Top",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "button"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonCreativeTop",
+  "files": [
+    "btn-creative-top.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/btn-creative-top",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "hexagon-pattern-dashed",
+  "title": "Hexagon Pattern · dashed",
+  "description": "Example showing a dashed hexagon pattern.",
+  "library": "magicui",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "hexagon-pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HexagonPatternDashed",
+  "files": [
+    "hexagon-pattern-dashed.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/hexagon-pattern"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/hexagon-pattern",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

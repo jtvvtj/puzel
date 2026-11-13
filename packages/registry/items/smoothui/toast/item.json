@@ -1,0 +1,56 @@
+{
+  "name": "toast",
+  "title": "Toast",
+  "description": "Toast notifications for SmoothUI built on Base UI Toast manager with Motion polish. Base-only.",
+  "library": "smoothui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "toast",
+  "files": [
+    "toast.tsx",
+    "animation.ts",
+    "springs.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "limit": {
+      "type": "number"
+    },
+    "timeout": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/toast",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

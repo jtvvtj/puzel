@@ -1,0 +1,57 @@
+{
+  "name": "terminal",
+  "title": "Terminal",
+  "description": "A terminal component.",
+  "library": "eldora-ui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "terminal.tsx",
+    "icons-ri-go.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "react-icons/go"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "command": {
+      "type": "text"
+    },
+    "pulseInterval": {
+      "type": "number"
+    },
+    "showLocalhost": {
+      "type": "boolean"
+    },
+    "hostBarTitle": {
+      "type": "text"
+    },
+    "hostMessage": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/terminal",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

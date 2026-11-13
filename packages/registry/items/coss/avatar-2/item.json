@@ -1,0 +1,42 @@
+{
+  "name": "avatar-2",
+  "title": "Fallback-only avatar",
+  "description": "Particle de Avatar de coss ui.",
+  "library": "coss",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [
+    "avatar",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Avatar2",
+  "files": [
+    "p-avatar-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/avatar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

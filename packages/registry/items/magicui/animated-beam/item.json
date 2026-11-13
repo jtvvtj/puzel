@@ -1,0 +1,88 @@
+{
+  "name": "animated-beam",
+  "title": "Animated Beam",
+  "description": "An animated beam of light which travels along a path. Useful for showcasing the integration features of a website.",
+  "library": "magicui",
+  "categories": [
+    "effect",
+    "feature"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedBeam",
+  "files": [
+    "animated-beam.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "curvature": {
+      "type": "number"
+    },
+    "reverse": {
+      "type": "boolean"
+    },
+    "pathColor": {
+      "type": "color"
+    },
+    "pathWidth": {
+      "type": "number"
+    },
+    "pathOpacity": {
+      "type": "number"
+    },
+    "gradientStartColor": {
+      "type": "color"
+    },
+    "gradientStopColor": {
+      "type": "color"
+    },
+    "delay": {
+      "type": "number"
+    },
+    "duration": {
+      "type": "number"
+    },
+    "repeat": {
+      "type": "number"
+    },
+    "repeatDelay": {
+      "type": "number"
+    },
+    "startXOffset": {
+      "type": "number"
+    },
+    "startYOffset": {
+      "type": "number"
+    },
+    "endXOffset": {
+      "type": "number"
+    },
+    "endYOffset": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/animated-beam",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

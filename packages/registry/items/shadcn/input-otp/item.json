@@ -1,0 +1,40 @@
+{
+  "name": "input-otp",
+  "title": "Input Otp",
+  "description": "Entrada de código de un solo uso (OTP) con casillas.",
+  "library": "shadcn",
+  "categories": [
+    "input",
+    "auth"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputOTP",
+  "files": [
+    "input-otp.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "input-otp"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/input-otp",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

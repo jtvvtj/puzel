@@ -1,0 +1,43 @@
+{
+  "name": "date-picker-with-range",
+  "title": "Date Range Picker",
+  "description": "Selector de rango de fechas con dos meses.",
+  "library": "shadcn",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DatePickerWithRange",
+  "files": [
+    "date-picker-with-range.tsx"
+  ],
+  "dependencies": [
+    "date-fns"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/calendar",
+    "shadcn/popover"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/date-picker",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "liquid-button",
+  "title": "Liquid Button",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GitHubButton",
+  "files": [
+    "github-repo-btn.tsx",
+    "liquid-gradient.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/liquid-button",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

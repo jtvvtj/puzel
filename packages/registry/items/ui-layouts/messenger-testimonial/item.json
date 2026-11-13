@@ -1,0 +1,42 @@
+{
+  "name": "messenger-testimonial",
+  "title": "Messenger Testimonial",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [
+    "block",
+    "section"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MessengerTestimonials",
+  "files": [
+    "messenger-testimonial.tsx",
+    "timeline-animation.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/messenger-testimonial",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

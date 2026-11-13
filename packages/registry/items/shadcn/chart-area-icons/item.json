@@ -1,0 +1,43 @@
+{
+  "name": "chart-area-icons",
+  "title": "Gráfico de área con íconos",
+  "description": "Gráfico de área con íconos (Recharts) dentro de una tarjeta, con tema claro/oscuro.",
+  "library": "shadcn",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "chart",
+    "recharts",
+    "area"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartAreaIcons",
+  "files": [
+    "chart-area-icons.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/card",
+    "shadcn/chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/charts/area#chart-area-icons",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

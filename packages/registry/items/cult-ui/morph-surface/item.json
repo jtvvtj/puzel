@@ -1,0 +1,74 @@
+{
+  "name": "morph-surface",
+  "title": "Morph Surface",
+  "description": "A morphing surface component with smooth animations, customizable dimensions, and configurable content",
+  "library": "cult-ui",
+  "categories": [
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MorphSurface",
+  "files": [
+    "morph-surface.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "collapsedHeight": {
+      "type": "number"
+    },
+    "expandedWidth": {
+      "type": "number"
+    },
+    "expandedHeight": {
+      "type": "number"
+    },
+    "animationSpeed": {
+      "type": "number"
+    },
+    "triggerLabel": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "submitLabel": {
+      "type": "text"
+    },
+    "isOpen": {
+      "type": "boolean"
+    },
+    "triggerClassName": {
+      "type": "text"
+    },
+    "contentClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/morph-surface",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

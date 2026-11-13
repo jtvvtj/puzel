@@ -1,0 +1,43 @@
+{
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "Texto de ayuda al pasar el cursor o enfocar.",
+  "library": "shadcn",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tooltip",
+  "files": [
+    "tooltip.tsx"
+  ],
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/tooltip",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

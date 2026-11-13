@@ -1,0 +1,57 @@
+{
+  "name": "photo-straighten",
+  "title": "Photo Straighten",
+  "description": "Level a crooked photo on a ruler you drag or flick. The crop grows to hide the corners, and a grid shows while you adjust.",
+  "library": "kokonut-ui",
+  "categories": [
+    "media",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PhotoStraighten",
+  "files": [
+    "photo-straighten.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "src": {
+      "type": "text"
+    },
+    "alt": {
+      "type": "text"
+    },
+    "aspectRatio": {
+      "type": "number"
+    },
+    "tilt": {
+      "type": "number"
+    },
+    "defaultAngle": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/photo-straighten",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

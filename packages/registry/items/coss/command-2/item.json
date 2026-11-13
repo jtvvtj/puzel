@@ -1,0 +1,53 @@
+{
+  "name": "command-2",
+  "title": "Command palette with AI assistant",
+  "description": "Particle de Command de coss ui.",
+  "library": "coss",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "command",
+    "dialog",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Command2",
+  "files": [
+    "p-command-2.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/autocomplete",
+    "coss/button",
+    "coss/command",
+    "coss/empty",
+    "coss/input",
+    "coss/kbd",
+    "coss/scroll-area",
+    "coss/skeleton",
+    "coss/spinner"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

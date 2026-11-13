@@ -1,0 +1,71 @@
+{
+  "name": "text",
+  "title": "Text",
+  "description": "Texto tipográfico con variantes (h1–h4, p, lead, muted, code…) y contexto de estilo heredable. Incluye los tokens de tema claro/oscuro.",
+  "library": "rn-reusables",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Text",
+  "files": [
+    "text.tsx",
+    "theme.ts",
+    "rnw-env.d.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hola desde React Native"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "p",
+        "blockquote",
+        "code",
+        "lead",
+        "large",
+        "small",
+        "muted"
+      ],
+      "default": "h3"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactnativereusables.com/docs/components/text",
+    "repo": "https://github.com/founded-labs/react-native-reusables",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Founded Labs (React Native Reusables)",
+    "attribution": "Port a StyleSheet (sin NativeWind) de Founded Labs (React Native Reusables), licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "noise-texture-2",
+  "title": "Noise Texture · variante 2",
+  "description": "Example showing a newsletter signup card with email input over a noise texture.",
+  "library": "magicui",
+  "categories": [
+    "background",
+    "effect"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "noise-texture"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NoiseTextureDemo2",
+  "files": [
+    "noise-texture-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/noise-texture",
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/input",
+    "shadcn/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/noise-texture",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,38 @@
+{
+  "name": "demo-spotlight-card4",
+  "title": "Demo Spotlight Card4",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DemoSpotlightCard4",
+  "files": [
+    "demo-spotlight-card4.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/demo-spotlight-card4",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

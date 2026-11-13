@@ -1,0 +1,61 @@
+{
+  "name": "gravity-letters",
+  "title": "Gravity Letters",
+  "description": "A GravityLetters component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "gravity-letters.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "bounce": {
+      "type": "number"
+    },
+    "collapsed": {
+      "type": "boolean"
+    },
+    "friction": {
+      "type": "number"
+    },
+    "gravity": {
+      "type": "number"
+    },
+    "spread": {
+      "type": "number"
+    },
+    "stagger": {
+      "type": "number"
+    },
+    "text": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/gravity-letters",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

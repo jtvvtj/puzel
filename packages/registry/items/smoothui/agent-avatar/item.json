@@ -1,0 +1,51 @@
+{
+  "name": "agent-avatar",
+  "title": "Agent Avatar",
+  "description": "Canvas-based generative pixel avatar for AI agents, unique per seed.",
+  "library": "smoothui",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "agent-avatar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "seed": {
+      "type": "text"
+    },
+    "size": {
+      "type": "number"
+    },
+    "animated": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/agent-avatar",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

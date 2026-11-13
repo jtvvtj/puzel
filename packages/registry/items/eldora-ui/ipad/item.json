@@ -1,0 +1,47 @@
+{
+  "name": "ipad",
+  "title": "iPad",
+  "description": "An iPad SVG component.",
+  "library": "eldora-ui",
+  "categories": [
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Ipad",
+  "files": [
+    "ipad.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "width": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "src": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/ipad",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

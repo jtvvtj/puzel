@@ -1,0 +1,69 @@
+{
+  "name": "apple-iphone-17-pro",
+  "title": "Apple iPhone 17 Pro",
+  "description": "iPhone-style device frame with Dynamic Island, status bar, and configurable frame colors",
+  "library": "cult-ui",
+  "categories": [
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "apple-iphone-17-pro.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "frameColor": {
+      "type": "select",
+      "options": [
+        "graphite",
+        "silver",
+        "gold",
+        "blue"
+      ]
+    },
+    "showStatusBar": {
+      "type": "boolean"
+    },
+    "showHomeIndicator": {
+      "type": "boolean"
+    },
+    "time": {
+      "type": "text"
+    },
+    "batteryLevel": {
+      "type": "number"
+    },
+    "signalStrength": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/apple-iphone-17-pro",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

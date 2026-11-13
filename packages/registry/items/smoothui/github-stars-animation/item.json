@@ -1,0 +1,65 @@
+{
+  "name": "github-stars-animation",
+  "title": "Github Stars Animation",
+  "description": "A GitHubStarsAnimation component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "github-stars-animation.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "apiEndpoint": {
+      "type": "text"
+    },
+    "avatarClassName": {
+      "type": "text"
+    },
+    "countClassName": {
+      "type": "text"
+    },
+    "maxAvatars": {
+      "type": "number"
+    },
+    "owner": {
+      "type": "text"
+    },
+    "repo": {
+      "type": "text"
+    },
+    "showAvatars": {
+      "type": "boolean"
+    },
+    "starCount": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/github-stars-animation",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

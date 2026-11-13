@@ -1,0 +1,43 @@
+{
+  "name": "number-field-8",
+  "title": "Number field with formatted value",
+  "description": "Particle de Number Field de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "number field",
+    "input",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NumberField8",
+  "files": [
+    "p-number-field-8.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/number-field"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

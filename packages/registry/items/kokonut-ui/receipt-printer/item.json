@@ -1,0 +1,55 @@
+{
+  "name": "receipt-printer",
+  "title": "Receipt Printer",
+  "description": "A receipt that prints line by line, then tears off and falls when you pull it, built with React.",
+  "library": "kokonut-ui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ReceiptPrinter",
+  "files": [
+    "receipt-printer.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "merchant": {
+      "type": "text"
+    },
+    "order": {
+      "type": "text"
+    },
+    "date": {
+      "type": "text"
+    },
+    "tax": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "text"
+    },
+    "autoPrint": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/receipt-printer",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

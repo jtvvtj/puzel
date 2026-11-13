@@ -1,0 +1,46 @@
+{
+  "name": "input-7",
+  "title": "Input with button using Group",
+  "description": "Particle de Input de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "input",
+    "button",
+    "group",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Input7",
+  "files": [
+    "p-input-7.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/button",
+    "coss/group",
+    "coss/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

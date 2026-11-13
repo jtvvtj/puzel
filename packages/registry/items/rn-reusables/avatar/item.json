@@ -1,0 +1,64 @@
+{
+  "name": "avatar",
+  "title": "Avatar",
+  "description": "Avatar circular con imagen y fallback de iniciales.",
+  "library": "rn-reusables",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Avatar",
+  "files": [
+    "avatar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "rn-reusables/text"
+  ],
+  "props": {
+    "fallback": {
+      "type": "text",
+      "label": "Iniciales",
+      "default": "CV"
+    },
+    "size": {
+      "type": "number",
+      "label": "Tamaño",
+      "default": 56,
+      "min": 24,
+      "max": 120
+    },
+    "src": {
+      "type": "text",
+      "label": "URL de imagen",
+      "default": ""
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactnativereusables.com/docs/components/avatar",
+    "repo": "https://github.com/founded-labs/react-native-reusables",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Founded Labs (React Native Reusables)",
+    "attribution": "Port a StyleSheet (sin NativeWind) de Founded Labs (React Native Reusables), licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

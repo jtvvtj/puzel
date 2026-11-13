@@ -1,0 +1,73 @@
+{
+  "name": "dashboard-01",
+  "title": "Dashboard 01",
+  "description": "Dashboard completo: barra lateral, tarjetas de métricas, gráfico interactivo y tabla de datos.",
+  "library": "shadcn",
+  "categories": [
+    "dashboard",
+    "layout"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dashboard01",
+  "files": [
+    "dashboard-01.tsx",
+    "data.json",
+    "app-sidebar.tsx",
+    "chart-area-interactive.tsx",
+    "data-table.tsx",
+    "nav-documents.tsx",
+    "nav-main.tsx",
+    "nav-secondary.tsx",
+    "nav-user.tsx",
+    "section-cards.tsx",
+    "site-header.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "@tanstack/react-table",
+    "zod"
+  ],
+  "registryDependencies": [
+    "shadcn/sidebar",
+    "shadcn/breadcrumb",
+    "shadcn/separator",
+    "shadcn/label",
+    "shadcn/chart",
+    "shadcn/card",
+    "shadcn/select",
+    "shadcn/tabs",
+    "shadcn/table",
+    "shadcn/toggle-group",
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/checkbox",
+    "shadcn/dropdown-menu",
+    "shadcn/drawer",
+    "shadcn/input",
+    "shadcn/avatar",
+    "shadcn/sheet",
+    "shadcn/sonner"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 900,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks#dashboard-01",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "otp-slots",
+  "title": "Otp Slots",
+  "description": "A OtpSlots component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "OtpSlots",
+  "files": [
+    "otp-slots.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react",
+    "input-otp"
+  ],
+  "registryDependencies": [
+    "shadcn/card",
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "containerClassName": {
+      "type": "text"
+    },
+    "maxLength": {
+      "type": "number"
+    },
+    "value": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/otp-slots",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

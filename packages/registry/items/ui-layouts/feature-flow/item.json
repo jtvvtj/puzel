@@ -1,0 +1,45 @@
+{
+  "name": "feature-flow",
+  "title": "Feature Flow",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "feature"
+  ],
+  "tags": [
+    "block",
+    "section"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FeatureFlow",
+  "files": [
+    "feature-flow.tsx",
+    "carousel.tsx",
+    "timeline-animation.tsx"
+  ],
+  "dependencies": [
+    "embla-carousel-react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/feature-flow",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

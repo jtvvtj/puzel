@@ -1,0 +1,46 @@
+{
+  "name": "attachment",
+  "title": "Attachment",
+  "description": "Adjuntos de archivos para interfaces de chat.",
+  "library": "shadcn",
+  "categories": [
+    "media",
+    "list"
+  ],
+  "tags": [
+    "chat",
+    "ai"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Attachment",
+  "files": [
+    "attachment.tsx"
+  ],
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/spinner"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/attachment",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

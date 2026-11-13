@@ -1,0 +1,40 @@
+{
+  "name": "sparkles-title3",
+  "title": "Sparkles Title3",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "sparkles-title3.tsx",
+    "sparkles.tsx"
+  ],
+  "dependencies": [
+    "@tsparticles/react",
+    "@tsparticles/slim"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/sparkles-title3",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

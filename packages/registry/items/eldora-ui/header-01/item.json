@@ -1,0 +1,52 @@
+{
+  "name": "header-01",
+  "title": "Header 01",
+  "description": "A simple header.",
+  "library": "eldora-ui",
+  "categories": [
+    "hero"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "header-01.tsx",
+    "navbar.tsx",
+    "nav-menu.tsx",
+    "theme-toggle.tsx",
+    "nav-links.ts",
+    "next-link.tsx",
+    "icons.tsx",
+    "icons-radix-icons.tsx",
+    "logo.tsx"
+  ],
+  "dependencies": [
+    "motion/react",
+    "lucide-react",
+    "next-themes"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/blocks",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

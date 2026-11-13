@@ -1,0 +1,58 @@
+{
+  "name": "halo-progress",
+  "title": "Halo Progress",
+  "description": "Progress bar with spring-driven determinate fill and indeterminate gradient strip",
+  "library": "cult-ui",
+  "categories": [
+    "loader",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HaloProgress",
+  "files": [
+    "halo-progress.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "showValue": {
+      "type": "boolean"
+    },
+    "translucent": {
+      "type": "boolean"
+    },
+    "trackClassName": {
+      "type": "text"
+    },
+    "indicatorClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/halo-progress",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "ai-memory",
+  "title": "AI Memory",
+  "description": "An assistant that saves what it learns about you into a memory list. New facts replace the ones they contradict, and you can edit or forget any of them.",
+  "library": "kokonut-ui",
+  "categories": [
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AIMemory",
+  "files": [
+    "ai-memory.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "greeting": {
+      "type": "text"
+    },
+    "text": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/ai-memory",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+}

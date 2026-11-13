@@ -1,0 +1,47 @@
+{
+  "name": "iphone",
+  "title": "iPhone",
+  "description": "A mockup of the iPhone",
+  "library": "magicui",
+  "categories": [
+    "media",
+    "mobile-screen"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Iphone",
+  "files": [
+    "iphone.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "src": {
+      "type": "text"
+    },
+    "videoSrc": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/iphone",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

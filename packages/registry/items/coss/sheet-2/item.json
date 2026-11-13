@@ -1,0 +1,46 @@
+{
+  "name": "sheet-2",
+  "title": "Sheet inset",
+  "description": "Particle de Sheet de coss ui.",
+  "library": "coss",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "sheet",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sheet2",
+  "files": [
+    "p-sheet-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/button",
+    "coss/field",
+    "coss/form",
+    "coss/input",
+    "coss/sheet"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

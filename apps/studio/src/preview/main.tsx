@@ -8,6 +8,12 @@ import { Component, StrictMode, useEffect, useState, type ComponentType, type Re
 import { createRoot } from 'react-dom/client'
 import { itemsById, initialProps, loadComponent, loadDemo, loadSource, sanitizeProps } from '../lib/registry'
 import type { FromPreview, ToPreview, PreviewMode } from './protocol'
+// modo playground (editor en vivo del libro): runtime aparte, cargado bajo demanda
+import { lazy, Suspense } from 'react'
+const PlaygroundRoot = lazy(() => import('./playground'))
+
+// runtime react-native: Animated de react-native-web referencia el `global` de Node
+;(globalThis as { global?: unknown }).global ??= globalThis
 
 const params = new URLSearchParams(location.search)
 const id = params.get('id') ?? ''
@@ -106,7 +112,19 @@ function Preview() {
 
   const layout = item.preview.layout
   const { children, ...rest } = props
-  const node = mode === 'demo' && item.demo ? <C /> : <C {...rest}>{children as ReactNode}</C>
+  const rendered = mode === 'demo' && item.demo ? <C /> : <C {...rest}>{children as ReactNode}</C>
+  // runtime react-native (vía react-native-web, alias en vite.config): contenedor columna con ancho de teléfono
+  const node =
+    item.runtime === 'react-native' ? (
+      <div
+        data-runtime="react-native"
+        style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', width: '100%', ...(layout === 'fill' ? { height: '100%' } : { maxWidth: 420 }) }}
+      >
+        {rendered}
+      </div>
+    ) : (
+      rendered
+    )
   return (
     <Boundary resetKey={resetKey}>
       <div
@@ -130,6 +148,12 @@ const container = document.getElementById('root')! as HTMLElement & { __root?: R
 container.__root ??= createRoot(container)
 container.__root.render(
   <StrictMode>
-    <Preview />
+    {mode === 'playground' ? (
+      <Suspense fallback={null}>
+        <PlaygroundRoot />
+      </Suspense>
+    ) : (
+      <Preview />
+    )}
   </StrictMode>,
 )

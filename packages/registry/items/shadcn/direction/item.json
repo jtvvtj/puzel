@@ -1,0 +1,46 @@
+{
+  "name": "direction",
+  "title": "Direction",
+  "description": "Proveedor de dirección de texto (LTR/RTL) para los componentes.",
+  "library": "shadcn",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DirectionProvider",
+  "files": [
+    "direction.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/slider",
+    "shadcn/switch",
+    "shadcn/tabs"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/direction",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

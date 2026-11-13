@@ -1,0 +1,42 @@
+{
+  "name": "scroll-progress",
+  "title": "Scroll Progress",
+  "description": "A component that visualizes scroll progress with animated indicators.",
+  "library": "motion-primitives",
+  "categories": [
+    "loader",
+    "scroll"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollProgress",
+  "files": [
+    "scroll-progress.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/scroll-progress",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

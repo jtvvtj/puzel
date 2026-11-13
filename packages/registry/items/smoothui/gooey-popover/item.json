@@ -1,0 +1,77 @@
+{
+  "name": "gooey-popover",
+  "title": "Gooey Popover",
+  "description": "A GooeyPopover component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "dialog",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "gooey-popover.tsx",
+    "use-click-outside.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "gsap"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "triggerLabel": {
+      "type": "text"
+    },
+    "triggerSize": {
+      "type": "number"
+    },
+    "isOpen": {
+      "type": "boolean"
+    },
+    "side": {
+      "type": "select",
+      "options": [
+        "top",
+        "bottom"
+      ]
+    },
+    "sideOffset": {
+      "type": "number"
+    },
+    "contentWidth": {
+      "type": "number"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "bgClassName": {
+      "type": "color"
+    },
+    "contentClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/gooey-popover",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

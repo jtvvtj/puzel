@@ -1,0 +1,42 @@
+{
+  "name": "logo-cloud-03",
+  "title": "Logo Cloud 03",
+  "description": "A logo cloud with marquee effect.",
+  "library": "eldora-ui",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "logo-cloud-03.tsx",
+    "marquee.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "eldora-ui/marquee"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/blocks",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

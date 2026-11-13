@@ -1,0 +1,8 @@
+{
+  "library": "blocks-so",
+  "title": "Blocks.so",
+  "url": "https://blocks.so",
+  "repo": "https://github.com/ephraimduncan/blocks",
+  "license": "MIT",
+  "licenseKind": "permissive"
+}

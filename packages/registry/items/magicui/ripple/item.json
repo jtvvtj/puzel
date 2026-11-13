@@ -1,0 +1,65 @@
+{
+  "name": "ripple",
+  "title": "Ripple",
+  "description": "An animated ripple effect typically used behind elements to emphasize them.",
+  "library": "magicui",
+  "categories": [
+    "background",
+    "effect"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Ripple",
+  "files": [
+    "ripple.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "mainCircleSize": {
+      "type": "number",
+      "label": "Tamaño del círculo",
+      "default": 210,
+      "min": 50,
+      "max": 500
+    },
+    "mainCircleOpacity": {
+      "type": "number",
+      "label": "Opacidad",
+      "default": 0.24,
+      "min": 0,
+      "max": 1,
+      "step": 0.02
+    },
+    "numCircles": {
+      "type": "number",
+      "label": "Cantidad de círculos",
+      "default": 8,
+      "min": 1,
+      "max": 20
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/ripple",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+}

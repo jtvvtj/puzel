@@ -1,0 +1,52 @@
+{
+  "name": "button-40",
+  "title": "Download button with progress and cancel action",
+  "description": "Particle de Button de coss ui.",
+  "library": "coss",
+  "categories": [
+    "button",
+    "feedback"
+  ],
+  "tags": [
+    "button",
+    "group",
+    "tooltip",
+    "toast",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Button40",
+  "files": [
+    "p-button-40.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/group",
+    "coss/spinner",
+    "coss/toast",
+    "coss/tooltip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

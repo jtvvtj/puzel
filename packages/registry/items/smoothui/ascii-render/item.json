@@ -1,0 +1,63 @@
+{
+  "name": "ascii-render",
+  "title": "Ascii Render",
+  "description": "An AsciiRender component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "ascii-render.tsx",
+    "cast.ts",
+    "scenes.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "alt": {
+      "type": "text"
+    },
+    "charset": {
+      "type": "text"
+    },
+    "columns": {
+      "type": "number"
+    },
+    "fontSize": {
+      "type": "number"
+    },
+    "fps": {
+      "type": "number"
+    },
+    "invert": {
+      "type": "boolean"
+    },
+    "paused": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/ascii-render",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

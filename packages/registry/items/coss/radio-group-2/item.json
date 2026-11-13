@@ -1,0 +1,43 @@
+{
+  "name": "radio-group-2",
+  "title": "Disabled radio group",
+  "description": "Particle de Radio Group de coss ui.",
+  "library": "coss",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "radio group",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadioGroup2",
+  "files": [
+    "p-radio-group-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/label",
+    "coss/radio-group"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

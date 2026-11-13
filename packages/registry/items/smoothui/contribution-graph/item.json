@@ -1,0 +1,49 @@
+{
+  "name": "contribution-graph",
+  "title": "Contribution Graph",
+  "description": "A ContributionGraph component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContributionGraph",
+  "files": [
+    "contribution-graph.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "showLegend": {
+      "type": "boolean"
+    },
+    "showTooltips": {
+      "type": "boolean"
+    },
+    "year": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/contribution-graph",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

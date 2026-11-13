@@ -1,0 +1,63 @@
+{
+  "name": "footer-1",
+  "title": "Footer 1",
+  "description": "Simple footer block with links and social icons",
+  "library": "smoothui",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "footer-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "companyName": {
+      "type": "text"
+    },
+    "copyright": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "twitter": {
+      "type": "text"
+    },
+    "linkedin": {
+      "type": "text"
+    },
+    "github": {
+      "type": "text"
+    },
+    "discord": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/blocks",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

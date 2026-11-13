@@ -1,0 +1,58 @@
+{
+  "name": "animated-stepper",
+  "title": "Animated Stepper",
+  "description": "Animated stepper/wizard component with step transitions",
+  "library": "smoothui",
+  "categories": [
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "animated-stepper.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "allowClickNavigation": {
+      "type": "boolean"
+    },
+    "currentStep": {
+      "type": "number"
+    },
+    "defaultStep": {
+      "type": "number"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "horizontal",
+        "vertical"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/animated-stepper",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

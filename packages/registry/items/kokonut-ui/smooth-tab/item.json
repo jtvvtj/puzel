@@ -1,0 +1,55 @@
+{
+  "name": "smooth-tab",
+  "title": "Swipe Tabs",
+  "description": "Tabs with a swipeable panel, a drag-tracked indicator and spring physics.",
+  "library": "kokonut-ui",
+  "categories": [
+    "tabs"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SmoothTab",
+  "files": [
+    "smooth-tab.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "defaultTabId": {
+      "type": "text"
+    },
+    "value": {
+      "type": "text"
+    },
+    "activeColor": {
+      "type": "color"
+    },
+    "activeTextColor": {
+      "type": "color"
+    },
+    "label": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/smooth-tab",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

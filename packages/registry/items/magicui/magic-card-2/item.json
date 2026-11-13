@@ -1,0 +1,46 @@
+{
+  "name": "magic-card-2",
+  "title": "Magic Card · variante 2",
+  "description": "Example showing a magic card with an orb effect.",
+  "library": "magicui",
+  "categories": [
+    "card",
+    "effect"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "magic-card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MagicCardDemo",
+  "files": [
+    "magic-card-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/magic-card",
+    "magicui/avatar-circles",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/magic-card",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

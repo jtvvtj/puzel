@@ -1,0 +1,48 @@
+{
+  "name": "scroll-based-velocity",
+  "title": "Scroll Based Velocity",
+  "description": "Scrolling text whose speed changes based on scroll speed",
+  "library": "magicui",
+  "categories": [
+    "text-animation",
+    "scroll"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollVelocityContainer",
+  "files": [
+    "scroll-based-velocity.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/scroll-based-velocity",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+}

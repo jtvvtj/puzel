@@ -1,0 +1,91 @@
+{
+  "name": "button",
+  "title": "Button",
+  "description": "Botón con variantes, tamaños y estado de carga.",
+  "library": "coss",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "button",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Button",
+  "files": [
+    "button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "coss/spinner"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "secondary",
+        "outline",
+        "ghost",
+        "link",
+        "destructive",
+        "destructive-outline"
+      ],
+      "default": "default"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "xs",
+        "sm",
+        "default",
+        "lg",
+        "xl",
+        "icon"
+      ],
+      "default": "default"
+    },
+    "loading": {
+      "type": "boolean",
+      "label": "Cargando",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
+  "defaultProps": {
+    "children": "Continuar"
+  },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/button",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

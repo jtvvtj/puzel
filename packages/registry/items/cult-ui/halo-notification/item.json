@@ -1,0 +1,66 @@
+{
+  "name": "halo-notification",
+  "title": "Halo Notification",
+  "description": "Polished notification surface for local AnimatePresence use with rim variants and glyph stagger",
+  "library": "cult-ui",
+  "categories": [
+    "feedback",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HaloPolishedToastSurface",
+  "files": [
+    "halo-notification.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "messageKey": {
+      "type": "text"
+    },
+    "politeness": {
+      "type": "select",
+      "options": [
+        "status",
+        "alert"
+      ]
+    },
+    "translucent": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/halo-notification",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

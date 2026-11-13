@@ -1,0 +1,41 @@
+{
+  "name": "item",
+  "title": "Item",
+  "description": "Fila versátil para listas: ícono, título, descripción y acciones.",
+  "library": "shadcn",
+  "categories": [
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Item",
+  "files": [
+    "item.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/separator"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/item",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

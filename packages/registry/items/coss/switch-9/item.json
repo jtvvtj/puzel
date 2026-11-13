@@ -1,0 +1,56 @@
+{
+  "name": "switch-9",
+  "title": "Weekly availability editor with From/To labeled time groups",
+  "description": "Particle de Switch de coss ui.",
+  "library": "coss",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "switch",
+    "combobox",
+    "group",
+    "popover",
+    "time",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Switch9",
+  "files": [
+    "p-switch-9.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/checkbox",
+    "coss/checkbox-group",
+    "coss/combobox",
+    "coss/group",
+    "coss/label",
+    "coss/popover",
+    "coss/switch",
+    "coss/tooltip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

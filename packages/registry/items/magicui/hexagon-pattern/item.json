@@ -1,0 +1,68 @@
+{
+  "name": "hexagon-pattern",
+  "title": "Hexagon Pattern",
+  "description": "A background hexagon pattern made with SVGs, fully customizable using Tailwind CSS.",
+  "library": "magicui",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HexagonPattern",
+  "files": [
+    "hexagon-pattern.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "radius": {
+      "type": "number",
+      "label": "Radio",
+      "default": 20,
+      "min": 5,
+      "max": 80
+    },
+    "gap": {
+      "type": "number",
+      "label": "Separación",
+      "default": 0,
+      "min": 0,
+      "max": 40
+    },
+    "direction": {
+      "type": "select",
+      "label": "Orientación",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    "strokeDasharray": {
+      "type": "text",
+      "label": "Patrón de trazo",
+      "default": "0"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/hexagon-pattern",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

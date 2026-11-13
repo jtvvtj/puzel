@@ -1,0 +1,45 @@
+{
+  "name": "border-trail",
+  "title": "Border Trail",
+  "description": "An effect that creates animated border trails around elements on interaction.",
+  "library": "motion-primitives",
+  "categories": [
+    "effect"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BorderTrail",
+  "files": [
+    "border-trail.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/border-trail",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

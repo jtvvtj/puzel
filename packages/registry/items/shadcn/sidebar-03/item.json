@@ -1,0 +1,44 @@
+{
+  "name": "sidebar-03",
+  "title": "Sidebar 03",
+  "description": "Barra lateral con submenús.",
+  "library": "shadcn",
+  "categories": [
+    "navigation",
+    "layout",
+    "dashboard"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sidebar03",
+  "files": [
+    "sidebar-03.tsx",
+    "app-sidebar.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/sidebar",
+    "shadcn/breadcrumb"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 720,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks#sidebar-03",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

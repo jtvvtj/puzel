@@ -1,0 +1,54 @@
+{
+  "name": "sortable-list",
+  "title": "Sortable List",
+  "description": "Drag-and-drop sortable list component with smooth animations and reordering",
+  "library": "cult-ui",
+  "categories": [
+    "table",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SortableList",
+  "files": [
+    "sortable-list.tsx",
+    "use-measure.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "cult-ui/direction-aware-tabs",
+    "shadcn/button",
+    "shadcn/checkbox",
+    "shadcn/slider"
+  ],
+  "props": {
+    "order": {
+      "type": "number"
+    },
+    "isExpanded": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/sortable-list",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

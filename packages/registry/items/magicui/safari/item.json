@@ -1,0 +1,51 @@
+{
+  "name": "safari",
+  "title": "Safari",
+  "description": "A safari browser mockup to showcase your website.",
+  "library": "magicui",
+  "categories": [
+    "media",
+    "layout"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Safari",
+  "files": [
+    "safari.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "url": {
+      "type": "text"
+    },
+    "imageSrc": {
+      "type": "text"
+    },
+    "videoSrc": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/safari",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+}

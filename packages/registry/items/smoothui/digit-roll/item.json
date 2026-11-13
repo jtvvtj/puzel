@@ -1,0 +1,82 @@
+{
+  "name": "digit-roll",
+  "title": "Digit Roll",
+  "description": "A numeric field with rolling digits, keyboard stepping and horizontal scrub-to-change.",
+  "library": "smoothui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "digit-roll.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "clampOnBlur": {
+      "type": "boolean"
+    },
+    "defaultValue": {
+      "type": "number"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "label": {
+      "type": "text"
+    },
+    "max": {
+      "type": "number"
+    },
+    "min": {
+      "type": "number"
+    },
+    "precision": {
+      "type": "number"
+    },
+    "prefix": {
+      "type": "text"
+    },
+    "scrub": {
+      "type": "boolean"
+    },
+    "step": {
+      "type": "number"
+    },
+    "stepper": {
+      "type": "boolean"
+    },
+    "suffix": {
+      "type": "text"
+    },
+    "value": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/digit-roll",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

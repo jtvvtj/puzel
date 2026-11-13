@@ -1,0 +1,46 @@
+{
+  "name": "otp-field",
+  "title": "Otp Field",
+  "description": "Campo para códigos de un solo uso (OTP).",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "otp field",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "OTPField",
+  "files": [
+    "otp-field.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "coss/field",
+    "coss/separator"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/otp-field",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

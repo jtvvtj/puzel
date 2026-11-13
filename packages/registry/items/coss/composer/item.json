@@ -1,0 +1,57 @@
+{
+  "name": "composer",
+  "title": "Composer",
+  "description": "Editor de mensajes enriquecido con menciones y adjuntos.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "composer",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Composer",
+  "files": [
+    "composer.tsx",
+    "composer-editor.ts",
+    "use-composer-editor.ts",
+    "composer-clipboard.ts",
+    "composer-document.ts",
+    "composer-query.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/scroll-area"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/composer",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

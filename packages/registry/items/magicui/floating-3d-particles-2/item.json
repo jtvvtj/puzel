@@ -1,0 +1,43 @@
+{
+  "name": "floating-3d-particles-2",
+  "title": "Floating 3D Particles · variante 2",
+  "description": "Example showing the particle field as a standalone background.",
+  "library": "magicui",
+  "categories": [
+    "background",
+    "3d"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "floating-3d-particles"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Component",
+  "files": [
+    "floating-3d-particles-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/floating-3d-particles"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/floating-3d-particles",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

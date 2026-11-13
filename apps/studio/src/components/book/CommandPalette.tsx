@@ -1,0 +1,203 @@
+/**
+ * Paleta de comandos global (⌘K / Ctrl+K): salta a cualquier componente, colección o sección.
+ * Patrón ARIA combobox + listbox con aria-activedescendant.
+ */
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useNavigate } from '@tanstack/react-router'
+import { ArrowRight, BookOpen, Boxes, CornerDownLeft, FolderOpen, Heart, History, LayoutTemplate, Library, Moon, Search, Sun } from 'lucide-react'
+import { create } from 'zustand'
+import type { ManifestEntry } from '@tgh/registry/schema'
+import { itemsById } from '@/lib/registry'
+import { useCollections } from '@/lib/collections'
+import { useTheme } from '@/lib/theme'
+import { cn } from '@/lib/cn'
+import { Dialog, Highlight, Kbd } from '../ui'
+import { catLabel, getRecent, highlightTerms, libTitle, searchItems, sortItems, bookItems } from './catalog'
+import { CategoryIcon } from './CategoryIcon'
+import { setLibraryView } from './view'
+
+export const usePalette = create<{ open: boolean }>(() => ({ open: false }))
+export const openPalette = () => usePalette.setState({ open: true })
+
+type Entry = { key: string; group: string; label: ReactNode; hint?: ReactNode; icon: ReactNode; run: () => void; text: string }
+
+export function CommandPalette() {
+  const open = usePalette((s) => s.open)
+  const close = () => usePalette.setState({ open: false })
+  const navigate = useNavigate()
+  const collections = useCollections()
+  const { theme, toggle } = useTheme()
+  const [q, setQ] = useState('')
+  const [active, setActive] = useState(0)
+  const listRef = useRef<HTMLUListElement>(null)
+
+  // atajo global
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        usePalette.setState((s) => ({ open: !s.open }))
+      } else if (e.key === '/' && !isTyping(e.target)) {
+        e.preventDefault()
+        openPalette()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  useEffect(() => {
+    if (open) {
+      setQ('')
+      setActive(0)
+    }
+  }, [open])
+
+  const go = (item: ManifestEntry) => {
+    close()
+    void navigate({ to: '/book/$lib/$name', params: { lib: item.library, name: item.name } })
+  }
+
+  const entries = useMemo<Entry[]>(() => {
+    if (!open) return []
+    const out: Entry[] = []
+    const query = q.trim()
+    if (query) {
+      const hits = searchItems(query)
+      const list = sortItems(
+        bookItems.filter((i) => hits.has(i.id) && !i.id.includes('#')),
+        'relevance',
+        hits,
+      ).slice(0, 40)
+      for (const i of list) {
+        const terms = highlightTerms(query, hits.get(i.id))
+        out.push({
+          key: i.id,
+          group: 'Componentes',
+          text: i.title,
+          icon: <CategoryIcon category={i.categories[0] ?? 'misc'} />,
+          label: <Highlight text={i.title} terms={terms} />,
+          hint: `${libTitle(i.library)} · ${catLabel(i.categories[0] ?? 'misc')}`,
+          run: () => go(i),
+        })
+      }
+    } else {
+      for (const id of getRecent().slice(0, 6)) {
+        const i = itemsById.get(id)
+        if (!i) continue
+        out.push({ key: 'r:' + id, group: 'Vistos recientemente', text: i.title, icon: <History />, label: i.title, hint: libTitle(i.library), run: () => go(i) })
+      }
+    }
+    const nav: Omit<Entry, 'group'>[] = [
+      { key: 'n:book', text: 'Libro todos los componentes', icon: <BookOpen />, label: 'Ir al libro', run: () => (setLibraryView({ kind: 'all' }), navigate({ to: '/book' })) },
+      { key: 'n:fav', text: 'Favoritos', icon: <Heart />, label: 'Ver favoritos', run: () => (setLibraryView({ kind: 'favorites' }), navigate({ to: '/book' })) },
+      ...collections.map((c) => ({
+        key: 'c:' + c.id,
+        text: `Colección ${c.name}`,
+        icon: <FolderOpen />,
+        label: `Colección «${c.name}»`,
+        hint: `${c.itemIds.length}`,
+        run: () => (setLibraryView({ kind: 'collection', id: c.id }), navigate({ to: '/book' })),
+      })),
+      { key: 'n:canvas', text: 'Canvas lienzo', icon: <LayoutTemplate />, label: 'Abrir el canvas', run: () => navigate({ to: '/canvas' }) },
+      { key: 'n:apps', text: 'Apps catálogo', icon: <Boxes />, label: 'Catálogo de apps', run: () => navigate({ to: '/apps' }) },
+      { key: 'n:res', text: 'Recursos', icon: <Library />, label: 'Recursos', run: () => navigate({ to: '/resources' }) },
+      { key: 'n:theme', text: 'Tema oscuro claro', icon: theme === 'dark' ? <Sun /> : <Moon />, label: theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro', run: toggle },
+    ]
+    const nq = q.trim().toLowerCase()
+    for (const n of nav) if (!nq || n.text.toLowerCase().includes(nq)) out.push({ ...n, group: 'Navegación' })
+    return out
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, q, collections, theme])
+
+  useEffect(() => setActive(0), [q])
+  useEffect(() => {
+    listRef.current?.querySelector(`[data-idx="${active}"]`)?.scrollIntoView({ block: 'nearest' })
+  }, [active])
+
+  const run = (e?: Entry) => {
+    if (!e) return
+    close()
+    e.run()
+  }
+
+  let lastGroup = ''
+  const idBase = 'tgh-cmd'
+  return (
+    <Dialog open={open} onClose={close} title="Buscar" hideTitle side="top" initialFocus="#tgh-cmd-input" className="max-h-[min(70vh,560px)]">
+      <div className="flex items-center gap-2 border-b px-4">
+        <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+        <input
+          id="tgh-cmd-input"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls={`${idBase}-list`}
+          aria-activedescendant={entries[active] ? `${idBase}-${active}` : undefined}
+          aria-autocomplete="list"
+          aria-label="Buscar componentes y comandos"
+          autoComplete="off"
+          spellCheck={false}
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowDown') e.preventDefault(), setActive((a) => Math.min(a + 1, entries.length - 1))
+            else if (e.key === 'ArrowUp') e.preventDefault(), setActive((a) => Math.max(a - 1, 0))
+            else if (e.key === 'Home') e.preventDefault(), setActive(0)
+            else if (e.key === 'End') e.preventDefault(), setActive(entries.length - 1)
+            else if (e.key === 'Enter') e.preventDefault(), run(entries[active])
+          }}
+          placeholder="Busca un componente, colección o acción…"
+          className="h-14 min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
+        />
+        <Kbd>Esc</Kbd>
+      </div>
+      <ul id={`${idBase}-list`} ref={listRef} role="listbox" aria-label="Resultados" className="max-h-[min(55vh,440px)] overflow-y-auto p-2">
+        {entries.length === 0 && <li className="px-3 py-10 text-center text-sm text-muted-foreground">Sin resultados para «{q}».</li>}
+        {entries.map((e, k) => {
+          const header = e.group !== lastGroup ? e.group : null
+          lastGroup = e.group
+          return (
+            <li key={e.key} role="presentation">
+              {header && (
+                <div role="presentation" className="px-3 pt-3 pb-1 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
+                  {header}
+                </div>
+              )}
+              <div
+                id={`${idBase}-${k}`}
+                data-idx={k}
+                role="option"
+                aria-selected={k === active}
+                onPointerMove={() => setActive(k)}
+                onClick={() => run(e)}
+                className={cn(
+                  'flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground',
+                  k === active && 'bg-accent',
+                )}
+              >
+                {e.icon}
+                <span className="min-w-0 flex-1 truncate">{e.label}</span>
+                {e.hint && <span className="shrink-0 truncate text-xs text-muted-foreground">{e.hint}</span>}
+                {k === active && (e.group === 'Componentes' ? <CornerDownLeft className="!size-3.5" aria-hidden /> : <ArrowRight className="!size-3.5" aria-hidden />)}
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      <div className="flex items-center gap-3 border-t px-4 py-2 text-[11px] text-muted-foreground">
+        <span className="flex items-center gap-1">
+          <Kbd>↑</Kbd>
+          <Kbd>↓</Kbd> navegar
+        </span>
+        <span className="flex items-center gap-1">
+          <Kbd>↵</Kbd> abrir
+        </span>
+        <span className="ml-auto hidden sm:inline">{bookItems.filter((i) => !i.id.includes('#')).length} componentes indexados</span>
+      </div>
+    </Dialog>
+  )
+}
+
+const isTyping = (t: EventTarget | null) =>
+  t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || !!t.closest('.cm-editor'))
+

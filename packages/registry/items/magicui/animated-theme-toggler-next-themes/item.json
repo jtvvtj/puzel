@@ -1,0 +1,43 @@
+{
+  "name": "animated-theme-toggler-next-themes",
+  "title": "Theme Toggler · next themes",
+  "description": "Controlled usage with next-themes so useTheme() subscribers stay in sync on toggle.",
+  "library": "magicui",
+  "categories": [
+    "toggle",
+    "button"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "animated-theme-toggler"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedThemeTogglerNextThemesDemo",
+  "files": [
+    "animated-theme-toggler-next-themes.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/animated-theme-toggler"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/animated-theme-toggler",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

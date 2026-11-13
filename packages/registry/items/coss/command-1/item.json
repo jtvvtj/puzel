@@ -1,0 +1,47 @@
+{
+  "name": "command-1",
+  "title": "Command palette with dialog",
+  "description": "Particle de Command de coss ui.",
+  "library": "coss",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "command",
+    "dialog",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Command1",
+  "files": [
+    "p-command-1.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/command",
+    "coss/kbd"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

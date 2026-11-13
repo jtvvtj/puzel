@@ -1,0 +1,86 @@
+{
+  "name": "magic-card",
+  "title": "Magic Card",
+  "description": "A spotlight effect that follows your mouse cursor and highlights borders on hover.",
+  "library": "magicui",
+  "categories": [
+    "card",
+    "effect"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MagicCard",
+  "files": [
+    "magic-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "mode": {
+      "type": "select",
+      "label": "Modo",
+      "options": [
+        "gradient",
+        "orb"
+      ],
+      "default": "gradient"
+    },
+    "gradientSize": {
+      "type": "number",
+      "label": "Tamaño del foco",
+      "default": 200,
+      "min": 50,
+      "max": 600
+    },
+    "gradientColor": {
+      "type": "color",
+      "label": "Color del foco",
+      "default": "#262626"
+    },
+    "gradientOpacity": {
+      "type": "number",
+      "label": "Opacidad del foco",
+      "default": 0.8,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "gradientFrom": {
+      "type": "color",
+      "label": "Borde: color inicial",
+      "default": "#9E7AFF"
+    },
+    "gradientTo": {
+      "type": "color",
+      "label": "Borde: color final",
+      "default": "#FE8BBB"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/magic-card",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

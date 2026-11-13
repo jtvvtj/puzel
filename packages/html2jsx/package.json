@@ -8,7 +8,8 @@
   },
   "scripts": {
     "test": "vitest run --passWithNoTests",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p .",
+    "gen:attrs": "tsx scripts/gen-react-attributes.ts"
   },
   "dependencies": {
     "dom-serializer": "^3.1.1",

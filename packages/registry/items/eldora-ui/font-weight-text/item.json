@@ -1,0 +1,56 @@
+{
+  "name": "font-weight-text",
+  "title": "Font Weight Text",
+  "description": "A font weight text component.",
+  "library": "eldora-ui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FontWeightText",
+  "files": [
+    "font-weight-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text"
+    },
+    "fontSize": {
+      "type": "number"
+    },
+    "minWeight": {
+      "type": "number"
+    },
+    "maxWeight": {
+      "type": "number"
+    },
+    "animationDuration": {
+      "type": "number"
+    },
+    "delayMultiplier": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/font-weight-text",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

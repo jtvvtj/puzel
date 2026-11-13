@@ -1,0 +1,44 @@
+{
+  "name": "base-tooltip",
+  "title": "Base Tooltip",
+  "description": "Base UI tooltip primitives used by Apple Pro Display XDR",
+  "library": "cult-ui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tooltip",
+  "files": [
+    "base-tooltip.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "@radix-ui/react-slot"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/base-tooltip",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

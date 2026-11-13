@@ -1,0 +1,46 @@
+{
+  "name": "testimonal-01",
+  "title": "Testimonal 01",
+  "description": "A testimonial slider.",
+  "library": "eldora-ui",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "testimonal-01.tsx",
+    "carousel.tsx",
+    "section.tsx",
+    "icons-ri-md.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [
+    "react-icons/md"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/blocks",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

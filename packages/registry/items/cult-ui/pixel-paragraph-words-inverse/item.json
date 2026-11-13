@@ -1,0 +1,58 @@
+{
+  "name": "pixel-paragraph-words-inverse",
+  "title": "Pixel Paragraph Words Inverse",
+  "description": "Paragraph in pixel font where specific words escape into interactive sans/mono with hover swap or cycle",
+  "library": "cult-ui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "pixel-paragraph-words-inverse.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "geist"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "text": {
+      "type": "text"
+    },
+    "as": {
+      "type": "select",
+      "options": [
+        "p",
+        "span",
+        "div"
+      ]
+    },
+    "plainWordClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/pixel-paragraph-words-inverse",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

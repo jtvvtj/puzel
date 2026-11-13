@@ -1,0 +1,49 @@
+{
+  "name": "ai-text-loading",
+  "title": "AI Text Loading",
+  "description": "AI thinking text with a soft wave through the letters and words that swap letter by letter.",
+  "library": "kokonut-ui",
+  "categories": [
+    "loader",
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AITextLoading",
+  "files": [
+    "ai-text-loading.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "interval": {
+      "type": "number"
+    },
+    "label": {
+      "type": "text"
+    },
+    "showElapsed": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/ai-text-loading",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "underline-goes-out-comes-in",
+  "title": "Underline Goes Out Comes In",
+  "description": "Componente Underline Goes Out Comes In de Fancy Components.",
+  "library": "fancy",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GoesOutComesInUnderline",
+  "files": [
+    "underline-goes-out-comes-in.tsx"
+  ],
+  "dependencies": [
+    "clsx",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/underline-goes-out-comes-in",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

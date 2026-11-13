@@ -1,0 +1,54 @@
+{
+  "name": "uptime-card",
+  "title": "Uptime Card",
+  "description": "A status page card with 90 days per service that swell under the cursor, and a day you click opens its incident log.",
+  "library": "kokonut-ui",
+  "categories": [
+    "feedback",
+    "cursor",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "UptimeCard",
+  "files": [
+    "uptime-card.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "title": {
+      "type": "text"
+    },
+    "days": {
+      "type": "number"
+    },
+    "endDate": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/uptime-card",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

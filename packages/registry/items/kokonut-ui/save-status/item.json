@@ -1,0 +1,54 @@
+{
+  "name": "save-status",
+  "title": "Save Status",
+  "description": "An autosave pill for editors that says Editing, Saving or Saved, counts changes while offline, and syncs them when the connection comes back.",
+  "library": "kokonut-ui",
+  "categories": [
+    "badge",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SaveStatus",
+  "files": [
+    "save-status.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "title": {
+      "type": "text"
+    },
+    "defaultText": {
+      "type": "text"
+    },
+    "idleMs": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/save-status",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

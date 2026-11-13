@@ -1,0 +1,46 @@
+{
+  "name": "field-3",
+  "title": "Field in disabled state",
+  "description": "Particle de Field de coss ui.",
+  "library": "coss",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "field",
+    "disabled",
+    "input",
+    "label",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Field3",
+  "files": [
+    "p-field-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/field",
+    "coss/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "checkbox-4",
+  "title": "Card-style checkbox",
+  "description": "Particle de Checkbox de coss ui.",
+  "library": "coss",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "checkbox",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Checkbox4",
+  "files": [
+    "p-checkbox-4.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/checkbox",
+    "coss/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

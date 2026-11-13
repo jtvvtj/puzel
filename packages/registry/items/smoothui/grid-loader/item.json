@@ -1,0 +1,71 @@
+{
+  "name": "grid-loader",
+  "title": "Grid Loader",
+  "description": "3x3 grid-based loading animation with preset patterns",
+  "library": "smoothui",
+  "categories": [
+    "background",
+    "loader"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "grid-loader.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/scrubber"
+  ],
+  "props": {
+    "blur": {
+      "type": "number"
+    },
+    "gap": {
+      "type": "number"
+    },
+    "mode": {
+      "type": "select",
+      "options": [
+        "pulse",
+        "sequence",
+        "stagger"
+      ]
+    },
+    "rounded": {
+      "type": "boolean"
+    },
+    "speed": {
+      "type": "select",
+      "options": [
+        "slow",
+        "normal",
+        "fast"
+      ]
+    },
+    "static": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/grid-loader",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

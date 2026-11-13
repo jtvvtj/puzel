@@ -1,0 +1,60 @@
+{
+  "name": "animated-list",
+  "title": "Animated List",
+  "description": "A list that animates additions, removals and reordering, with an optional auto-feed mode.",
+  "library": "smoothui",
+  "categories": [
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "animated-list.tsx",
+    "people.ts",
+    "cast.ts",
+    "scenes.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "feed": {
+      "type": "boolean"
+    },
+    "feedInterval": {
+      "type": "number"
+    },
+    "maxVisible": {
+      "type": "number"
+    },
+    "pauseOnHover": {
+      "type": "boolean"
+    },
+    "stagger": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/animated-list",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

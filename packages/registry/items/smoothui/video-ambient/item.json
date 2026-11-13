@@ -1,0 +1,87 @@
+{
+  "name": "video-ambient",
+  "title": "Video Ambient",
+  "description": "A video with a two-pass Ambilight-style glow sampled live from its own frames, with a CORS-safe static fallback.",
+  "library": "smoothui",
+  "categories": [
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "video-ambient.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "alt": {
+      "type": "text"
+    },
+    "autoPlay": {
+      "type": "boolean"
+    },
+    "blur": {
+      "type": "number"
+    },
+    "controls": {
+      "type": "boolean"
+    },
+    "gain": {
+      "type": "number"
+    },
+    "glow": {
+      "type": "boolean"
+    },
+    "intensity": {
+      "type": "number"
+    },
+    "loop": {
+      "type": "boolean"
+    },
+    "muted": {
+      "type": "boolean"
+    },
+    "poster": {
+      "type": "text"
+    },
+    "rounded": {
+      "type": "number"
+    },
+    "sampleRate": {
+      "type": "number"
+    },
+    "saturation": {
+      "type": "number"
+    },
+    "scale": {
+      "type": "number"
+    },
+    "src": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/video-ambient",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

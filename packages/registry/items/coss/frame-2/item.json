@@ -1,0 +1,47 @@
+{
+  "name": "frame-2",
+  "title": "Frame with collapsible content and delete button",
+  "description": "Particle de Frame de coss ui.",
+  "library": "coss",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "frame",
+    "collapsible",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Frame2",
+  "files": [
+    "p-frame-2.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/collapsible",
+    "coss/frame"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

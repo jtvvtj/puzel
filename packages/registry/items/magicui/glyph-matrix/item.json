@@ -1,0 +1,81 @@
+{
+  "name": "glyph-matrix",
+  "title": "Glyph Matrix",
+  "description": "An animated grid of subtly shifting glyphs with fade effect and theme support.",
+  "library": "magicui",
+  "categories": [
+    "background",
+    "effect"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlyphMatrix",
+  "files": [
+    "glyph-matrix.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "glyphs": {
+      "type": "text",
+      "label": "Glifos",
+      "default": "01·•+*/\\<>="
+    },
+    "cellSize": {
+      "type": "number",
+      "label": "Tamaño de celda",
+      "default": 14,
+      "min": 6,
+      "max": 40
+    },
+    "mutationRate": {
+      "type": "number",
+      "label": "Tasa de cambio",
+      "default": 0.04,
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    "interval": {
+      "type": "number",
+      "label": "Intervalo (ms)",
+      "default": 90,
+      "min": 16,
+      "max": 1000
+    },
+    "fadeBottom": {
+      "type": "number",
+      "label": "Desvanecido inferior",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "color": {
+      "type": "color",
+      "label": "Color",
+      "default": "#6B7280"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/glyph-matrix",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

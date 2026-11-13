@@ -1,0 +1,54 @@
+{
+  "name": "responsive-modal",
+  "title": "Responsive Modal",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ResponsiveModal",
+  "files": [
+    "responsive-modal.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "vaul"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "classname": {
+      "type": "text"
+    },
+    "clsBtnClassname": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/responsive-modal",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

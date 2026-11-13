@@ -1,0 +1,44 @@
+{
+  "name": "noise-texture-3",
+  "title": "Noise Texture · variante 3",
+  "description": "Example showing NoiseTexture behind a button label inside a relative button.",
+  "library": "magicui",
+  "categories": [
+    "background",
+    "effect"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "noise-texture"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NoiseTextureDemo3",
+  "files": [
+    "noise-texture-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/noise-texture",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/noise-texture",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,104 @@
+{
+  "name": "photon-beam",
+  "title": "Photon Beam",
+  "description": "A photon beam background component with animated light trails.",
+  "library": "eldora-ui",
+  "categories": [
+    "background",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "photon-beam.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "three"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "colorBg": {
+      "type": "color"
+    },
+    "colorLine": {
+      "type": "color"
+    },
+    "colorSignal": {
+      "type": "color"
+    },
+    "useColor2": {
+      "type": "boolean"
+    },
+    "colorSignal2": {
+      "type": "color"
+    },
+    "useColor3": {
+      "type": "boolean"
+    },
+    "colorSignal3": {
+      "type": "color"
+    },
+    "lineCount": {
+      "type": "number"
+    },
+    "spreadHeight": {
+      "type": "number"
+    },
+    "spreadDepth": {
+      "type": "number"
+    },
+    "curveLength": {
+      "type": "number"
+    },
+    "straightLength": {
+      "type": "number"
+    },
+    "curvePower": {
+      "type": "number"
+    },
+    "waveSpeed": {
+      "type": "number"
+    },
+    "waveHeight": {
+      "type": "number"
+    },
+    "lineOpacity": {
+      "type": "number"
+    },
+    "signalCount": {
+      "type": "number"
+    },
+    "speedGlobal": {
+      "type": "number"
+    },
+    "trailLength": {
+      "type": "number"
+    },
+    "bloomStrength": {
+      "type": "number"
+    },
+    "bloomRadius": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/photon-beam",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

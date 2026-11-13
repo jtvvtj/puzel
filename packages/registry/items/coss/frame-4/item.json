@@ -1,0 +1,43 @@
+{
+  "name": "frame-4",
+  "title": "Frame with multiple stacked panels",
+  "description": "Particle de Frame de coss ui.",
+  "library": "coss",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "frame",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Frame4",
+  "files": [
+    "p-frame-4.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/frame",
+    "coss/separator"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

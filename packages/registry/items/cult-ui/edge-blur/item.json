@@ -1,0 +1,48 @@
+{
+  "name": "edge-blur",
+  "title": "Edge Blur",
+  "description": "Stacked backdrop-blur layers with a gradient mask for soft top or bottom screen edges",
+  "library": "cult-ui",
+  "categories": [
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EdgeBlur",
+  "files": [
+    "edge-blur.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "position": {
+      "type": "select",
+      "options": [
+        "top",
+        "bottom"
+      ]
+    },
+    "height": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/edge-blur",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

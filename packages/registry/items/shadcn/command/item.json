@@ -1,0 +1,47 @@
+{
+  "name": "command",
+  "title": "Command",
+  "description": "Paleta de comandos con búsqueda rápida (cmdk).",
+  "library": "shadcn",
+  "categories": [
+    "menu",
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Command",
+  "files": [
+    "command.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "cmdk"
+  ],
+  "registryDependencies": [
+    "shadcn/dialog"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/command",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "hero-video-dialog-top-in-bottom-out",
+  "title": "Hero Video Dialog · top in bottom out",
+  "description": "Example showing a hero video dialog with top-in bottom-out animation.",
+  "library": "magicui",
+  "categories": [
+    "hero",
+    "media",
+    "dialog"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "hero-video-dialog"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HeroVideoDialogDemoTopInBottomOut",
+  "files": [
+    "hero-video-dialog-top-in-bottom-out.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/hero-video-dialog"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/hero-video-dialog",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,89 @@
+{
+  "name": "typing-animation",
+  "title": "Typing Animation",
+  "description": "Characters appearing in typed animation",
+  "library": "magicui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TypingAnimation",
+  "files": [
+    "typing-animation.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Escribiendo con estilo…"
+    },
+    "duration": {
+      "type": "number",
+      "label": "Velocidad (ms por letra)",
+      "default": 100,
+      "min": 10,
+      "max": 500,
+      "step": 10
+    },
+    "delay": {
+      "type": "number",
+      "label": "Retraso (ms)",
+      "default": 0,
+      "min": 0,
+      "max": 5000,
+      "step": 50
+    },
+    "loop": {
+      "type": "boolean",
+      "label": "Repetir",
+      "default": false
+    },
+    "showCursor": {
+      "type": "boolean",
+      "label": "Mostrar cursor",
+      "default": true
+    },
+    "blinkCursor": {
+      "type": "boolean",
+      "label": "Cursor parpadeante",
+      "default": true
+    },
+    "cursorStyle": {
+      "type": "select",
+      "label": "Estilo de cursor",
+      "options": [
+        "line",
+        "block",
+        "underscore"
+      ],
+      "default": "line"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/typing-animation",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

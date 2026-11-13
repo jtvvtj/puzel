@@ -1,0 +1,48 @@
+{
+  "name": "card-2",
+  "title": "Authentication card with actions",
+  "description": "Particle de Card de coss ui.",
+  "library": "coss",
+  "categories": [
+    "card",
+    "form"
+  ],
+  "tags": [
+    "card",
+    "form",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Card2",
+  "files": [
+    "p-card-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/button",
+    "coss/card",
+    "coss/field",
+    "coss/form",
+    "coss/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

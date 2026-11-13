@@ -1,0 +1,43 @@
+{
+  "name": "animated-theme-toggler-hexagon",
+  "title": "Theme Toggler · hexagon",
+  "description": "Theme transition with a hexagon clip reveal.",
+  "library": "magicui",
+  "categories": [
+    "toggle",
+    "button"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "animated-theme-toggler"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedThemeTogglerHexagonDemo",
+  "files": [
+    "animated-theme-toggler-hexagon.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/animated-theme-toggler"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/animated-theme-toggler",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

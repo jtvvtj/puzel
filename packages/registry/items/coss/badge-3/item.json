@@ -1,0 +1,42 @@
+{
+  "name": "badge-3",
+  "title": "Secondary badge",
+  "description": "Particle de Badge de coss ui.",
+  "library": "coss",
+  "categories": [
+    "badge"
+  ],
+  "tags": [
+    "badge",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Badge3",
+  "files": [
+    "p-badge-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/badge"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

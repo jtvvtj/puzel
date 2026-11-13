@@ -1,0 +1,43 @@
+{
+  "name": "message",
+  "title": "Message",
+  "description": "Mensaje de conversación con avatar, autor y contenido.",
+  "library": "shadcn",
+  "categories": [
+    "card",
+    "list"
+  ],
+  "tags": [
+    "chat",
+    "ai"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Message",
+  "files": [
+    "message.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/bubble"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/message",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

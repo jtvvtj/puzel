@@ -1,0 +1,46 @@
+{
+  "name": "breadcrumb-7",
+  "title": "Breadcrumb with select dropdown",
+  "description": "Particle de Breadcrumb de coss ui.",
+  "library": "coss",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "breadcrumb",
+    "select",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Breadcrumb7",
+  "files": [
+    "p-breadcrumb-7.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/breadcrumb",
+    "coss/select"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

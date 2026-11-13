@@ -1,0 +1,9 @@
+{
+  "library": "smoothui",
+  "title": "SmoothUI",
+  "url": "https://smoothui.dev",
+  "repo": "https://github.com/educlopez/smoothui",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Componentes React con animaciones suaves (Eduardo Calvo). Los tokens de color/utilidades viven en smoothui/tokens."
+}

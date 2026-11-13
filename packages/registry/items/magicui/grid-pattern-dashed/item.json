@@ -1,0 +1,42 @@
+{
+  "name": "grid-pattern-dashed",
+  "title": "Grid Pattern · dashed",
+  "description": "Example showing a dashed grid pattern.",
+  "library": "magicui",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "grid-pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GridPatternDashed",
+  "files": [
+    "grid-pattern-dashed.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/grid-pattern"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/grid-pattern",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

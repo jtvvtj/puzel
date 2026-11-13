@@ -1,0 +1,57 @@
+{
+  "name": "particle-button",
+  "title": "Particle Button",
+  "description": "A status button for async actions, with a spinner, a drawn check and a particle burst on success.",
+  "library": "kokonut-ui",
+  "categories": [
+    "button",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ParticleButton",
+  "files": [
+    "particle-button.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "successDuration": {
+      "type": "number"
+    },
+    "errorDuration": {
+      "type": "number"
+    },
+    "particles": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/particle-button",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

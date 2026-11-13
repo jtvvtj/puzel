@@ -1,0 +1,55 @@
+{
+  "name": "svg-draw-on-scroll",
+  "title": "Svg Draw On Scroll",
+  "description": "An SVG path that draws itself as you scroll, optionally with a marker riding the tip.",
+  "library": "smoothui",
+  "categories": [
+    "scroll"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "svg-draw-on-scroll.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "once": {
+      "type": "boolean"
+    },
+    "path": {
+      "type": "text"
+    },
+    "stroke": {
+      "type": "color"
+    },
+    "strokeWidth": {
+      "type": "number"
+    },
+    "viewBox": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/svg-draw-on-scroll",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

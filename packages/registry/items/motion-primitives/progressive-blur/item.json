@@ -1,0 +1,48 @@
+{
+  "name": "progressive-blur",
+  "title": "Progressive Blur",
+  "description": "A component that applies progressive blur effects to elements.",
+  "library": "motion-primitives",
+  "categories": [
+    "effect"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ProgressiveBlur",
+  "files": [
+    "progressive-blur.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "blurLayers": {
+      "type": "number"
+    },
+    "blurIntensity": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/progressive-blur",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

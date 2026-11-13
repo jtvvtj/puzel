@@ -1,0 +1,61 @@
+{
+  "name": "floating-navbar",
+  "title": "Floating Navbar",
+  "description": "A FloatingNavbar component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "floating-navbar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "activeId": {
+      "type": "text"
+    },
+    "blur": {
+      "type": "boolean"
+    },
+    "hideOnScroll": {
+      "type": "boolean"
+    },
+    "position": {
+      "type": "select",
+      "options": [
+        "top",
+        "bottom"
+      ]
+    },
+    "scrollThreshold": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/floating-navbar",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

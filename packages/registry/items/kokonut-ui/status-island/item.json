@@ -1,0 +1,44 @@
+{
+  "name": "status-island",
+  "title": "Status Island",
+  "description": "A pill that reports background work, reshaping as tasks change and opening into a list of everything in flight.",
+  "library": "kokonut-ui",
+  "categories": [
+    "background",
+    "badge",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StatusIsland",
+  "files": [
+    "status-island.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "dismissAfter": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/status-island",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

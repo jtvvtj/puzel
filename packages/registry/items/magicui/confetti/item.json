@@ -1,0 +1,49 @@
+{
+  "name": "confetti",
+  "title": "Confetti",
+  "description": "Confetti animations are best used to delight your users when something special happens",
+  "library": "magicui",
+  "categories": [
+    "effect",
+    "button"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Confetti",
+  "files": [
+    "confetti.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "canvas-confetti"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/confetti",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

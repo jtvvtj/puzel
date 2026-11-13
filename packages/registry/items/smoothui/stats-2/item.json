@@ -1,0 +1,65 @@
+{
+  "name": "stats-2",
+  "title": "Stats 2",
+  "description": "Cards stats section block with icons and trends",
+  "library": "smoothui",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "stats-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "value": {
+      "type": "text"
+    },
+    "label": {
+      "type": "text"
+    },
+    "icon": {
+      "type": "text"
+    },
+    "direction": {
+      "type": "select",
+      "options": [
+        "up",
+        "down"
+      ]
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/blocks",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

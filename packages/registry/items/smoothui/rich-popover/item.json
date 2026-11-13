@@ -1,0 +1,79 @@
+{
+  "name": "rich-popover",
+  "title": "Rich Popover",
+  "description": "A RichPopover component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "rich-popover.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react",
+    "@radix-ui/react-popover"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "actionHref": {
+      "type": "text"
+    },
+    "actionLabel": {
+      "type": "text"
+    },
+    "align": {
+      "type": "select",
+      "options": [
+        "start",
+        "center",
+        "end"
+      ]
+    },
+    "description": {
+      "type": "text"
+    },
+    "href": {
+      "type": "text"
+    },
+    "meta": {
+      "type": "text"
+    },
+    "side": {
+      "type": "select",
+      "options": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/rich-popover",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

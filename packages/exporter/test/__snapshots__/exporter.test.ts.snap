@@ -1,0 +1,60 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`page.tsx > genera TSX limpio y formateado (snapshot) 1`] = `
+"import { Icon } from "@iconify/react"
+
+import { Button } from "@/components/acme/button/button"
+import CardDemo from "@/components/acme/card/demo"
+import MiBloque from "@/components/custom/MiBloque"
+import { Button as OtherButton } from "@/components/other/button/button"
+
+export default function Page() {
+  return (
+    <main className="min-h-screen bg-background text-foreground">
+      <section id="inicio" className="relative w-full bg-muted/50 py-16 md:py-24 px-4 md:px-6">
+        <div className="mx-auto w-full max-w-5xl">
+          <div className="flex flex-col gap-6 items-center justify-start">
+            <h1 className="tracking-tight text-balance text-4xl md:text-5xl lg:text-6xl font-bold text-center">
+              {'Hola "mundo" {y} <más>'}
+            </h1>
+            <p className="text-lg text-muted-foreground text-center max-w-prose whitespace-pre-line">
+              {"Línea 1\\nLínea 2"}
+            </p>
+            <Button variant="outline" disabled={false}>
+              Empezar
+            </Button>
+            <OtherButton
+              label="Brillo"
+              glow="#ff00aa"
+              icon={<Icon icon="lucide:zap" width={16} height={16} />}
+            />
+          </div>
+        </div>
+      </section>
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-8 items-start">
+        <div className="flex min-w-0 flex-col gap-4">
+          <img
+            src="https://x.test/a.png"
+            alt="Foto"
+            loading="lazy"
+            className="block h-auto w-full aspect-square object-cover rounded-full shadow-lg"
+          />
+        </div>
+        <div className="flex min-w-0 flex-col gap-4">
+          <CardDemo />
+          <a
+            href="#precios"
+            className="inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-secondary text-secondary-foreground hover:bg-secondary/80 h-11 px-6 text-base"
+          >
+            <Icon icon="lucide:arrow-right" width={16} height={16} />
+            Ver precios
+          </a>
+        </div>
+      </div>
+      <div aria-hidden="true" className="h-8" />
+      <MiBloque />
+    </main>
+  )
+}
+"
+`;

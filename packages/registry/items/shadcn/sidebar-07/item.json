@@ -1,0 +1,52 @@
+{
+  "name": "sidebar-07",
+  "title": "Sidebar 07",
+  "description": "Barra lateral que se colapsa a íconos.",
+  "library": "shadcn",
+  "categories": [
+    "navigation",
+    "layout",
+    "dashboard"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sidebar07",
+  "files": [
+    "sidebar-07.tsx",
+    "app-sidebar.tsx",
+    "nav-main.tsx",
+    "nav-projects.tsx",
+    "nav-user.tsx",
+    "team-switcher.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/sidebar",
+    "shadcn/breadcrumb",
+    "shadcn/separator",
+    "shadcn/collapsible",
+    "shadcn/dropdown-menu",
+    "shadcn/avatar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 720,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks#sidebar-07",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

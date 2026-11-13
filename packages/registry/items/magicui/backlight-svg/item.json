@@ -1,0 +1,43 @@
+{
+  "name": "backlight-svg",
+  "title": "Backlight · svg",
+  "description": "An example of the backlight component with SVGs.",
+  "library": "magicui",
+  "categories": [
+    "effect",
+    "media"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "backlight"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BacklightSVGDemo",
+  "files": [
+    "backlight-svg.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/backlight"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/backlight",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "cursor-image-trail",
+  "title": "Cursor Image Trail",
+  "description": "A CursorImageTrail component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "media",
+    "cursor"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "cursor-image-trail.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "distance": {
+      "type": "number"
+    },
+    "imageSize": {
+      "type": "number"
+    },
+    "lifetime": {
+      "type": "number"
+    },
+    "poolSize": {
+      "type": "number"
+    },
+    "rotate": {
+      "type": "number"
+    },
+    "velocityScale": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/cursor-image-trail",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

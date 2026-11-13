@@ -1,0 +1,44 @@
+{
+  "name": "ai-diff-review",
+  "title": "AI Diff Review",
+  "description": "A coding agent's edits streaming in file by file, then reviewed per file with accept, reject and undo.",
+  "library": "kokonut-ui",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AIDiffReview",
+  "files": [
+    "ai-diff-review.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/ai-diff-review",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

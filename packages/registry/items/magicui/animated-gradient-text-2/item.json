@@ -1,0 +1,43 @@
+{
+  "name": "animated-gradient-text-2",
+  "title": "Animated Gradient Text · variante 2",
+  "description": "Second example showing text with animated gradient backgrounds.",
+  "library": "magicui",
+  "categories": [
+    "text-animation",
+    "badge"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "animated-gradient-text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedGradientTextDemo",
+  "files": [
+    "animated-gradient-text-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/animated-gradient-text"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/animated-gradient-text",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

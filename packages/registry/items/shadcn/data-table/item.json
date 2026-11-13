@@ -1,0 +1,39 @@
+{
+  "name": "data-table",
+  "title": "Data Table",
+  "description": "Tabla de datos con orden, filtro, selección y paginación (TanStack Table).",
+  "library": "shadcn",
+  "categories": [
+    "table",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DataTable",
+  "files": [
+    "data-table.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/data-table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/data-table",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

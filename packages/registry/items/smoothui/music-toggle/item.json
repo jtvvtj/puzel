@@ -1,0 +1,68 @@
+{
+  "name": "music-toggle",
+  "title": "Music Toggle",
+  "description": "A play/pause control shaped like a spinning record, with a live waveform and seekable progress ring.",
+  "library": "smoothui",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "music-toggle.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "bars": {
+      "type": "number"
+    },
+    "cover": {
+      "type": "text"
+    },
+    "defaultPlaying": {
+      "type": "boolean"
+    },
+    "playing": {
+      "type": "boolean"
+    },
+    "progress": {
+      "type": "number"
+    },
+    "size": {
+      "type": "number"
+    },
+    "src": {
+      "type": "text"
+    },
+    "artist": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/music-toggle",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

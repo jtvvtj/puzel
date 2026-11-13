@@ -1,0 +1,61 @@
+{
+  "name": "float-input",
+  "title": "Float Input",
+  "description": "A FloatInput component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "float-input.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "defaultValue": {
+      "type": "text"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "inputClassName": {
+      "type": "text"
+    },
+    "label": {
+      "type": "text"
+    },
+    "labelClassName": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "value": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/float-input",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

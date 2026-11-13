@@ -1,0 +1,69 @@
+{
+  "name": "animated-grid-pattern",
+  "title": "Animated Grid Pattern",
+  "description": "An animated grid pattern component.",
+  "library": "eldora-ui",
+  "categories": [
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedGridPattern",
+  "files": [
+    "animated-grid-pattern.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "three",
+    "react-three-fiber"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "gridSize": {
+      "type": "number"
+    },
+    "gridWidth": {
+      "type": "number"
+    },
+    "gridLength": {
+      "type": "number"
+    },
+    "gap": {
+      "type": "number"
+    },
+    "rippleScale": {
+      "type": "number"
+    },
+    "rippleRadius": {
+      "type": "number"
+    },
+    "cornerRadius": {
+      "type": "number"
+    },
+    "fov": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/animated-grid-pattern",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

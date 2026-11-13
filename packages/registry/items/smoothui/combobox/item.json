@@ -1,0 +1,69 @@
+{
+  "name": "combobox",
+  "title": "Combobox",
+  "description": "An animated Combobox component for SmoothUI with text filtering, async search, and keyboard navigation.",
+  "library": "smoothui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "combobox.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "cmdk",
+    "motion",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "contentClassName": {
+      "type": "text"
+    },
+    "defaultValue": {
+      "type": "text"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "emptyText": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "searchDebounce": {
+      "type": "number"
+    },
+    "searchPlaceholder": {
+      "type": "text"
+    },
+    "value": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/combobox",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

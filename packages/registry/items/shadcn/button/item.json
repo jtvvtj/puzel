@@ -1,7 +1,7 @@
 {
   "name": "button",
   "title": "Button",
-  "description": "",
+  "description": "Botón con variantes y tamaños.",
   "library": "shadcn",
   "categories": [
     "button"
@@ -28,9 +28,11 @@
     "theme": "both"
   },
   "source": {
-    "url": "https://ui.shadcn.com/r/styles/new-york-v4/button.json",
+    "url": "https://ui.shadcn.com/docs/components/button",
     "license": "MIT",
-    "licenseKind": "permissive"
+    "licenseKind": "permissive",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "author": "shadcn"
   },
   "status": "ok",
   "addedAt": "2026-11-13"

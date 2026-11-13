@@ -1,0 +1,8 @@
+{
+  "library": "kibo-ui",
+  "title": "Kibo UI",
+  "url": "https://www.kibo-ui.com",
+  "repo": "https://github.com/shadcnblocks/kibo",
+  "license": "MIT",
+  "licenseKind": "permissive"
+}

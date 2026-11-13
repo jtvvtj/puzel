@@ -1,0 +1,57 @@
+{
+  "name": "grid",
+  "title": "Grid",
+  "description": "A grid component.",
+  "library": "eldora-ui",
+  "categories": [
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Grid",
+  "files": [
+    "grid.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "columns": {
+      "type": "number"
+    },
+    "rows": {
+      "type": "number"
+    },
+    "height": {
+      "type": "text"
+    },
+    "width": {
+      "type": "text"
+    },
+    "showPlusIcons": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/grid",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

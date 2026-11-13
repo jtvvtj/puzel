@@ -1,0 +1,43 @@
+{
+  "name": "accordion-4",
+  "title": "Controlled accordion",
+  "description": "Particle de Accordion de coss ui.",
+  "library": "coss",
+  "categories": [
+    "faq"
+  ],
+  "tags": [
+    "accordion",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Accordion4",
+  "files": [
+    "p-accordion-4.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/accordion",
+    "coss/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

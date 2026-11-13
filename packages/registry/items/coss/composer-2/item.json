@@ -1,0 +1,49 @@
+{
+  "name": "composer-2",
+  "title": "Composer with asynchronous mention suggestions",
+  "description": "Particle de Composer de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input",
+    "loader"
+  ],
+  "tags": [
+    "composer",
+    "async",
+    "loading",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Composer2",
+  "files": [
+    "p-composer-2.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/composer",
+    "coss/spinner"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

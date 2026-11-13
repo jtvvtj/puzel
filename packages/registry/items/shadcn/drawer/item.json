@@ -1,0 +1,45 @@
+{
+  "name": "drawer",
+  "title": "Drawer",
+  "description": "Panel inferior deslizable, ideal para móvil (Vaul).",
+  "library": "shadcn",
+  "categories": [
+    "dialog",
+    "mobile-screen"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Drawer",
+  "files": [
+    "drawer.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "vaul"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/drawer",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

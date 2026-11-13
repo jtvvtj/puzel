@@ -1,0 +1,60 @@
+{
+  "name": "dia-text-reveal",
+  "title": "Dia Text Reveal",
+  "description": "A horizontal color band sweeps across text, revealing a gradient shine before settling on the base color.",
+  "library": "magicui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DiaTextReveal",
+  "files": [
+    "dia-text-reveal.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Revela tu mensaje"
+    },
+    "duration": {
+      "type": "number",
+      "label": "Duración (s)",
+      "default": 1.5,
+      "min": 0.2,
+      "max": 10,
+      "step": 0.1
+    },
+    "repeat": {
+      "type": "boolean",
+      "label": "Repetir",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/dia-text-reveal",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

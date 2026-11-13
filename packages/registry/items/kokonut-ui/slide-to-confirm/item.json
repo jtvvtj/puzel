@@ -1,0 +1,52 @@
+{
+  "name": "slide-to-confirm",
+  "title": "Slide to Confirm",
+  "description": "A confirm control for payments and other actions you can't take back. Slide the thumb to the end, or flick it.",
+  "library": "kokonut-ui",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SlideToConfirm",
+  "files": [
+    "slide-to-confirm.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text"
+    },
+    "confirmingLabel": {
+      "type": "text"
+    },
+    "doneLabel": {
+      "type": "text"
+    },
+    "disabled": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/slide-to-confirm",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "table-3",
+  "title": "Table with TanStack Table and checkboxes",
+  "description": "Particle de Table de coss ui.",
+  "library": "coss",
+  "categories": [
+    "table"
+  ],
+  "tags": [
+    "table",
+    "checkbox",
+    "tanstack",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Table3",
+  "files": [
+    "p-table-3.tsx"
+  ],
+  "dependencies": [
+    "@tanstack/react-table"
+  ],
+  "registryDependencies": [
+    "coss/badge",
+    "coss/checkbox",
+    "coss/frame",
+    "coss/table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}
