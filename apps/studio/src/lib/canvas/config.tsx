@@ -1,0 +1,213 @@
+/**
+ * Config de Puck generada desde el manifest del registry + primitivas del exportador.
+ * - Primitivas: `inline` (sin <div> envolvente) y render a partir del MISMO ElementSpec que exporta el exportador.
+ * - Items del registry: tipo = item.id; campos desde `item.props` (+ vista Demo/Componente y alto para items "fill").
+ * - CustomJSX: se compila en el navegador con sucrase.
+ */
+import { Component, createElement, useMemo, type ReactNode } from 'react'
+import * as React from 'react'
+import type { ComponentConfig, Config, Field, Fields } from '@puckeditor/core'
+import { transform } from 'sucrase'
+import type { ManifestEntry, PropField } from '@tgh/registry/schema'
+import { PRIMITIVES, normalizeCustomCode, type PrimitiveDef, type PrimitiveField } from '@tgh/exporter'
+import { FILL_HEIGHT_LABELS, HEIGHT_PROP, VIEW_PROP, isFillItem, defaultView } from '@tgh/exporter/registry-node'
+import { items, initialProps } from '@/lib/registry'
+import { renderSpec } from './primitives-render'
+import { RegistryNode } from './registry-node'
+
+type AnyProps = Record<string, unknown>
+type PuckCtx = { dragRef?: ((el: Element | null) => void) | null; isEditing?: boolean }
+
+/* ───────────────────────── campos ───────────────────────── */
+
+function ColorField({ value, onChange, label }: { value: unknown; onChange: (v: string) => void; label: string }) {
+  const v = typeof value === 'string' ? value : ''
+  return (
+    <label className="flex flex-col gap-1 text-xs">
+      <span className="font-medium">{label}</span>
+      <span className="flex items-center gap-2">
+        <input type="color" value={/^#[0-9a-f]{6}$/i.test(v) ? v : '#000000'} onChange={(e) => onChange(e.target.value)} className="h-8 w-10 cursor-pointer rounded border" />
+        <input type="text" value={v} placeholder="vacío = por defecto" onChange={(e) => onChange(e.target.value)} className="h-8 flex-1 rounded border px-2 font-mono" />
+      </span>
+    </label>
+  )
+}
+
+function CodeField({ value, onChange, label }: { value: unknown; onChange: (v: string) => void; label: string }) {
+  return (
+    <label className="flex flex-col gap-1 text-xs">
+      <span className="font-medium">{label}</span>
+      <textarea
+        value={typeof value === 'string' ? value : ''}
+        onChange={(e) => onChange(e.target.value)}
+        spellCheck={false}
+        rows={16}
+        className="w-full resize-y rounded border bg-neutral-950 p-2 font-mono text-[11px] leading-relaxed text-neutral-100"
+      />
+    </label>
+  )
+}
+
+const colorField = (label: string): Field => ({ type: 'custom', label, render: ({ value, onChange }) => <ColorField value={value} onChange={onChange} label={label} /> })
+
+function primitiveField(f: PrimitiveField): Field {
+  switch (f.type) {
+    case 'text':
+    case 'textarea':
+      return { type: f.type, label: f.label }
+    case 'number':
+      return { type: 'number', label: f.label, min: f.min, max: f.max, step: f.step }
+    case 'select':
+    case 'radio':
+      return { type: f.type, label: f.label, options: f.options.map((o) => ({ label: o.label, value: o.value })) } as Field
+    case 'slot':
+      return { type: 'slot', disallow: f.disallow } as Field
+    case 'color':
+      return colorField(f.label)
+    case 'code':
+      return { type: 'custom', label: f.label, render: ({ value, onChange }) => <CodeField value={value} onChange={onChange} label={f.label} /> }
+    case 'icon':
+      return { type: 'text', label: `${f.label} (Iconify, ej. lucide:star)` }
+  }
+}
+
+function registryField(f: PropField, key: string): Field {
+  const label = ('label' in f && f.label) || key
+  switch (f.type) {
+    case 'text':
+      return { type: 'text', label }
+    case 'textarea':
+      return { type: 'textarea', label }
+    case 'number':
+      return { type: 'number', label, min: f.min, max: f.max, step: f.step }
+    case 'boolean':
+      return { type: 'radio', label, options: [{ label: 'Sí', value: true }, { label: 'No', value: false }] }
+    case 'color':
+      return colorField(label)
+    case 'select':
+      return { type: 'select', label, options: f.options.map((o) => (typeof o === 'string' ? { label: o, value: o } : o)) } as Field
+    case 'slot':
+      return { type: 'slot' } as Field
+    default:
+      return { type: 'text', label }
+  }
+}
+
+/* ───────────────────────── CustomJSX ───────────────────────── */
+
+const compiled = new Map<string, React.ComponentType | Error>()
+
+function compileCustom(code: string, name: string): React.ComponentType | Error {
+  const key = `${name}\n${code}`
+  const hit = compiled.get(key)
+  if (hit) return hit
+  let out: React.ComponentType | Error
+  try {
+    const src = normalizeCustomCode(code, name)
+    const js = transform(src, { transforms: ['jsx', 'typescript', 'imports'], jsxRuntime: 'classic', production: true }).code
+    const module = { exports: {} as Record<string, unknown> }
+    const require = (m: string) => {
+      if (m === 'react') return React
+      throw new Error(`Solo se puede importar "react" en un bloque JSX (pediste "${m}").`)
+    }
+    new Function('React', 'require', 'module', 'exports', js)(React, require, module, module.exports)
+    const C = (module.exports.default ?? Object.values(module.exports).find((v) => typeof v === 'function')) as React.ComponentType | undefined
+    out = C ?? new Error('El código no exporta un componente (usa `export default function …`).')
+  } catch (e) {
+    out = e instanceof Error ? e : new Error(String(e))
+  }
+  if (compiled.size > 50) compiled.clear()
+  compiled.set(key, out)
+  return out
+}
+
+class CustomBoundary extends Component<{ children: ReactNode; resetKey: string }, { error: Error | null }> {
+  state = { error: null as Error | null }
+  static getDerivedStateFromError(error: Error) {
+    return { error }
+  }
+  componentDidUpdate(prev: { resetKey: string }) {
+    if (prev.resetKey !== this.props.resetKey && this.state.error) this.setState({ error: null })
+  }
+  render() {
+    return this.state.error ? <CustomError message={this.state.error.message} /> : this.props.children
+  }
+}
+
+const CustomError = ({ message }: { message: string }) => (
+  <div role="alert" className="m-2 rounded-lg border border-red-500/40 bg-red-500/10 p-3 font-sans text-xs text-red-700">
+    <p className="font-semibold">Error en el bloque JSX</p>
+    <p className="mt-1 font-mono break-words">{message}</p>
+  </div>
+)
+
+function CustomJsxNode({ code, componentName }: { code: string; componentName: string }) {
+  const C = useMemo(() => compileCustom(code, componentName || 'BloquePersonalizado'), [code, componentName])
+  if (C instanceof Error) return <CustomError message={C.message} />
+  return <CustomBoundary resetKey={code}>{createElement(C)}</CustomBoundary>
+}
+
+/* ───────────────────────── componentes ───────────────────────── */
+
+function primitiveConfig(p: PrimitiveDef): ComponentConfig<AnyProps> {
+  const fields: Fields<AnyProps> = {}
+  for (const [k, f] of Object.entries(p.fields)) fields[k] = primitiveField(f)
+  if (p.name === 'CustomJSX') {
+    return {
+      label: p.label,
+      fields,
+      defaultProps: p.defaultProps,
+      render: (props) => <CustomJsxNode code={String(props.code ?? '')} componentName={String(props.componentName ?? '')} />,
+    }
+  }
+  return {
+    label: p.label,
+    fields,
+    defaultProps: p.defaultProps,
+    inline: true,
+    render: ({ puck, ...props }) => {
+      const ctx = puck as PuckCtx | undefined
+      return <>{renderSpec(p.spec!(props), props, undefined, (ctx?.dragRef ?? null) as never, true)}</>
+    },
+  }
+}
+
+export function itemDefaultProps(item: ManifestEntry): AnyProps {
+  const out: AnyProps = { ...initialProps(item) }
+  for (const [k, f] of Object.entries(item.props)) if (f.type === 'slot') out[k] = []
+  out[VIEW_PROP] = defaultView(item)
+  if (isFillItem(item)) out[HEIGHT_PROP] = 'md'
+  return out
+}
+
+function itemConfig(item: ManifestEntry): ComponentConfig<AnyProps> {
+  const fields: Fields<AnyProps> = {}
+  if (item.demo && Object.keys(item.props).length) {
+    fields[VIEW_PROP] = { type: 'radio', label: 'Vista', options: [{ label: 'Componente (editable)', value: 'component' }, { label: 'Demo', value: 'demo' }] }
+  }
+  if (isFillItem(item)) {
+    fields[HEIGHT_PROP] = { type: 'select', label: 'Alto del contenedor', options: Object.entries(FILL_HEIGHT_LABELS).map(([value, label]) => ({ value, label })) }
+  }
+  for (const [k, f] of Object.entries(item.props) as [string, PropField][]) fields[k] = registryField(f, k)
+  return {
+    label: `${item.title} · ${item.library}`,
+    fields,
+    defaultProps: itemDefaultProps(item),
+    render: ({ puck: _puck, ...props }) => <RegistryNode item={item} props={props} />,
+  }
+}
+
+export const PRIMITIVE_NAMES = PRIMITIVES.map((p) => p.name)
+
+export function buildConfig(): Config {
+  const components: Record<string, ComponentConfig<AnyProps>> = {}
+  for (const p of PRIMITIVES) components[p.name] = primitiveConfig(p)
+  for (const item of items) if (item.runtime !== 'react-native') components[item.id] = itemConfig(item)
+  return {
+    components,
+    root: {
+      fields: { title: { type: 'text', label: 'Título de la página' } },
+      render: ({ children }: { children?: ReactNode }) => <div className="min-h-screen bg-background font-sans text-foreground antialiased">{children}</div>,
+    },
+  } as Config
+}
