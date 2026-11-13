@@ -11,7 +11,8 @@
  */
 import { chromium, type Browser } from '@playwright/test'
 import { spawn, type ChildProcess } from 'node:child_process'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -22,7 +23,7 @@ const argv = process.argv.slice(2)
 const all = (k: string) => argv.flatMap((a, i) => (a === k && argv[i + 1] ? [argv[i + 1]!] : []))
 const one = (k: string) => all(k)[0]
 const write = !argv.includes('--no-write')
-const concurrency = Number(one('--concurrency') ?? 6)
+const concurrency = Number(one('--concurrency') ?? 3)
 
 type Entry = { id: string; dir: string; status: string; library: string; preview: { height: number } }
 const manifest = JSON.parse(readFileSync(join(reg, 'dist', 'manifest.json'), 'utf8')) as { items: Entry[] }
@@ -40,14 +41,20 @@ const IGNORE = [/Download the React DevTools/, /\[vite\]/, /favicon/, /THREE\.We
 async function startServer(): Promise<{ url: string; proc?: ChildProcess }> {
   const given = one('--url')
   if (given) return { url: given.replace(/\/$/, '') }
-  const port = 5199
-  const proc = spawn('npx', ['vite', '--port', String(port), '--strictPort'], { cwd: studio, stdio: 'pipe', env: { ...process.env } })
-  await new Promise<void>((res, rej) => {
-    const t = setTimeout(() => rej(new Error('vite no levantó en 60s')), 60000)
-    proc.stdout!.on('data', (d) => /Local:/.test(String(d)) && (clearTimeout(t), res()))
+  // puerto libre aleatorio (varios agentes pueden correr smoke en paralelo)
+  const port = 5200 + Math.floor(Math.random() * 700)
+  const proc = spawn('npx', ['vite', '--port', String(port)], { cwd: studio, stdio: 'pipe', env: { ...process.env } })
+  const url = await new Promise<string>((res, rej) => {
+    const t = setTimeout(() => rej(new Error('vite no levantó en 90s')), 90000)
+    let buf = ''
+    proc.stdout!.on('data', (d) => {
+      buf += String(d).replace(/\x1b\[[0-9;]*m/g, '')
+      const m = buf.match(/Local:\s+(http:\/\/localhost:\d+)/)
+      if (m) clearTimeout(t), res(m[1]!)
+    })
     proc.on('exit', (c) => rej(new Error('vite salió ' + c)))
   })
-  return { url: `http://localhost:${port}`, proc }
+  return { url, proc }
 }
 
 async function test(browser: Browser, url: string, item: Entry) {
@@ -82,6 +89,36 @@ async function test(browser: Browser, url: string, item: Entry) {
   }
   return errors
 }
+
+// semáforo global: máx 3 smoke simultáneos en la máquina (varios agentes en paralelo, RAM limitada)
+const SLOTS = 3
+const slotDir = (i: number) => join(tmpdir(), `tgh-smoke-slot-${i}`)
+async function acquire(): Promise<number> {
+  for (;;) {
+    for (let i = 0; i < SLOTS; i++) {
+      try {
+        mkdirSync(slotDir(i))
+        writeFileSync(join(slotDir(i), 'pid'), String(process.pid))
+        return i
+      } catch {
+        // slot ocupado: liberar si el proceso dueño murió
+        try {
+          const pid = Number(readFileSync(join(slotDir(i), 'pid'), 'utf8'))
+          process.kill(pid, 0)
+        } catch {
+          rmSync(slotDir(i), { recursive: true, force: true })
+        }
+      }
+    }
+    process.stdout.write('… esperando slot de smoke\n')
+    await new Promise((r) => setTimeout(r, 5000))
+  }
+}
+const slot = await acquire()
+const release = () => rmSync(slotDir(slot), { recursive: true, force: true })
+process.on('exit', release)
+process.on('SIGINT', () => process.exit(130))
+process.on('SIGTERM', () => process.exit(143))
 
 const { url, proc } = await startServer()
 const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
