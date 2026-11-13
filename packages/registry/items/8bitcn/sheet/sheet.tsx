@@ -11,7 +11,7 @@ import {
   SheetHeader as ShadcnSheetHeader,
   SheetTitle as ShadcnSheetTitle,
   SheetTrigger as ShadcnSheetTrigger,
-} from "./sheet";
+} from "@reg/shadcn/sheet/sheet";
 
 import "./retro.css";
 

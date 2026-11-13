@@ -12,7 +12,7 @@ import {
   BreadcrumbList as ShadcnBreadcrumbList,
   BreadcrumbPage as ShadcnBreadcrumbPage,
   BreadcrumbSeparator as ShadcnBreadcrumbSeparator,
-} from "./breadcrumb";
+} from "@reg/shadcn/breadcrumb/breadcrumb";
 
 import "./retro.css";
 

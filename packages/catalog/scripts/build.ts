@@ -10,7 +10,7 @@ import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { parse as parseYaml } from 'yaml'
 import { DATA_DIR, P, log, parseArgs, readJson, writeJson } from '../src/paths'
-import { AppEntry, type CatalogStats, type IndexFile, type IndexRow, TIERS, type Tier } from '../src/schema'
+import { AppEntry, type CatalogStats, type IndexFile, type IndexRow, SCORE_KEYS, TIERS, type Tier } from '../src/schema'
 
 function toRow(e: AppEntry): IndexRow {
   const desc = e.description ?? ''
@@ -36,9 +36,10 @@ function toRow(e: AppEntry): IndexRow {
     top: e.top ? 1 : 0,
     ci: e.ci.state,
     sec: { pol: e.security.securityPolicy ? 1 : 0, bot: e.security.dependencyBot, ssf: e.security.scorecard },
-    v: e.verify ? { ok: e.verify.tier === 'T2', at: e.verify.at.slice(0, 10), pm: e.verify.packageManager } : null,
+    v: e.verify ? { ok: e.verify.tier === 'T2', at: e.verify.at.slice(0, 10), pm: e.verify.packageManager, sha: e.verify.sha.slice(0, 10) } : null,
+    sha: e.metrics.headSha?.slice(0, 10) ?? null,
     src: e.sources,
-    sb: e.scoreBreakdown,
+    sb: SCORE_KEYS.map((k) => e.scoreBreakdown[k] ?? 0),
   }
 }
 
@@ -110,11 +111,12 @@ function main() {
     notFound: prevStats.notFound ?? 0,
     excluded: prevStats.excluded ?? {},
     indexed: entries.length,
+    yaml: prevStats.yaml ?? entries.length,
     tiers,
     kinds,
     bySource,
   }
-  const index: IndexFile = { generatedAt: new Date().toISOString(), stats, rows: entries.map(toRow) }
+  const index: IndexFile = { v: 2, generatedAt: new Date().toISOString(), stats, rows: entries.map(toRow) }
   writeJson(P.index, index)
   writeJson(P.stats, stats, true)
   writeSqlite(entries)

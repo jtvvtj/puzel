@@ -7,7 +7,7 @@ import { cva } from "class-variance-authority";
 
 import { cn } from "@reg/lib/utils";
 
-import { RadioGroup as ShadcnRadioGroup } from "./radio-group";
+import { RadioGroup as ShadcnRadioGroup } from "@reg/shadcn/radio-group/radio-group";
 
 import "./retro.css";
 

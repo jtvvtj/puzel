@@ -15,11 +15,11 @@ import {
   NavigationMenuLink as ShadcnNavigationMenuLink,
   NavigationMenuList as ShadcnNavigationMenuList,
   NavigationMenuTrigger as ShadcnNavigationMenuTrigger,
-} from "./navigation-menu";
+} from "@reg/shadcn/navigation-menu/navigation-menu";
 
 import "./retro.css";
 
-export { navigationMenuTriggerStyle } from "./navigation-menu";
+export { navigationMenuTriggerStyle } from "@reg/shadcn/navigation-menu/navigation-menu";
 
 export const navigationMenuVariants = cva("", {
   variants: {

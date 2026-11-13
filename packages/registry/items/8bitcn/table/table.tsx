@@ -15,7 +15,7 @@ import {
   TableHead as ShadcnTableHead,
   TableHeader as ShadcnTableHeader,
   TableRow as ShadcnTableRow,
-} from "./table";
+} from "@reg/shadcn/table/table";
 
 import "./retro.css";
 

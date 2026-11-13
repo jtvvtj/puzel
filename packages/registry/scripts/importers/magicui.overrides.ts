@@ -62,8 +62,8 @@ export const VARIANT_TITLES: Record<string, string> = {
   'animated-beam-unidirectional': 'Animated Beam · unidireccional',
 }
 
-const text = (def: string, label = 'Texto'): ItemInput['props'][string] => ({ type: 'text', label, default: def })
-const num = (def: number, label: string, min?: number, max?: number, step?: number): ItemInput['props'][string] => ({
+const text = (def: string, label = 'Texto'): NonNullable<ItemInput['props']>[string] => ({ type: 'text', label, default: def })
+const num = (def: number, label: string, min?: number, max?: number, step?: number): NonNullable<ItemInput['props']>[string] => ({
   type: 'number',
   label,
   default: def,
@@ -71,8 +71,8 @@ const num = (def: number, label: string, min?: number, max?: number, step?: numb
   ...(max != null ? { max } : {}),
   ...(step != null ? { step } : {}),
 })
-const color = (def: string, label: string): ItemInput['props'][string] => ({ type: 'color', label, default: def })
-const bool = (def: boolean, label: string): ItemInput['props'][string] => ({ type: 'boolean', label, default: def })
+const color = (def: string, label: string): NonNullable<ItemInput['props']>[string] => ({ type: 'color', label, default: def })
+const bool = (def: boolean, label: string): NonNullable<ItemInput['props']>[string] => ({ type: 'boolean', label, default: def })
 
 export const OVERRIDES: Record<string, Override> = {
   // ---- texto animado ----

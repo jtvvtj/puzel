@@ -13,7 +13,7 @@ import {
   DrawerPortal as ShadcnDrawerPortal,
   DrawerTitle as ShadcnDrawerTitle,
   DrawerTrigger as ShadcnDrawerTrigger,
-} from "./drawer";
+} from "@reg/shadcn/drawer/drawer";
 
 import "./retro.css";
 

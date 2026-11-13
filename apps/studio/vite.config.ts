@@ -24,6 +24,9 @@ export default defineConfig({
   build: {
     target: 'es2022',
     rollupOptions: {
+      // Un import roto en un componente vendorizado no debe tumbar todo el build:
+      // queda undefined y el smoke lo marca broken (se oculta del libro).
+      shimMissingExports: true,
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         preview: fileURLToPath(new URL('./preview.html', import.meta.url)),

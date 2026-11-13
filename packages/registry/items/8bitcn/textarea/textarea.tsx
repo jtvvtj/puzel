@@ -2,7 +2,7 @@ import { type VariantProps, cva } from "class-variance-authority";
 
 import { cn } from "@reg/lib/utils";
 
-import { Textarea as ShadcnTextarea } from "./textarea";
+import { Textarea as ShadcnTextarea } from "@reg/shadcn/textarea/textarea";
 
 import "./retro.css";
 

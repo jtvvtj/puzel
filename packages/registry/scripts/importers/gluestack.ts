@@ -16,7 +16,7 @@ import { ghTree, writeRnItem, type RnMeta } from './rn-common'
 const LIB = 'gluestack'
 const REPO = 'gluestack/gluestack-ui'
 
-const action = (d = 'info') => ({ type: 'select', label: 'Acción', options: ['error', 'warning', 'success', 'info', 'muted'], default: d }) as const
+const action = (d = 'info') => ({ type: 'select' as const, label: 'Acción', options: ['error', 'warning', 'success', 'info', 'muted'], default: d })
 const t = (label: string, d: string) => ({ type: 'text', label, default: d }) as const
 const b = (label: string, d: boolean) => ({ type: 'boolean', label, default: d }) as const
 const col = (label: string, d: string) => ({ type: 'color', label, default: d }) as const

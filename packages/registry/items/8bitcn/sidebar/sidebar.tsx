@@ -9,7 +9,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from "./sidebar";
+} from "@reg/shadcn/sidebar/sidebar";
 
 import "./retro.css";
 
