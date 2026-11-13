@@ -1,0 +1,53 @@
+{
+  "name": "popover-4",
+  "title": "Split button with popover to confirm multiple occurrences",
+  "description": "Particle de Popover de coss ui.",
+  "library": "coss",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "popover",
+    "button",
+    "checkbox",
+    "checkbox group",
+    "group",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Popover4",
+  "files": [
+    "p-popover-4.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/checkbox",
+    "coss/checkbox-group",
+    "coss/group",
+    "coss/label",
+    "coss/popover"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,55 @@
+{
+  "name": "metric-card",
+  "title": "Metric Card",
+  "description": "A revenue KPI card. Scrub a day, drag a range, or pick a segment; the number rolls, the line morphs and the breakdown follows.",
+  "library": "kokonut-ui",
+  "categories": [
+    "text-animation",
+    "input",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MetricCard",
+  "files": [
+    "metric-card.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text"
+    },
+    "defaultPeriod": {
+      "type": "number"
+    },
+    "format": {
+      "type": "select",
+      "options": [
+        "currency",
+        "number"
+      ]
+    },
+    "currency": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/metric-card",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

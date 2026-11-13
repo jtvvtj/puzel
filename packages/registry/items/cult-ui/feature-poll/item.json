@@ -1,0 +1,50 @@
+{
+  "name": "feature-poll",
+  "title": "Feature Poll",
+  "description": "Feature poll component with single or multiple selection, optional results, and keyboard navigation",
+  "library": "cult-ui",
+  "categories": [
+    "form",
+    "feature"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FeaturePoll",
+  "files": [
+    "feature-poll.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@radix-ui/react-use-controllable-state",
+    "lucide-react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/feature-poll",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

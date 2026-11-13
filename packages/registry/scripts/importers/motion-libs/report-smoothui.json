@@ -1,0 +1,14 @@
+{
+  "ok": 261,
+  "skipped": [
+    "smoothui/apple-invites: paquetes npm no instalados: popmotion",
+    "smoothui/job-listing-component: paquetes npm no instalados: usehooks-ts",
+    "smoothui/tweet-card: paquetes npm no instalados: react-tweet"
+  ],
+  "dropped": [],
+  "missing": [
+    "popmotion",
+    "usehooks-ts",
+    "react-tweet"
+  ]
+}

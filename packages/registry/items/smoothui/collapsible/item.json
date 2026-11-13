@@ -1,0 +1,46 @@
+{
+  "name": "collapsible",
+  "title": "Collapsible",
+  "description": "Animated Collapsible primitive for SmoothUI with CSS height panel animation.",
+  "library": "smoothui",
+  "categories": [
+    "tabs"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "collapsible.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/collapsible",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

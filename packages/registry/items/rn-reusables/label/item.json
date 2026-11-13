@@ -1,0 +1,57 @@
+{
+  "name": "label",
+  "title": "Label",
+  "description": "Etiqueta para campos de formulario.",
+  "library": "rn-reusables",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Label",
+  "files": [
+    "label.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "rn-reusables/text"
+  ],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Correo electrónico"
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactnativereusables.com/docs/components/label",
+    "repo": "https://github.com/founded-labs/react-native-reusables",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Founded Labs (React Native Reusables)",
+    "attribution": "Port a StyleSheet (sin NativeWind) de Founded Labs (React Native Reusables), licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

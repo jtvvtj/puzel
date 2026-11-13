@@ -1,0 +1,45 @@
+{
+  "name": "alert-4",
+  "title": "Info alert",
+  "description": "Particle de Alert de coss ui.",
+  "library": "coss",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "alert",
+    "info",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Alert4",
+  "files": [
+    "p-alert-4.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/alert"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

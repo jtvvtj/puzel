@@ -1,0 +1,47 @@
+{
+  "name": "profile-dropdown",
+  "title": "Account Menu",
+  "description": "An account card that morphs into its own menu, with account switching, status, theme and hold-to-sign-out.",
+  "library": "kokonut-ui",
+  "categories": [
+    "menu",
+    "avatar"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ProfileDropdown",
+  "files": [
+    "profile-dropdown.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "defaultAccountId": {
+      "type": "text"
+    },
+    "holdDuration": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/profile-dropdown",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

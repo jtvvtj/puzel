@@ -1,0 +1,40 @@
+{
+  "name": "terminal-ui",
+  "title": "Terminal Ui",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NewIntroSequence",
+  "files": [
+    "terminal-ui.tsx",
+    "shimmer-loader.tsx",
+    "typing-writter.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/terminal-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,102 @@
+{
+  "name": "bg-animate-button",
+  "title": "Bg Animate Button",
+  "description": "Button component with animated background effects and gradient transitions",
+  "library": "cult-ui",
+  "categories": [
+    "background",
+    "button"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BgAnimateButton",
+  "files": [
+    "bg-animate-button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@radix-ui/react-slot",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "primary",
+        "success",
+        "secondary",
+        "destructive",
+        "ghost"
+      ]
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "lg",
+        "default"
+      ]
+    },
+    "shadow": {
+      "type": "select",
+      "options": [
+        "flat",
+        "soft",
+        "base",
+        "deep",
+        "deeper"
+      ]
+    },
+    "rounded": {
+      "type": "select",
+      "options": [
+        "full",
+        "xl",
+        "2xl",
+        "3xl",
+        "sm",
+        "xs",
+        "base"
+      ]
+    },
+    "asChild": {
+      "type": "boolean"
+    },
+    "showBackground": {
+      "type": "boolean"
+    },
+    "animation": {
+      "type": "select",
+      "options": [
+        "spin",
+        "pulse",
+        "spin-slow",
+        "spin-fast",
+        "spin"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/bg-animate-button",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

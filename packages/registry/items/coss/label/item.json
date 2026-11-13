@@ -1,0 +1,42 @@
+{
+  "name": "label",
+  "title": "Label",
+  "description": "Etiqueta accesible para controles de formulario.",
+  "library": "coss",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "label",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Label",
+  "files": [
+    "label.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/label",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,64 @@
+{
+  "name": "code-block",
+  "title": "Code Block",
+  "description": "A CodeBlock component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "code-block.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "code": {
+      "type": "text"
+    },
+    "copyable": {
+      "type": "boolean"
+    },
+    "filename": {
+      "type": "text"
+    },
+    "showLineNumbers": {
+      "type": "boolean"
+    },
+    "typing": {
+      "type": "boolean"
+    },
+    "typingSpeed": {
+      "type": "number"
+    },
+    "wrap": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/code-block",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

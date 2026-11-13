@@ -1,0 +1,44 @@
+{
+  "name": "calendar",
+  "title": "Calendar",
+  "description": "Calendario para elegir fechas o rangos.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "calendar",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Calendar",
+  "files": [
+    "calendar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "react-day-picker"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/calendar",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

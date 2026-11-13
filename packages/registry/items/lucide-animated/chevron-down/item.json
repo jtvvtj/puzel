@@ -1,0 +1,42 @@
+{
+  "name": "chevron-down",
+  "title": "Chevron Down",
+  "description": "Componente Chevron Down de Lucide Animated.",
+  "library": "lucide-animated",
+  "categories": [
+    "icon"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChevronDownIcon",
+  "files": [
+    "chevron-down.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 200,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://lucide-animated.com",
+    "repo": "https://github.com/pqoqubbw/icons",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "pqoqubbw"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

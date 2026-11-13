@@ -1,0 +1,46 @@
+{
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "Accessible loading Spinner for SmoothUI with Motion and reduced-motion support.",
+  "library": "smoothui",
+  "categories": [
+    "loader"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "spinner.tsx",
+    "animation.ts",
+    "springs.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/spinner",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

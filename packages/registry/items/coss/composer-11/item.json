@@ -1,0 +1,46 @@
+{
+  "name": "composer-11",
+  "title": "Compact rounded adaptive composer with a circular send button",
+  "description": "Particle de Composer de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "composer",
+    "text editor",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Composer11",
+  "files": [
+    "p-composer-11.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/composer"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

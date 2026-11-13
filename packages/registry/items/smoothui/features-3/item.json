@@ -1,0 +1,47 @@
+{
+  "name": "features-3",
+  "title": "Features 3",
+  "description": "Alternating features block with side-by-side layout",
+  "library": "smoothui",
+  "categories": [
+    "feature"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "features-3.tsx",
+    "smoothui-data.ts",
+    "component-meta.ts",
+    "smoothui-schema.ts",
+    "people.ts",
+    "cast.ts",
+    "scenes.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/blocks",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

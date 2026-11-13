@@ -1,0 +1,55 @@
+{
+  "name": "marquee",
+  "title": "Marquee",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Marquee",
+  "files": [
+    "marquee.tsx"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "reverse": {
+      "type": "boolean"
+    },
+    "pauseOnHover": {
+      "type": "boolean"
+    },
+    "vertical": {
+      "type": "boolean"
+    },
+    "repeat": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/marquee",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

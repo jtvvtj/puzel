@@ -1,0 +1,42 @@
+{
+  "name": "bubble",
+  "title": "Bubble",
+  "description": "Burbuja de mensaje para interfaces de chat.",
+  "library": "shadcn",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "chat",
+    "ai"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Bubble",
+  "files": [
+    "bubble.tsx"
+  ],
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/bubble",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

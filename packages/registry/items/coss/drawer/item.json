@@ -1,0 +1,53 @@
+{
+  "name": "drawer",
+  "title": "Drawer",
+  "description": "Panel deslizable desde un borde, ideal para móvil.",
+  "library": "coss",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "drawer",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Drawer",
+  "files": [
+    "drawer.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/scroll-area"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/drawer",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

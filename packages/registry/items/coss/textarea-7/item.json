@@ -1,0 +1,44 @@
+{
+  "name": "textarea-7",
+  "title": "Textarea with label and required indicator",
+  "description": "Particle de Textarea de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "textarea",
+    "label",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Textarea7",
+  "files": [
+    "p-textarea-7.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/label",
+    "coss/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

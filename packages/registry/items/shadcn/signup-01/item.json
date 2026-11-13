@@ -1,0 +1,45 @@
+{
+  "name": "signup-01",
+  "title": "Registro 01",
+  "description": "Formulario de registro simple.",
+  "library": "shadcn",
+  "categories": [
+    "auth",
+    "form"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Signup01",
+  "files": [
+    "signup-01.tsx",
+    "signup-form.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/input",
+    "shadcn/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 720,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks#signup-01",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

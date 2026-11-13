@@ -1,0 +1,9 @@
+{
+  "library": "motion-primitives",
+  "title": "Motion Primitives",
+  "url": "https://motion-primitives.com",
+  "repo": "https://github.com/ibelick/motion-primitives",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Primitivas de animación con Motion para React (Julien Thibeaut / ibelick). Solo componentes gratuitos del registry público."
+}

@@ -1,0 +1,44 @@
+{
+  "name": "marquee-along-svg-path",
+  "title": "Marquee Along Svg Path",
+  "description": "Componente Marquee Along Svg Path de Fancy Components.",
+  "library": "fancy",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MarqueeAlongSvgPath",
+  "files": [
+    "marquee-along-svg-path.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/marquee-along-svg-path",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

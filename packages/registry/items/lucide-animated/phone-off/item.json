@@ -1,0 +1,43 @@
+{
+  "name": "phone-off",
+  "title": "Phone Off",
+  "description": "Componente Phone Off de Lucide Animated.",
+  "library": "lucide-animated",
+  "categories": [
+    "input",
+    "icon"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PhoneOffIcon",
+  "files": [
+    "phone-off.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 200,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://lucide-animated.com",
+    "repo": "https://github.com/pqoqubbw/icons",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "pqoqubbw"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

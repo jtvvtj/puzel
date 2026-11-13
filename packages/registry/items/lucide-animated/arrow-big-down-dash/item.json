@@ -1,0 +1,42 @@
+{
+  "name": "arrow-big-down-dash",
+  "title": "Arrow Big Down Dash",
+  "description": "Componente Arrow Big Down Dash de Lucide Animated.",
+  "library": "lucide-animated",
+  "categories": [
+    "icon"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ArrowBigDownDashIcon",
+  "files": [
+    "arrow-big-down-dash.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 200,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://lucide-animated.com",
+    "repo": "https://github.com/pqoqubbw/icons",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "pqoqubbw"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

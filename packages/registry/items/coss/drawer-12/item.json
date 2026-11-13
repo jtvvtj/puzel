@@ -1,0 +1,49 @@
+{
+  "name": "drawer-12",
+  "title": "Responsive edit profile: dialog on desktop, drawer on mobile",
+  "description": "Particle de Drawer de coss ui.",
+  "library": "coss",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "drawer",
+    "dialog",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Drawer12",
+  "files": [
+    "p-drawer-12.tsx",
+    "use-media-query.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/button",
+    "coss/dialog",
+    "coss/drawer",
+    "coss/field",
+    "coss/form",
+    "coss/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "clerk-otp",
+  "title": "Clerk OTP",
+  "description": "A clerk OTP component.",
+  "library": "eldora-ui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "clerk-otp.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "delay": {
+      "type": "number"
+    },
+    "cardTitle": {
+      "type": "text"
+    },
+    "cardDescription": {
+      "type": "text"
+    },
+    "whileHover": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/clerk-otp",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

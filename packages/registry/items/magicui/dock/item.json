@@ -1,0 +1,67 @@
+{
+  "name": "dock",
+  "title": "Dock",
+  "description": "An implementation of the MacOS dock using react + tailwindcss + motion",
+  "library": "magicui",
+  "categories": [
+    "navigation",
+    "menu"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dock",
+  "files": [
+    "dock.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "iconSize": {
+      "type": "number"
+    },
+    "iconMagnification": {
+      "type": "number"
+    },
+    "disableMagnification": {
+      "type": "boolean"
+    },
+    "iconDistance": {
+      "type": "number"
+    },
+    "direction": {
+      "type": "select",
+      "options": [
+        "top",
+        "middle",
+        "bottom"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 240,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/dock",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

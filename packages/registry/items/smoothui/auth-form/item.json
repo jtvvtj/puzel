@@ -1,0 +1,51 @@
+{
+  "name": "auth-form",
+  "title": "Auth Form",
+  "description": "A presentation-only sign-in / sign-up form that reveals fields progressively and stays fully accessible.",
+  "library": "smoothui",
+  "categories": [
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "auth-form.tsx",
+    "animation.ts",
+    "springs.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "error": {
+      "type": "text"
+    },
+    "showMagicLink": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/auth-form",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

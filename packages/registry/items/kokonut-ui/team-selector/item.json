@@ -1,0 +1,62 @@
+{
+  "name": "team-selector",
+  "title": "Team Selector",
+  "description": "Seat picker with a scrubbable number, generated avatars and an optional rolling price line.",
+  "library": "kokonut-ui",
+  "categories": [
+    "input",
+    "avatar"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TeamSelector",
+  "files": [
+    "team-selector.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "defaultValue": {
+      "type": "number"
+    },
+    "value": {
+      "type": "number"
+    },
+    "min": {
+      "type": "number"
+    },
+    "max": {
+      "type": "number"
+    },
+    "label": {
+      "type": "text"
+    },
+    "pricePerSeat": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/team-selector",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

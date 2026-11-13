@@ -1,0 +1,71 @@
+{
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "An animated Checkbox component for SmoothUI with checkmark and indeterminate state animations.",
+  "library": "smoothui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "checkbox.tsx",
+    "animation.ts",
+    "springs.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "checked": {
+      "type": "boolean"
+    },
+    "defaultChecked": {
+      "type": "boolean"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "id": {
+      "type": "text"
+    },
+    "indeterminate": {
+      "type": "boolean"
+    },
+    "name": {
+      "type": "text"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "value": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/checkbox",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

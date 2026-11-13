@@ -1,0 +1,73 @@
+{
+  "name": "figma-comment",
+  "title": "Figma Comment",
+  "description": "A FigmaComment component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "figma-comment.tsx",
+    "use-click-outside.tsx",
+    "smoothui-data.ts",
+    "people.ts",
+    "component-meta.ts",
+    "smoothui-schema.ts",
+    "cast.ts",
+    "scenes.ts",
+    "smoothui-data-2.ts",
+    "people-2.ts",
+    "component-meta-2.ts",
+    "smoothui-schema-2.ts",
+    "cast-2.ts",
+    "scenes-2.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/avatar"
+  ],
+  "props": {
+    "authorName": {
+      "type": "text"
+    },
+    "avatarAlt": {
+      "type": "text"
+    },
+    "avatarUrl": {
+      "type": "text"
+    },
+    "message": {
+      "type": "text"
+    },
+    "timestamp": {
+      "type": "text"
+    },
+    "width": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/figma-comment",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

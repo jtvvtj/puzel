@@ -1,0 +1,46 @@
+{
+  "name": "login-04",
+  "title": "Login 04",
+  "description": "Inicio de sesión con formulario e imagen en una tarjeta.",
+  "library": "shadcn",
+  "categories": [
+    "auth",
+    "form"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Login04",
+  "files": [
+    "login-04.tsx",
+    "login-form.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/input",
+    "shadcn/label",
+    "shadcn/field"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 720,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks#login-04",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

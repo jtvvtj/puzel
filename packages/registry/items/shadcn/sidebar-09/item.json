@@ -1,0 +1,51 @@
+{
+  "name": "sidebar-09",
+  "title": "Sidebar 09",
+  "description": "Barras laterales anidadas y colapsables (estilo cliente de correo).",
+  "library": "shadcn",
+  "categories": [
+    "navigation",
+    "layout",
+    "dashboard"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sidebar09",
+  "files": [
+    "sidebar-09.tsx",
+    "app-sidebar.tsx",
+    "nav-user.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/sidebar",
+    "shadcn/breadcrumb",
+    "shadcn/separator",
+    "shadcn/collapsible",
+    "shadcn/dropdown-menu",
+    "shadcn/avatar",
+    "shadcn/switch",
+    "shadcn/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 720,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks#sidebar-09",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

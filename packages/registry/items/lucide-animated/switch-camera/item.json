@@ -1,0 +1,43 @@
+{
+  "name": "switch-camera",
+  "title": "Switch Camera",
+  "description": "Componente Switch Camera de Lucide Animated.",
+  "library": "lucide-animated",
+  "categories": [
+    "toggle",
+    "icon"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchCameraIcon",
+  "files": [
+    "switch-camera.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 200,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://lucide-animated.com",
+    "repo": "https://github.com/pqoqubbw/icons",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "pqoqubbw"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

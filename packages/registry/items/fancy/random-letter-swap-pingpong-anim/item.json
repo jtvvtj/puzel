@@ -1,0 +1,38 @@
+{
+  "name": "random-letter-swap-pingpong-anim",
+  "title": "Random Letter Swap Pingpong Anim",
+  "description": "Componente Random Letter Swap Pingpong Anim de Fancy Components.",
+  "library": "fancy",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RandomLetterSwapPingPong",
+  "files": [
+    "random-letter-swap-pingpong-anim.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/random-letter-swap-pingpong-anim",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

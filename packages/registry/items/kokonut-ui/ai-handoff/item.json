@@ -1,0 +1,66 @@
+{
+  "name": "ai-handoff",
+  "title": "AI Handoff",
+  "description": "The assistant hands the chat to a person, with what they will see so you don't repeat yourself. The queue counts down and the agent joins the thread.",
+  "library": "kokonut-ui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AIHandoff",
+  "files": [
+    "ai-handoff.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "prompt": {
+      "type": "text"
+    },
+    "message": {
+      "type": "text"
+    },
+    "team": {
+      "type": "text"
+    },
+    "position": {
+      "type": "number"
+    },
+    "reply": {
+      "type": "text"
+    },
+    "waitHint": {
+      "type": "text"
+    },
+    "stepMs": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/ai-handoff",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+}

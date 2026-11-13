@@ -1,0 +1,47 @@
+{
+  "name": "calendar-27",
+  "title": "Calendar 27",
+  "description": "Filtro de gráfico por fechas.",
+  "library": "shadcn",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "calendar",
+    "fecha",
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Calendar27",
+  "files": [
+    "calendar-27.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/calendar",
+    "shadcn/chart",
+    "shadcn/card",
+    "shadcn/popover",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks/calendar#calendar-27",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

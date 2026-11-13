@@ -1,0 +1,52 @@
+{
+  "name": "tilt",
+  "title": "Tilt",
+  "description": "A component that applies 3D tilt effects to elements based on cursor position.",
+  "library": "motion-primitives",
+  "categories": [
+    "3d"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tilt",
+  "files": [
+    "tilt.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "rotationFactor": {
+      "type": "number"
+    },
+    "isRevese": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/tilt",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "chart-line-dots-colors",
+  "title": "Gráfico de líneas con puntos de colores",
+  "description": "Gráfico de líneas con puntos de colores (Recharts) dentro de una tarjeta, con tema claro/oscuro.",
+  "library": "shadcn",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "chart",
+    "recharts",
+    "line"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartLineDotsColors",
+  "files": [
+    "chart-line-dots-colors.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/card",
+    "shadcn/chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/charts/line#chart-line-dots-colors",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

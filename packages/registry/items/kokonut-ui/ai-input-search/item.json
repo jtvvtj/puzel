@@ -1,0 +1,44 @@
+{
+  "name": "ai-input-search",
+  "title": "AI Input Search",
+  "description": "AI composer with a Tools menu (browse, investigate, draft, run code, reason), a model picker and a live trace that stacks each source's avatar as it is read.",
+  "library": "kokonut-ui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AI_Input_Search",
+  "files": [
+    "ai-input-search.tsx",
+    "use-auto-resize-textarea.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/dropdown-menu",
+    "shadcn/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/ai-input-search",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+}

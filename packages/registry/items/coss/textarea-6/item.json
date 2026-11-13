@@ -1,0 +1,45 @@
+{
+  "name": "textarea-6",
+  "title": "Textarea in form",
+  "description": "Particle de Textarea de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "textarea",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Textarea6",
+  "files": [
+    "p-textarea-6.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/button",
+    "coss/field",
+    "coss/form",
+    "coss/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

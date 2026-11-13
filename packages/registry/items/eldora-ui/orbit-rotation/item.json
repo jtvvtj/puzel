@@ -1,0 +1,59 @@
+{
+  "name": "orbit-rotation",
+  "title": "Orbit Rotation",
+  "description": "An orbit rotation component with customizable icons.",
+  "library": "eldora-ui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "OrbitRotation",
+  "files": [
+    "orbit-rotation.tsx",
+    "icons-ri-fa.tsx",
+    "icons-ri-si.tsx",
+    "icons-ri-fa-2.tsx",
+    "icons-ri-si-2.tsx",
+    "og-logo.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "orbitCount": {
+      "type": "number"
+    },
+    "orbitGap": {
+      "type": "number"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/orbit-rotation",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

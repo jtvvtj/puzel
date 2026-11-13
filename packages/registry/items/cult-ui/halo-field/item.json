@@ -1,0 +1,41 @@
+{
+  "name": "halo-field",
+  "title": "Halo Field",
+  "description": "Form field layout (label, description, error) for HaloInput and HaloTextarea",
+  "library": "cult-ui",
+  "categories": [
+    "input",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HaloField",
+  "files": [
+    "halo-field.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "cult-ui/halo-input",
+    "shadcn/field"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/halo-field",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

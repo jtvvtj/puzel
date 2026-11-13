@@ -1,0 +1,44 @@
+{
+  "name": "calendar-14",
+  "title": "Calendar without arrow navigation (dropdown only)",
+  "description": "Particle de Calendar de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "calendar",
+    "select",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Calendar14",
+  "files": [
+    "p-calendar-14.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/calendar",
+    "coss/select"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

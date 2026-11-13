@@ -1,0 +1,46 @@
+{
+  "name": "empty",
+  "title": "Empty",
+  "description": "Estado vacío con ícono, texto y acción.",
+  "library": "coss",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "empty",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Empty",
+  "files": [
+    "empty.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/empty",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

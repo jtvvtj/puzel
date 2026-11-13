@@ -7,7 +7,15 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "vitest run --passWithNoTests",
+    "refresh": "tsx scripts/refresh.ts",
+    "discover": "tsx scripts/discover.ts",
+    "enrich": "tsx scripts/enrich.ts",
+    "score": "tsx scripts/score.ts",
+    "build": "tsx scripts/build.ts",
+    "pin": "tsx scripts/pin.ts",
+    "clone": "tsx scripts/clone.ts",
+    "verify": "tsx scripts/verify.ts",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {

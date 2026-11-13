@@ -1,0 +1,43 @@
+{
+  "name": "layout-panel-top",
+  "title": "Layout Panel Top",
+  "description": "Componente Layout Panel Top de Lucide Animated.",
+  "library": "lucide-animated",
+  "categories": [
+    "icon",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LayoutPanelTopIcon",
+  "files": [
+    "layout-panel-top.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 200,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://lucide-animated.com",
+    "repo": "https://github.com/pqoqubbw/icons",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "pqoqubbw"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,9 @@
+{
+  "library": "rn-reusables",
+  "title": "React Native Reusables",
+  "url": "https://reactnativereusables.com",
+  "repo": "https://github.com/founded-labs/react-native-reusables",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Componentes estilo shadcn/ui para React Native. Portados a StyleSheet (sin NativeWind ni @rn-primitives) para correr bajo react-native-web."
+}

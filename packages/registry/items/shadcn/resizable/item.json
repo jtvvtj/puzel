@@ -1,0 +1,39 @@
+{
+  "name": "resizable",
+  "title": "Resizable",
+  "description": "Paneles redimensionables arrastrando el divisor.",
+  "library": "shadcn",
+  "categories": [
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ResizableHandle",
+  "files": [
+    "resizable.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-resizable-panels@^4"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/resizable",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

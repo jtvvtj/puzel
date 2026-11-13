@@ -1,11 +1,11 @@
 {
   "name": "checkbox",
   "title": "Checkbox",
-  "description": "",
+  "description": "Casilla de verificación.",
   "library": "shadcn",
   "categories": [
     "input",
-    "toggle"
+    "form"
   ],
   "tags": [],
   "platforms": [
@@ -29,9 +29,11 @@
     "theme": "both"
   },
   "source": {
-    "url": "https://ui.shadcn.com/r/styles/new-york-v4/checkbox.json",
+    "url": "https://ui.shadcn.com/docs/components/checkbox",
     "license": "MIT",
-    "licenseKind": "permissive"
+    "licenseKind": "permissive",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "author": "shadcn"
   },
   "status": "ok",
   "addedAt": "2026-11-13"

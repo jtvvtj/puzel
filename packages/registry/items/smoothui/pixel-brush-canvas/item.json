@@ -1,0 +1,58 @@
+{
+  "name": "pixel-brush-canvas",
+  "title": "Pixel Brush Canvas",
+  "description": "A PixelBrushCanvas component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "pixel-brush-canvas.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "color": {
+      "type": "number"
+    },
+    "grid": {
+      "type": "boolean"
+    },
+    "height": {
+      "type": "number"
+    },
+    "pixelSize": {
+      "type": "number"
+    },
+    "showTools": {
+      "type": "boolean"
+    },
+    "width": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/pixel-brush-canvas",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

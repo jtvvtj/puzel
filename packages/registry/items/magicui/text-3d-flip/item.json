@@ -1,0 +1,49 @@
+{
+  "name": "text-3d-flip",
+  "title": "Text 3D Flip",
+  "description": "A text effect that flips each letter in 3D with a staggered animation on hover.",
+  "library": "magicui",
+  "categories": [
+    "text-animation",
+    "3d"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Text3DFlip",
+  "files": [
+    "text-3d-flip.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Voltear"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/text-3d-flip",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "page.goto: Timeout 45000ms exceeded."
+}

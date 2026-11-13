@@ -1,0 +1,42 @@
+{
+  "name": "calendar-9",
+  "title": "Calendar with rounded day buttons",
+  "description": "Particle de Calendar de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "calendar",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Calendar9",
+  "files": [
+    "p-calendar-9.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/calendar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

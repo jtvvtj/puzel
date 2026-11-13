@@ -1,0 +1,62 @@
+{
+  "name": "chat-demo",
+  "title": "Chat Demo",
+  "description": "Chat grupal interactivo con drawer responsivo y estados de conversación.",
+  "library": "coss",
+  "categories": [
+    "mobile-screen"
+  ],
+  "tags": [
+    "chat demo",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChatDemo",
+  "files": [
+    "chat-demo.tsx",
+    "chat-demo-composer.tsx",
+    "chat-demo-emoji.ts",
+    "chat-demo-message-info.tsx",
+    "chat-demo-message.tsx",
+    "chat-demo-receipts.ts",
+    "chat-demo-reply-focus.tsx",
+    "chat-demo-scenarios.tsx",
+    "chat-demo-state.ts",
+    "use-media-query.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "coss/alert-dialog",
+    "coss/avatar",
+    "coss/badge",
+    "coss/button",
+    "coss/chat",
+    "coss/composer",
+    "coss/drawer",
+    "coss/menu",
+    "coss/tooltip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/chat-demo",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

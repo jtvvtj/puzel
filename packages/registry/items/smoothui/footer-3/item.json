@@ -1,0 +1,74 @@
+{
+  "name": "footer-3",
+  "title": "Footer 3",
+  "description": "Mega footer with newsletter and social links",
+  "library": "smoothui",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "footer-3.tsx",
+    "shared.ts",
+    "animated-group.tsx",
+    "animated-text.tsx",
+    "hero-header.tsx",
+    "logos.tsx",
+    "newsletter-form.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/field",
+    "smoothui/input",
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "copyright": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "buttonText": {
+      "type": "text"
+    },
+    "href": {
+      "type": "text"
+    },
+    "label": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/blocks",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

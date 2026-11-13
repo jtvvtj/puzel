@@ -1,0 +1,42 @@
+{
+  "name": "dot-pattern-linear-gradient",
+  "title": "Dot Pattern · linear gradient",
+  "description": "Example showing a dot pattern with linear gradient effects.",
+  "library": "magicui",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "dot-pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DotPatternLinearGradient",
+  "files": [
+    "dot-pattern-linear-gradient.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/dot-pattern"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/dot-pattern",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

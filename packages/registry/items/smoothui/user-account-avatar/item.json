@@ -1,0 +1,53 @@
+{
+  "name": "user-account-avatar",
+  "title": "User Account Avatar",
+  "description": "A UserAccountAvatar component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "user-account-avatar.tsx",
+    "smoothui-data.ts",
+    "people.ts",
+    "component-meta.ts",
+    "smoothui-schema.ts",
+    "cast.ts",
+    "scenes.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react",
+    "@radix-ui/react-popover"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "inline": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/user-account-avatar",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "shine-border-2",
+  "title": "Shine Border · variante 2",
+  "description": "Second example showing an animated shining border effect.",
+  "library": "magicui",
+  "categories": [
+    "effect",
+    "card"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "shine-border"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ShineBorderDemo2",
+  "files": [
+    "shine-border-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/shine-border",
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/input",
+    "shadcn/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/shine-border",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "page.goto: Timeout 45000ms exceeded."
+}

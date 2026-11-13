@@ -1,0 +1,60 @@
+{
+  "name": "magnetic",
+  "title": "Magnetic",
+  "description": "A component that creates a magnetic attraction effect on hover.",
+  "library": "motion-primitives",
+  "categories": [
+    "effect"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Magnetic",
+  "files": [
+    "magnetic.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "intensity": {
+      "type": "number"
+    },
+    "range": {
+      "type": "number"
+    },
+    "actionArea": {
+      "type": "select",
+      "options": [
+        "self",
+        "parent",
+        "global"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/magnetic",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

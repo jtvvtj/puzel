@@ -1,0 +1,48 @@
+{
+  "name": "kbd",
+  "title": "Kbd",
+  "description": "Representa teclas y atajos de teclado.",
+  "library": "coss",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "kbd",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Kbd",
+  "files": [
+    "kbd.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Tecla"
+    }
+  },
+  "defaultProps": {
+    "children": "⌘K"
+  },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/kbd",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

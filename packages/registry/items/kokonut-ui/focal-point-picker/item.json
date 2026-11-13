@@ -1,0 +1,48 @@
+{
+  "name": "focal-point-picker",
+  "title": "Focal Point Picker",
+  "description": "Set where a photo's subject is and see every crop follow it live. Hover a crop to see what it cuts.",
+  "library": "kokonut-ui",
+  "categories": [
+    "media",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FocalPointPicker",
+  "files": [
+    "focal-point-picker.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "src": {
+      "type": "text"
+    },
+    "alt": {
+      "type": "text"
+    },
+    "imageRatio": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/focal-point-picker",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

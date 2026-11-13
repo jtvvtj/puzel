@@ -1,0 +1,38 @@
+{
+  "name": "letter-swap-forward-anim",
+  "title": "Letter Swap Forward Anim",
+  "description": "Componente Letter Swap Forward Anim de Fancy Components.",
+  "library": "fancy",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LetterSwapForward",
+  "files": [
+    "letter-swap-forward-anim.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/letter-swap-forward-anim",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

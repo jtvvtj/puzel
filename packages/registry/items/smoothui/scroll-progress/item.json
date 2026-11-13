@@ -1,0 +1,59 @@
+{
+  "name": "scroll-progress",
+  "title": "Scroll Progress",
+  "description": "A reading-progress indicator with bar, ring, number and segmented variants.",
+  "library": "smoothui",
+  "categories": [
+    "loader",
+    "scroll"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "scroll-progress.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "color": {
+      "type": "color"
+    },
+    "segments": {
+      "type": "number"
+    },
+    "showLabel": {
+      "type": "boolean"
+    },
+    "size": {
+      "type": "number"
+    },
+    "smooth": {
+      "type": "boolean"
+    },
+    "thickness": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/scroll-progress",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

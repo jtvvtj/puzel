@@ -1,0 +1,38 @@
+{
+  "name": "glitch-text",
+  "title": "Glitch Text",
+  "description": "Flat text that cuts into hard-shifted bands with a thin red/cyan split, on idle, hover or text change.",
+  "library": "kokonut-ui",
+  "categories": [
+    "text-animation",
+    "effect",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlitchText",
+  "files": [
+    "glitch-text.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/glitch-text",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

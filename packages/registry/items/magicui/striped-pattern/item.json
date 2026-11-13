@@ -1,0 +1,48 @@
+{
+  "name": "striped-pattern",
+  "title": "Striped Pattern",
+  "description": "A background striped pattern made with SVGs, fully customizable using Tailwind CSS.",
+  "library": "magicui",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StripedPattern",
+  "files": [
+    "striped-pattern.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "direction": {
+      "type": "select",
+      "options": [
+        "left",
+        "right"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/striped-pattern",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "page.waitForFunction: Timeout 30000ms exceeded."
+}

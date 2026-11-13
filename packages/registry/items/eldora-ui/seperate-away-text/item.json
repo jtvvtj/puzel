@@ -1,0 +1,47 @@
+{
+  "name": "seperate-away-text",
+  "title": "Seperate Away Text",
+  "description": "A seperate away text component.",
+  "library": "eldora-ui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SeparateAwayText",
+  "files": [
+    "seperate-away-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "clsx"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "textLeft": {
+      "type": "text"
+    },
+    "textRight": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/seperate-away-text",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

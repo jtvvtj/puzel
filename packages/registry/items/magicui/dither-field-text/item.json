@@ -1,0 +1,43 @@
+{
+  "name": "dither-field-text",
+  "title": "Dither Field · text",
+  "description": "A large heading filled with a cloud dither field through a mix-blend-mode overlay.",
+  "library": "magicui",
+  "categories": [
+    "background",
+    "effect"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "dither-field"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DitherFieldTextDemo",
+  "files": [
+    "dither-field-text.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/dither-field"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/dither-field",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

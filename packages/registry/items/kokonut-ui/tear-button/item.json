@@ -1,0 +1,55 @@
+{
+  "name": "tear-button",
+  "title": "Tear Button",
+  "description": "A confirm button you tear off like a ticket stub, hole by hole.",
+  "library": "kokonut-ui",
+  "categories": [
+    "button"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TearButton",
+  "files": [
+    "tear-button.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "stubLabel": {
+      "type": "text"
+    },
+    "confirmedLabel": {
+      "type": "text"
+    },
+    "confirmedDescription": {
+      "type": "text"
+    },
+    "resetAfter": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/tear-button",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

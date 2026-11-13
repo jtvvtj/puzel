@@ -1,0 +1,46 @@
+{
+  "name": "field-7",
+  "title": "Field with autocomplete",
+  "description": "Particle de Field de coss ui.",
+  "library": "coss",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "field",
+    "autocomplete",
+    "input",
+    "label",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Field7",
+  "files": [
+    "p-field-7.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/autocomplete",
+    "coss/field"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

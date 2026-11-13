@@ -1,0 +1,71 @@
+{
+  "name": "halo-toast",
+  "title": "Halo Toast",
+  "description": "Sonner-backed polished toasts with rim variants; mount PolishedToaster once in the root layout",
+  "library": "cult-ui",
+  "categories": [
+    "feedback",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PolishedToastSurface",
+  "files": [
+    "halo-toast.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "sonner"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "messageKey": {
+      "type": "text"
+    },
+    "politeness": {
+      "type": "select",
+      "options": [
+        "status",
+        "alert"
+      ]
+    },
+    "translucent": {
+      "type": "boolean"
+    },
+    "closeButton": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/halo-toast",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

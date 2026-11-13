@@ -1,0 +1,65 @@
+{
+  "name": "faq-3",
+  "title": "Faq 3",
+  "description": "Searchable FAQ section with filter animations",
+  "library": "smoothui",
+  "categories": [
+    "faq"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "faq-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/accordion",
+    "smoothui/field",
+    "smoothui/input"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "question": {
+      "type": "text"
+    },
+    "answer": {
+      "type": "text"
+    },
+    "noResultsText": {
+      "type": "text"
+    },
+    "searchPlaceholder": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/blocks",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

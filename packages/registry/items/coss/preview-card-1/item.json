@@ -1,0 +1,45 @@
+{
+  "name": "preview-card-1",
+  "title": "Preview card with popup",
+  "description": "Particle de Preview Card de coss ui.",
+  "library": "coss",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "preview card",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PreviewCard1",
+  "files": [
+    "p-preview-card-1.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/preview-card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

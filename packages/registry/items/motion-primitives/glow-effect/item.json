@@ -1,0 +1,48 @@
+{
+  "name": "glow-effect",
+  "title": "Glow Effect",
+  "description": "A component that creates a glowing effect on elements based on cursor movement.",
+  "library": "motion-primitives",
+  "categories": [
+    "effect"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlowEffect",
+  "files": [
+    "glow-effect.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "scale": {
+      "type": "number"
+    },
+    "duration": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/glow-effect",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

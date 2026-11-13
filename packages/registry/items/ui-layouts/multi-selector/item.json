@@ -1,0 +1,73 @@
+{
+  "name": "multi-selector",
+  "title": "Multi Selector",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MultiSelect",
+  "files": [
+    "multi-selector.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/command",
+    "shadcn/popover"
+  ],
+  "props": {
+    "label": {
+      "type": "text"
+    },
+    "value": {
+      "type": "text"
+    },
+    "disable": {
+      "type": "boolean"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "animation": {
+      "type": "number"
+    },
+    "maxCount": {
+      "type": "number"
+    },
+    "modalPopover": {
+      "type": "boolean"
+    },
+    "asChild": {
+      "type": "boolean"
+    },
+    "popoverClass": {
+      "type": "text"
+    },
+    "showall": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/multi-selector",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

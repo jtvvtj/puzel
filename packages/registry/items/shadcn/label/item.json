@@ -1,10 +1,10 @@
 {
   "name": "label",
   "title": "Label",
-  "description": "",
+  "description": "Etiqueta accesible asociada a un control.",
   "library": "shadcn",
   "categories": [
-    "input"
+    "form"
   ],
   "tags": [],
   "platforms": [
@@ -28,9 +28,11 @@
     "theme": "both"
   },
   "source": {
-    "url": "https://ui.shadcn.com/r/styles/new-york-v4/label.json",
+    "url": "https://ui.shadcn.com/docs/components/label",
     "license": "MIT",
-    "licenseKind": "permissive"
+    "licenseKind": "permissive",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "author": "shadcn"
   },
   "status": "ok",
   "addedAt": "2026-11-13"

@@ -1,0 +1,61 @@
+{
+  "name": "image-metadata-preview",
+  "title": "Image Metadata Preview",
+  "description": "A ImageMetadataPreview component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "image-metadata-preview.tsx",
+    "use-measure.ts",
+    "demo-fixtures.ts",
+    "people.ts",
+    "scenes.ts",
+    "cast.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react",
+    "react-use-measure"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "alt": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "filename": {
+      "type": "text"
+    },
+    "imageSrc": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/image-metadata-preview",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

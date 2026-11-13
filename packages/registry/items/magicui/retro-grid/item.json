@@ -1,0 +1,73 @@
+{
+  "name": "retro-grid",
+  "title": "Retro Grid",
+  "description": "An animated scrolling retro grid effect",
+  "library": "magicui",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RetroGrid",
+  "files": [
+    "retro-grid.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "angle": {
+      "type": "number",
+      "label": "Ángulo",
+      "default": 65,
+      "min": 0,
+      "max": 90
+    },
+    "cellSize": {
+      "type": "number",
+      "label": "Tamaño de celda",
+      "default": 60,
+      "min": 10,
+      "max": 200
+    },
+    "opacity": {
+      "type": "number",
+      "label": "Opacidad",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "lightLineColor": {
+      "type": "color",
+      "label": "Líneas (tema claro)",
+      "default": "gray"
+    },
+    "darkLineColor": {
+      "type": "color",
+      "label": "Líneas (tema oscuro)",
+      "default": "gray"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/retro-grid",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+}

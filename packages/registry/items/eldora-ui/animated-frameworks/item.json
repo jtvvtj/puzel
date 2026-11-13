@@ -1,0 +1,49 @@
+{
+  "name": "animated-frameworks",
+  "title": "Animated Frameworks",
+  "description": "An animated frameworks component.",
+  "library": "eldora-ui",
+  "categories": [
+    "feature"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "animated-frameworks.tsx",
+    "icons.tsx",
+    "icons-radix-icons.tsx",
+    "logo.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "cardTitle": {
+      "type": "text"
+    },
+    "cardDescription": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/animated-frameworks",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

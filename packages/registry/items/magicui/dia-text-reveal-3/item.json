@@ -1,0 +1,42 @@
+{
+  "name": "dia-text-reveal-3",
+  "title": "Dia Text Reveal · variante 3",
+  "description": "Rotating phrases with repeat and repeat delay.",
+  "library": "magicui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "dia-text-reveal"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DiaTextRevealDemo3",
+  "files": [
+    "dia-text-reveal-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/dia-text-reveal"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/dia-text-reveal",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

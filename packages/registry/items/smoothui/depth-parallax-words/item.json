@@ -1,0 +1,54 @@
+{
+  "name": "depth-parallax-words",
+  "title": "Depth Parallax Words",
+  "description": "A DepthParallaxWords text animation component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "text-animation",
+    "scroll"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "depth-parallax-words.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "delay": {
+      "type": "number"
+    },
+    "stagger": {
+      "type": "number"
+    },
+    "triggerOnView": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/depth-parallax-words",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

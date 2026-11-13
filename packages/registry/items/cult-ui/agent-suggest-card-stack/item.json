@@ -1,0 +1,113 @@
+{
+  "name": "agent-suggest-card-stack",
+  "title": "Agent Suggest Card Stack",
+  "description": "Stack of suggestion cards for AI agent responses",
+  "library": "cult-ui",
+  "categories": [
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AgentSuggestCardStack",
+  "files": [
+    "agent-suggest-card-stack.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "width": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "backgroundColor": {
+      "type": "color"
+    },
+    "cardFill": {
+      "type": "color"
+    },
+    "cardStroke": {
+      "type": "color"
+    },
+    "borderColor": {
+      "type": "color"
+    },
+    "textColor": {
+      "type": "color"
+    },
+    "mutedTextColor": {
+      "type": "color"
+    },
+    "badgeColor": {
+      "type": "color"
+    },
+    "badgeTextColor": {
+      "type": "color"
+    },
+    "botBadgeColor": {
+      "type": "color"
+    },
+    "botBadgeTextColor": {
+      "type": "color"
+    },
+    "botBadgeStrokeColor": {
+      "type": "color"
+    },
+    "eyeIconColor": {
+      "type": "color"
+    },
+    "progressBarBackground": {
+      "type": "color"
+    },
+    "progressBarStrokeColor": {
+      "type": "color"
+    },
+    "mixedProgressSeparatorColor": {
+      "type": "color"
+    },
+    "successColor": {
+      "type": "color"
+    },
+    "errorColor": {
+      "type": "color"
+    },
+    "commitButtonFill": {
+      "type": "color"
+    },
+    "commitButtonStroke": {
+      "type": "color"
+    },
+    "commitButtonTextColor": {
+      "type": "color"
+    },
+    "headerTitle": {
+      "type": "text"
+    },
+    "headerBadge": {
+      "type": "text"
+    },
+    "commitButtonText": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/agent-suggest-card-stack",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

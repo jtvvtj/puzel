@@ -1,0 +1,46 @@
+{
+  "name": "bento-vertical",
+  "title": "Bento Grid · ical",
+  "description": "Example showing a vertical bento grid layout.",
+  "library": "magicui",
+  "categories": [
+    "layout",
+    "feature"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "bento-grid"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BentoDemo",
+  "files": [
+    "bento-vertical.tsx"
+  ],
+  "dependencies": [
+    "@radix-ui/react-icons",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "magicui/bento-grid"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/bento-grid",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

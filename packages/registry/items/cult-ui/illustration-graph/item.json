@@ -1,0 +1,95 @@
+{
+  "name": "illustration-graph",
+  "title": "Illustration Graph",
+  "description": "Graph illustration component",
+  "library": "cult-ui",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "IllustrationGraph",
+  "files": [
+    "illustration-graph.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "width": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "backgroundColor": {
+      "type": "color"
+    },
+    "borderColor": {
+      "type": "color"
+    },
+    "cardFill": {
+      "type": "color"
+    },
+    "cardStroke": {
+      "type": "color"
+    },
+    "gridLineColor": {
+      "type": "color"
+    },
+    "primaryLineColor": {
+      "type": "color"
+    },
+    "errorLineColor": {
+      "type": "color"
+    },
+    "errorBadgeColor": {
+      "type": "color"
+    },
+    "errorBadgeTextColor": {
+      "type": "color"
+    },
+    "highlightAreaColor": {
+      "type": "color"
+    },
+    "highlightBorderColor": {
+      "type": "color"
+    },
+    "textColor": {
+      "type": "color"
+    },
+    "mutedTextColor": {
+      "type": "color"
+    },
+    "badgeText": {
+      "type": "text"
+    },
+    "headerText": {
+      "type": "text"
+    },
+    "footerText": {
+      "type": "text"
+    },
+    "showHighlightArea": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/illustration-graph",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

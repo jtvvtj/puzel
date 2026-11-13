@@ -1,121 +1,612 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link, useParams } from '@tanstack/react-router'
-import { ArrowLeft, LayoutTemplate, Monitor, Smartphone, Tablet, RotateCcw, ExternalLink } from 'lucide-react'
-import { itemsById, librariesById, initialProps, loadSource, CATEGORY_LABELS } from '@/lib/registry'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Link, useNavigate, useParams } from '@tanstack/react-router'
+import {
+  AlertTriangle,
+  BookmarkPlus,
+  ChevronLeft,
+  ChevronRight,
+  Code2,
+  ExternalLink,
+  Eye,
+  FlaskConical,
+  Heart,
+  LayoutTemplate,
+  Loader2,
+  Maximize2,
+  Monitor,
+  Moon,
+  RotateCcw,
+  Smartphone,
+  Sun,
+  SunMoon,
+  Tablet,
+} from 'lucide-react'
+import type { ManifestEntry } from '@tgh/registry/schema'
+import { itemsById, librariesById, initialProps, loadSource } from '@/lib/registry'
+import { toggleFavorite, useIsFavorite } from '@/lib/collections'
+import { useTheme } from '@/lib/theme'
+import { previewUrl } from '@/preview/protocol'
+import { cn } from '@/lib/cn'
 import { PreviewFrame } from '@/components/PreviewFrame'
 import { PropsForm } from '@/components/PropsForm'
-import { CodeView, CopyButton } from '@/components/CodeView'
+import { CodeBrowser, CodeView, CopyButton } from '@/components/CodeView'
 import { LicenseBadge } from '@/components/LicenseBadge'
-import { useTheme } from '@/lib/theme'
-import { cn } from '@/lib/cn'
+import { Button, EmptyState, Kbd, btn, toast } from '@/components/ui'
+import { ComponentCard } from '@/components/book/ComponentCard'
+import { openSaveDialog } from '@/components/book/SaveDialog'
+import { CategoryIcon } from '@/components/book/CategoryIcon'
+import { catLabel, libTitle, neighbors, pushRecent, readPref, relatedItems, writePref } from '@/components/book/catalog'
+import { InstallSteps } from './Install'
+
+const LiveEditor = lazy(() => import('@/components/playground/LiveEditor'))
 
 const VIEWPORTS = [
   { key: 'desktop', label: 'Desktop', w: null, icon: Monitor },
   { key: 'tablet', label: 'Tablet', w: 768, icon: Tablet },
   { key: 'mobile', label: 'Móvil', w: 390, icon: Smartphone },
 ] as const
+type VpKey = (typeof VIEWPORTS)[number]['key']
+const PHONE_WIDTHS = [375, 390, 430] as const
+type Tab = 'preview' | 'code' | 'playground'
 
 export function ItemPage() {
   const { lib, name } = useParams({ from: '/book/$lib/$name' })
   const item = itemsById.get(`${lib}/${name}`)
-  const theme = useTheme((t) => t.theme)
-  const [vp, setVp] = useState<(typeof VIEWPORTS)[number]['key']>('desktop')
-  const [mode, setMode] = useState<'demo' | 'component'>(item?.demo ? 'demo' : 'component')
-  const [props, setProps] = useState<Record<string, unknown>>(() => (item ? initialProps(item) : {}))
-  const [tab, setTab] = useState<string>('')
+  if (!item) return <NotFound id={`${lib}/${name}`} />
+  // key: reinicia todo el estado al navegar entre componentes
+  return <ItemView key={item.id} item={item} />
+}
+
+function ItemView({ item }: { item: ManifestEntry }) {
+  const navigate = useNavigate()
+  const appTheme = useTheme((t) => t.theme)
+  const fav = useIsFavorite(item.id)
+  const libInfo = librariesById.get(item.library)
+  const { prev, next, index, total } = neighbors(item.id)
+
+  const [tab, setTab] = useState<Tab>('preview')
+  const [vp, setVp] = useState<VpKey>(() => readPref<VpKey>('tgh-item-vp', 'desktop'))
+  const [phoneW, setPhoneW] = useState<number>(() => readPref('tgh-item-phone', 390))
+  const [pTheme, setPTheme] = useState<'auto' | 'light' | 'dark'>('auto')
+  const [mode, setMode] = useState<'demo' | 'component'>(item.demo ? 'demo' : 'component')
+  const [props, setProps] = useState<Record<string, unknown>>(() => initialProps(item))
   const [sources, setSources] = useState<Record<string, string>>({})
   const [error, setError] = useState<string | null>(null)
-  const [key, setKey] = useState(0)
+  const [reload, setReload] = useState(0)
+  const stage = useRef<HTMLDivElement>(null)
 
-  const files = useMemo(() => (item ? [...item.files, ...(item.demo ? [item.demo] : []), ...(item.css ? [item.css] : []), ...(item.tailwindCss ? [item.tailwindCss] : [])] : []), [item])
+  const previewTheme = pTheme === 'auto' ? appTheme : pTheme
+  const files = useMemo(
+    () => [...item.files, ...(item.demo ? [item.demo] : []), ...(item.css ? [item.css] : []), ...(item.tailwindCss ? [item.tailwindCss] : [])],
+    [item],
+  )
+  const related = useMemo(() => relatedItems(item, 8), [item])
+  const hasProps = Object.keys(item.props).length > 0
+
   useEffect(() => {
-    if (!item) return
-    Promise.all(files.map(async (f) => [f, await loadSource(item, f)] as const)).then((e) => setSources(Object.fromEntries(e)))
-    setTab(files[0] ?? '')
+    document.title = `${item.title} · ${libTitle(item.library)} · tgh`
+    pushRecent(item.id)
+    let alive = true
+    Promise.all(files.map(async (f) => [f, await loadSource(item, f).catch(() => '// no se pudo cargar')] as const)).then((e) => alive && setSources(Object.fromEntries(e)))
+    return () => {
+      alive = false
+    }
   }, [item, files])
 
-  if (!item) return <div className="p-8">No existe el componente {lib}/{name}. <Link to="/book" className="underline">Volver</Link></div>
-  const libInfo = librariesById.get(item.library)
-  const width = VIEWPORTS.find((v) => v.key === vp)!.w
-  const install = item.dependencies.length ? `pnpm add ${item.dependencies.join(' ')}` : null
+  // atajos: [ y ] anterior/siguiente
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement
+      if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable || t.closest('.cm-editor')) return
+      const to = e.key === '[' ? prev : e.key === ']' ? next : undefined
+      if (to) {
+        e.preventDefault()
+        void navigate({ to: '/book/$lib/$name', params: { lib: to.library, name: to.name } })
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [prev, next, navigate])
+
+  const viewport = VIEWPORTS.find((v) => v.key === vp)!
+  const width = vp === 'mobile' ? phoneW : viewport.w
+  const frameH = width ? (vp === 'mobile' ? 720 : 640) : Math.max(item.preview.height, 440)
+  const onError = useCallback((m: string) => setError(m), [])
+
+  const usage = useMemo(() => usageSnippet(item, mode === 'component' ? props : initialProps(item)), [item, props, mode])
 
   return (
-    <div className="mx-auto max-w-7xl p-4 md:p-6">
-      <Link to="/book" className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" /> Libro</Link>
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">{item.title}</h1>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{item.description}</p>
-          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-            <span className="rounded-full border px-2 py-0.5">{libInfo?.title ?? item.library}</span>
-            {item.categories.map((c) => <span key={c} className="rounded-full border px-2 py-0.5">{CATEGORY_LABELS[c] ?? c}</span>)}
-            <LicenseBadge kind={item.source.licenseKind} />
-          </div>
+    <div className="h-full overflow-y-auto" id="contenido" tabIndex={-1}>
+      <div className="mx-auto max-w-[1400px] px-4 pt-4 pb-20 md:px-6">
+        {/* migas + anterior/siguiente */}
+        <div className="flex flex-wrap items-center gap-2">
+          <nav aria-label="Migas de pan" className="min-w-0 flex-1">
+            <ol className="flex min-w-0 items-center gap-1.5 text-[13px] text-muted-foreground">
+              <li>
+                <Link to="/book" className="hover:text-foreground">
+                  Libro
+                </Link>
+              </li>
+              <li aria-hidden>/</li>
+              <li className="truncate">
+                <Link to="/book" search={{ lib: item.library }} className="hover:text-foreground">
+                  {libTitle(item.library)}
+                </Link>
+              </li>
+              <li aria-hidden>/</li>
+              <li aria-current="page" className="truncate font-medium text-foreground">
+                {item.title}
+              </li>
+            </ol>
+          </nav>
+          {index >= 0 && (
+            <div className="flex items-center gap-1">
+              <span className="mr-1 hidden text-xs text-muted-foreground tabular-nums sm:inline">
+                {index + 1} / {total}
+              </span>
+              <NavLink to={prev} dir="prev" />
+              <NavLink to={next} dir="next" />
+            </div>
+          )}
         </div>
-        <Link to="/canvas" search={{ add: item.id }} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90">
-          <LayoutTemplate className="size-4" /> Agregar al canvas
-        </Link>
-      </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
-        <div className="min-w-0 rounded-xl border">
-          <div className="flex flex-wrap items-center gap-1 border-b p-2">
-            {VIEWPORTS.map((v) => (
-              <button key={v.key} onClick={() => setVp(v.key)} className={cn('flex items-center gap-1 rounded-md px-2 py-1 text-xs hover:bg-accent', vp === v.key && 'bg-accent font-medium')}>
-                <v.icon className="size-3.5" /> {v.label}
-              </button>
-            ))}
-            {item.demo && (
-              <div className="ml-2 flex rounded-md border p-0.5 text-xs">
-                {(['demo', 'component'] as const).map((m) => (
-                  <button key={m} onClick={() => { setMode(m); setKey((k) => k + 1) }} className={cn('rounded px-2 py-0.5', mode === m && 'bg-accent font-medium')}>
-                    {m === 'demo' ? 'Demo' : 'Props'}
-                  </button>
-                ))}
-              </div>
-            )}
-            <button onClick={() => { setKey((k) => k + 1); setError(null) }} className="ml-auto rounded-md p-1.5 hover:bg-accent" title="Recargar"><RotateCcw className="size-3.5" /></button>
-          </div>
-          <div className={cn('bg-[radial-gradient(circle,var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-4', width && 'py-6')}>
-            <div className={cn(width && 'mx-auto overflow-hidden rounded-[2rem] border-[10px] border-neutral-900 shadow-xl dark:border-neutral-700', width === 768 && 'rounded-2xl')} style={{ width: width ? width + 20 : undefined }}>
-              <PreviewFrame key={`${key}-${mode}`} id={item.id} mode={mode} theme={theme} props={mode === 'component' ? props : undefined} width={width} height={width ? 700 : Math.max(item.preview.height, 420)} lazy={false} onError={setError} className="bg-background" />
+        {/* cabecera */}
+        <header className="mt-5 flex flex-wrap items-start gap-x-6 gap-y-4">
+          <div className="min-w-0 flex-1 basis-[28rem]">
+            <h1 className="font-serif text-3xl font-semibold tracking-tight text-balance md:text-4xl">{item.title}</h1>
+            {item.description && <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-pretty text-muted-foreground">{item.description}</p>}
+            <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+              <Link to="/book" search={{ lib: item.library }} className="rounded-full border bg-card px-2.5 py-0.5 font-medium hover:bg-accent">
+                {libTitle(item.library)}
+              </Link>
+              {item.categories.map((c) => (
+                <Link key={c} to="/book" search={{ cat: c }} className="inline-flex items-center gap-1 rounded-full border bg-card px-2.5 py-0.5 hover:bg-accent">
+                  <CategoryIcon category={c} className="size-3 text-muted-foreground" />
+                  {catLabel(c)}
+                </Link>
+              ))}
+              {item.platforms.includes('mobile') && <span className="rounded-full border bg-card px-2.5 py-0.5">Mobile</span>}
+              {item.runtime !== 'react' && <span className="rounded-full border bg-card px-2.5 py-0.5 font-mono">{item.runtime}</span>}
+              <LicenseBadge kind={item.source.licenseKind} />
             </div>
           </div>
-          {error && <p className="border-t bg-red-500/5 p-2 font-mono text-xs text-red-600">{error}</p>}
-        </div>
-        <aside className="flex flex-col gap-4">
-          <div className="rounded-xl border p-3">
-            <h2 className="mb-3 text-sm font-semibold">Props</h2>
-            {mode === 'demo' && item.demo ? (
-              <p className="text-xs text-muted-foreground">Cambia a <b>Props</b> para editar las propiedades en vivo.</p>
-            ) : (
-              <PropsForm fields={item.props} value={props} onChange={setProps} />
-            )}
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              size="md"
+              aria-pressed={fav}
+              onClick={async () => {
+                const on = await toggleFavorite(item.id)
+                toast(on ? 'Agregado a favoritos' : 'Quitado de favoritos')
+              }}
+            >
+              <Heart className={cn(fav && 'fill-rose-500 text-rose-500')} />
+              <span className="hidden sm:inline">{fav ? 'En favoritos' : 'Favorito'}</span>
+            </Button>
+            <Button size="md" onClick={() => openSaveDialog([item.id])}>
+              <BookmarkPlus /> <span className="hidden sm:inline">Guardar</span>
+            </Button>
+            <Link to="/canvas" search={{ add: item.id }} className={btn({ variant: 'primary', size: 'md' })}>
+              <LayoutTemplate /> Abrir en canvas
+            </Link>
           </div>
-          <div className="rounded-xl border p-3 text-xs">
-            <h2 className="mb-2 text-sm font-semibold">Licencia y fuente</h2>
-            <p><b>{item.source.license}</b>{item.source.author ? ` · ${item.source.author}` : ''}</p>
-            {item.source.attribution && <p className="mt-1 text-muted-foreground">{item.source.attribution}</p>}
-            {libInfo?.notes && <p className="mt-1 text-muted-foreground">{libInfo.notes}</p>}
-            <a href={item.source.url} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 underline">Ver original <ExternalLink className="size-3" /></a>
-          </div>
-        </aside>
-      </div>
+        </header>
 
-      <div className="mt-6">
-        <div className="mb-2 flex flex-wrap items-center gap-1">
-          {files.map((f) => (
-            <button key={f} onClick={() => setTab(f)} className={cn('rounded-md px-3 py-1 font-mono text-xs hover:bg-accent', tab === f && 'bg-accent font-medium')}>{f}</button>
-          ))}
-        </div>
-        {install && (
-          <div className="mb-2 flex items-center gap-2 rounded-lg border bg-muted/30 px-3 py-2 font-mono text-xs">
-            <span className="truncate">{install}</span>
-            <CopyButton text={install} className="ml-auto" />
+        {item.status === 'broken' && (
+          <div role="alert" className="mt-4 flex gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-900 dark:text-amber-200">
+            <AlertTriangle className="mt-0.5 size-4 shrink-0" />
+            <div>
+              <b>El smoke test marcó este componente como roto</b> y está oculto del libro.
+              {item.smokeError && <pre className="mt-1 font-mono text-xs whitespace-pre-wrap opacity-80">{item.smokeError}</pre>}
+            </div>
           </div>
         )}
-        {sources[tab] != null && <CodeView code={sources[tab]!} lang={tab.endsWith('.css') ? 'css' : tab.endsWith('.json') ? 'json' : 'tsx'} />}
+
+        {/* pestañas */}
+        <Tabs
+          value={tab}
+          onChange={setTab}
+          tabs={[
+            { key: 'preview', label: 'Vista previa', icon: <Eye /> },
+            { key: 'code', label: 'Código', icon: <Code2 /> },
+            { key: 'playground', label: 'Playground', icon: <FlaskConical /> },
+          ]}
+        />
+
+        <div id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-4">
+          {tab === 'preview' && (
+            <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
+              <div className="min-w-0 overflow-hidden rounded-2xl border bg-card shadow-xs">
+                <div className="flex flex-wrap items-center gap-1.5 border-b px-2.5 py-2">
+                  <Segmented
+                    label="Viewport"
+                    value={vp}
+                    onChange={(v) => (setVp(v), writePref('tgh-item-vp', v))}
+                    options={VIEWPORTS.map((v) => ({ value: v.key, label: v.label, icon: <v.icon /> }))}
+                  />
+                  {vp === 'mobile' && (
+                    <label>
+                      <span className="sr-only">Ancho del teléfono</span>
+                      <select
+                        value={phoneW}
+                        onChange={(e) => (setPhoneW(Number(e.target.value)), writePref('tgh-item-phone', Number(e.target.value)))}
+                        className="tgh-select h-8 rounded-lg border bg-background pr-7 pl-2 text-xs"
+                      >
+                        {PHONE_WIDTHS.map((w) => (
+                          <option key={w} value={w}>
+                            {w}px
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                  <Segmented
+                    label="Tema de la vista previa"
+                    value={pTheme}
+                    onChange={setPTheme}
+                    options={[
+                      { value: 'auto', label: 'Seguir app', icon: <SunMoon />, iconOnly: true },
+                      { value: 'light', label: 'Claro', icon: <Sun />, iconOnly: true },
+                      { value: 'dark', label: 'Oscuro', icon: <Moon />, iconOnly: true },
+                    ]}
+                  />
+                  {item.demo && (
+                    <Segmented
+                      label="Qué renderizar"
+                      value={mode}
+                      onChange={(m) => (setMode(m), setError(null))}
+                      options={[
+                        { value: 'demo', label: 'Demo' },
+                        { value: 'component', label: 'Props' },
+                      ]}
+                    />
+                  )}
+                  <div className="ml-auto flex items-center gap-1">
+                    <Button variant="ghost" size="icon-sm" onClick={() => (setReload((k) => k + 1), setError(null))} aria-label="Recargar vista previa" title="Recargar">
+                      <RotateCcw />
+                    </Button>
+                    <Button variant="ghost" size="icon-sm" onClick={() => stage.current?.requestFullscreen?.()} aria-label="Pantalla completa" title="Pantalla completa">
+                      <Maximize2 />
+                    </Button>
+                    <a
+                      href={previewUrl({ id: item.id, mode, theme: previewTheme, props: mode === 'component' ? props : undefined })}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={btn({ variant: 'ghost', size: 'icon-sm' })}
+                      aria-label="Abrir la vista previa en otra pestaña"
+                      title="Abrir en otra pestaña"
+                    >
+                      <ExternalLink />
+                    </a>
+                  </div>
+                </div>
+                <div ref={stage} className={cn('tgh-dots overflow-x-auto bg-muted/30', width ? 'px-4 py-8' : 'p-0')}>
+                  <div
+                    className={cn(
+                      'mx-auto transition-[width] duration-300 ease-out',
+                      width && 'overflow-hidden border-neutral-900 bg-background shadow-2xl dark:border-neutral-700',
+                      vp === 'mobile' && 'rounded-[2.25rem] border-[10px]',
+                      vp === 'tablet' && 'rounded-2xl border-[8px]',
+                    )}
+                    style={{ width: width ? width + (vp === 'mobile' ? 20 : 16) : '100%', maxWidth: '100%' }}
+                  >
+                    <PreviewFrame
+                      key={`${reload}-${mode}`}
+                      id={item.id}
+                      mode={mode}
+                      theme={previewTheme}
+                      props={mode === 'component' ? props : undefined}
+                      width={width}
+                      height={frameH}
+                      lazy={false}
+                      showLoader
+                      onError={onError}
+                      title={`Vista previa de ${item.title}`}
+                      className="bg-background"
+                    />
+                  </div>
+                </div>
+                {error && (
+                  <div role="alert" className="flex items-start gap-2 border-t bg-destructive/5 px-3 py-2 font-mono text-xs text-destructive">
+                    <AlertTriangle className="mt-px size-3.5 shrink-0" />
+                    <span className="min-w-0 flex-1 break-words">{error}</span>
+                  </div>
+                )}
+              </div>
+
+              <aside className="flex min-w-0 flex-col gap-4" aria-label="Propiedades">
+                <Card
+                  title="Props"
+                  action={
+                    hasProps && (
+                      <Button size="xs" variant="ghost" onClick={() => setProps(initialProps(item))}>
+                        <RotateCcw /> Restablecer
+                      </Button>
+                    )
+                  }
+                >
+                  {mode === 'demo' && item.demo && hasProps ? (
+                    <div className="text-[13px] text-muted-foreground">
+                      <p>La demo usa contenido fijo.</p>
+                      <Button size="sm" className="mt-3" onClick={() => setMode('component')}>
+                        Editar props en vivo
+                      </Button>
+                    </div>
+                  ) : (
+                    <PropsForm fields={item.props} value={props} onChange={setProps} />
+                  )}
+                </Card>
+                <Card title="Uso" action={<CopyButton text={usage} className="h-7" />}>
+                  <CodeView code={usage} lang="tsx" maxHeight={220} bare className="-mx-4 -mb-4 border-t" />
+                </Card>
+              </aside>
+            </div>
+          )}
+
+          {tab === 'code' && <CodeBrowser files={files} sources={sources} />}
+
+          {tab === 'playground' && (
+            <Suspense
+              fallback={
+                <div className="grid h-[560px] place-items-center rounded-2xl border bg-card text-sm text-muted-foreground">
+                  <span className="flex items-center gap-2">
+                    <Loader2 className="size-4 animate-spin" /> Cargando editor…
+                  </span>
+                </div>
+              }
+            >
+              <LiveEditor item={item} theme={previewTheme} />
+            </Suspense>
+          )}
+        </div>
+
+        {/* instalación + licencia */}
+        <div className="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <InstallSteps item={item} />
+          <Card title="Licencia y fuente">
+            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[13px]">
+              <dt className="text-muted-foreground">Licencia</dt>
+              <dd className="flex flex-wrap items-center gap-2 font-medium">
+                {item.source.license} <LicenseBadge kind={item.source.licenseKind} />
+              </dd>
+              {item.source.author && (
+                <>
+                  <dt className="text-muted-foreground">Autor</dt>
+                  <dd>{item.source.author}</dd>
+                </>
+              )}
+              <dt className="text-muted-foreground">Librería</dt>
+              <dd>
+                <Link to="/book" search={{ lib: item.library }} className="underline underline-offset-2 hover:text-primary">
+                  {libInfo?.title ?? item.library}
+                </Link>
+              </dd>
+              {item.addedAt && (
+                <>
+                  <dt className="text-muted-foreground">Agregado</dt>
+                  <dd>{new Date(item.addedAt + 'T12:00:00').toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' })}</dd>
+                </>
+              )}
+            </dl>
+            {item.source.attribution && <p className="mt-3 rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-900 dark:text-amber-200">{item.source.attribution}</p>}
+            {libInfo?.notes && <p className="mt-3 text-xs text-muted-foreground">{libInfo.notes}</p>}
+            <div className="mt-4 flex flex-wrap gap-2">
+              <a href={item.source.url} target="_blank" rel="noreferrer" className={btn({ size: 'sm' })}>
+                <ExternalLink /> Ver original
+              </a>
+              <Link to="/book" search={{ lib: item.library }} className={btn({ size: 'sm', variant: 'ghost' })}>
+                Licencia completa
+              </Link>
+            </div>
+          </Card>
+        </div>
+
+        {/* relacionados */}
+        {related.length > 0 && (
+          <section aria-labelledby="rel-title" className="mt-12">
+            <div className="mb-4 flex items-end justify-between gap-2">
+              <h2 id="rel-title" className="font-serif text-xl font-semibold tracking-tight">
+                Relacionados
+              </h2>
+              <Link to="/book" search={{ cat: item.categories[0] }} className="text-[13px] font-medium text-muted-foreground hover:text-foreground">
+                Ver todos en {catLabel(item.categories[0] ?? 'misc')} →
+              </Link>
+            </div>
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4">
+              {related.map((r) => (
+                <li key={r.id}>
+                  <ComponentCard item={r} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* anterior / siguiente */}
+        {(prev || next) && (
+          <nav aria-label="Componentes vecinos" className="mt-12 grid gap-3 border-t pt-6 sm:grid-cols-2">
+            {prev ? <PagerCard item={prev} dir="prev" /> : <span />}
+            {next && <PagerCard item={next} dir="next" />}
+          </nav>
+        )}
+        <p className="mt-6 hidden text-center text-xs text-muted-foreground md:block">
+          Atajos: <Kbd>[</Kbd> anterior · <Kbd>]</Kbd> siguiente
+        </p>
       </div>
     </div>
   )
+}
+
+// ---------------------------------------------------------------- piezas
+
+function Card({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="min-w-0 overflow-hidden rounded-2xl border bg-card p-4 shadow-xs">
+      <div className="mb-3 flex min-h-7 items-center justify-between gap-2">
+        <h2 className="text-sm font-semibold">{title}</h2>
+        {action}
+      </div>
+      {children}
+    </section>
+  )
+}
+
+function Tabs<T extends string>({ value, onChange, tabs }: { value: T; onChange: (v: T) => void; tabs: { key: T; label: string; icon: ReactNode }[] }) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([])
+  return (
+    <div role="tablist" aria-label="Secciones del componente" className="mt-6 flex gap-1 border-b">
+      {tabs.map((t, k) => (
+        <button
+          key={t.key}
+          ref={(el) => {
+            refs.current[k] = el
+          }}
+          id={`tab-${t.key}`}
+          role="tab"
+          type="button"
+          aria-selected={value === t.key}
+          aria-controls={`panel-${t.key}`}
+          tabIndex={value === t.key ? 0 : -1}
+          onClick={() => onChange(t.key)}
+          onKeyDown={(e) => {
+            const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+            if (!d) return
+            e.preventDefault()
+            const n = (k + d + tabs.length) % tabs.length
+            onChange(tabs[n]!.key)
+            refs.current[n]?.focus()
+          }}
+          className={cn(
+            '-mb-px flex items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium transition-colors focus-visible:rounded-t-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4',
+            value === t.key ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground',
+          )}
+        >
+          {t.icon}
+          {t.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function Segmented<T extends string>({
+  label,
+  value,
+  onChange,
+  options,
+}: {
+  label: string
+  value: T
+  onChange: (v: T) => void
+  options: { value: T; label: string; icon?: ReactNode; iconOnly?: boolean }[]
+}) {
+  return (
+    <div role="radiogroup" aria-label={label} className="flex rounded-lg border bg-muted/50 p-0.5">
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          role="radio"
+          aria-checked={value === o.value}
+          aria-label={o.iconOnly ? o.label : undefined}
+          title={o.label}
+          onClick={() => onChange(o.value)}
+          className={cn(
+            'flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-3.5',
+            value === o.value && 'bg-background text-foreground shadow-xs',
+          )}
+        >
+          {o.icon}
+          {!o.iconOnly && <span className={cn(o.icon && 'hidden md:inline')}>{o.label}</span>}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function NavLink({ to, dir }: { to?: ManifestEntry; dir: 'prev' | 'next' }) {
+  const label = dir === 'prev' ? 'Anterior' : 'Siguiente'
+  if (!to)
+    return (
+      <span className={btn({ size: 'icon-sm', className: 'pointer-events-none opacity-40' })} aria-hidden>
+        {dir === 'prev' ? <ChevronLeft /> : <ChevronRight />}
+      </span>
+    )
+  return (
+    <Link to="/book/$lib/$name" params={{ lib: to.library, name: to.name }} className={btn({ size: 'icon-sm' })} aria-label={`${label}: ${to.title}`} title={`${label}: ${to.title} (${dir === 'prev' ? '[' : ']'})`}>
+      {dir === 'prev' ? <ChevronLeft /> : <ChevronRight />}
+    </Link>
+  )
+}
+
+function PagerCard({ item, dir }: { item: ManifestEntry; dir: 'prev' | 'next' }) {
+  return (
+    <Link
+      to="/book/$lib/$name"
+      params={{ lib: item.library, name: item.name }}
+      className={cn(
+        'group flex items-center gap-3 rounded-2xl border bg-card p-4 shadow-xs transition-colors hover:border-foreground/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+        dir === 'next' && 'sm:col-start-2 sm:flex-row-reverse sm:text-right',
+      )}
+    >
+      {dir === 'prev' ? <ChevronLeft className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-x-0.5" /> : <ChevronRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />}
+      <span className="min-w-0 flex-1">
+        <span className="block text-xs text-muted-foreground">{dir === 'prev' ? 'Anterior' : 'Siguiente'}</span>
+        <span className="block truncate font-medium">{item.title}</span>
+        <span className="block truncate text-xs text-muted-foreground">{libTitle(item.library)}</span>
+      </span>
+    </Link>
+  )
+}
+
+function NotFound({ id }: { id: string }) {
+  const name = id.split('/').pop() ?? ''
+  return (
+    <div className="h-full overflow-y-auto">
+      <EmptyState
+        icon={<AlertTriangle />}
+        title="No encontramos ese componente"
+        action={
+          <>
+            <Link to="/book" search={{ q: name.replace(/-/g, ' ') }} className={btn({ variant: 'primary' })}>
+              Buscar «{name}»
+            </Link>
+            <Link to="/book" className={btn()}>
+              Volver al libro
+            </Link>
+          </>
+        }
+      >
+        <code className="font-mono">{id}</code> no existe en el registry. Puede que se haya renombrado o que la librería aún no esté importada.
+      </EmptyState>
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------- snippet de uso
+
+function jsxValue(v: unknown): string | null {
+  if (typeof v === 'string') return /["{}\n]/.test(v) ? `{${JSON.stringify(v)}}` : `"${v}"`
+  if (typeof v === 'number') return `{${v}}`
+  if (typeof v === 'boolean') return v ? '' : '{false}'
+  return null
+}
+
+/** `<Componente prop="…">children</Componente>` con los valores actuales del playground. */
+function usageSnippet(item: ManifestEntry, props: Record<string, unknown>): string {
+  const C = item.exportName === 'default' ? item.name.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase()) : item.exportName
+  const file = item.files[0]!.replace(/\.(tsx?|jsx?)$/, '')
+  const imp = item.exportName === 'default' ? `import ${C} from '@/components/${file}'` : `import { ${C} } from '@/components/${file}'`
+  const { children, ...rest } = props
+  const attrs = Object.entries(rest)
+    .map(([k, v]) => {
+      const j = jsxValue(v)
+      return j == null ? null : j === '' ? k : `${k}=${j}`
+    })
+    .filter(Boolean) as string[]
+  const open = attrs.length > 2 ? `<${C}\n  ${attrs.join('\n  ')}\n` : `<${C}${attrs.length ? ' ' + attrs.join(' ') : ''}`
+  const body = typeof children === 'string' && children ? `${open}>\n  ${children}\n</${C}>` : `${open}${attrs.length > 2 ? '' : ' '}/>`
+  return `${imp}\n\nexport function Ejemplo() {\n  return (\n${body
+    .split('\n')
+    .map((l) => '    ' + l)
+    .join('\n')}\n  )\n}\n`
 }

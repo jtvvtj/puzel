@@ -1,0 +1,43 @@
+{
+  "name": "dock-3",
+  "title": "Dock · variante 3",
+  "description": "Third example showing a MacOS-style dock implementation.",
+  "library": "magicui",
+  "categories": [
+    "navigation",
+    "menu"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "dock"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DockDemo",
+  "files": [
+    "dock-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/dock"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/dock",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

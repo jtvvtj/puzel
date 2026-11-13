@@ -1,0 +1,50 @@
+{
+  "name": "card-flip",
+  "title": "Flick Card",
+  "description": "A two-sided card you spin with a drag or a flick, with thickness, light and a floor shadow that follow the angle.",
+  "library": "kokonut-ui",
+  "categories": [
+    "card",
+    "3d"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardFlip",
+  "files": [
+    "card-flip.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "flipped": {
+      "type": "boolean"
+    },
+    "defaultFlipped": {
+      "type": "boolean"
+    },
+    "label": {
+      "type": "text"
+    },
+    "faceClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/card-flip",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

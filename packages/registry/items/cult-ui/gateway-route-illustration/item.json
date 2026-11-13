@@ -1,0 +1,84 @@
+{
+  "name": "gateway-route-illustration",
+  "title": "Gateway Route Illustration",
+  "description": "Illustration for gateway routing",
+  "library": "cult-ui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GatewayRouting",
+  "files": [
+    "gateway-route-illustration.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "width": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "backgroundColor": {
+      "type": "color"
+    },
+    "borderColor": {
+      "type": "color"
+    },
+    "iconBoxFill": {
+      "type": "color"
+    },
+    "iconBoxStroke": {
+      "type": "color"
+    },
+    "logoColor": {
+      "type": "color"
+    },
+    "innerCircleColor": {
+      "type": "color"
+    },
+    "topArcColor": {
+      "type": "color"
+    },
+    "bottomArcColor": {
+      "type": "color"
+    },
+    "leftArcColor": {
+      "type": "color"
+    },
+    "iconColor": {
+      "type": "color"
+    },
+    "showGradientRing": {
+      "type": "boolean"
+    },
+    "gradientColor": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/gateway-route-illustration",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

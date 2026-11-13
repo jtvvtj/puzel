@@ -1,10 +1,11 @@
 {
   "name": "input",
   "title": "Input",
-  "description": "",
+  "description": "Campo de texto.",
   "library": "shadcn",
   "categories": [
-    "input"
+    "input",
+    "form"
   ],
   "tags": [],
   "platforms": [
@@ -26,9 +27,11 @@
     "theme": "both"
   },
   "source": {
-    "url": "https://ui.shadcn.com/r/styles/new-york-v4/input.json",
+    "url": "https://ui.shadcn.com/docs/components/input",
     "license": "MIT",
-    "licenseKind": "permissive"
+    "licenseKind": "permissive",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "author": "shadcn"
   },
   "status": "ok",
   "addedAt": "2026-11-13"

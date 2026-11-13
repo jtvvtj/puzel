@@ -1,0 +1,56 @@
+{
+  "name": "sidebar-16",
+  "title": "Sidebar 16",
+  "description": "Barra lateral con encabezado de sitio fijo.",
+  "library": "shadcn",
+  "categories": [
+    "navigation",
+    "layout",
+    "dashboard"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sidebar16",
+  "files": [
+    "sidebar-16.tsx",
+    "app-sidebar.tsx",
+    "nav-main.tsx",
+    "nav-projects.tsx",
+    "nav-secondary.tsx",
+    "nav-user.tsx",
+    "search-form.tsx",
+    "site-header.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/sidebar",
+    "shadcn/breadcrumb",
+    "shadcn/separator",
+    "shadcn/collapsible",
+    "shadcn/dropdown-menu",
+    "shadcn/avatar",
+    "shadcn/button",
+    "shadcn/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 720,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks#sidebar-16",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

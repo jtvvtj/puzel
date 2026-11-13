@@ -1,0 +1,61 @@
+{
+  "name": "aurora-curtain",
+  "title": "Aurora Curtain",
+  "description": "An AuroraCurtain background component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "aurora-curtain.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "bands": {
+      "type": "number"
+    },
+    "blur": {
+      "type": "number"
+    },
+    "intensity": {
+      "type": "number"
+    },
+    "paused": {
+      "type": "boolean"
+    },
+    "speed": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/aurora-curtain",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

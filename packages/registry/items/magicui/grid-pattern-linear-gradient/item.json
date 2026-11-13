@@ -1,0 +1,42 @@
+{
+  "name": "grid-pattern-linear-gradient",
+  "title": "Grid Pattern · linear gradient",
+  "description": "Example showing a grid pattern with linear gradient effects.",
+  "library": "magicui",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "grid-pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GridPatternLinearGradient",
+  "files": [
+    "grid-pattern-linear-gradient.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/grid-pattern"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/grid-pattern",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "exposure-slider",
+  "title": "Exposure Slider",
+  "description": "iOS-style exposure slider with draggable ticker and progress ring",
+  "library": "smoothui",
+  "categories": [
+    "input",
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "exposure-slider.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "accentColor": {
+      "type": "color"
+    },
+    "defaultValue": {
+      "type": "number"
+    },
+    "max": {
+      "type": "number"
+    },
+    "min": {
+      "type": "number"
+    },
+    "showIndicator": {
+      "type": "boolean"
+    },
+    "step": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/exposure-slider",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

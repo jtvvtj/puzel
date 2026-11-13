@@ -1,0 +1,38 @@
+{
+  "name": "animated-gradient-with-svg",
+  "title": "Animated Gradient With Svg",
+  "description": "Componente Animated Gradient With Svg de Fancy Components.",
+  "library": "fancy",
+  "categories": [
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedGradient",
+  "files": [
+    "animated-gradient-with-svg.tsx",
+    "use-debounced-dimensions.ts"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/animated-gradient-with-svg",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

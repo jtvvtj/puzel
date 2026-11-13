@@ -1,0 +1,58 @@
+{
+  "name": "table-8",
+  "title": "CardFrame with TanStack Table, sorting, and pagination",
+  "description": "Particle de Table de coss ui.",
+  "library": "coss",
+  "categories": [
+    "table",
+    "card",
+    "navigation"
+  ],
+  "tags": [
+    "table",
+    "card",
+    "checkbox",
+    "pagination",
+    "select",
+    "tanstack",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Table8",
+  "files": [
+    "p-table-8.tsx"
+  ],
+  "dependencies": [
+    "@tanstack/react-table",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/badge",
+    "coss/button",
+    "coss/card",
+    "coss/checkbox",
+    "coss/pagination",
+    "coss/select",
+    "coss/table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

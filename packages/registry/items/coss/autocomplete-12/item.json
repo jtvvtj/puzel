@@ -1,0 +1,45 @@
+{
+  "name": "autocomplete-12",
+  "title": "Autocomplete with async items loading",
+  "description": "Particle de Autocomplete de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "autocomplete",
+    "input",
+    "async",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Autocomplete12",
+  "files": [
+    "p-autocomplete-12.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/autocomplete",
+    "coss/spinner"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

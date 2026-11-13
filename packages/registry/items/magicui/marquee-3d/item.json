@@ -1,0 +1,43 @@
+{
+  "name": "marquee-3d",
+  "title": "Marquee · 3d",
+  "description": "Example showing a 3D infinite scrolling component.",
+  "library": "magicui",
+  "categories": [
+    "carousel",
+    "testimonial"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "marquee"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Marquee3D",
+  "files": [
+    "marquee-3d.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/marquee"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/marquee",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

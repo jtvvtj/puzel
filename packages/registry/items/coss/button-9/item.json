@@ -1,0 +1,42 @@
+{
+  "name": "button-9",
+  "title": "Small button",
+  "description": "Particle de Button de coss ui.",
+  "library": "coss",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "button",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Button9",
+  "files": [
+    "p-button-9.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

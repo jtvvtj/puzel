@@ -1,0 +1,60 @@
+{
+  "name": "popover-form",
+  "title": "Popover Form",
+  "description": "Form popover component with success states and animated transitions",
+  "library": "cult-ui",
+  "categories": [
+    "form",
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PopoverForm",
+  "files": [
+    "popover-form.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "open": {
+      "type": "boolean"
+    },
+    "showSuccess": {
+      "type": "boolean"
+    },
+    "width": {
+      "type": "text"
+    },
+    "height": {
+      "type": "text"
+    },
+    "showCloseButton": {
+      "type": "boolean"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/popover-form",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

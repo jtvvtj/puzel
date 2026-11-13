@@ -1,0 +1,57 @@
+{
+  "name": "topo-background",
+  "title": "Topo Background",
+  "description": "A living contour map that drifts, rises under the cursor and ripples on click, built with React and Canvas.",
+  "library": "kokonut-ui",
+  "categories": [
+    "background",
+    "cursor"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TopoBackground",
+  "files": [
+    "topo-background.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "interval": {
+      "type": "number"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "interactive": {
+      "type": "boolean"
+    },
+    "seed": {
+      "type": "number"
+    },
+    "labels": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/topo-background",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

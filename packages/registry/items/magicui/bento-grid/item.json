@@ -1,0 +1,49 @@
+{
+  "name": "bento-grid",
+  "title": "Bento Grid",
+  "description": "Bento grid is a layout used to showcase the features of a product in a simple and elegant way.",
+  "library": "magicui",
+  "categories": [
+    "layout",
+    "feature"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BentoGrid",
+  "files": [
+    "bento-grid.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@radix-ui/react-icons"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/bento-grid",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,100 @@
+{
+  "name": "browser",
+  "title": "Browser",
+  "description": "A browser SVG component.",
+  "library": "eldora-ui",
+  "categories": [
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Browser",
+  "files": [
+    "browser.tsx",
+    "next-image.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/input",
+    "shadcn/separator"
+  ],
+  "props": {
+    "image": {
+      "type": "text"
+    },
+    "initialUrl": {
+      "type": "text"
+    },
+    "theme": {
+      "type": "select",
+      "options": [
+        "light",
+        "dark",
+        "system"
+      ]
+    },
+    "showWindowControls": {
+      "type": "boolean"
+    },
+    "showBookmarksBar": {
+      "type": "boolean"
+    },
+    "showStatusBar": {
+      "type": "boolean"
+    },
+    "enableTabManagement": {
+      "type": "boolean"
+    },
+    "enableBookmarks": {
+      "type": "boolean"
+    },
+    "enableHistory": {
+      "type": "boolean"
+    },
+    "enableDownloads": {
+      "type": "boolean"
+    },
+    "enableSettings": {
+      "type": "boolean"
+    },
+    "maxTabs": {
+      "type": "number"
+    },
+    "openLinksInNewTab": {
+      "type": "boolean"
+    },
+    "autoFocusAddressBar": {
+      "type": "boolean"
+    },
+    "simulateLoading": {
+      "type": "boolean"
+    },
+    "loadingDuration": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/browser",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

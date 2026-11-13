@@ -1,0 +1,57 @@
+{
+  "name": "animated-list",
+  "title": "Animated List",
+  "description": "An animated list component.",
+  "library": "eldora-ui",
+  "categories": [
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedList",
+  "files": [
+    "animated-list.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "stackGap": {
+      "type": "number"
+    },
+    "columnGap": {
+      "type": "number"
+    },
+    "scaleFactor": {
+      "type": "number"
+    },
+    "scrollDownDuration": {
+      "type": "number"
+    },
+    "formationDuration": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/animated-list",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

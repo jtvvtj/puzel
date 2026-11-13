@@ -1,0 +1,52 @@
+{
+  "name": "currency-transfer",
+  "title": "Currency Transfer",
+  "description": "Transfer tracker that converts the amount in place, walks through each step on a filling rail and ends with a copyable reference.",
+  "library": "kokonut-ui",
+  "categories": [
+    "feedback",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CurrencyTransfer",
+  "files": [
+    "currency-transfer.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "rate": {
+      "type": "number"
+    },
+    "txnId": {
+      "type": "text"
+    },
+    "timestamp": {
+      "type": "text"
+    },
+    "locale": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/currency-transfer",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

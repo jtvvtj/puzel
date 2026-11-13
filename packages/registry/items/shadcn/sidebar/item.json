@@ -1,0 +1,54 @@
+{
+  "name": "sidebar",
+  "title": "Sidebar",
+  "description": "Barra lateral componible, colapsable y responsiva.",
+  "library": "shadcn",
+  "categories": [
+    "navigation",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sidebar",
+  "files": [
+    "sidebar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "radix-ui",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/separator",
+    "shadcn/sheet",
+    "shadcn/tooltip",
+    "shadcn/input",
+    "shadcn/skeleton"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/sidebar",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

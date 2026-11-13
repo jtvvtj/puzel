@@ -1,0 +1,42 @@
+{
+  "name": "text-animate-7",
+  "title": "Text Animate · variante 7",
+  "description": "Seventh example showing various text animations.",
+  "library": "magicui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "text-animate"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextAnimateDemo7",
+  "files": [
+    "text-animate-7.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/text-animate"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/text-animate",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

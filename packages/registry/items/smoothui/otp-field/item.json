@@ -1,0 +1,64 @@
+{
+  "name": "otp-field",
+  "title": "Otp Field",
+  "description": "OTP Field for SmoothUI with Base UI twin and Radix-parity twin for one-time codes.",
+  "library": "smoothui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "otp-field.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "defaultValue": {
+      "type": "text"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "label": {
+      "type": "text"
+    },
+    "length": {
+      "type": "number"
+    },
+    "mask": {
+      "type": "boolean"
+    },
+    "name": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "value": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/otp-field",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

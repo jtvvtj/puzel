@@ -1,0 +1,58 @@
+{
+  "name": "morph-icon",
+  "title": "Morph Icon",
+  "description": "A MorphIcon component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "icon"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "morph-icon.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "active": {
+      "type": "boolean"
+    },
+    "color": {
+      "type": "color"
+    },
+    "duration": {
+      "type": "number"
+    },
+    "label": {
+      "type": "text"
+    },
+    "size": {
+      "type": "number"
+    },
+    "strokeWidth": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/morph-icon",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

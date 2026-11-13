@@ -1,0 +1,53 @@
+{
+  "name": "ai-context-meter",
+  "title": "AI Context Meter",
+  "description": "How full the context window is, as a ring in the prompt footer that opens a breakdown by source and compacts when it fills.",
+  "library": "kokonut-ui",
+  "categories": [
+    "footer",
+    "input",
+    "menu"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AIContextMeter",
+  "files": [
+    "ai-context-meter.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "limit": {
+      "type": "number"
+    },
+    "compactAt": {
+      "type": "number"
+    },
+    "model": {
+      "type": "text"
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/ai-context-meter",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,135 +1,369 @@
-import { useMemo } from 'react'
-import { Link, useNavigate, useSearch } from '@tanstack/react-router'
-import MiniSearch from 'minisearch'
-import { Search } from 'lucide-react'
-import { items, manifest, CATEGORY_LABELS } from '@/lib/registry'
-import { PreviewFrame } from '@/components/PreviewFrame'
-import { LicenseBadge } from '@/components/LicenseBadge'
-import { useTheme } from '@/lib/theme'
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { useNavigate, useSearch } from '@tanstack/react-router'
+import { FolderOpen, Heart, PanelLeftClose, PanelLeftOpen, Search, SearchX, SlidersHorizontal, X } from 'lucide-react'
+import type { ManifestEntry } from '@tgh/registry/schema'
+import { librariesById, manifest } from '@/lib/registry'
+import { removeFromCollection, useCollections, useLibrary, startLibrary } from '@/lib/collections'
 import { cn } from '@/lib/cn'
+import { Button, Dialog, EmptyState, Kbd, btn, modKey } from '@/components/ui'
+import { CARD_H, CardButton, ComponentCard } from '@/components/book/ComponentCard'
+import { openPalette } from '@/components/book/CommandPalette'
+import { setLibraryView, useLibraryView, type LibraryView } from '@/components/book/view'
+import {
+  bookItems,
+  catLabel,
+  highlightTerms,
+  libTitle,
+  readPref,
+  realId,
+  searchItems,
+  sortItems,
+  suggest,
+  writePref,
+  SORT_LABELS,
+  type SortKey,
+} from '@/components/book/catalog'
+import { FiltersPanel, facetLabel, type FacetKey, type FacetOption } from './FiltersPanel'
+import { VirtualGrid } from './VirtualGrid'
+import { CollectionHeader, LibraryHeader } from './Headers'
 
-const search = new MiniSearch({
-  fields: ['title', 'description', 'tags', 'library', 'categories', 'name'],
-  storeFields: ['id'],
-  searchOptions: { prefix: true, fuzzy: 0.2, boost: { title: 3, tags: 2 } },
-  extractField: (doc, f) => {
-    const v = (doc as Record<string, unknown>)[f]
-    return Array.isArray(v) ? v.join(' ') : String(v ?? '')
-  },
-})
-search.addAll(items)
+const FACETS: FacetKey[] = ['cat', 'lib', 'lic', 'platform']
+const parseList = (v?: string) => (v ? v.split(',').filter(Boolean) : [])
+const toParam = (a: string[]) => (a.length ? a.join(',') : undefined)
+
+const matchFacet = (i: ManifestEntry, key: FacetKey, values: string[]) => {
+  if (!values.length) return true
+  switch (key) {
+    case 'cat':
+      return i.categories.some((c) => values.includes(c))
+    case 'lib':
+      return values.includes(i.library)
+    case 'lic':
+      return values.includes(i.source.licenseKind)
+    case 'platform':
+      return i.platforms.some((p) => values.includes(p))
+  }
+}
+const facetValues = (i: ManifestEntry, key: FacetKey): string[] =>
+  key === 'cat' ? i.categories : key === 'lib' ? [i.library] : key === 'lic' ? [i.source.licenseKind] : i.platforms
 
 export function BookPage() {
   const s = useSearch({ from: '/book' })
   const navigate = useNavigate({ from: '/book' })
-  const theme = useTheme((t) => t.theme)
-  const set = (patch: Record<string, string | undefined>) => navigate({ search: (prev) => ({ ...prev, ...patch }), replace: true })
+  const view = useLibraryView((v) => v.view)
+  const collections = useCollections()
+  const favoriteOrder = useLibrary((st) => st.favoriteOrder)
+  const scrollRef = useRef<HTMLElement>(null)
+  const searchRef = useRef<HTMLInputElement>(null)
 
-  const filtered = useMemo(() => {
-    let list = items
-    if (s.q?.trim()) {
-      const ids = new Set(search.search(s.q).map((r) => r.id as string))
-      list = list.filter((i) => ids.has(i.id))
-    }
-    if (s.cat) list = list.filter((i) => i.categories.includes(s.cat as never))
-    if (s.lib) list = list.filter((i) => i.library === s.lib)
-    if (s.lic) list = list.filter((i) => i.source.licenseKind === s.lic)
-    if (s.platform) list = list.filter((i) => i.platforms.includes(s.platform as never))
-    return list
-  }, [s.q, s.cat, s.lib, s.lic, s.platform])
+  const [sort, setSortState] = useState<SortKey>(() => readPref<SortKey>('tgh-book-sort', 'relevance'))
+  const setSort = (k: SortKey) => (setSortState(k), writePref('tgh-book-sort', k))
+  const [sidebar, setSidebarState] = useState<boolean>(() => readPref('tgh-book-sidebar', true))
+  const setSidebar = (v: boolean) => (setSidebarState(v), writePref('tgh-book-sidebar', v))
+  const [drawer, setDrawer] = useState(false)
 
-  const catCounts = useMemo(() => {
-    const m = new Map<string, number>()
-    for (const i of items) for (const c of i.categories) m.set(c, (m.get(c) ?? 0) + 1)
-    return [...m.entries()].sort((a, b) => b[1] - a[1])
+  // búsqueda: input local inmediato, URL con un pequeño debounce
+  const [q, setQ] = useState(s.q ?? '')
+  useEffect(() => setQ((cur) => (cur === (s.q ?? '') ? cur : (s.q ?? ''))), [s.q])
+  useEffect(() => {
+    const t = setTimeout(() => {
+      if ((s.q ?? '') !== q) void navigate({ search: (prev) => ({ ...prev, q: q || undefined }), replace: true })
+    }, 180)
+    return () => clearTimeout(t)
+  }, [q, s.q, navigate])
+  const dq = useDeferredValue(q)
+
+  useEffect(() => {
+    startLibrary()
+    document.title = 'Libro de componentes · tgh'
   }, [])
+
+  const selected = useMemo(
+    () => ({ cat: parseList(s.cat), lib: parseList(s.lib), lic: parseList(s.lic), platform: parseList(s.platform) }) as Record<FacetKey, string[]>,
+    [s.cat, s.lib, s.lic, s.platform],
+  )
+  const activeCount = FACETS.reduce((n, k) => n + selected[k].length, 0)
+  const toggle = (key: FacetKey, value: string) => {
+    const cur = selected[key]
+    const next = cur.includes(value) ? cur.filter((v) => v !== value) : [...cur, value]
+    void navigate({ search: (prev) => ({ ...prev, [key]: toParam(next) }), replace: true })
+  }
+  const clearFilters = () => navigate({ search: (prev) => ({ q: prev.q }), replace: true })
+
+  // colección/favoritos activos (si la colección ya no existe, volver a "todos")
+  const activeCollection = view.kind === 'collection' ? collections.find((c) => c.id === view.id) : undefined
+  const libraryReady = useLibrary((st) => st.ready)
+  useEffect(() => {
+    if (libraryReady && view.kind === 'collection' && !activeCollection) setLibraryView({ kind: 'all' })
+  }, [libraryReady, view, activeCollection])
+
+  const viewIds: string[] | null = view.kind === 'favorites' ? favoriteOrder : activeCollection ? activeCollection.itemIds : null
+  const base = useMemo(() => {
+    if (!viewIds) return bookItems
+    const byId = new Map(bookItems.filter((i) => !i.id.includes('#')).map((i) => [i.id, i]))
+    return viewIds.map((id) => byId.get(id)).filter((i): i is ManifestEntry => !!i)
+  }, [viewIds])
+
+  const hits = useMemo(() => searchItems(dq), [dq])
+  const searched = useMemo(() => (dq.trim() ? base.filter((i) => hits.has(i.id)) : base), [base, hits, dq])
+
+  const filtered = useMemo(() => searched.filter((i) => FACETS.every((k) => matchFacet(i, k, selected[k]))), [searched, selected])
+  const sorted = useMemo(() => {
+    // en colecciones y favoritos, "relevancia" sin búsqueda respeta el orden de la lista
+    if (sort === 'relevance' && viewIds && !dq.trim()) return filtered
+    return sortItems(filtered, sort, hits)
+  }, [filtered, sort, hits, viewIds, dq])
+
+  // contadores por faceta: aplican todos los filtros MENOS el de la propia faceta
+  const facets = useMemo(() => {
+    const out = {} as Record<FacetKey, FacetOption[]>
+    for (const key of FACETS) {
+      const counts = new Map<string, number>()
+      for (const i of searched) {
+        if (!FACETS.every((k) => k === key || matchFacet(i, k, selected[k]))) continue
+        for (const v of facetValues(i, key)) counts.set(v, (counts.get(v) ?? 0) + 1)
+      }
+      let values: string[]
+      if (key === 'lib') values = manifest.libraries.map((l) => l.library)
+      else if (key === 'lic') values = ['permissive', 'attribution', 'restricted']
+      else if (key === 'platform') values = ['web', 'mobile']
+      else values = [...new Set(bookItems.flatMap((i) => i.categories))]
+      const opts = values
+        .map((v) => ({ value: v, label: facetLabel(key, v), count: counts.get(v) ?? 0 }))
+        // ocultar opciones que no existen en todo el catálogo (p. ej. "mobile" si no hay ninguno)
+        .filter((o) => o.count > 0 || selected[key].includes(o.value) || (key !== 'platform' && key !== 'lic' && bookItems.some((i) => facetValues(i, key).includes(o.value))))
+      if (key === 'cat' || key === 'lib') opts.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'es'))
+      out[key] = opts
+    }
+    return out
+  }, [searched, selected])
+
+  const singleLib = selected.lib.length === 1 && !viewIds ? librariesById.get(selected.lib[0]!) : undefined
+  const terms = useMemo(() => (dq.trim() ? highlightTerms(dq) : undefined), [dq])
+  const chips = FACETS.flatMap((k) => selected[k].map((v) => ({ k, v })))
+
+  const onView = (v: LibraryView) => {
+    setLibraryView(v)
+    setDrawer(false)
+    scrollRef.current?.scrollTo({ top: 0 })
+  }
+
+  const filtersPanel = (
+    <FiltersPanel
+      view={view}
+      onView={onView}
+      totalCount={bookItems.length}
+      favoritesCount={favoriteOrder.length}
+      collections={collections}
+      facets={facets}
+      selected={selected}
+      onToggle={toggle}
+      onClear={clearFilters}
+      activeCount={activeCount}
+    />
+  )
 
   return (
     <div className="flex h-full">
-      <aside className="hidden w-60 shrink-0 overflow-y-auto border-r p-3 md:block">
-        <FilterGroup title="Categoría">
-          <Chip active={!s.cat} onClick={() => set({ cat: undefined })}>Todas <Count n={items.length} /></Chip>
-          {catCounts.map(([c, n]) => (
-            <Chip key={c} active={s.cat === c} onClick={() => set({ cat: s.cat === c ? undefined : c })}>
-              {CATEGORY_LABELS[c] ?? c} <Count n={n} />
-            </Chip>
-          ))}
-        </FilterGroup>
-        <FilterGroup title="Librería">
-          {manifest.libraries.map((l) => (
-            <Chip key={l.library} active={s.lib === l.library} onClick={() => set({ lib: s.lib === l.library ? undefined : l.library })}>
-              {l.title} <Count n={items.filter((i) => i.library === l.library).length} />
-            </Chip>
-          ))}
-        </FilterGroup>
-        <FilterGroup title="Licencia">
-          {(['permissive', 'attribution', 'restricted'] as const).map((k) => (
-            <Chip key={k} active={s.lic === k} onClick={() => set({ lic: s.lic === k ? undefined : k })}>
-              <LicenseBadge kind={k} />
-            </Chip>
-          ))}
-        </FilterGroup>
-        <FilterGroup title="Plataforma">
-          {(['web', 'mobile'] as const).map((p) => (
-            <Chip key={p} active={s.platform === p} onClick={() => set({ platform: s.platform === p ? undefined : p })}>
-              {p === 'web' ? 'Web' : 'Mobile'}
-            </Chip>
-          ))}
-        </FilterGroup>
+      {/* barra lateral (desktop) */}
+      <aside
+        aria-label="Biblioteca y filtros"
+        className={cn('hidden shrink-0 overflow-y-auto border-r bg-sidebar/60 transition-[width] duration-200 lg:block', sidebar ? 'w-64 px-3 pt-4' : 'w-0 overflow-hidden border-r-0 p-0')}
+        hidden={!sidebar}
+      >
+        {sidebar && filtersPanel}
       </aside>
-      <section className="min-w-0 flex-1 overflow-y-auto">
-        <div className="sticky top-0 z-10 border-b bg-background/90 p-3 backdrop-blur">
-          <label className="relative block">
-            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <input
-              autoFocus
-              value={s.q ?? ''}
-              onChange={(e) => set({ q: e.target.value || undefined })}
-              placeholder={`Buscar en ${items.length} componentes…  (ej. "boton brillante", "background", "pricing")`}
-              className="h-10 w-full rounded-lg border bg-background pr-3 pl-9 text-sm outline-none focus:ring-2 focus:ring-ring/40"
-            />
-          </label>
-          <p className="mt-2 text-xs text-muted-foreground">{filtered.length} resultados</p>
+
+      {/* drawer (mobile/tablet) */}
+      <Dialog
+        open={drawer}
+        onClose={() => setDrawer(false)}
+        side="left"
+        title="Filtros"
+        description={`${sorted.length} resultados`}
+        footer={
+          <Button variant="primary" onClick={() => setDrawer(false)} className="w-full">
+            Ver {sorted.length} resultados
+          </Button>
+        }
+      >
+        <div className="px-3">{filtersPanel}</div>
+      </Dialog>
+
+      <section ref={scrollRef} id="contenido" tabIndex={-1} data-scroll-restoration-id="book-grid" className="min-w-0 flex-1 overflow-y-auto outline-none" aria-label="Componentes">
+        {/* barra de búsqueda */}
+        <div className="sticky top-0 z-20 border-b bg-background/85 px-4 py-3 backdrop-blur-md md:px-6">
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="icon" className="hidden lg:inline-flex" onClick={() => setSidebar(!sidebar)} aria-label={sidebar ? 'Ocultar filtros' : 'Mostrar filtros'} title={sidebar ? 'Ocultar filtros' : 'Mostrar filtros'}>
+              {sidebar ? <PanelLeftClose /> : <PanelLeftOpen />}
+            </Button>
+            <Button className="relative lg:hidden" size="icon" onClick={() => setDrawer(true)} aria-label={`Filtros${activeCount ? ` (${activeCount} activos)` : ''}`}>
+              <SlidersHorizontal />
+              {activeCount > 0 && <span className="absolute -top-1 -right-1 grid size-4 place-items-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground">{activeCount}</span>}
+            </Button>
+            <label className="relative min-w-0 flex-1">
+              <span className="sr-only">Buscar componentes</span>
+              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+              <input
+                ref={searchRef}
+                data-book-search
+                type="search"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape' && q) {
+                    e.stopPropagation()
+                    setQ('')
+                  } else if (e.key === 'ArrowDown') {
+                    e.preventDefault()
+                    scrollRef.current?.querySelector<HTMLElement>('[data-card-index="0"] a')?.focus()
+                  }
+                }}
+                placeholder={`Buscar en ${bookItems.length.toLocaleString('es')} componentes…`}
+                className="h-10 w-full rounded-xl border bg-card pr-24 pl-9 text-sm shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/25 [&::-webkit-search-cancel-button]:hidden"
+              />
+              {q ? (
+                <button type="button" onClick={() => (setQ(''), searchRef.current?.focus())} aria-label="Borrar búsqueda" className="absolute top-1/2 right-2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
+                  <X className="size-4" />
+                </button>
+              ) : (
+                <button type="button" onClick={openPalette} className="absolute top-1/2 right-2 hidden -translate-y-1/2 items-center gap-0.5 rounded-md px-1 py-0.5 hover:bg-accent sm:flex" aria-label="Abrir paleta de comandos">
+                  <Kbd>{modKey}</Kbd>
+                  <Kbd>K</Kbd>
+                </button>
+              )}
+            </label>
+            <label className="hidden sm:block">
+              <span className="sr-only">Ordenar por</span>
+              <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className={btn({ size: 'md', className: 'tgh-select pr-8 font-normal' })}>
+                {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
+                  <option key={k} value={k}>
+                    {SORT_LABELS[k]}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <div className="mt-2 flex min-h-6 flex-wrap items-center gap-1.5 text-xs">
+            <p className="mr-1 text-muted-foreground" aria-live="polite" aria-atomic>
+              <b className="font-semibold text-foreground tabular-nums">{sorted.length.toLocaleString('es')}</b> {sorted.length === 1 ? 'resultado' : 'resultados'}
+              {view.kind === 'favorites' && ' en favoritos'}
+              {activeCollection && ` en «${activeCollection.name}»`}
+            </p>
+            {chips.map(({ k, v }) => (
+              <button
+                key={k + v}
+                type="button"
+                onClick={() => toggle(k, v)}
+                className="inline-flex items-center gap-1 rounded-full border bg-card py-0.5 pr-1.5 pl-2.5 font-medium hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                aria-label={`Quitar filtro ${facetLabel(k, v)}`}
+              >
+                {facetLabel(k, v)} <X className="size-3 text-muted-foreground" />
+              </button>
+            ))}
+            {chips.length > 1 && (
+              <button type="button" onClick={clearFilters} className="px-1 font-medium text-primary hover:underline">
+                Limpiar todo
+              </button>
+            )}
+            <label className="ml-auto sm:hidden">
+              <span className="sr-only">Ordenar por</span>
+              <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="tgh-select h-7 rounded-md border bg-card pr-7 pl-2 text-xs">
+                {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
+                  <option key={k} value={k}>
+                    {SORT_LABELS[k]}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
         </div>
-        <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-          {filtered.map((i) => (
-            <Link
-              key={i.id}
-              to="/book/$lib/$name"
-              params={{ lib: i.library, name: i.name }}
-              className="group overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-lg"
-            >
-              <div className="pointer-events-none relative border-b bg-muted/20">
-                <PreviewFrame id={i.id} theme={theme} height={220} />
-              </div>
-              <div className="flex items-start justify-between gap-2 p-3">
-                <div className="min-w-0">
-                  <h3 className="truncate text-sm font-medium group-hover:underline">{i.title}</h3>
-                  <p className="truncate text-xs text-muted-foreground">{i.library} · {i.categories.map((c) => CATEGORY_LABELS[c] ?? c).join(', ')}</p>
-                </div>
-                <LicenseBadge kind={i.source.licenseKind} />
-              </div>
-            </Link>
-          ))}
+
+        {singleLib && <LibraryHeader lib={singleLib} count={facets.lib.find((o) => o.value === singleLib.library)?.count ?? 0} />}
+        {view.kind === 'favorites' && <CollectionHeader kind="favorites" items={base} />}
+        {activeCollection && <CollectionHeader kind="collection" collection={activeCollection} items={base} />}
+
+        <div className="px-4 pt-4 pb-16 md:px-6">
+          {sorted.length ? (
+            <VirtualGrid
+              items={sorted}
+              getKey={(i) => i.id}
+              scrollRef={scrollRef}
+              rowHeight={CARD_H}
+              label="Componentes"
+              renderItem={(i, k) => (
+                <ComponentCard
+                  item={i}
+                  index={k}
+                  terms={terms}
+                  extra={
+                    activeCollection ? (
+                      <CardButton label="Quitar de la colección" onClick={() => removeFromCollection(activeCollection.id, realId(i.id))}>
+                        <X />
+                      </CardButton>
+                    ) : undefined
+                  }
+                />
+              )}
+            />
+          ) : (
+            <Empty q={dq} view={view} hasFilters={activeCount > 0} onClear={clearFilters} onQuery={setQ} />
+          )}
         </div>
       </section>
     </div>
   )
 }
 
-function FilterGroup({ title, children }: { title: string; children: React.ReactNode }) {
+function Empty({ q, view, hasFilters, onClear, onQuery }: { q: string; view: LibraryView; hasFilters: boolean; onClear: () => void; onQuery: (q: string) => void }) {
+  if (!q.trim() && !hasFilters && view.kind === 'favorites')
+    return (
+      <EmptyState icon={<Heart />} title="Todavía no tienes favoritos" action={<Button onClick={() => setLibraryView({ kind: 'all' })}>Explorar el libro</Button>}>
+        Marca el corazón de cualquier componente para guardarlo aquí y llevarlo al canvas en un clic.
+      </EmptyState>
+    )
+  if (!q.trim() && !hasFilters && view.kind === 'collection')
+    return (
+      <EmptyState icon={<FolderOpen />} title="Esta colección está vacía" action={<Button onClick={() => setLibraryView({ kind: 'all' })}>Buscar componentes</Button>}>
+        Usa el botón de guardar de cada tarjeta para sumar componentes a esta colección.
+      </EmptyState>
+    )
+  const sugg = suggest(q)
   return (
-    <div className="mb-4">
-      <h4 className="mb-1.5 px-2 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">{title}</h4>
-      <div className="flex flex-col gap-0.5">{children}</div>
-    </div>
+    <EmptyState
+      icon={<SearchX />}
+      title={q.trim() ? `Nada para «${q.trim()}»` : 'Ningún componente coincide'}
+      action={
+        <>
+          {hasFilters && <Button onClick={onClear}>Quitar filtros</Button>}
+          {q && (
+            <Button variant="ghost" onClick={() => onQuery('')}>
+              Borrar búsqueda
+            </Button>
+          )}
+        </>
+      }
+    >
+      {sugg.length > 0 ? (
+        <span>
+          ¿Quisiste decir{' '}
+          {sugg.slice(0, 3).map((x, k) => (
+            <span key={x}>
+              {k > 0 && ', '}
+              <button type="button" className="font-medium text-foreground underline underline-offset-2" onClick={() => onQuery(x)}>
+                {x}
+              </button>
+            </span>
+          ))}
+          ?
+        </span>
+      ) : (
+        'Prueba con otras palabras (por ejemplo “botón”, “background” o “pricing”) o quita algunos filtros.'
+      )}
+    </EmptyState>
   )
 }
-function Chip({ active, onClick, children }: { active?: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button onClick={onClick} className={cn('flex items-center justify-between rounded-md px-2 py-1 text-left text-sm hover:bg-accent', active && 'bg-accent font-medium')}>
-      {children}
-    </button>
-  )
-}
-const Count = ({ n }: { n: number }) => <span className="text-xs text-muted-foreground tabular-nums">{n}</span>
+
+void catLabel
+void libTitle

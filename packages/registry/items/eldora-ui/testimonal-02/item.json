@@ -1,0 +1,43 @@
+{
+  "name": "testimonal-02",
+  "title": "Testimonal 02",
+  "description": "A testimonial marquee.",
+  "library": "eldora-ui",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "testimonal-02.tsx",
+    "marquee.tsx",
+    "testimonals.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [
+    "motion/react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/blocks",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

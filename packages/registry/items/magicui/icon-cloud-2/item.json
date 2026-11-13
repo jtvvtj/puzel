@@ -1,0 +1,43 @@
+{
+  "name": "icon-cloud-2",
+  "title": "Icon Cloud · variante 2",
+  "description": "Second example showing an interactive 3D icon cloud.",
+  "library": "magicui",
+  "categories": [
+    "3d",
+    "icon"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "icon-cloud"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "IconCloudDemo",
+  "files": [
+    "icon-cloud-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/icon-cloud"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/icon-cloud",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

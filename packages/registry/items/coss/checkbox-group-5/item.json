@@ -1,0 +1,50 @@
+{
+  "name": "checkbox-group-5",
+  "title": "Checkbox group form",
+  "description": "Particle de Checkbox Group de coss ui.",
+  "library": "coss",
+  "categories": [
+    "toggle",
+    "form"
+  ],
+  "tags": [
+    "checkbox group",
+    "checkbox",
+    "form",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CheckboxGroup5",
+  "files": [
+    "p-checkbox-group-5.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/button",
+    "coss/checkbox",
+    "coss/checkbox-group",
+    "coss/field",
+    "coss/fieldset",
+    "coss/form"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

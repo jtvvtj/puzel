@@ -1,0 +1,96 @@
+{
+  "name": "liquid-glass",
+  "title": "Liquid Glass",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LiquidGlassCard",
+  "files": [
+    "liquid-glass.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "draggable": {
+      "type": "boolean"
+    },
+    "expandable": {
+      "type": "boolean"
+    },
+    "width": {
+      "type": "text"
+    },
+    "height": {
+      "type": "text"
+    },
+    "expandedWidth": {
+      "type": "text"
+    },
+    "expandedHeight": {
+      "type": "text"
+    },
+    "blurIntensity": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ]
+    },
+    "shadowIntensity": {
+      "type": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ]
+    },
+    "borderRadius": {
+      "type": "text"
+    },
+    "glowIntensity": {
+      "type": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/liquid-glass",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

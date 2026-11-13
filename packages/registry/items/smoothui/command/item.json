@@ -1,0 +1,61 @@
+{
+  "name": "command",
+  "title": "Command",
+  "description": "Command palette for SmoothUI — cmdk list inside SmoothUI Dialog.",
+  "library": "smoothui",
+  "categories": [
+    "menu"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "command.tsx",
+    "use-fluid-hover.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "cmdk",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/dialog",
+    "smoothui/fluid-hover-highlight",
+    "smoothui/kbd",
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "description": {
+      "type": "text"
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/command",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

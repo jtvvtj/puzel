@@ -1,0 +1,61 @@
+{
+  "name": "bell-button",
+  "title": "Bell Button",
+  "description": "A subscribe button whose bell swings and rings, with a clapper that really strikes.",
+  "library": "kokonut-ui",
+  "categories": [
+    "button",
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BellButton",
+  "files": [
+    "bell-button.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "compact",
+        "icon"
+      ]
+    },
+    "subscribed": {
+      "type": "boolean"
+    },
+    "defaultSubscribed": {
+      "type": "boolean"
+    },
+    "count": {
+      "type": "number"
+    },
+    "label": {
+      "type": "text"
+    },
+    "subscribedLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/bell-button",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

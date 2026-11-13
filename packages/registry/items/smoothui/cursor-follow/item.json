@@ -1,0 +1,52 @@
+{
+  "name": "cursor-follow",
+  "title": "Cursor Follow",
+  "description": "A CursorFollow component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "cursor"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "cursor-follow.tsx",
+    "use-cursor-position.tsx",
+    "smoothui-data.ts",
+    "cast.ts",
+    "next-image.tsx",
+    "component-meta.ts",
+    "smoothui-schema.ts",
+    "people.ts",
+    "scenes.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/cursor-follow",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

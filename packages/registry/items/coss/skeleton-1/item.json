@@ -1,0 +1,46 @@
+{
+  "name": "skeleton-1",
+  "title": "Basic skeleton",
+  "description": "Particle de Skeleton de coss ui.",
+  "library": "coss",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "skeleton",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Skeleton1",
+  "files": [
+    "p-skeleton-1.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/avatar",
+    "coss/button",
+    "coss/skeleton"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

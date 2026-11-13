@@ -1,0 +1,40 @@
+{
+  "name": "blur-vignette-img",
+  "title": "Blur Vignette Img",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "effect",
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Blurvignetteimg",
+  "files": [
+    "blurvignetteimg.tsx",
+    "blur-vignette.tsx",
+    "next-image.tsx"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/blur-vignette-img",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

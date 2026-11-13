@@ -1,0 +1,47 @@
+{
+  "name": "morphing-dialog",
+  "title": "Morphing Dialog",
+  "description": "A dialog that morphs from its trigger element with smooth transitions.",
+  "library": "motion-primitives",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MorphingDialog",
+  "files": [
+    "morphing-dialog.tsx",
+    "use-click-outside.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/morphing-dialog",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

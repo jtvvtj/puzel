@@ -1,0 +1,58 @@
+{
+  "name": "logo-timeline",
+  "title": "Logo Timeline",
+  "description": "An animated logo timeline component with horizontal scrolling logos.",
+  "library": "eldora-ui",
+  "categories": [
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LogoTimeline",
+  "files": [
+    "logo-timeline.tsx",
+    "icons.tsx",
+    "icons-radix-icons.tsx",
+    "logo.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "height": {
+      "type": "text"
+    },
+    "iconSize": {
+      "type": "number"
+    },
+    "showRowSeparator": {
+      "type": "boolean"
+    },
+    "animateOnHover": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/logo-timeline",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

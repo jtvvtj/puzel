@@ -1,0 +1,70 @@
+{
+  "name": "sparkles",
+  "title": "Sparkles",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sparkles",
+  "files": [
+    "sparkles.tsx"
+  ],
+  "dependencies": [
+    "@tsparticles/react",
+    "@tsparticles/slim"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "number"
+    },
+    "density": {
+      "type": "number"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "opacity": {
+      "type": "number"
+    },
+    "direction": {
+      "type": "text"
+    },
+    "opacitySpeed": {
+      "type": "number"
+    },
+    "color": {
+      "type": "color"
+    },
+    "mousemove": {
+      "type": "boolean"
+    },
+    "hover": {
+      "type": "boolean"
+    },
+    "background": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/sparkles",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

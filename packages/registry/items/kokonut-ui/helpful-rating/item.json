@@ -1,0 +1,49 @@
+{
+  "name": "helpful-rating",
+  "title": "Helpful Rating",
+  "description": "A page rating whose face changes with each answer, then asks what went wrong or what helped, with quick reasons and an optional note.",
+  "library": "kokonut-ui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HelpfulRating",
+  "files": [
+    "helpful-rating.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "question": {
+      "type": "text"
+    },
+    "rating": {
+      "type": "number"
+    },
+    "note": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/helpful-rating",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

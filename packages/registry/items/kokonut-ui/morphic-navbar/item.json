@@ -1,0 +1,48 @@
+{
+  "name": "morphic-navbar",
+  "title": "Split Nav",
+  "description": "Navigation bar that splits around the active link, with drag-to-scrub, flick projection and an optional compact fold.",
+  "library": "kokonut-ui",
+  "categories": [
+    "navigation",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MorphicNavbar",
+  "files": [
+    "morphic-navbar.tsx",
+    "next-link.tsx",
+    "next-navigation.ts"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "defaultPath": {
+      "type": "text"
+    },
+    "compact": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/morphic-navbar",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

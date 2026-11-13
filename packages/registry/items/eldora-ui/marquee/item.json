@@ -1,0 +1,53 @@
+{
+  "name": "marquee",
+  "title": "Marquee",
+  "description": "A performant, customizable marquee (scrolling text/content) component.",
+  "library": "eldora-ui",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Marquee",
+  "files": [
+    "marquee.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "reverse": {
+      "type": "boolean"
+    },
+    "pauseOnHover": {
+      "type": "boolean"
+    },
+    "vertical": {
+      "type": "boolean"
+    },
+    "repeat": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/marquee",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

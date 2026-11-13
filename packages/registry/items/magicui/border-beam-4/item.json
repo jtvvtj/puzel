@@ -1,0 +1,44 @@
+{
+  "name": "border-beam-4",
+  "title": "Border Beam · variante 4",
+  "description": "Example showing an animated border beam effect.",
+  "library": "magicui",
+  "categories": [
+    "effect",
+    "card"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "border-beam"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Component",
+  "files": [
+    "border-beam-4.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/border-beam",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/border-beam",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

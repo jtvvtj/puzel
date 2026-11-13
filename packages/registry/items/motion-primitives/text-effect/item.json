@@ -1,0 +1,62 @@
+{
+  "name": "text-effect",
+  "title": "Text Effect",
+  "description": "A component that applies animated effects to text content.",
+  "library": "motion-primitives",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextEffect",
+  "files": [
+    "text-effect.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "delay": {
+      "type": "number"
+    },
+    "speedReveal": {
+      "type": "number"
+    },
+    "speedSegment": {
+      "type": "number"
+    },
+    "trigger": {
+      "type": "boolean"
+    },
+    "segmentWrapperClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/text-effect",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

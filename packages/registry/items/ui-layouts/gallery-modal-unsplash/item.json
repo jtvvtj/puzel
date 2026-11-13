@@ -1,0 +1,42 @@
+{
+  "name": "gallery-modal-unsplash",
+  "title": "Gallery Modal Unsplash",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "dialog",
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "UnsplashGrid",
+  "files": [
+    "unsplash-modal.tsx",
+    "constant.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/gallery-modal-unsplash",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

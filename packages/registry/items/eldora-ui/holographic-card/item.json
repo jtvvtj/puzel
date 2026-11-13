@@ -1,0 +1,137 @@
+{
+  "name": "holographic-card",
+  "title": "Holographic Card",
+  "description": "An interactive card with a holographic gradient and mouse‑reactive tilt effect.",
+  "library": "eldora-ui",
+  "categories": [
+    "card",
+    "3d"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "holographic-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "id": {
+      "type": "text"
+    },
+    "width": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "imageSrc": {
+      "type": "text"
+    },
+    "hoverImageSrc": {
+      "type": "text"
+    },
+    "hoverImageEase": {
+      "type": "text"
+    },
+    "mirrorBottomText": {
+      "type": "boolean"
+    },
+    "isRTL": {
+      "type": "boolean"
+    },
+    "textOverlayPadding": {
+      "type": "text"
+    },
+    "topTextVertical": {
+      "type": "boolean"
+    },
+    "topTextColor": {
+      "type": "color"
+    },
+    "topTextHoverColor": {
+      "type": "color"
+    },
+    "topTextClassName": {
+      "type": "text"
+    },
+    "bottomTextVertical": {
+      "type": "boolean"
+    },
+    "bottomTextColor": {
+      "type": "color"
+    },
+    "bottomTextHoverColor": {
+      "type": "color"
+    },
+    "bottomTextClassName": {
+      "type": "text"
+    },
+    "borderRadius": {
+      "type": "number"
+    },
+    "borderWidth": {
+      "type": "number"
+    },
+    "borderColor": {
+      "type": "color"
+    },
+    "backgroundColor": {
+      "type": "color"
+    },
+    "imageOpacity": {
+      "type": "number"
+    },
+    "maxImageWidthPct": {
+      "type": "number"
+    },
+    "patternColor": {
+      "type": "color"
+    },
+    "patternOpacity": {
+      "type": "number"
+    },
+    "patternSize": {
+      "type": "number"
+    },
+    "patternDotSize": {
+      "type": "number"
+    },
+    "enableHologram": {
+      "type": "boolean"
+    },
+    "hologramOpacity": {
+      "type": "number"
+    },
+    "holographicGradient": {
+      "type": "text"
+    },
+    "enableTilt": {
+      "type": "boolean"
+    },
+    "enableDrag": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/holographic-card",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

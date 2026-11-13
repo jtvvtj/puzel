@@ -1,0 +1,44 @@
+{
+  "name": "chart-tooltip-advanced",
+  "title": "Tooltip de gráfico avanzado",
+  "description": "Tooltip de gráfico avanzado (Recharts) dentro de una tarjeta, con tema claro/oscuro.",
+  "library": "shadcn",
+  "categories": [
+    "chart",
+    "feedback"
+  ],
+  "tags": [
+    "chart",
+    "recharts",
+    "tooltip"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartTooltipAdvanced",
+  "files": [
+    "chart-tooltip-advanced.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/card",
+    "shadcn/chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/charts/tooltip#chart-tooltip-advanced",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

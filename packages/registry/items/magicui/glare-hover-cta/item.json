@@ -1,0 +1,45 @@
+{
+  "name": "glare-hover-cta",
+  "title": "Glare Hover · cta",
+  "description": "CTA card with hover glare (700ms).",
+  "library": "magicui",
+  "categories": [
+    "effect",
+    "card"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "glare-hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Cta",
+  "files": [
+    "glare-hover-cta.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/glare-hover",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/glare-hover",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

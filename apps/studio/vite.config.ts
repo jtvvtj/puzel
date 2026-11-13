@@ -9,12 +9,17 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: [
+      // runtime "react-native": los items RN se renderizan con react-native-web
+      { find: /^react-native$/, replacement: 'react-native-web' },
       { find: /^@reg\/lib\/(.*)$/, replacement: `${reg}/lib/$1` },
       { find: /^@reg\/(.*)$/, replacement: `${reg}/items/$1` },
       { find: /^@\//, replacement: fileURLToPath(new URL('./src/', import.meta.url)) },
     ],
-    dedupe: ['react', 'react-dom', 'motion', 'three', '@react-three/fiber'],
+    dedupe: ['react', 'react-dom', 'motion', 'three', '@react-three/fiber', 'react-native-web'],
+    // react-native-web: prioriza implementaciones .web.* (convención RN)
+    extensions: ['.web.tsx', '.web.ts', '.web.jsx', '.web.js', '.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json'],
   },
+  optimizeDeps: { include: ['react-native-web'] },
   server: { port: 5173, fs: { allow: ['../..'] } },
   build: {
     target: 'es2022',

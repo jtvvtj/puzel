@@ -1,0 +1,48 @@
+{
+  "name": "combobox-11",
+  "title": "Combobox form",
+  "description": "Particle de Combobox de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "combobox",
+    "form",
+    "input",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Combobox11",
+  "files": [
+    "p-combobox-11.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/button",
+    "coss/combobox",
+    "coss/field",
+    "coss/form"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

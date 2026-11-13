@@ -1,0 +1,49 @@
+{
+  "name": "popover-3",
+  "title": "Animated popovers",
+  "description": "Particle de Popover de coss ui.",
+  "library": "coss",
+  "categories": [
+    "dialog",
+    "avatar"
+  ],
+  "tags": [
+    "popover",
+    "avatar",
+    "button",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Popover3",
+  "files": [
+    "p-popover-3.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/avatar",
+    "coss/button",
+    "coss/popover"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,64 @@
+{
+  "name": "halo-button",
+  "title": "Halo Button",
+  "description": "Primary action button with animated gradient rim, frosted fill, staggered label, and loading spinner",
+  "library": "cult-ui",
+  "categories": [
+    "button",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HaloButton",
+  "files": [
+    "halo-button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "translucent": {
+      "type": "boolean"
+    },
+    "isLoading": {
+      "type": "boolean"
+    },
+    "loadingText": {
+      "type": "text"
+    },
+    "loadingStaggerSec": {
+      "type": "number"
+    },
+    "loadingCharDurationSec": {
+      "type": "number"
+    },
+    "staggerLabel": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/halo-button",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

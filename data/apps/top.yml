@@ -1,0 +1,523 @@
+# Top curado del catálogo: apps de producción y plantillas de referencia.
+# SHA fijado al HEAD al momento de `pnpm --filter @tgh/catalog pin`. `reviewed` (T3) solo a mano.
+pinnedAt: 2026-11-13T21:45:13.255Z
+apps:
+  - id: supabase__supabase
+    repo: supabase/supabase
+    sha: 33c8ab1dbf6ab4e48b560e1e343d34fc1ee07094
+    note: Alternativa open source a Firebase (Postgres)
+  - id: appwrite__appwrite
+    repo: appwrite/appwrite
+    sha: f7076dc691a7d747889b1c79ae88dbb0550eadd0
+    note: Backend-as-a-Service autoalojable
+  - id: directus__directus
+    repo: directus/directus
+    sha: ed30e578b2c29b5b64159ef54e0a4739628144fd
+    note: Headless CMS / data studio sobre SQL
+  - id: payloadcms__payload
+    repo: payloadcms/payload
+    sha: 56033d9561275b2f3457fc86666d8da232a8528e
+    note: CMS headless + framework de apps en Next.js
+  - id: strapi__strapi
+    repo: strapi/strapi
+    sha: 6ed1be0fd1a0d37f25a0e0a74ecac2bebb9f14f3
+    note: Headless CMS en Node.js
+  - id: tryghost__ghost
+    repo: TryGhost/Ghost
+    sha: 8e886bbab83943e6f27c363e9e31d32b07339e7a
+    note: Plataforma de publicación y newsletters
+  - id: medusajs__medusa
+    repo: medusajs/medusa
+    sha: 01de0be27a7c228795d5cfc31662ca144781fbfc
+    note: Plataforma de comercio headless
+  - id: saleor__saleor
+    repo: saleor/saleor
+    sha: 5e1679b1e91f76ac9fd553a62adeffb6e9acf5c3
+    note: E-commerce GraphQL (Django)
+  - id: nocodb__nocodb
+    repo: nocodb/nocodb
+    sha: 65c3537cb32f0200f5e8af78c409af182a08e0b5
+    note: Alternativa open source a Airtable
+  - id: appsmithorg__appsmith
+    repo: appsmithorg/appsmith
+    sha: 731d24b4a0bf3bd3a2d421e6d9a1d58207eb5600
+    note: Constructor de herramientas internas low-code
+  - id: tooljet__tooljet
+    repo: ToolJet/ToolJet
+    sha: ca04dbdc7989f42569326691770e7907cca9afc4
+    note: Plataforma low-code para apps internas
+  - id: n8n-io__n8n
+    repo: n8n-io/n8n
+    sha: 5a1e51eacc43b6369be0ff65680f62042316f9a7
+    note: Automatización de flujos (fair-code)
+  - id: triggerdotdev__trigger.dev
+    repo: triggerdotdev/trigger.dev
+    sha: 2fbd5c7cf4e9c8e19b88e2b72a7133795611e33d
+    note: Jobs en segundo plano para TypeScript
+  - id: infisical__infisical
+    repo: Infisical/infisical
+    sha: b73a2a2d0aa91422c27662e139d54abe32d91c7b
+    note: Gestión de secretos
+  - id: logto-io__logto
+    repo: logto-io/logto
+    sha: 59f7e2782506838fe9df646d5102562c508d8753
+    note: Autenticación e identidad (OIDC)
+  - id: excalidraw__excalidraw
+    repo: excalidraw/excalidraw
+    sha: 82d5847e57dcb6fb5982833ea9ec2137fe0b2bd5
+    note: Pizarra colaborativa estilo boceto
+  - id: tldraw__tldraw
+    repo: tldraw/tldraw
+    sha: 17430315822cd9571cf5db5ac5721e67c56118de
+    note: SDK y app de pizarra infinita
+  - id: penpot__penpot
+    repo: penpot/penpot
+    sha: 9c5260314a359ec17fbadb33a59dada7052f5fb1
+    note: Diseño y prototipado (alternativa a Figma)
+  - id: makeplane__plane
+    repo: makeplane/plane
+    sha: 290383d7f92fa8995ea2adbd12442220b3b9b525
+    note: Gestión de proyectos (alternativa a Jira/Linear)
+  - id: twentyhq__twenty
+    repo: twentyhq/twenty
+    sha: 4b5e832aa860483f55c33830ea5e5627d5bbb75e
+    note: CRM moderno (alternativa a Salesforce)
+  - id: calcom__cal.diy
+    repo: calcom/cal.diy
+    sha: ae027bb70e694e2d2c44569f398d6cbcee0389b1
+    note: Agendamiento (alternativa a Calendly)
+  - id: documenso__documenso
+    repo: documenso/documenso
+    sha: 1e2333d534e151578ffb05394428e2a7efea5f50
+    note: Firma de documentos (alternativa a DocuSign)
+  - id: formbricks__formbricks
+    repo: formbricks/formbricks
+    sha: 6fa661f909cd415a33710fdefb5af78097fd0672
+    note: Encuestas y feedback de producto
+  - id: dubinc__dub.link
+    repo: dubinc/dub.link
+    sha: 6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e
+    note: Gestión de links cortos y atribución
+  - id: papermark__papermark
+    repo: papermark/papermark
+    sha: ed19717ec02a1ac79aecf5569159aa9d2d869312
+    note: Compartir documentos con analíticas (alternativa a DocSend)
+  - id: outline__outline
+    repo: outline/outline
+    sha: 2206588aa88a09b6ddd0698259954b6c8c92bc64
+    note: Wiki / base de conocimiento para equipos
+  - id: toeverything__affine
+    repo: toeverything/AFFiNE
+    sha: 9c615502796516da5d0ff91bed1597b1476c7978
+    note: Docs + pizarra + base de datos (alternativa a Notion)
+  - id: appflowy-io__appflowy
+    repo: AppFlowy-IO/AppFlowy
+    sha: 8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93
+    platforms:
+      - desktop
+      - ios
+      - android
+      - web
+    note: Workspace tipo Notion en Flutter + Rust
+  - id: hcengineering__platform
+    repo: hcengineering/platform
+    sha: a1dd19d4f7699e8b8d9e0dbeb610c7884b6255bc
+    note: "Huly: suite todo-en-uno para equipos"
+  - id: bookstackapp__bookstack
+    repo: BookStackApp/BookStack
+    sha: 0b6b667e0d84ebb3406de6de9fadbf4230c29c0b
+    note: Wiki/documentación (Laravel)
+  - id: usememos__memos
+    repo: usememos/memos
+    sha: d0c6e2a7afc6de17220f9b439bb077a5aa12f83f
+    note: Notas rápidas autoalojadas
+  - id: logseq__logseq
+    repo: logseq/logseq
+    sha: a0f4399cbeaff24d92cb33bb9524f88626056fc4
+    platforms:
+      - desktop
+      - ios
+      - android
+      - web
+    note: Base de conocimiento local-first
+  - id: laurent22__joplin
+    repo: laurent22/joplin
+    sha: 7aeed5a4a955d2b8db1d9e799c98ef54863d304d
+    platforms:
+      - desktop
+      - ios
+      - android
+      - cli
+    note: Notas y to-dos con sync cifrado
+  - id: siyuan-note__siyuan
+    repo: siyuan-note/siyuan
+    sha: be17ed1e0510bb6371cb8a162e16898a697fa118
+    platforms:
+      - desktop
+      - web
+    note: Gestor de conocimiento personal
+  - id: standardnotes__app
+    repo: standardnotes/app
+    sha: 2edcebcf424fdbdd85b96bc8537368b6be9f6488
+    platforms:
+      - web
+      - desktop
+      - ios
+      - android
+    note: Notas cifradas end-to-end (web + mobile RN)
+  - id: mattermost__mattermost
+    repo: mattermost/mattermost
+    sha: ce2b23d1f8f221e817060c3145dbb00c3f825023
+    note: Mensajería para equipos (alternativa a Slack)
+  - id: rocketchat__rocket.chat
+    repo: RocketChat/Rocket.Chat
+    sha: fe0c8f942f64643988f6f0a089c4402fcdb5a55b
+    note: Plataforma de chat y comunicaciones
+  - id: chatwoot__chatwoot
+    repo: chatwoot/chatwoot
+    sha: 1ef1d2b45ae0a17a35c5f1bd055e4ddf04dadabf
+    note: Soporte al cliente omnicanal
+  - id: mastodon__mastodon
+    repo: mastodon/mastodon
+    sha: 8a5d4191fc5f7a222df1619fb6955e5545c218e2
+    note: Red social federada (ActivityPub)
+  - id: discourse__discourse
+    repo: discourse/discourse
+    sha: a43deb83412fca7ba6dc9de318332d1a5e2daf26
+    note: Foros de comunidad
+  - id: element-hq__element-web
+    repo: element-hq/element-web
+    sha: 75eaab6ca5ac7ab4bac91a6097c8e77bb469455d
+    note: Cliente Matrix para web/escritorio
+  - id: bluesky-social__social-app
+    repo: bluesky-social/social-app
+    sha: bf148d2d07bc468898de89d6703e5ea6fb55f021
+    platforms:
+      - web
+      - ios
+      - android
+    note: App oficial de Bluesky (Expo / React Native)
+  - id: umami-software__umami
+    repo: umami-software/umami
+    sha: b18d5144dfe7342edeeca6f61d13ba3baabed9ad
+    note: Analítica web respetuosa de la privacidad
+  - id: plausible__analytics
+    repo: plausible/analytics
+    sha: 8e5982c237c8d17be02170e8063b3dd9b8e76085
+    note: Analítica web ligera (Elixir)
+  - id: posthog__posthog
+    repo: PostHog/posthog
+    sha: 1e8a8b4453f0d7e57f453aea05e2416ee130ee61
+    note: Analítica de producto todo-en-uno
+  - id: louislam__uptime-kuma
+    repo: louislam/uptime-kuma
+    sha: 4f6661cfa83a06be0353d5536ef3d9ee0064f534
+    note: Monitor de disponibilidad autoalojado
+  - id: openstatushq__openstatus
+    repo: openstatusHQ/openstatus
+    sha: b378d3f05b2cc3f2f1046301e785e66feecd4b28
+    note: Status page y monitoreo sintético
+  - id: hoppscotch__hoppscotch
+    repo: hoppscotch/hoppscotch
+    sha: 55908a76a1d0555c9bbb5d74244c14173df95b06
+    note: Cliente de APIs (alternativa a Postman)
+  - id: go-gitea__gitea
+    repo: go-gitea/gitea
+    sha: eaa4fe918d6f296d4280f5f571686eb9f00a8bd8
+    note: Forja Git autoalojada
+  - id: coollabsio__coolify
+    repo: coollabsio/coolify
+    sha: 93c7e53e9f07bfdb1c776899cb2e559e5a49aa34
+    note: PaaS autoalojado (alternativa a Heroku/Vercel)
+  - id: immich-app__immich
+    repo: immich-app/immich
+    sha: e5d6eb7be67834f59d90e4b7a86f5dec7ac9af86
+    platforms:
+      - web
+      - ios
+      - android
+      - server
+    note: Fotos y videos autoalojados (web + Flutter)
+  - id: jellyfin__jellyfin
+    repo: jellyfin/jellyfin
+    sha: 96003befcfa451e466767a2cfb01b6f3a7a78367
+    note: Servidor multimedia libre
+  - id: photoprism__photoprism
+    repo: photoprism/photoprism
+    sha: e1d27641ce79d220635f736abfdfbf9bcede2c08
+    note: Gestión de fotos con IA
+  - id: paperless-ngx__paperless-ngx
+    repo: paperless-ngx/paperless-ngx
+    sha: b42bf50b7e627fa2b54cbf4c6ae2c783389b7cd2
+    note: Gestión documental con OCR
+  - id: ente__ente
+    repo: ente/ente
+    sha: c2e571c599222ef6f8349dcc638bf23e0d885e21
+    platforms:
+      - web
+      - ios
+      - android
+      - desktop
+    note: Fotos y 2FA cifrados end-to-end
+  - id: localsend__localsend
+    repo: localsend/localsend
+    sha: 2e7ef1972b0b4e210608ec77ef5fad334f798f7e
+    platforms:
+      - ios
+      - android
+      - desktop
+    note: Compartir archivos en red local (Flutter)
+  - id: firefly-iii__firefly-iii
+    repo: firefly-iii/firefly-iii
+    sha: d65e916130c91d8f13ca808ca088d225ddd9a939
+    note: Finanzas personales
+  - id: actualbudget__actual
+    repo: actualbudget/actual
+    sha: 435750e0c16b0119d8c9d1749a530b3bbe7d32af
+    note: Presupuesto local-first
+  - id: knadh__listmonk
+    repo: knadh/listmonk
+    sha: 32078ede6d87c83f4948cc592c76bee91d629f0b
+    note: Newsletters y listas de correo
+  - id: miniflux__v2
+    repo: miniflux/v2
+    sha: fb043227ef6ad98569c848e8cdade0d237dab87e
+    note: Lector RSS minimalista
+  - id: open-webui__open-webui
+    repo: open-webui/open-webui
+    sha: b0e6098e940942281d9c83f3529ea117287a3a22
+    note: Interfaz web para LLMs locales
+  - id: langgenius__dify
+    repo: langgenius/dify
+    sha: 05f3723c6f4b11441192eff9d0627edf8b425348
+    note: Plataforma de apps LLM
+  - id: lobehub__lobehub
+    repo: lobehub/lobehub
+    sha: cb7aa3ef86b207ecab7ff8beb7a837cf5a6214ee
+    note: Chat multi-modelo moderno
+  - id: librechat-ai__librechat
+    repo: LibreChat-AI/LibreChat
+    sha: fad2c51da41bb46c9cdd44a720cea4df0d47876b
+    note: Clon de ChatGPT multi-proveedor
+  - id: vercel__chatbot
+    repo: vercel/chatbot
+    sha: a8989b522fa3672a2ae52f053105e40993b36ca1
+    note: Plantilla de chatbot con AI SDK (Next.js)
+  - id: refinedev__refine
+    repo: refinedev/refine
+    sha: 2352eb5b6539e2f39ad9aef652279ad1dcf2c467
+    note: Framework React para CRUD/admin
+  - id: wasp-lang__open-saas
+    repo: wasp-lang/open-saas
+    sha: 1793ce9f58c4690034e19d1548e6de8e4cc13154
+    note: Plantilla SaaS gratuita (Wasp + React + Node)
+  - id: satnaing__shadcn-admin
+    repo: satnaing/shadcn-admin
+    sha: e16c87f213a5ba5e45964e9b67c792105ec74d26
+    note: Dashboard admin con shadcn/ui + Vite
+  - id: vercel__next-forge
+    repo: vercel/next-forge
+    sha: f189de79ceef7c1ef69f61f12e272f99b4cdb699
+    note: Monorepo SaaS Next.js listo para producción
+  - id: t3-oss__create-t3-app
+    repo: t3-oss/create-t3-app
+    sha: 4709861f7e67a15564c0460c13e7b4b6cfcae40d
+    note: Stack T3 (Next.js + tRPC + Prisma)
+  - id: nextjs__saas-starter
+    repo: nextjs/saas-starter
+    sha: 6e33e58b1e553a41fe22e6b941a7229a002de361
+    note: Starter SaaS oficial de Next.js (Stripe + Postgres)
+  - id: ixartz__next-js-boilerplate
+    repo: ixartz/Next-js-Boilerplate
+    sha: b83157a8018f55b926a3c25a4b7a7e14b0dfbc35
+    note: Boilerplate Next.js con TS, Tailwind, tests
+  - id: ixartz__saas-boilerplate
+    repo: ixartz/SaaS-Boilerplate
+    sha: e3952a7ed5b0ef172ac4363c4644b8c334d1094b
+    note: SaaS boilerplate Next.js multi-tenant
+  - id: boxyhq__saas-starter-kit
+    repo: boxyhq/saas-starter-kit
+    sha: abc9b686823cbfb4973c79bc36fea37a3244be6c
+    note: Starter SaaS empresarial (SAML SSO)
+  - id: blazity__next-enterprise
+    repo: Blazity/next-enterprise
+    sha: 97c4f3ed6be0a5b255d0e71606c7b355138281a9
+    note: Plantilla Next.js empresarial
+  - id: kiranism__next-shadcn-dashboard-starter
+    repo: Kiranism/next-shadcn-dashboard-starter
+    sha: 47da494b89e330d884a0f9b5c37a605fbabb3987
+    note: Dashboard Next.js + shadcn/ui
+  - id: alan2207__bulletproof-react
+    repo: alan2207/bulletproof-react
+    sha: 9506629ed003a561c6627735480cce4994244bb4
+    note: Arquitectura React escalable de referencia
+  - id: epicweb-dev__epic-stack
+    repo: epicweb-dev/epic-stack
+    sha: 893610db76127fb5a5f1ffa786bee6b050637429
+    note: Stack full-stack opinado (React Router)
+  - id: steven-tey__novel
+    repo: steven-tey/novel
+    sha: fa95098e66476c466faebb8211baa5869c101a9c
+    note: Editor estilo Notion con IA
+  - id: shadcn-ui__taxonomy
+    repo: shadcn-ui/taxonomy
+    sha: 298a8857c7128a0d121e7f699dfd729f23b3966d
+    note: App de ejemplo con Next.js App Router
+  - id: tastejs__todomvc
+    repo: tastejs/todomvc
+    sha: ff43b02e59dfa604386bb382034b2cd07c2bcd8a
+    note: La misma app de tareas en decenas de frameworks
+  - id: realworld-apps__realworld
+    repo: realworld-apps/realworld
+    sha: 25588846c314b15a5e427ffe816e6b4af7be68c7
+    note: Spec RealWorld (clon de Medium) y sus implementaciones
+  - id: vercel__examples
+    repo: vercel/examples
+    sha: a4b4827297bec79b81ddb2ff22a53089ebe88cd8
+    note: Ejemplos oficiales de Vercel
+  - id: expensify__app
+    repo: Expensify/App
+    sha: 3fa7b943773442a69c37747e5a2c6b3fce0dde10
+    platforms:
+      - web
+      - ios
+      - android
+      - desktop
+    note: "Expensify New: app RN multiplataforma"
+  - id: mattermost__mattermost-mobile
+    repo: mattermost/mattermost-mobile
+    sha: ffbc7675056bf35db4537c0c8eefedcf29fbf849
+    platforms:
+      - ios
+      - android
+    note: Cliente móvil de Mattermost (RN)
+  - id: rocketchat__rocket.chat.reactnative
+    repo: RocketChat/Rocket.Chat.ReactNative
+    sha: 1b487ca3f35f7327ffec7d4c8559ac19aef98d63
+    platforms:
+      - ios
+      - android
+    note: Cliente móvil Rocket.Chat (RN)
+  - id: rainbow-me__rainbow
+    repo: rainbow-me/rainbow
+    sha: f9797f7f77f49e5ad5ae61e0890a7f17184591ba
+    platforms:
+      - ios
+      - android
+    note: Wallet Ethereum (RN)
+  - id: infinitered__ignite
+    repo: infinitered/ignite
+    sha: 9433d3e7d532b8b2902f5108ae9e42d0255c1338
+    platforms:
+      - ios
+      - android
+    note: Boilerplate React Native probado en batalla
+  - id: obytes__react-native-template-obytes
+    repo: obytes/react-native-template-obytes
+    sha: fd9b358ed11913d2a49fd9ffa6582fe03ba130e7
+    platforms:
+      - ios
+      - android
+    note: Plantilla Expo + TS + NativeWind
+  - id: expo__examples
+    repo: expo/examples
+    sha: 2cc7a440b01eb30e326b91cf1f3aae41e749d128
+    platforms:
+      - ios
+      - android
+      - web
+    note: Ejemplos oficiales de Expo
+  - id: jellyfin__jellyfin-ios
+    repo: jellyfin/jellyfin-ios
+    sha: 50027663b14f8a3a555e75242086ea65f01bd8fc
+    platforms:
+      - ios
+      - android
+    note: Cliente Jellyfin en Expo
+  - id: lichess-org__mobile
+    repo: lichess-org/mobile
+    sha: 44fbd5d6281971dfe084c8ac50ae5f3b092cc19f
+    platforms:
+      - ios
+      - android
+    note: App móvil de Lichess (Flutter)
+  - id: team-spotube__spotube
+    repo: team-spotube/spotube
+    sha: 5768ad7568665130bdbc057348bc2b9e1cf8cc38
+    platforms:
+      - desktop
+      - android
+      - ios
+    note: Cliente de música (Flutter)
+  - id: dimillian__icecubesapp
+    repo: Dimillian/IceCubesApp
+    sha: 98098b9c4b5928f89f338203193c2bf40ab7f38c
+    platforms:
+      - ios
+    note: Cliente Mastodon en SwiftUI
+  - id: mastodon__mastodon-ios
+    repo: mastodon/mastodon-ios
+    sha: 0dd671674e157dc36ad7c061ced2c4c819d3760f
+    platforms:
+      - ios
+    note: App oficial Mastodon iOS
+  - id: mastodon__mastodon-android
+    repo: mastodon/mastodon-android
+    sha: 9ae49ec403719a8894903e011a9ad71c91c71c0d
+    platforms:
+      - android
+    note: App oficial Mastodon Android
+  - id: android__nowinandroid
+    repo: android/nowinandroid
+    sha: 2982e63cb691ad49cd009aab43dc206fee6699c2
+    platforms:
+      - android
+    note: App de referencia de Android (Compose)
+  - id: antennapod__antennapod
+    repo: AntennaPod/AntennaPod
+    sha: 98d67c690dc91c5f8c5c05dd0485ffa6875e2526
+    platforms:
+      - android
+    note: Gestor de podcasts
+  - id: home-assistant__android
+    repo: home-assistant/android
+    sha: 6f48337910158c5ca1a3965e499143114bd6a3d3
+    platforms:
+      - android
+    note: App Android de Home Assistant
+  - id: wikimedia__apps-android-wikipedia
+    repo: wikimedia/apps-android-wikipedia
+    sha: 5875c4eeae254bc35432eed1f08c362c29274365
+    platforms:
+      - android
+    note: App oficial de Wikipedia Android
+  - id: wordpress-mobile__wordpress-ios
+    repo: wordpress-mobile/WordPress-iOS
+    sha: 1232ef5ed16d697b588c7c34a33dcef817c67632
+    platforms:
+      - ios
+    note: App WordPress iOS
+  - id: nextcloud__android
+    repo: nextcloud/android
+    sha: a86603d89a7a8adef0a2fc2d186cc297e4498eb0
+    platforms:
+      - android
+    note: Cliente Android de Nextcloud
+  - id: thunderbird__thunderbird-android
+    repo: thunderbird/thunderbird-android
+    sha: ac1f0e85f63c1b600ac443d1fb2d939bffff7de5
+    platforms:
+      - android
+    note: Cliente de correo (ex K-9 Mail)
+  - id: bitwarden__android
+    repo: bitwarden/android
+    sha: 6366dd5b848eeef3206501d42040302ad0be1042
+    platforms:
+      - android
+    note: Gestor de contraseñas Bitwarden (Kotlin)
+  - id: codeeditapp__codeedit
+    repo: CodeEditApp/CodeEdit
+    sha: fa2aebd86373211c78626074b53ab75010767575
+    platforms:
+      - desktop
+    note: Editor de código nativo para macOS

@@ -1,0 +1,48 @@
+{
+  "name": "cta-02",
+  "title": "CTA 02",
+  "description": "CTA with heading, button, and orbiting app icons.",
+  "library": "eldora-ui",
+  "categories": [
+    "cta"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "cta-02.tsx",
+    "cta-02-2.tsx",
+    "orbiting-circle.tsx",
+    "next-link.tsx",
+    "icons.tsx"
+  ],
+  "dependencies": [
+    "motion/react",
+    "next-themes"
+  ],
+  "registryDependencies": [
+    "eldora-ui/grid",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/blocks",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}
