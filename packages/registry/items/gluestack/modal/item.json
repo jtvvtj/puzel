@@ -1,0 +1,46 @@
+{
+  "name": "modal",
+  "title": "Modal",
+  "description": "Modal con fondo oscurecido, encabezado, cuerpo, pie y botón de cierre.",
+  "library": "gluestack",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Modal",
+  "files": [
+    "modal.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/modal",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

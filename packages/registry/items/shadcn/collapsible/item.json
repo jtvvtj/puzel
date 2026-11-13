@@ -20,7 +20,17 @@
     "radix-ui"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "defaultOpen": {
+      "type": "boolean",
+      "label": "Abierto",
+      "default": false
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

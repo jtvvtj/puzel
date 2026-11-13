@@ -28,28 +28,38 @@
       "label": "Contenido"
     },
     "imageSrc": {
-      "type": "text"
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://i.pravatar.cc/160?img=47"
     },
     "name": {
-      "type": "text"
+      "type": "text",
+      "label": "Nombre",
+      "default": "Lucía Fernández"
     },
     "username": {
-      "type": "text"
+      "type": "text",
+      "label": "Usuario",
+      "default": "@luciadiseña"
     },
     "size": {
       "type": "select",
+      "label": "Tamaño",
       "options": [
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     },
     "variant": {
       "type": "select",
+      "label": "Variante",
       "options": [
         "default",
         "overlay"
-      ]
+      ],
+      "default": "default"
     }
   },
   "defaultProps": {},

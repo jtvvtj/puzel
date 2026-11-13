@@ -1,0 +1,74 @@
+{
+  "name": "select",
+  "title": "Select",
+  "description": "Selector con lista desplegable de opciones y marca de selección.",
+  "library": "gluestack",
+  "categories": [
+    "input",
+    "form",
+    "menu"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Select",
+  "files": [
+    "select.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box"
+  ],
+  "props": {
+    "placeholder": {
+      "type": "text",
+      "label": "Placeholder",
+      "default": "Selecciona un país"
+    },
+    "defaultValue": {
+      "type": "text",
+      "label": "Valor inicial",
+      "default": "co"
+    },
+    "defaultOpen": {
+      "type": "boolean",
+      "label": "Abierto",
+      "default": true
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "outline",
+        "underlined",
+        "rounded"
+      ],
+      "default": "outline"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/select",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

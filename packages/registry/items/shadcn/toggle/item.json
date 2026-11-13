@@ -21,7 +21,42 @@
     "radix-ui"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Negrita"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "outline"
+      ],
+      "default": "outline"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "default",
+        "lg"
+      ],
+      "default": "default"
+    },
+    "defaultPressed": {
+      "type": "boolean",
+      "label": "Activado",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

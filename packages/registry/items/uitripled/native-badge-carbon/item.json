@@ -24,14 +24,19 @@
   "registryDependencies": [],
   "props": {
     "children": {
-      "type": "slot",
-      "label": "Contenido"
+      "type": "text",
+      "label": "Texto",
+      "default": "Componentes con animaciones nativas"
     },
     "animate": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Animar entrada",
+      "default": true
     },
     "tag": {
-      "type": "text"
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "nuevo"
     }
   },
   "defaultProps": {},

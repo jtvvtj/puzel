@@ -26,33 +26,47 @@
   ],
   "props": {
     "count": {
-      "type": "number"
+      "type": "number",
+      "label": "Me gusta",
+      "default": 128,
+      "min": 0
     },
     "variant": {
       "type": "select",
+      "label": "Variante",
       "options": [
         "default",
         "subtle",
         "outline",
         "ghost"
-      ]
+      ],
+      "default": "default"
     },
     "size": {
       "type": "select",
+      "label": "Tamaño",
       "options": [
         "sm",
         "default",
         "lg"
-      ]
+      ],
+      "default": "default"
     },
     "liked": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Marcado",
+      "default": false
     },
     "hasMore": {
       "type": "boolean"
     },
     "maxAvatars": {
-      "type": "number"
+      "type": "number",
+      "label": "Avatares máx.",
+      "default": 5,
+      "min": 1,
+      "max": 10,
+      "step": 1
     },
     "maxVisibleInPopup": {
       "type": "number"

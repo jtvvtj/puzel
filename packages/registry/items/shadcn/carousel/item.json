@@ -29,10 +29,12 @@
     },
     "orientation": {
       "type": "select",
+      "label": "Orientación",
       "options": [
         "horizontal",
         "vertical"
-      ]
+      ],
+      "default": "horizontal"
     }
   },
   "defaultProps": {},

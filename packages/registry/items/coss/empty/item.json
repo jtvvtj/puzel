@@ -27,8 +27,15 @@
   "registryDependencies": [
     "coss/button"
   ],
-  "props": {},
-  "defaultProps": {},
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {
+    "children": "No hay resultados todavía"
+  },
   "preview": {
     "height": 400,
     "layout": "centered",

@@ -23,7 +23,12 @@
   "registryDependencies": [
     "shadcn/bubble"
   ],
-  "props": {},
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 440,

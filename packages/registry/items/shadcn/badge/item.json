@@ -19,7 +19,26 @@
     "radix-ui"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Nuevo"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "secondary",
+        "destructive",
+        "outline",
+        "ghost",
+        "link"
+      ],
+      "default": "default"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,
@@ -33,6 +52,6 @@
     "licenseKind": "permissive",
     "author": "shadcn"
   },
-  "status": "untested",
+  "status": "ok",
   "addedAt": "2026-11-13"
 }

@@ -69,6 +69,16 @@
       "type": "boolean",
       "label": "Deshabilitado",
       "default": false
+    },
+    "type": {
+      "type": "select",
+      "label": "Tipo HTML",
+      "options": [
+        "button",
+        "submit",
+        "reset"
+      ],
+      "default": "button"
     }
   },
   "defaultProps": {

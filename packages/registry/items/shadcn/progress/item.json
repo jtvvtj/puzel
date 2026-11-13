@@ -21,7 +21,16 @@
     "radix-ui"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "value": {
+      "type": "number",
+      "label": "Valor (%)",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

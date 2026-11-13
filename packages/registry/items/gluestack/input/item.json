@@ -1,0 +1,84 @@
+{
+  "name": "input",
+  "title": "Input",
+  "description": "Campo compuesto (Input, InputField, InputSlot, InputIcon) con variantes outline / underlined / rounded.",
+  "library": "gluestack",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Input",
+  "files": [
+    "input.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box"
+  ],
+  "props": {
+    "placeholder": {
+      "type": "text",
+      "label": "Placeholder",
+      "default": "Buscar productos…"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "outline",
+        "underlined",
+        "rounded"
+      ],
+      "default": "outline"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "default": "lg"
+    },
+    "isInvalid": {
+      "type": "boolean",
+      "label": "Inválido",
+      "default": false
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/input",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

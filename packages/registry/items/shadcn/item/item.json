@@ -22,7 +22,31 @@
   "registryDependencies": [
     "shadcn/separator"
   ],
-  "props": {},
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "outline",
+        "muted"
+      ],
+      "default": "outline"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "default",
+        "sm"
+      ],
+      "default": "default"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

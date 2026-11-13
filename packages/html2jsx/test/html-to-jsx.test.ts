@@ -576,3 +576,24 @@ describe('robustez', () => {
     expect(() => convertHtml(html, { componentName: 'X', textProp: true, classNameProp: true })).not.toThrow()
   })
 })
+
+describe('tablas', () => {
+  it('<tr> suelto dentro de <table> se envuelve en <tbody> (evita avisos de anidamiento de React)', () => {
+    const { jsx } = convertHtml(
+      '<table class="w-full"><caption>Ventas</caption><tr><th>Mes</th></tr><!-- fila --><tr><td>Enero</td></tr></table>',
+      { componentName: 'Tabla' },
+    )
+    expect(jsx).toContain('<caption>Ventas</caption>')
+    expect(jsx.match(/<tbody>/g)).toHaveLength(1)
+    expect(jsx).toMatch(/<tbody>[\s\S]*<th>Mes<\/th>[\s\S]*\{\/\* fila \*\/\}[\s\S]*<td>Enero<\/td>[\s\S]*<\/tbody>/)
+  })
+
+  it('no duplica <thead>/<tbody> existentes', () => {
+    const { jsx } = convertHtml(
+      '<table><thead><tr><th>A</th></tr></thead><tbody><tr><td>1</td></tr></tbody></table>',
+      { componentName: 'Tabla' },
+    )
+    expect(jsx.match(/<tbody>/g)).toHaveLength(1)
+    expect(jsx.match(/<thead>/g)).toHaveLength(1)
+  })
+})

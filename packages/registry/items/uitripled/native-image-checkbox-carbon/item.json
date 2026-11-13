@@ -23,25 +23,30 @@
   "registryDependencies": [],
   "props": {
     "src": {
-      "type": "text"
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&q=80"
     },
     "alt": {
-      "type": "text"
+      "type": "text",
+      "label": "Texto alternativo",
+      "default": "Paisaje de montaña"
     },
     "selected": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Seleccionada",
+      "default": true
     },
     "size": {
       "type": "select",
+      "label": "Tamaño",
       "options": [
         "sm",
         "md",
         "lg",
         "xl"
-      ]
-    },
-    "imageClassName": {
-      "type": "text"
+      ],
+      "default": "lg"
     }
   },
   "defaultProps": {},

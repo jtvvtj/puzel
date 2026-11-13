@@ -21,17 +21,7 @@
     "motion"
   ],
   "registryDependencies": [],
-  "props": {
-    "id": {
-      "type": "text"
-    },
-    "label": {
-      "type": "text"
-    },
-    "defaultValue": {
-      "type": "text"
-    }
-  },
+  "props": {},
   "defaultProps": {},
   "preview": {
     "height": 420,

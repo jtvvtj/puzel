@@ -25,6 +25,20 @@
     "children": {
       "type": "slot",
       "label": "Contenido"
+    },
+    "type": {
+      "type": "select",
+      "label": "Tipo",
+      "options": [
+        "single",
+        "multiple"
+      ],
+      "default": "single"
+    },
+    "collapsible": {
+      "type": "boolean",
+      "label": "Colapsable",
+      "default": true
     }
   },
   "defaultProps": {},
@@ -40,6 +54,6 @@
     "licenseKind": "permissive",
     "author": "shadcn"
   },
-  "status": "untested",
+  "status": "ok",
   "addedAt": "2026-11-13"
 }

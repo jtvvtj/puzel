@@ -21,7 +21,21 @@
     "shadcn/button",
     "shadcn/separator"
   ],
-  "props": {},
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "orientation": {
+      "type": "select",
+      "label": "Orientación",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,
@@ -35,6 +49,7 @@
     "licenseKind": "permissive",
     "author": "shadcn"
   },
-  "status": "untested",
-  "addedAt": "2026-11-13"
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "page.goto: Timeout 45000ms exceeded."
 }

@@ -28,9 +28,6 @@
       "type": "slot",
       "label": "Contenido"
     },
-    "activeId": {
-      "type": "text"
-    },
     "size": {
       "type": "select",
       "options": [

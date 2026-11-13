@@ -38,6 +38,8 @@ function waitFromHeaders(res: Response, attempt: number): number {
 
 export interface FetchOpts {
   retries?: number
+  /** Reintentos ante 5xx/timeouts (por defecto = retries). Bajo → el llamador parte el lote antes. */
+  serverRetries?: number
   log?: (m: string) => void
   accept?: string
 }
@@ -78,6 +80,8 @@ export interface GqlResult<T> {
  */
 export async function ghGraphql<T>(query: string, variables: Record<string, unknown> = {}, opts: FetchOpts = {}): Promise<GqlResult<T>> {
   const retries = opts.retries ?? 7
+  const serverRetries = opts.serverRetries ?? retries
+  let serverFails = 0
   for (let attempt = 0; ; attempt++) {
     let res: Response
     try {
@@ -101,14 +105,20 @@ export async function ghGraphql<T>(query: string, variables: Record<string, unkn
         continue
       }
       // Timeouts del servidor llegan como 200 con data null.
-      if (body.data == null && attempt < retries) {
+      if (body.data == null && serverFails++ < serverRetries) {
         opts.log?.(`  ↻ GraphQL sin datos (${body.errors?.[0]?.message?.slice(0, 120)}) — reintento`)
         await sleep(3000 * 2 ** attempt)
         continue
       }
       return body
     }
-    if ((res.status === 403 || res.status === 429 || res.status === 502 || res.status === 503 || res.status === 504 || res.status >= 500) && attempt < retries) {
+    if (res.status >= 500 && serverFails++ < serverRetries) {
+      const w = Math.min(30_000, 2000 * 2 ** serverFails) + Math.random() * 1000
+      opts.log?.(`  ↻ GraphQL ${res.status} — esperando ${Math.round(w / 1000)}s`)
+      await sleep(w)
+      continue
+    }
+    if ((res.status === 403 || res.status === 429) && attempt < retries) {
       const w = waitFromHeaders(res, attempt)
       opts.log?.(`  ↻ GraphQL ${res.status} — esperando ${Math.round(w / 1000)}s`)
       await sleep(w)

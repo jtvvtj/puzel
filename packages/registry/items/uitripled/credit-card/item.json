@@ -23,16 +23,24 @@
   "registryDependencies": [],
   "props": {
     "cardNumber": {
-      "type": "text"
+      "type": "text",
+      "label": "Número de tarjeta",
+      "default": "4532 1234 5678 9010"
     },
     "cardholderName": {
-      "type": "text"
+      "type": "text",
+      "label": "Titular",
+      "default": "LUCÍA FERNÁNDEZ"
     },
     "expiryDate": {
-      "type": "text"
+      "type": "text",
+      "label": "Vencimiento",
+      "default": "09/28"
     },
     "cvv": {
-      "type": "text"
+      "type": "text",
+      "label": "CVV",
+      "default": "123"
     }
   },
   "defaultProps": {},

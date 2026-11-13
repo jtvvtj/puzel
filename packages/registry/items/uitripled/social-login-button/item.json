@@ -24,8 +24,33 @@
   ],
   "props": {
     "children": {
-      "type": "slot",
-      "label": "Contenido"
+      "type": "text",
+      "label": "Etiqueta (vacía = automática)",
+      "default": ""
+    },
+    "provider": {
+      "type": "select",
+      "label": "Proveedor",
+      "options": [
+        "github",
+        "google",
+        "x",
+        "vercel",
+        "linkedin"
+      ],
+      "default": "github"
+    },
+    "animation": {
+      "type": "select",
+      "label": "Animación",
+      "options": [
+        "slide",
+        "scale",
+        "glow",
+        "shine",
+        "none"
+      ],
+      "default": "shine"
     }
   },
   "defaultProps": {},

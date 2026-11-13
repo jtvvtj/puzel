@@ -1,0 +1,9 @@
+{
+  "library": "gluestack",
+  "title": "gluestack-ui",
+  "url": "https://gluestack.io",
+  "repo": "https://github.com/gluestack/gluestack-ui",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Componentes universales (React Native + web) de gluestack-ui. Portados a StyleSheet (sin NativeWind ni @gluestack-ui/core) para correr bajo react-native-web."
+}

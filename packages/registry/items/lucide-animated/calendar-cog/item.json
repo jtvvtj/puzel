@@ -1,13 +1,18 @@
 {
   "name": "calendar-cog",
   "title": "Calendar Cog",
-  "description": "Componente Calendar Cog de Lucide Animated.",
+  "description": "Ícono Calendar Cog de Lucide con animación al pasar el cursor (motion). Controlable por ref con startAnimation/stopAnimation.",
   "library": "lucide-animated",
   "categories": [
     "input",
     "icon"
   ],
-  "tags": [],
+  "tags": [
+    "icono",
+    "animado",
+    "lucide",
+    "svg"
+  ],
   "platforms": [
     "web"
   ],
@@ -22,12 +27,19 @@
   "registryDependencies": [],
   "props": {
     "size": {
-      "type": "number"
+      "type": "number",
+      "label": "Tamaño (px)",
+      "default": 64,
+      "min": 12,
+      "max": 256,
+      "step": 4
     }
   },
-  "defaultProps": {},
+  "defaultProps": {
+    "size": 64
+  },
   "preview": {
-    "height": 200,
+    "height": 220,
     "layout": "centered",
     "theme": "both"
   },
@@ -39,5 +51,6 @@
     "author": "pqoqubbw"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

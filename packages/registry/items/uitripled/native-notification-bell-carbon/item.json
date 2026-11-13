@@ -24,18 +24,27 @@
   "registryDependencies": [],
   "props": {
     "count": {
-      "type": "number"
+      "type": "number",
+      "label": "Notificaciones",
+      "default": 3,
+      "min": 0,
+      "max": 99,
+      "step": 1
     },
     "showBadge": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Mostrar insignia",
+      "default": true
     },
     "size": {
       "type": "select",
+      "label": "Tamaño",
       "options": [
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     }
   },
   "defaultProps": {},

@@ -23,11 +23,10 @@
     "shadcn/button"
   ],
   "props": {
-    "audioSrc": {
-      "type": "text"
-    },
     "title": {
-      "type": "text"
+      "type": "text",
+      "label": "Título",
+      "default": "Subtítulos sincronizados"
     }
   },
   "defaultProps": {},

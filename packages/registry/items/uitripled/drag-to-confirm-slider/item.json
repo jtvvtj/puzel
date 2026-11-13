@@ -22,10 +22,14 @@
   "registryDependencies": [],
   "props": {
     "label": {
-      "type": "text"
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Desliza para confirmar"
     },
     "confirmText": {
-      "type": "text"
+      "type": "text",
+      "label": "Texto al confirmar",
+      "default": "¡Confirmado!"
     }
   },
   "defaultProps": {},

@@ -18,7 +18,21 @@
   "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "destructive"
+      ],
+      "default": "default"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,
@@ -32,6 +46,6 @@
     "licenseKind": "permissive",
     "author": "shadcn"
   },
-  "status": "untested",
+  "status": "ok",
   "addedAt": "2026-11-13"
 }

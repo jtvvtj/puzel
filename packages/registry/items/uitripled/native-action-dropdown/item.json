@@ -22,13 +22,6 @@
   ],
   "registryDependencies": [],
   "props": {
-    "children": {
-      "type": "slot",
-      "label": "Contenido"
-    },
-    "value": {
-      "type": "text"
-    },
     "defaultValue": {
       "type": "text"
     },

@@ -27,6 +27,34 @@
     "children": {
       "type": "slot",
       "label": "Contenido"
+    },
+    "type": {
+      "type": "select",
+      "label": "Tipo",
+      "options": [
+        "single",
+        "multiple"
+      ],
+      "default": "single"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "outline"
+      ],
+      "default": "outline"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "default",
+        "lg"
+      ],
+      "default": "default"
     }
   },
   "defaultProps": {},

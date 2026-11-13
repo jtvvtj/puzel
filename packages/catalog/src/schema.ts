@@ -1,35 +1,10 @@
 import { z } from 'zod'
 
-/** Tipos de repo que indexamos. */
-export const KINDS = ['app', 'template', 'boilerplate', 'example'] as const
-export const PLATFORMS = ['web', 'ios', 'android', 'desktop', 'cli', 'server'] as const
-export const TIERS = ['T0', 'T1', 'T2', 'T3'] as const
-export const SOURCES = [
-  'awesome-selfhosted',
-  'github-search',
-  'awesome-react-native',
-  'awesome-flutter',
-  'awesome-saas-boilerplates',
-  'awesome-electron',
-  'awesome-tauri',
-  'awesome-nextjs',
-  'awesome-vue',
-  'awesome-sveltekit',
-  'open-source-ios-apps',
-  'realworld',
-  'todomvc',
-  'official-examples',
-  'curated',
-  'top',
-] as const
+import { KINDS, PLATFORMS, SOURCES, TIERS } from './index-format'
 
-export type Kind = (typeof KINDS)[number]
-export type Platform = (typeof PLATFORMS)[number]
-export type Tier = (typeof TIERS)[number]
-export type SourceName = (typeof SOURCES)[number]
+export * from './index-format'
 
-export const CiState = z.enum(['success', 'pending', 'failure', 'none'])
-export type CiState = z.infer<typeof CiState>
+export const CiStateSchema = z.enum(['success', 'pending', 'failure', 'none'])
 
 export const VerifyResult = z.object({
   /** Fecha ISO de la verificación. */
@@ -92,7 +67,7 @@ export const AppEntry = z.object({
     /** Puntaje del check "Vulnerabilities" de Scorecard (10 = sin vulnerabilidades conocidas). */
     scorecardVulns: z.number().nullable(),
   }),
-  ci: z.object({ state: CiState }),
+  ci: z.object({ state: CiStateSchema }),
   verify: VerifyResult.nullable(),
   score: z.number().min(0).max(100),
   scoreBreakdown: z.record(z.string(), z.number()),
@@ -115,50 +90,3 @@ export const TopEntry = z.object({
 export type TopEntry = z.infer<typeof TopEntry>
 export const TopFile = z.object({ pinnedAt: z.string().nullable(), apps: z.array(TopEntry) })
 export type TopFile = z.infer<typeof TopFile>
-
-/** Formato compacto del índice para la UI (data/apps/index.json). */
-export interface IndexRow {
-  id: string
-  /** owner/repo */
-  r: string
-  d: string
-  h: string | null
-  k: Kind
-  p: Platform[]
-  c: string[]
-  s: string[]
-  l: string | null
-  st: number
-  fo: number
-  is: number
-  /** pushedAt ISO (fecha) */
-  pu: string
-  cr: string | null
-  lang: string | null
-  rel: string | null
-  sc: number
-  t: Tier
-  top: 0 | 1
-  ci: CiState
-  sec: { pol: 0 | 1; bot: 'dependabot' | 'renovate' | 'none'; ssf: number | null }
-  v: { ok: boolean; at: string; pm: string } | null
-  src: SourceName[]
-  sb: Record<string, number>
-}
-
-export interface IndexFile {
-  generatedAt: string
-  stats: CatalogStats
-  rows: IndexRow[]
-}
-
-export interface CatalogStats {
-  discovered: number
-  enriched: number
-  notFound: number
-  excluded: Record<string, number>
-  indexed: number
-  tiers: Record<Tier, number>
-  kinds: Record<string, number>
-  bySource: Record<string, number>
-}

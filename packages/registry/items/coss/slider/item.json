@@ -49,6 +49,22 @@
       "type": "boolean",
       "label": "Deshabilitado",
       "default": false
+    },
+    "step": {
+      "type": "number",
+      "label": "Paso",
+      "default": 1,
+      "min": 1,
+      "step": 1
+    },
+    "orientation": {
+      "type": "select",
+      "label": "Orientación",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
     }
   },
   "defaultProps": {},

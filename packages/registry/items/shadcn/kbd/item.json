@@ -18,7 +18,13 @@
   "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Tecla",
+      "default": "⌘ K"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

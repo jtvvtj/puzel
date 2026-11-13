@@ -36,6 +36,11 @@
       "type": "boolean",
       "label": "Deshabilitado",
       "default": false
+    },
+    "required": {
+      "type": "boolean",
+      "label": "Obligatorio",
+      "default": false
     }
   },
   "defaultProps": {},

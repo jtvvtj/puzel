@@ -31,8 +31,15 @@
     "coss/input",
     "coss/select"
   ],
-  "props": {},
-  "defaultProps": {},
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {
+    "children": "Contenido de la tarjeta"
+  },
   "preview": {
     "height": 400,
     "layout": "centered",

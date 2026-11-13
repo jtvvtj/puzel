@@ -21,25 +21,46 @@
   "registryDependencies": [],
   "props": {
     "value": {
-      "type": "number"
+      "type": "number",
+      "label": "Valor",
+      "default": 12840,
+      "min": 0
     },
     "duration": {
-      "type": "number"
+      "type": "number",
+      "label": "Duración (s)",
+      "default": 2,
+      "min": 0.2,
+      "max": 10,
+      "step": 0.1
     },
     "prefix": {
-      "type": "text"
+      "type": "text",
+      "label": "Prefijo",
+      "default": ""
     },
     "suffix": {
-      "type": "text"
+      "type": "text",
+      "label": "Sufijo",
+      "default": "+"
     },
     "decimals": {
-      "type": "number"
+      "type": "number",
+      "label": "Decimales",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "step": 1
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Usuarios activos"
     },
     "autoStart": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Iniciar automáticamente",
+      "default": true
     }
   },
   "defaultProps": {},

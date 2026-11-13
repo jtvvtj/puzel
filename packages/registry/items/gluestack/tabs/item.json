@@ -1,0 +1,56 @@
+{
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Pestañas con variantes pill / underlined y contenido por pestaña.",
+  "library": "gluestack",
+  "categories": [
+    "tabs"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Tabs",
+  "files": [
+    "tabs.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box"
+  ],
+  "props": {
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "pill",
+        "underlined"
+      ],
+      "default": "pill"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/tabs",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

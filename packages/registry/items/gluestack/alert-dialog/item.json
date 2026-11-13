@@ -1,0 +1,72 @@
+{
+  "name": "alert-dialog",
+  "title": "Alert Dialog",
+  "description": "Diálogo de confirmación con ícono, título, descripción y acciones.",
+  "library": "gluestack",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "AlertDialog",
+  "files": [
+    "alert-dialog.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "¿Eliminar esta publicación?"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "La publicación se borrará de forma permanente y no podrás recuperarla."
+    },
+    "confirmText": {
+      "type": "text",
+      "label": "Confirmar",
+      "default": "Eliminar"
+    },
+    "cancelText": {
+      "type": "text",
+      "label": "Cancelar",
+      "default": "Cancelar"
+    },
+    "destructive": {
+      "type": "boolean",
+      "label": "Destructiva",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/alert-dialog",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-13"
+}

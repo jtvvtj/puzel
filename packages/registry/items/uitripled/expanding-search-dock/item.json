@@ -24,7 +24,9 @@
   "registryDependencies": [],
   "props": {
     "placeholder": {
-      "type": "text"
+      "type": "text",
+      "label": "Placeholder",
+      "default": "Buscar…"
     }
   },
   "defaultProps": {},

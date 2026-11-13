@@ -19,7 +19,31 @@
   "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "placeholder": {
+      "type": "text",
+      "label": "Placeholder",
+      "default": "Escribe tu mensaje…"
+    },
+    "rows": {
+      "type": "number",
+      "label": "Filas",
+      "default": 4,
+      "min": 2,
+      "max": 20,
+      "step": 1
+    },
+    "defaultValue": {
+      "type": "text",
+      "label": "Valor inicial",
+      "default": ""
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

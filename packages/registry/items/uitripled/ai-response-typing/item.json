@@ -21,21 +21,32 @@
   "registryDependencies": [],
   "props": {
     "text": {
-      "type": "text"
+      "type": "textarea",
+      "label": "Texto",
+      "default": "¡Hola! Soy tu asistente de IA. Puedo responder preguntas, resumir documentos y ayudarte a planificar tu semana. ¿Por dónde empezamos?"
     },
     "speed": {
-      "type": "number"
+      "type": "number",
+      "label": "Velocidad (ms por carácter)",
+      "default": 30,
+      "min": 5,
+      "max": 200,
+      "step": 5
     },
     "showCursor": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Mostrar cursor",
+      "default": true
     },
     "thinkingState": {
       "type": "select",
+      "label": "Estado",
       "options": [
-        "idle",
+        "typing",
         "thinking",
-        "typing"
-      ]
+        "idle"
+      ],
+      "default": "typing"
     }
   },
   "defaultProps": {},
