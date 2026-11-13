@@ -86,7 +86,8 @@ export function RegistryNode({ item, props }: { item: ManifestEntry; props: Reco
     const pass: Record<string, unknown> = {}
     let children: ReactNode = undefined
     for (const [k, v] of Object.entries(props)) {
-      if (INTERNAL_PROPS.has(k)) continue
+      // solo props declaradas por el item (nada de dangerouslySetInnerHTML/on*/ref inyectados)
+      if (INTERNAL_PROPS.has(k) || !Object.hasOwn(item.props, k)) continue
       if (slots.has(k)) {
         const Slot = v as SlotComponent
         const node = typeof Slot === 'function' ? <Slot minEmptyHeight={k === 'children' ? 48 : 32} /> : null
