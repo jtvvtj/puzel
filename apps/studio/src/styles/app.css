@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+@import './theme.css';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+html, body, #root { height: 100%; }
+body { -webkit-font-smoothing: antialiased; }

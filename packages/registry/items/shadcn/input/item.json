@@ -1,0 +1,35 @@
+{
+  "name": "input",
+  "title": "Input",
+  "description": "",
+  "library": "shadcn",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Input",
+  "files": [
+    "input.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/input.json",
+    "license": "MIT",
+    "licenseKind": "permissive"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

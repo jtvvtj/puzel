@@ -1,0 +1,126 @@
+/**
+ * Recorre items/<library>/library.json + items/<library>/<name>/item.json,
+ * valida con Zod, verifica archivos y licencias, y escribe dist/manifest.json.
+ *   tsx scripts/build-manifest.ts          → valida + escribe
+ *   tsx scripts/build-manifest.ts --check  → solo valida (exit 1 si hay errores)
+ */
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { dirname, join, relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { itemSchema, libraryLicenseSchema, type Manifest, type ManifestEntry, type LibraryInfo } from '../src/schema'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const itemsDir = join(root, 'items')
+const check = process.argv.includes('--check')
+const errors: string[] = []
+const libraries: LibraryInfo[] = []
+const items: ManifestEntry[] = []
+
+const isDir = (p: string) => existsSync(p) && statSync(p).isDirectory()
+
+for (const lib of readdirSync(itemsDir).sort()) {
+  const libDir = join(itemsDir, lib)
+  if (!isDir(libDir)) continue
+  const libJson = join(libDir, 'library.json')
+  if (!existsSync(libJson)) {
+    errors.push(`${lib}: falta library.json`)
+    continue
+  }
+  const libParsed = libraryLicenseSchema.safeParse(JSON.parse(readFileSync(libJson, 'utf8')))
+  if (!libParsed.success) {
+    errors.push(`${lib}/library.json: ${libParsed.error.message}`)
+    continue
+  }
+  if (!existsSync(join(libDir, 'LICENSE'))) errors.push(`${lib}: falta LICENSE (texto de licencia de la fuente)`)
+  libraries.push(libParsed.data)
+
+  for (const name of readdirSync(libDir).sort()) {
+    const dir = join(libDir, name)
+    if (!isDir(dir)) continue
+    const itemJson = join(dir, 'item.json')
+    if (!existsSync(itemJson)) {
+      errors.push(`${lib}/${name}: falta item.json`)
+      continue
+    }
+    let raw: unknown
+    try {
+      raw = JSON.parse(readFileSync(itemJson, 'utf8'))
+    } catch (e) {
+      errors.push(`${lib}/${name}/item.json: JSON inválido (${(e as Error).message})`)
+      continue
+    }
+    const parsed = itemSchema.safeParse(raw)
+    if (!parsed.success) {
+      errors.push(`${lib}/${name}/item.json: ${parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`)
+      continue
+    }
+    const item = parsed.data
+    if (item.library !== lib) errors.push(`${lib}/${name}: library="${item.library}" no coincide con la carpeta`)
+    if (item.name !== name) errors.push(`${lib}/${name}: name="${item.name}" no coincide con la carpeta`)
+    for (const f of [...item.files, item.demo, item.css, item.tailwindCss].filter(Boolean) as string[]) {
+      if (!existsSync(join(dir, f))) errors.push(`${lib}/${name}: archivo inexistente ${f}`)
+    }
+    items.push({ ...item, id: `${lib}/${name}`, dir: relative(root, dir) })
+  }
+}
+
+// imports: @reg/* deben existir y los paquetes npm deben estar instalados en @tgh/registry
+const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
+const installed = new Set([...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.devDependencies ?? {})])
+const BUILTIN = new Set(['react', 'react-dom', 'react/jsx-runtime', 'react-dom/client'])
+const resolveReg = (spec: string) => {
+  const rel = spec.startsWith('@reg/lib/') ? join(root, 'lib', spec.slice(9)) : join(itemsDir, spec.slice(5))
+  return ['', '.tsx', '.ts', '.jsx', '.js', '/index.tsx', '/index.ts'].some((ext) => existsSync(rel + ext) && statSync(rel + ext).isFile())
+}
+const missingPkgs = new Map<string, string[]>()
+for (const it of items) {
+  for (const f of [...it.files, it.demo].filter(Boolean) as string[]) {
+    if (!/\.(t|j)sx?$/.test(f)) continue
+    const code = readFileSync(join(root, it.dir, f), 'utf8')
+    for (const m of code.matchAll(/(?:from\s+|import\s+|import\()['"]([^'"]+)['"]/g)) {
+      const spec = m[1]!
+      if (spec.startsWith('.')) {
+        if (!['', '.tsx', '.ts', '.jsx', '.js', '.css'].some((e) => existsSync(join(root, it.dir, spec + e))))
+          errors.push(`${it.id}/${f}: import relativo inexistente "${spec}"`)
+      } else if (spec.startsWith('@reg/')) {
+        if (!resolveReg(spec)) errors.push(`${it.id}/${f}: import inexistente "${spec}"`)
+      } else if (spec.startsWith('@/')) {
+        errors.push(`${it.id}/${f}: alias sin reescribir "${spec}" (usar @reg/...)`)
+      } else {
+        const name = spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0]!
+        if (!BUILTIN.has(spec) && name !== 'react' && name !== 'react-dom' && !installed.has(name))
+          missingPkgs.set(name, [...(missingPkgs.get(name) ?? []), it.id])
+      }
+    }
+  }
+}
+for (const [name, users] of missingPkgs)
+  errors.push(`paquete npm no instalado en @tgh/registry: "${name}" (usado por ${[...new Set(users)].slice(0, 5).join(', ')})`)
+
+const ids = new Set(items.map((i) => i.id))
+for (const it of items)
+  for (const dep of it.registryDependencies)
+    if (!ids.has(dep)) errors.push(`${it.id}: registryDependency inexistente ${dep}`)
+
+if (errors.length) {
+  console.error(`✖ ${errors.length} error(es) en el registry:\n  - ` + errors.join('\n  - '))
+  process.exit(1)
+}
+
+const manifest: Manifest = { generatedAt: new Date().toISOString(), libraries, items }
+if (!check) {
+  mkdirSync(join(root, 'dist'), { recursive: true })
+  writeFileSync(join(root, 'dist', 'manifest.json'), JSON.stringify(manifest))
+  // CSS global para Tailwind v4: escanea las clases de todos los items + importa sus theme.css
+  const css = [
+    '/* generado por build-manifest.ts — no editar */',
+    '@source "../items";',
+    '@source "../lib";',
+    ...items
+      .filter((i) => i.tailwindCss && i.status !== 'broken')
+      .map((i) => `@import "../${i.dir}/${i.tailwindCss}";`),
+  ].join('\n')
+  writeFileSync(join(root, 'dist', 'registry.css'), css + '\n')
+}
+const byStatus = items.reduce<Record<string, number>>((a, i) => ((a[i.status] = (a[i.status] ?? 0) + 1), a), {})
+console.log(`✔ ${items.length} componentes · ${libraries.length} librerías · ${JSON.stringify(byStatus)}${check ? ' (check)' : ' → dist/manifest.json'}`)

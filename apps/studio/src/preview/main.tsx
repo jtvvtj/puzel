@@ -1,0 +1,129 @@
+/**
+ * Runtime de preview: corre DENTRO de un iframe, un componente por iframe.
+ * Aísla CSS global/Tailwind de cada librería del resto del Studio.
+ * URL: preview.html?id=<lib>/<name>&mode=demo|component&theme=light|dark&props=<json>
+ */
+import '../styles/preview.css'
+import { Component, StrictMode, useEffect, useState, type ComponentType, type ReactNode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { itemsById, initialProps, loadComponent, loadDemo, loadSource } from '../lib/registry'
+import type { FromPreview, ToPreview, PreviewMode } from './protocol'
+
+const params = new URLSearchParams(location.search)
+const id = params.get('id') ?? ''
+const mode = (params.get('mode') as PreviewMode) ?? 'demo'
+const item = itemsById.get(id)
+
+const post = (msg: FromPreview) => parent !== window && parent.postMessage(msg, '*')
+const setTheme = (t: string) => document.documentElement.classList.toggle('dark', t === 'dark')
+setTheme(params.get('theme') ?? 'light')
+
+window.addEventListener('error', (e) => post({ type: 'tgh:error', id, message: String(e.message || e.error) }))
+window.addEventListener('unhandledrejection', (e) => post({ type: 'tgh:error', id, message: String(e.reason?.message ?? e.reason) }))
+
+class Boundary extends Component<{ children: ReactNode; resetKey: number }, { error: Error | null }> {
+  state = { error: null as Error | null }
+  static getDerivedStateFromError(error: Error) {
+    return { error }
+  }
+  componentDidCatch(error: Error) {
+    post({ type: 'tgh:error', id, message: error.message })
+  }
+  componentDidUpdate(prev: { resetKey: number }) {
+    if (prev.resetKey !== this.props.resetKey && this.state.error) this.setState({ error: null })
+  }
+  render() {
+    if (this.state.error)
+      return (
+        <div className="m-4 rounded-md border border-red-500/40 bg-red-500/10 p-3 font-mono text-xs text-red-600 dark:text-red-400">
+          <b>Error al renderizar {id}</b>
+          <pre className="mt-1 whitespace-pre-wrap">{this.state.error.message}</pre>
+        </div>
+      )
+    return this.props.children
+  }
+}
+
+function useIsolatedCss() {
+  useEffect(() => {
+    if (!item?.css) return
+    let el: HTMLStyleElement | null = null
+    loadSource(item, item.css).then((css) => {
+      el = document.createElement('style')
+      el.dataset.tgh = item.id
+      el.textContent = css
+      document.head.appendChild(el)
+    })
+    return () => el?.remove()
+  }, [])
+}
+
+function Preview() {
+  const [C, setC] = useState<ComponentType<Record<string, unknown>> | null>(null)
+  const [props, setProps] = useState<Record<string, unknown>>(() => {
+    const fromUrl = params.get('props')
+    return item ? { ...initialProps(item), ...(fromUrl ? JSON.parse(fromUrl) : {}) } : {}
+  })
+  const [resetKey, setResetKey] = useState(0)
+  useIsolatedCss()
+
+  useEffect(() => {
+    if (!item) return
+    const load = async () => {
+      const demo = mode === 'demo' ? await loadDemo(item) : null
+      const comp = demo ?? (await loadComponent(item))
+      setC(() => comp as ComponentType<Record<string, unknown>>)
+    }
+    load().catch((e) => post({ type: 'tgh:error', id, message: String(e?.message ?? e) }))
+    const onMsg = (e: MessageEvent<ToPreview>) => {
+      const m = e.data
+      if (!m || typeof m !== 'object') return
+      if (m.type === 'tgh:props') setProps(m.props), setResetKey((k) => k + 1)
+      else if (m.type === 'tgh:theme') setTheme(m.theme)
+      else if (m.type === 'tgh:remount') setResetKey((k) => k + 1)
+    }
+    window.addEventListener('message', onMsg)
+    post({ type: 'tgh:ready', id })
+    return () => window.removeEventListener('message', onMsg)
+  }, [])
+
+  useEffect(() => {
+    if (!C) return
+    post({ type: 'tgh:rendered', id })
+    const ro = new ResizeObserver(() => post({ type: 'tgh:size', id, height: document.documentElement.scrollHeight }))
+    ro.observe(document.body)
+    return () => ro.disconnect()
+  }, [C])
+
+  if (!item) return <div className="p-4 font-mono text-sm">Componente no encontrado: {id}</div>
+  if (!C) return <div className="grid h-full place-items-center text-xs text-muted-foreground">cargando…</div>
+
+  const layout = item.preview.layout
+  const { children, ...rest } = props
+  const node = mode === 'demo' && item.demo ? <C /> : <C {...rest}>{children as ReactNode}</C>
+  return (
+    <Boundary resetKey={resetKey}>
+      <div
+        key={resetKey}
+        className={
+          layout === 'fill'
+            ? 'relative h-full w-full overflow-hidden'
+            : layout === 'padded'
+              ? 'min-h-full w-full p-6'
+              : 'flex min-h-full w-full items-center justify-center p-6'
+        }
+        style={item.preview.background ? { background: item.preview.background } : undefined}
+      >
+        {node}
+      </div>
+    </Boundary>
+  )
+}
+
+const container = document.getElementById('root')! as HTMLElement & { __root?: ReturnType<typeof createRoot> }
+container.__root ??= createRoot(container)
+container.__root.render(
+  <StrictMode>
+    <Preview />
+  </StrictMode>,
+)
