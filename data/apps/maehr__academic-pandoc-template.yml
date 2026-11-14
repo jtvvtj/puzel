@@ -1,0 +1,74 @@
+id: maehr__academic-pandoc-template
+name: academic-pandoc-template
+owner: maehr
+repo: maehr/academic-pandoc-template
+url: https://github.com/maehr/academic-pandoc-template
+homepage: https://maehr.github.io/academic-pandoc-template/
+description: Write beautifully typeset academic texts with distraction-free Markdown and Quarto (Pandoc).
+kind: template
+platforms:
+  - web
+categories:
+  - blog-cms
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 300
+  forks: 55
+  openIssues: 0
+  pushedAt: 2026-11-09T05:04:26Z
+  createdAt: 2018-07-04T13:32:02Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - TeX
+    - Lua
+    - SCSS
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-05-11T21:34:58Z
+  defaultBranch: main
+  headSha: b029b8645bbf2406757935c5b5a686c5dfd9967f
+  isTemplate: true
+  topics:
+    - pandoc-template
+    - pdf
+    - docx
+    - academic-publishing
+    - markdown-converter
+    - docx-generator
+    - pdf-generator
+    - tectonic
+    - latex-template
+    - markdown
+    - pandoc
+    - latex
+    - github-action
+    - github-actions
+    - quarto
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 6.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:57.189Z

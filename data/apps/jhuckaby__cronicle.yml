@@ -1,0 +1,64 @@
+id: jhuckaby__cronicle
+name: Cronicle
+owner: jhuckaby
+repo: jhuckaby/Cronicle
+url: https://github.com/jhuckaby/Cronicle
+homepage: http://cronicle.net
+description: A simple, distributed task scheduler and runner with a web based UI.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5877
+  forks: 510
+  openIssues: 317
+  pushedAt: 2026-11-13T22:09:07Z
+  createdAt: 2016-01-08T04:30:18Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.9.146
+    publishedAt: 2026-11-13T22:09:24Z
+  defaultBranch: master
+  headSha: 13d1a042038b148fc3620bc8a9b25495304a3ed2
+  isTemplate: false
+  topics:
+    - cron
+    - crontab
+    - scheduler
+    - multiserver
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 17.3
+  recency: 20
+  scorecard: 6.8
+  ci: 0
+  license: 3
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:29.807Z

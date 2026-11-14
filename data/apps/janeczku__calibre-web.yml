@@ -1,0 +1,65 @@
+id: janeczku__calibre-web
+name: calibre-web
+owner: janeczku
+repo: janeczku/calibre-web
+url: https://github.com/janeczku/calibre-web
+homepage: null
+description: ":books: Web app for browsing, reading and downloading eBooks stored in a Calibre database"
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 18563
+  forks: 1909
+  openIssues: 372
+  pushedAt: 2026-10-10T05:40:20Z
+  createdAt: 2015-08-02T19:01:42Z
+  primaryLanguage: Fluent
+  languages:
+    - Fluent
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: 0.6.27
+    publishedAt: 2026-08-08T16:09:50Z
+  defaultBranch: master
+  headSha: 6e840acbda8d62fdd159bf3855c01872d629a914
+  isTemplate: false
+  topics:
+    - calibre
+    - epub
+    - mobi
+    - ebook
+    - ebook-manager
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 21.4
+  recency: 16
+  scorecard: 6
+  ci: 0
+  license: 8
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:55.265Z

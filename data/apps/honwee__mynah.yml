@@ -1,0 +1,73 @@
+id: honwee__mynah
+name: mynah
+owner: honwee
+repo: honwee/mynah
+url: https://github.com/honwee/mynah
+homepage: https://honwee.github.io/mynah/
+description: Mynah — self-hosted realtime digital human. One GPU, full admin console, Apache-2.0. 自己服务器上的实时数字人系统
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+stack:
+  - go
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 295
+  forks: 97
+  openIssues: 2
+  pushedAt: 2026-10-24T13:15:50Z
+  createdAt: 2026-10-07T09:27:35Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Python
+    - HTML
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.1.0
+    publishedAt: 2026-10-11T10:22:27Z
+  defaultBranch: main
+  headSha: 9f91446343f893218e1380292815437437a22380
+  isTemplate: false
+  topics:
+    - asr
+    - avatar
+    - digital-human
+    - golang
+    - lip-sync
+    - musetalk
+    - realtime
+    - self-hosted
+    - tts
+    - webrtc
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 6.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:34.721Z

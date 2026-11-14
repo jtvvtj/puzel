@@ -1,0 +1,75 @@
+id: noooste__garage-ui
+name: garage-ui
+owner: Noooste
+repo: Noooste/garage-ui
+url: https://github.com/Noooste/garage-ui
+homepage: null
+description: Garage Admin UI with OIDC and team access control
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 344
+  forks: 34
+  openIssues: 15
+  pushedAt: 2026-11-05T15:40:25Z
+  createdAt: 2025-11-24T14:00:07Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - CSS
+    - Makefile
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: garage-ui-0.14.0
+    publishedAt: 2026-10-14T09:40:40Z
+  defaultBranch: main
+  headSha: 904a8731bcd7e5bca2bc23957b96069be12c48a7
+  isTemplate: false
+  topics:
+    - admin
+    - admin-dashboard
+    - docker
+    - garage
+    - helm
+    - object-storage
+    - s3
+    - ui
+    - dashboard
+    - oidc
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:47.127Z

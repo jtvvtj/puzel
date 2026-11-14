@@ -1,0 +1,76 @@
+id: frojd__wagtail-pipit
+name: Wagtail-Pipit
+owner: Frojd
+repo: Frojd/Wagtail-Pipit
+url: https://github.com/Frojd/Wagtail-Pipit
+homepage: null
+description: Pipit is a Wagtail CMS boilerplate which aims to provide an easy and modern developer workflow with a React-rendered frontend.
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - nextjs
+  - react
+  - django
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 258
+  forks: 30
+  openIssues: 17
+  pushedAt: 2026-11-12T23:34:08Z
+  createdAt: 2015-02-20T10:36:26Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - Jinja
+    - Dockerfile
+    - Nix
+  latestRelease:
+    tag: v11.0.0
+    publishedAt: 2026-11-11T20:51:14Z
+  defaultBranch: main
+  headSha: c85cde9617f82d002c10490b4b06bf729e4f7524
+  isTemplate: false
+  topics:
+    - django
+    - boilerplate
+    - cookiecutter
+    - docker
+    - pytest
+    - wagtail
+    - reactjs
+    - nextjs
+    - mypy
+    - ansible
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:56.326Z

@@ -1,0 +1,84 @@
+id: tempestai-dev__tempest
+name: tempest
+owner: tempestai-dev
+repo: tempestai-dev/tempest
+url: https://github.com/tempestai-dev/tempest
+homepage: https://tempestai.dev
+description: Agentic Engineering that actually scales. Run Claude Code, Codex, Gemini and any other CLI Agents in parallel with upto 86% fewer tokens and 92% fewer tool calls
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - tauri
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 197
+  forks: 11
+  openIssues: 14
+  pushedAt: 2026-11-13T19:03:45Z
+  createdAt: 2026-06-24T06:05:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - MDX
+    - PowerShell
+  latestRelease:
+    tag: v0.1.25
+    publishedAt: 2026-10-06T14:51:51Z
+  defaultBranch: main
+  headSha: 0b5770283abef9586ceaf889ac9b8d406c3ff8c1
+  isTemplate: false
+  topics:
+    - ai
+    - ai-ide
+    - anthropic
+    - claude
+    - conductor
+    - cursor
+    - developer-tools
+    - gemini
+    - google
+    - ide
+    - openai
+    - rust
+    - tauri
+    - tauri-app
+    - windsurf
+    - conductor-build
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.8
+  scorecardDate: 2026-11-09T14:39:17Z
+  scorecardVulns: 0
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5
+  recency: 20
+  scorecard: 10.2
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:51.492Z

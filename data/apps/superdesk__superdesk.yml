@@ -1,0 +1,67 @@
+id: superdesk__superdesk
+name: superdesk
+owner: superdesk
+repo: superdesk/superdesk
+url: https://github.com/superdesk/superdesk
+homepage: http://www.superdesk.org/
+description: Superdesk is an end-to-end news creation, production, curation, distribution, and publishing platform.
+kind: template
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 760
+  forks: 238
+  openIssues: 65
+  pushedAt: 2026-11-13T22:13:13Z
+  createdAt: 2014-09-02T07:56:17Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Python
+    - JavaScript
+    - TypeScript
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v3.5
+    publishedAt: 2026-07-14T10:24:51Z
+  defaultBranch: develop
+  headSha: 63b9458b66325636871613396bdc6d14f03164f1
+  isTemplate: true
+  topics:
+    - superdesk
+    - news-creation
+    - curation
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 9.8
+  recency: 20
+  scorecard: 11.3
+  ci: 10
+  license: 8
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:24.801Z

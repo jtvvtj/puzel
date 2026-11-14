@@ -1,0 +1,77 @@
+id: photoprism__photoprism
+name: photoprism
+owner: photoprism
+repo: photoprism/photoprism
+url: https://github.com/photoprism/photoprism
+homepage: https://www.photoprism.app
+description: AI-Powered Photos App 🌈💎✨
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+  - education
+stack:
+  - vue
+  - go
+  - docker
+license: NOASSERTION
+sources:
+  - top
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 40444
+  forks: 2340
+  openIssues: 430
+  pushedAt: 2026-11-12T09:26:11Z
+  createdAt: 2018-01-27T12:00:15Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Vue
+    - Dockerfile
+    - CSS
+    - Shell
+  latestRelease:
+    tag: 261029-963b58c50
+    publishedAt: 2026-10-29T22:20:43Z
+  defaultBranch: develop
+  headSha: e1d27641ce79d220635f736abfdfbf9bcede2c08
+  isTemplate: false
+  topics:
+    - golang
+    - tensorflow
+    - photography
+    - private-cloud
+    - google-photos
+    - ai
+    - machine-learning
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.5
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 24.2
+  recency: 20
+  scorecard: 9.8
+  ci: 0
+  license: 3
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.842Z

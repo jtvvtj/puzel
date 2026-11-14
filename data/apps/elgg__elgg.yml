@@ -1,0 +1,66 @@
+id: elgg__elgg
+name: Elgg
+owner: Elgg
+repo: Elgg/Elgg
+url: https://github.com/Elgg/Elgg
+homepage: https://elgg.org
+description: A social networking engine in PHP/MySQL
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1679
+  forks: 665
+  openIssues: 49
+  pushedAt: 2026-11-12T13:16:28Z
+  createdAt: 2009-09-06T17:10:11Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - HTML
+    - Hack
+  latestRelease:
+    tag: 7.1.3
+    publishedAt: 2026-11-05T12:17:15Z
+  defaultBranch: 7.x
+  headSha: c51aaa07390f50457748ac04064b8dcd914fed82
+  isTemplate: false
+  topics:
+    - elgg
+    - php
+    - social-networking-engine
+    - framework
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 3
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:04.265Z

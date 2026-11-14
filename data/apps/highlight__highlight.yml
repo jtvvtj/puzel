@@ -1,0 +1,74 @@
+id: highlight__highlight
+name: highlight
+owner: highlight
+repo: highlight/highlight
+url: https://github.com/highlight/highlight
+homepage: https://app.highlight.io
+description: "highlight.io: The open source, full-stack monitoring platform. Error monitoring, session replay, logging, distributed tracing, and more."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 9390
+  forks: 722
+  openIssues: 244
+  pushedAt: 2026-10-23T23:31:08Z
+  createdAt: 2020-08-20T17:55:23Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - JavaScript
+    - Python
+    - Java
+    - CSS
+  latestRelease:
+    tag: docker-v0.5.6
+    publishedAt: 2025-08-08T15:42:36Z
+  defaultBranch: main
+  headSha: 3bf002113e555d1ba3d4df648ed44e3503a27e96
+  isTemplate: false
+  topics:
+    - apm
+    - golang
+    - metrics
+    - monitoring
+    - observability
+    - open-source
+    - self-hosted
+    - session-replay
+    - typescript
+    - full-stack
+    - tracing
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 9.9
+  ci: 2
+  license: 3
+  forks: 3.6
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:47.965Z

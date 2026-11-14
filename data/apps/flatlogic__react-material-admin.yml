@@ -1,0 +1,67 @@
+id: flatlogic__react-material-admin
+name: react-material-admin
+owner: flatlogic
+repo: flatlogic/react-material-admin
+url: https://github.com/flatlogic/react-material-admin
+homepage: https://flatlogic.com/admin-dashboards/react-material-admin/demo
+description: ☄️React Material Admin is a React template built with Material-UI
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - react
+  - tailwind
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1758
+  forks: 614
+  openIssues: 0
+  pushedAt: 2026-11-05T13:52:41Z
+  createdAt: 2019-04-24T12:47:06Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - SCSS
+  latestRelease:
+    tag: v3.0.1
+    publishedAt: 2026-02-22T09:29:13Z
+  defaultBranch: master
+  headSha: 9aa99163c51a09bb3d996b9c5ad08d48b3c08a52
+  isTemplate: true
+  topics:
+    - material-ui
+    - react
+    - admin-dashboard
+    - admin
+    - dashboard
+    - react-template
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 12.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:10.874Z

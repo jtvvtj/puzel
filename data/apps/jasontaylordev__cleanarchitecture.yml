@@ -1,0 +1,73 @@
+id: jasontaylordev__cleanarchitecture
+name: CleanArchitecture
+owner: jasontaylordev
+repo: jasontaylordev/CleanArchitecture
+url: https://github.com/jasontaylordev/CleanArchitecture
+homepage: https://cleanarchitecture.jasontaylor.dev
+description: Clean Architecture Solution Template for ASP.NET Core
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - react
+  - angular
+  - dotnet
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 20717
+  forks: 4305
+  openIssues: 8
+  pushedAt: 2026-11-13T11:34:48Z
+  createdAt: 2019-10-07T18:44:32Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - JavaScript
+    - TypeScript
+    - SCSS
+    - HTML
+    - PowerShell
+  latestRelease:
+    tag: v10.8.0
+    publishedAt: 2026-03-23T22:10:22Z
+  defaultBranch: main
+  headSha: e1ab4cc4d5d7b4e25e57bd8b0514b766573b8c04
+  isTemplate: false
+  topics:
+    - clean-architecture
+    - template
+    - angular
+    - react
+    - aspire
+    - asp-net
+    - entity-framework
+    - web-api
+    - dotnet
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: 6.1
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 21.8
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:40.723Z

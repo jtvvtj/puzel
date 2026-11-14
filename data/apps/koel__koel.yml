@@ -1,0 +1,75 @@
+id: koel__koel
+name: koel
+owner: koel
+repo: koel/koel
+url: https://github.com/koel/koel
+homepage: https://koel.dev
+description: Music streaming solution that works.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - vue
+  - laravel
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-selfhosted
+  - awesome-vue
+metrics:
+  stars: 17348
+  forks: 2118
+  openIssues: 10
+  pushedAt: 2026-11-13T23:28:40Z
+  createdAt: 2015-12-06T12:13:19Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - Vue
+    - CSS
+    - JavaScript
+    - Blade
+  latestRelease:
+    tag: v9.15.0
+    publishedAt: 2026-09-28T12:51:54Z
+  defaultBranch: master
+  headSha: c2d0f0861dbc3f4642d7b54fb97445ac63714b0f
+  isTemplate: false
+  topics:
+    - laravel
+    - vue
+    - audio
+    - streaming
+    - hacktoberfest
+    - music
+    - music-player
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 21.2
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:35:51.748Z

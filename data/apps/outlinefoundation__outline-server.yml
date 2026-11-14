@@ -1,0 +1,70 @@
+id: outlinefoundation__outline-server
+name: outline-server
+owner: OutlineFoundation
+repo: OutlineFoundation/outline-server
+url: https://github.com/OutlineFoundation/outline-server
+homepage: https://getoutline.org/
+description: Outline Server, developed by Jigsaw. The Outline Server is a proxy server that runs a Shadowsocks instance and provides a REST API for access key management.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6256
+  forks: 878
+  openIssues: 154
+  pushedAt: 2026-10-28T10:24:48Z
+  createdAt: 2018-03-13T21:24:49Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - JavaScript
+    - Dockerfile
+    - Go
+    - HTML
+  latestRelease:
+    tag: server-v1.12.3
+    publishedAt: 2025-02-24T23:10:28Z
+  defaultBranch: master
+  headSha: bda9ef5ce9f3cbb2b243d49e4a82702d595bd2b4
+  isTemplate: false
+  topics:
+    - shadowsocks
+    - docker
+    - linux
+    - proxy-server
+    - outline
+    - outline-vpn
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 17.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.7
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:19.459Z

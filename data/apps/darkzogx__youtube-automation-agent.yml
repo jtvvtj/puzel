@@ -1,0 +1,82 @@
+id: darkzogx__youtube-automation-agent
+name: youtube-automation-agent
+owner: darkzOGx
+repo: darkzOGx/youtube-automation-agent
+url: https://github.com/darkzOGx/youtube-automation-agent
+homepage: https://github.com/darkzOGx/youtube-automation-agent#readme
+description: "🎬 Open-source, self-hosted AI agent that runs a YouTube channel end to end: researches topics, writes scripts, generates narration, visuals and video, optimizes SEO, and publishes after your approval, then learns from analytics. Works with Gemini, OpenAI, OpenRouter, DeepSeek and more."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+  - media
+stack:
+  - express
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 5191
+  forks: 1659
+  openIssues: 1
+  pushedAt: 2026-10-27T00:50:41Z
+  createdAt: 2025-08-14T19:35:56Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v2.11.0
+    publishedAt: 2026-10-14T03:34:15Z
+  defaultBranch: master
+  headSha: e973d515aef90c467da2289144df737a3bd03859
+  isTemplate: false
+  topics:
+    - ai-agents
+    - automation
+    - content-automation
+    - content-creation
+    - content-strategy
+    - google-gemini
+    - javascript
+    - nodejs
+    - openai
+    - seo-optimization
+    - social-media-automation
+    - thumbnail-generator
+    - video-generation
+    - youtube-api
+    - youtube-automation
+    - youtube-bot
+    - youtube-channel
+    - youtube-uploader
+    - self-hosted
+    - youtube-shorts
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:01.014Z

@@ -1,0 +1,62 @@
+id: altstoreio__altstore
+name: AltStore
+owner: altstoreio
+repo: altstoreio/AltStore
+url: https://github.com/altstoreio/AltStore
+homepage: https://altstore.io
+description: AltStore is an alternative app store for non-jailbroken iOS devices.
+kind: app
+platforms:
+  - ios
+categories:
+  - ecommerce
+stack:
+  - swiftui
+license: AGPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 14964
+  forks: 1741
+  openIssues: 698
+  pushedAt: 2026-10-21T16:13:02Z
+  createdAt: 2019-05-10T18:29:53Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Objective-C++
+    - Objective-C
+    - C
+    - Ruby
+    - Shell
+  latestRelease:
+    tag: v2.3
+    publishedAt: 2026-09-30T20:16:23Z
+  defaultBranch: marketplace
+  headSha: 56854e66fef2eac32dad88dcbad1dc131d430e60
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 20.6
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 4.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:58.148Z

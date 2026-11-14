@@ -1,0 +1,65 @@
+id: jpedroschmitz__typescript-nextjs-starter
+name: typescript-nextjs-starter
+owner: jpedroschmitz
+repo: jpedroschmitz/typescript-nextjs-starter
+url: https://github.com/jpedroschmitz/typescript-nextjs-starter
+homepage: https://next-ts.joaopedro.dev
+description: Non-opinionated TypeScript starter for Next.js 16. All the tools you need to build your next project ⚡️
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1425
+  forks: 163
+  openIssues: 2
+  pushedAt: 2026-11-13T11:24:58Z
+  createdAt: 2020-03-19T18:26:38Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+  latestRelease:
+    tag: 2.5.0
+    publishedAt: 2026-01-27T12:57:33Z
+  defaultBranch: main
+  headSha: 85548f5ea7a165a93c96f7ef58837b4b33be27cc
+  isTemplate: true
+  topics:
+    - nextjs
+    - typescript
+    - starter
+    - react
+    - hacktoberfest
+    - cursor
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 12.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:43.705Z

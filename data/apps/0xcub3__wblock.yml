@@ -1,0 +1,83 @@
+id: 0xcub3__wblock
+name: wBlock
+owner: 0xCUB3
+repo: 0xCUB3/wBlock
+url: https://github.com/0xCUB3/wBlock
+homepage: https://skula.me/project/wblock/
+description: Free, open-source Safari ad blocker for macOS, iOS, iPadOS and visionOS. Up to 750,000 rules, custom filter lists, userscripts and userstyles. No subscription.
+kind: app
+platforms:
+  - ios
+categories:
+  - saas
+stack:
+  - swiftui
+  - typescript
+license: GPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 3234
+  forks: 73
+  openIssues: 0
+  pushedAt: 2026-11-12T19:14:00Z
+  createdAt: 2024-07-18T12:49:38Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - JavaScript
+    - Rust
+    - TypeScript
+    - Shell
+    - HTML
+  latestRelease:
+    tag: 3.2.3
+    publishedAt: 2026-10-30T22:27:57Z
+  defaultBranch: main
+  headSha: 6cd9c5b8d696997265b96e0eccf4aa09aad7375e
+  isTemplate: false
+  topics:
+    - ad-blocker
+    - adblock
+    - adblocker
+    - adguard
+    - content-blocker
+    - ios
+    - ipados
+    - macos
+    - privacy
+    - safari
+    - safari-extension
+    - swift
+    - swiftui
+    - tracker-blocker
+    - userscript
+    - userscripts
+    - userstyles
+    - visionos
+    - global-privacy-control
+    - sponsorblock
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 15.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:38:35.012Z

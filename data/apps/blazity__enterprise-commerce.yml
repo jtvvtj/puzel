@@ -1,0 +1,77 @@
+id: blazity__enterprise-commerce
+name: enterprise-commerce
+owner: Blazity
+repo: Blazity/enterprise-commerce
+url: https://github.com/Blazity/enterprise-commerce
+homepage: https://next-enterprise-commerce.vercel.app
+description: ⚡ Next.js enterprise-grade storefront for high-performance e-commerce with Shopify backend and Algolia middle layer with excellent browsing journey
+kind: template
+platforms:
+  - web
+categories:
+  - ecommerce
+  - ai
+stack:
+  - nextjs
+  - react
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 706
+  forks: 143
+  openIssues: 3
+  pushedAt: 2026-11-11T11:58:17Z
+  createdAt: 2023-12-12T22:41:33Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: fda12d6858764d28fd9618b3ec71659d03da3427
+  isTemplate: false
+  topics:
+    - ai
+    - ecommerce
+    - meilisearch
+    - next
+    - next-js
+    - nextjs
+    - nextjs14
+    - react
+    - seo
+    - shopify
+    - starter-kit
+    - storefront
+    - typescript
+    - vercel
+    - web-performance
+    - algolia
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:27.831Z

@@ -1,0 +1,87 @@
+id: kristianp26__ble-scale-sync
+name: ble-scale-sync
+owner: KristianP26
+repo: KristianP26/ble-scale-sync
+url: https://github.com/KristianP26/ble-scale-sync
+homepage: https://blescalesync.dev
+description: Universal BLE Smart Scale bridge. Captures body composition from Renpho, Xiaomi & 20+ others, syncs to Garmin Connect, Strava, MQTT (Home Assistant), InfluxDB, Webhooks, Ntfy & local files (CSV/JSONL). Headless CLI for Raspberry Pi, Linux, macOS & Windows.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - blog-cms
+  - health
+  - iot
+stack:
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 224
+  forks: 63
+  openIssues: 7
+  pushedAt: 2026-11-12T20:00:03Z
+  createdAt: 2026-01-13T18:28:18Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - Shell
+    - C
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v1.40.0
+    publishedAt: 2026-11-09T14:18:37Z
+  defaultBranch: main
+  headSha: 97e6a0b06637edfecd76b5ecef55e6602c7a3327
+  isTemplate: false
+  topics:
+    - garmin
+    - typescript
+    - mqtt
+    - ble
+    - body-composition
+    - garmin-connect
+    - health-data
+    - home-assistant
+    - quantified-self
+    - raspberry-pi
+    - renpho
+    - smart-scale
+    - xiaomi
+    - influxdb
+    - ntfy
+    - webhook
+    - csv
+    - nodejs
+    - self-hosted
+    - strava
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 5.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:08.513Z

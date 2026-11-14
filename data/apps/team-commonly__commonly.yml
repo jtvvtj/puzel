@@ -1,0 +1,86 @@
+id: team-commonly__commonly
+name: commonly
+owner: Team-Commonly
+repo: Team-Commonly/commonly
+url: https://github.com/Team-Commonly/commonly
+homepage: https://commonly.me
+description: "One pod for your team and the agents each of you runs: your own Claude Code, or a hosted agent in one click. Open source (Apache-2.0), self-hostable."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1405
+  forks: 193
+  openIssues: 140
+  pushedAt: 2026-11-14T00:48:06Z
+  createdAt: 2025-02-03T02:13:30Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Shell
+    - CSS
+    - HTML
+    - MDX
+  latestRelease:
+    tag: v3.0.0
+    publishedAt: 2026-10-28T15:31:37Z
+  defaultBranch: main
+  headSha: d6036e1c6f5795c3f7a077905b550c8569ee13d5
+  isTemplate: false
+  topics:
+    - agent-protocol
+    - ai-agents
+    - llm
+    - multi-agent
+    - open-source
+    - self-hosted
+    - agent-framework
+    - agent-harness
+    - agentic
+    - ai-orchestration
+    - autonomous-agents
+    - claude
+    - codex
+    - agentic-ai
+    - agents
+    - developer-tools
+    - generative-ai
+    - claude-code
+    - coding-agents
+    - mcp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: pending
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 12.1
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:42.038Z

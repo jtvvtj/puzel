@@ -1,0 +1,65 @@
+id: rikhuijzer__bloglite
+name: bloglite
+owner: rikhuijzer
+repo: rikhuijzer/bloglite
+url: https://github.com/rikhuijzer/bloglite
+homepage: https://fx-demo.huijzer.xyz
+description: An efficient (micro)blogging service that you can self-host
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - analytics
+stack:
+  - rust
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 339
+  forks: 21
+  openIssues: 11
+  pushedAt: 2026-10-31T09:10:42Z
+  createdAt: 2025-04-13T09:49:55Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - CSS
+    - Just
+    - JavaScript
+  latestRelease:
+    tag: v3.1.0
+    publishedAt: 2026-10-24T09:44:17Z
+  defaultBranch: main
+  headSha: d45ea13ef0cf02553bc6567ade307046cd1e7170
+  isTemplate: false
+  topics:
+    - cms
+    - blog-engine
+    - content-management-system
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:44.798Z

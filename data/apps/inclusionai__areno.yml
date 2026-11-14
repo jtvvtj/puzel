@@ -1,0 +1,76 @@
+id: inclusionai__areno
+name: AReno
+owner: inclusionAI
+repo: inclusionAI/AReno
+url: https://github.com/inclusionAI/AReno
+homepage: null
+description: An easy-to-use, fast toolkit to scale up RL post-training on a single node.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - education
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 388
+  forks: 141
+  openIssues: 99
+  pushedAt: 2026-11-13T10:25:23Z
+  createdAt: 2026-06-09T02:28:36Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C++
+    - Cuda
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.11.0
+    publishedAt: 2026-11-11T10:52:26Z
+  defaultBranch: main
+  headSha: b8f8ae1c53c9e51386087ebe17a0961cd41aef47
+  isTemplate: false
+  topics:
+    - agent
+    - agentic-ai
+    - grpo
+    - llm
+    - machine-learning
+    - post-training
+    - reinforcement-learning
+    - rl
+    - sft
+    - local-ai
+    - local-llm
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 7.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:05.194Z

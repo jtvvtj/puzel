@@ -1,0 +1,75 @@
+id: keybase__client
+name: client
+owner: keybase
+repo: keybase/client
+url: https://github.com/keybase/client
+homepage: null
+description: Keybase Go Library, Client, Service, OS X, iOS, Android, Electron
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - chat
+stack:
+  - react-native
+  - react
+  - go
+  - typescript
+  - docker
+license: BSD-3-Clause
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 9271
+  forks: 1289
+  openIssues: 4047
+  pushedAt: 2026-11-13T20:29:16Z
+  createdAt: 2015-01-11T17:17:12Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - TypeScript
+    - Objective-C
+    - Shell
+    - Kotlin
+  latestRelease:
+    tag: v6.6.3
+    publishedAt: 2026-06-03T14:24:01Z
+  defaultBranch: master
+  headSha: c241b403cb4a8ae9e07480d4f3bde30a30875c24
+  isTemplate: false
+  topics:
+    - keybase
+    - chat
+    - kbfs
+    - react-native
+    - react
+    - go
+    - pgp
+    - end-to-end-encryption
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 7.7
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:38.077Z

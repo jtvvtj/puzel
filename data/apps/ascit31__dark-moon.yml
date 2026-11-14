@@ -1,0 +1,85 @@
+id: ascit31__dark-moon
+name: Dark-Moon
+owner: ASCIT31
+repo: ASCIT31/Dark-Moon
+url: https://github.com/ASCIT31/Dark-Moon
+homepage: https://dark-moon.org/
+description: Open-source autonomous AI penetration testing. 50 specialist agents across web, API, cloud, Active Directory, Kubernetes, CI/CD and AI/LLM (OWASP LLM Top 10). Runs on a local LLM behind a Privacy Gateway. Integrates with GitHub, GitLab, Jenkins, VS Code, JetBrains, n8n, Grafana & Splunk.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1231
+  forks: 208
+  openIssues: 4
+  pushedAt: 2026-10-27T19:15:01Z
+  createdAt: 2024-11-26T10:54:02Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - Dockerfile
+    - PHP
+  latestRelease:
+    tag: v1.6.0
+    publishedAt: 2026-10-25T12:10:25Z
+  defaultBranch: master
+  headSha: edfe9cb12a263036a0c3dc1af604713e8197cce9
+  isTemplate: false
+  topics:
+    - ai-security-tool
+    - llm
+    - offensive-security
+    - penetration-testing
+    - pentesting
+    - active-directory
+    - ai-red-team
+    - kubernetes
+    - local-llm
+    - mcp
+    - red-team
+    - security-tools
+    - self-hosted
+    - cloud-security
+    - ai-penetration-testing
+    - ai-red-teaming
+    - ai-security
+    - autonomous-ai
+    - llm-security
+    - vulnerability-scanner
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 11.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:48.667Z

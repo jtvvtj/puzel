@@ -1,0 +1,82 @@
+id: devin-axis__ipollowork
+name: iPolloWork
+owner: Devin-AXIS
+repo: Devin-AXIS/iPolloWork
+url: https://github.com/Devin-AXIS/iPolloWork
+homepage: https://www.ipollo.ai/
+description: Enterprise-grade, local-first Agent Workbench for people and agent teams. A unified multi-engine workspace for Codex Harness, DeepSeek Harness, and OpenCode, with unified plugins and Skills, multi-agent projects and tasks, and editable code, documents, presentations, design, and video.
+kind: template
+platforms:
+  - web
+categories:
+  - productivity
+  - ai
+  - media
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 7451
+  forks: 1136
+  openIssues: 60
+  pushedAt: 2026-11-13T11:41:38Z
+  createdAt: 2025-08-25T03:57:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+    - MDX
+    - Swift
+  latestRelease:
+    tag: v0.50.36
+    publishedAt: 2026-11-11T10:54:47Z
+  defaultBranch: main
+  headSha: 05f917145cd320a93e514dbd01178133891bc4c6
+  isTemplate: true
+  topics:
+    - ai-agents
+    - opencode
+    - deepseek-harness
+    - dsh-plugin
+    - visual-editor
+    - agent-skills
+    - claude-code
+    - codex
+    - hermes-agent
+    - ai-work
+    - self-evolving-ai
+    - agent-collaboration
+    - opencode-plugin
+    - enterprise-agent-workspace
+    - ipollowork-plugin
+    - ipollowork-skill
+    - codex-plugin
+    - multi-agent-workspace
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.5
+  scorecardDate: 2026-08-20T03:35:33Z
+  scorecardVulns: 0
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 3
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:04.484Z

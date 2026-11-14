@@ -1,0 +1,91 @@
+id: ratel-ai__ratel
+name: ratel
+owner: ratel-ai
+repo: ratel-ai/ratel
+url: https://github.com/ratel-ai/ratel
+homepage: https://www.ratel.sh/
+description: "The self-improvement layer for AI agents. Ratel reads your agent's traces, finds what fails, recommends fixes and runs evals on real sessions before you ship. Self-hosted: one app, one Postgres. Includes the TypeScript and Python SDK"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - nextjs
+  - react
+  - rust
+  - drizzle
+  - postgres
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 561
+  forks: 32
+  openIssues: 8
+  pushedAt: 2026-11-13T17:24:16Z
+  createdAt: 2025-11-12T15:09:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Python
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: vercel-ai-sdk-v0.5.0
+    publishedAt: 2026-08-20T23:17:56Z
+  defaultBranch: main
+  headSha: 99aee29b51a658a22017536f783527daacec9b88
+  isTemplate: false
+  topics:
+    - accuracy
+    - agents
+    - context
+    - harness
+    - llm
+    - mcp
+    - mcp-server
+    - optimization
+    - skills
+    - token-optimization
+    - tool-calling
+    - tool-selection
+    - ai-agents
+    - context-engineering
+    - evals
+    - observability
+    - opentelemetry
+    - self-hosted
+    - tracing
+    - typoescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:38.913Z

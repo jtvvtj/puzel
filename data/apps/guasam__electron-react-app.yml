@@ -1,0 +1,73 @@
+id: guasam__electron-react-app
+name: electron-react-app
+owner: guasam
+repo: guasam/electron-react-app
+url: https://github.com/guasam/electron-react-app
+homepage: null
+description: Modern desktop application starter kit with Electron, React, TypeScript, TailwindCSS & Shadcn/UI  to build cross-platform apps.
+kind: template
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 800
+  forks: 144
+  openIssues: 0
+  pushedAt: 2026-10-21T20:30:14Z
+  createdAt: 2020-05-19T15:37:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v13.1.0
+    publishedAt: 2026-10-21T20:03:30Z
+  defaultBranch: main
+  headSha: 8210d839c232be0bd5318ba4fb37be33ebd866d5
+  isTemplate: false
+  topics:
+    - electron
+    - react
+    - typescript
+    - electron-react-app
+    - electron-react-typescript
+    - react-desktop-app
+    - electron-app
+    - starter-kit
+    - window-shell
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:27.831Z

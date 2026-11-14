@@ -1,0 +1,80 @@
+id: rmyndharis__openwa
+name: OpenWA
+owner: rmyndharis
+repo: rmyndharis/OpenWA
+url: https://github.com/rmyndharis/OpenWA
+homepage: https://www.open-wa.org
+description: Free, Open Source, Self-Hosted WhatsApp API Gateway
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - express
+  - nestjs
+  - postgres
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 16809
+  forks: 3952
+  openIssues: 4
+  pushedAt: 2026-11-13T08:47:02Z
+  createdAt: 2026-02-02T12:14:45Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Java
+    - Go
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.30.0
+    publishedAt: 2026-11-10T11:04:05Z
+  defaultBranch: main
+  headSha: f17c6d1e9424e54510b5f1ebb05aa69146014add
+  isTemplate: false
+  topics:
+    - api
+    - gateway
+    - whatsapp
+    - self-hosted
+    - whatsapp-api
+    - whatsapp-gateway
+    - whatsapp-gateway-api
+    - bot
+    - whatsapp-automation
+    - whatsapp-bot
+    - whatsapp-web
+    - whatsapp-web-api
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 21.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:19.458Z

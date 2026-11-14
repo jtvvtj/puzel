@@ -1,0 +1,61 @@
+id: thoughtbot__suspenders
+name: suspenders
+owner: thoughtbot
+repo: thoughtbot/suspenders
+url: https://github.com/thoughtbot/suspenders
+homepage: https://thoughtbot.com
+description: A Rails application template with our standard defaults, optimized for deployment on Heroku.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - rails
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4040
+  forks: 520
+  openIssues: 1
+  pushedAt: 2026-10-02T20:13:23Z
+  createdAt: 2010-05-14T14:34:46Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - HTML
+    - Shell
+    - Procfile
+  latestRelease:
+    tag: v20260325.0
+    publishedAt: 2026-03-25T15:45:15Z
+  defaultBranch: main
+  headSha: b282f49dabcebba7e595d9956e651ce3a73f48ad
+  isTemplate: false
+  topics:
+    - template
+    - rails
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 15.9
+  recency: 16
+  scorecard: 6.5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:16.037Z

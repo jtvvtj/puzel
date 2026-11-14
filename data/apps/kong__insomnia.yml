@@ -1,0 +1,75 @@
+id: kong__insomnia
+name: insomnia
+owner: Kong
+repo: Kong/insomnia
+url: https://github.com/Kong/insomnia
+homepage: https://insomnia.rest
+description: The open-source, cross-platform API client for GraphQL, REST, WebSockets, SSE and gRPC. With Cloud, Local and Git storage.
+kind: app
+platforms:
+  - desktop
+categories:
+  - devtools
+stack:
+  - electron
+  - graphql
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-electron
+  - github-search
+metrics:
+  stars: 40154
+  forks: 2400
+  openIssues: 749
+  pushedAt: 2026-11-13T11:57:29Z
+  createdAt: 2016-04-23T03:54:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - MDX
+    - C++
+    - Shell
+  latestRelease:
+    tag: core@13.4.0
+    publishedAt: 2026-10-29T11:54:41Z
+  defaultBranch: develop
+  headSha: a38d7c32b330dc394a6cbebb0db3abb179dd9f80
+  isTemplate: false
+  topics:
+    - electron-app
+    - rest-api
+    - api-client
+    - curl
+    - http-client
+    - graphql
+    - api-design
+    - api
+    - grpc
+    - websockets
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 8.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 24.2
+  recency: 20
+  scorecard: 13.1
+  ci: 2
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:27.409Z

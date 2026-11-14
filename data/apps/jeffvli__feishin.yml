@@ -1,0 +1,74 @@
+id: jeffvli__feishin
+name: feishin
+owner: jeffvli
+repo: jeffvli/feishin
+url: https://github.com/jeffvli/feishin
+homepage: https://feishin.vercel.app
+description: A modern self-hosted music player.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - media
+stack:
+  - react
+  - electron
+  - typescript
+  - vite
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 10409
+  forks: 607
+  openIssues: 282
+  pushedAt: 2026-11-11T09:02:45Z
+  createdAt: 2022-07-25T08:02:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v1.17.0
+    publishedAt: 2026-09-15T08:42:26Z
+  defaultBranch: development
+  headSha: 9182c91c525f83e8d5da3fbb4a0825a793934b28
+  isTemplate: false
+  topics:
+    - jellyfin
+    - music-player
+    - navidrome
+    - self-hosted
+    - subsonic
+    - subsonic-client
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 19.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:45.406Z

@@ -1,0 +1,69 @@
+id: actualbudget__actual
+name: actual
+owner: actualbudget
+repo: actualbudget/actual
+url: https://github.com/actualbudget/actual
+homepage: https://actualbudget.org
+description: A local-first personal finance app
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finance
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 30239
+  forks: 3306
+  openIssues: 116
+  pushedAt: 2026-11-13T21:20:27Z
+  createdAt: 2022-04-29T02:41:34Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v26.11.0
+    publishedAt: 2026-11-02T01:54:02Z
+  defaultBranch: master
+  headSha: 435750e0c16b0119d8c9d1749a530b3bbe7d32af
+  isTemplate: false
+  topics:
+    - budgeting
+    - finance
+    - money
+    - personal-finance
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 23.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.842Z

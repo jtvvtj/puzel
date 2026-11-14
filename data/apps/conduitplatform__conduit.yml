@@ -1,0 +1,82 @@
+id: conduitplatform__conduit
+name: Conduit
+owner: ConduitPlatform
+repo: ConduitPlatform/Conduit
+url: https://github.com/ConduitPlatform/Conduit
+homepage: https://getconduit.dev
+description: Batteries-included backend that works with any stack.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - auth
+stack:
+  - react
+  - firebase
+  - graphql
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 927
+  forks: 70
+  openIssues: 3
+  pushedAt: 2026-11-12T13:01:40Z
+  createdAt: 2022-01-30T15:53:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - JavaScript
+    - Dockerfile
+    - HCL
+    - Ruby
+  latestRelease:
+    tag: v0.16.33
+    publishedAt: 2026-11-04T16:13:20Z
+  defaultBranch: main
+  headSha: eb6b47f5eb9c26c8c37dad3f3a6df1954e3a64ba
+  isTemplate: false
+  topics:
+    - graphql
+    - low-code
+    - grpc
+    - cms
+    - authentication
+    - backend-as-a-service
+    - firebase
+    - self-hosted
+    - cloud-native
+    - backend
+    - api
+    - javascript
+    - react
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:06.013Z

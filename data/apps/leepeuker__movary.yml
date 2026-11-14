@@ -1,0 +1,72 @@
+id: leepeuker__movary
+name: movary
+owner: leepeuker
+repo: leepeuker/movary
+url: https://github.com/leepeuker/movary
+homepage: null
+description: A self-hosted web app for tracking, rating, and exploring your movie watch history.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 790
+  forks: 34
+  openIssues: 34
+  pushedAt: 2026-11-12T21:45:00Z
+  createdAt: 2021-01-24T14:11:05Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Twig
+    - JavaScript
+    - Shell
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: 0.83.0
+    publishedAt: 2026-10-31T15:22:36Z
+  defaultBranch: main
+  headSha: 20d48ee2917d4e9bebf4d63c7a942545fead4704
+  isTemplate: false
+  topics:
+    - letterboxd
+    - plex
+    - self-hosted
+    - tmdb
+    - jellyfin
+    - trakt-tv
+    - emby
+    - netflix
+    - movie
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 10
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:03.180Z

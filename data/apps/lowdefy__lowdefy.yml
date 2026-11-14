@@ -1,0 +1,83 @@
+id: lowdefy__lowdefy
+name: lowdefy
+owner: lowdefy
+repo: lowdefy/lowdefy
+url: https://github.com/lowdefy/lowdefy
+homepage: https://lowdefy.com
+description: Build apps that AI can generate, humans can review, and teams can maintain. Config that works between code and natural language.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - devtools
+  - ai
+stack:
+  - nextjs
+  - mongodb
+  - typescript
+  - react
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 3023
+  forks: 188
+  openIssues: 7
+  pushedAt: 2026-11-13T23:40:13Z
+  createdAt: 2020-10-01T11:21:06Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - TypeScript
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v7.3.0
+    publishedAt: 2026-11-11T12:45:07Z
+  defaultBranch: main
+  headSha: ded767a5f72ced3dcc67974adcb701c7d747b37c
+  isTemplate: false
+  topics:
+    - web-app
+    - web-app-generator
+    - lowdefy
+    - crud-apps
+    - yaml
+    - admin-panels
+    - internal-tools
+    - selfhosted
+    - webdev
+    - workflow-automation
+    - internal-tool
+    - low-code-plattform
+    - nextjs
+    - dashboards
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:57.993Z

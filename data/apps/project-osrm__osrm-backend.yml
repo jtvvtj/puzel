@@ -1,0 +1,73 @@
+id: project-osrm__osrm-backend
+name: osrm-backend
+owner: Project-OSRM
+repo: Project-OSRM/osrm-backend
+url: https://github.com/Project-OSRM/osrm-backend
+homepage: https://discord.gg/CpWzBC9G7Z
+description: Open Source Routing Machine - C++ backend
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - express
+license: BSD-2-Clause
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 8219
+  forks: 3979
+  openIssues: 359
+  pushedAt: 2026-11-13T20:58:50Z
+  createdAt: 2011-09-22T10:05:08Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Gherkin
+    - JavaScript
+    - Lua
+    - Python
+    - CMake
+  latestRelease:
+    tag: v26.11.0
+    publishedAt: 2026-11-01T09:07:14Z
+  defaultBranch: master
+  headSha: aa1ba242d75b1ebd27504e61cfb1fa34df104371
+  isTemplate: false
+  topics:
+    - osrm
+    - cpp
+    - c-plus-plus
+    - routing
+    - routing-engine
+    - map-matching
+    - traveling-salesman
+    - openstreetmap
+    - osm
+    - isochrones
+    - cpp17
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 18.5
+  recency: 20
+  scorecard: 7.2
+  ci: 2
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:00.138Z

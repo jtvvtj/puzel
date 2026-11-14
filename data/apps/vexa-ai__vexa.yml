@@ -1,0 +1,81 @@
+id: vexa-ai__vexa
+name: vexa
+owner: Vexa-ai
+repo: Vexa-ai/vexa
+url: https://github.com/Vexa-ai/vexa
+homepage: https://vexa.ai
+description: Open-source meeting transcription API for Google Meet, Microsoft Teams & Zoom. Auto-join bots, real-time WebSocket transcripts, MCP server for AI agents. Self-host or use hosted SaaS.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - docs
+  - ai
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2979
+  forks: 545
+  openIssues: 527
+  pushedAt: 2026-11-13T08:46:08Z
+  createdAt: 2025-02-07T11:12:23Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v0.12.28
+    publishedAt: 2026-10-09T13:40:15Z
+  defaultBranch: main
+  headSha: 6b26f7b921756d6db128d42cd70b4b7046381407
+  isTemplate: false
+  topics:
+    - google-meet
+    - meeting-assistant
+    - meeting-minutes
+    - meeting-notes
+    - ms-teams
+    - notetaker
+    - zoom
+    - api
+    - mcp
+    - self-hosted
+    - speech-to-text
+    - transcription
+    - claude-code
+    - codex
+    - mcp-server
+    - model-context-protocol
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:12.516Z

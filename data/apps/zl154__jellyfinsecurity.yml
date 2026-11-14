@@ -1,0 +1,79 @@
+id: zl154__jellyfinsecurity
+name: JellyfinSecurity
+owner: ZL154
+repo: ZL154/JellyfinSecurity
+url: https://github.com/ZL154/JellyfinSecurity
+homepage: null
+description: A Jellyfin plugin that adds native two-factor authentication (TOTP, email OTP) with trusted device tokens, TV device pairing, LAN bypass, and API key bypass. Server-side enforcement — works with all clients including web, mobile, TV, and service integrations like Sonarr/Radarr.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - auth
+  - email
+stack:
+  - dotnet
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 329
+  forks: 13
+  openIssues: 15
+  pushedAt: 2026-11-09T06:18:09Z
+  createdAt: 2026-04-13T18:26:41Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - JavaScript
+    - HTML
+    - Shell
+    - Python
+    - PowerShell
+  latestRelease:
+    tag: v2.7.0
+    publishedAt: 2026-11-06T04:12:00Z
+  defaultBranch: main
+  headSha: 721b6c05512b608a00759e93ac2f95c5471c92c5
+  isTemplate: false
+  topics:
+    - authentication
+    - csharp
+    - dotnet
+    - jellyfin
+    - jellyfin-plugin
+    - mfa
+    - security
+    - self-hosted
+    - totp
+    - two-factor-authentication
+    - fido2
+    - oidc
+    - passkey
+    - sso
+    - webauthn
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.8
+  scorecardDate: 2026-11-10T13:46:20Z
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 6.8
+  recency: 20
+  scorecard: 13.2
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:20.665Z

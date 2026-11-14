@@ -1,0 +1,76 @@
+id: bennykok__omg.dev
+name: omg.dev
+owner: BennyKok
+repo: BennyKok/omg.dev
+url: https://github.com/BennyKok/omg.dev
+homepage: https://omg.dev
+description: omg.dev — Remote control for claude, codex, cursor, opencode, pi, grok, jcode with mobile client
+kind: app
+platforms:
+  - web
+  - ios
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - swiftui
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 557
+  forks: 41
+  openIssues: 2
+  pushedAt: 2026-11-13T16:02:15Z
+  createdAt: 2026-06-17T07:33:04Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Shell
+    - JavaScript
+    - Swift
+    - HTML
+  latestRelease:
+    tag: v0.7.7
+    publishedAt: 2026-11-13T08:35:53Z
+  defaultBranch: main
+  headSha: 8c920a148ae4dcf965e732becc2188382c2d9d51
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude-code
+    - codex
+    - coding-agents
+    - developer-tools
+    - ios-app
+    - mcp
+    - opencode
+    - remote-development
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:41.194Z

@@ -1,0 +1,72 @@
+id: ryzenixx__proxmoxbar
+name: proxmoxbar
+owner: ryzenixx
+repo: ryzenixx/proxmoxbar
+url: https://github.com/ryzenixx/proxmoxbar
+homepage: null
+description: Control and monitor your Proxmox VE servers from the macOS menu bar
+kind: app
+platforms:
+  - web
+  - ios
+  - server
+categories:
+  - analytics
+stack:
+  - swiftui
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 191
+  forks: 9
+  openIssues: 0
+  pushedAt: 2026-11-11T01:43:29Z
+  createdAt: 2026-01-11T00:58:36Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Shell
+    - Python
+  latestRelease:
+    tag: v3.0.2
+    publishedAt: 2026-08-10T13:46:02Z
+  defaultBranch: main
+  headSha: 57e37b4a40aec482e5934aea03eddeb9839720b2
+  isTemplate: false
+  topics:
+    - macos
+    - menubar
+    - proxmox
+    - swift
+    - swiftui
+    - homelab
+    - macos-app
+    - monitoring
+    - proxmox-ve
+    - self-hosted
+    - virtualization
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 4.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:37.677Z

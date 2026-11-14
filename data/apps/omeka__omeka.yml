@@ -1,0 +1,62 @@
+id: omeka__omeka
+name: Omeka
+owner: omeka
+repo: omeka/Omeka
+url: https://github.com/omeka/Omeka
+homepage: http://omeka.org
+description: A flexible web publishing platform for the display of library, museum and scholarly collections, archives and exhibitions.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 557
+  forks: 208
+  openIssues: 157
+  pushedAt: 2026-11-13T18:09:46Z
+  createdAt: 2011-07-01T02:10:58Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - SCSS
+    - CSS
+    - HTML
+    - TSQL
+  latestRelease:
+    tag: v3.2.2
+    publishedAt: 2026-09-25T18:28:09Z
+  defaultBranch: master
+  headSha: 125bbdaa03f4871688cf810deb8dee20bb505c97
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.1
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 6.1
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:09.198Z

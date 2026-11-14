@@ -1,0 +1,76 @@
+id: halseyspicy__geeker-admin
+name: Geeker-Admin
+owner: HalseySpicy
+repo: HalseySpicy/Geeker-Admin
+url: https://github.com/HalseySpicy/Geeker-Admin
+homepage: https://admin.spicyboy.cn
+description: ✨✨✨ Geeker Admin，基于 Vue3.4、TypeScript、Vite5、Pinia、Element-Plus 开源的一套后台管理框架。
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - vue
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-vue
+metrics:
+  stars: 8103
+  forks: 1674
+  openIssues: 55
+  pushedAt: 2026-07-29T09:55:36Z
+  createdAt: 2022-04-30T15:41:03Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v1.2.0
+    publishedAt: 2023-09-15T07:30:01Z
+  defaultBranch: master
+  headSha: ad08fdd1c08bfd2390a85fbbb359be17e2bdaae9
+  isTemplate: false
+  topics:
+    - axios
+    - typescript
+    - vue
+    - vue-admin
+    - admin
+    - element-plus
+    - pinia
+    - element-ui
+    - vue-router
+    - vue3
+    - vue3-admin
+    - vue3x
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 18.4
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:17.225Z

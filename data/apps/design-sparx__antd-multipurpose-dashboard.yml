@@ -1,0 +1,69 @@
+id: design-sparx__antd-multipurpose-dashboard
+name: antd-multipurpose-dashboard
+owner: design-sparx
+repo: design-sparx/antd-multipurpose-dashboard
+url: https://github.com/design-sparx/antd-multipurpose-dashboard
+homepage: https://antd-multipurpose-dashboard.netlify.app/
+description: A free, open source, Vite, Typescript admin theme created using Ant Design 5
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - react
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 280
+  forks: 74
+  openIssues: 16
+  pushedAt: 2026-10-28T14:07:38Z
+  createdAt: 2023-09-23T12:45:17Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - MDX
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-02-16T14:34:42Z
+  defaultBranch: main
+  headSha: 8e6a4e7f9bab4b177affe9e1f32737c5a22c250b
+  isTemplate: true
+  topics:
+    - antd
+    - react
+    - typescript
+    - vite
+    - ant-design
+    - ant-design-charts
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:46.826Z

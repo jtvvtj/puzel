@@ -1,0 +1,81 @@
+id: khazp__vibe-coding-prompt-template
+name: vibe-coding-prompt-template
+owner: KhazP
+repo: KhazP/vibe-coding-prompt-template
+url: https://github.com/KhazP/vibe-coding-prompt-template
+homepage: https://vibeworkflow.app/
+description: Templates and workflow for generating PRDs, Tech Designs, and MVP and more using LLMs for AI IDEs
+kind: template
+platforms:
+  - web
+categories:
+  - productivity
+  - devtools
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3253
+  forks: 390
+  openIssues: 0
+  pushedAt: 2026-10-04T17:01:18Z
+  createdAt: 2025-04-14T17:27:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - JavaScript
+  latestRelease:
+    tag: v3.1.0
+    publishedAt: 2026-08-20T11:59:59Z
+  defaultBranch: main
+  headSha: d26fb0d8a9cdac94cf99f004087620487e4da33d
+  isTemplate: true
+  topics:
+    - ai-agents
+    - ai-workflow
+    - beginner-friendly
+    - mvp-development
+    - technical-design
+    - vibe-coding
+    - llm-tools
+    - workflow-automation
+    - claude-code
+    - chatgpt
+    - code-quality
+    - cursor
+    - developer-tools
+    - gemini
+    - llm
+    - nodejs
+    - npm
+    - project-management
+    - prompt-engineering
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 15.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:10.714Z

@@ -1,0 +1,69 @@
+id: nuxencs__seasonpackarr
+name: seasonpackarr
+owner: nuxencs
+repo: nuxencs/seasonpackarr
+url: https://github.com/nuxencs/seasonpackarr
+homepage: null
+description: A companion app for autobrr that automagically hardlinks downloaded episodes into a season folder when a season pack is announced, eliminating the need for re-downloading existing episodes.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 135
+  forks: 6
+  openIssues: 5
+  pushedAt: 2026-11-13T16:48:00Z
+  createdAt: 2023-05-06T17:36:46Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-11-13T16:52:28Z
+  defaultBranch: develop
+  headSha: daf0fa1b45a52c7f40f3ce725156b06efd82243c
+  isTemplate: false
+  topics:
+    - autobrr
+    - qbittorrent
+    - sonarr
+    - automation
+    - bittorrent
+    - self-hosted
+    - torrent
+    - docker
+    - golang
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 3.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:07.743Z

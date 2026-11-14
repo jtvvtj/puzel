@@ -1,0 +1,88 @@
+id: mayswind__ezbookkeeping
+name: ezbookkeeping
+owner: mayswind
+repo: mayswind/ezbookkeeping
+url: https://github.com/mayswind/ezbookkeeping
+homepage: https://ezbookkeeping.mayswind.net
+description: ezBookkeeping is an open source, powerful, self-hosted personal finance app that is easy to use.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finance
+stack:
+  - vue
+  - go
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 6068
+  forks: 761
+  openIssues: 15
+  pushedAt: 2026-11-13T15:32:49Z
+  createdAt: 2020-10-17T08:54:02Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - TypeScript
+    - SCSS
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v2.1.1
+    publishedAt: 2026-10-23T16:04:22Z
+  defaultBranch: main
+  headSha: 0af821f89c8520adcaac034dcdacecc53951ca05
+  isTemplate: false
+  topics:
+    - self-hosted
+    - golang
+    - vue
+    - app
+    - money
+    - personal-finance
+    - financial
+    - mobile
+    - bookkeeping
+    - accounting
+    - money-manager
+    - finances
+    - docker
+    - typescript
+    - expenses
+    - expense-tracker
+    - finance-management
+    - finance
+    - homelab
+    - expense-manager
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.3
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 17.4
+  recency: 20
+  scorecard: 6.5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:00.491Z

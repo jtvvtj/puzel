@@ -1,0 +1,62 @@
+id: yiisoft__app-api
+name: app-api
+owner: yiisoft
+repo: yiisoft/app-api
+url: https://github.com/yiisoft/app-api
+homepage: null
+description: Yii3 API application template
+kind: template
+platforms:
+  - web
+categories: []
+stack: []
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 106
+  forks: 31
+  openIssues: 0
+  pushedAt: 2026-11-09T21:13:48Z
+  createdAt: 2020-09-09T10:10:17Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Makefile
+    - Dockerfile
+    - Batchfile
+  latestRelease:
+    tag: 1.4.0
+    publishedAt: 2026-04-12T14:00:12Z
+  defaultBranch: master
+  headSha: 54c40794ef0880487af44626af573c1b96e100a2
+  isTemplate: true
+  topics:
+    - yii3
+    - api
+    - rest
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 2.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.7
+  recency: 20
+  scorecard: 4.4
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:10.200Z

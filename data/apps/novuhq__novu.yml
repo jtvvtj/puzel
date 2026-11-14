@@ -1,0 +1,80 @@
+id: novuhq__novu
+name: novu
+owner: novuhq
+repo: novuhq/novu
+url: https://github.com/novuhq/novu
+homepage: https://go.novu.co/github
+description: The open-source communication infrastructure for agents and products
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - email
+stack:
+  - react
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 40337
+  forks: 4545
+  openIssues: 65
+  pushedAt: 2026-11-13T17:48:38Z
+  createdAt: 2021-08-26T15:22:44Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - CSS
+    - MDX
+    - Shell
+  latestRelease:
+    tag: "@novu/framework@v2.14.0"
+    publishedAt: 2026-09-28T15:43:34Z
+  defaultBranch: next
+  headSha: cb5833340c188f318db7c2c604327ce9bf9a5e3c
+  isTemplate: false
+  topics:
+    - notifications
+    - communication
+    - email
+    - sms
+    - push-notifications
+    - transactional
+    - typescript
+    - nodejs
+    - notification-center
+    - react
+    - reactjs
+    - inbox
+    - novu
+    - agents
+    - infrastructure
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 24.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:00.809Z

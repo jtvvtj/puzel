@@ -1,0 +1,77 @@
+id: templatical__sdk
+name: sdk
+owner: templatical
+repo: templatical/sdk
+url: https://github.com/templatical/sdk
+homepage: https://templatical.com
+description: Drag-and-drop email editor. JSON templates, MJML rendering, framework-agnostic. Vue + TipTap inside. Source-available under FSL-1.1-MIT — free commercially, MIT after 2 years.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - email
+stack:
+  - vue
+  - tailwind
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 553
+  forks: 56
+  openIssues: 4
+  pushedAt: 2026-11-13T21:20:35Z
+  createdAt: 2026-03-24T21:57:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - HTML
+    - CSS
+    - Smarty
+  latestRelease:
+    tag: v0.60.0
+    publishedAt: 2026-11-13T15:58:17Z
+  defaultBranch: main
+  headSha: 39facd65dcc3dce121f6829fa9aee4715839a61e
+  isTemplate: false
+  topics:
+    - email-builder
+    - email-editor
+    - mjml
+    - typescript
+    - wysiwyg
+    - sdk
+    - self-hosted
+    - vue
+    - drag-and-drop
+    - email-template
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:41.194Z

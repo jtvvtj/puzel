@@ -1,0 +1,85 @@
+id: walinejs__waline
+name: waline
+owner: walinejs
+repo: walinejs/waline
+url: https://github.com/walinejs/waline
+homepage: https://waline.js.org/en/
+description: 💬 A Simple, Safe Comment System
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - analytics
+stack:
+  - vue
+  - postgres
+  - mongodb
+  - typescript
+  - vite
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 3156
+  forks: 651
+  openIssues: 22
+  pushedAt: 2026-11-11T01:36:17Z
+  createdAt: 2020-10-31T07:37:33Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - CSS
+    - Vue
+    - SCSS
+    - HTML
+  latestRelease:
+    tag: "@waline/vercel@1.43.4"
+    publishedAt: 2026-09-30T04:39:16Z
+  defaultBranch: main
+  headSha: 89483e8fa83aa12662d7ae2499fea0b03e9c662f
+  isTemplate: false
+  topics:
+    - vercel
+    - blog
+    - comment
+    - cloudbase
+    - mongodb
+    - postgresql
+    - sqlite
+    - baidu
+    - aliyun
+    - comment-system
+    - self-hosted
+    - mysql
+    - railway
+    - disqus
+    - tidb
+    - netlify
+    - zeabur
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: 5.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 15
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:12.516Z

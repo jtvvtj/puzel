@@ -1,0 +1,66 @@
+id: dokuwiki__dokuwiki
+name: dokuwiki
+owner: dokuwiki
+repo: dokuwiki/dokuwiki
+url: https://github.com/dokuwiki/dokuwiki
+homepage: http://www.dokuwiki.org
+description: The DokuWiki Open Source Wiki Engine
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4740
+  forks: 924
+  openIssues: 395
+  pushedAt: 2026-11-11T15:46:15Z
+  createdAt: 2010-01-03T13:47:20Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - HTML
+    - CSS
+    - Less
+    - Shell
+  latestRelease:
+    tag: release-2026-07-14c
+    publishedAt: 2026-09-02T18:53:37Z
+  defaultBranch: master
+  headSha: b875bb4e52e202bce11b2e24d0cc7d21240ae16b
+  isTemplate: false
+  topics:
+    - wiki-engine
+    - php
+    - dokuwiki
+    - wiki
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 16.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:43.041Z

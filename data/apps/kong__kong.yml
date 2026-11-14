@@ -1,0 +1,83 @@
+id: kong__kong
+name: kong
+owner: Kong
+repo: Kong/kong
+url: https://github.com/Kong/kong
+homepage: https://konghq.com/install/
+description: 🦍 The API and AI Gateway
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 44380
+  forks: 5241
+  openIssues: 95
+  pushedAt: 2026-10-19T02:45:09Z
+  createdAt: 2014-11-17T23:56:08Z
+  primaryLanguage: Lua
+  languages:
+    - Lua
+    - Perl
+    - Raku
+    - Starlark
+    - Shell
+    - Python
+  latestRelease:
+    tag: 3.9.4
+    publishedAt: 2026-10-12T07:27:48Z
+  defaultBranch: master
+  headSha: 21032122ab80c973f368f6bc539f53985e7164e8
+  isTemplate: false
+  topics:
+    - api-gateway
+    - microservices
+    - api-management
+    - serverless
+    - apis
+    - reverse-proxy
+    - cloud-native
+    - microservice
+    - devops
+    - kubernetes
+    - kubernetes-ingress-controller
+    - kubernetes-ingress
+    - ai
+    - artificial-intelligence
+    - ai-gateway
+    - llm-gateway
+    - openai-proxy
+    - llm-ops
+    - mcp
+    - mcp-gateway
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 96
+scoreBreakdown:
+  stars: 24.6
+  recency: 20
+  scorecard: 11.3
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:25.464Z

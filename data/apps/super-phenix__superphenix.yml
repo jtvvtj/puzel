@@ -1,0 +1,77 @@
+id: super-phenix__superphenix
+name: superphenix
+owner: super-phenix
+repo: super-phenix/superphenix
+url: https://github.com/super-phenix/superphenix
+homepage: https://superphenix.net
+description: An Opensource IaaS/PaaS/SaaS platform based on Kubernetes. Build your own cloud provider wherever you want.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+stack:
+  - go
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 132
+  forks: 10
+  openIssues: 29
+  pushedAt: 2026-11-12T19:30:23Z
+  createdAt: 2026-01-24T13:47:52Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Go Template
+    - Makefile
+    - Dockerfile
+    - Python
+  latestRelease:
+    tag: v0.10.1
+    publishedAt: 2026-11-10T07:26:11Z
+  defaultBranch: main
+  headSha: b2f83404df87e6b251bf66e8e9bc0f3f477bb73b
+  isTemplate: false
+  topics:
+    - kubernetes
+    - kubevirt
+    - cloud
+    - network
+    - storage
+    - ceph
+    - homelab
+    - hypervisor
+    - iaas
+    - paas
+    - saas
+    - self-hosted
+    - virtualization
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:08.613Z

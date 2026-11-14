@@ -1,0 +1,85 @@
+id: mcerqua__openvoiceui
+name: OpenVoiceUI
+owner: MCERQUA
+repo: MCERQUA/OpenVoiceUI
+url: https://github.com/MCERQUA/OpenVoiceUI
+homepage: https://openvoiceui.com
+description: "Voice-powered AI assistant platform — connect any LLM, any TTS, with a live web canvas, music generation, and agent orchestration using openclaw. Install: npx openvoiceui setup"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+  - design
+stack:
+  - flask
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 83
+  forks: 16
+  openIssues: 5
+  pushedAt: 2026-11-09T22:53:58Z
+  createdAt: 2026-02-25T07:44:53Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v2026.9.29
+    publishedAt: 2026-09-29T22:50:19Z
+  defaultBranch: main
+  headSha: 7a646f2ee4372fca47e05ee05fc7cee80a3455c6
+  isTemplate: false
+  topics:
+    - ai-agent
+    - ai-voice
+    - openclaw
+    - pinokio
+    - stt
+    - tts
+    - voice-assistant
+    - ai-assistant
+    - ai-canvas
+    - docker
+    - flask
+    - llm
+    - music-generation
+    - self-hosted
+    - speech-to-text
+    - text-to-speech
+    - voice-agent
+    - voice-ai
+    - voice-interface
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 1.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:01.605Z

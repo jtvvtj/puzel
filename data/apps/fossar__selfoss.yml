@@ -1,0 +1,72 @@
+id: fossar__selfoss
+name: selfoss
+owner: fossar
+repo: fossar/selfoss
+url: https://github.com/fossar/selfoss
+homepage: https://selfoss.aditu.de
+description: multipurpose rss reader, live stream, mashup, aggregation web application
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2477
+  forks: 340
+  openIssues: 158
+  pushedAt: 2026-11-12T10:42:34Z
+  createdAt: 2011-10-02T18:30:57Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - PHP
+    - TypeScript
+    - SCSS
+    - Python
+    - Nix
+  latestRelease:
+    tag: "2.19"
+    publishedAt: 2022-10-12T12:41:26Z
+  defaultBranch: master
+  headSha: 4f97e67e1dcab2c2e7d63a5bd12ab6fbaca6a21d
+  isTemplate: false
+  topics:
+    - rss-reader
+    - news-feed
+    - self-hosted
+    - php
+    - selfoss
+    - mashup
+    - aggregator
+    - webbased
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.3
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 14.1
+  recency: 20
+  scorecard: 6.5
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:53.912Z

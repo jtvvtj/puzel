@@ -1,0 +1,78 @@
+id: supla__supla-cloud
+name: supla-cloud
+owner: SUPLA
+repo: SUPLA/supla-cloud
+url: https://github.com/SUPLA/supla-cloud
+homepage: https://www.supla.org
+description: Cloud web application and REST API for the SUPLA open smart home platform.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - iot
+stack:
+  - vue
+  - symfony
+  - docker
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 78
+  forks: 49
+  openIssues: 152
+  pushedAt: 2026-11-13T22:01:20Z
+  createdAt: 2015-09-12T12:24:36Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Vue
+    - JavaScript
+    - Twig
+    - HTML
+    - SCSS
+  latestRelease:
+    tag: v26.11
+    publishedAt: 2026-11-13T20:01:36Z
+  defaultBranch: master
+  headSha: 807c1081e8025e6995a7d78ab724e1972eba4b9f
+  isTemplate: false
+  topics:
+    - cloud
+    - home-automation
+    - iot
+    - javascript
+    - open-source
+    - php
+    - php8
+    - rest-api
+    - self-hosted
+    - smart-home
+    - supla
+    - symfony
+    - vue
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 1.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:14.440Z

@@ -1,0 +1,75 @@
+id: zibo-chen__subnetdesk
+name: SubnetDesk
+owner: zibo-chen
+repo: zibo-chen/SubnetDesk
+url: https://github.com/zibo-chen/SubnetDesk
+homepage: null
+description: LAN-only remote desktop based on RustDesk
+kind: app
+platforms:
+  - ios
+  - android
+  - server
+categories: []
+stack:
+  - flutter
+  - rust
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 761
+  forks: 83
+  openIssues: 7
+  pushedAt: 2026-11-11T22:58:54Z
+  createdAt: 2026-07-16T15:50:15Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Dart
+    - Python
+    - C++
+    - C
+    - Kotlin
+  latestRelease:
+    tag: v1.3.0
+    publishedAt: 2026-08-27T16:33:43Z
+  defaultBranch: master
+  headSha: 2d7280b339773940b862980b2b240009ae4880dd
+  isTemplate: false
+  topics:
+    - flutter
+    - homelab
+    - lan
+    - mdns
+    - privacy
+    - remote-access
+    - remote-desktop
+    - rust
+    - self-hosted
+    - vpn
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 9.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:20.170Z

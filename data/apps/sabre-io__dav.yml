@@ -1,0 +1,60 @@
+id: sabre-io__dav
+name: dav
+owner: sabre-io
+repo: sabre-io/dav
+url: https://github.com/sabre-io/dav
+homepage: http://sabre.io
+description: sabre/dav is a CalDAV, CardDAV and WebDAV framework for PHP
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack: []
+license: BSD-3-Clause
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1727
+  forks: 379
+  openIssues: 162
+  pushedAt: 2026-11-01T14:29:08Z
+  createdAt: 2011-10-08T00:38:42Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - CSS
+    - Python
+    - Shell
+  latestRelease:
+    tag: 4.7.1
+    publishedAt: 2026-07-07T08:40:23Z
+  defaultBranch: master
+  headSha: be1d58d6bce7ca33313b02909f9088c93c35db02
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 12.8
+  recency: 20
+  scorecard: 6.8
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:18.016Z

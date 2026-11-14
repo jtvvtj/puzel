@@ -1,0 +1,77 @@
+id: arnasdon__wacrm
+name: wacrm
+owner: ArnasDon
+repo: ArnasDon/wacrm
+url: https://github.com/ArnasDon/wacrm
+homepage: https://wacrm.tech
+description: Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.
+kind: template
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - crm-erp
+stack:
+  - nextjs
+  - react
+  - supabase
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2734
+  forks: 6897
+  openIssues: 11
+  pushedAt: 2026-11-09T10:35:42Z
+  createdAt: 2026-04-16T14:04:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PLpgSQL
+    - CSS
+    - Dockerfile
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: c81299d1488aac02fa584f68d97c2524c1e7a661
+  isTemplate: false
+  topics:
+    - crm
+    - nextjs
+    - no-code
+    - sales-pipeline
+    - self-hosted
+    - shared-inbox
+    - supabase
+    - typescript
+    - whatsapp
+    - whatsapp-business-api
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:17.167Z

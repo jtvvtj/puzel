@@ -1,0 +1,75 @@
+id: flowfuse__flowfuse
+name: flowfuse
+owner: FlowFuse
+repo: FlowFuse/flowfuse
+url: https://github.com/FlowFuse/flowfuse
+homepage: https://flowfuse.com
+description: Connect, Collect, Build, and Scale with FlowFuse
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - iot
+stack:
+  - vue
+  - fastify
+  - postgres
+  - tailwind
+  - stripe
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 401
+  forks: 91
+  openIssues: 999
+  pushedAt: 2026-11-13T16:31:23Z
+  createdAt: 2021-06-29T15:36:16Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Vue
+    - TypeScript
+    - SCSS
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v3.2.0
+    publishedAt: 2026-10-22T10:06:43Z
+  defaultBranch: main
+  headSha: 15b21b38457d6c16b3efb1cf870e2009f5c34059
+  isTemplate: false
+  topics:
+    - low-code
+    - node-red
+    - flow-based-programming
+    - low-code-development
+    - low-code-development-platform
+    - no-code
+    - visual-programming
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 7.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:09.512Z

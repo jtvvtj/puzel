@@ -1,0 +1,76 @@
+id: signtools__signtools
+name: SignTools
+owner: SignTools
+repo: SignTools/SignTools
+url: https://github.com/SignTools/SignTools
+homepage: null
+description: ✒ A free, self-hosted platform to sideload iOS apps without a computer
+kind: app
+platforms:
+  - web
+  - ios
+  - server
+categories: []
+stack:
+  - go
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2252
+  forks: 288
+  openIssues: 8
+  pushedAt: 2026-11-11T17:35:15Z
+  createdAt: 2021-02-14T19:55:55Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Go Template
+    - TypeScript
+    - HTML
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v3.1.0
+    publishedAt: 2026-11-11T17:35:16Z
+  defaultBranch: master
+  headSha: 620226ef9b72bc054772f1184b8cf4b3c6883c72
+  isTemplate: false
+  topics:
+    - ios
+    - signing
+    - ci
+    - cross-platform
+    - apps
+    - sideload
+    - ipa
+    - macos
+    - iphone
+    - ipad
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:22.357Z

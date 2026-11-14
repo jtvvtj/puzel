@@ -1,0 +1,79 @@
+id: mrrfv__open-android-backup
+name: open-android-backup
+owner: mrrfv
+repo: mrrfv/open-android-backup
+url: https://github.com/mrrfv/open-android-backup
+homepage: https://mrrfv.github.io/open-android-backup/
+description: Back up your device without vendor lock-ins, using insecure software or root. Supports encryption and compression out of the box. Works cross-platform.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - files
+stack:
+  - flutter
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1443
+  forks: 67
+  openIssues: 43
+  pushedAt: 2026-11-13T14:03:01Z
+  createdAt: 2021-12-26T17:22:12Z
+  primaryLanguage: CSS
+  languages:
+    - CSS
+    - Dart
+    - Shell
+    - HTML
+    - JavaScript
+    - Nix
+  latestRelease:
+    tag: v1.2.4
+    publishedAt: 2026-11-13T13:15:33Z
+  defaultBranch: master
+  headSha: 13616dd281e11b937a734954f984ccad1a8091f7
+  isTemplate: false
+  topics:
+    - android
+    - android-app
+    - flutter
+    - flutter-apps
+    - macos
+    - linux
+    - windows
+    - backup
+    - backup-script
+    - android-backup
+    - flutter-app
+    - phone-backup
+    - adb
+    - privacy
+    - bash-script
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 12.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:20.884Z

@@ -1,0 +1,74 @@
+id: jellydn__next-app-starter
+name: next-app-starter
+owner: jellydn
+repo: jellydn/next-app-starter
+url: https://github.com/jellydn/next-app-starter
+homepage: https://next-app-starter.productsway.com
+description: Another awesome starter for your app base on nextjs + tailwind + react-query + zod + react-hook-form + next-auth +  jotai
+kind: template
+platforms:
+  - web
+categories:
+  - auth
+  - forms
+stack:
+  - nextjs
+  - react
+  - prisma
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 282
+  forks: 35
+  openIssues: 1
+  pushedAt: 2026-11-12T00:37:13Z
+  createdAt: 2021-04-21T10:17:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 6b057543078e62ce73b1adb7f12dc8802e21905e
+  isTemplate: true
+  topics:
+    - nextjs-starter
+    - react
+    - storybook
+    - jotai
+    - react-query
+    - tailwindcss
+    - prisma
+    - react-hook-form
+    - hacktoberfest
+    - biomejs
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:10.155Z

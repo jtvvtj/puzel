@@ -1,0 +1,73 @@
+id: gaozhangmin__boxplayer
+name: boxplayer
+owner: gaozhangmin
+repo: gaozhangmin/boxplayer
+url: https://github.com/gaozhangmin/boxplayer
+homepage: https://www.boxplayer.cc
+description: BoxPlayer - 聚合网盘管理+影视聚合 支持 Windows Linux iOS macOS tvOS Android
+kind: app
+platforms:
+  - web
+  - android
+  - desktop
+categories: []
+stack:
+  - vue
+  - electron
+  - supabase
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 7668
+  forks: 466
+  openIssues: 1
+  pushedAt: 2026-11-13T06:40:06Z
+  createdAt: 2023-02-23T07:13:23Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - C
+    - C++
+    - CSS
+  latestRelease:
+    tag: v5.0.43
+    publishedAt: 2026-11-12T01:55:22Z
+  defaultBranch: main
+  headSha: 74c257584fad841e455f7ab2f16f177a96007ac7
+  isTemplate: false
+  topics:
+    - electron-app
+    - linux
+    - macos
+    - typescript
+    - vue3
+    - windows
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 18.2
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:10.975Z

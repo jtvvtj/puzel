@@ -1,0 +1,83 @@
+id: mescon__muximux
+name: Muximux
+owner: mescon
+repo: mescon/Muximux
+url: https://github.com/mescon/Muximux
+homepage: null
+description: A self-hosted homelab dashboard with an optional built-in reverse proxy that makes stubborn apps work in iframes
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - health
+stack:
+  - svelte
+  - go
+  - typescript
+  - docker
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1235
+  forks: 88
+  openIssues: 2
+  pushedAt: 2026-11-13T23:15:42Z
+  createdAt: 2016-01-07T07:36:09Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Svelte
+    - CSS
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v3.7.3
+    publishedAt: 2026-11-13T13:36:53Z
+  defaultBranch: main
+  headSha: 625dafd870cb2881839b6435aa4e501f6f8a8f0b
+  isTemplate: false
+  topics:
+    - htpc
+    - sonarr
+    - iframe
+    - radarr
+    - plex
+    - dashboard
+    - docker
+    - golang
+    - grafana
+    - health-monitoring
+    - homelab
+    - reverse-proxy
+    - self-hosted
+    - svelte
+    - caddy
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.1
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 11.6
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:48.667Z

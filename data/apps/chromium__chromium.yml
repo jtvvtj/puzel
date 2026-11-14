@@ -1,0 +1,54 @@
+id: chromium__chromium
+name: chromium
+owner: chromium
+repo: chromium/chromium
+url: https://github.com/chromium/chromium
+homepage: https://chromium.googlesource.com/chromium/src/
+description: The official GitHub mirror of the Chromium source
+kind: app
+platforms:
+  - web
+categories: []
+stack: []
+license: BSD-3-Clause
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 25335
+  forks: 9438
+  openIssues: 0
+  pushedAt: 2026-11-14T00:17:12Z
+  createdAt: 2018-02-05T20:55:32Z
+  primaryLanguage: null
+  languages: []
+  latestRelease: null
+  defaultBranch: main
+  headSha: fab3a7a197e67f8603b254ce4498da687421e3b5
+  isTemplate: false
+  topics:
+    - browser
+    - chromium
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 22.5
+  recency: 20
+  scorecard: 5.4
+  ci: 0
+  license: 10
+  forks: 5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:20.559Z

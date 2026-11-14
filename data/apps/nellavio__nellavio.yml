@@ -1,0 +1,87 @@
+id: nellavio__nellavio
+name: nellavio
+owner: nellavio
+repo: nellavio/nellavio
+url: https://github.com/nellavio/nellavio
+homepage: https://demo.nellavio.com
+description: 🚀 Next.js dashboard starter with auth, i18n, RBAC, 18 pages and 90+ UI components
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - dashboard
+  - auth
+  - mobile-ui
+stack:
+  - nextjs
+  - react
+  - graphql
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 515
+  forks: 62
+  openIssues: 0
+  pushedAt: 2026-08-28T11:09:15Z
+  createdAt: 2023-08-23T19:30:33Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - MDX
+  latestRelease:
+    tag: 2.0.1
+    publishedAt: 2026-04-12T02:54:09Z
+  defaultBranch: main
+  headSha: ac5ea4505206baff718ab5df5a92c6fca004732e
+  isTemplate: true
+  topics:
+    - admin-dashboard
+    - dashboard
+    - nextjs
+    - nextjs-template
+    - react
+    - reactjs
+    - starter
+    - starter-template
+    - tailwindcss
+    - typescript
+    - boilerplate
+    - shadcn-ui
+    - admin-template
+    - better-auth
+    - nextjs-dashboard
+    - nextjs-starter
+    - nextjs-templates
+    - rbac
+    - dashboard-template
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.4
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:42.470Z

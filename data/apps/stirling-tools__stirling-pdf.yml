@@ -1,0 +1,79 @@
+id: stirling-tools__stirling-pdf
+name: Stirling-PDF
+owner: Stirling-Tools
+repo: Stirling-Tools/Stirling-PDF
+url: https://github.com/Stirling-Tools/Stirling-PDF
+homepage: https://stirling.com
+description: "#1 PDF Application on GitHub that lets you edit PDFs on any device anywhere"
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories: []
+stack:
+  - kotlin-android
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 96520
+  forks: 9347
+  openIssues: 306
+  pushedAt: 2026-11-13T17:06:02Z
+  createdAt: 2023-01-27T18:22:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Java
+    - Python
+    - CSS
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v3.3.0
+    publishedAt: 2026-11-05T08:24:34Z
+  defaultBranch: main
+  headSha: ad38e38ce9bb59ee6b16cbc2d727b6a54c0fbda0
+  isTemplate: false
+  topics:
+    - docker
+    - java
+    - pdf
+    - pdf-converter
+    - pdf-manipulation
+    - pdf-merger
+    - pdf-tools
+    - pdf-web-apps
+    - pdf-ocr
+    - pdfmerger
+    - pdf-editor
+    - hacktoberfest
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.1
+  scorecardDate: 2026-11-13T15:20:19Z
+  scorecardVulns: 0
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 10.6
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.713Z

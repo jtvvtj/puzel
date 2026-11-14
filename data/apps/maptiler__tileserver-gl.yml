@@ -1,0 +1,74 @@
+id: maptiler__tileserver-gl
+name: tileserver-gl
+owner: maptiler
+repo: maptiler/tileserver-gl
+url: https://github.com/maptiler/tileserver-gl
+homepage: https://tileserver.readthedocs.io/en/latest/
+description: Vector and raster maps with GL styles. Server side rendering by MapLibre GL Native. Map tile server for MapLibre GL JS, Android, iOS, Leaflet, OpenLayers, GIS via WMTS, etc.
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories: []
+stack:
+  - express
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2922
+  forks: 712
+  openIssues: 229
+  pushedAt: 2026-11-01T03:17:25Z
+  createdAt: 2016-02-29T08:47:38Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Go Template
+    - CSS
+    - Dockerfile
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v5.7.0
+    publishedAt: 2026-10-23T21:14:46Z
+  defaultBranch: master
+  headSha: 19a8df2117a1a10182ead9225f917834916e0835
+  isTemplate: false
+  topics:
+    - tileserver
+    - wmts
+    - raster-map
+    - docker
+    - vector-tiles
+    - tileserver-gl
+    - gl-styles
+    - openmaptiles
+    - mapbox-gl-js
+    - maplibre-gl-js
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 9.8
+  ci: 0
+  license: 3
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:35.697Z

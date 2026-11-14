@@ -1,0 +1,88 @@
+id: postmill-ai__postmill-app
+name: postmill-app
+owner: postmill-ai
+repo: postmill-ai/postmill-app
+url: https://github.com/postmill-ai/postmill-app
+homepage: https://postmill.ai
+description: Open-source social media management platform with an integrated Creative Suite. Design, publish, schedule, and engage across 45+ channels with AI-powered tools. Self-host or use Postmill Cloud.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - nextjs
+  - nestjs
+  - typescript
+  - docker
+  - react
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 250
+  forks: 31
+  openIssues: 1
+  pushedAt: 2026-11-14T01:00:07Z
+  createdAt: 2026-07-17T12:57:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - Shell
+    - Dockerfile
+    - PLpgSQL
+  latestRelease:
+    tag: v1.5.0
+    publishedAt: 2026-11-12T02:05:15Z
+  defaultBranch: main
+  headSha: 1334f903ced8071c4a87a23e486141720fcac062
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agents
+    - generative-ai
+    - nestjs
+    - nextjs
+    - self-hosted
+    - social-media
+    - social-media-management
+    - social-media-scheduler
+    - social-media-design
+    - content-creation
+    - image-editor
+    - marketing-automation
+    - multi-tenant
+    - open-source
+    - social-media-analysis
+    - social-media-automation
+    - social-media-marketing
+    - typescript
+    - video-editor
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 5.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:02.990Z

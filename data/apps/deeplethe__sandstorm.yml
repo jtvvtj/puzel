@@ -1,0 +1,75 @@
+id: deeplethe__sandstorm
+name: sandstorm
+owner: deeplethe
+repo: deeplethe/sandstorm
+url: https://github.com/deeplethe/sandstorm
+homepage: null
+description: Run thousands of AI agent sandboxes on the cheapest machines.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - ai
+stack:
+  - rust
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 6094
+  forks: 525
+  openIssues: 5
+  pushedAt: 2026-11-01T20:27:58Z
+  createdAt: 2026-05-11T17:42:24Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - TypeScript
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v0.6.0
+    publishedAt: 2026-11-01T20:30:42Z
+  defaultBranch: dev
+  headSha: d27ab7c452126e3b34987b84d3c72cb41fc3fd16
+  isTemplate: false
+  topics:
+    - ai-agents
+    - rust
+    - sandbox
+    - snapshot
+    - agent-infrastructure
+    - checkpoint-restore
+    - code-execution
+    - gvisor
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 17.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:00.900Z

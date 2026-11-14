@@ -1,0 +1,75 @@
+id: standardnotes__app
+name: app
+owner: standardnotes
+repo: standardnotes/app
+url: https://github.com/standardnotes/app
+homepage: https://standardnotes.com
+description: Think fearlessly with end-to-end encrypted notes and files. For issues, visit https://standardnotes.com/forum or https://standardnotes.com/help.
+kind: app
+platforms:
+  - web
+  - desktop
+  - ios
+  - android
+categories:
+  - docs
+stack:
+  - typescript
+license: AGPL-3.0
+sources:
+  - top
+  - awesome-selfhosted
+  - open-source-ios-apps
+metrics:
+  stars: 6717
+  forks: 566
+  openIssues: 0
+  pushedAt: 2026-11-13T22:21:20Z
+  createdAt: 2016-12-05T23:31:33Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - Java
+    - CSS
+    - HTML
+  latestRelease:
+    tag: "@standardnotes/desktop@3.202.11"
+    publishedAt: 2026-10-23T21:24:19Z
+  defaultBranch: main
+  headSha: 2edcebcf424fdbdd85b96bc8537368b6be9f6488
+  isTemplate: false
+  topics:
+    - notes
+    - encrypted
+    - privacy
+    - secure
+    - evernote
+    - snippets
+    - markdown
+    - note-taking
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 17.7
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.917Z

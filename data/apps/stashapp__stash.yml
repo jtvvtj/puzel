@@ -1,0 +1,76 @@
+id: stashapp__stash
+name: stash
+owner: stashapp
+repo: stashapp/stash
+url: https://github.com/stashapp/stash
+homepage: https://stashapp.cc/
+description: "An organizer for your porn, written in Go.  Documentation:  https://docs.stashapp.cc"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - media
+stack:
+  - go
+  - graphql
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 13398
+  forks: 1232
+  openIssues: 689
+  pushedAt: 2026-11-12T16:18:44Z
+  createdAt: 2018-06-04T00:28:38Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - SCSS
+    - Makefile
+    - Dockerfile
+    - Python
+  latestRelease:
+    tag: v0.32.0
+    publishedAt: 2026-11-02T16:51:05Z
+  defaultBranch: develop
+  headSha: 47057616fe9da0cf38cfa8c39ab160e5441eeafc
+  isTemplate: false
+  topics:
+    - go
+    - golang
+    - porn
+    - organizer
+    - organize
+    - media
+    - video
+    - graphql
+    - json
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 20.2
+  recency: 20
+  scorecard: 6.6
+  ci: 10
+  license: 8
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.713Z

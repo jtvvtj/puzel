@@ -1,0 +1,63 @@
+id: jgraph__drawio-desktop
+name: drawio-desktop
+owner: jgraph
+repo: jgraph/drawio-desktop
+url: https://github.com/jgraph/drawio-desktop
+homepage: https://www.diagrams.net
+description: Official electron build of draw.io
+kind: app
+platforms:
+  - desktop
+categories:
+  - design
+stack:
+  - electron
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 63984
+  forks: 5817
+  openIssues: 5
+  pushedAt: 2026-11-05T07:55:32Z
+  createdAt: 2017-05-25T20:58:42Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v32.6.10
+    publishedAt: 2026-11-04T20:40:55Z
+  defaultBranch: dev
+  headSha: 0623fb3c1523639b06600d5c33e3a127bf82aa1c
+  isTemplate: false
+  topics:
+    - javascript-applications
+    - electron-app
+    - graphics
+    - diagram-editor
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 6.9
+  ci: 0
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:07.802Z

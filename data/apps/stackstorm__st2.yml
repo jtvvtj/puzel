@@ -1,0 +1,73 @@
+id: stackstorm__st2
+name: st2
+owner: StackStorm
+repo: StackStorm/st2
+url: https://github.com/StackStorm/st2
+homepage: https://stackstorm.com/
+description: StackStorm (aka "IFTTT for Ops") is event-driven automation for auto-remediation, incident responses, troubleshooting, deployments, and more for DevOps and SREs. Includes rules engine, workflow, 160 integration packs with 6000+ actions (see https://exchange.stackstorm.org) and ChatOps. Installer at https://docs.stackstorm.com/install/index.html
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6561
+  forks: 799
+  openIssues: 557
+  pushedAt: 2026-10-29T20:45:04Z
+  createdAt: 2014-04-23T00:51:34Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jinja
+    - Shell
+    - Starlark
+    - Makefile
+    - PowerShell
+  latestRelease:
+    tag: v3.9.0
+    publishedAt: 2026-01-12T05:44:00Z
+  defaultBranch: master
+  headSha: 842644467817749bb477d3ab764a2d8cd1e189f7
+  isTemplate: false
+  topics:
+    - python
+    - stackstorm
+    - devops
+    - deployment
+    - cicd
+    - automation
+    - auto-remediation
+    - st2
+    - workflows
+    - chatops
+    - ifttt
+    - sre
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 17.7
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.712Z

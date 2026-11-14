@@ -1,0 +1,78 @@
+id: gothsec__dark-minimal
+name: dark-minimal
+owner: Gothsec
+repo: Gothsec/dark-minimal
+url: https://github.com/Gothsec/dark-minimal
+homepage: https://darkminimal.vercel.app/
+description: Official Astro theme portfolio template built with React, TypeScript & Tailwind CSS. Handcrafted with Figma.
+kind: template
+platforms:
+  - web
+categories:
+  - landing
+stack:
+  - astro
+  - react
+  - firebase
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 274
+  forks: 156
+  openIssues: 1
+  pushedAt: 2026-11-08T13:33:15Z
+  createdAt: 2024-06-17T17:08:10Z
+  primaryLanguage: Astro
+  languages:
+    - Astro
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: v1.0.11
+    publishedAt: 2026-11-02T22:53:48Z
+  defaultBranch: main
+  headSha: 6dcad43d85d1be78c310e5ce3b5f088349ae0da2
+  isTemplate: true
+  topics:
+    - astro
+    - tailwindcss
+    - typescript
+    - react
+    - portfolio
+    - portfolio-template
+    - template
+    - dark-mode
+    - developer-portfolio
+    - ssg
+    - astro-portfolio
+    - dark-portfolio
+    - astro-template
+    - astrojs
+    - portfolio-website
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 6.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:45:55.569Z

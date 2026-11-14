@@ -1,0 +1,80 @@
+id: mediacms-io__mediacms
+name: mediacms
+owner: mediacms-io
+repo: mediacms-io/mediacms
+url: https://github.com/mediacms-io/mediacms
+homepage: https://mediacms.io
+description: MediaCMS is a modern, fully featured open source video and media CMS
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - media
+stack:
+  - react
+  - django
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 5195
+  forks: 984
+  openIssues: 99
+  pushedAt: 2026-11-13T17:18:04Z
+  createdAt: 2020-12-15T20:46:47Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - TypeScript
+    - SCSS
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v9.4.0
+    publishedAt: 2026-10-26T08:02:53Z
+  defaultBranch: main
+  headSha: e25fb95377297b660bbc7686df5656b03e6238ea
+  isTemplate: false
+  topics:
+    - cms
+    - django
+    - react
+    - video
+    - media
+    - audio
+    - sharing
+    - rest-api
+    - mediacms
+    - open-source
+    - video-sharing
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:41.849Z

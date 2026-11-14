@@ -1,0 +1,78 @@
+id: goktugcy__everyos
+name: everyos
+owner: goktugcy
+repo: goktugcy/everyos
+url: https://github.com/goktugcy/everyos
+homepage: https://everyos.net
+description: A self-hosted web GUI for managing Linux servers, Docker containers, apps, files, services and backups.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - react
+  - postgres
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 171
+  forks: 7
+  openIssues: 1
+  pushedAt: 2026-11-12T21:50:03Z
+  createdAt: 2026-10-10T09:34:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Python
+    - HTML
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.1.54
+    publishedAt: 2026-11-12T21:58:53Z
+  defaultBranch: main
+  headSha: 99120d4aec230f5c0be92acc89128a9c30674da8
+  isTemplate: false
+  topics:
+    - cloud
+    - cloud-os
+    - linux
+    - personal-os
+    - web-based-os
+    - server
+    - server-management
+    - self-hosted
+    - selfhosted
+    - gui
+    - gui-application
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:27.013Z

@@ -1,0 +1,75 @@
+id: wppconnect-team__wppconnect-server
+name: wppconnect-server
+owner: wppconnect-team
+repo: wppconnect-team/wppconnect-server
+url: https://github.com/wppconnect-team/wppconnect-server
+homepage: https://wppconnect.io/swagger/wppconnect-server/
+description: Self-hosted WhatsApp REST API built on WPPConnect. Manage sessions, messages, media, contacts, groups and webhooks, with Docker deployment and the WPPConnect Manager UI.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+stack:
+  - express
+  - mongodb
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1065
+  forks: 786
+  openIssues: 41
+  pushedAt: 2026-11-13T14:51:05Z
+  createdAt: 2021-03-09T18:49:46Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v2.10.81
+    publishedAt: 2026-11-13T03:02:31Z
+  defaultBranch: main
+  headSha: 732df00aeeeabdb54c43c56146f0f4fb345f0e2c
+  isTemplate: false
+  topics:
+    - wppconnect
+    - wppconnect-server
+    - whatsapp
+    - whatsapp-web
+    - whatsapp-bot
+    - whatsapp-api
+    - docker
+    - nodejs
+    - rest-api
+    - self-hosted
+    - typescript
+    - webhooks
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 11.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:58.622Z

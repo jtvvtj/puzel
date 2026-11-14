@@ -1,0 +1,81 @@
+id: joreilly__peopleinspace
+name: PeopleInSpace
+owner: joreilly
+repo: joreilly/PeopleInSpace
+url: https://github.com/joreilly/PeopleInSpace
+homepage: null
+description: Kotlin Multiplatform sample with SwiftUI, Jetpack Compose, Compose for Wear, Compose for Desktop, and Compose for Web clients along with Ktor backend.
+kind: template
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - swiftui
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - open-source-ios-apps
+  - github-search
+metrics:
+  stars: 3440
+  forks: 316
+  openIssues: 2
+  pushedAt: 2026-11-13T21:16:32Z
+  createdAt: 2019-12-22T20:19:16Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Swift
+    - C#
+    - JavaScript
+    - Ruby
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: 2db46a039837989b3a9337a56bab832318c05fa4
+  isTemplate: true
+  topics:
+    - kotlin
+    - kotlin-multiplatform
+    - jetpack-compose
+    - swiftui
+    - android
+    - ios
+    - koin
+    - kotlin-coroutines
+    - kotlin-native
+    - ktor
+    - compose-desktop
+    - swift
+    - compose-web
+    - compose-ios
+    - compose-multiplatform
+    - kmp
+    - wasm
+    - mcp
+    - kmp-sample
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: 4.1
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 15.3
+  recency: 20
+  scorecard: 6.1
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:08.091Z

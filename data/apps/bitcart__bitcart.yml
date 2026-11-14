@@ -1,0 +1,85 @@
+id: bitcart__bitcart
+name: bitcart
+owner: bitcart
+repo: bitcart/bitcart
+url: https://github.com/bitcart/bitcart
+homepage: https://bitcart.ai
+description: Bitcart is a free and open-source self-hosted payment processor for BTC, LTC, BCH, XMR, ETH, TRX, USDT and more
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finance
+stack:
+  - fastapi
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1009
+  forks: 188
+  openIssues: 63
+  pushedAt: 2026-11-13T22:09:21Z
+  createdAt: 2019-03-03T20:54:15Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Rust
+    - Just
+    - Shell
+    - Jinja
+    - Mako
+  latestRelease:
+    tag: 0.11.1.0
+    publishedAt: 2026-11-07T23:05:43Z
+  defaultBranch: master
+  headSha: e28745b4c841804a8e87ccfb99cc128c0a267dc3
+  isTemplate: false
+  topics:
+    - python
+    - docker
+    - docker-compose
+    - bitcoin
+    - electrum
+    - merchant
+    - litecoin
+    - fastapi
+    - starlette
+    - hacktoberfest
+    - payment-gateway
+    - ethereum
+    - binance-smart-chain
+    - gateway
+    - payments
+    - bitcoin-payment-gateway
+    - ethereum-payment-gateway
+    - selfhosted
+    - monero
+    - bitcart
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 10.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:51.251Z

@@ -1,0 +1,73 @@
+id: fccview__cronmaster
+name: cronmaster
+owner: fccview
+repo: fccview/cronmaster
+url: https://github.com/fccview/cronmaster
+homepage: null
+description: Cronjob management UI with human readable syntax, live logging and log history for your cronjobs.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - analytics
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1402
+  forks: 37
+  openIssues: 8
+  pushedAt: 2026-10-25T13:32:31Z
+  createdAt: 2025-08-18T14:29:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: 2.4.1
+    publishedAt: 2026-10-25T13:32:31Z
+  defaultBranch: main
+  headSha: 2a323087ae124ff1e0e605eae6bb1b356a123eb7
+  isTemplate: false
+  topics:
+    - cronjob
+    - cronjob-scheduler
+    - cronjobs
+    - task-runner
+    - task-scheduler
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 12.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:29.807Z

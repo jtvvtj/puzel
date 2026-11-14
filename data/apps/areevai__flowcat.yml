@@ -1,0 +1,74 @@
+id: areevai__flowcat
+name: flowcat
+owner: AreevAI
+repo: AreevAI/flowcat
+url: https://github.com/AreevAI/flowcat
+homepage: https://areevai.github.io/flowcat/
+description: "Self-hosted native-Rust runtime for real-time voice agents. Own the stack: one binary in your own VPC or air-gapped, no hosted control plane. pipecat-compatible pipeline, in-process SIP/RTP, single-process call density. Apache-2.0."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - rust
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 128
+  forks: 15
+  openIssues: 1
+  pushedAt: 2026-11-02T21:27:54Z
+  createdAt: 2026-06-15T05:30:20Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - HTML
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.1.1
+    publishedAt: 2026-10-04T16:08:11Z
+  defaultBranch: main
+  headSha: 9eb2999c3325859d0b9afd233b97f22774e577df
+  isTemplate: false
+  topics:
+    - on-premise
+    - pipecat
+    - realtime
+    - rust
+    - self-hosted
+    - sip
+    - speech-to-speech
+    - telephony
+    - voice-agents
+    - voice-ai
+    - webrtc
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:14.253Z

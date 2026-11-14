@@ -1,0 +1,69 @@
+id: movim__movim
+name: movim
+owner: movim
+repo: movim/movim
+url: https://github.com/movim/movim
+homepage: https://movim.eu
+description: Movim - Decentralized social platform
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - social
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2077
+  forks: 287
+  openIssues: 40
+  pushedAt: 2026-11-12T08:16:59Z
+  createdAt: 2015-06-24T12:39:27Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Smarty
+    - JavaScript
+    - CSS
+    - Go Template
+    - Shell
+  latestRelease:
+    tag: v0.35.5
+    publishedAt: 2026-11-04T19:07:53Z
+  defaultBranch: master
+  headSha: 16079116d925c0b3b40ad637fcfb9ddfd924b2c1
+  isTemplate: false
+  topics:
+    - movim
+    - php
+    - xmpp
+    - social-network
+    - instant-messaging
+    - chat
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:03.180Z

@@ -1,0 +1,76 @@
+id: chibisafe__chibisafe
+name: chibisafe
+owner: chibisafe
+repo: chibisafe/chibisafe
+url: https://github.com/chibisafe/chibisafe
+homepage: https://chibisafe.app
+description: Blazing fast file vault written in TypeScript! 🚀
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2811
+  forks: 299
+  openIssues: 39
+  pushedAt: 2026-11-12T04:53:45Z
+  createdAt: 2017-01-13T07:28:41Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - MDX
+    - Dockerfile
+  latestRelease:
+    tag: v6.7.0
+    publishedAt: 2026-10-22T09:31:36Z
+  defaultBranch: master
+  headSha: ce46719e8fc8518bce87852527676abb2746d8b2
+  isTemplate: false
+  topics:
+    - pomf
+    - file-upload
+    - files
+    - upload
+    - node
+    - js
+    - file
+    - uploader
+    - chibisafe
+    - screenshots
+    - video
+    - file-uploader
+    - fileuploader
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 14.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:14.709Z

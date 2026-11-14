@@ -1,0 +1,60 @@
+id: warpdotdev__themes
+name: themes
+owner: warpdotdev
+repo: warpdotdev/themes
+url: https://github.com/warpdotdev/themes
+homepage: https://docs.warp.dev/features/themes
+description: Custom themes repository for Warp, a blazingly fast modern terminal built in Rust.
+kind: template
+platforms:
+  - cli
+categories: []
+stack: []
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1039
+  forks: 255
+  openIssues: 8
+  pushedAt: 2026-08-28T15:23:29Z
+  createdAt: 2021-09-23T01:19:51Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: 4154072de03bea5dd070afa947ba6a6f2310ed5d
+  isTemplate: true
+  topics:
+    - theme
+    - open-source
+    - python
+    - yaml
+    - rust
+    - terminal
+    - cli
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 11
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:03.216Z

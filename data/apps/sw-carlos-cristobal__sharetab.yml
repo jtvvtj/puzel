@@ -1,0 +1,92 @@
+id: sw-carlos-cristobal__sharetab
+name: sharetab
+owner: sw-carlos-cristobal
+repo: sw-carlos-cristobal/sharetab
+url: https://github.com/sw-carlos-cristobal/sharetab
+homepage: null
+description: Self-hosted, open-source Splitwise alternative with AI receipt scanning. One Docker container, no external database.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - finance
+stack:
+  - nextjs
+  - react
+  - trpc
+  - prisma
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 65
+  forks: 11
+  openIssues: 136
+  pushedAt: 2026-11-13T16:11:51Z
+  createdAt: 2026-03-29T19:40:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - PLpgSQL
+    - Dockerfile
+  latestRelease:
+    tag: build/2026.11.11.3
+    publishedAt: 2026-11-11T23:03:20Z
+  defaultBranch: main
+  headSha: 78306965af5b99d29387b173a69c91630f34c821
+  isTemplate: false
+  topics:
+    - docker
+    - expense-tracker
+    - nextjs
+    - receipt-scanner
+    - self-hosted
+    - splitwise-alternative
+    - unraid
+    - bill-splitting
+    - debt-simplification
+    - expense-splitting
+    - group-expenses
+    - open-source
+    - postgresql
+    - prisma
+    - pwa
+    - roommate-expenses
+    - tailwindcss
+    - trpc
+    - typescript
+    - ai-receipt-scanning
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 0.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:06.255Z

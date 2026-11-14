@@ -1,0 +1,82 @@
+id: gravitl__netmaker
+name: netmaker
+owner: gravitl
+repo: gravitl/netmaker
+url: https://github.com/gravitl/netmaker
+homepage: https://netmaker.io
+description: Netmaker makes networks with WireGuard. Netmaker automates fast, secure, and distributed virtual networks.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+  - kubernetes
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 11871
+  forks: 667
+  openIssues: 209
+  pushedAt: 2026-11-13T23:42:51Z
+  createdAt: 2021-03-25T15:33:08Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v1.7.0
+    publishedAt: 2026-08-31T14:48:24Z
+  defaultBranch: develop
+  headSha: 5b68aa9e233e9537e23b9de88bea441a3ca5c519
+  isTemplate: false
+  topics:
+    - wireguard
+    - vpn
+    - mesh
+    - zero-trust
+    - devsecops
+    - k8s
+    - kubernetes
+    - wireguard-ui
+    - cloud
+    - security
+    - wg-quick
+    - wireguard-vpn
+    - vpn-server
+    - virtual-networking
+    - self-hosted
+    - mesh-network
+    - overlay-network
+    - ipv6-support
+    - secure-remote-access
+    - site-to-site
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 19.8
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 3
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:42.923Z

@@ -1,0 +1,74 @@
+id: hedgedoc__hedgedoc
+name: hedgedoc
+owner: hedgedoc
+repo: hedgedoc/hedgedoc
+url: https://github.com/hedgedoc/hedgedoc
+homepage: https://hedgedoc.org
+description: HedgeDoc - Ideas grow better together
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - design
+stack:
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 7512
+  forks: 621
+  openIssues: 247
+  pushedAt: 2026-11-13T20:32:21Z
+  createdAt: 2019-03-27T12:14:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - JavaScript
+    - Dockerfile
+    - Shell
+    - CSS
+  latestRelease:
+    tag: 1.12.0
+    publishedAt: 2026-08-21T21:46:18Z
+  defaultBranch: develop
+  headSha: c937fd26b5d20ca8b2c5fd26e5b467f0a5c03e08
+  isTemplate: false
+  topics:
+    - codimd
+    - collaboration
+    - markdown
+    - notes
+    - real-time
+    - hacktoberfest
+    - hedgedoc
+    - diagrams
+    - editor
+    - hackmd
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 7.6
+  scorecardDate: 2026-11-12T02:18:24Z
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 11.4
+  ci: 10
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:44.614Z

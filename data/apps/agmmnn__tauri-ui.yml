@@ -1,0 +1,77 @@
+id: agmmnn__tauri-ui
+name: tauri-ui
+owner: agmmnn
+repo: agmmnn/tauri-ui
+url: https://github.com/agmmnn/tauri-ui
+homepage: https://tauriui.vercel.app
+description: "🦀 Tauri + shadcn/ui desktop app scaffolder with desktop-ready defaults and optional batteries. Supports: Vite, Next.js, Astro, TanStack Start."
+kind: boilerplate
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - nextjs
+  - astro
+  - tauri
+  - shadcn
+  - typescript
+  - react
+  - tailwind
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2331
+  forks: 137
+  openIssues: 0
+  pushedAt: 2026-10-31T21:37:58Z
+  createdAt: 2023-01-27T23:44:37Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go Template
+    - JavaScript
+    - MDX
+    - CSS
+  latestRelease:
+    tag: create-tauri-ui@1.2.1
+    publishedAt: 2026-10-31T21:37:58Z
+  defaultBranch: master
+  headSha: 6270d767f75b7aa14729c1c66607c759890bd228
+  isTemplate: false
+  topics:
+    - boilerplate
+    - nextjs
+    - tauri
+    - tauri-app
+    - desktop-app
+    - radix-ui
+    - shadcn-ui
+    - shadcn
+    - scaffold
+    - base-ui
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:29.535Z

@@ -1,0 +1,73 @@
+id: mainsail-crew__mainsail
+name: mainsail
+owner: mainsail-crew
+repo: mainsail-crew/mainsail
+url: https://github.com/mainsail-crew/mainsail
+homepage: https://docs.mainsail.xyz
+description: Mainsail is the popular web interface for managing and controlling 3D printers with Klipper.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - typescript
+  - vite
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2248
+  forks: 619
+  openIssues: 87
+  pushedAt: 2026-10-31T16:08:35Z
+  createdAt: 2020-02-16T11:00:27Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v2.19.0
+    publishedAt: 2026-08-27T19:18:10Z
+  defaultBranch: develop
+  headSha: 5a98d9b77cd8f430ea5ae05464c2b1d8674dfe4d
+  isTemplate: false
+  topics:
+    - klipper
+    - moonraker
+    - interface
+    - responsive
+    - 3d-printing
+    - mainsail
+    - vorondesign
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:59.755Z

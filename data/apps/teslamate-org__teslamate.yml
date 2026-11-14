@@ -1,0 +1,83 @@
+id: teslamate-org__teslamate
+name: teslamate
+owner: teslamate-org
+repo: teslamate-org/teslamate
+url: https://github.com/teslamate-org/teslamate
+homepage: https://docs.teslamate.org
+description: A self-hosted data logger for your Tesla  🚘 [main maintainer=@JakobLichterfeld]
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - iot
+stack:
+  - phoenix
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 9262
+  forks: 1039
+  openIssues: 50
+  pushedAt: 2026-11-14T00:25:35Z
+  createdAt: 2019-03-31T20:27:26Z
+  primaryLanguage: Elixir
+  languages:
+    - Elixir
+    - HTML
+    - Nix
+    - MDX
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v4.4.0
+    publishedAt: 2026-10-23T16:09:24Z
+  defaultBranch: main
+  headSha: e8f031902a422388a52db3d87a5a41bd297d0def
+  isTemplate: false
+  topics:
+    - tesla
+    - tesla-api
+    - elixir-lang
+    - grafana
+    - mqtt
+    - self-hosted
+    - phoenix-liveview
+    - openstreetmap
+    - srtm
+    - home-automation
+    - dashboard
+    - datalogger
+    - docker
+    - raspberry-pi
+    - nix
+    - nix-flake
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:38.837Z

@@ -1,0 +1,83 @@
+id: inikolax__remiqora
+name: remiqora
+owner: inikolax
+repo: inikolax/remiqora
+url: https://github.com/inikolax/remiqora
+homepage: https://remiqora.com/
+description: "Free, open-source local AI music studio: ACE-Step 1.5 and YuE2-3B text-to-music, stem separation, an AI arranger that adds parts to your track, a multitrack DAW, MIDI transcription and LoRA training."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - vue
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 223
+  forks: 28
+  openIssues: 1
+  pushedAt: 2026-11-12T17:09:06Z
+  createdAt: 2026-09-17T13:09:15Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - Python
+    - Shell
+    - PowerShell
+  latestRelease: null
+  defaultBranch: master
+  headSha: d209bad6a6df8a4b8a553caca04ea3b50472b42f
+  isTemplate: false
+  topics:
+    - ace-step
+    - ai-music
+    - daw
+    - generative-ai
+    - local-ai
+    - lora
+    - midi
+    - music-generation
+    - music-production
+    - self-hosted
+    - stem-separation
+    - text-to-music
+    - yue2
+    - yue2-3b
+    - apple-silicon
+    - demucs
+    - macos
+    - offline
+    - suno-alternative
+    - ai-arranger
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:08.501Z

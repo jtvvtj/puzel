@@ -1,0 +1,68 @@
+id: jelmer__xandikos
+name: xandikos
+owner: jelmer
+repo: jelmer/xandikos
+url: https://github.com/jelmer/xandikos
+homepage: https://www.xandikos.org/
+description: A CalDAV/CardDAV server backed by Git
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - devtools
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 612
+  forks: 59
+  openIssues: 23
+  pushedAt: 2026-11-13T20:18:49Z
+  createdAt: 2017-02-06T19:22:26Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+    - HTML
+    - Makefile
+  latestRelease:
+    tag: v0.4.10
+    publishedAt: 2026-10-17T12:59:41Z
+  defaultBranch: master
+  headSha: c77258a15cd8463f0c36cdf7987f9bb0c5456604
+  isTemplate: false
+  topics:
+    - caldav
+    - carddav
+    - webdav
+    - python
+    - git
+    - dulwich
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 9.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:29.374Z

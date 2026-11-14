@@ -1,0 +1,56 @@
+id: hashicorp__terraform-provider-scaffolding-framework
+name: terraform-provider-scaffolding-framework
+owner: hashicorp
+repo: hashicorp/terraform-provider-scaffolding-framework
+url: https://github.com/hashicorp/terraform-provider-scaffolding-framework
+homepage: null
+description: Quick start repository for creating a Terraform provider using terraform-plugin-framework
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - go
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 442
+  forks: 207
+  openIssues: 4
+  pushedAt: 2026-10-20T14:43:08Z
+  createdAt: 2021-11-29T17:57:44Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HCL
+    - Makefile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 97f18e9cf02fa8ffee72d6d86df036233d1d4f2d
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 7.9
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:15.298Z

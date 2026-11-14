@@ -1,0 +1,85 @@
+id: arthelokyo__astrowind
+name: astrowind
+owner: arthelokyo
+repo: arthelokyo/astrowind
+url: https://github.com/arthelokyo/astrowind
+homepage: https://astrowind.vercel.app
+description: "⭕️ AstroWind: A free template using Astro v7 and Tailwind CSS v4. Astro starter theme."
+kind: template
+platforms:
+  - web
+categories:
+  - landing
+  - blog-cms
+  - analytics
+stack:
+  - astro
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 6136
+  forks: 1701
+  openIssues: 3
+  pushedAt: 2026-09-12T07:29:57Z
+  createdAt: 2022-06-24T03:13:29Z
+  primaryLanguage: Astro
+  languages:
+    - Astro
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: 14e1a691f80548dcc36370847b1a02c0d0b12821
+  isTemplate: true
+  topics:
+    - astro
+    - javascript
+    - tailwind
+    - tailwindcss
+    - template
+    - theme
+    - astro-template
+    - static-site
+    - static-site-generator
+    - blog
+    - landing-page
+    - tailwind-css-template
+    - astro-themes
+    - jamstack
+    - website-template
+    - ssg
+    - astro-starter
+    - astro-theme
+    - tailwind-template
+    - astro-blog
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 17.4
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:16.037Z

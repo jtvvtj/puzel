@@ -1,0 +1,71 @@
+id: open-xml-templating__docxtemplater
+name: docxtemplater
+owner: open-xml-templating
+repo: open-xml-templating/docxtemplater
+url: https://github.com/open-xml-templating/docxtemplater
+homepage: https://www.docxtemplater.com
+description: "Generate docx, pptx, and xlsx from templates (Word, Powerpoint and Excel documents), from Node.js or the browser. Demo: https://www.docxtemplater.com/demo. #docx #office #generator #templating #report #json #generate #generation #template #create #pptx #docx #xlsx #react #vuejs #angularjs #browser #typescript #image #html #table #chart"
+kind: template
+platforms:
+  - web
+categories:
+  - media
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 3650
+  forks: 386
+  openIssues: 5
+  pushedAt: 2026-10-15T19:02:34Z
+  createdAt: 2013-05-16T09:59:54Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Shell
+    - HTML
+  latestRelease: null
+  defaultBranch: master
+  headSha: e1d61c64cb4a37420e53e57a673f5f36a2e34400
+  isTemplate: false
+  topics:
+    - docx
+    - javascript
+    - template
+    - powerpoint
+    - microsoft
+    - excel
+    - office
+    - pptx
+    - word
+    - xlsx
+    - docx-template
+    - docx-generator
+    - docx-generation
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 15.5
+  recency: 20
+  scorecard: 6.8
+  ci: 10
+  license: 3
+  forks: 3.1
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:16.037Z

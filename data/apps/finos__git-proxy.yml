@@ -1,0 +1,73 @@
+id: finos__git-proxy
+name: git-proxy
+owner: finos
+repo: finos/git-proxy
+url: https://github.com/finos/git-proxy
+homepage: https://git-proxy.finos.org
+description: Deploy custom push protections and policies on top of Git
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+stack:
+  - react
+  - express
+  - postgres
+  - mongodb
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 267
+  forks: 187
+  openIssues: 55
+  pushedAt: 2026-11-13T10:16:36Z
+  createdAt: 2020-04-17T13:38:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v2.3.0
+    publishedAt: 2026-10-17T08:50:17Z
+  defaultBranch: main
+  headSha: 9d02fdeeed618bf92b7ca131099b91edd8d21ef2
+  isTemplate: false
+  topics:
+    - scans
+    - gitops
+    - security
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.9
+  scorecardDate: 2026-11-13T09:12:03Z
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 6.1
+  recency: 20
+  scorecard: 13.4
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:34.456Z

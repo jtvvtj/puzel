@@ -1,0 +1,63 @@
+id: erfnzdeh__telegram-serverless-bot-template
+name: Telegram-Serverless-Bot-Template
+owner: erfnzdeh
+repo: erfnzdeh/Telegram-Serverless-Bot-Template
+url: https://github.com/erfnzdeh/Telegram-Serverless-Bot-Template
+homepage: null
+description: "Educational template for Telegram Serverless: a todo bot demonstrating update handlers, inline keyboards, the built-in SQLite database, and the tgcloud deploy/migrate workflow."
+kind: template
+platforms:
+  - web
+categories:
+  - productivity
+  - education
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 182
+  forks: 1
+  openIssues: 0
+  pushedAt: 2026-11-01T19:16:40Z
+  createdAt: 2026-08-08T14:08:55Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: acb0d841b2845bdd6e2344fc85a32a32a784fe8e
+  isTemplate: true
+  topics:
+    - bot
+    - javascript
+    - serverless
+    - sqlite
+    - telegram
+    - telegram-bot
+    - template
+    - tgcloud
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:47:03.279Z

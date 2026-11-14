@@ -1,0 +1,91 @@
+id: connorgallopo__tracearr
+name: Tracearr
+owner: connorgallopo
+repo: connorgallopo/Tracearr
+url: https://github.com/connorgallopo/Tracearr
+homepage: https://tracearr.com
+description: Real-time monitoring for Plex, Jellyfin, and Emby servers. Track streams, analyze playback, and detect account sharing from a single dashboard.
+kind: app
+platforms:
+  - ios
+  - android
+  - server
+categories:
+  - dashboard
+  - analytics
+  - media
+stack:
+  - react-native
+  - react
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2747
+  forks: 121
+  openIssues: 3
+  pushedAt: 2026-11-13T20:38:17Z
+  createdAt: 2025-11-28T01:47:35Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PLpgSQL
+    - Shell
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v3.1.7
+    publishedAt: 2026-11-08T03:45:59Z
+  defaultBranch: main
+  headSha: 4ddc485f5e4e654221ed486093e1cff5cb9bdea2
+  isTemplate: false
+  topics:
+    - docker
+    - emby
+    - emby-api
+    - emby-server
+    - jellyfin
+    - monitoring-server
+    - monitoring-tool
+    - nodejs
+    - plex
+    - plex-media-server
+    - plex-server
+    - react
+    - react-native
+    - redis
+    - tailwindcss
+    - timescaledb
+    - jellystat
+    - self-hosted
+    - tautulli
+    - tracearr
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:17.167Z

@@ -1,0 +1,72 @@
+id: alextselegidis__plainpad
+name: plainpad
+owner: alextselegidis
+repo: alextselegidis/plainpad
+url: https://github.com/alextselegidis/plainpad
+homepage: https://plainpad.org
+description: 📓 Plainpad - Self Hosted Note Taking App
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+stack:
+  - react
+  - laravel
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 453
+  forks: 43
+  openIssues: 10
+  pushedAt: 2026-11-13T12:50:48Z
+  createdAt: 2019-11-04T17:12:25Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - SCSS
+    - Blade
+    - Shell
+    - HTML
+  latestRelease:
+    tag: 1.2.0
+    publishedAt: 2026-10-26T10:32:31Z
+  defaultBranch: main
+  headSha: f3fc7eb9a5666439e0328d626448c018e464e1b5
+  isTemplate: false
+  topics:
+    - self-hosted
+    - php
+    - javascript
+    - react
+    - note-taking
+    - laravel
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:51.978Z

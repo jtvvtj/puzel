@@ -1,0 +1,74 @@
+id: kkkkhazix__agent-autoloop
+name: agent-autoloop
+owner: KKKKhazix
+repo: KKKKhazix/agent-autoloop
+url: https://github.com/KKKKhazix/agent-autoloop
+homepage: null
+description: 让你的命令行 Agent 在后台自己接活、自己跟进到底；平时不烦你，遇到拿不准的事才发卡片找你拍板。
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 5125
+  forks: 935
+  openIssues: 2
+  pushedAt: 2026-11-13T17:41:27Z
+  createdAt: 2026-11-03T08:02:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - PowerShell
+    - JavaScript
+    - Batchfile
+  latestRelease:
+    tag: v1.8.3
+    publishedAt: 2026-11-13T01:03:32Z
+  defaultBranch: main
+  headSha: 55189165943bcdd39b113faceb97b8e1eeacabbd
+  isTemplate: false
+  topics:
+    - ai-agents
+    - automation
+    - claude-code
+    - cli
+    - codex
+    - event-driven
+    - mcp
+    - nodejs
+    - self-hosted
+    - typescript
+    - workflow
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:01.014Z

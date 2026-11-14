@@ -1,0 +1,69 @@
+id: magento__magento2
+name: magento2
+owner: magento
+repo: magento/magento2
+url: https://github.com/magento/magento2
+homepage: http://www.magento.com
+description: "Prior to making any Submission(s), you must sign an Adobe Contributor License Agreement, available here at: https://opensource.adobe.com/cla.html. All Submissions you make to Adobe Inc. and its affiliates, assigns and subsidiaries (collectively “Adobe”) are subject to the terms of the Adobe Contributor License Agreement."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - ai
+stack: []
+license: OSL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 12234
+  forks: 9356
+  openIssues: 1300
+  pushedAt: 2026-11-13T07:40:36Z
+  createdAt: 2011-11-30T15:30:13Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - HTML
+    - Less
+    - CSS
+    - VCL
+  latestRelease:
+    tag: 2.4.10-alpha1
+    publishedAt: 2026-10-13T14:01:47Z
+  defaultBranch: 2.4-develop
+  headSha: 542a11c7b680d1bece1e7d86065ac939e130438c
+  isTemplate: false
+  topics:
+    - magento
+    - magento2
+    - php
+    - ecommerce-platform
+    - ecommerce
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 19.9
+  recency: 20
+  scorecard: 9.3
+  ci: 0
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:59.755Z

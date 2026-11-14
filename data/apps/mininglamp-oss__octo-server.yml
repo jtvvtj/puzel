@@ -1,0 +1,80 @@
+id: mininglamp-oss__octo-server
+name: octo-server
+owner: Mininglamp-OSS
+repo: Mininglamp-OSS/octo-server
+url: https://github.com/Mininglamp-OSS/octo-server
+homepage: https://github.com/Mininglamp-OSS
+description: 🐙 The Go backend powering OCTO — an open workplace built for humans × AI agents. REST & WebSocket APIs, Lobster (AI agent) orchestration, and WuKongIM real-time messaging control plane.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1113
+  forks: 175
+  openIssues: 4
+  pushedAt: 2026-11-12T08:25:35Z
+  createdAt: 2026-05-11T11:28:46Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - Go Template
+    - Shell
+    - JavaScript
+    - Python
+  latestRelease:
+    tag: v1.24.0
+    publishedAt: 2026-10-26T09:21:58Z
+  defaultBranch: main
+  headSha: 0c1f0b81052fd5ae232bdb5f0fe183e66dc4c033
+  isTemplate: false
+  topics:
+    - ai-agents
+    - apache2
+    - chat
+    - collaboration
+    - digital-workplace
+    - go
+    - golang
+    - im
+    - instant-messaging
+    - lobster
+    - openclaw
+    - rest-api
+    - self-hosted
+    - websocket
+    - wukongim
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:54.537Z

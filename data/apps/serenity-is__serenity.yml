@@ -1,0 +1,81 @@
+id: serenity-is__serenity
+name: Serenity
+owner: serenity-is
+repo: serenity-is/Serenity
+url: https://github.com/serenity-is/Serenity
+homepage: https://serenity.is
+description: Business Apps Made Simple with Asp.Net Core MVC / TypeScript
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - dotnet
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2692
+  forks: 803
+  openIssues: 0
+  pushedAt: 2026-11-13T22:42:36Z
+  createdAt: 2014-01-31T09:35:59Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - TypeScript
+    - CSS
+    - HTML
+    - JavaScript
+    - Batchfile
+  latestRelease:
+    tag: 10.6.3
+    publishedAt: 2026-10-27T09:53:26Z
+  defaultBranch: master
+  headSha: 252124966e9a3c49fc45004efd0ed0ebf72cb182
+  isTemplate: false
+  topics:
+    - typescript
+    - admin-dashboard
+    - admin-panel
+    - business-application
+    - code-generation
+    - crud
+    - csharp
+    - datagrid
+    - dotnet
+    - full-stack
+    - mvc
+    - orm
+    - web-framework
+    - serenity-is
+    - aspnet
+    - serenity
+    - serenity-platform
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 14.4
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:35.807Z

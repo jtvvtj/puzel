@@ -1,0 +1,73 @@
+id: ng-matero__ng-matero
+name: ng-matero
+owner: ng-matero
+repo: ng-matero/ng-matero
+url: https://github.com/ng-matero/ng-matero
+homepage: https://ng-matero.github.io/ng-matero/
+description: Angular Material admin template.
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - angular
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1475
+  forks: 384
+  openIssues: 7
+  pushedAt: 2026-11-01T12:55:15Z
+  createdAt: 2019-04-10T05:42:58Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - SCSS
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v22.0.0
+    publishedAt: 2026-10-04T09:17:22Z
+  defaultBranch: main
+  headSha: d351bf5957d8c6dc9eca79d0c9b260c5b8d07822
+  isTemplate: false
+  topics:
+    - angular
+    - angular-material
+    - admin-dashboard
+    - ng-matero
+    - ng-admin
+    - ngx-admin
+    - responsive
+    - schematics
+    - material-extensions
+    - material-design
+    - admin-template
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 3.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 12.2
+  recency: 20
+  scorecard: 5.7
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:24.462Z

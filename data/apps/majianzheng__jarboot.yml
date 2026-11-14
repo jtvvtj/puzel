@@ -1,0 +1,68 @@
+id: majianzheng__jarboot
+name: jarboot
+owner: majianzheng
+repo: majianzheng/jarboot
+url: https://github.com/majianzheng/jarboot
+homepage: https://www.yuque.com/jarboot/
+description: Jarboot is a powerful platform for server process management and diagnosis, which can manage, monitor, and diagnose local and remote programs online. It can also cluster and manage multiple server nodes. In addition, it has functions such as file management and remote terminal.
+kind: template
+platforms:
+  - web
+categories:
+  - analytics
+stack:
+  - vue
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 349
+  forks: 75
+  openIssues: 3
+  pushedAt: 2026-10-27T14:02:15Z
+  createdAt: 2019-12-15T04:35:56Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Vue
+    - TypeScript
+    - Shell
+    - Batchfile
+    - JavaScript
+  latestRelease:
+    tag: 3.3.0
+    publishedAt: 2025-08-20T07:53:01Z
+  defaultBranch: develop
+  headSha: 4a5ef98af0f278c9203acb424483bf87e8f3bd0d
+  isTemplate: false
+  topics:
+    - starter
+    - debugging-tools
+    - monitoring-tool
+    - jar
+    - java
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:44.293Z

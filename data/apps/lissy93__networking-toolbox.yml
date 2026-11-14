@@ -1,0 +1,73 @@
+id: lissy93__networking-toolbox
+name: networking-toolbox
+owner: lissy93
+repo: lissy93/networking-toolbox
+url: https://github.com/lissy93/networking-toolbox
+homepage: https://networkingtoolbox.net
+description: 🛜 100+ offline-first networking tools and utilities
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+stack:
+  - sveltekit
+  - svelte
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2723
+  forks: 233
+  openIssues: 4
+  pushedAt: 2026-10-09T14:53:55Z
+  createdAt: 2025-09-27T09:43:42Z
+  primaryLanguage: Svelte
+  languages:
+    - Svelte
+    - TypeScript
+    - SCSS
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v1.6.0
+    publishedAt: 2025-11-16T01:26:58Z
+  defaultBranch: main
+  headSha: 90d018f4efab6ddbe98bc37aae84f0d255515ebc
+  isTemplate: false
+  topics:
+    - docker
+    - network-analysis
+    - network-security
+    - offline-capable
+    - self-hosted
+    - sysadmin
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 14.5
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:17.167Z

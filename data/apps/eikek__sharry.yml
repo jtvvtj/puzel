@@ -1,0 +1,71 @@
+id: eikek__sharry
+name: sharry
+owner: eikek
+repo: eikek/sharry
+url: https://github.com/eikek/sharry
+homepage: https://eikek.github.io/sharry
+description: Sharry is a self-hosted file sharing web application.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - files
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1357
+  forks: 75
+  openIssues: 46
+  pushedAt: 2026-11-13T06:14:20Z
+  createdAt: 2017-05-08T13:05:14Z
+  primaryLanguage: Elm
+  languages:
+    - Elm
+    - Scala
+    - Nix
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v1.17.0
+    publishedAt: 2026-10-05T07:02:20Z
+  defaultBranch: master
+  headSha: 7919b4f23a0b780ef57a219d2a9194f440f88bfd
+  isTemplate: false
+  topics:
+    - scala
+    - elm
+    - filesharing
+    - webapp
+    - file-sharing
+    - file-upload
+    - web-app
+    - web-application
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 11.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:53.912Z

@@ -1,0 +1,84 @@
+id: leantime__leantime
+name: leantime
+owner: Leantime
+repo: Leantime/leantime
+url: https://github.com/Leantime/leantime
+homepage: https://leantime.io
+description: Leantime is a goals focused project management system for non-project managers. Building with ADHD, Autism, and dyslexia in mind.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack:
+  - tailwind
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 12099
+  forks: 1181
+  openIssues: 255
+  pushedAt: 2026-11-12T20:48:30Z
+  createdAt: 2015-01-23T17:52:06Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - CSS
+    - Blade
+    - JavaScript
+    - HTML
+    - Twig
+  latestRelease:
+    tag: v3.14.0
+    publishedAt: 2026-11-10T23:49:30Z
+  defaultBranch: master
+  headSha: bbba712e69e43971cb103033ac6048bd073d1e63
+  isTemplate: false
+  topics:
+    - project-management
+    - php
+    - sql
+    - kanban
+    - gantt
+    - timesheets
+    - calendar
+    - agile
+    - retrospective
+    - lean
+    - scrum
+    - hacktoberfest
+    - projects
+    - asana
+    - notion
+    - trello
+    - clickup
+    - leantime
+    - jira
+    - strategy
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 19.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:25.465Z

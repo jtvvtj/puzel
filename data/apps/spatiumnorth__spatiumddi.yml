@@ -1,0 +1,86 @@
+id: spatiumnorth__spatiumddi
+name: spatiumddi
+owner: spatiumnorth
+repo: spatiumnorth/spatiumddi
+url: https://github.com/spatiumnorth/spatiumddi
+homepage: https://www.spatiumddi.com
+description: Open-source DDI platform — unified DNS, DHCP, and IP Address Management. Runs its own BIND9 / PowerDNS / Kea service containers, with a FastAPI control plane and React UI.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - fastapi
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 81
+  forks: 17
+  openIssues: 266
+  pushedAt: 2026-11-14T00:27:38Z
+  createdAt: 2026-04-13T01:49:40Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - Dockerfile
+    - Go Template
+    - Makefile
+  latestRelease:
+    tag: 1.0.0-rc.3
+    publishedAt: 2026-11-13T13:36:24Z
+  defaultBranch: main
+  headSha: 7a8c3b5169e88487c35a6d6d7c95ab571bba2545
+  isTemplate: false
+  topics:
+    - bind9
+    - ddi
+    - dhcp
+    - dns
+    - dns-management
+    - docker
+    - fastapi
+    - ip-address-management
+    - ipam
+    - kubernetes
+    - netops
+    - network-automation
+    - react
+    - self-hosted
+    - bgp
+    - kea
+    - powerdns
+    - dhcp-server
+    - dns-server
+    - homelab
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 1.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:08.666Z

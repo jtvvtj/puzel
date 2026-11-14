@@ -1,0 +1,82 @@
+id: albertzhzhou-droid__parkinsum
+name: ParkinSUM
+owner: albertzhzhou-droid
+repo: albertzhzhou-droid/ParkinSUM
+url: https://github.com/albertzhzhou-droid/ParkinSUM
+homepage: https://albertzhzhou-droid.github.io/ParkinSUM/site/
+description: A local-first Flutter research notebook for meals, medication context, and evidence-oriented explanations. Educational prototype with synthetic demos.
+kind: template
+platforms:
+  - ios
+  - android
+categories:
+  - education
+  - health
+stack:
+  - flutter
+  - firebase
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 105
+  forks: 14
+  openIssues: 11
+  pushedAt: 2026-11-13T14:12:33Z
+  createdAt: 2026-05-23T23:05:15Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - JavaScript
+    - Go
+    - Python
+    - Java
+    - C++
+  latestRelease:
+    tag: v0.2.0
+    publishedAt: 2026-09-29T15:30:08Z
+  defaultBranch: main
+  headSha: 38d1eb34e7673aaf4f13543f1bcd0b7d2813b533
+  isTemplate: true
+  topics:
+    - clinical-decision-support
+    - dart
+    - digital-health
+    - flutter
+    - health-education
+    - local-first
+    - mhealth
+    - open-source
+    - parkinsons-disease
+    - parkinsons
+    - neurodegenerative-diseases
+    - medical
+    - firebase
+    - diet-tracking
+    - medication-management
+    - education
+    - nutrition
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:01.923Z

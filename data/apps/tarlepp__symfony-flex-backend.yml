@@ -1,0 +1,67 @@
+id: tarlepp__symfony-flex-backend
+name: symfony-flex-backend
+owner: tarlepp
+repo: tarlepp/symfony-flex-backend
+url: https://github.com/tarlepp/symfony-flex-backend
+homepage: null
+description: Symfony Flex REST API template project
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - symfony
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 286
+  forks: 53
+  openIssues: 1
+  pushedAt: 2026-11-14T00:45:23Z
+  createdAt: 2017-05-04T15:45:06Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Python
+    - Shell
+    - Makefile
+    - Dockerfile
+    - Smarty
+  latestRelease: null
+  defaultBranch: master
+  headSha: 6b8b9183eef89f20920b069965af7de8d2a812f1
+  isTemplate: true
+  topics:
+    - symfony
+    - flex
+    - rest
+    - api
+    - rest-api
+    - symfony-flex
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 7.7
+  scorecardDate: 2026-11-13T17:17:24Z
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 6.3
+  recency: 20
+  scorecard: 11.6
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:04.063Z

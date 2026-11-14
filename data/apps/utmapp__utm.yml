@@ -1,0 +1,69 @@
+id: utmapp__utm
+name: UTM
+owner: utmapp
+repo: utmapp/UTM
+url: https://github.com/utmapp/UTM
+homepage: https://getutm.app
+description: Virtual machines for iOS and macOS
+kind: app
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: Apache-2.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 36868
+  forks: 1915
+  openIssues: 1105
+  pushedAt: 2026-11-13T15:25:06Z
+  createdAt: 2019-04-12T16:09:24Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Objective-C
+    - Shell
+    - Python
+    - C
+  latestRelease:
+    tag: v5.0.8
+    publishedAt: 2026-10-17T02:44:56Z
+  defaultBranch: main
+  headSha: 87f5bfe16697232729960f8ea22319eb8cde4ac8
+  isTemplate: false
+  topics:
+    - utm
+    - qemu
+    - jailbreak
+    - virtual-machines
+    - apple
+    - vm
+    - ios
+    - emulation
+    - macos
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 23.9
+  recency: 20
+  scorecard: 5.9
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:50.248Z

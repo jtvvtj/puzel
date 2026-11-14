@@ -1,0 +1,67 @@
+id: alinto__sogo
+name: sogo
+owner: Alinto
+repo: Alinto/sogo
+url: https://github.com/Alinto/sogo
+homepage: http://sogo.nu/
+description: SOGo is a very fast and scalable modern collaboration suite (groupware). It offers calendaring, address book management, and a full-featured Webmail client along with resource sharing and permission handling. It also makes use of documented standards (IMAP, CalDAV, CardDAV, etc.) and thereby provides native connectivity (without plugins) to many clients such as Microsoft Outlook, Apple iCal, the iPhone, Mozilla Lightning, and a plethora of mobile devices.
+kind: app
+platforms:
+  - web
+  - ios
+  - server
+categories:
+  - productivity
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2186
+  forks: 334
+  openIssues: 0
+  pushedAt: 2026-11-13T15:54:28Z
+  createdAt: 2012-09-18T12:19:38Z
+  primaryLanguage: Objective-C
+  languages:
+    - Objective-C
+    - JavaScript
+    - SCSS
+    - C
+    - Shell
+    - HTML
+  latestRelease:
+    tag: SOGo-5.12.13
+    publishedAt: 2026-11-04T09:24:58Z
+  defaultBranch: master
+  headSha: 82e49b5eab1af213317038309ff9c9bc97faacd9
+  isTemplate: false
+  topics:
+    - sogo
+    - objective-c
+    - groupware
+    - angularjs-material
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 13.7
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:28.842Z

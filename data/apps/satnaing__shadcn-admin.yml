@@ -1,0 +1,71 @@
+id: satnaing__shadcn-admin
+name: shadcn-admin
+owner: satnaing
+repo: satnaing/shadcn-admin
+url: https://github.com/satnaing/shadcn-admin
+homepage: https://shadcn-admin.netlify.app/
+description: Admin Dashboard UI built with Shadcn and Vite.
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - top
+  - curated
+  - github-search
+metrics:
+  stars: 16700
+  forks: 2508
+  openIssues: 13
+  pushedAt: 2026-09-10T22:30:37Z
+  createdAt: 2024-01-26T02:46:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: v2.2.1
+    publishedAt: 2025-11-06T13:48:46Z
+  defaultBranch: main
+  headSha: e16c87f213a5ba5e45964e9b67c792105ec74d26
+  isTemplate: true
+  topics:
+    - admin-dashboard
+    - admin-panel
+    - dashboard
+    - shadcn-ui
+    - shadcn-admin
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 21
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:52.227Z

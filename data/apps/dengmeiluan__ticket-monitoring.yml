@@ -1,0 +1,71 @@
+id: dengmeiluan__ticket-monitoring
+name: ticket-monitoring
+owner: dengmeiluan
+repo: dengmeiluan/ticket-monitoring
+url: https://github.com/dengmeiluan/ticket-monitoring
+homepage: https://dengmeiluan.github.io/ticket-monitoring/site/
+description: ✈️ 自托管的多渠道机票价格监控：航班明细采集 → 钉钉图文推送 → 达标四层强提醒。国内航线与国际航线（五洲目的地）同一套采集-判定-推送链路；数据留在本机，配置全在网页，开源免费。
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 519
+  forks: 63
+  openIssues: 0
+  pushedAt: 2026-11-13T16:35:27Z
+  createdAt: 2026-09-15T08:41:43Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C++
+    - PowerShell
+    - Shell
+    - Dockerfile
+    - C
+  latestRelease:
+    tag: v1.0
+    publishedAt: 2026-10-23T05:15:34Z
+  defaultBranch: main
+  headSha: 6015e1ccae14600bd28d23f90cde4e4c26fa742b
+  isTemplate: false
+  topics:
+    - crawler
+    - dingtalk
+    - flight
+    - playwright
+    - price-monitoring
+    - python
+    - self-hosted
+    - ticket
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 8.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:45.206Z

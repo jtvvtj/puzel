@@ -1,0 +1,68 @@
+id: wireapp__wire-desktop
+name: wire-desktop
+owner: wireapp
+repo: wireapp/wire-desktop
+url: https://github.com/wireapp/wire-desktop
+homepage: https://wire.com/download/
+description: ":computer: Wire for desktop"
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - typescript
+license: GPL-3.0
+sources:
+  - awesome-electron
+metrics:
+  stars: 1134
+  forks: 237
+  openIssues: 112
+  pushedAt: 2026-11-12T23:09:02Z
+  createdAt: 2016-07-26T13:55:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Groovy
+    - CSS
+    - JavaScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: windows/3.46.5382
+    publishedAt: 2026-11-02T09:51:06Z
+  defaultBranch: dev
+  headSha: 4b3f44d024c706ce20a5ba750796781bebbf2405
+  isTemplate: false
+  topics:
+    - wire
+    - desktop
+    - electron
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 11.3
+  recency: 20
+  scorecard: 9.3
+  ci: 10
+  license: 8
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:19.999Z

@@ -1,0 +1,81 @@
+id: nighttrax__ts-monorepo
+name: ts-monorepo
+owner: NiGhTTraX
+repo: NiGhTTraX/ts-monorepo
+url: https://github.com/NiGhTTraX/ts-monorepo
+homepage: null
+description: Template for setting up a TypeScript monorepo
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - nestjs
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1631
+  forks: 178
+  openIssues: 1
+  pushedAt: 2026-11-13T22:41:25Z
+  createdAt: 2019-05-25T16:26:55Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease: null
+  defaultBranch: master
+  headSha: 985f0788c40de4f11bd01cd7778301a55da5ccb8
+  isTemplate: true
+  topics:
+    - typescript
+    - monorepo
+    - lerna
+    - create-react-app
+    - nextjs
+    - tsconfig-paths
+    - rollup
+    - ts-node
+    - webpack
+    - jest
+    - intellij
+    - webstorm
+    - vscode
+    - nestjs
+    - react
+    - storybook
+    - vite
+    - pnpm
+    - starter
+    - workspaces
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 12.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:43.705Z

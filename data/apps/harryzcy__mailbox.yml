@@ -1,0 +1,74 @@
+id: harryzcy__mailbox
+name: mailbox
+owner: harryzcy
+repo: harryzcy/mailbox
+url: https://github.com/harryzcy/mailbox
+homepage: null
+description: Versatile email infrastructure on AWS serverless
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack:
+  - go
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 253
+  forks: 18
+  openIssues: 7
+  pushedAt: 2026-11-13T21:39:49Z
+  createdAt: 2021-01-01T15:41:41Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HCL
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: v2.3.1
+    publishedAt: 2026-11-02T07:34:56Z
+  defaultBranch: main
+  headSha: 85d400d32cd58e90b49e0496d7821d7ddc851eb0
+  isTemplate: false
+  topics:
+    - mailbox
+    - aws
+    - aws-s3
+    - aws-dynamodb
+    - aws-lambda
+    - serverless
+    - aws-ses
+    - go
+    - aws-sqs
+    - api
+    - aws-apigateway
+    - mailbox-service
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 7.1
+  scorecardDate: 2026-11-13T21:40:22Z
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 5.9
+  recency: 20
+  scorecard: 10.6
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:51.601Z

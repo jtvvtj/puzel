@@ -1,0 +1,86 @@
+id: bailinghub__bailinghub
+name: bailinghub
+owner: bailinghub
+repo: bailinghub/bailinghub
+url: https://github.com/bailinghub/bailinghub
+homepage: https://www.bailinghub.com
+description: 让 Agent 通过对话直接操作你的商城、SaaS、CRM 或 ERP 后台，同时保留原有权限、审批与审计。Self-hosted hub for agents operating existing business systems safely.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - dashboard
+  - ecommerce
+  - ai
+  - crm-erp
+stack:
+  - vue
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 130
+  forks: 6
+  openIssues: 1
+  pushedAt: 2026-11-11T01:10:16Z
+  createdAt: 2026-07-09T09:08:51Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - PHP
+    - Python
+    - Java
+  latestRelease:
+    tag: v0.10.1
+    publishedAt: 2026-11-05T07:14:39Z
+  defaultBranch: main
+  headSha: 1144b6ddc96d44ea86b79c5d4603fab3ffe950a3
+  isTemplate: false
+  topics:
+    - a2b
+    - agent-capability-contract
+    - agent-tools
+    - ai-agent
+    - audit-trail
+    - human-in-the-loop
+    - openapi
+    - self-hosted
+    - tool-governance
+    - ai-assistant
+    - backoffice
+    - business-automation
+    - crm
+    - ecommerce
+    - erp
+    - mcp
+    - saas
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:14.334Z

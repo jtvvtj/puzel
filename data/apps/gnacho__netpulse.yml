@@ -1,0 +1,83 @@
+id: gnacho__netpulse
+name: netpulse
+owner: gnacho
+repo: gnacho/netpulse
+url: https://github.com/gnacho/netpulse
+homepage: https://netpulse.cloudless.club/
+description: "PWA dashboard for monitoring OpenWrt/GL.iNet home networks: fleet status, per-router health, devices, WireGuard peers, AdGuard Home stats and alerts in real time (SSE). Go backend + React 19 frontend, SQLite, multi-user, i18n ES/EN."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - health
+stack:
+  - react
+  - go
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 200
+  forks: 15
+  openIssues: 9
+  pushedAt: 2026-11-13T19:00:41Z
+  createdAt: 2026-07-31T14:05:48Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - HTML
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v2.52.0
+    publishedAt: 2026-11-11T12:01:26Z
+  defaultBranch: main
+  headSha: 50ddb09a98bbdf616616aca44fb0c07ecbba485f
+  isTemplate: false
+  topics:
+    - adguard-home
+    - dashboard
+    - glinet
+    - go
+    - golang
+    - network-monitoring
+    - openwrt
+    - pwa
+    - react
+    - selfhosted
+    - sqlite
+    - tailwindcss
+    - vite
+    - wireguard
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:08.346Z

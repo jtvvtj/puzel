@@ -1,0 +1,77 @@
+id: emanuelef__daily-stars-explorer
+name: daily-stars-explorer
+owner: emanuelef
+repo: emanuelef/daily-stars-explorer
+url: https://github.com/emanuelef/daily-stars-explorer
+homepage: https://emanuelef.github.io/daily-stars-explorer/
+description: Gain deeper insights into your favourite open-source GitHub repositories. Explore star trends showing daily stats.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 412
+  forks: 16
+  openIssues: 2
+  pushedAt: 2026-11-13T15:03:55Z
+  createdAt: 2023-09-22T16:01:55Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Go
+    - TypeScript
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v0.1.0
+    publishedAt: 2026-02-08T09:04:59Z
+  defaultBranch: main
+  headSha: a71b0d3af87e4a0d0b59fcf75591ed04b35f715d
+  isTemplate: false
+  topics:
+    - github
+    - stars
+    - stats
+    - stargazers
+    - self-hosted
+    - github-analytics
+    - github-visualization
+    - stars-history
+    - repo-activity
+    - github-stars
+    - github-stars-history
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 7.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:29.808Z

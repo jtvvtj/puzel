@@ -1,0 +1,90 @@
+id: plausible__analytics
+name: analytics
+owner: plausible
+repo: plausible/analytics
+url: https://github.com/plausible/analytics
+homepage: https://plausible.io
+description: Open source, privacy-first web analytics. Lightweight, cookie-free Google Analytics alternative. Self-hosted or cloud.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+stack:
+  - phoenix
+  - postgres
+  - tailwind
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - top
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 29843
+  forks: 1939
+  openIssues: 23
+  pushedAt: 2026-11-13T20:22:54Z
+  createdAt: 2018-12-04T22:33:36Z
+  primaryLanguage: Elixir
+  languages:
+    - Elixir
+    - TypeScript
+    - HTML
+    - JavaScript
+    - PLpgSQL
+    - CSS
+  latestRelease:
+    tag: v3.2.1
+    publishedAt: 2026-05-15T09:15:56Z
+  defaultBranch: master
+  headSha: 8e5982c237c8d17be02170e8063b3dd9b8e76085
+  isTemplate: false
+  topics:
+    - analytics
+    - privacy
+    - elixir
+    - phoenix
+    - postgresql
+    - tailwindcss
+    - clickhouse
+    - plausible-analytics
+    - google-analytics
+    - web-analytics
+    - website-stats
+    - statistics
+    - website-analytics
+    - marketing
+    - analytics-dashboard
+    - open-source-analytics
+    - privacy-friendly
+    - self-hosted
+    - simple-analytics
+    - website-tracking
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 91
+scoreBreakdown:
+  stars: 23.1
+  recency: 20
+  scorecard: 10.1
+  ci: 10
+  license: 8
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.841Z

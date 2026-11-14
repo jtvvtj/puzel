@@ -1,0 +1,87 @@
+id: writingmate__aidictation
+name: aidictation
+owner: writingmate
+repo: writingmate/aidictation
+url: https://github.com/writingmate/aidictation
+homepage: https://aidictation.com
+description: Open-source speech-to-text and dictation app for macOS, Windows, iPhone, iPad, and Android, with offline recognition and optional cleanup.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+categories:
+  - ai
+stack:
+  - swiftui
+  - kotlin-android
+  - dotnet
+  - supabase
+license: MIT
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 136
+  forks: 17
+  openIssues: 5
+  pushedAt: 2026-11-12T02:55:04Z
+  createdAt: 2025-10-20T20:24:00Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Kotlin
+    - Java
+    - C#
+    - Python
+    - HTML
+  latestRelease:
+    tag: v0.0.137
+    publishedAt: 2026-11-12T02:54:46Z
+  defaultBranch: main
+  headSha: 4f84ab01698b0bffba26e2a786aeddf6721eb45f
+  isTemplate: false
+  topics:
+    - ai-dictation
+    - android
+    - csharp
+    - dictation
+    - ios
+    - kotlin
+    - macos
+    - offline-speech-recognition
+    - open-source
+    - speech-recognition
+    - speech-to-text
+    - swift
+    - transcription
+    - voice-to-text
+    - voice-typing
+    - windows
+    - writing-assistant
+    - personal-vocabulary
+    - cross-platform
+    - voice-dictation
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:19.147Z

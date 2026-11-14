@@ -1,0 +1,79 @@
+id: scality__cloudserver
+name: cloudserver
+owner: scality
+repo: scality/cloudserver
+url: https://github.com/scality/cloudserver
+homepage: https://www.zenko.io/cloudserver
+description: Zenko CloudServer, an open-source Node.js implementation of the Amazon S3 protocol on the front-end and backend storage capabilities to multiple clouds, including Azure and Google.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - express
+  - mongodb
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1956
+  forks: 258
+  openIssues: 58
+  pushedAt: 2026-11-13T14:39:48Z
+  createdAt: 2016-06-01T09:58:56Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - Shell
+    - Perl
+    - Java
+    - TypeScript
+  latestRelease:
+    tag: 9.3.13-4
+    publishedAt: 2026-11-12T09:59:56Z
+  defaultBranch: development/9.6
+  headSha: fe1c6d27c08723034372e231100764427334fc67
+  isTemplate: false
+  topics:
+    - aws-s3
+    - docker
+    - multiple-backends
+    - storage
+    - cloud
+    - s3-storage
+    - cloud-storage
+    - cloud-native
+    - object-storage
+    - nodejs
+    - javascript
+    - zenko
+    - artesca
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 7.5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:29.375Z

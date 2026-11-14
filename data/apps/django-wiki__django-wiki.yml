@@ -1,0 +1,66 @@
+id: django-wiki__django-wiki
+name: django-wiki
+owner: django-wiki
+repo: django-wiki/django-wiki
+url: https://github.com/django-wiki/django-wiki
+homepage: https://demo.django-wiki.org
+description: "A wiki system with complex functionality for simple integration and a superb interface. Store your knowledge with style: Use django models."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - blog-cms
+stack:
+  - django
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1942
+  forks: 593
+  openIssues: 48
+  pushedAt: 2026-10-16T11:20:10Z
+  createdAt: 2012-07-17T18:46:09Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - SCSS
+    - HTML
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: releases/0.13
+    publishedAt: 2026-07-31T21:11:02Z
+  defaultBranch: main
+  headSha: a5b10b19beac77270893fa878f0085567395f7a7
+  isTemplate: false
+  topics:
+    - python
+    - django
+    - django-wiki
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 13.2
+  recency: 20
+  scorecard: 6.8
+  ci: 10
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:40.521Z

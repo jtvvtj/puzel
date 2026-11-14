@@ -1,0 +1,77 @@
+id: itskovacs__trip
+name: trip
+owner: itskovacs
+repo: itskovacs/trip
+url: https://github.com/itskovacs/trip
+homepage: https://itskovacs-trip.netlify.app/
+description: 🗺️ Minimalist POI Map Tracker and Trip Planner. Self-hosted.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1959
+  forks: 126
+  openIssues: 4
+  pushedAt: 2026-10-02T12:44:45Z
+  createdAt: 2025-07-17T17:40:45Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - Python
+    - SCSS
+    - Dockerfile
+    - Mako
+  latestRelease:
+    tag: 1.50.1
+    publishedAt: 2026-10-02T12:46:58Z
+  defaultBranch: main
+  headSha: 856b1edfe81a735fce4b544c2e16a6518cebf164
+  isTemplate: false
+  topics:
+    - map
+    - map-visualization
+    - points-of-interest
+    - selfhosted
+    - travel
+    - travel-app
+    - trip
+    - trip-planner
+    - trip-planning
+    - wanderlust
+    - wanderlog
+    - trips
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 13.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:44.619Z

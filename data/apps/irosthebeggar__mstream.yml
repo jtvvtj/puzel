@@ -1,0 +1,71 @@
+id: irosthebeggar__mstream
+name: mStream
+owner: IrosTheBeggar
+repo: IrosTheBeggar/mStream
+url: https://github.com/IrosTheBeggar/mStream
+homepage: http://mstream.io
+description: The easiest music streaming server available
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - express
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2432
+  forks: 215
+  openIssues: 74
+  pushedAt: 2026-11-09T03:13:49Z
+  createdAt: 2015-12-05T22:26:26Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Rust
+    - HTML
+    - CSS
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v6.33.1
+    publishedAt: 2026-11-08T01:39:46Z
+  defaultBranch: master
+  headSha: 2941f45570121090a488c80081466cbe6bcd0aec
+  isTemplate: false
+  topics:
+    - mstream
+    - javascript
+    - music-streaming
+    - music
+    - iroh
+    - rust
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 14.1
+  recency: 20
+  scorecard: 3.9
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:03.180Z

@@ -1,0 +1,74 @@
+id: requarks__wiki
+name: wiki
+owner: requarks
+repo: requarks/wiki
+url: https://github.com/requarks/wiki
+homepage: https://js.wiki
+description: Wiki.js | Next Generation Open Source Wiki
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - docs
+  - devtools
+stack:
+  - vue
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - awesome-vue
+metrics:
+  stars: 29284
+  forks: 3365
+  openIssues: 7
+  pushedAt: 2026-11-13T01:20:03Z
+  createdAt: 2016-08-16T19:35:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - SCSS
+    - Shell
+    - CSS
+  latestRelease:
+    tag: 3.3.1
+    publishedAt: 2026-11-11T10:02:37Z
+  defaultBranch: scarlett
+  headSha: 2d182b18be60e03b48e5e31fbaa49b11e403ddfd
+  isTemplate: false
+  topics:
+    - wiki
+    - nodejs
+    - git
+    - documentation
+    - cross-platform
+    - markdown
+    - open-source
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.9
+  scorecardDate: 2022-08-15
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 23.1
+  recency: 20
+  scorecard: 8.9
+  ci: 10
+  license: 8
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:56.950Z

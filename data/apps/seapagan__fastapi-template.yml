@@ -1,0 +1,83 @@
+id: seapagan__fastapi-template
+name: fastapi-template
+owner: seapagan
+repo: seapagan/fastapi-template
+url: https://github.com/seapagan/fastapi-template
+homepage: https://api-template.seapagan.net
+description: A Configurable template for a FastAPI application, with Authentication, User integration, Caching, Logging, Admin pages and a snappy CLI to control it all!
+kind: template
+platforms:
+  - web
+  - cli
+categories:
+  - dashboard
+  - auth
+stack:
+  - fastapi
+  - postgres
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 253
+  forks: 18
+  openIssues: 3
+  pushedAt: 2026-11-13T21:02:02Z
+  createdAt: 2022-10-12T16:00:02Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Dockerfile
+    - Mako
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.9.0
+    publishedAt: 2026-08-29T12:47:11Z
+  defaultBranch: main
+  headSha: 23fe83f2fe1ed934032737a301583fd47ec7d1e3
+  isTemplate: true
+  topics:
+    - fastapi
+    - python
+    - template
+    - jwt
+    - jwt-authentication
+    - async
+    - async-test
+    - sqlalchemy
+    - sqlalchemy2
+    - alembic
+    - asynchronous
+    - postgresql
+    - api-keys
+    - pytest
+    - sqladmin
+    - caching
+    - rate-limiting
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:46:41.137Z

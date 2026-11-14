@@ -1,0 +1,71 @@
+id: contentful__template-blog-webapp-nextjs
+name: template-blog-webapp-nextjs
+owner: contentful
+repo: contentful/template-blog-webapp-nextjs
+url: https://github.com/contentful/template-blog-webapp-nextjs
+homepage: https://blog.templates.contentful.com/?referrer=github
+description: Next.js blog starter template
+kind: template
+platforms:
+  - web
+categories:
+  - blog-cms
+  - analytics
+stack:
+  - nextjs
+  - react
+  - graphql
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 158
+  forks: 125
+  openIssues: 2
+  pushedAt: 2026-11-13T22:55:29Z
+  createdAt: 2022-12-02T11:00:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: de01e45f3620e53e2b8aa29a4e98e20636c2920d
+  isTemplate: true
+  topics:
+    - contentful
+    - graphql
+    - nextjs
+    - typescript
+    - blog
+    - react
+    - tailwindcss
+    - starter-templates
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 4.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:07:11.029Z

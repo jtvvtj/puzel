@@ -1,0 +1,86 @@
+id: magicapple123__resumeforge
+name: ResumeForge
+owner: magicapple123
+repo: magicapple123/ResumeForge
+url: https://github.com/magicapple123/ResumeForge
+homepage: https://magicapple123.github.io/ResumeForge-official/
+description: "ResumeForge: a professional resume editor with a local AI workbench — fine-grained layout and typography control, a fact ledger that blocks fabrication, multi-format export, plus job tracking, mock interviews, an application desk and job-search analytics. No account, data stays on your machine."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - react
+  - fastapi
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 420
+  forks: 19
+  openIssues: 2
+  pushedAt: 2026-11-12T14:41:44Z
+  createdAt: 2026-08-18T04:54:16Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - JavaScript
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v2.1.0
+    publishedAt: 2026-11-10T09:51:43Z
+  defaultBranch: main
+  headSha: 62edf9206271dc1e633552ab08d708e1d0a2bb82
+  isTemplate: false
+  topics:
+    - ai
+    - anthropic
+    - ats-resume
+    - cv-builder
+    - fastapi
+    - interview-preparation
+    - job-application-tracker
+    - job-search
+    - llm
+    - local-first
+    - openai
+    - privacy
+    - react
+    - resume
+    - resume-builder
+    - resume-generator
+    - self-hosted
+    - sqlite
+    - typescript
+    - resume-editor
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 7.7
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:57.901Z

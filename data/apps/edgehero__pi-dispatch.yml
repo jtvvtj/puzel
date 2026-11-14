@@ -1,0 +1,81 @@
+id: edgehero__pi-dispatch
+name: pi-dispatch
+owner: edgehero
+repo: edgehero/pi-dispatch
+url: https://github.com/edgehero/pi-dispatch
+homepage: null
+description: "Go from sitting next to one AI coding agent to running many in the background. Dark engineering with the pi coding agent: self-hosted, each job in a sealed Docker or Podman container, spending limits checked before anything is spent, and one live page for all of it."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 197
+  forks: 10
+  openIssues: 7
+  pushedAt: 2026-11-14T00:10:57Z
+  createdAt: 2026-07-15T10:39:59Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - Python
+    - TypeScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v5.2.0
+    publishedAt: 2026-11-13T12:46:52Z
+  defaultBranch: main
+  headSha: 8c13108b32f9b748de991854b086aff4cbc5b654
+  isTemplate: false
+  topics:
+    - ai
+    - ai-tools
+    - chatgpt
+    - claude
+    - kimi
+    - pi
+    - pi-extension
+    - pi-package
+    - deepseek
+    - glm
+    - azure-devops
+    - coding-agent
+    - docker
+    - forgejo
+    - gitlab
+    - podman
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:32.043Z

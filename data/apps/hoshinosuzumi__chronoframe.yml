@@ -1,0 +1,75 @@
+id: hoshinosuzumi__chronoframe
+name: chronoframe
+owner: HoshinoSuzumi
+repo: HoshinoSuzumi/chronoframe
+url: https://github.com/HoshinoSuzumi/chronoframe
+homepage: https://docs.chronoframe.art/
+description: Self-hosted personal gallery application with online photo management and albums, supporting Live/Motion Photos, EXIF parsing, geolocation recognition, and an explore map.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - nuxt
+  - vue
+  - drizzle
+  - tailwind
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1985
+  forks: 159
+  openIssues: 25
+  pushedAt: 2026-11-13T18:56:46Z
+  createdAt: 2025-08-21T17:27:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v1.2.0
+    publishedAt: 2026-11-09T06:26:05Z
+  defaultBranch: main
+  headSha: 9f9610ba2336f8cf150524c82a4e01243baba80b
+  isTemplate: false
+  topics:
+    - geocoding
+    - photo-gallery
+    - live-photo
+    - exif-extraction
+    - motion-photo
+    - photo-sharing
+    - webgl-viewer
+    - albums
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:14.709Z

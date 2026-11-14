@@ -1,0 +1,82 @@
+id: ntarasiuk__glass
+name: glass
+owner: Ntarasiuk
+repo: Ntarasiuk/glass
+url: https://github.com/Ntarasiuk/glass
+homepage: https://glassdesk.dev
+description: Low-latency remote desktop for macOS and Linux. Control your computer from an iPad or any browser with ~20 ms delay. Free, open source, no app to install. curl -fsSL glassdesk.dev | sh
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rust
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 214
+  forks: 19
+  openIssues: 3
+  pushedAt: 2026-11-13T23:07:46Z
+  createdAt: 2026-10-21T00:36:37Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - JavaScript
+    - C++
+    - HTML
+    - C
+    - CSS
+  latestRelease:
+    tag: v0.15.0
+    publishedAt: 2026-11-12T19:16:27Z
+  defaultBranch: main
+  headSha: e815d4779590c8271437e948327bdfa1c38a589a
+  isTemplate: false
+  topics:
+    - ipad
+    - macos
+    - remote-desktop
+    - rust
+    - screen-sharing
+    - tailscale
+    - webcodecs
+    - webtransport
+    - browser
+    - h264
+    - hyprland
+    - linux
+    - low-latency
+    - parsec-alternative
+    - quic
+    - remote-control
+    - self-hosted
+    - vnc-alternative
+    - wayland
+    - webrtc
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:19.211Z

@@ -1,0 +1,76 @@
+id: versun__rssbox
+name: RSSBox
+owner: versun
+repo: versun/RSSBox
+url: https://github.com/versun/RSSBox
+homepage: https://rssbox.app
+description: 让RSS管理更智能，让信息获取更高效 | Smarter RSS management, more efficient information access
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - django
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 685
+  forks: 78
+  openIssues: 1
+  pushedAt: 2026-11-13T12:12:21Z
+  createdAt: 2023-08-25T14:02:35Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - XSLT
+    - Dockerfile
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: 2026.11.13
+    publishedAt: 2026-11-13T12:12:23Z
+  defaultBranch: main
+  headSha: 58e64d905ae57a600557678d7fcfabf54bed5bb2
+  isTemplate: false
+  topics:
+    - rss
+    - translator
+    - ai
+    - django
+    - feed
+    - jsonfeed
+    - python
+    - self-hosted
+    - summary
+    - translate
+    - digest
+    - filter
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 9.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:27.260Z

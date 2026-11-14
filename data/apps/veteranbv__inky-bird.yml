@@ -1,0 +1,71 @@
+id: veteranbv__inky-bird
+name: inky-bird
+owner: veteranbv
+repo: veteranbv/inky-bird
+url: https://github.com/veteranbv/inky-bird
+homepage: https://henrysowell.com/birds
+description: Turn bird observations and detections into reviewed, reusable field-journal plates for color e-paper displays
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 204
+  forks: 15
+  openIssues: 2
+  pushedAt: 2026-11-13T01:26:46Z
+  createdAt: 2026-07-09T18:16:30Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Shell
+    - CSS
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v0.9.8
+    publishedAt: 2026-10-22T18:13:45Z
+  defaultBranch: main
+  headSha: 25ae022f1cb659e80c86cb81195d77a720b206ec
+  isTemplate: false
+  topics:
+    - birdbuddy
+    - birding
+    - birdnet
+    - e-paper
+    - ebird
+    - inaturalist
+    - inky-impression
+    - raspberry-pi
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:24.882Z

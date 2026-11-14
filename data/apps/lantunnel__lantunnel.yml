@@ -1,0 +1,76 @@
+id: lantunnel__lantunnel
+name: lantunnel
+owner: lantunnel
+repo: lantunnel/lantunnel
+url: https://github.com/lantunnel/lantunnel
+homepage: https://lantunnel.app
+description: Your private network, wherever you work. Peer-to-peer first, end-to-end encrypted access to your own LANs — no port forwarding, no public URLs. | 无论你在哪里办公，你的私有网络都如影随形。以点对点优先，端到端加密访问你自己的局域网——不用端口转发，也没有公开网址。
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rust
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 188
+  forks: 12
+  openIssues: 1
+  pushedAt: 2026-11-12T03:44:54Z
+  createdAt: 2026-09-03T07:00:29Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - C
+    - Swift
+    - Shell
+    - Kotlin
+    - TypeScript
+  latestRelease:
+    tag: v2.0.12
+    publishedAt: 2026-09-11T05:33:58Z
+  defaultBranch: main
+  headSha: 983e61c27344f59e89d71450f0cea96336f620cf
+  isTemplate: false
+  topics:
+    - homelab
+    - mesh-networking
+    - nat-traversal
+    - p2p
+    - quic
+    - remote-access
+    - rust
+    - self-hosted
+    - socks5
+    - tunnel
+    - vpn
+    - zero-trust
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 4.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:39.656Z

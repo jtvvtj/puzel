@@ -1,0 +1,80 @@
+id: release-it__release-it
+name: release-it
+owner: release-it
+repo: release-it/release-it
+url: https://github.com/release-it/release-it
+homepage: null
+description: 🚀 Automate versioning and package publishing
+kind: app
+platforms:
+  - cli
+categories:
+  - blog-cms
+  - analytics
+  - devtools
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 9083
+  forks: 578
+  openIssues: 2
+  pushedAt: 2026-10-30T18:53:15Z
+  createdAt: 2014-01-15T01:25:38Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+    - Handlebars
+  latestRelease:
+    tag: 21.1.2
+    publishedAt: 2026-10-30T18:53:19Z
+  defaultBranch: main
+  headSha: 10bce4165cb5ce4aca78ac969146317f3fb6e6c5
+  isTemplate: false
+  topics:
+    - release-automation
+    - publish
+    - npm
+    - git
+    - tool
+    - automation
+    - bump
+    - release
+    - release-helper
+    - changelog
+    - github
+    - gitlab
+    - semver
+    - gitlab-releases
+    - cli
+    - ci-mode
+    - hooks
+    - continuous-delivery
+    - version
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 18.8
+  recency: 20
+  scorecard: 7.8
+  ci: 2
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:01.285Z

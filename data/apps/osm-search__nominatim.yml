@@ -1,0 +1,64 @@
+id: osm-search__nominatim
+name: Nominatim
+owner: osm-search
+repo: osm-search/Nominatim
+url: https://github.com/osm-search/Nominatim
+homepage: https://nominatim.org
+description: Open Source search based on OpenStreetMap data
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4562
+  forks: 872
+  openIssues: 100
+  pushedAt: 2026-11-03T09:32:10Z
+  createdAt: 2012-03-03T12:24:39Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Gherkin
+    - PLpgSQL
+    - Lua
+    - Shell
+    - Perl
+  latestRelease:
+    tag: v5.3.3
+    publishedAt: 2026-10-14T21:48:51Z
+  defaultBranch: master
+  headSha: edbe8c7d49f23da84f73a2e17f5ec8c179ec793b
+  isTemplate: false
+  topics:
+    - openstreetmap
+    - geocoding
+    - osm
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.4
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 16.3
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:00.809Z

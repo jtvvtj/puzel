@@ -1,0 +1,87 @@
+id: solomon2773__nora
+name: nora
+owner: solomon2773
+repo: solomon2773/nora
+url: https://github.com/solomon2773/nora
+homepage: https://norafleet.ai
+description: Open-source, self-hosted control plane for OpenClaw and Hermes AI-agent fleets on Docker/Kubernetes — REST, CLI, and MCP.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - analytics
+  - ai
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 59
+  forks: 15
+  openIssues: 9
+  pushedAt: 2026-11-13T13:35:13Z
+  createdAt: 2026-03-19T06:59:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - PowerShell
+    - PLpgSQL
+    - CSS
+  latestRelease:
+    tag: v1.22.0
+    publishedAt: 2026-09-16T15:23:21Z
+  defaultBranch: master
+  headSha: ae7e46e4aff429f88016cd7348eb514cb6d89bd4
+  isTemplate: false
+  topics:
+    - agent-orchestration
+    - ai-agents
+    - control-plane
+    - docker
+    - kubernetes
+    - llmops
+    - nemoclaw
+    - observability
+    - openclaw
+    - self-hosted
+    - ai-agent-platform
+    - hermes-agent
+    - mcp
+    - self-hosted-ai
+    - mcp-server
+    - homelab
+    - claude-code-plugin
+    - agent-management
+    - agent-ops
+    - platform-engineering
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:34.535Z

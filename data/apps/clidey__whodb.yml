@@ -1,0 +1,88 @@
+id: clidey__whodb
+name: whodb
+owner: clidey
+repo: clidey/whodb
+url: https://github.com/clidey/whodb
+homepage: https://whodb.com
+description: Where data access meets operational intelligence
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - devtools
+  - ai
+  - design
+stack:
+  - go
+  - postgres
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 5056
+  forks: 243
+  openIssues: 12
+  pushedAt: 2026-11-13T21:24:55Z
+  createdAt: 2024-06-11T10:10:59Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - Python
+    - Rust
+    - Java
+  latestRelease:
+    tag: 0.138.0
+    publishedAt: 2026-10-28T01:37:22Z
+  defaultBranch: main
+  headSha: d23c4c2e5fdb6e582c95aab6f681245f2af17cb1
+  isTemplate: false
+  topics:
+    - mysql
+    - postgresql
+    - ai-agent
+    - data-catalog
+    - data-governance
+    - data-integration
+    - data-lineage
+    - data-pipeline
+    - data-platform
+    - database-management
+    - er-diagram
+    - internal-tools
+    - mcp-server
+    - model-context-protocol
+    - oracle
+    - self-hosted
+    - sql-editor
+    - sqlserver
+    - text-to-sql
+    - visual-query-builder
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 16.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:01.014Z

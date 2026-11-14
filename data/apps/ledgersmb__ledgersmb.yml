@@ -1,0 +1,86 @@
+id: ledgersmb__ledgersmb
+name: LedgerSMB
+owner: ledgersmb
+repo: ledgersmb/LedgerSMB
+url: https://github.com/ledgersmb/LedgerSMB
+homepage: https://ledgersmb.org
+description: Double-entry accounting & ERP for the web
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - productivity
+  - finance
+  - crm-erp
+stack:
+  - postgres
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 578
+  forks: 175
+  openIssues: 151
+  pushedAt: 2026-11-10T08:20:44Z
+  createdAt: 2014-04-05T16:43:59Z
+  primaryLanguage: Perl
+  languages:
+    - Perl
+    - PLpgSQL
+    - HTML
+    - JavaScript
+    - Gherkin
+    - CSS
+  latestRelease:
+    tag: 1.13.9
+    publishedAt: 2026-11-09T19:18:19Z
+  defaultBranch: master
+  headSha: 1bc5d8124f4e1fcd73eb7eb754c7daf6bb1b3e09
+  isTemplate: false
+  topics:
+    - postgresql
+    - accounting
+    - billing
+    - web-app
+    - quotations
+    - orders
+    - projects
+    - inventory-management
+    - inventory
+    - fixed-asset
+    - invoicing
+    - material-cards
+    - time-tracking
+    - payments
+    - purchasing
+    - manufacturing
+    - double-entry-accounting
+    - bookkeeping
+    - general-ledger
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:25.465Z

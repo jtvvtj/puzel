@@ -1,0 +1,72 @@
+id: radarr__radarr
+name: Radarr
+owner: Radarr
+repo: Radarr/Radarr
+url: https://github.com/Radarr/Radarr
+homepage: https://radarr.video
+description: Movie organizer/manager for usenet and torrent users.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - dotnet
+  - typescript
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 14771
+  forks: 1257
+  openIssues: 690
+  pushedAt: 2026-11-11T18:29:06Z
+  createdAt: 2016-12-25T11:38:26Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v6.4.4.10685
+    publishedAt: 2026-09-16T18:13:40Z
+  defaultBranch: develop
+  headSha: b9afb26be5822fb3e28038f157ac1a0f85611c5b
+  isTemplate: false
+  topics:
+    - movies
+    - couchpotato
+    - nzb
+    - torrent
+    - movie
+    - usenet
+    - bittorrent
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 20.6
+  recency: 20
+  scorecard: 9.3
+  ci: 2
+  license: 8
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:24.666Z

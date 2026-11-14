@@ -1,0 +1,87 @@
+id: apitable__apitable
+name: apitable
+owner: apitable
+repo: apitable/apitable
+url: https://github.com/apitable/apitable
+homepage: https://aitable.ai
+description: 🚀🎉📚 APITable, an API-oriented low-code platform for building collaborative apps and better than all other Airtable open-source alternatives.
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - devtools
+stack:
+  - nextjs
+  - react
+  - nestjs
+  - spring
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 15668
+  forks: 1425
+  openIssues: 281
+  pushedAt: 2026-09-06T11:26:21Z
+  createdAt: 2022-08-17T07:25:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Java
+    - Less
+    - JavaScript
+    - MDX
+    - HTML
+  latestRelease:
+    tag: v1.14.0-beta
+    publishedAt: 2026-09-06T14:15:13Z
+  defaultBranch: develop
+  headSha: c9255a752a85913e2e6b362ff6c306b0fc3585df
+  isTemplate: false
+  topics:
+    - airtable
+    - airtable-alternative
+    - nocodb
+    - nestjs
+    - nextjs
+    - spring
+    - low-code
+    - no-code
+    - notion
+    - api
+    - automatic-api
+    - embed
+    - spreadsheet
+    - hacktoberfest
+    - javascript
+    - react
+    - typescript
+    - admin-dashboard
+    - internal-tool
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 20.8
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:35.806Z

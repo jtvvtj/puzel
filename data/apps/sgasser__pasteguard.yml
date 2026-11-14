@@ -1,0 +1,83 @@
+id: sgasser__pasteguard
+name: pasteguard
+owner: sgasser
+repo: sgasser/pasteguard
+url: https://github.com/sgasser/pasteguard
+homepage: https://pasteguard.com
+description: AI gets the context. Not your private data. Local-first privacy proxy for browser chat, AI APIs, and coding agents.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - hono
+  - postgres
+  - tailwind
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 831
+  forks: 47
+  openIssues: 5
+  pushedAt: 2026-11-13T08:57:42Z
+  createdAt: 2026-01-08T10:13:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v0.9.8
+    publishedAt: 2026-11-13T09:36:23Z
+  defaultBranch: main
+  headSha: 893faf0f8932245234f38f2b92c2ac85ab75b4c4
+  isTemplate: false
+  topics:
+    - llm
+    - openai
+    - pii
+    - privacy
+    - anthropic
+    - claude
+    - browser-extension
+    - chatgpt
+    - data-protection
+    - secrets
+    - security
+    - codex
+    - llm-privacy
+    - local-first
+    - pii-detection
+    - privacy-proxy
+    - secret-scanning
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:14.940Z

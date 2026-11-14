@@ -1,0 +1,57 @@
+id: homebridge__homebridge-plugin-template
+name: homebridge-plugin-template
+owner: homebridge
+repo: homebridge/homebridge-plugin-template
+url: https://github.com/homebridge/homebridge-plugin-template
+homepage: https://developers.homebridge.io/
+description: A template you can use to create your own Homebridge plugins.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 355
+  forks: 139
+  openIssues: 9
+  pushedAt: 2026-11-01T18:40:03Z
+  createdAt: 2020-04-24T14:06:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease: null
+  defaultBranch: latest
+  headSha: 7ce4f8d31953ea143712376791d5086fc0e46893
+  isTemplate: true
+  topics:
+    - homebridge-plugin
+    - template-project
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 7.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:44.829Z

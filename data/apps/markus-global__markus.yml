@@ -1,0 +1,80 @@
+id: markus-global__markus
+name: markus
+owner: markus-global
+repo: markus-global/markus
+url: https://github.com/markus-global/markus
+homepage: https://www.markus.global
+description: The all-in-one AI workforce platform, to build AI agent teams. You are the boss.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 217
+  forks: 19
+  openIssues: 6
+  pushedAt: 2026-11-13T20:17:16Z
+  createdAt: 2026-03-19T09:09:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - Swift
+    - HTML
+  latestRelease:
+    tag: v0.12.3
+    publishedAt: 2026-11-13T12:50:48Z
+  defaultBranch: main
+  headSha: 1092ac807658de763578741dd4cdd7d2e0f257bf
+  isTemplate: false
+  topics:
+    - agent-governance
+    - agent-runtime
+    - agent-to-agent
+    - ai-agents
+    - ai-company
+    - ai-team
+    - ai-workforce
+    - autonomous-agents
+    - multi-agent-systems
+    - self-hosted
+    - typescript
+    - agent-orchestration
+    - agent-platform
+    - ai-automation
+    - ai-employees
+    - digital-workforce
+    - agentic-ai
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:14.871Z

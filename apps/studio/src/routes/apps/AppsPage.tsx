@@ -10,8 +10,16 @@ import { Button, EmptyState } from '@/components/ui'
 import { cn } from '@/lib/cn'
 
 // glob: si el índice aún no existe, el build no falla (la página muestra cómo generarlo)
-const indexLoaders = import.meta.glob<IndexFile>('../../../../../data/apps/index.json', { import: 'default' })
-const loadIndex = Object.values(indexLoaders)[0]
+// (?url + fetch: el JSON pesa varios MB y no conviene transformarlo como módulo)
+const indexUrls = import.meta.glob<string>('../../../../../data/apps/index.json', { query: '?url', import: 'default', eager: true })
+const indexUrl = Object.values(indexUrls)[0]
+const loadIndex = indexUrl
+  ? async (): Promise<IndexFile> => {
+      const r = await fetch(indexUrl)
+      if (!r.ok) throw new Error(`HTTP ${r.status}`)
+      return (await r.json()) as IndexFile
+    }
+  : undefined
 
 const KIND_LABELS: Record<Kind, string> = { app: 'App', template: 'Template', boilerplate: 'Boilerplate', example: 'Ejemplo' }
 const TIER_INFO: Record<Tier, { label: string; hint: string; cls: string }> = {

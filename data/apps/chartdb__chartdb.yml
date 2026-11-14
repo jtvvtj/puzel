@@ -1,0 +1,86 @@
+id: chartdb__chartdb
+name: chartdb
+owner: chartdb
+repo: chartdb/chartdb
+url: https://github.com/chartdb/chartdb
+homepage: https://chartdb.io
+description: Database diagrams editor that allows you to visualize and design your DB with a single query.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - design
+stack:
+  - react
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 23121
+  forks: 1524
+  openIssues: 114
+  pushedAt: 2026-11-01T10:28:44Z
+  createdAt: 2024-08-05T07:19:19Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v1.21.0
+    publishedAt: 2026-11-01T10:28:44Z
+  defaultBranch: main
+  headSha: ee95448d154cfdcf65264c45745f440c0480ef84
+  isTemplate: false
+  topics:
+    - database
+    - db
+    - db-migration
+    - editor
+    - erd
+    - mariadb
+    - mssql
+    - mysql
+    - postgresql
+    - react
+    - schema-migrations
+    - sql
+    - sqlite
+    - typescript
+    - visualization
+    - react-flow
+    - xyflow
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 22.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:14.709Z

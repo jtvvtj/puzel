@@ -1,0 +1,82 @@
+id: sponsiolabs__sponsio
+name: Sponsio
+owner: SponsioLabs
+repo: SponsioLabs/Sponsio
+url: https://github.com/SponsioLabs/Sponsio
+homepage: https://sponsio.dev/
+description: Deterministic safety solutions for probabilistic AI agents
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 455
+  forks: 27
+  openIssues: 0
+  pushedAt: 2026-11-13T17:34:36Z
+  createdAt: 2026-04-04T18:05:47Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Tape
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.2.0a9
+    publishedAt: 2026-09-02T03:41:20Z
+  defaultBranch: main
+  headSha: 0165673875b898a70167663924c3e3f7a9a96c98
+  isTemplate: false
+  topics:
+    - agent-guardrails
+    - agent-harness
+    - agent-runtime
+    - agent-safety
+    - agent-security
+    - agent-skills
+    - agentic-ai
+    - ai-agents
+    - ai-security
+    - deterministic
+    - guardrails
+    - mcp
+    - open-source
+    - openclaw
+    - openclaw-skills
+    - policy-engine
+    - prompt-injection
+    - runtime-safety
+    - self-hosted
+    - intent-verification
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:53.033Z

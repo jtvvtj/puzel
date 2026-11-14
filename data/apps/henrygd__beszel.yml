@@ -1,0 +1,67 @@
+id: henrygd__beszel
+name: beszel
+owner: henrygd
+repo: henrygd/beszel
+url: https://github.com/henrygd/beszel
+homepage: https://beszel.dev
+description: Lightweight server monitoring with historical data, docker stats, and alerts.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - go
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 27318
+  forks: 1178
+  openIssues: 258
+  pushedAt: 2026-11-13T19:00:32Z
+  createdAt: 2024-07-07T21:36:28Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - PowerShell
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.21.2
+    publishedAt: 2026-11-12T18:44:44Z
+  defaultBranch: main
+  headSha: 79ad5c83bf988104a5468ab970debd71c719ae85
+  isTemplate: false
+  topics:
+    - homelab
+    - monitoring
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 87
+scoreBreakdown:
+  stars: 22.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:41.053Z

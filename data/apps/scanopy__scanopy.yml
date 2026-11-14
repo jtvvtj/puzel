@@ -1,0 +1,83 @@
+id: scanopy__scanopy
+name: scanopy
+owner: scanopy
+repo: scanopy/scanopy
+url: https://github.com/scanopy/scanopy
+homepage: https://scanopy.net
+description: Network diagrams that update themselves
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - design
+stack:
+  - svelte
+  - rust
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 5958
+  forks: 314
+  openIssues: 22
+  pushedAt: 2026-11-13T22:05:34Z
+  createdAt: 2025-09-29T18:37:20Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Svelte
+    - PLpgSQL
+    - Shell
+    - Python
+  latestRelease:
+    tag: v0.20.0
+    publishedAt: 2026-11-12T23:45:57Z
+  defaultBranch: main
+  headSha: f3633de8610899dee24db02e3687d6ba3423f15d
+  isTemplate: false
+  topics:
+    - homelab
+    - network-analysis
+    - networking
+    - self-hosted
+    - visualization
+    - documentation
+    - documentation-generator
+    - documentation-tools
+    - network-diagram
+    - network-diagrams
+    - network-docs
+    - network-documentation
+    - network-mapper
+    - network-mapping-tool
+    - network-visualization
+    - network-visualizer
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 17.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:00.900Z

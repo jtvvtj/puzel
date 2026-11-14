@@ -1,0 +1,88 @@
+id: chenxiachan__thoughtdag
+name: thoughtdag
+owner: chenxiachan
+repo: chenxiachan/thoughtdag
+url: https://github.com/chenxiachan/thoughtdag
+homepage: https://chenxiachan.github.io/thoughtdag/
+description: "Your thinking deserves a map: an infinite canvas where LLM conversations grow into an editable thought graph. Wires are the context."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - ai
+  - design
+stack:
+  - react
+  - express
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 781
+  forks: 75
+  openIssues: 10
+  pushedAt: 2026-11-12T15:17:19Z
+  createdAt: 2026-02-17T20:58:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v0.5.28
+    publishedAt: 2026-11-08T13:06:52Z
+  defaultBranch: main
+  headSha: d3a7911e8578a06a24bb2e4096560f9e7ddae7ea
+  isTemplate: false
+  topics:
+    - agentic-search
+    - ai-tools
+    - context-engineering
+    - dag
+    - infinite-canvas
+    - knowledge-graph
+    - llm
+    - mcp
+    - react-flow
+    - research-tool
+    - human-in-the-loop
+    - note-taking
+    - pkm
+    - local-first
+    - ollama
+    - self-hosted
+    - cordis-plugin
+    - deepseek-harness-plugin
+    - dsh-plugin
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:20.298Z

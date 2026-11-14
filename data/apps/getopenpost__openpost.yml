@@ -1,0 +1,78 @@
+id: getopenpost__openpost
+name: openpost
+owner: getopenpost
+repo: getopenpost/openpost
+url: https://github.com/getopenpost/openpost
+homepage: https://openpo.st
+description: Create, adapt, schedule, and track social posts. Open-source, hosted or self-hosted.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-sveltekit
+  - github-search
+metrics:
+  stars: 907
+  forks: 127
+  openIssues: 0
+  pushedAt: 2026-11-13T17:53:03Z
+  createdAt: 2026-03-21T11:12:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - Svelte
+    - JavaScript
+    - MDX
+    - HTML
+  latestRelease:
+    tag: v7.40.2
+    publishedAt: 2026-11-13T17:52:12Z
+  defaultBranch: main
+  headSha: ec3bc77eb6fe923cb9f15b6b40adee383ac1db43
+  isTemplate: false
+  topics:
+    - golang
+    - social-media
+    - svelte
+    - automation
+    - self-hosted
+    - content-creation
+    - mcp-server
+    - social-media-scheduler
+    - sveltekit
+    - social-media-automation
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:59.282Z

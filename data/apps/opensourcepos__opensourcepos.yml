@@ -1,0 +1,68 @@
+id: opensourcepos__opensourcepos
+name: opensourcepos
+owner: opensourcepos
+repo: opensourcepos/opensourcepos
+url: https://github.com/opensourcepos/opensourcepos
+homepage: http://www.opensourcepos.org
+description: Open Source Point of Sale is a web based point of sale application written in PHP using CodeIgniter framework. It uses MySQL as the data back end and has a Bootstrap 3 based user interface. If you like this project, please give it a star! Doing so helps maintain Popular OSS status for the project.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4522
+  forks: 2662
+  openIssues: 235
+  pushedAt: 2026-11-13T13:54:03Z
+  createdAt: 2013-11-26T18:09:05Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - Shell
+    - CSS
+    - PowerShell
+    - HTML
+  latestRelease:
+    tag: 3.4.3
+    publishedAt: 2026-10-22T05:45:14Z
+  defaultBranch: master
+  headSha: 483802a213bca906d7b789020bb2c24e93b436e5
+  isTemplate: false
+  topics:
+    - point-of-sale
+    - php
+    - inventory-management
+    - reporting
+    - codeigniter4
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.1
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 16.3
+  recency: 20
+  scorecard: 7.7
+  ci: 10
+  license: 3
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:09.199Z

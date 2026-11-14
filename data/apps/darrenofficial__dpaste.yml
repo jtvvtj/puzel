@@ -1,0 +1,68 @@
+id: darrenofficial__dpaste
+name: dpaste
+owner: DarrenOfficial
+repo: DarrenOfficial/dpaste
+url: https://github.com/DarrenOfficial/dpaste
+homepage: https://dpaste.org
+description: The Django project driving dpaste.org
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - django
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 643
+  forks: 124
+  openIssues: 3
+  pushedAt: 2026-11-11T19:38:39Z
+  createdAt: 2011-04-01T23:48:56Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - SCSS
+    - HTML
+    - JavaScript
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v3.8
+    publishedAt: 2023-11-18T17:05:39Z
+  defaultBranch: master
+  headSha: 64068f7a78158a09babd5880f1384610ffc710c8
+  isTemplate: false
+  topics:
+    - python
+    - docker
+    - pastebin
+    - django
+    - python3
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:43.041Z

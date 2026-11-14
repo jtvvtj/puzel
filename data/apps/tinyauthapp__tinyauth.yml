@@ -1,0 +1,77 @@
+id: tinyauthapp__tinyauth
+name: tinyauth
+owner: tinyauthapp
+repo: tinyauthapp/tinyauth
+url: https://github.com/tinyauthapp/tinyauth
+homepage: https://tinyauth.app
+description: The tiniest OpenID Certified™ authorization and authentication server you have ever seen.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - auth
+stack:
+  - go
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 8506
+  forks: 293
+  openIssues: 24
+  pushedAt: 2026-11-14T00:20:37Z
+  createdAt: 2025-01-19T11:40:09Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - CSS
+    - Makefile
+    - Dockerfile
+    - Go Template
+  latestRelease:
+    tag: v5.2.0
+    publishedAt: 2026-09-07T17:15:01Z
+  defaultBranch: main
+  headSha: 6dfdcf048a82491e556b8635eaafb7cb557a902a
+  isTemplate: false
+  topics:
+    - 2fa
+    - authentication
+    - caddy
+    - golang
+    - middleware
+    - nginx
+    - selfhosted
+    - sso
+    - totp
+    - typescipt
+    - tinyauth
+    - oidc
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.1
+  scorecardDate: 2026-11-13T17:35:49Z
+  scorecardVulns: 0
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 18.6
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:51.975Z

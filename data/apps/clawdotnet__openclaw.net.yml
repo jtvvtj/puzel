@@ -1,0 +1,83 @@
+id: clawdotnet__openclaw.net
+name: openclaw.net
+owner: clawdotnet
+repo: clawdotnet/openclaw.net
+url: https://github.com/clawdotnet/openclaw.net
+homepage: https://www.agentqi.dev
+description: Self-hosted Enterprise and Personal  AI + agent runtime in .NET (NativeAOT-friendly)
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - dotnet
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 535
+  forks: 108
+  openIssues: 2
+  pushedAt: 2026-11-14T00:17:21Z
+  createdAt: 2026-02-22T03:21:36Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - JavaScript
+    - Python
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v0.4.2
+    publishedAt: 2026-10-21T10:04:29Z
+  defaultBranch: main
+  headSha: 016dedcc9b9847be066996a58522b97add4ecc21
+  isTemplate: false
+  topics:
+    - automation
+    - csharp
+    - llm
+    - nativeaot
+    - self-hosted
+    - tool-calling
+    - agent-runtime
+    - tool-execution
+    - memory
+    - self-evolving
+    - microsoft-agent-framework
+    - openai-compatible-api
+    - agentqi
+    - agent-harness
+    - loop-engineering
+    - ai-agent
+    - self-evolving-agents
+    - personal-ai
+    - jev-model
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 8.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:42.239Z

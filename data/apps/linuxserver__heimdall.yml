@@ -1,0 +1,84 @@
+id: linuxserver__heimdall
+name: Heimdall
+owner: linuxserver
+repo: linuxserver/Heimdall
+url: https://github.com/linuxserver/Heimdall
+homepage: null
+description: An Application dashboard and launcher
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - landing
+stack:
+  - laravel
+  - vite
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 9411
+  forks: 626
+  openIssues: 5
+  pushedAt: 2026-10-29T17:20:47Z
+  createdAt: 2018-01-26T12:04:05Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - SCSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v2.8.4
+    publishedAt: 2026-10-29T16:24:15Z
+  defaultBranch: 2.x
+  headSha: 8c3a84ad983b1c78027bd55e3791ca28f67d6da9
+  isTemplate: false
+  topics:
+    - heimdall
+    - nzbget
+    - sabnzbd
+    - nginx
+    - dashboard
+    - plex
+    - application-dashboard
+    - bookmark
+    - emby
+    - startpage
+    - server
+    - htpc
+    - sonarr
+    - radarr
+    - homepage
+    - landingpage
+    - landing
+    - couchpotato
+    - organizr
+    - muximux
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 19
+  recency: 20
+  scorecard: 7.5
+  ci: 0
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:44.614Z

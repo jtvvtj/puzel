@@ -1,0 +1,73 @@
+id: zacharyarthur__tasterr
+name: tasterr
+owner: ZacharyArthur
+repo: ZacharyArthur/tasterr
+url: https://github.com/ZacharyArthur/tasterr
+homepage: null
+description: Self-hosted TMDB and Seerr discovery with per-user learned taste profiles.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - fastapi
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 75
+  forks: 4
+  openIssues: 1
+  pushedAt: 2026-11-08T16:13:51Z
+  createdAt: 2026-07-26T01:24:19Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - Just
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v2.4.0
+    publishedAt: 2026-11-06T03:03:01Z
+  defaultBranch: main
+  headSha: e84ed93725c1e65ad2ddab4ab10e0cfce9bfc9a2
+  isTemplate: false
+  topics:
+    - docker
+    - fastapi
+    - plex
+    - react
+    - recommendations
+    - seerr
+    - self-hosted
+    - tmdb
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 1.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:26.813Z

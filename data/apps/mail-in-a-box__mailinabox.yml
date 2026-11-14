@@ -1,0 +1,65 @@
+id: mail-in-a-box__mailinabox
+name: mailinabox
+owner: mail-in-a-box
+repo: mail-in-a-box/mailinabox
+url: https://github.com/mail-in-a-box/mailinabox
+homepage: https://mailinabox.email/
+description: "Mail-in-a-Box helps individuals take back control of their email by defining a one-click, easy-to-deploy SMTP+everything else server: a mail server in a box."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack: []
+license: CC0-1.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 15467
+  forks: 1569
+  openIssues: 554
+  pushedAt: 2026-11-08T17:56:05Z
+  createdAt: 2013-08-21T13:56:50Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - HTML
+    - PHP
+    - Handlebars
+  latestRelease:
+    tag: v77
+    publishedAt: 2026-09-26T19:56:02Z
+  defaultBranch: main
+  headSha: b71c2e1ca6df9c56392ba0a2adbb05e02569d4c1
+  isTemplate: false
+  topics:
+    - smtp
+    - email
+    - mail
+    - server
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.7
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 20.8
+  recency: 20
+  scorecard: 8.6
+  ci: 0
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:59.755Z

@@ -1,0 +1,53 @@
+id: cmliu__workervless2sub
+name: WorkerVless2sub
+owner: cmliu
+repo: cmliu/WorkerVless2sub
+url: https://github.com/cmliu/WorkerVless2sub
+homepage: https://VLESS.fxxk.dedyn.io
+description: 自动化批量替换生成优选线路 VMess / VLESS / Trojan 节点的 优选订阅生成器
+kind: template
+platforms:
+  - web
+categories: []
+stack: []
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 6325
+  forks: 7635
+  openIssues: 0
+  pushedAt: 2026-09-11T16:56:51Z
+  createdAt: 2023-12-25T11:23:28Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 72e9c3a0300de719d922802135d5947673ffbeaf
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 17.5
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:08:57.112Z

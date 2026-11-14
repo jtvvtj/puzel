@@ -1,0 +1,69 @@
+id: keystonejs__keystone
+name: keystone
+owner: keystonejs
+repo: keystonejs/keystone
+url: https://github.com/keystonejs/keystone
+homepage: https://keystonejs.com
+description: The superpowered headless CMS for Node.js — built with GraphQL and React
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack:
+  - react
+  - graphql
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 9989
+  forks: 1258
+  openIssues: 91
+  pushedAt: 2026-11-12T09:47:33Z
+  createdAt: 2018-04-05T10:48:37Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: 2026-11-03
+    publishedAt: 2026-11-03T00:13:03Z
+  defaultBranch: main
+  headSha: 3101ebcf7f1e24db30a6fbf63f2d1ae9fdd20aaa
+  isTemplate: false
+  topics:
+    - cms
+    - cms-framework
+    - graphql
+    - nodejs
+    - react
+    - keystonejs
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.3
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 19.2
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:48.915Z

@@ -1,0 +1,69 @@
+id: mullvad__mullvadvpn-app
+name: mullvadvpn-app
+owner: mullvad
+repo: mullvad/mullvadvpn-app
+url: https://github.com/mullvad/mullvadvpn-app
+homepage: https://mullvad.net/
+description: The Mullvad VPN client app for desktop and mobile
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - rust
+  - typescript
+license: GPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 7776
+  forks: 567
+  openIssues: 116
+  pushedAt: 2026-11-14T00:34:42Z
+  createdAt: 2017-12-19T08:59:42Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Swift
+    - Kotlin
+    - TypeScript
+    - Shell
+    - C
+  latestRelease:
+    tag: android/2026.12
+    publishedAt: 2026-09-30T14:32:59Z
+  defaultBranch: main
+  headSha: e8fd32f6bb7969e095b3a8056d3c39424861cd86
+  isTemplate: false
+  topics:
+    - rust
+    - electron
+    - openvpn
+    - nodejs
+    - vpn
+    - wireguard
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 18.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:45.743Z

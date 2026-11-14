@@ -1,0 +1,70 @@
+id: sassanix__warracker
+name: Warracker
+owner: sassanix
+repo: sassanix/Warracker
+url: https://github.com/sassanix/Warracker
+homepage: https://warracker.com
+description: 🛡️ Warracker is an open source, self-hostable warranty tracker to monitor expirations, store receipts, files. You own the data, your rules!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1568
+  forks: 57
+  openIssues: 11
+  pushedAt: 2026-11-11T15:51:48Z
+  createdAt: 2025-03-02T02:40:52Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - HTML
+    - CSS
+    - PLpgSQL
+    - Shell
+  latestRelease:
+    tag: 1.0.6
+    publishedAt: 2026-11-10T13:16:02Z
+  defaultBranch: main
+  headSha: 6bdd7babf937b30f115af3c483255bf8f581f03e
+  isTemplate: false
+  topics:
+    - open-source
+    - self-hosted
+    - warranty-management
+    - web-application
+    - warranty-tracker
+    - asset-tracker
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:52.984Z

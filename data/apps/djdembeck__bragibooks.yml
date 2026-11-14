@@ -1,0 +1,81 @@
+id: djdembeck__bragibooks
+name: bragibooks
+owner: djdembeck
+repo: djdembeck/bragibooks
+url: https://github.com/djdembeck/bragibooks
+homepage: null
+description: "Self-hosted web app for organizing personal audiobook libraries: batch intake, AudiobookDB matching, and queued m4b-merge processing. Built with Go and SvelteKit."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - sveltekit
+  - svelte
+  - go
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 219
+  forks: 30
+  openIssues: 16
+  pushedAt: 2026-11-12T19:04:00Z
+  createdAt: 2021-04-26T22:15:28Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Svelte
+    - TypeScript
+    - Python
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v2.1.0
+    publishedAt: 2026-11-06T21:53:24Z
+  defaultBranch: develop
+  headSha: 0f66cd9ddb7513ddd2c899661f82069b02be85ec
+  isTemplate: false
+  topics:
+    - m4b
+    - audiobooks
+    - metadata-management
+    - metadata-parser
+    - audible
+    - docker
+    - library-management
+    - audiobook-cleanup
+    - audio
+    - go
+    - metadata
+    - self-hosted
+    - sveltekit
+    - audiobookdb
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 5.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:15.432Z

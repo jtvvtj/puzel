@@ -1,0 +1,77 @@
+id: 5rahim__seanime
+name: seanime
+owner: 5rahim
+repo: 5rahim/seanime
+url: https://github.com/5rahim/seanime
+homepage: https://seanime.app
+description: Open-source media server with a web interface and desktop app for anime and manga.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - media
+stack:
+  - react
+  - go
+  - typescript
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 4328
+  forks: 321
+  openIssues: 96
+  pushedAt: 2026-10-14T09:34:55Z
+  createdAt: 2023-10-23T03:05:04Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - GLSL
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v3.10.4
+    publishedAt: 2026-10-14T10:31:01Z
+  defaultBranch: main
+  headSha: 4bdff7b27b6c043dc87c0ccad3ead54596133a05
+  isTemplate: false
+  topics:
+    - anilist
+    - anime
+    - anime-library
+    - go
+    - self-hosted
+    - media-server
+    - manga
+    - scanner
+    - react
+    - bittorrent
+    - debrid
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 16.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:02.813Z

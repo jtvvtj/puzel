@@ -1,0 +1,61 @@
+id: automattic__simplenote-ios
+name: simplenote-ios
+owner: Automattic
+repo: Automattic/simplenote-ios
+url: https://github.com/Automattic/simplenote-ios
+homepage: https://simplenote.com
+description: Simplenote for iOS
+kind: app
+platforms:
+  - ios
+categories:
+  - docs
+stack:
+  - swiftui
+license: GPL-2.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 2149
+  forks: 295
+  openIssues: 134
+  pushedAt: 2026-11-13T10:07:31Z
+  createdAt: 2016-08-11T15:55:22Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Objective-C
+    - Ruby
+    - Shell
+    - CSS
+  latestRelease:
+    tag: "4.55"
+    publishedAt: 2024-11-04T03:42:55Z
+  defaultBranch: trunk
+  headSha: 20d2afc721ea06ffb0c1747e4aa8c0353df85d94
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 13.6
+  recency: 20
+  scorecard: 7.5
+  ci: 2
+  license: 8
+  forks: 3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:19.147Z

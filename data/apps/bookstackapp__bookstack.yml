@@ -1,0 +1,73 @@
+id: bookstackapp__bookstack
+name: BookStack
+owner: BookStackApp
+repo: BookStackApp/BookStack
+url: https://github.com/BookStackApp/BookStack
+homepage: https://codeberg.org/bookstack/bookstack
+description: NOW MANAGED ON CODEBERG
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - docs
+stack:
+  - laravel
+  - typescript
+  - docker
+license: MIT
+sources:
+  - top
+  - github-search
+metrics:
+  stars: 19143
+  forks: 2434
+  openIssues: 0
+  pushedAt: 2026-11-13T04:31:41Z
+  createdAt: 2015-08-29T10:26:44Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - Blade
+    - JavaScript
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: v26.09.3
+    publishedAt: 2026-11-11T11:43:37Z
+  defaultBranch: development
+  headSha: 0b6b667e0d84ebb3406de6de9fadbf4230c29c0b
+  isTemplate: false
+  topics:
+    - bookstack
+    - laravel
+    - php
+    - wiki
+    - selfhosted
+    - documentation
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 21.5
+  recency: 20
+  scorecard: 4.8
+  ci: 0
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.916Z

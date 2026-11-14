@@ -1,0 +1,80 @@
+id: lemma-work__lemma-platform
+name: lemma-platform
+owner: lemma-work
+repo: lemma-work/lemma-platform
+url: https://github.com/lemma-work/lemma-platform
+homepage: https://lemma.work
+description: Multiplayer harness that shapes around your work. Agents, apps and workflows your team shares, used from Slack, Telegram, WhatsApp, Teams, Email, Web or your own AI agent.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+  - email
+stack:
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 648
+  forks: 85
+  openIssues: 0
+  pushedAt: 2026-11-13T10:02:16Z
+  createdAt: 2026-06-23T12:53:55Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v0.10.1
+    publishedAt: 2026-10-28T11:11:19Z
+  defaultBranch: main
+  headSha: 56dc83dd583821be83e01561b00484ac9efcf454
+  isTemplate: false
+  topics:
+    - agent-harness
+    - agentic-ai
+    - ai-agents
+    - claude-code
+    - codex
+    - internal-tools
+    - mcp
+    - mcp-server
+    - multiplayer-ai
+    - open-code
+    - self-hosted
+    - software-factory
+    - workflow-automation
+    - mcp-apps
+    - open-source
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 9.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:28.220Z

@@ -1,0 +1,61 @@
+id: typicode__husky
+name: husky
+owner: typicode
+repo: typicode/husky
+url: https://github.com/typicode/husky
+homepage: https://typicode.github.io/husky
+description: Git hooks made easy 🐶 woof!
+kind: app
+platforms:
+  - web
+categories:
+  - devtools
+stack: []
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 35391
+  forks: 1105
+  openIssues: 81
+  pushedAt: 2026-03-19T23:03:16Z
+  createdAt: 2014-06-23T12:14:21Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v9.1.7
+    publishedAt: 2024-11-18T15:27:39Z
+  defaultBranch: main
+  headSha: 3f0023dc10d7003d70f2e31aa56300eab80e76d6
+  isTemplate: false
+  topics:
+    - git
+    - hooks
+    - commit
+    - pre-commit
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 23.7
+  recency: 7
+  scorecard: 7.1
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:59.282Z

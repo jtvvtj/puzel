@@ -1,0 +1,72 @@
+id: metonym__svelte-highlight
+name: svelte-highlight
+owner: metonym
+repo: metonym/svelte-highlight
+url: https://github.com/metonym/svelte-highlight
+homepage: https://svhe.onrender.com
+description: Syntax Highlighting for Svelte using highlight.js
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - astro
+  - svelte
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 341
+  forks: 15
+  openIssues: 1
+  pushedAt: 2026-10-25T23:35:15Z
+  createdAt: 2019-11-09T22:15:10Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Svelte
+    - CSS
+    - Astro
+    - HTML
+  latestRelease:
+    tag: v7.23.1
+    publishedAt: 2026-10-07T12:05:09Z
+  defaultBranch: master
+  headSha: 533091741c9604173127a6b29479f2461c1de78f
+  isTemplate: false
+  topics:
+    - svelte
+    - highlight-js
+    - highlight
+    - code
+    - syntax
+    - syntax-highlighting
+    - svelte-component
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.7
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 6.9
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:01.285Z

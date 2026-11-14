@@ -1,0 +1,83 @@
+id: hcengineering__platform
+name: platform
+owner: hcengineering
+repo: hcengineering/platform
+url: https://github.com/hcengineering/platform
+homepage: https://huly.io
+description: Huly — All-in-One Project Management Platform (alternative to Linear, Jira, Slack, Notion, Motion)
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - chat
+  - productivity
+  - crm-erp
+stack:
+  - svelte
+  - typescript
+license: EPL-2.0
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 28117
+  forks: 2192
+  openIssues: 620
+  pushedAt: 2026-11-09T14:14:12Z
+  createdAt: 2021-08-02T19:39:23Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - SCSS
+    - Rust
+    - Go
+  latestRelease:
+    tag: v0.7.426
+    publishedAt: 2026-07-05T03:43:54Z
+  defaultBranch: develop
+  headSha: a1dd19d4f7699e8b8d9e0dbeb610c7884b6255bc
+  isTemplate: false
+  topics:
+    - applicant-tracking-system
+    - chat-application
+    - crm
+    - crm-platform
+    - hrms
+    - human-resources
+    - issue-management
+    - issue-tracker
+    - project-management
+    - qms
+    - jira-alternative
+    - wiki
+    - team-management
+    - team-platform
+    - support
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 22.9
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.916Z

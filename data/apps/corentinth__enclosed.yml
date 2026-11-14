@@ -1,0 +1,72 @@
+id: corentinth__enclosed
+name: enclosed
+owner: CorentinTh
+repo: CorentinTh/enclosed
+url: https://github.com/CorentinTh/enclosed
+homepage: https://enclosed.cc
+description: Minimalistic web app designed for sending private and secure notes.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+stack:
+  - vue
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2117
+  forks: 187
+  openIssues: 39
+  pushedAt: 2026-11-12T11:57:57Z
+  createdAt: 2024-08-22T23:26:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Vue
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v1.16.1
+    publishedAt: 2026-10-23T18:16:29Z
+  defaultBranch: main
+  headSha: a5cf88ef74b80f0abcfdedbf2c22ba489af52535
+  isTemplate: false
+  topics:
+    - end-to-end-encryption
+    - minimalist
+    - note
+    - pastebin
+    - secure
+    - self-hosted
+    - share
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 13.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:24.511Z

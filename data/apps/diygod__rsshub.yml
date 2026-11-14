@@ -1,0 +1,85 @@
+id: diygod__rsshub
+name: RSSHub
+owner: DIYgod
+repo: DIYgod/RSSHub
+url: https://github.com/DIYgod/RSSHub
+homepage: https://docs.rsshub.app
+description: 🧡 Everything is RSSible
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack:
+  - hono
+  - tailwind
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 46994
+  forks: 10298
+  openIssues: 12
+  pushedAt: 2026-11-13T18:23:36Z
+  createdAt: 2018-04-02T14:43:21Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Nix
+    - Dockerfile
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v2026.11.13-8644.7072c35
+    publishedAt: 2026-11-13T18:23:36Z
+  defaultBranch: master
+  headSha: 7072c35fc0465960745c4a2b563e01dd9bfe2d89
+  isTemplate: false
+  topics:
+    - rss
+    - twitter
+    - weibo
+    - bilibili
+    - wechat
+    - zhihu
+    - pixiv
+    - dribbble
+    - instagram
+    - youtube
+    - douban
+    - v2ex
+    - telegram
+    - spotify
+    - tiktok
+    - lofter
+    - rsshub
+    - ximalaya
+    - magpie-plugin
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 92
+scoreBreakdown:
+  stars: 24.8
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:35.258Z

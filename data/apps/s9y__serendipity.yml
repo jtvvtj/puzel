@@ -1,0 +1,72 @@
+id: s9y__serendipity
+name: Serendipity
+owner: s9y
+repo: s9y/Serendipity
+url: https://github.com/s9y/Serendipity
+homepage: https://s9y.org
+description: A PHP blog software
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - analytics
+stack:
+  - postgres
+license: BSD-3-Clause
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 229
+  forks: 93
+  openIssues: 34
+  pushedAt: 2026-09-12T20:09:48Z
+  createdAt: 2011-10-22T17:45:17Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Smarty
+    - CSS
+    - JavaScript
+    - HTML
+    - Yacc
+  latestRelease:
+    tag: 2.6.1
+    publishedAt: 2026-07-22T22:46:36Z
+  defaultBranch: master
+  headSha: 15212b5f275fb942a92dde58c5f811e027b9e587
+  isTemplate: false
+  topics:
+    - php
+    - serendipity
+    - blog-engine
+    - blog
+    - mysql
+    - mysqli
+    - sqlite
+    - postgresql
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 5.5
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:53.912Z

@@ -1,0 +1,74 @@
+id: simonw__datasette
+name: datasette
+owner: simonw
+repo: simonw/datasette
+url: https://github.com/simonw/datasette
+homepage: https://datasette.io
+description: An open source multi-tool for exploring and publishing data
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 11567
+  forks: 963
+  openIssues: 545
+  pushedAt: 2026-11-14T00:04:12Z
+  createdAt: 2017-10-23T00:39:03Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+    - Just
+  latestRelease:
+    tag: 0.65.5
+    publishedAt: 2026-09-16T23:51:08Z
+  defaultBranch: main
+  headSha: 7da8a85ea77786edef975a4066bbadfab0966a0c
+  isTemplate: false
+  topics:
+    - sqlite
+    - python
+    - datasets
+    - json
+    - docker
+    - datasette
+    - automatic-api
+    - asgi
+    - csv
+    - datasette-io
+    - sql
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 19.7
+  recency: 20
+  scorecard: 7.2
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:40.521Z

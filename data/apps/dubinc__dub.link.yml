@@ -1,0 +1,73 @@
+id: dubinc__dub.link
+name: dub.link
+owner: dubinc
+repo: dubinc/dub.link
+url: https://github.com/dubinc/dub.link
+homepage: https://dub.link
+description: The modern link attribution platform. Loved by world-class engineering teams at Twilio, Zillow, Jobber, Vercel, Raycast, and more.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - prisma
+  - tailwind
+  - stripe
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - top
+metrics:
+  stars: 25164
+  forks: 3406
+  openIssues: 61
+  pushedAt: 2026-10-27T02:24:37Z
+  createdAt: 2022-08-27T22:15:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e
+  isTemplate: false
+  topics:
+    - vercel
+    - nextjs
+    - upstash
+    - tinybird
+    - clickhouse
+    - mysql
+    - open-source
+    - planetscale
+    - prisma
+    - tailwindcss
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 22.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.7
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.916Z

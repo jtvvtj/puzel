@@ -1,0 +1,86 @@
+id: invoiceninja__invoiceninja
+name: invoiceninja
+owner: invoiceninja
+repo: invoiceninja/invoiceninja
+url: https://github.com/invoiceninja/invoiceninja
+homepage: https://invoiceninja.com
+description: A source-available invoice, quote, project and time-tracking app built with Laravel
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories:
+  - productivity
+  - finance
+stack:
+  - flutter
+  - laravel
+  - tailwind
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 10582
+  forks: 2805
+  openIssues: 221
+  pushedAt: 2026-11-10T22:11:43Z
+  createdAt: 2013-11-26T12:30:05Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - XSLT
+    - Blade
+    - TypeScript
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: v5.13.53
+    publishedAt: 2026-11-02T02:31:29Z
+  defaultBranch: v5-stable
+  headSha: 15ea35ea63f367eba33c04b7acd9ab1227853537
+  isTemplate: false
+  topics:
+    - php
+    - expenses
+    - javascript
+    - invoices
+    - tasks
+    - laravel
+    - payments
+    - time-tracker
+    - kanban
+    - invoice
+    - flutter
+    - hacktoberfest
+    - invoiceninja
+    - einvoicing
+    - projects
+    - quotes
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.2
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 19.4
+  recency: 20
+  scorecard: 6.3
+  ci: 10
+  license: 3
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:53.630Z

@@ -1,0 +1,71 @@
+id: apioo__fusio
+name: fusio
+owner: apioo
+repo: apioo/fusio
+url: https://github.com/apioo/fusio
+homepage: https://www.fusio-project.org
+description: Self-Hosted API Management for Builders
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2131
+  forks: 247
+  openIssues: 172
+  pushedAt: 2026-11-11T22:18:46Z
+  createdAt: 2015-07-29T16:34:52Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - HTML
+  latestRelease:
+    tag: v7.2.1
+    publishedAt: 2026-10-21T19:03:17Z
+  defaultBranch: master
+  headSha: b62bb71b380a58578239fb65011e09ac50b50231
+  isTemplate: false
+  topics:
+    - api
+    - rest
+    - api-management
+    - microservice
+    - php
+    - javascript
+    - openapi
+    - api-gateway
+    - api-manager
+    - backend
+    - ai
+    - ai-agents
+    - mcp-server
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:15.399Z

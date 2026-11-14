@@ -1,0 +1,86 @@
+id: wabarc__wayback
+name: wayback
+owner: wabarc
+repo: wabarc/wayback
+url: https://github.com/wabarc/wayback
+homepage: https://docs.wabarc.eu.org
+description: An archiving tool with an IM-style interface that prioritizes privacy and accessibility, integrated with various archival services including Internet Archive, archive.today, Ghostarchive, IPFS, Telegraph, and file systems.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+  - productivity
+stack:
+  - go
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2254
+  forks: 88
+  openIssues: 27
+  pushedAt: 2026-11-13T04:23:44Z
+  createdAt: 2020-06-13T10:08:05Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - Shell
+    - Roff
+    - Makefile
+    - JavaScript
+  latestRelease:
+    tag: v0.21.1
+    publishedAt: 2026-07-05T08:25:09Z
+  defaultBranch: main
+  headSha: 3a639560da0f16b90869748c0aa2061dfb4aff10
+  isTemplate: false
+  topics:
+    - telegram
+    - archive
+    - wayback-machine
+    - save-the-internet
+    - snapshot-webpage
+    - internet-archive
+    - memento
+    - ipfs
+    - heroku
+    - mastodon
+    - twitter
+    - telegraph
+    - irc
+    - matrix
+    - snapshot
+    - screenshot
+    - har
+    - self-hosted
+    - notion
+    - nostr
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 7.7
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:52.984Z

@@ -1,0 +1,87 @@
+id: getredash__redash
+name: redash
+owner: getredash
+repo: getredash/redash
+url: https://github.com/getredash/redash
+homepage: http://redash.io/
+description: Make Your Company Data Driven. Connect to any data source, easily visualize, dashboard and share your data.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+stack:
+  - react
+  - django
+  - postgres
+  - typescript
+  - docker
+license: BSD-2-Clause
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 28883
+  forks: 4644
+  openIssues: 626
+  pushedAt: 2026-11-10T17:38:46Z
+  createdAt: 2013-10-28T13:19:39Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - JavaScript
+    - Less
+    - SCSS
+    - HTML
+  latestRelease:
+    tag: v26.9.0
+    publishedAt: 2026-09-24T10:46:49Z
+  defaultBranch: master
+  headSha: f561a53dc55eeb3f20615be951560dc78bb23f4c
+  isTemplate: false
+  topics:
+    - redash
+    - python
+    - visualization
+    - analytics
+    - bi
+    - redshift
+    - bigquery
+    - athena
+    - mysql
+    - postgresql
+    - dashboard
+    - javascript
+    - business-intelligence
+    - databricks
+    - spark
+    - spark-sql
+    - hacktoberfest
+    - mariadb
+    - snowflake
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 87
+scoreBreakdown:
+  stars: 23
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:44.333Z

@@ -1,0 +1,75 @@
+id: hugorcd__canvas
+name: canvas
+owner: HugoRCD
+repo: HugoRCD/canvas
+url: https://github.com/HugoRCD/canvas
+homepage: https://canvas.hrcd.fr
+description: Portfolio template made with Nuxt 3, Nuxt Content v3, NuxtUI v3 and TailwindCSS v4
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - landing
+  - design
+stack:
+  - nuxt
+  - vue
+  - tailwind
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 384
+  forks: 72
+  openIssues: 2
+  pushedAt: 2026-11-13T02:58:24Z
+  createdAt: 2023-06-13T18:43:39Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - TypeScript
+    - CSS
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v2.7.0
+    publishedAt: 2025-02-10T12:29:56Z
+  defaultBranch: main
+  headSha: ec286bf4e0a1c928d032a44d4e4a587c324ca68a
+  isTemplate: true
+  topics:
+    - boilerplate
+    - nuxt
+    - nuxt-content
+    - portfolio
+    - tailwindcss
+    - template
+    - nuxtui
+    - i18n
+    - nuxthub
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 7.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:45:41.390Z

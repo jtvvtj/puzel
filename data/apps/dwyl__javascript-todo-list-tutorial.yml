@@ -1,0 +1,71 @@
+id: dwyl__javascript-todo-list-tutorial
+name: javascript-todo-list-tutorial
+owner: dwyl
+repo: dwyl/javascript-todo-list-tutorial
+url: https://github.com/dwyl/javascript-todo-list-tutorial
+homepage: https://dwyl.github.io/javascript-todo-list-tutorial
+description: ✅ A step-by-step complete beginner example/tutorial for building a Todo List App (TodoMVC) from scratch in JavaScript following Test Driven Development (TDD) best practice.  🌱
+kind: example
+platforms:
+  - web
+categories:
+  - productivity
+stack: []
+license: GPL-2.0
+sources:
+  - todomvc
+metrics:
+  stars: 807
+  forks: 152
+  openIssues: 6
+  pushedAt: 2026-11-01T17:02:55Z
+  createdAt: 2018-08-08T02:41:50Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: 547bbbf73528c6583f89bd27649d9ceb9bbc9660
+  isTemplate: false
+  topics:
+    - learn
+    - how-to
+    - todolist
+    - todomvc
+    - beginner
+    - beginners-guide
+    - tutorial
+    - javascript
+    - elm-architecture
+    - test-driven-development
+    - tdd
+    - best-practices
+    - step-by-step
+    - vanilla
+    - first-principles
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 10.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:09.711Z

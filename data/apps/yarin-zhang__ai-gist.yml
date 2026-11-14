@@ -1,0 +1,75 @@
+id: yarin-zhang__ai-gist
+name: AI-Gist
+owner: yarin-zhang
+repo: yarin-zhang/AI-Gist
+url: https://github.com/yarin-zhang/AI-Gist
+homepage: https://getaigist.com
+description: ✨ AI Gist 是一款隐私优先的 AI 提示词管理工具，致力于让个人收藏的 AI 提示词能够发挥最大价值。支持变量替换、Jinja 模板、AI 生成与调优、历史版本记录、云端备份等核心功能。
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - vue
+  - electron
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - awesome-vue
+metrics:
+  stars: 914
+  forks: 86
+  openIssues: 25
+  pushedAt: 2026-10-29T16:23:54Z
+  createdAt: 2025-06-03T02:36:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - CSS
+    - SCSS
+    - Swift
+  latestRelease:
+    tag: v3.1.5
+    publishedAt: 2026-10-29T16:43:53Z
+  defaultBranch: main
+  headSha: 69dacd490763c00135037ce27e1a95932be68e0b
+  isTemplate: false
+  topics:
+    - ai
+    - claude
+    - electron
+    - gemini
+    - gpt
+    - llm
+    - localfirst
+    - prompt-toolkit
+    - prompts
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:11.710Z

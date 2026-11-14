@@ -1,0 +1,87 @@
+id: ekkolearnai__ekko-studio
+name: ekko-studio
+owner: EKKOLearnAI
+repo: EKKOLearnAI/ekko-studio
+url: https://github.com/EKKOLearnAI/ekko-studio
+homepage: https://ekkostudio.xyz
+description: Ekko Studio is a local-first AI workspace for multi-agent chat, coding, and visual workflows, available on desktop and the web.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - chat
+  - ai
+stack:
+  - vue
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 11765
+  forks: 1466
+  openIssues: 410
+  pushedAt: 2026-11-13T14:08:12Z
+  createdAt: 2026-04-11T07:38:18Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - C++
+    - Python
+    - SCSS
+  latestRelease:
+    tag: v0.8.22
+    publishedAt: 2026-11-13T14:08:16Z
+  defaultBranch: main
+  headSha: 66d93962c5941c6be9a21b0c351242df8e9e94bb
+  isTemplate: false
+  topics:
+    - ai-agent
+    - chat-ui
+    - dashboard
+    - hermes-agent
+    - llm
+    - multi-platform
+    - typescript
+    - vue3
+    - hermes
+    - agent
+    - self-hosted
+    - web-ui
+    - multi-model
+    - hermes-web-ui
+    - coding-agents
+    - multi-agent
+    - workflow-automation
+    - ekko-studio
+    - hermes-studio
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 19.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:45.406Z

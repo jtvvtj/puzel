@@ -1,0 +1,74 @@
+id: janhq__jan
+name: jan
+owner: janhq
+repo: janhq/jan
+url: https://github.com/janhq/jan
+homepage: https://jan.ai/
+description: Jan is an open source alternative to ChatGPT that runs 100% offline on your computer.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+stack:
+  - tauri
+  - rust
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 45713
+  forks: 3171
+  openIssues: 409
+  pushedAt: 2026-11-13T02:35:03Z
+  createdAt: 2023-08-17T02:17:10Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Python
+    - JavaScript
+    - Swift
+    - Shell
+  latestRelease:
+    tag: v0.8.8
+    publishedAt: 2026-10-28T03:31:54Z
+  defaultBranch: main
+  headSha: ea98bd3e0fe3dcf6374ec31f23045776d7471356
+  isTemplate: false
+  topics:
+    - llamacpp
+    - localai
+    - self-hosted
+    - gpt
+    - tauri
+    - chatgpt
+    - llm
+    - open-source
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 24.7
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:37.865Z

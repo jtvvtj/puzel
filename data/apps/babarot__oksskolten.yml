@@ -1,0 +1,79 @@
+id: babarot__oksskolten
+name: oksskolten
+owner: babarot
+repo: babarot/oksskolten
+url: https://github.com/babarot/oksskolten
+homepage: https://oksskolten.com
+description: 🏔️ The AI-native RSS reader
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - react
+  - fastify
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 507
+  forks: 62
+  openIssues: 16
+  pushedAt: 2026-11-03T08:39:13Z
+  createdAt: 2026-03-10T06:29:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - Open Policy Agent
+    - JavaScript
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v0.5.0
+    publishedAt: 2026-06-08T04:58:02Z
+  defaultBranch: main
+  headSha: 737526230a9c5907f1a253dd82d93c828526790b
+  isTemplate: false
+  topics:
+    - ai
+    - llm
+    - news-reader
+    - react
+    - rss
+    - rss-feed
+    - rss-reader
+    - self-hosted
+    - selfhosted
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 8.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:43.897Z

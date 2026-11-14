@@ -1,0 +1,76 @@
+id: agentsea__nautilo
+name: nautilo
+owner: agentsea
+repo: agentsea/nautilo
+url: https://github.com/agentsea/nautilo
+homepage: https://nautilo.ai
+description: AI goes multiplayer. A self-hosted workspace for people and machine people. Create, code, and work together across desktop, mobile, and web. Open source. MIT licensed.
+kind: app
+platforms:
+  - ios
+  - android
+  - desktop
+  - server
+categories:
+  - ai
+stack:
+  - react-native
+  - electron
+  - typescript
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 189
+  forks: 7
+  openIssues: 1
+  pushedAt: 2026-11-12T18:31:38Z
+  createdAt: 2026-09-16T09:58:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - PLpgSQL
+    - Shell
+    - CSS
+    - Rust
+  latestRelease:
+    tag: desktop-v0.14.68
+    publishedAt: 2026-10-29T14:47:14Z
+  defaultBranch: main
+  headSha: 6285cdd66aa5abf5a30559596ff2fbf2d6285afa
+  isTemplate: false
+  topics:
+    - ai-agents
+    - collaboration
+    - electron
+    - generative-ai
+    - model-context-protocol
+    - multi-agent
+    - react-native
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 4.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:44.478Z

@@ -1,0 +1,82 @@
+id: meysamhadeli__booking-microservices
+name: booking-microservices
+owner: meysamhadeli
+repo: meysamhadeli/booking-microservices
+url: https://github.com/meysamhadeli/booking-microservices
+homepage: null
+description: A practical microservices with the latest technologies and architectures like Vertical Slice Architecture, Event Sourcing, CQRS, DDD, gRpc, MongoDB, RabbitMq, Wolverine, and Aspire in .Net 10.
+kind: template
+platforms:
+  - web
+categories:
+  - chat
+  - auth
+stack:
+  - dotnet
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1410
+  forks: 300
+  openIssues: 4
+  pushedAt: 2026-10-06T19:29:22Z
+  createdAt: 2022-05-07T14:12:15Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - JavaScript
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v2.3.0
+    publishedAt: 2026-10-06T19:29:22Z
+  defaultBranch: main
+  headSha: 1182f4defd8c36704600c65a380b161e70bb018e
+  isTemplate: false
+  topics:
+    - cqrs
+    - dotnet
+    - dotnetcore
+    - microservices
+    - vertical-slice-architecture
+    - kubernetes
+    - clean-architecture
+    - aspnetcore
+    - oauth2
+    - microservice
+    - messaging
+    - ddd
+    - event-sourcing
+    - event-driven-architecture
+    - opentelemetry
+    - software-architecture
+    - aspire
+    - grpc
+    - template
+    - wolverine
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 12.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:36.707Z

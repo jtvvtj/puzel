@@ -1,0 +1,86 @@
+id: langgenius__dify
+name: dify
+owner: langgenius
+repo: langgenius/dify
+url: https://github.com/langgenius/dify
+homepage: https://dify.ai
+description: Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - nextjs
+  - typescript
+  - vite
+  - react
+license: NOASSERTION
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 161119
+  forks: 25479
+  openIssues: 595
+  pushedAt: 2026-11-13T22:19:54Z
+  createdAt: 2023-04-12T07:40:24Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - Go
+    - CSS
+    - HTML
+  latestRelease:
+    tag: 1.19.0
+    publishedAt: 2026-11-04T07:36:16Z
+  defaultBranch: main
+  headSha: 05f3723c6f4b11441192eff9d0627edf8b425348
+  isTemplate: false
+  topics:
+    - ai
+    - gpt
+    - llm
+    - openai
+    - python
+    - agent
+    - nextjs
+    - workflow
+    - genai
+    - automation
+    - low-code
+    - mcp
+    - no-code
+    - agentic-ai
+    - agentic-framework
+    - agentic-workflow
+    - claude
+    - skills
+    - deepseek
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:52.226Z

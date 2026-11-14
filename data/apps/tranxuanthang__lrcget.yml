@@ -1,0 +1,78 @@
+id: tranxuanthang__lrcget
+name: lrcget
+owner: tranxuanthang
+repo: tranxuanthang/lrcget
+url: https://github.com/tranxuanthang/lrcget
+homepage: null
+description: Utility for mass-downloading LRC synced lyrics for your offline music library.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - vue
+  - tauri
+  - tailwind
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3362
+  forks: 127
+  openIssues: 181
+  pushedAt: 2026-11-04T08:54:40Z
+  createdAt: 2022-11-14T11:09:03Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - Rust
+    - JavaScript
+    - Python
+    - CSS
+    - HTML
+  latestRelease:
+    tag: 2.2.2
+    publishedAt: 2026-11-04T08:54:41Z
+  defaultBranch: main
+  headSha: 6e79ef68ec0a524d71e8330e9f37daa86baa6524
+  isTemplate: false
+  topics:
+    - synced-lyrics
+    - lyrics
+    - javascript
+    - linux
+    - music
+    - music-player
+    - rust
+    - tauri
+    - tauri-app
+    - vue
+    - vue3
+    - windows
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:38.764Z

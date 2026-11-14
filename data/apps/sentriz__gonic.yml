@@ -1,0 +1,84 @@
+id: sentriz__gonic
+name: gonic
+owner: sentriz
+repo: sentriz/gonic
+url: https://github.com/sentriz/gonic
+homepage: https://web.libera.chat/?channels=#gonic
+description: music streaming server / free-software subsonic server API implementation
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - go
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2661
+  forks: 169
+  openIssues: 50
+  pushedAt: 2026-11-12T17:17:34Z
+  createdAt: 2019-03-29T15:55:54Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Go Template
+    - Dockerfile
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v0.23.0
+    publishedAt: 2026-10-22T17:14:13Z
+  defaultBranch: master
+  headSha: 2e50a91e05c1eb5c9905bf201a86bb951285d5d7
+  isTemplate: false
+  topics:
+    - subsonic
+    - go
+    - golang
+    - subsonic-server
+    - music-streaming
+    - music-server
+    - airsonic
+    - self-hosted
+    - internet-radio
+    - opus
+    - podcasts
+    - transcoding
+    - dsub
+    - lastfm
+    - listenbrainz
+    - musicbrainz
+    - ffmpeg
+    - docker
+    - docker-compose
+    - music
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.5
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 14.4
+  recency: 20
+  scorecard: 6.8
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:40.196Z

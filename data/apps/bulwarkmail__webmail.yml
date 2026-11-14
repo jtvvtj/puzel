@@ -1,0 +1,79 @@
+id: bulwarkmail__webmail
+name: webmail
+owner: bulwarkmail
+repo: bulwarkmail/webmail
+url: https://github.com/bulwarkmail/webmail
+homepage: https://bulwarkmail.org
+description: Self-hosted JMAP webmail for Stalwart Mail Server. Mail, calendar, contacts, and files in one client.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - email
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1477
+  forks: 267
+  openIssues: 91
+  pushedAt: 2026-11-13T00:34:24Z
+  createdAt: 2026-03-13T12:01:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+    - Python
+  latestRelease:
+    tag: 1.21.2
+    publishedAt: 2026-11-12T23:39:04Z
+  defaultBranch: main
+  headSha: e94849668eb1786cc1b3c4cfda088c0dfc043a89
+  isTemplate: false
+  topics:
+    - calendar
+    - contacts
+    - jmap
+    - self-hosted
+    - webmail
+    - email
+    - mail
+    - privacy
+    - pwa
+    - stalwart
+    - bulwark
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: pending
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 12.3
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 3
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:42.150Z

@@ -1,0 +1,74 @@
+id: xco-agency__laravel-saas-starter
+name: Laravel-SAAS-Starter
+owner: XCO-Agency
+repo: XCO-Agency/Laravel-SAAS-Starter
+url: https://github.com/XCO-Agency/Laravel-SAAS-Starter
+homepage: https://laravel-saas-starter.xco.agency/
+description: Laravel SAAS Starter kit
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - saas
+stack:
+  - react
+  - laravel
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 255
+  forks: 80
+  openIssues: 0
+  pushedAt: 2026-11-09T05:57:51Z
+  createdAt: 2025-12-28T12:23:46Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PHP
+    - CSS
+    - Blade
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.1.5
+    publishedAt: 2026-08-20T12:06:45Z
+  defaultBranch: main
+  headSha: c8c89a4e1404d345d5ad6555fc73fb59c7858256
+  isTemplate: false
+  topics:
+    - laravel
+    - saas
+    - saas-api
+    - saas-application
+    - saas-boilerplate
+    - saas-template
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 5.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:55.500Z

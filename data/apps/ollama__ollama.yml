@@ -1,0 +1,79 @@
+id: ollama__ollama
+name: ollama
+owner: ollama
+repo: ollama/ollama
+url: https://github.com/ollama/ollama
+homepage: https://ollama.com
+description: Get up and running with Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 186896
+  forks: 19069
+  openIssues: 2642
+  pushedAt: 2026-11-14T00:00:10Z
+  createdAt: 2023-06-26T19:39:32Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - C
+    - TypeScript
+    - C++
+    - Objective-C
+    - CMake
+  latestRelease:
+    tag: v0.40.16
+    publishedAt: 2026-11-09T18:21:19Z
+  defaultBranch: main
+  headSha: a5864fcb33969705de3c0ebfedf4b2a16c970bcc
+  isTemplate: false
+  topics:
+    - llama
+    - llm
+    - llms
+    - go
+    - golang
+    - ollama
+    - mistral
+    - gemma
+    - deepseek
+    - qwen
+    - gpt-oss
+    - glm
+    - minimax
+    - muse
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:09.198Z

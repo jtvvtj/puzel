@@ -1,0 +1,78 @@
+id: jub0t__concat
+name: Concat
+owner: jub0t
+repo: jub0t/Concat
+url: https://github.com/jub0t/Concat
+homepage: https://concat.standalones.org
+description: "Beta: The truly free, open-source, local-first, cross-platform video editor. Scriptable through a JSON-RPC API & MCP."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - rust
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 17374
+  forks: 2137
+  openIssues: 237
+  pushedAt: 2026-11-13T23:51:49Z
+  createdAt: 2026-08-25T18:34:47Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Slint
+    - Inno Setup
+    - Python
+    - WGSL
+    - Shell
+  latestRelease:
+    tag: v0.2.11
+    publishedAt: 2026-11-13T23:50:00Z
+  defaultBranch: main
+  headSha: 6c9558aa2fd1d62ae75e891ef15817b5cd098aa7
+  isTemplate: false
+  topics:
+    - free-video-editor
+    - non-linear-editor
+    - open-source-video-editor
+    - video-editing-software
+    - video-editing
+    - video-editing-automation
+    - video-editing-tools
+    - video-editor
+    - ffmpeg
+    - model-context-protocol
+    - voice-cloning
+    - offline-first
+    - self-hosted
+    - youtube-shorts
+    - youtube-automation
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: pending
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 21.2
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 8
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:42.923Z

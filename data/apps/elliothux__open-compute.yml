@@ -1,0 +1,86 @@
+id: elliothux__open-compute
+name: open-compute
+owner: elliothux
+repo: elliothux/open-compute
+url: https://github.com/elliothux/open-compute
+homepage: https://open-compute.dev
+description: Self-hosted Cloudflare Workers-compatible platform with Workers、KV、D1、R2、DO、Queues、Workflows、Cron、Cache、Images、Vectorize、AI Search、Artifacts、Static Assets、Service Bindings、Dynamic Workers、LogTail、Gateway in one Rust binary.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - rust
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 3646
+  forks: 101
+  openIssues: 6
+  pushedAt: 2026-11-08T09:45:32Z
+  createdAt: 2026-08-23T04:34:25Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - Python
+    - Shell
+    - Go
+  latestRelease:
+    tag: v0.4.0
+    publishedAt: 2026-10-31T03:49:25Z
+  defaultBranch: main
+  headSha: bca30aa3c6da51e9e3520727e41b59c2dd379cf9
+  isTemplate: false
+  topics:
+    - cloudflare-workers
+    - d1
+    - durable-objects
+    - edge-computing
+    - r2
+    - rust
+    - self-hosted
+    - serverless
+    - workerd
+    - wrangler
+    - cloudflare
+    - worker
+    - container
+    - javascript
+    - runtime
+    - sqlite
+    - typescript
+    - v8
+    - wasm
+    - cloud
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 15.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:08.151Z

@@ -1,0 +1,71 @@
+id: shivamanupadi__traks
+name: traks
+owner: shivamanupadi
+repo: shivamanupadi/traks
+url: https://github.com/shivamanupadi/traks
+homepage: https://traks.dev
+description: Self-hosted, privacy-friendly web analytics that deploys into your own Cloudflare account in two minutes. Free forever, MIT.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 347
+  forks: 28
+  openIssues: 3
+  pushedAt: 2026-11-04T04:22:56Z
+  createdAt: 2026-02-18T16:04:30Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.1.48
+    publishedAt: 2026-11-04T04:22:58Z
+  defaultBranch: main
+  headSha: b6bc2a60d07894ddbff52a79312941e7d2cbffba
+  isTemplate: false
+  topics:
+    - analytics
+    - cloudflare
+    - cloudflare-workers
+    - iceberg
+    - mcp
+    - plausible-alternative
+    - privacy
+    - self-hosted
+    - web-analytics
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:14.019Z

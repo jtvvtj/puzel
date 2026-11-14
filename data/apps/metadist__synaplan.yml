@@ -1,0 +1,90 @@
+id: metadist__synaplan
+name: synaplan
+owner: metadist
+repo: metadist/synaplan
+url: https://github.com/metadist/synaplan
+homepage: https://www.synaplan.com
+description: "Own the flow: one open-source AI platform for your knowledge, models and channels – web, WhatsApp, email, Outlook, Nextcloud & ownCloud. Local and cloud models side by side, with the cost on every answer."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - chat
+  - ai
+  - files
+  - email
+stack:
+  - vue
+  - symfony
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 869
+  forks: 98
+  openIssues: 5
+  pushedAt: 2026-11-13T21:18:11Z
+  createdAt: 2025-03-30T18:33:30Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - Vue
+    - JavaScript
+    - Shell
+    - Go
+  latestRelease:
+    tag: v5.8.0
+    publishedAt: 2026-11-10T19:28:59Z
+  defaultBranch: main
+  headSha: d4c96df1371c178f9e639af5f588f60c42e68fb4
+  isTemplate: false
+  topics:
+    - ai
+    - chat
+    - php
+    - ai-agents
+    - anthropic
+    - chatbot-widget
+    - chatgpt-alternative
+    - docker
+    - gdpr
+    - knowledge-base
+    - llm
+    - mcp
+    - ollama
+    - openai
+    - rag
+    - self-hosted
+    - symfony
+    - whatsapp-bot
+    - email-automation
+    - local-llm
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 10.3
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:11.811Z

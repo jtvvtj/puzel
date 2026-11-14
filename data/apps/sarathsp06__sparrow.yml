@@ -1,0 +1,75 @@
+id: sarathsp06__sparrow
+name: sparrow
+owner: sarathsp06
+repo: sarathsp06/sparrow
+url: https://github.com/sarathsp06/sparrow
+homepage: https://sarathsp06.github.io/sparrow/
+description: Self-hosted webhook delivery platform with async fan-out, HMAC signing, Go-template payload transforms, and automatic retries
+kind: template
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - svelte
+  - go
+  - postgres
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 50
+  forks: 6
+  openIssues: 0
+  pushedAt: 2026-11-12T14:23:09Z
+  createdAt: 2026-04-01T08:16:11Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Svelte
+    - Python
+    - TypeScript
+    - PLpgSQL
+    - Shell
+  latestRelease:
+    tag: v1.4.0
+    publishedAt: 2026-11-07T22:17:36Z
+  defaultBranch: main
+  headSha: 8591260d25e0cf155086311244f92fee703e695f
+  isTemplate: false
+  topics:
+    - webhooks
+    - golang
+    - postgresql
+    - self-hosted
+    - standard-webhooks
+    - svix-alternative
+    - webhook-delivery
+    - webhook-service
+    - webhooks-as-a-service
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.2
+  scorecardDate: 2026-11-09T23:50:37Z
+  scorecardVulns: 9
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 0
+  recency: 20
+  scorecard: 12.3
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:20.100Z

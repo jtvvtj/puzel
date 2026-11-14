@@ -1,0 +1,84 @@
+id: tbphp__gpt-load
+name: gpt-load
+owner: tbphp
+repo: tbphp/gpt-load
+url: https://github.com/tbphp/gpt-load
+homepage: https://www.gpt-load.com
+description: Self-hosted AI gateway for multi-channel, multi-credential setups — API keys and subscription accounts, scheduling, failover, request logs and usage. 自托管 AI 网关：多渠道多凭据统一接入，含密钥与订阅账号、调度容错、日志与用量。
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - productivity
+  - analytics
+  - ai
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 7215
+  forks: 796
+  openIssues: 10
+  pushedAt: 2026-11-13T15:00:02Z
+  createdAt: 2025-06-06T16:04:32Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - TypeScript
+    - Python
+    - CSS
+    - Inno Setup
+  latestRelease:
+    tag: v2.0.0-rc.64
+    publishedAt: 2026-11-13T15:19:27Z
+  defaultBranch: main
+  headSha: 3825df85d2538138f05fbfc595df9d1eae381bb2
+  isTemplate: false
+  topics:
+    - go
+    - golang
+    - openai
+    - gemini
+    - gin
+    - anthropic
+    - claude
+    - ai-gateway
+    - claude-code
+    - codex
+    - llm
+    - llm-gateway
+    - load-balancer
+    - api-gateway
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:51.975Z

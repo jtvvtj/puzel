@@ -1,0 +1,87 @@
+id: noahduongmaster__vibe-code-stack-for-ceos
+name: vibe-code-stack-for-ceos
+owner: NoahDuongMaster
+repo: NoahDuongMaster/vibe-code-stack-for-ceos
+url: https://github.com/NoahDuongMaster/vibe-code-stack-for-ceos
+homepage: https://vibe-code-stack-for-ceos.duongnamtruong.com
+description: AI-first Turborepo monorepo where Claude Code, Cursor, Copilot, Gemini CLI, Kiro & Windsurf read one AGENTS.md handbook and ship identical, production-grade code. Next.js 16 dapp, React 19 admin SPA, Astro landing, Connect-RPC backend — TypeScript strict, deployed to Cloudflare.
+kind: template
+platforms:
+  - web
+  - cli
+categories:
+  - dashboard
+  - ai
+stack:
+  - nextjs
+  - astro
+  - react
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 128
+  forks: 44
+  openIssues: 0
+  pushedAt: 2026-10-26T04:13:17Z
+  createdAt: 2021-09-27T11:00:32Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - HCL
+    - Makefile
+    - Dockerfile
+    - Astro
+  latestRelease:
+    tag: api-core-v1.0.0
+    publishedAt: 2026-07-28T16:42:16Z
+  defaultBranch: main
+  headSha: d76ad18ae4fb9ef1ba0dc40785d7c1c3fad9bb87
+  isTemplate: true
+  topics:
+    - ai-coding
+    - ai-first
+    - claude-code
+    - cursor-ide
+    - nextjs
+    - panda-css
+    - react
+    - tanstack-query
+    - typescript
+    - vertical-slice-architecture
+    - vitest
+    - zod
+    - agents-md
+    - astro
+    - cloudflare-workers
+    - connectrpc
+    - monorepo
+    - pnpm
+    - rsbuild
+    - turborepo
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 3.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:07:20.823Z

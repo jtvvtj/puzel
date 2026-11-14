@@ -1,0 +1,57 @@
+id: cluntop__tvbox
+name: tvbox
+owner: cluntop
+repo: cluntop/tvbox
+url: https://github.com/cluntop/tvbox
+homepage: https://clun.top
+description: TVBox Interface / TVBox 接口 / OK影视
+kind: template
+platforms:
+  - web
+categories: []
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 680
+  forks: 254
+  openIssues: 0
+  pushedAt: 2026-11-14T01:00:52Z
+  createdAt: 2024-06-15T07:39:35Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - Shell
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 04f696a1d667dc2fdf5d1a4cb1a94909b8609cab
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:07.372Z

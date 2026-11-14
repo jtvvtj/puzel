@@ -1,0 +1,66 @@
+id: glushchenko__fsnotes
+name: fsnotes
+owner: glushchenko
+repo: glushchenko/fsnotes
+url: https://github.com/glushchenko/fsnotes
+homepage: https://fsnot.es
+description: Fast Markdown note-taking app for Mac and iPhone
+kind: app
+platforms:
+  - ios
+categories:
+  - docs
+stack:
+  - swiftui
+license: MIT
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 7572
+  forks: 586
+  openIssues: 1
+  pushedAt: 2026-11-08T17:50:15Z
+  createdAt: 2017-07-20T17:16:35Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v7.5.1
+    publishedAt: 2026-11-02T22:38:52Z
+  defaultBranch: master
+  headSha: c8a6aee44d4f497112dac21aa930cfd576492172
+  isTemplate: false
+  topics:
+    - macos
+    - notebook
+    - note-taking
+    - notes-app
+    - swift
+    - ios
+    - markdown
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 18.2
+  recency: 20
+  scorecard: 4.4
+  ci: 0
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:55.894Z

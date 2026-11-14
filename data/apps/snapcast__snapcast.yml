@@ -1,0 +1,71 @@
+id: snapcast__snapcast
+name: snapcast
+owner: snapcast
+repo: snapcast/snapcast
+url: https://github.com/snapcast/snapcast
+homepage: null
+description: Synchronous multiroom audio player
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+  - education
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 8069
+  forks: 560
+  openIssues: 109
+  pushedAt: 2026-11-03T07:55:33Z
+  createdAt: 2015-01-02T07:26:32Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - CMake
+    - Shell
+    - Roff
+    - HTML
+  latestRelease:
+    tag: v0.35.0
+    publishedAt: 2026-03-10T14:35:52Z
+  defaultBranch: develop
+  headSha: ea981ec5ec0805dfc9b4af3979090c325abf501d
+  isTemplate: false
+  topics:
+    - audio-player
+    - sonos
+    - lms
+    - synchronous
+    - audio
+    - audio-streaming
+    - multiroom-audio
+    - music
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 18.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.943Z

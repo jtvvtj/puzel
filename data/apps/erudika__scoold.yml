@@ -1,0 +1,87 @@
+id: erudika__scoold
+name: scoold
+owner: Erudika
+repo: Erudika/scoold
+url: https://github.com/Erudika/scoold
+homepage: https://scoold.com
+description: The Stack Overflow clone for your team (self-hosted or hosted)
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - social
+stack:
+  - spring
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 922
+  forks: 227
+  openIssues: 7
+  pushedAt: 2026-11-11T14:51:01Z
+  createdAt: 2017-02-03T17:43:40Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - Mustache
+  latestRelease:
+    tag: 1.70.2
+    publishedAt: 2026-09-21T12:43:48Z
+  defaultBranch: master
+  headSha: 602134e7bcdd274bc80c3cdd7c9a2b085937c4de
+  isTemplate: false
+  topics:
+    - stackoverflow
+    - stackoverflow-questions
+    - questions-and-answers
+    - java
+    - spring-boot
+    - clone
+    - scoold
+    - forum
+    - forums
+    - forum-software
+    - forumsoftware
+    - stackexchange
+    - teams
+    - self-hosted
+    - cloud-native
+    - knowledge-base
+    - knowledgebase
+    - community-forums
+    - q-and-a
+    - support-forum
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 7.5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:18.017Z

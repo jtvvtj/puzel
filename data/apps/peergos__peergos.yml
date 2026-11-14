@@ -1,0 +1,80 @@
+id: peergos__peergos
+name: Peergos
+owner: Peergos
+repo: Peergos/Peergos
+url: https://github.com/Peergos/Peergos
+homepage: https://peergos.org
+description: A p2p, secure file storage, social network and application protocol
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+  - media
+  - files
+  - finance
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2554
+  forks: 206
+  openIssues: 84
+  pushedAt: 2026-11-13T21:55:09Z
+  createdAt: 2013-08-23T13:18:59Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - HTML
+    - Shell
+    - Batchfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 154057c6fcc1b4262d3297b7148479e74f06f5ed
+  isTemplate: false
+  topics:
+    - java
+    - peer-to-peer
+    - encryption
+    - social-network
+    - ipfs
+    - storage
+    - privacy
+    - security
+    - p2p
+    - ipld
+    - post-quantum
+    - decentralized
+    - libp2p
+    - photos
+    - documents
+    - encrypted
+    - end-to-end-encryption
+    - self-authenticated-protocol
+    - cryptography
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 14.2
+  recency: 20
+  scorecard: 4.8
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:42.715Z

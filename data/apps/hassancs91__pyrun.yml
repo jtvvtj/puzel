@@ -1,0 +1,74 @@
+id: hassancs91__pyrun
+name: PyRun
+owner: hassancs91
+repo: hassancs91/PyRun
+url: https://github.com/hassancs91/PyRun
+homepage: https://pyrunner.dev
+description: A self-hosted Python script automation platform. Upload a script, schedule it, monitor it — nothing else to configure
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - django
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 171
+  forks: 94
+  openIssues: 0
+  pushedAt: 2026-10-23T08:24:20Z
+  createdAt: 2026-01-18T17:52:22Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - PowerShell
+    - JavaScript
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-10-23T08:28:10Z
+  defaultBranch: main
+  headSha: ef74a507f55dfd38c44dc60aa6e963bd7789ea8a
+  isTemplate: false
+  topics:
+    - automation
+    - orchestrator-engine
+    - scheduler
+    - scripting
+    - apis
+    - self-hosted
+    - workflow-automation
+    - cron
+    - docker
+    - python
+    - python-automation
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 4.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:23.236Z

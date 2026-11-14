@@ -1,0 +1,77 @@
+id: superloglabs__superlog
+name: superlog
+owner: superloglabs
+repo: superloglabs/superlog
+url: https://github.com/superloglabs/superlog
+homepage: https://superlog.sh
+description: Open-source observability tool that uses AI agents to self-heal your software
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - react
+  - drizzle
+  - postgres
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1481
+  forks: 120
+  openIssues: 16
+  pushedAt: 2026-11-12T12:05:56Z
+  createdAt: 2026-06-02T19:13:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - PLpgSQL
+    - CSS
+    - Dockerfile
+    - Go
+  latestRelease: null
+  defaultBranch: main
+  headSha: 62a295b7c2a3f12ad66f2aa1f862cedf9b4d36e7
+  isTemplate: false
+  topics:
+    - observability
+    - opentelemetry
+    - ai
+    - llm
+    - memory
+    - skills
+    - react
+    - typescript
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 12.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:42.150Z

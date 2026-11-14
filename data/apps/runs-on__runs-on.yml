@@ -1,0 +1,68 @@
+id: runs-on__runs-on
+name: runs-on
+owner: runs-on
+repo: runs-on/runs-on
+url: https://github.com/runs-on/runs-on
+homepage: https://runs-on.com
+description: Self-hosted GitHub Actions runners made simple. For AWS. 10x cheaper, up to 2x faster, and unlimited caching. Best alternative to Actions Runner Controller.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1414
+  forks: 52
+  openIssues: 9
+  pushedAt: 2026-11-13T16:46:47Z
+  createdAt: 2023-12-09T12:44:10Z
+  primaryLanguage: null
+  languages: []
+  latestRelease:
+    tag: v3.6.2
+    publishedAt: 2026-11-13T16:48:15Z
+  defaultBranch: main
+  headSha: 473048f31af9d51123f8f5a8a6d7f4e88079b78f
+  isTemplate: false
+  topics:
+    - aws
+    - github-actions
+    - self-hosted
+    - ci
+    - cicd
+    - cloudformation
+    - continuous-delivery
+    - continuous-deployment
+    - continuous-integration
+    - ec2-spot
+    - github-runners
+    - on-premise
+    - self-hosted-runners
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.4
+  scorecardDate: 2026-03-18T21:51:30Z
+  scorecardVulns: 10
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.1
+  recency: 20
+  scorecard: 9.6
+  ci: 0
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:42.038Z

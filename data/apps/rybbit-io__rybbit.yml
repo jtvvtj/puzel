@@ -1,0 +1,68 @@
+id: rybbit-io__rybbit
+name: rybbit
+owner: rybbit-io
+repo: rybbit-io/rybbit
+url: https://github.com/rybbit-io/rybbit
+homepage: https://rybbit.com
+description: 🐸 Rybbit - open-source and privacy-friendly alternative to Google Analytics that is 10x more intuitive.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 13300
+  forks: 783
+  openIssues: 140
+  pushedAt: 2026-11-13T04:09:35Z
+  createdAt: 2025-01-14T17:31:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - PLpgSQL
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v2.9.2
+    publishedAt: 2026-10-24T02:45:42Z
+  defaultBranch: master
+  headSha: 840369a089c393ae16139c18ba1405efd14d32e6
+  isTemplate: false
+  topics:
+    - analytics
+    - google-analytics
+    - product-analytics
+    - web-analytics
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 20.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:18.016Z

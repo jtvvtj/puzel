@@ -1,0 +1,78 @@
+id: sergix44__xbackbone
+name: xbackbone
+owner: sergix44
+repo: sergix44/xbackbone
+url: https://github.com/sergix44/xbackbone
+homepage: http://xbackbone.app/
+description: A lightweight file manager with full ShareX support and more
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1171
+  forks: 98
+  openIssues: 89
+  pushedAt: 2026-10-19T07:43:57Z
+  createdAt: 2018-04-28T12:16:46Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - Shell
+    - Python
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: 3.8.2
+    publishedAt: 2026-06-27T22:34:29Z
+  defaultBranch: master
+  headSha: 524b9bc2cbd371e43dc534ecc1294ef58edf147b
+  isTemplate: false
+  topics:
+    - sharex-server
+    - sharex
+    - backend
+    - gallery
+    - uploader
+    - linux-support
+    - self-hosted
+    - screencloud
+    - php8
+    - filemanager
+    - file-server
+    - ftp
+    - php
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:29.374Z

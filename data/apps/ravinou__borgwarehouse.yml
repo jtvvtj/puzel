@@ -1,0 +1,72 @@
+id: ravinou__borgwarehouse
+name: borgwarehouse
+owner: Ravinou
+repo: Ravinou/borgwarehouse
+url: https://github.com/Ravinou/borgwarehouse
+homepage: https://borgwarehouse.com
+description: A fast and modern WebUI for a BorgBackup's central repository server.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - nextjs
+  - react
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 681
+  forks: 40
+  openIssues: 8
+  pushedAt: 2026-11-13T20:44:36Z
+  createdAt: 2022-12-01T12:22:06Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Shell
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v3.8.1
+    publishedAt: 2026-11-13T20:20:29Z
+  defaultBranch: main
+  headSha: 981cf0f568f53d7202ba3105c1c090a382bae706
+  isTemplate: false
+  topics:
+    - backup
+    - borg
+    - borgbackup
+    - borgbackup-gui
+    - self-hosted
+    - docker
+    - borgbackup-docker
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 9.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:27.260Z

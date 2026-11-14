@@ -1,0 +1,68 @@
+id: plutonhq__pluton
+name: pluton
+owner: plutonhq
+repo: plutonhq/pluton
+url: https://github.com/plutonhq/pluton
+homepage: https://usepluton.com
+description: A modern, self-hosted backup solution for secure, encrypted backups across local and cloud storage.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 884
+  forks: 38
+  openIssues: 5
+  pushedAt: 2026-11-11T04:21:19Z
+  createdAt: 2025-11-19T04:00:15Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - Shell
+    - CSS
+    - JavaScript
+    - EJS
+  latestRelease:
+    tag: pluton-v0.23.0
+    publishedAt: 2026-11-11T04:12:16Z
+  defaultBranch: main
+  headSha: f325c305bf17c9799d504258fe4c79c8c99268d8
+  isTemplate: false
+  topics:
+    - 3-2-1-backup
+    - backup
+    - restic
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:13.533Z

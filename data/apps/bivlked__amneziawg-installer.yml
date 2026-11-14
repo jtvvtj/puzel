@@ -1,0 +1,76 @@
+id: bivlked__amneziawg-installer
+name: amneziawg-installer
+owner: bivlked
+repo: bivlked/amneziawg-installer
+url: https://github.com/bivlked/amneziawg-installer
+homepage: https://bivlked.github.io/amneziawg-installer/
+description: Install your own AmneziaWG 3.1 VPN server on a fresh Ubuntu or Debian VPS with one command. Made for networks that block WireGuard. No Docker, QR-code import, 2.0 on request for routers.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1544
+  forks: 118
+  openIssues: 8
+  pushedAt: 2026-11-13T17:51:52Z
+  createdAt: 2025-04-13T15:52:37Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+  latestRelease:
+    tag: v6.3.1
+    publishedAt: 2026-11-11T19:19:45Z
+  defaultBranch: main
+  headSha: f0eb82fecb4012f0302d53c0ed141a0c36d3ec93
+  isTemplate: false
+  topics:
+    - amneziawg
+    - bash
+    - privacy
+    - ubuntu
+    - vpn
+    - wireguard
+    - installer
+    - security
+    - anti-censorship
+    - dpi-bypass
+    - debian
+    - linux
+    - self-hosted
+    - vpn-server
+    - arm64
+    - automation
+    - raspberry-pi
+    - traffic-obfuscation
+    - double-vpn
+    - split-tunneling
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 12.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:37.710Z

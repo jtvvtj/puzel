@@ -1,0 +1,72 @@
+id: octobox__octobox
+name: octobox
+owner: octobox
+repo: octobox/octobox
+url: https://github.com/octobox/octobox
+homepage: https://octobox.io
+description: 📮 Untangle your GitHub Notifications
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack:
+  - rails
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4493
+  forks: 349
+  openIssues: 54
+  pushedAt: 2026-11-13T23:52:53Z
+  createdAt: 2016-12-16T23:29:16Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - HTML
+    - JavaScript
+    - SCSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: november-2026
+    publishedAt: 2026-11-01T00:03:50Z
+  defaultBranch: main
+  headSha: f7ad06ad7be7eed01587a398bbe2b9faa4adcb8a
+  isTemplate: false
+  topics:
+    - ruby
+    - notifications
+    - inbox
+    - github
+    - github-notifications
+    - octobox
+    - rails
+    - triage
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 16.3
+  recency: 20
+  scorecard: 11.4
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:00.809Z

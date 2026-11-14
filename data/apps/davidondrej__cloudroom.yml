@@ -1,0 +1,80 @@
+id: davidondrej__cloudroom
+name: cloudroom
+owner: davidondrej
+repo: davidondrej/cloudroom
+url: https://github.com/davidondrej/cloudroom
+homepage: https://www.cloudroom.dev
+description: Cloud agents for any harness. Claude Code, Codex, Pi, and OpenCode run in isolated sandboxes, and live sessions move between your Mac and the cloud.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1654
+  forks: 293
+  openIssues: 35
+  pushedAt: 2026-11-13T23:35:32Z
+  createdAt: 2026-09-17T18:56:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - Python
+    - CSS
+    - Shell
+  latestRelease:
+    tag: gui-v153
+    publishedAt: 2026-11-13T23:35:32Z
+  defaultBranch: main
+  headSha: 3208e7901159a20b9354907efa9e463196298bb8
+  isTemplate: false
+  topics:
+    - ai-agents
+    - background-agents
+    - claude-code
+    - cloud-agents
+    - codex
+    - coding-agents
+    - rust
+    - self-hosted
+    - claude
+    - claude-code-cli
+    - cloudroom
+    - codex-cli
+    - cursor
+    - hermes-agent
+    - omp
+    - opencode
+    - pi
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:34.580Z

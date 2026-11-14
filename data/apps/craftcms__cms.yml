@@ -1,0 +1,77 @@
+id: craftcms__cms
+name: cms
+owner: craftcms
+repo: craftcms/cms
+url: https://github.com/craftcms/cms
+homepage: https://craftcms.com
+description: Build bespoke content experiences with Craft.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack:
+  - vue
+  - graphql
+  - tailwind
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3628
+  forks: 713
+  openIssues: 482
+  pushedAt: 2026-11-13T22:49:16Z
+  createdAt: 2017-01-27T21:52:45Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - Twig
+    - SCSS
+    - Vue
+    - TypeScript
+  latestRelease:
+    tag: 5.12.1
+    publishedAt: 2026-11-10T11:44:09Z
+  defaultBranch: 5.x
+  headSha: a4ccf72df0fea71e3116d32706d5df5c4dc50d49
+  isTemplate: false
+  topics:
+    - cms
+    - craftcms
+    - yii2
+    - php
+    - twig
+    - php7
+    - content-management
+    - craft3
+    - php8
+    - graphql
+    - craft4
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 15.5
+  recency: 20
+  scorecard: 8.9
+  ci: 10
+  license: 3
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:29.807Z

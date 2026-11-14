@@ -1,0 +1,76 @@
+id: outline__outline
+name: outline
+owner: outline
+repo: outline/outline
+url: https://github.com/outline/outline
+homepage: https://www.getoutline.com
+description: The fastest knowledge base for growing teams. Beautiful, realtime collaborative, feature packed, and markdown compatible.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - docs
+stack:
+  - react
+  - postgres
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 41263
+  forks: 3659
+  openIssues: 28
+  pushedAt: 2026-11-14T00:01:26Z
+  createdAt: 2016-05-22T21:31:47Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - PLpgSQL
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v1.12.0
+    publishedAt: 2026-10-23T11:52:56Z
+  defaultBranch: main
+  headSha: 4fd9b6040085b918068ea051dd304ac8c078ddbe
+  isTemplate: false
+  topics:
+    - react
+    - wiki
+    - nodejs
+    - mobx
+    - slack
+    - javascript
+    - docker
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 24.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.916Z

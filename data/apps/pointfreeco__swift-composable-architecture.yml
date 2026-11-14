@@ -1,0 +1,63 @@
+id: pointfreeco__swift-composable-architecture
+name: swift-composable-architecture
+owner: pointfreeco
+repo: pointfreeco/swift-composable-architecture
+url: https://github.com/pointfreeco/swift-composable-architecture
+homepage: https://www.pointfree.co/collections/composable-architecture
+description: A library for building applications in a consistent and understandable way, with composition, testing, and ergonomics in mind.
+kind: app
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: MIT
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 15019
+  forks: 1685
+  openIssues: 16
+  pushedAt: 2026-11-05T06:02:49Z
+  createdAt: 2020-05-03T23:18:40Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Makefile
+  latestRelease:
+    tag: 1.26.2
+    publishedAt: 2026-08-28T21:10:35Z
+  defaultBranch: main
+  headSha: bf66bd83f3165fe4f5fdb9a6c99249276505723e
+  isTemplate: false
+  topics:
+    - architecture
+    - composition
+    - modularity
+    - testability
+    - swiftui
+    - uikit
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 20.6
+  recency: 20
+  scorecard: 6.8
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:38.077Z

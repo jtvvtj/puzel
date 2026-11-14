@@ -1,0 +1,81 @@
+id: drumandbytes__delistd
+name: delistd
+owner: drumandbytes
+repo: drumandbytes/delistd
+url: https://github.com/drumandbytes/delistd
+homepage: https://delistd.dev/
+description: Self-hosted, automated data broker removal tool (Incogni & DeleteMe alternative). Dispatches GDPR/CCPA requests from your own mailbox with a built-in Web UI, MCP server, and scheduler.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories: []
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 69
+  forks: 9
+  openIssues: 1
+  pushedAt: 2026-11-14T00:10:19Z
+  createdAt: 2026-08-20T10:29:20Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - CSS
+    - Go Template
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v2.4.0
+    publishedAt: 2026-11-14T00:10:19Z
+  defaultBranch: main
+  headSha: eae17e9ce84f37b3213190f8da8a7156be323d5f
+  isTemplate: false
+  topics:
+    - ccpa
+    - cli
+    - data-broker
+    - data-privacy
+    - data-removal
+    - gdpr
+    - golang
+    - opt-out
+    - privacy
+    - privacy-tools
+    - mcp
+    - mcp-server
+    - deleteme-alternative
+    - docker
+    - incogni-alternative
+    - self-hosted
+    - web-ui
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:49.002Z

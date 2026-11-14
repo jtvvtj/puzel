@@ -1,0 +1,57 @@
+id: jiayx__d2r-mobile-build
+name: d2r-mobile-build
+owner: jiayx
+repo: jiayx/d2r-mobile-build
+url: https://github.com/jiayx/d2r-mobile-build
+homepage: https://github.com/jiayx/d2r-mobile-build/releases/latest
+description: Reusable GitHub Actions source builds for jhaizhou-ops/d2r-mobile. Bring your own prepared game archive.
+kind: template
+platforms:
+  - web
+categories:
+  - games
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 449
+  forks: 137
+  openIssues: 3
+  pushedAt: 2026-11-12T16:03:44Z
+  createdAt: 2026-10-12T09:31:24Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: v2.3.0-build.20.1
+    publishedAt: 2026-11-06T13:43:10Z
+  defaultBranch: main
+  headSha: 5f7e0176bc02a99923df1eddcb769a271bfb654b
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 7.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:12.027Z

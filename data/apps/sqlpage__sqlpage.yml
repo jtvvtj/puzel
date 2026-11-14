@@ -1,0 +1,74 @@
+id: sqlpage__sqlpage
+name: SQLPage
+owner: sqlpage
+repo: sqlpage/SQLPage
+url: https://github.com/sqlpage/SQLPage
+homepage: https://sql-page.com
+description: Fast SQL-only data application builder. Automatically build a UI on top of SQL queries.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rust
+  - postgres
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2584
+  forks: 178
+  openIssues: 90
+  pushedAt: 2026-11-12T23:09:25Z
+  createdAt: 2022-07-31T23:50:19Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Handlebars
+    - SQL
+    - Shell
+    - Nix
+  latestRelease:
+    tag: v0.48.0
+    publishedAt: 2026-11-12T13:03:31Z
+  defaultBranch: main
+  headSha: 4cb43afc6cf1ff545466084fb3a811e8cffe281b
+  isTemplate: false
+  topics:
+    - database
+    - framework
+    - mysql
+    - postgresql
+    - server
+    - serverless
+    - sql
+    - sqlite
+    - web
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:28.843Z

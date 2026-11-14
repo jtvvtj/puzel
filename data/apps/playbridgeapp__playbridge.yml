@@ -1,0 +1,78 @@
+id: playbridgeapp__playbridge
+name: playbridge
+owner: playbridgeapp
+repo: playbridgeapp/playbridge
+url: https://github.com/playbridgeapp/playbridge
+homepage: https://playbridge.app/
+description: "Open-source casting suite (alpha) — browse on your phone, play on the big screen: Android TV, Apple TV, desktop or DLNA TVs. Local-network, no account. MPL-2.0."
+kind: app
+platforms:
+  - ios
+  - android
+  - server
+categories:
+  - media
+stack:
+  - flutter
+  - kotlin-android
+  - rust
+  - typescript
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 393
+  forks: 26
+  openIssues: 7
+  pushedAt: 2026-11-13T12:20:24Z
+  createdAt: 2026-06-03T19:49:13Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Swift
+    - Rust
+    - Dart
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: tv-geckoview-plugin-v0.16.0
+    publishedAt: 2026-11-04T15:26:08Z
+  defaultBranch: main
+  headSha: 52b094202c6fe71229b19560b9f2de3802bb65ad
+  isTemplate: false
+  topics:
+    - android-tv
+    - apple-tv
+    - casting
+    - chromecast-alternative
+    - dlna
+    - ios
+    - mpv
+    - privacy
+    - self-hosted
+    - tvos
+    - video-player
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 7.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:05.193Z

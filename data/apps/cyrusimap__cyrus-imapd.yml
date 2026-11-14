@@ -1,0 +1,64 @@
+id: cyrusimap__cyrus-imapd
+name: cyrus-imapd
+owner: cyrusimap
+repo: cyrusimap/cyrus-imapd
+url: https://github.com/cyrusimap/cyrus-imapd
+homepage: http://cyrusimap.org
+description: Cyrus IMAP is an email, contacts and calendar server
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - ai
+  - email
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 654
+  forks: 176
+  openIssues: 229
+  pushedAt: 2026-11-13T18:10:38Z
+  createdAt: 2016-05-18T01:33:49Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Perl
+    - C++
+    - M4
+    - Makefile
+    - Yacc
+  latestRelease:
+    tag: cyrus-imapd-3.12.4
+    publishedAt: 2026-09-09T01:29:57Z
+  defaultBranch: master
+  headSha: 373ea661b449169abaacd7d3aabd77bd9197694a
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 9.3
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 3
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:29.808Z

@@ -1,0 +1,58 @@
+id: git-up__gitup
+name: GitUp
+owner: git-up
+repo: git-up/GitUp
+url: https://github.com/git-up/GitUp
+homepage: http://gitup.co
+description: The Git interface you've been missing all your life has finally arrived.
+kind: app
+platforms:
+  - web
+categories:
+  - devtools
+stack: []
+license: GPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 12160
+  forks: 1514
+  openIssues: 359
+  pushedAt: 2026-10-08T17:03:59Z
+  createdAt: 2015-08-13T04:11:10Z
+  primaryLanguage: Objective-C
+  languages:
+    - Objective-C
+    - Shell
+    - C
+  latestRelease:
+    tag: v1.5.0
+    publishedAt: 2026-07-15T01:07:50Z
+  defaultBranch: master
+  headSha: ba6013f0e31959f2524b947ce8f24ee53a25868e
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 19.9
+  recency: 16
+  scorecard: 4.7
+  ci: 10
+  license: 8
+  forks: 4.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:50.248Z

@@ -1,0 +1,69 @@
+id: fineanmol__hacktoberfest2026
+name: Hacktoberfest2026
+owner: fineanmol
+repo: fineanmol/Hacktoberfest2026
+url: https://github.com/fineanmol/Hacktoberfest2026
+homepage: https://fineanmol.github.io/Hacktoberfest2026/
+description: Make your first Pull Request on Hacktoberfest 2026. Don't forget to spread love and if you like give us a ⭐️
+kind: template
+platforms:
+  - web
+categories: []
+stack: []
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2661
+  forks: 8593
+  openIssues: 8
+  pushedAt: 2026-10-03T22:28:25Z
+  createdAt: 2018-10-09T04:44:58Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v4.1.0
+    publishedAt: 2026-06-06T22:46:15Z
+  defaultBranch: master
+  headSha: e552b5fa73ef5221644d0a0c489c1fe5c78bd77c
+  isTemplate: true
+  topics:
+    - hacktoberfest
+    - digitalocean
+    - github
+    - pull-request
+    - opensource
+    - opensourcecode
+    - osc
+    - hacktoberfest-accepted
+    - opensource-projects
+    - hacktoberfest-approved
+    - hacktober2025
+    - hacktoberfest2026
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 14.4
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:08:57.772Z

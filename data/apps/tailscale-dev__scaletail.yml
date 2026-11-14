@@ -1,0 +1,67 @@
+id: tailscale-dev__scaletail
+name: ScaleTail
+owner: tailscale-dev
+repo: tailscale-dev/ScaleTail
+url: https://github.com/tailscale-dev/ScaleTail
+homepage: null
+description: Ready-to-run Docker Compose stacks for 120+ self-hosted apps, each with a Tailscale sidecar and automatic HTTPS
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2258
+  forks: 135
+  openIssues: 2
+  pushedAt: 2026-11-13T08:29:59Z
+  createdAt: 2024-08-29T07:35:40Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: 3507e154f486d27fe4c75b9dea6d06125078c415
+  isTemplate: false
+  topics:
+    - docker
+    - docker-compose
+    - sidecar
+    - tailscale
+    - hacktoberfest
+    - self-hosted
+    - zero-trust
+    - docker-compose-templates
+    - homelab
+    - selfhosted
+    - tailnet
+    - tailscale-serve
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:22.098Z

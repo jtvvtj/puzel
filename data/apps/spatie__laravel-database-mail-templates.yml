@@ -1,0 +1,61 @@
+id: spatie__laravel-database-mail-templates
+name: laravel-database-mail-templates
+owner: spatie
+repo: spatie/laravel-database-mail-templates
+url: https://github.com/spatie/laravel-database-mail-templates
+homepage: https://spatie.be/open-source
+description: Render Laravel mailables based on a mail template stored in the database
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - laravel
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 447
+  forks: 45
+  openIssues: 0
+  pushedAt: 2026-11-05T14:15:33Z
+  createdAt: 2018-10-11T11:32:51Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+  latestRelease:
+    tag: 3.7.2
+    publishedAt: 2026-02-21T21:50:48Z
+  defaultBranch: main
+  headSha: be361225bb31de5e3f146f8b72e1240aa4cf3bca
+  isTemplate: false
+  topics:
+    - php
+    - laravel
+    - mailable
+    - customize
+    - template
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 7.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:45:14.625Z

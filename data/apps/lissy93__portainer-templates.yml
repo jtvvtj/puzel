@@ -1,0 +1,66 @@
+id: lissy93__portainer-templates
+name: portainer-templates
+owner: lissy93
+repo: lissy93/portainer-templates
+url: https://github.com/lissy93/portainer-templates
+homepage: https://portainer-templates.as93.net
+description: 🚢 800+ 1-click Portainer app templates
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2932
+  forks: 346
+  openIssues: 0
+  pushedAt: 2026-11-13T17:58:32Z
+  createdAt: 2023-04-16T09:50:58Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v1.4.0
+    publishedAt: 2026-11-01T00:05:43Z
+  defaultBranch: main
+  headSha: 011decee511d10d14e8e2561cb884817121aa524
+  isTemplate: false
+  topics:
+    - docker
+    - portainer
+    - linux
+    - privacy
+    - self-hosted
+    - server
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:14.779Z

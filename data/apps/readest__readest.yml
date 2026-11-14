@@ -1,0 +1,87 @@
+id: readest__readest
+name: readest
+owner: readest
+repo: readest/readest
+url: https://github.com/readest/readest
+homepage: https://readest.com
+description: Readest is a modern, feature-rich ebook reader designed for avid readers offering seamless cross-platform access, powerful tools, and an intuitive interface to elevate your reading experience.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - nextjs
+  - tauri
+  - rust
+  - typescript
+  - docker
+  - react
+license: AGPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 26258
+  forks: 1870
+  openIssues: 159
+  pushedAt: 2026-11-12T17:22:12Z
+  createdAt: 2024-10-12T23:16:55Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Lua
+    - Kotlin
+    - Swift
+    - JavaScript
+  latestRelease:
+    tag: v0.12.20
+    publishedAt: 2026-11-05T22:40:01Z
+  defaultBranch: main
+  headSha: a60b7eee0892f5533edbaca7d6391cd3609e4173
+  isTemplate: false
+  topics:
+    - ebook
+    - ebook-reader
+    - epub
+    - foliate
+    - nextjs
+    - reader
+    - tauri
+    - tts
+    - cross-platform
+    - sync
+    - koreader
+    - pdf
+    - opds
+    - webdav
+    - calibre
+    - koreader-plugin
+    - kindle
+    - mobi
+    - crosspoint-plugin
+    - calibre-plugin
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.4
+  scorecardDate: 2026-11-12T17:22:31Z
+  scorecardVulns: 0
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 22.7
+  recency: 20
+  scorecard: 12.6
+  ci: 10
+  license: 8
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:41.951Z

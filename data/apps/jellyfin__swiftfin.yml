@@ -1,0 +1,63 @@
+id: jellyfin__swiftfin
+name: Swiftfin
+owner: jellyfin
+repo: jellyfin/Swiftfin
+url: https://github.com/jellyfin/Swiftfin
+homepage: null
+description: Native Jellyfin Client for iOS and tvOS
+kind: app
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: MPL-2.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 4280
+  forks: 658
+  openIssues: 50
+  pushedAt: 2026-11-13T18:41:31Z
+  createdAt: 2021-05-14T21:12:38Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Shell
+    - Ruby
+  latestRelease:
+    tag: 1.7.0
+    publishedAt: 2026-11-11T16:35:55Z
+  defaultBranch: main
+  headSha: e1f78c656c0284f11a7d35a14bd8bbf3072cd718
+  isTemplate: false
+  topics:
+    - jellyfin
+    - ios
+    - swiftui
+    - tvos
+    - swift
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 16.1
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:23.156Z

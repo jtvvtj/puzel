@@ -1,0 +1,84 @@
+id: suwayomi__suwayomi-tsumiru
+name: Suwayomi-Tsumiru
+owner: Suwayomi
+repo: Suwayomi/Suwayomi-Tsumiru
+url: https://github.com/Suwayomi/Suwayomi-Tsumiru
+homepage: https://tsumiru.app
+description: A manga and webtoon reader for your Suwayomi server
+kind: app
+platforms:
+  - ios
+  - android
+  - server
+categories: []
+stack:
+  - flutter
+  - kotlin-android
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 127
+  forks: 31
+  openIssues: 15
+  pushedAt: 2026-11-09T14:50:43Z
+  createdAt: 2026-06-19T01:57:00Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - C++
+    - Python
+    - CMake
+    - Kotlin
+    - Shell
+  latestRelease:
+    tag: v1.6.5
+    publishedAt: 2026-11-07T23:44:29Z
+  defaultBranch: main
+  headSha: c01ad2562fbc124d4f63a49664c6e3018c14616c
+  isTemplate: false
+  topics:
+    - android
+    - comics
+    - flutter
+    - manga
+    - manga-reader
+    - manhwa
+    - self-hosted
+    - suwayomi
+    - tachidesk
+    - webtoon
+    - ios
+    - linux
+    - manhwa-reader
+    - mihon
+    - offline-reading
+    - tachiyomi-alternative
+    - macos
+    - mangareader
+    - tachiyomi
+    - windows
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:19.795Z

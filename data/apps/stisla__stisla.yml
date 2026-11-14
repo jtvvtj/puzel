@@ -1,0 +1,68 @@
+id: stisla__stisla
+name: stisla
+owner: stisla
+repo: stisla/stisla
+url: https://github.com/stisla/stisla
+homepage: https://stisla.dev
+description: Component library built on constraint.
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3760
+  forks: 889
+  openIssues: 0
+  pushedAt: 2026-10-21T06:32:10Z
+  createdAt: 2018-12-10T09:09:28Z
+  primaryLanguage: CSS
+  languages:
+    - CSS
+    - JavaScript
+    - Nunjucks
+    - TypeScript
+    - HTML
+  latestRelease:
+    tag: "@stisla/vanilla@3.0.2"
+    publishedAt: 2026-07-05T15:51:26Z
+  defaultBranch: master
+  headSha: 1b2d21233eb04fd4da745abefd510ab012f49f5f
+  isTemplate: false
+  topics:
+    - bootstrap
+    - template
+    - admin
+    - ui
+    - stisla
+    - tailwind
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 4.7
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:16.037Z

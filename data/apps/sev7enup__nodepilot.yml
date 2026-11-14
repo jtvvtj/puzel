@@ -1,0 +1,85 @@
+id: sev7enup__nodepilot
+name: NodePilot
+owner: Sev7eNup
+repo: Sev7eNup/NodePilot
+url: https://github.com/Sev7eNup/NodePilot
+homepage: https://www.nodepilot.run
+description: Agentless Windows workflow orchestration. Self-hosted, open source, alternative to System Center Orchestrator with SCOrch workflow import.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ai
+stack:
+  - dotnet
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 164
+  forks: 22
+  openIssues: 14
+  pushedAt: 2026-11-12T21:32:30Z
+  createdAt: 2026-07-21T19:32:05Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - TypeScript
+    - PowerShell
+    - Python
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v1.5.4
+    publishedAt: 2026-11-11T07:23:50Z
+  defaultBranch: main
+  headSha: 86e0e0dd06012e9b9b3254e1240d33a396e51334
+  isTemplate: false
+  topics:
+    - automation
+    - dotnet
+    - low-code
+    - orchestration
+    - powershell
+    - scorch
+    - system-center-orchestrator
+    - windows
+    - winrm
+    - workflow-automation
+    - enterprise-software
+    - ai-agents
+    - devops
+    - it-automation
+    - mcp-server
+    - runbook-automation
+    - self-hosted
+    - sysadmin
+    - windows-server
+    - workflow-engine
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 4.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:33.910Z

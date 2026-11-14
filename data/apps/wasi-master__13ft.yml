@@ -1,0 +1,66 @@
+id: wasi-master__13ft
+name: 13ft
+owner: wasi-master
+repo: wasi-master/13ft
+url: https://github.com/wasi-master/13ft
+homepage: null
+description: My own custom 12ft.io replacement
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4365
+  forks: 234
+  openIssues: 4
+  pushedAt: 2026-11-08T18:38:41Z
+  createdAt: 2022-01-06T19:34:47Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v0.5.0
+    publishedAt: 2026-09-17T21:31:51Z
+  defaultBranch: main
+  headSha: e0674125890b6896f7b5b678f8f5d76361271a85
+  isTemplate: false
+  topics:
+    - paywall-blocker
+    - paywall-bypass
+    - paywall-bypasser
+    - python
+    - python3
+    - self-hosted
+    - selfhost
+    - selfhosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 16.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:02.813Z

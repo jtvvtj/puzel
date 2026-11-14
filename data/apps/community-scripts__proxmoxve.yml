@@ -1,0 +1,78 @@
+id: community-scripts__proxmoxve
+name: ProxmoxVE
+owner: community-scripts
+repo: community-scripts/ProxmoxVE
+url: https://github.com/community-scripts/ProxmoxVE
+homepage: https://community-scripts.org/
+description: Proxmox VE Helper-Scripts (Community Edition)
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - iot
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 30117
+  forks: 2944
+  openIssues: 6
+  pushedAt: 2026-11-14T00:21:12Z
+  createdAt: 2024-11-01T14:06:43Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+  latestRelease:
+    tag: 2026-11-13
+    publishedAt: 2026-11-14T00:21:14Z
+  defaultBranch: main
+  headSha: 7d269d510e095538b12e82582723a8f96b75fba8
+  isTemplate: false
+  topics:
+    - home-assistant
+    - home-automation
+    - homelab
+    - homelab-setup
+    - lxc
+    - proxmox
+    - proxmox-ve
+    - scripts
+    - vm
+    - authentification
+    - container
+    - docker
+    - network
+    - security
+    - smarthome
+    - alpine
+    - debian
+    - self-hosted
+    - self-hosting
+    - ubuntu
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 23.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:41.053Z

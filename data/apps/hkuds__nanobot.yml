@@ -1,0 +1,85 @@
+id: hkuds__nanobot
+name: nanobot
+owner: HKUDS
+repo: HKUDS/nanobot
+url: https://github.com/HKUDS/nanobot
+homepage: https://nanobot.wiki
+description: Your lightweight open-source personal agent.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 50068
+  forks: 8739
+  openIssues: 221
+  pushedAt: 2026-11-13T18:06:56Z
+  createdAt: 2026-02-01T07:16:15Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v0.4.1
+    publishedAt: 2026-11-06T15:55:22Z
+  defaultBranch: main
+  headSha: 5e9810c1ad22938e5245fbe5b7a0df938782bd42
+  isTemplate: false
+  topics:
+    - ai-agent
+    - ai-agents
+    - openclaw
+    - agent-framework
+    - chatbot
+    - chatops
+    - discord-bot
+    - llm-agents
+    - llms
+    - local-llm
+    - mcp
+    - model-context-protocol
+    - multi-agent
+    - openai-compatible
+    - personal-ai-assistant
+    - python
+    - self-hosted
+    - telegram-bot-ai-assistant
+    - webui
+    - workflow-automation
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:37.865Z

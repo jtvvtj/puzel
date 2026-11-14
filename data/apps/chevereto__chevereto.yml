@@ -1,0 +1,82 @@
+id: chevereto__chevereto
+name: chevereto
+owner: chevereto
+repo: chevereto/chevereto
+url: https://github.com/chevereto/chevereto
+homepage: https://chevereto.com
+description: The mature, battle-tested, high-end, OG self-hosted image and video hosting solution trusted since 2007. Build your own Flickr / Imgur media sharing platform with complete control over your content, data, and platform rules.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1014
+  forks: 91
+  openIssues: 6
+  pushedAt: 2026-11-02T20:43:08Z
+  createdAt: 2022-11-30T12:11:31Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - Hack
+    - HTML
+  latestRelease:
+    tag: 4.5.9
+    publishedAt: 2026-11-02T20:43:08Z
+  defaultBranch: "4.5"
+  headSha: 764037fc0edc5c599f80c6005d06735a79257982
+  isTemplate: false
+  topics:
+    - image-host
+    - image-hosting
+    - image-sharing
+    - image-sharing-website
+    - self-hosted
+    - video-hosting
+    - video-sharing
+    - media-sharing
+    - photo-management
+    - gallery
+    - photo-gallery
+    - photo-gallery-application
+    - photos
+    - aws-s3
+    - multi-language
+    - multi-storage
+    - multi-tenancy
+    - s3-compatible
+    - chunked-uploads
+    - media-embedding
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 10.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:14.709Z

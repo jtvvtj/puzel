@@ -1,0 +1,85 @@
+id: rudderlabs__rudder-server
+name: rudder-server
+owner: rudderlabs
+repo: rudderlabs/rudder-server
+url: https://github.com/rudderlabs/rudder-server
+homepage: https://www.rudderstack.com/
+description: Privacy and Security focused Segment-alternative, in Golang and React
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - media
+stack:
+  - go
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4517
+  forks: 84
+  openIssues: 25
+  pushedAt: 2026-11-13T10:47:28Z
+  createdAt: 2019-07-19T09:24:38Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - PLpgSQL
+    - Go Template
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: v1.93.0
+    publishedAt: 2026-11-10T09:24:00Z
+  defaultBranch: master
+  headSha: 6dff0cd24893972a82e84b0771295d52a39a625b
+  isTemplate: false
+  topics:
+    - privacy
+    - warehouse-management
+    - data-warehouse
+    - customer-data
+    - customer-data-pipeline
+    - customer-data-platform
+    - customer-data-lake
+    - segment-alternative
+    - data-integration
+    - data-synchronization
+    - etl
+    - bigquery
+    - redshift
+    - snowflake
+    - data-pipeline
+    - elt
+    - data-engineering
+    - cdp
+    - warehouse-native
+    - event-streaming
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 16.3
+  recency: 20
+  scorecard: 11.9
+  ci: 2
+  license: 3
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:35.258Z

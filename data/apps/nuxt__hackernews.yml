@@ -1,0 +1,69 @@
+id: nuxt__hackernews
+name: hackernews
+owner: nuxt
+repo: nuxt/hackernews
+url: https://github.com/nuxt/hackernews
+homepage: https://hn.nuxt.dev
+description: HackerNews clone built with Nuxt.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - nuxt
+  - vue
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1437
+  forks: 281
+  openIssues: 1
+  pushedAt: 2026-11-09T15:46:47Z
+  createdAt: 2017-06-02T18:54:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: d916a9f2e60caecf150b94a4489d4569473bfc21
+  isTemplate: true
+  topics:
+    - nuxt
+    - web-app
+    - isomorphic
+    - vue
+    - universal
+    - ssr
+    - pwa
+    - vuex
+    - vue-router
+    - nuxt-template
+    - nuxthub
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6.9
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 12.2
+  recency: 20
+  scorecard: 10.4
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:09.711Z

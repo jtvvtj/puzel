@@ -1,0 +1,59 @@
+id: minbrowser__min
+name: min
+owner: minbrowser
+repo: minbrowser/min
+url: https://github.com/minbrowser/min
+homepage: https://minbrowser.org/
+description: A fast, minimal browser that protects your privacy
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+license: Apache-2.0
+sources:
+  - awesome-electron
+metrics:
+  stars: 9252
+  forks: 874
+  openIssues: 577
+  pushedAt: 2026-11-08T22:06:35Z
+  createdAt: 2015-10-31T21:59:49Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v1.35.7
+    publishedAt: 2026-08-23T21:22:49Z
+  defaultBranch: master
+  headSha: 7ba23e7aecb1282a8217d3e5c1afeddec802fcac
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 6.3
+  ci: 0
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:09.860Z

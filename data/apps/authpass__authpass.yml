@@ -1,0 +1,85 @@
+id: authpass__authpass
+name: authpass
+owner: authpass
+repo: authpass/authpass
+url: https://github.com/authpass/authpass
+homepage: https://authpass.app/
+description: AuthPass - Password Manager based on Flutter for all platforms. Keepass 2.x (KDBX 3 and KDBX 4) compatible.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - ecommerce
+  - auth
+stack:
+  - flutter
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 2815
+  forks: 290
+  openIssues: 154
+  pushedAt: 2026-11-13T21:20:05Z
+  createdAt: 2019-08-22T09:05:36Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Shell
+    - Swift
+    - C++
+    - Ruby
+    - CMake
+  latestRelease:
+    tag: v1.9.11
+    publishedAt: 2024-02-04T12:52:32Z
+  defaultBranch: main
+  headSha: 88c76295b478674f02f778290a35dd3d1cef34f7
+  isTemplate: false
+  topics:
+    - flutter
+    - password-manager
+    - password-store
+    - android
+    - macos-application
+    - flutter-apps
+    - hacktoberfest
+    - kdbx
+    - keepass
+    - dart
+    - dartlang
+    - ios
+    - windows
+    - contributions-welcome
+    - help-wanted
+    - linux
+    - debian
+    - web
+    - security
+    - kdbx4
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 2.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 14.6
+  recency: 20
+  scorecard: 4.4
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:49.083Z

@@ -1,0 +1,67 @@
+id: killbill__killbill
+name: killbill
+owner: killbill
+repo: killbill/killbill
+url: https://github.com/killbill/killbill
+homepage: https://killbill.io
+description: Open-Source Subscription Billing & Payments Platform
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - finance
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5854
+  forks: 979
+  openIssues: 246
+  pushedAt: 2026-11-13T16:43:04Z
+  createdAt: 2012-10-21T20:55:05Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - JavaScript
+    - CSS
+    - Shell
+    - Mustache
+    - HTML
+  latestRelease:
+    tag: killbill-0.24.22
+    publishedAt: 2026-09-29T04:01:36Z
+  defaultBranch: master
+  headSha: 9a4838010e7e57f8e114180fa3331732af67f04f
+  isTemplate: false
+  topics:
+    - killbill
+    - billing
+    - payments
+    - subscriptions
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.6
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 17.2
+  recency: 20
+  scorecard: 6.9
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:48.915Z

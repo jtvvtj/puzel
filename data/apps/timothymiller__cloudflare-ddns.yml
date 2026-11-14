@@ -1,0 +1,74 @@
+id: timothymiller__cloudflare-ddns
+name: cloudflare-ddns
+owner: timothymiller
+repo: timothymiller/cloudflare-ddns
+url: https://github.com/timothymiller/cloudflare-ddns
+homepage: https://timknowsbest.com/free-dynamic-dns
+description: 🦀 Rust based dynamic DNS (DDNS) updater for Cloudflare
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - rust
+  - docker
+  - kubernetes
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 4564
+  forks: 431
+  openIssues: 4
+  pushedAt: 2026-11-09T07:32:49Z
+  createdAt: 2019-09-29T19:28:31Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Dockerfile
+    - Go Template
+    - Shell
+  latestRelease:
+    tag: v2.3.1
+    publishedAt: 2026-10-28T14:03:32Z
+  defaultBranch: master
+  headSha: 1cd73f0c523deba2b87d98210c43ed172debb27d
+  isTemplate: false
+  topics:
+    - dynamic-dns
+    - self-hosted
+    - raspberry-pi
+    - ddns-client
+    - docker-image
+    - ipv6
+    - cloudflare-ddns
+    - arm64
+    - amd64
+    - armv7
+    - rust
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 16.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:02.813Z

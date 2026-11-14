@@ -1,0 +1,76 @@
+id: lobbystack__lobbystack
+name: lobbystack
+owner: lobbystack
+repo: lobbystack/lobbystack
+url: https://github.com/lobbystack/lobbystack
+homepage: https://lobbystack.com
+description: "LobbyStack: open-source AI receptionist for phone calls, texts, and appointments. An alternative to Reception.ai, Upfirst, FrontDeskAI, etc.  ☎️🔥"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - crm-erp
+stack:
+  - drizzle
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 54
+  forks: 24
+  openIssues: 0
+  pushedAt: 2026-11-13T00:31:23Z
+  createdAt: 2026-03-10T13:06:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - PLpgSQL
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-09-27T15:27:35Z
+  defaultBranch: main
+  headSha: 3d3955beab6c7d78e0dab0505b2e87bcb145b5ea
+  isTemplate: false
+  topics:
+    - ai
+    - conversational-ai
+    - customer-support
+    - receptionist-ai
+    - typescript
+    - voice-ai
+    - voice-assistant
+    - ai-receptionist
+    - ai-voice-agent
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:57.383Z

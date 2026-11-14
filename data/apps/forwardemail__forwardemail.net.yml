@@ -1,0 +1,87 @@
+id: forwardemail__forwardemail.net
+name: forwardemail.net
+owner: forwardemail
+repo: forwardemail/forwardemail.net
+url: https://github.com/forwardemail/forwardemail.net
+homepage: https://forwardemail.net
+description: Open-source, privacy-focused email service for custom domains. Free email forwarding, encrypted mailboxes (IMAP/POP3), SMTP sending, calendars and contacts (CalDAV/CardDAV), webhooks, and an email API. Self-host it with Docker. A private alternative to Gmail, Mailchimp, and SendGrid.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - email
+stack:
+  - mongodb
+  - stripe
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1716
+  forks: 204
+  openIssues: 13
+  pushedAt: 2026-11-14T00:02:35Z
+  createdAt: 2019-12-17T19:47:57Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Pug
+    - Shell
+    - SCSS
+    - Python
+    - Jinja
+  latestRelease:
+    tag: v2.19.21
+    publishedAt: 2026-11-13T13:06:47Z
+  defaultBranch: master
+  headSha: 5adfc815abd99785be244dc11ceb4d4ca0aa934a
+  isTemplate: false
+  topics:
+    - caldav
+    - carddav
+    - custom-domain
+    - email
+    - email-api
+    - email-forwarding
+    - email-hosting
+    - email-service
+    - encryption
+    - gmail-alternative
+    - imap
+    - mail-server
+    - nodejs
+    - open-source
+    - openpgp
+    - pop3
+    - privacy
+    - self-hosted
+    - smtp
+    - webhooks
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: pending
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 12.8
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 3
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:09.512Z

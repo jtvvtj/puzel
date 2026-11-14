@@ -1,0 +1,70 @@
+id: darkatse__tauritavern
+name: TauriTavern
+owner: Darkatse
+repo: Darkatse/TauriTavern
+url: https://github.com/Darkatse/TauriTavern
+homepage: https://tauritavern.github.io
+description: The classic Sillytavern, now has been rewritten in Tauri/Rust.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2294
+  forks: 196
+  openIssues: 71
+  pushedAt: 2026-11-13T18:20:04Z
+  createdAt: 2025-04-17T13:13:08Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Rust
+    - TypeScript
+    - HTML
+    - CSS
+    - Kotlin
+  latestRelease:
+    tag: v2.4.0
+    publishedAt: 2026-10-22T10:27:21Z
+  defaultBranch: main
+  headSha: 85dc99089e3fcc9d3a0aafc085564bd642895261
+  isTemplate: false
+  topics:
+    - llm
+    - sillytavern
+    - tauri-app
+    - tauri
+    - rust
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:38.764Z

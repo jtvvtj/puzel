@@ -1,0 +1,77 @@
+id: hackjutsu__lepton
+name: Lepton
+owner: hackjutsu
+repo: hackjutsu/Lepton
+url: https://github.com/hackjutsu/Lepton
+homepage: https://hackjutsu.com/Lepton
+description: 💻     Democratizing Snippet Management (macOS/Win/Linux)
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - docs
+stack:
+  - react
+  - electron
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 10345
+  forks: 478
+  openIssues: 28
+  pushedAt: 2026-11-09T03:09:55Z
+  createdAt: 2016-12-30T22:29:25Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Rust
+    - SCSS
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-07-05T22:29:13Z
+  defaultBranch: master
+  headSha: cad8cd319e0562519ad9abd91a461492099d2051
+  isTemplate: false
+  topics:
+    - electron
+    - redux
+    - gists
+    - desktop-client
+    - electron-builder
+    - react
+    - markdown-editor
+    - notes
+    - snippets
+    - electron-app
+    - electron-application
+    - webpack3
+    - github-gist
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.4
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 19.3
+  recency: 20
+  scorecard: 6.6
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:07.802Z

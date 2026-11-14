@@ -1,0 +1,91 @@
+id: laurent22__joplin
+name: joplin
+owner: laurent22
+repo: laurent22/joplin
+url: https://github.com/laurent22/joplin
+homepage: https://joplinapp.org
+description: Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.
+kind: app
+platforms:
+  - desktop
+  - ios
+  - android
+  - cli
+categories:
+  - docs
+  - files
+stack:
+  - react-native
+  - electron
+  - kotlin-android
+  - typescript
+  - react
+license: NOASSERTION
+sources:
+  - top
+  - awesome-selfhosted
+  - awesome-react-native
+  - open-source-ios-apps
+metrics:
+  stars: 57171
+  forks: 6439
+  openIssues: 656
+  pushedAt: 2026-11-13T22:52:52Z
+  createdAt: 2017-01-16T21:49:41Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Rust
+    - HTML
+    - CSS
+    - Java
+  latestRelease:
+    tag: v3.7.22
+    publishedAt: 2026-10-28T22:32:59Z
+  defaultBranch: dev
+  headSha: 7aeed5a4a955d2b8db1d9e799c98ef54863d304d
+  isTemplate: false
+  topics:
+    - react-native
+    - nodejs
+    - onedrive
+    - android
+    - synchronisation
+    - electron
+    - evernote
+    - enex-files
+    - nextcloud
+    - webdav
+    - dropbox
+    - web-clipper
+    - joplin
+    - javascript
+    - note-taking
+    - notesnook
+    - obsidian
+    - standardnotes
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 4.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 6.3
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.917Z

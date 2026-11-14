@@ -1,0 +1,65 @@
+id: paulrberg__hardhat-template
+name: hardhat-template
+owner: PaulRBerg
+repo: PaulRBerg/hardhat-template
+url: https://github.com/PaulRBerg/hardhat-template
+homepage: null
+description: Hardhat-based template for developing Solidity smart contracts
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1971
+  forks: 554
+  openIssues: 2
+  pushedAt: 2026-10-30T14:45:53Z
+  createdAt: 2020-07-06T22:23:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Solidity
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 63d40a803ce7b580f21a34cc96a248893532a830
+  isTemplate: true
+  topics:
+    - ethereum
+    - solidity
+    - smart-contracts
+    - hardhat
+    - ethers
+    - typescript
+    - typechain
+    - blockchain
+    - template
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:10.712Z

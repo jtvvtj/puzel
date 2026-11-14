@@ -1,0 +1,70 @@
+id: johanohly__airtrail
+name: AirTrail
+owner: johanohly
+repo: johanohly/AirTrail
+url: https://github.com/johanohly/AirTrail
+homepage: http://airtrail.johan.ohly.dk/
+description: A modern, open-source personal flight tracking system
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - trpc
+  - prisma
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1710
+  forks: 112
+  openIssues: 8
+  pushedAt: 2026-11-09T21:33:58Z
+  createdAt: 2024-08-04T22:44:06Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - CSS
+    - Shell
+    - PLpgSQL
+  latestRelease:
+    tag: v3.14.0
+    publishedAt: 2026-11-01T14:59:25Z
+  defaultBranch: main
+  headSha: 550c288c59223848b6962c8f00f2e40ec228675c
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 7.6
+  scorecardDate: 2026-11-09T21:34:36Z
+  scorecardVulns: 0
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 12.8
+  recency: 20
+  scorecard: 11.4
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:25.489Z

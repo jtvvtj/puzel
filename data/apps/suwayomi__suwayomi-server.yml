@@ -1,0 +1,76 @@
+id: suwayomi__suwayomi-server
+name: Suwayomi-Server
+owner: Suwayomi
+repo: Suwayomi/Suwayomi-Server
+url: https://github.com/Suwayomi/Suwayomi-Server
+homepage: null
+description: A rewrite of Tachiyomi for the Desktop
+kind: app
+platforms:
+  - web
+  - android
+  - desktop
+  - server
+categories: []
+stack:
+  - kotlin-android
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 8060
+  forks: 497
+  openIssues: 153
+  pushedAt: 2026-11-12T01:40:37Z
+  createdAt: 2020-12-23T20:31:38Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Kotlin
+    - Shell
+    - HTML
+    - PowerShell
+    - C
+  latestRelease:
+    tag: v2.4.2366
+    publishedAt: 2026-09-30T03:11:16Z
+  defaultBranch: master
+  headSha: d5215280158b9b78d2e3ca46312e39dccde6b97b
+  isTemplate: false
+  topics:
+    - tachiyomi
+    - manga-reader
+    - mangareader
+    - tachidesk
+    - tachidesk-server
+    - manga
+    - desktop
+    - manga-downloader
+    - kotlin
+    - javalin
+    - hacktoberfest
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 18.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:49.038Z

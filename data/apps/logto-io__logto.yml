@@ -1,0 +1,88 @@
+id: logto-io__logto
+name: logto
+owner: logto-io
+repo: logto-io/logto
+url: https://github.com/logto-io/logto
+homepage: https://logto.io
+description: 🧑‍🚀 Authentication and authorization infrastructure for SaaS and AI apps, built on OIDC and OAuth 2.1 with multi-tenancy, SSO, and RBAC.
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - ai
+  - auth
+  - email
+stack:
+  - postgres
+  - typescript
+  - vite
+  - docker
+license: MPL-2.0
+sources:
+  - top
+metrics:
+  stars: 14929
+  forks: 1224
+  openIssues: 93
+  pushedAt: 2026-11-13T09:00:25Z
+  createdAt: 2021-06-19T03:01:50Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - HTML
+    - JavaScript
+    - PLpgSQL
+    - Shell
+  latestRelease:
+    tag: v1.46.0
+    publishedAt: 2026-11-05T06:09:21Z
+  defaultBranch: master
+  headSha: 59f7e2782506838fe9df646d5102562c508d8753
+  isTemplate: false
+  topics:
+    - authentication
+    - authorization
+    - identity
+    - openid-connect
+    - passwordless
+    - social-login
+    - oauth2
+    - typescript
+    - email
+    - sms
+    - jwt
+    - login
+    - mfa
+    - password
+    - rbac
+    - signup
+    - sso
+    - totp
+    - logto
+    - saml
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 20.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.663Z

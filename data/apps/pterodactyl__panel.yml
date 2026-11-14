@@ -1,0 +1,79 @@
+id: pterodactyl__panel
+name: panel
+owner: pterodactyl
+repo: pterodactyl/panel
+url: https://github.com/pterodactyl/panel
+homepage: https://pterodactyl.io
+description: Pterodactyl® is a free, open-source game server management panel built with PHP, React, and Go. Designed with security in mind, Pterodactyl runs all game servers in isolated Docker containers while exposing a beautiful and intuitive UI to end users.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - games
+stack:
+  - react
+  - laravel
+  - tailwind
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 9509
+  forks: 2751
+  openIssues: 122
+  pushedAt: 2026-11-11T19:34:29Z
+  createdAt: 2015-12-06T18:37:08Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - Blade
+    - CSS
+    - JavaScript
+    - Nix
+  latestRelease:
+    tag: v1.15.2
+    publishedAt: 2026-10-21T17:52:04Z
+  defaultBranch: 1.0-develop
+  headSha: 90b2aa87469da4fffd941b3c99f3c1ca48a01b78
+  isTemplate: false
+  topics:
+    - laravel
+    - opensource
+    - mit
+    - docker
+    - free
+    - tailwindcss
+    - react
+    - typescript
+    - golang
+    - games
+    - management-system
+    - php
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 19
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:24.666Z

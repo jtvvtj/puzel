@@ -1,0 +1,76 @@
+id: garlic-signage__garlic-hub
+name: garlic-hub
+owner: garlic-signage
+repo: garlic-signage/garlic-hub
+url: https://github.com/garlic-signage/garlic-hub
+homepage: https://garlic-signage.com/garlic-hub/
+description: Digital Signage Software - Device and Content Management (CMS)
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 152
+  forks: 22
+  openIssues: 10
+  pushedAt: 2026-11-13T00:10:51Z
+  createdAt: 2024-09-29T14:56:36Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - Mustache
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v1.2.0
+    publishedAt: 2026-11-02T21:46:27Z
+  defaultBranch: main
+  headSha: 68d883a92c358be482a4eaf0c62419dd1827db5c
+  isTemplate: false
+  topics:
+    - digital-signage
+    - dooh
+    - narrowcasting
+    - public-display
+    - advertising-screens
+    - display-management
+    - cms
+    - device-management
+    - content-management-system
+    - smil
+    - self-hosted
+    - self-hosting
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:15.400Z

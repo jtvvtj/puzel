@@ -1,0 +1,85 @@
+id: djangocrm__django-crm
+name: django-crm
+owner: DjangoCRM
+repo: DjangoCRM/django-crm
+url: https://github.com/DjangoCRM/django-crm
+homepage: https://DjangoCRM.github.io/info/
+description: CRM and Task management software, Email marketing and many more. Django CRM software app is built for individual use by businesses of any size or freelancers and is designed to provide easy customization and quick development. ✨
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - analytics
+  - email
+  - crm-erp
+stack:
+  - django
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 649
+  forks: 409
+  openIssues: 1
+  pushedAt: 2026-11-13T16:02:17Z
+  createdAt: 2024-06-23T13:13:53Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v3.1.0
+    publishedAt: 2026-10-17T11:03:07Z
+  defaultBranch: main
+  headSha: f928e3ba7533b79f5adec25e6db077c86e6c3ac5
+  isTemplate: false
+  topics:
+    - crm-system
+    - crm
+    - sales
+    - email-marketing
+    - customer-segmentation
+    - django
+    - django-crm
+    - python
+    - todo-list
+    - django-framework
+    - todoapp
+    - task-management
+    - team
+    - marketing-automation
+    - marketing-analytics
+    - reports
+    - sales-analysis
+    - customer
+    - self-hosted
+    - email-automation
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 9.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:40.521Z

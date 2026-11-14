@@ -1,0 +1,80 @@
+id: mnfst__llm-gateway
+name: llm-gateway
+owner: mnfst
+repo: mnfst/llm-gateway
+url: https://github.com/mnfst/llm-gateway
+homepage: https://manifest.build
+description: Open Source LLM Gateway 🦚
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - analytics
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 7634
+  forks: 528
+  openIssues: 24
+  pushedAt: 2026-11-12T11:30:02Z
+  createdAt: 2022-09-27T16:33:35Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+    - HCL
+    - Dockerfile
+  latestRelease:
+    tag: manifest@6.29.1
+    publishedAt: 2026-11-09T08:12:04Z
+  defaultBranch: main
+  headSha: 6e4b2f476964e52d2be4061063e0d1f4f0bb9e05
+  isTemplate: false
+  topics:
+    - openclaw
+    - cost-tracking
+    - llm-observability
+    - token-tracking
+    - llm-router
+    - hermes-agent
+    - ai
+    - ai-
+    - byok
+    - gateway
+    - open-source
+    - ai-sdk
+    - openai-api
+    - anthropic
+    - subscription
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 18.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:59.755Z

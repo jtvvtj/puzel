@@ -1,0 +1,67 @@
+id: element-hq__element-web
+name: element-web
+owner: element-hq
+repo: element-hq/element-web
+url: https://github.com/element-hq/element-web
+homepage: https://element.io
+description: A glossy Matrix collaboration client for the web.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - express
+  - typescript
+license: AGPL-3.0
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 13659
+  forks: 2831
+  openIssues: 3582
+  pushedAt: 2026-11-13T22:25:44Z
+  createdAt: 2015-07-22T05:32:15Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - HTML
+    - JavaScript
+    - Shell
+    - Python
+  latestRelease:
+    tag: v1.12.35
+    publishedAt: 2026-11-12T17:17:30Z
+  defaultBranch: develop
+  headSha: 75eaab6ca5ac7ab4bac91a6097c8e77bb469455d
+  isTemplate: false
+  topics:
+    - hacktoberfest
+    - matrix
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 20.3
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.840Z

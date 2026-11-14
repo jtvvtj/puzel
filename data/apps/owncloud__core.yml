@@ -1,0 +1,77 @@
+id: owncloud__core
+name: core
+owner: owncloud
+repo: owncloud/core
+url: https://github.com/owncloud/core
+homepage: https://owncloud.com
+description: ":cloud: ownCloud web server core (Files, DAV, etc.)"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 8852
+  forks: 2061
+  openIssues: 113
+  pushedAt: 2026-11-13T07:26:32Z
+  createdAt: 2012-08-25T10:32:48Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - Gherkin
+    - CSS
+    - Shell
+    - Starlark
+  latestRelease:
+    tag: v11.1.0
+    publishedAt: 2026-11-03T09:51:47Z
+  defaultBranch: master
+  headSha: fc4d532491157349c3b0814996a107131c4ae5e2
+  isTemplate: false
+  topics:
+    - owncloud
+    - php
+    - javascript
+    - sharing
+    - self-hosting
+    - enterprise
+    - file-sync
+    - file-sharing
+    - federated
+    - platform
+    - self-hosted
+    - server
+    - webdav
+    - owncloud-classic
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 18.7
+  recency: 20
+  scorecard: 11.7
+  ci: 10
+  license: 8
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:42.715Z

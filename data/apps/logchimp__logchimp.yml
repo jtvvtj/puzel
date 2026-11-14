@@ -1,0 +1,71 @@
+id: logchimp__logchimp
+name: logchimp
+owner: logchimp
+repo: logchimp/logchimp
+url: https://github.com/logchimp/logchimp
+homepage: https://logchimp.app
+description: 🔥 🔥 🔥 Open Source Canny, ProductBoard, UserJot Alternative. Track your customers feedback to build better products with LogChimp. ⭐️ Star to support our work!
+kind: app
+platforms:
+  - web
+categories:
+  - forms
+stack:
+  - vue
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-vue
+metrics:
+  stars: 1137
+  forks: 213
+  openIssues: 144
+  pushedAt: 2026-11-13T18:47:54Z
+  createdAt: 2020-01-19T09:52:22Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - Shell
+    - JavaScript
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v0.9.4
+    publishedAt: 2026-11-02T11:28:43Z
+  defaultBranch: master
+  headSha: a1fe31bff6635e5af1401a0ff39782d6e80e1c56
+  isTemplate: false
+  topics:
+    - user-feedback
+    - hacktoberfest
+    - product-roadmap
+    - customer-feedback
+    - feedback
+    - product-management
+    - roadmap
+    - production-ready
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 11.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:00.755Z

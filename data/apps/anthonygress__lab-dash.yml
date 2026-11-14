@@ -1,0 +1,84 @@
+id: anthonygress__lab-dash
+name: lab-dash
+owner: AnthonyGress
+repo: AnthonyGress/lab-dash
+url: https://github.com/AnthonyGress/lab-dash
+homepage: null
+description: An open-source dashboard designed to manage your server/homelab applications and services.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - landing
+  - analytics
+stack:
+  - react
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 733
+  forks: 51
+  openIssues: 22
+  pushedAt: 2026-11-11T21:12:43Z
+  createdAt: 2025-02-14T20:59:51Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Dockerfile
+    - HTML
+    - Go Template
+  latestRelease:
+    tag: v1.3.8
+    publishedAt: 2026-07-21T08:06:24Z
+  defaultBranch: main
+  headSha: 06ed8d0fe2b3fbb5672b2cbbd6a047b1ee919043
+  isTemplate: false
+  topics:
+    - dashboard
+    - docker
+    - docker-compose
+    - homelab
+    - metrics
+    - nodejs
+    - react
+    - server
+    - typescript
+    - rest-api
+    - self-hosted
+    - application-dashboard
+    - homepage
+    - jellyfin
+    - plex
+    - radarr
+    - sonarr
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 9.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:23.130Z

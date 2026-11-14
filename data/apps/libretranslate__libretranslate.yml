@@ -1,0 +1,68 @@
+id: libretranslate__libretranslate
+name: LibreTranslate
+owner: LibreTranslate
+repo: LibreTranslate/LibreTranslate
+url: https://github.com/LibreTranslate/LibreTranslate
+homepage: https://libretranslate.com
+description: Free and Open Source Machine Translation API. Self-hosted, offline capable and easy to setup.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - django
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 17642
+  forks: 1845
+  openIssues: 134
+  pushedAt: 2026-11-10T18:02:12Z
+  createdAt: 2020-12-19T19:19:34Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - CSS
+    - Dockerfile
+    - Shell
+    - Batchfile
+  latestRelease:
+    tag: v1.9.6
+    publishedAt: 2026-05-26T17:45:39Z
+  defaultBranch: main
+  headSha: 3fc6e379a6685ccd7d783bd37a34984321918dfd
+  isTemplate: false
+  topics:
+    - translation
+    - translate
+    - api
+    - machine
+    - translator
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 21.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:25.465Z

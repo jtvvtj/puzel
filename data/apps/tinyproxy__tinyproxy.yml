@@ -1,0 +1,61 @@
+id: tinyproxy__tinyproxy
+name: tinyproxy
+owner: tinyproxy
+repo: tinyproxy/tinyproxy
+url: https://github.com/tinyproxy/tinyproxy
+homepage: null
+description: tinyproxy - a light-weight HTTP/HTTPS proxy daemon for POSIX operating systems
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6060
+  forks: 768
+  openIssues: 118
+  pushedAt: 2026-11-11T23:13:41Z
+  createdAt: 2015-12-07T14:11:44Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Perl
+    - M4
+    - Shell
+    - Makefile
+    - HTML
+  latestRelease:
+    tag: 1.11.3
+    publishedAt: 2026-03-07T14:28:38Z
+  defaultBranch: master
+  headSha: eca64f0988089602bc97c614078974d4b3abcd97
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.8
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 17.4
+  recency: 20
+  scorecard: 7.2
+  ci: 10
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:35.698Z

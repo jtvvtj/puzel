@@ -1,0 +1,90 @@
+id: ghostfolio__ghostfolio
+name: ghostfolio
+owner: ghostfolio
+repo: ghostfolio/ghostfolio
+url: https://github.com/ghostfolio/ghostfolio
+homepage: https://Ghostfol.io
+description: Open Source Wealth Management Software. Angular + NestJS + Prisma + Nx + TypeScript 🤍
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - landing
+  - finance
+stack:
+  - react
+  - angular
+  - express
+  - nestjs
+  - prisma
+  - stripe
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 9705
+  forks: 1420
+  openIssues: 173
+  pushedAt: 2026-11-13T08:42:27Z
+  createdAt: 2021-04-13T19:51:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - SCSS
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: 3.99.0
+    publishedAt: 2026-11-07T20:30:52Z
+  defaultBranch: main
+  headSha: f58465aea78dd0c386cf9bcde5a22fbcf508911a
+  isTemplate: false
+  topics:
+    - wealth-management
+    - web
+    - software
+    - angular
+    - typescript
+    - prisma
+    - portfolio
+    - etf
+    - stock
+    - nestjs
+    - tracker
+    - oss
+    - finance
+    - fintech
+    - investing
+    - trading
+    - personal-finance
+    - hacktoberfest
+    - ghostfolio
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 19.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:34.456Z

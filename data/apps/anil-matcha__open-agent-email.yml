@@ -1,0 +1,85 @@
+id: anil-matcha__open-agent-email
+name: open-agent-email
+owner: Anil-matcha
+repo: Anil-matcha/open-agent-email
+url: https://github.com/Anil-matcha/open-agent-email
+homepage: null
+description: "Open-source email infrastructure for AI agents: secure inboxes, REST and MCP APIs, SMTP, human approval workflows, signed webhooks, and Python and TypeScript SDKs. Self-host with Docker and PostgreSQL."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+  - email
+stack:
+  - fastapi
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2132
+  forks: 391
+  openIssues: 2
+  pushedAt: 2026-10-22T08:07:45Z
+  createdAt: 2023-05-05T05:41:49Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - CSS
+    - Dockerfile
+    - Mako
+  latestRelease: null
+  defaultBranch: main
+  headSha: 0f307a6bf0341c8ff5b950a6dfa4aa23b919d079
+  isTemplate: false
+  topics:
+    - open-source
+    - ai-agents
+    - agent-email
+    - agentic-ai
+    - aws-ses
+    - developer-tools
+    - email-api
+    - email-automation
+    - email-infrastructure
+    - fastapi
+    - human-in-the-loop
+    - imap
+    - mcp
+    - python
+    - rest-api
+    - sdk
+    - self-hosted
+    - smtp
+    - typescript
+    - webhooks
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 13.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:24.511Z

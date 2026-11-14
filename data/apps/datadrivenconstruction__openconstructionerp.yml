@@ -1,0 +1,88 @@
+id: datadrivenconstruction__openconstructionerp
+name: OpenConstructionERP
+owner: datadrivenconstruction
+repo: datadrivenconstruction/OpenConstructionERP
+url: https://github.com/datadrivenconstruction/OpenConstructionERP
+homepage: https://openconstructionerp.com
+description: Open-source construction ERP - BOQ, PDF/CAD/BIM takeoff, AI cost matching, 293 guided cases. 120,000+ priced positions, 44 languages, 190+ modules, cost data for 40+ markets. AGPL-3.0. pip install openconstructionerp
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - forms
+  - crm-erp
+stack:
+  - fastapi
+  - postgres
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1399
+  forks: 422
+  openIssues: 3
+  pushedAt: 2026-11-14T00:15:49Z
+  createdAt: 2026-04-02T14:59:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - JavaScript
+    - HTML
+    - Rust
+    - CSS
+  latestRelease:
+    tag: v19.4.0
+    publishedAt: 2026-11-13T01:29:43Z
+  defaultBranch: main
+  headSha: e6f6aad638bc63fd533e0fbe7bea91f50ad0f524
+  isTemplate: false
+  topics:
+    - ai
+    - bim
+    - boq
+    - cad
+    - construction
+    - cost-estimation
+    - erp
+    - fastapi
+    - ifc
+    - takeoff
+    - open-source
+    - construction-management
+    - cost-management
+    - postgresql
+    - python
+    - quantity-surveying
+    - construction-estimating
+    - din276
+    - gaeb
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.7
+  scorecardDate: 2026-11-13T14:29:52Z
+  scorecardVulns: 0
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 12.1
+  recency: 20
+  scorecard: 10.1
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:42.038Z

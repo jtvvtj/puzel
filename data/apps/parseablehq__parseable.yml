@@ -1,0 +1,86 @@
+id: parseablehq__parseable
+name: parseable
+owner: parseablehq
+repo: parseablehq/parseable
+url: https://github.com/parseablehq/parseable
+homepage: https://parseable.com
+description: Parseable is an open source, unified infrastructure observability platform built in Rust on a data lake architecture. It tracks logs, metrics, traces, and events across apps, agents, and systems, reducing storage costs by up to 90% through columnar telemetry compression.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - ai
+stack:
+  - rust
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2577
+  forks: 184
+  openIssues: 11
+  pushedAt: 2026-11-13T14:08:57Z
+  createdAt: 2022-08-03T07:44:02Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - Python
+    - PowerShell
+    - Dockerfile
+    - Handlebars
+  latestRelease:
+    tag: v3.2.6
+    publishedAt: 2026-10-26T05:27:11Z
+  defaultBranch: main
+  headSha: c63832b752250d4d8baa997776d2334c710980c5
+  isTemplate: false
+  topics:
+    - cloud-native
+    - rust
+    - log-storage
+    - agent-observability
+    - apm
+    - dashboards
+    - events
+    - metrics
+    - observability
+    - opensource
+    - opentelemetry
+    - prometheus
+    - promql
+    - self-hosted
+    - telemetry
+    - alerting
+    - object-storage
+    - parquet
+    - s3
+    - grafana-alternative
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:17.894Z

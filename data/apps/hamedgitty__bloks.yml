@@ -1,0 +1,90 @@
+id: hamedgitty__bloks
+name: bloks
+owner: hamedgitty
+repo: hamedgitty/bloks
+url: https://github.com/hamedgitty/bloks
+homepage: https://bloks.dev
+description: A local-first desktop app for running a team of AI agents on Claude Code, Codex, Cursor, Cline and more, on your own computer.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 316
+  forks: 47
+  openIssues: 10
+  pushedAt: 2026-11-12T14:17:08Z
+  createdAt: 2026-08-20T15:30:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Swift
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v3.2.8
+    publishedAt: 2026-11-10T19:36:24Z
+  defaultBranch: main
+  headSha: 18a9ad7abda828e8b46c86db2a7c65e735cf6064
+  isTemplate: false
+  topics:
+    - ai-agents
+    - llm
+    - local-first
+    - agent-client-protocol
+    - agent-orchestration
+    - claude-code
+    - cline
+    - codex
+    - cursor
+    - desktop-app
+    - grok-bot
+    - grok-bot-alternative
+    - mcp
+    - multi-agent
+    - personal-assistant
+    - self-hosted
+    - agent-team
+    - ai-agent
+    - coding-agents
+    - openclaw-alternative
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 6.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:25.702Z

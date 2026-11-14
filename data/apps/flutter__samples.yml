@@ -1,0 +1,60 @@
+id: flutter__samples
+name: samples
+owner: flutter
+repo: flutter/samples
+url: https://github.com/flutter/samples
+homepage: https://docs.flutter.dev/reference/learning-resources
+description: A collection of Flutter examples and demos
+kind: example
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - flutter
+license: NOASSERTION
+sources:
+  - awesome-flutter
+metrics:
+  stars: 19295
+  forks: 7846
+  openIssues: 12
+  pushedAt: 2026-11-11T21:10:09Z
+  createdAt: 2018-06-08T21:28:03Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - C
+    - C++
+    - CMake
+    - Kotlin
+    - Swift
+  latestRelease: null
+  defaultBranch: main
+  headSha: 12a191622909214b516b0626fc1413be1000d12c
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.1
+  scorecardDate: 2024-08-15T07:36:56Z
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 21.6
+  recency: 20
+  scorecard: 12.1
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:39.420Z

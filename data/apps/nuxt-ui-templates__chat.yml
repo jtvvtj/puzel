@@ -1,0 +1,73 @@
+id: nuxt-ui-templates__chat
+name: chat
+owner: nuxt-ui-templates
+repo: nuxt-ui-templates/chat
+url: https://github.com/nuxt-ui-templates/chat
+homepage: https://chat-template.nuxt.dev
+description: Nuxt AI Chatbot Template made with Nuxt UI and Vercel AI SDK.
+kind: template
+platforms:
+  - web
+categories:
+  - chat
+  - ai
+stack:
+  - nuxt
+  - vue
+  - drizzle
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 379
+  forks: 112
+  openIssues: 2
+  pushedAt: 2026-11-11T10:57:34Z
+  createdAt: 2025-03-20T10:21:04Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - TypeScript
+    - JavaScript
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 27334fab624bedf710ae930505b55538d45e119c
+  isTemplate: true
+  topics:
+    - ai
+    - chat
+    - chatbot
+    - nuxt
+    - nuxt-ui
+    - nuxthub
+    - vue
+    - ai-gateway
+    - ai-sdk
+    - drizzle-orm
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 7.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:09:44.637Z

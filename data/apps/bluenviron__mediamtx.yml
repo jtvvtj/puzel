@@ -1,0 +1,83 @@
+id: bluenviron__mediamtx
+name: mediamtx
+owner: bluenviron
+repo: bluenviron/mediamtx
+url: https://github.com/bluenviron/mediamtx
+homepage: https://mediamtx.org
+description: Ready-to-use Media-over-QUIC / SRT / WebRTC / RTSP / RTMP / LL-HLS / MPEG-TS / RTP live media server and media proxy that allows to read, publish, proxy, record and playback real-time video and audio streams.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - go
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 20679
+  forks: 2453
+  openIssues: 169
+  pushedAt: 2026-11-13T18:40:59Z
+  createdAt: 2019-12-28T20:08:43Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - HTML
+    - Dockerfile
+    - Makefile
+    - C
+  latestRelease:
+    tag: v1.21.3
+    publishedAt: 2026-10-25T11:06:09Z
+  defaultBranch: main
+  headSha: 703b6393e56594977724fc5d33c3a887eb4c4d15
+  isTemplate: false
+  topics:
+    - rtsp
+    - rtp
+    - rtcp
+    - streaming
+    - golang
+    - go
+    - rtsp-server
+    - rtsp-proxy
+    - rtmp
+    - rtmp-server
+    - rtmp-proxy
+    - rtsp-relay
+    - media-server
+    - obs-studio
+    - hls
+    - webrtc
+    - webrtc-proxy
+    - srt
+    - media-over-quic
+    - moq
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 21.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:41.849Z

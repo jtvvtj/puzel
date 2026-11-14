@@ -1,0 +1,85 @@
+id: helicalinsight__helicalinsight
+name: helicalinsight
+owner: helicalinsight
+repo: helicalinsight/helicalinsight
+url: https://github.com/helicalinsight/helicalinsight
+homepage: https://www.helicalinsight.com/
+description: Free, open source BI platform with AI conversational analytics (BYO-LLM), pixel-perfect paginated reports, interactive dashboards, SSO, embedding, multi-tenancy & row-level security. Every feature free in Community Edition. Self-hosted, Docker-ready
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - ai
+  - auth
+stack: []
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1114
+  forks: 786
+  openIssues: 2
+  pushedAt: 2026-11-11T10:33:14Z
+  createdAt: 2016-09-12T10:31:22Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Java
+    - Python
+    - SCSS
+    - HTML
+    - Groovy
+  latestRelease:
+    tag: v7.0.0
+    publishedAt: 2026-07-30T13:43:52Z
+  defaultBranch: master
+  headSha: 39638897cf980faf9c711f602f80a6ac67f59ce2
+  isTemplate: false
+  topics:
+    - agentic-bi
+    - ai-analytics
+    - bi-tools
+    - business-analytics
+    - business-inteligence
+    - dashboards
+    - data-anlaytics
+    - data-visualisation
+    - embedded-analytics
+    - jasperreports
+    - lightdash
+    - metabase
+    - multi-tenancy
+    - open-source
+    - pentaho
+    - row-level-security
+    - self-hosted
+    - sso
+    - superset
+    - birt
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:54.537Z

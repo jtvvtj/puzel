@@ -1,0 +1,83 @@
+id: codelibs__fess
+name: fess
+owner: codelibs
+repo: codelibs/fess
+url: https://github.com/codelibs/fess
+homepage: https://fess.codelibs.org
+description: Open-source, self-hosted enterprise & site search server built on OpenSearch. Crawls web / file / DB / cloud sources, 20+ languages, REST API, and AI/RAG & semantic search. Apache-2.0.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1148
+  forks: 177
+  openIssues: 15
+  pushedAt: 2026-11-14T00:05:11Z
+  createdAt: 2013-09-13T04:50:05Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - JavaScript
+    - HTML
+    - Shell
+    - CSS
+    - Batchfile
+  latestRelease:
+    tag: fess-15.9.0
+    publishedAt: 2026-10-15T08:37:37Z
+  defaultBranch: main
+  headSha: 687e88aa4ec51390691cc1e9355b0095cf283cec
+  isTemplate: false
+  topics:
+    - java
+    - elasticsearch
+    - full-text-search
+    - lucene
+    - crawler
+    - enterprise-search
+    - search-engine
+    - search
+    - ai-search
+    - docker
+    - elasticsearch-alternative
+    - llm
+    - mcp
+    - opensearch
+    - rag
+    - rest-api
+    - self-hosted
+    - semantic-search
+    - site-search
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.3
+  recency: 20
+  scorecard: 5.1
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:00.491Z

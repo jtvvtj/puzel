@@ -1,0 +1,80 @@
+id: mailcow__mailcow-dockerized
+name: mailcow-dockerized
+owner: mailcow
+repo: mailcow/mailcow-dockerized
+url: https://github.com/mailcow/mailcow-dockerized
+homepage: https://mailcow.email
+description: "mailcow: dockerized - 🐮 + 🐋 = 💕"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 13805
+  forks: 1868
+  openIssues: 439
+  pushedAt: 2026-11-12T21:58:33Z
+  createdAt: 2016-12-09T19:38:35Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - Twig
+    - CSS
+    - Shell
+    - Python
+  latestRelease:
+    tag: 2026-11
+    publishedAt: 2026-11-05T10:23:25Z
+  defaultBranch: master
+  headSha: 84828d95312c40922561fea248ce646251debe41
+  isTemplate: false
+  topics:
+    - mailcow
+    - mailserver
+    - groupware
+    - sogo
+    - rspamd
+    - postfix
+    - dovecot
+    - docker
+    - servercow
+    - hacktoberfest
+    - clamav
+    - acme
+    - mail
+    - docker-compose
+    - olefy
+    - smtp
+    - imap
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.7
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 20.3
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 8
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:59.755Z

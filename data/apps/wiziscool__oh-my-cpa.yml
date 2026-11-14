@@ -1,0 +1,89 @@
+id: wiziscool__oh-my-cpa
+name: oh-my-cpa
+owner: WizisCool
+repo: WizisCool/oh-my-cpa
+url: https://github.com/WizisCool/oh-my-cpa
+homepage: https://omc-demo.junze.dev
+description: Modern web console for CLIProxyAPI v8+ with provider and OAuth management, live routing, request analytics, pricing, and MCP.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - ai
+  - auth
+stack:
+  - react
+  - go
+  - shadcn
+  - typescript
+  - docker
+  - tailwind
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 387
+  forks: 45
+  openIssues: 2
+  pushedAt: 2026-11-13T23:49:55Z
+  createdAt: 2026-09-12T10:27:41Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - CSS
+    - JavaScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v0.4.1
+    publishedAt: 2026-11-13T21:29:08Z
+  defaultBranch: main
+  headSha: 1441b5aab1d360cf0fd4cee147bc94fdd045bc41
+  isTemplate: false
+  topics:
+    - ai-gateway
+    - cliproxyapi
+    - cpa
+    - dashboard
+    - golang
+    - llm
+    - observability
+    - proxy
+    - react
+    - self-hosted
+    - sqlite
+    - telemetry
+    - ai-agent
+    - cost-tracking
+    - docker
+    - mcp
+    - oauth
+    - shadcn-ui
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 7.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:06.496Z

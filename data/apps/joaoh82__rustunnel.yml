@@ -1,0 +1,74 @@
+id: joaoh82__rustunnel
+name: rustunnel
+owner: joaoh82
+repo: joaoh82/rustunnel
+url: https://github.com/joaoh82/rustunnel
+homepage: https://rustunnel.com
+description: Self-hosted, secure tunnel server in Rust. Expose local HTTP/HTTPS/TCP/UDP services to the public internet via TLS-encrypted WebSocket. Open-source, pay-as-you-go managed option, MCP server for AI agents.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - rust
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 664
+  forks: 49
+  openIssues: 2
+  pushedAt: 2026-11-05T10:45:14Z
+  createdAt: 2026-03-10T21:25:25Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - HTML
+    - Shell
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v0.8.9
+    publishedAt: 2026-11-05T10:51:47Z
+  defaultBranch: main
+  headSha: ac972d7205a9bac4c07f9bd9770ed66986dad8e3
+  isTemplate: false
+  topics:
+    - api-gateway
+    - reverse-proxy
+    - rust
+    - rustunnel
+    - mcp-server
+    - ngrok-alternative
+    - self-hosted
+    - tunnel
+    - tunneling
+    - webhook
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:28.219Z

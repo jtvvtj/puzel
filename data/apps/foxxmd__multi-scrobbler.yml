@@ -1,0 +1,90 @@
+id: foxxmd__multi-scrobbler
+name: multi-scrobbler
+owner: FoxxMD
+repo: FoxxMD/multi-scrobbler
+url: https://github.com/FoxxMD/multi-scrobbler
+homepage: https://docs.multi-scrobbler.app
+description: Scrobble plays from multiple sources to multiple clients
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - media
+stack:
+  - react
+  - express
+  - drizzle
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1313
+  forks: 65
+  openIssues: 20
+  pushedAt: 2026-11-13T19:09:00Z
+  createdAt: 2020-11-10T14:45:38Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+    - Astro
+    - Dockerfile
+  latestRelease:
+    tag: 0.21.0
+    publishedAt: 2026-11-11T16:22:34Z
+  defaultBranch: master
+  headSha: 0c0bcc0ee02df7a06a314abfa40c556ea2afc0c9
+  isTemplate: false
+  topics:
+    - spotify
+    - scrobble
+    - docker
+    - maloja
+    - plex
+    - subsonic
+    - lastfm
+    - deezer
+    - self-hosted
+    - youtube-music
+    - jellyfin
+    - listenbrainz
+    - mopidy
+    - mpris
+    - music-assistant
+    - koito
+    - apple-music
+    - discord
+    - rocksky
+    - sonos
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:03.180Z

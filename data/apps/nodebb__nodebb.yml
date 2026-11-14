@@ -1,0 +1,76 @@
+id: nodebb__nodebb
+name: NodeBB
+owner: NodeBB
+repo: NodeBB/NodeBB
+url: https://github.com/NodeBB/NodeBB
+homepage: https://nodebb.org
+description: Node.js based forum software built for the modern web
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack:
+  - postgres
+  - mongodb
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 15248
+  forks: 3000
+  openIssues: 81
+  pushedAt: 2026-11-13T23:34:52Z
+  createdAt: 2013-04-22T16:49:40Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Go Template
+    - SCSS
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v4.16.8
+    publishedAt: 2026-11-12T20:29:42Z
+  defaultBranch: master
+  headSha: 69e8f6b6df0972ddabd5445dc6efc3f4f5859358
+  isTemplate: false
+  topics:
+    - nodebb
+    - javascript
+    - redis
+    - forum
+    - node
+    - mongodb
+    - websockets
+    - socket-io
+    - community
+    - nodejs
+    - postgresql
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 20.7
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 8
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:00.809Z

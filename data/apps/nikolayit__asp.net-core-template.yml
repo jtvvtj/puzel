@@ -1,0 +1,65 @@
+id: nikolayit__asp.net-core-template
+name: ASP.NET-Core-Template
+owner: NikolayIT
+repo: NikolayIT/ASP.NET-Core-Template
+url: https://github.com/NikolayIT/ASP.NET-Core-Template
+homepage: null
+description: A ready-to-use, layered ASP.NET Core 10 MVC solution template with Identity, EF Core, the repository pattern, Mapster mappings, dependency injection, tests and StyleCop warnings fixed.
+kind: template
+platforms:
+  - web
+categories:
+  - auth
+stack:
+  - dotnet
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1194
+  forks: 175
+  openIssues: 8
+  pushedAt: 2026-09-24T05:16:15Z
+  createdAt: 2016-02-01T17:55:31Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: 10.0.12
+    publishedAt: 2026-09-23T17:33:39Z
+  defaultBranch: master
+  headSha: 908b3703d4a0b4705edadfb92d3b51b83babbcee
+  isTemplate: true
+  topics:
+    - aspnet-core
+    - aspnetcore
+    - asp-net-core
+    - template
+    - aspnetcoretemplate
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11.5
+  recency: 16
+  scorecard: 5.7
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:36.709Z

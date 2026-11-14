@@ -1,0 +1,75 @@
+id: sharkord__sharkord
+name: sharkord
+owner: Sharkord
+repo: Sharkord/sharkord
+url: https://github.com/Sharkord/sharkord
+homepage: https://sharkord.com
+description: Lightweight, self-hosted, open-source chat server with voice, video, text, and screen sharing. Built for small groups who want privacy, simplicity, and full control over their data.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - media
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1578
+  forks: 156
+  openIssues: 42
+  pushedAt: 2026-11-13T17:37:41Z
+  createdAt: 2025-10-14T22:34:49Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v0.0.31
+    publishedAt: 2026-11-13T17:40:52Z
+  defaultBranch: development
+  headSha: 5637e5930823416b08f2146063e73d5c810d4008
+  isTemplate: false
+  topics:
+    - bun
+    - chat
+    - data-ownership
+    - mediasoup
+    - messaging
+    - privacy
+    - realtime
+    - screen-sharing
+    - self-hosted
+    - webrtc
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:35.562Z

@@ -1,0 +1,63 @@
+id: gofiber__boilerplate
+name: boilerplate
+owner: gofiber
+repo: gofiber/boilerplate
+url: https://github.com/gofiber/boilerplate
+homepage: https://github.com/gofiber/fiber
+description: 🚧 Boilerplate for 🚀 Fiber
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 502
+  forks: 84
+  openIssues: 0
+  pushedAt: 2026-11-12T14:10:12Z
+  createdAt: 2020-04-04T11:03:01Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - Makefile
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v0.3.4
+    publishedAt: 2023-06-19T10:07:46Z
+  defaultBranch: master
+  headSha: fdd6e009cd84c1953cd0144ee33760f8b2f88170
+  isTemplate: false
+  topics:
+    - boilerplate
+    - fiber
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:48.784Z

@@ -1,0 +1,77 @@
+id: ansibleforms__ansibleforms
+name: ansibleforms
+owner: ansibleforms
+repo: ansibleforms/ansibleforms
+url: https://github.com/ansibleforms/ansibleforms
+homepage: https://ansibleforms.com
+description: "Self-service forms for automation: Ansible playbooks and workflows, AWX/AAP/Ascender and Semaphore templates, Rundeck and Jenkins jobs."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - forms
+stack:
+  - vue
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 150
+  forks: 25
+  openIssues: 10
+  pushedAt: 2026-11-13T09:17:21Z
+  createdAt: 2021-08-30T10:26:29Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Vue
+    - HTML
+    - SCSS
+    - CSS
+    - Python
+  latestRelease:
+    tag: 7.5.0
+    publishedAt: 2026-11-01T02:12:30Z
+  defaultBranch: main
+  headSha: 2818bdf70bd9383ad20deb0998127676138f8c1a
+  isTemplate: false
+  topics:
+    - ansible
+    - awx
+    - ansibletower
+    - forms
+    - ansible-automation-platform
+    - ansibleforms
+    - automation
+    - ascender
+    - jenkins
+    - rundeck
+    - self-hosted
+    - self-service
+    - semaphore
+    - workflows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:46.034Z

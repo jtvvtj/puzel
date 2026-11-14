@@ -1,0 +1,73 @@
+id: rocketchat__rocket.chat.reactnative
+name: Rocket.Chat.ReactNative
+owner: RocketChat
+repo: RocketChat/Rocket.Chat.ReactNative
+url: https://github.com/RocketChat/Rocket.Chat.ReactNative
+homepage: https://rocket.chat
+description: The Secure CommsOS™ for mission-critical operations
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - chat
+stack:
+  - react-native
+  - expo
+  - react
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - top
+  - awesome-react-native
+metrics:
+  stars: 2422
+  forks: 1482
+  openIssues: 233
+  pushedAt: 2026-11-13T18:06:28Z
+  createdAt: 2017-08-03T18:21:33Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Swift
+    - Kotlin
+    - JavaScript
+    - Java
+    - Objective-C++
+  latestRelease:
+    tag: 4.78.1
+    publishedAt: 2026-11-09T21:46:30Z
+  defaultBranch: develop
+  headSha: 1b487ca3f35f7327ffec7d4c8559ac19aef98d63
+  isTemplate: false
+  topics:
+    - hacktoberfest
+    - react-native
+    - chat
+    - ios
+    - android
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 14
+  recency: 20
+  scorecard: 9.9
+  ci: 2
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:17.281Z

@@ -1,0 +1,58 @@
+id: inveniosoftware__invenio-app-rdm
+name: invenio-app-rdm
+owner: inveniosoftware
+repo: inveniosoftware/invenio-app-rdm
+url: https://github.com/inveniosoftware/invenio-app-rdm
+homepage: https://inveniordm.docs.cern.ch
+description: Turn-key research data management platform.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 187
+  forks: 207
+  openIssues: 285
+  pushedAt: 2026-11-13T16:01:29Z
+  createdAt: 2019-05-22T14:45:04Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - HTML
+    - Less
+    - Shell
+  latestRelease: null
+  defaultBranch: master
+  headSha: 9fdc5d9f806abf9d7bc24975b84b04663de6e223
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.8
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:53.630Z

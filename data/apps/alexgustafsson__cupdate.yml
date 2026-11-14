@@ -1,0 +1,74 @@
+id: alexgustafsson__cupdate
+name: cupdate
+owner: AlexGustafsson
+repo: AlexGustafsson/cupdate
+url: https://github.com/AlexGustafsson/cupdate
+homepage: https://alexgustafsson.github.io/cupdate/
+description: A service to keep container images secure and up-to-date. Made for Kubernetes and Docker.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - react
+  - go
+  - tailwind
+  - typescript
+  - vite
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 311
+  forks: 10
+  openIssues: 24
+  pushedAt: 2026-11-09T03:44:57Z
+  createdAt: 2024-09-09T15:01:23Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - CSS
+    - Dockerfile
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.25.1
+    publishedAt: 2026-11-01T09:53:23Z
+  defaultBranch: main
+  headSha: e5a8305941d86d99c2852f3e1ca6d7d1c3292ac6
+  isTemplate: false
+  topics:
+    - k8s
+    - kubernetes
+    - self-hosted
+    - update
+    - docker
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.1
+  scorecardDate: 2026-11-08T10:47:26Z
+  scorecardVulns: 9
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.6
+  recency: 20
+  scorecard: 12.1
+  ci: 0
+  license: 10
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:26.595Z

@@ -1,0 +1,70 @@
+id: kiwix__kiwix-apple
+name: kiwix-apple
+owner: kiwix
+repo: kiwix/kiwix-apple
+url: https://github.com/kiwix/kiwix-apple
+homepage: https://apple.kiwix.org
+description: Kiwix for iOS, iPadOS & macOS
+kind: app
+platforms:
+  - ios
+categories:
+  - blog-cms
+stack:
+  - swiftui
+license: GPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 816
+  forks: 115
+  openIssues: 53
+  pushedAt: 2026-11-13T10:12:58Z
+  createdAt: 2015-08-12T19:05:29Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Objective-C++
+    - JavaScript
+    - Objective-C
+    - Python
+    - Ruby
+  latestRelease:
+    tag: 3.18.0
+    publishedAt: 2026-10-31T23:04:23Z
+  defaultBranch: main
+  headSha: d24c05921aecff78d6e4f46950d76cfd6d87a39d
+  isTemplate: false
+  topics:
+    - kiwix
+    - wikipedia
+    - offline
+    - ios
+    - swift
+    - macos
+    - ipados
+    - zim
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 10.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:50.077Z

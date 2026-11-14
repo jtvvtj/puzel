@@ -1,0 +1,74 @@
+id: beonauto__runtime
+name: runtime
+owner: BeOnAuto
+repo: BeOnAuto/runtime
+url: https://github.com/BeOnAuto/runtime
+homepage: https://on.auto
+description: "The playbook runtime for business automation: composable primitives, with every step recorded on a ledger."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 112
+  forks: 13
+  openIssues: 1
+  pushedAt: 2026-11-13T23:55:24Z
+  createdAt: 2025-06-15T05:11:21Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v0.56.0
+    publishedAt: 2026-11-03T18:28:59Z
+  defaultBranch: main
+  headSha: 7e676cf75642bcb2e5949fd7e05e7cb52212c47a
+  isTemplate: false
+  topics:
+    - agentic-workflows
+    - ai-agents
+    - business-automation
+    - docker
+    - ledger
+    - llm
+    - nodejs
+    - runtime
+    - self-hosted
+    - source-available
+    - typescript
+    - workflow-orchestration
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 7.3
+  scorecardDate: 2026-11-13T23:54:22Z
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.9
+  recency: 20
+  scorecard: 11
+  ci: 10
+  license: 3
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:42.516Z

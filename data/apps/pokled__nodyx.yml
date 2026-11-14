@@ -1,0 +1,90 @@
+id: pokled__nodyx
+name: nodyx
+owner: Pokled
+repo: Pokled/nodyx
+url: https://github.com/Pokled/nodyx
+homepage: https://start.nodyx.org/
+description: "Self-hosted community platform: Forum + Chat + Voice + P2P + Whiteboard + Homepage Builder. One server, one community, forever. AGPL-3.0."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - landing
+  - chat
+  - design
+stack:
+  - sveltekit
+  - svelte
+  - fastify
+  - postgres
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 136
+  forks: 12
+  openIssues: 4
+  pushedAt: 2026-11-13T22:49:49Z
+  createdAt: 2026-02-22T11:25:15Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - Rust
+    - Shell
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v2.13.0
+    publishedAt: 2026-10-29T22:53:17Z
+  defaultBranch: main
+  headSha: 04695d754ef3b9b0f9dbf2d9593afe860f874bec
+  isTemplate: false
+  topics:
+    - chat
+    - community-platform
+    - discord-alternative
+    - fastify
+    - forum
+    - p2p
+    - rust
+    - self-hosted
+    - sveltekit
+    - webrtc
+    - open-source
+    - svelte
+    - canvas
+    - decentralized
+    - e2e-encryption
+    - homepage-builder
+    - postgresql
+    - typescript
+    - voice-chat
+    - whiteboard
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 3.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:02.755Z

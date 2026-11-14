@@ -1,0 +1,70 @@
+id: poooi__poi
+name: poi
+owner: poooi
+repo: poooi/poi
+url: https://github.com/poooi/poi
+homepage: https://poi.moe
+description: Scalable KanColle browser and tool.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1803
+  forks: 361
+  openIssues: 112
+  pushedAt: 2026-10-25T15:09:43Z
+  createdAt: 2015-05-04T05:19:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v12.0.1
+    publishedAt: 2026-10-24T18:24:04Z
+  defaultBranch: master
+  headSha: 725029997b84729df6394e1f107079b8e9437f36
+  isTemplate: false
+  topics:
+    - poi
+    - kancolle
+    - kantai-collection
+    - electron-app
+    - reactjs
+    - redux
+    - electron
+    - electron-react
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:15.670Z

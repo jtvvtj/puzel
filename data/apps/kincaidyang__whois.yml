@@ -1,0 +1,75 @@
+id: kincaidyang__whois
+name: whois
+owner: KincaidYang
+repo: KincaidYang/whois
+url: https://github.com/KincaidYang/whois
+homepage: null
+description: Self-hosted WHOIS/RDAP API and MCP server for domains, IPv4/IPv6, CIDRs and ASNs.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 66
+  forks: 18
+  openIssues: 0
+  pushedAt: 2026-11-10T03:04:06Z
+  createdAt: 2023-09-20T03:18:52Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Dockerfile
+  latestRelease:
+    tag: v1.6.0
+    publishedAt: 2026-11-10T03:11:50Z
+  defaultBranch: main
+  headSha: 66f8d8e39f2f6e99287283efc7e5e2e57d6b8447
+  isTemplate: false
+  topics:
+    - api
+    - domain
+    - golang
+    - ip
+    - whois
+    - whois-lookup
+    - asn
+    - docker
+    - ipv6
+    - mcp
+    - mcp-server
+    - network-tools
+    - rdap
+    - self-hosted
+    - whois-api
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:56.950Z

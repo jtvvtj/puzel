@@ -1,0 +1,86 @@
+id: builderz-labs__mission-control
+name: mission-control
+owner: builderz-labs
+repo: builderz-labs/mission-control
+url: https://github.com/builderz-labs/mission-control
+homepage: https://mc.builderz.dev
+description: "Self-hosted control plane for AI agents: dispatch tasks, review runs, track spend, and operate OpenClaw, Claude Code, Codex, and other runtimes."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - analytics
+  - devtools
+  - ai
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 6490
+  forks: 137
+  openIssues: 17
+  pushedAt: 2026-11-09T00:27:24Z
+  createdAt: 2026-02-13T04:06:19Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - PowerShell
+    - Python
+  latestRelease:
+    tag: v2.3.0
+    publishedAt: 2026-07-25T08:10:11Z
+  defaultBranch: main
+  headSha: c1a846fe020567bb3ceb3b65db9f00db875618cd
+  isTemplate: false
+  topics:
+    - agent-orchestration
+    - nextjs
+    - openclaw
+    - sqlite
+    - ai-agents
+    - developer-tools
+    - mcp
+    - open-source
+    - self-hosted
+    - task-management
+    - typescript
+    - agent-observability
+    - agent-operations
+    - claude-code
+    - codex
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 17.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:56.974Z

@@ -1,0 +1,80 @@
+id: mes-open__openmes
+name: OpenMes
+owner: Mes-Open
+repo: Mes-Open/OpenMes
+url: https://github.com/Mes-Open/OpenMes
+homepage: https://getopenmes.com
+description: "Welcome to the OpenMes repository 👋 This project was shaped through consultations with several manufacturing companies across different industries - if you spot a bug, please let me know. Live demo: https://demo.getopenmes.com/register"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+stack:
+  - laravel
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 193
+  forks: 76
+  openIssues: 28
+  pushedAt: 2026-11-13T08:27:13Z
+  createdAt: 2026-02-16T22:11:13Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - TypeScript
+    - Blade
+    - Rust
+    - Shell
+  latestRelease:
+    tag: v0.28.0
+    publishedAt: 2026-11-01T12:52:26Z
+  defaultBranch: main
+  headSha: d98b2199fe4d9cbf1127ead77da44026c0f54ec8
+  isTemplate: false
+  topics:
+    - manufacturing
+    - manufacturing-execution-system
+    - mes
+    - laravel
+    - mes-application
+    - php
+    - production-management
+    - qms
+    - docker
+    - industry-40
+    - mqtt
+    - open-source
+    - production-tracking
+    - self-hosted
+    - shop-floor
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:34.132Z

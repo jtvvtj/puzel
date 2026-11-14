@@ -1,0 +1,74 @@
+id: mindsdb__mindshub
+name: mindshub
+owner: mindsdb
+repo: mindsdb/mindshub
+url: https://github.com/mindsdb/mindshub
+homepage: https://mindshub.ai
+description: The unified workspace where open-source models get things done for you.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 39864
+  forks: 6231
+  openIssues: 3
+  pushedAt: 2026-10-23T21:25:34Z
+  createdAt: 2018-08-02T17:56:45Z
+  primaryLanguage: Makefile
+  languages:
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v26.1.0
+    publishedAt: 2026-04-23T07:11:44Z
+  defaultBranch: main
+  headSha: 3f7d3c690295c52b64f512333c59465d20bce0b9
+  isTemplate: false
+  topics:
+    - ai
+    - artificial-inteligence
+    - agents
+    - mcp
+    - anton
+    - claude
+    - claude-cowork
+    - codex
+    - cowork
+    - deepseek
+    - glm
+    - hermes
+    - hermes-agent
+    - kimi
+    - mindsdb
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 24.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:08.810Z

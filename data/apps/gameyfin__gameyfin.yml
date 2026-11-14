@@ -1,0 +1,66 @@
+id: gameyfin__gameyfin
+name: gameyfin
+owner: gameyfin
+repo: gameyfin/gameyfin
+url: https://github.com/gameyfin/gameyfin
+homepage: null
+description: Manage your video games.
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - media
+stack:
+  - kotlin-android
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1153
+  forks: 50
+  openIssues: 2
+  pushedAt: 2026-11-13T23:31:32Z
+  createdAt: 2022-07-04T17:24:11Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - TypeScript
+    - Python
+    - JavaScript
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v2.6.2
+    publishedAt: 2026-11-12T22:38:30Z
+  defaultBranch: main
+  headSha: 5fa081f9d56997ed2afbbd9586fa067ce3229112
+  isTemplate: false
+  topics:
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:15.400Z

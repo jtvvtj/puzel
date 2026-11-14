@@ -1,0 +1,67 @@
+id: gururagavendra__gmail-cleaner
+name: gmail-cleaner
+owner: Gururagavendra
+repo: Gururagavendra/gmail-cleaner
+url: https://github.com/Gururagavendra/gmail-cleaner
+homepage: https://gururagavendra.github.io/gmail-cleaner/
+description: Cleanup your gmail | delete, mark as read, unsubsribe from uncessary things u dont like
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2148
+  forks: 141
+  openIssues: 22
+  pushedAt: 2026-10-22T06:29:30Z
+  createdAt: 2025-11-29T09:19:54Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v1.3.0
+    publishedAt: 2025-12-23T08:27:17Z
+  defaultBranch: main
+  headSha: 5eb2cdde4f4c9b65d216a968cb3507c5b234f10f
+  isTemplate: false
+  topics:
+    - gmail
+    - opensource
+    - self-hosted
+    - cleaning-data
+    - cleanup-script
+    - cleanup-tool
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:24.511Z

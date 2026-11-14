@@ -1,0 +1,72 @@
+id: burghardt__easy-wg-quick
+name: easy-wg-quick
+owner: burghardt
+repo: burghardt/easy-wg-quick
+url: https://github.com/burghardt/easy-wg-quick
+homepage: null
+description: Creates Wireguard configuration for hub and peers with ease
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1122
+  forks: 114
+  openIssues: 0
+  pushedAt: 2026-10-28T13:23:15Z
+  createdAt: 2019-02-19T01:42:14Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Dockerfile
+    - Ruby
+  latestRelease:
+    tag: v0.0.10
+    publishedAt: 2026-06-17T00:07:49Z
+  defaultBranch: master
+  headSha: c60fe0427e51a228342945b7697ab8e1a866dcdd
+  isTemplate: false
+  topics:
+    - wireguard
+    - vpn
+    - vpn-server
+    - qrcode
+    - wg-quick
+    - configuration
+    - config
+    - generator
+    - security
+    - encryption
+    - self-hosted
+    - privacy
+    - ipv6
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 11.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:54.537Z

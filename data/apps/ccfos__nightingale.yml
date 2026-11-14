@@ -1,0 +1,82 @@
+id: ccfos__nightingale
+name: nightingale
+owner: ccfos
+repo: ccfos/nightingale
+url: https://github.com/ccfos/nightingale
+homepage: https://n9e.io
+description: Open-source, self-hosted alerting for metrics, logs, and databases. Includes a built-in AI agent and MCP server.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - go
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 13487
+  forks: 1801
+  openIssues: 233
+  pushedAt: 2026-11-13T23:29:21Z
+  createdAt: 2020-03-03T17:08:26Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Python
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: v9.3.0
+    publishedAt: 2026-10-21T08:10:51Z
+  defaultBranch: main
+  headSha: 38469089a35f06fe3fa456ea4ae6f2c42b3a720b
+  isTemplate: false
+  topics:
+    - monitoring
+    - time-series
+    - nightingale
+    - tsdb
+    - alerting
+    - metrics
+    - observability
+    - logs
+    - sre
+    - sre-agent
+    - alertmanager
+    - clickhouse
+    - golang
+    - loki
+    - mcp-server
+    - prometheus
+    - self-hosted
+    - victoriametrics
+    - on-call
+    - aiops
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 20.3
+  recency: 20
+  scorecard: 6.8
+  ci: 2
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:42.923Z

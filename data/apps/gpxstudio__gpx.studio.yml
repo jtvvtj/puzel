@@ -1,0 +1,66 @@
+id: gpxstudio__gpx.studio
+name: gpx.studio
+owner: gpxstudio
+repo: gpxstudio/gpx.studio
+url: https://github.com/gpxstudio/gpx.studio
+homepage: https://gpx.studio/
+description: the online GPX file editor
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - svelte
+  - rust
+  - typescript
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 1265
+  forks: 288
+  openIssues: 73
+  pushedAt: 2026-11-11T10:07:21Z
+  createdAt: 2024-04-08T12:52:40Z
+  primaryLanguage: MDX
+  languages:
+    - MDX
+    - Rust
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 761cfcae4258459c432afbeb9ead4911ad899fec
+  isTemplate: false
+  topics:
+    - gpx
+    - editor
+    - web-app
+    - openstreetmap
+    - maplibre
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 11.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:52.820Z

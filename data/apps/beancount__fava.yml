@@ -1,0 +1,65 @@
+id: beancount__fava
+name: fava
+owner: beancount
+repo: beancount/fava
+url: https://github.com/beancount/fava
+homepage: https://beancount.github.io/fava/
+description: Fava - web interface for Beancount
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finance
+stack:
+  - svelte
+  - typescript
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2604
+  forks: 425
+  openIssues: 75
+  pushedAt: 2026-11-13T19:22:06Z
+  createdAt: 2015-12-04T15:12:55Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Svelte
+    - CSS
+    - HTML
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: af6ac6619d443409781dadb7896ee18ee529d47c
+  isTemplate: false
+  topics:
+    - beancount
+    - plaintext-accounting
+    - ledger
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:00.491Z

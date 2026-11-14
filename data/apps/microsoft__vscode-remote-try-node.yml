@@ -1,0 +1,54 @@
+id: microsoft__vscode-remote-try-node
+name: vscode-remote-try-node
+owner: microsoft
+repo: microsoft/vscode-remote-try-node
+url: https://github.com/microsoft/vscode-remote-try-node
+homepage: https://aka.ms/vscode-remote/containers/getting-started
+description: Node.js sample project for trying out Dev Containers
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - express
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 839
+  forks: 813
+  openIssues: 16
+  pushedAt: 2026-11-02T21:26:05Z
+  createdAt: 2019-04-17T02:25:46Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 56c12dca911e43bea1e9ac73dd2f6937bd892c56
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 10.2
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.7
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:09:00.565Z

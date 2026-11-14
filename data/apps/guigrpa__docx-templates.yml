@@ -1,0 +1,63 @@
+id: guigrpa__docx-templates
+name: docx-templates
+owner: guigrpa
+repo: guigrpa/docx-templates
+url: https://github.com/guigrpa/docx-templates
+homepage: null
+description: Template-based docx report creation
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1098
+  forks: 179
+  openIssues: 72
+  pushedAt: 2026-11-10T08:33:31Z
+  createdAt: 2016-12-12T14:21:53Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: v4.15.0
+    publishedAt: 2025-12-03T13:51:04Z
+  defaultBranch: master
+  headSha: bdb3e260d039ccf315af362af06b16eed2314c6a
+  isTemplate: false
+  topics:
+    - docx
+    - ms-word
+    - docx-file
+    - docx-generator
+    - template
+    - reporting
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.6
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 5.4
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:42.270Z

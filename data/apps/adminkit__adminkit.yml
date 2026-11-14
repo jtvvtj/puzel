@@ -1,0 +1,73 @@
+id: adminkit__adminkit
+name: adminkit
+owner: adminkit
+repo: adminkit/adminkit
+url: https://github.com/adminkit/adminkit
+homepage: https://demo.adminkit.io/
+description: AdminKit is a free & open-source HTML dashboard & admin template based on Bootstrap 5
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1661
+  forks: 300
+  openIssues: 0
+  pushedAt: 2026-11-09T22:29:01Z
+  createdAt: 2020-03-21T19:20:37Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - JavaScript
+    - SCSS
+    - Handlebars
+    - TypeScript
+  latestRelease:
+    tag: v4.1.0
+    publishedAt: 2026-10-31T21:22:53Z
+  defaultBranch: main
+  headSha: 61b40dcd3f03590688482e9811f5d04add80c2fd
+  isTemplate: true
+  topics:
+    - bootstrap
+    - bootstrap5
+    - admin-template
+    - html
+    - vanilla-javascript
+    - sass
+    - admin-dashboard
+    - dark-mode
+    - dashboard
+    - dashboard-template
+    - vite
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 5.7
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:22.805Z

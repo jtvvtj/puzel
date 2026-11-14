@@ -1,0 +1,74 @@
+id: gethomepage__homepage
+name: homepage
+owner: gethomepage
+repo: gethomepage/homepage
+url: https://github.com/gethomepage/homepage
+homepage: https://gethomepage.dev
+description: A highly customizable homepage (or startpage / application dashboard) with Docker and service API integrations.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - landing
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 33665
+  forks: 2173
+  openIssues: 0
+  pushedAt: 2026-11-13T15:23:49Z
+  createdAt: 2022-08-24T07:29:42Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v2.8.0
+    publishedAt: 2026-11-11T22:13:34Z
+  defaultBranch: dev
+  headSha: 76cdd8ed1a98310e345410d5f9bca6575d2f1d6b
+  isTemplate: false
+  topics:
+    - homepage
+    - nextjs
+    - node
+    - react
+    - self-hosted
+    - startpage
+    - docker
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 23.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:03.999Z

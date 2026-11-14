@@ -1,0 +1,77 @@
+id: vitodeploy__vito
+name: vito
+owner: vitodeploy
+repo: vitodeploy/vito
+url: https://github.com/vitodeploy/vito
+homepage: https://vitodeploy.com
+description: Free and Self-Hosted  Server Management Tool
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - laravel
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 3274
+  forks: 425
+  openIssues: 14
+  pushedAt: 2026-11-13T21:55:07Z
+  createdAt: 2023-07-02T10:46:29Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - Blade
+    - Shell
+    - Mustache
+    - CSS
+  latestRelease:
+    tag: 4.2.1
+    publishedAt: 2026-10-22T13:00:01Z
+  defaultBranch: 4.x
+  headSha: e29bf5d344defeda2b0b822a16174798e44df1da
+  isTemplate: false
+  topics:
+    - deployment
+    - laravel
+    - php
+    - self-hosted
+    - server-management
+    - deploy
+    - inertiajs
+    - server
+    - vito
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 15.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:11.778Z

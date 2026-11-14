@@ -1,0 +1,77 @@
+id: bubka__2fauth
+name: 2FAuth
+owner: Bubka
+repo: Bubka/2FAuth
+url: https://github.com/Bubka/2FAuth
+homepage: https://docs.2fauth.app/
+description: A Web app to manage your Two-Factor Authentication (2FA) accounts and generate their security codes
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - auth
+stack:
+  - vue
+  - laravel
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 4221
+  forks: 307
+  openIssues: 13
+  pushedAt: 2026-11-03T15:20:25Z
+  createdAt: 2019-05-15T16:32:56Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Vue
+    - RobotFramework
+    - TypeScript
+    - Procfile
+  latestRelease:
+    tag: v9.0.1
+    publishedAt: 2026-11-02T07:57:46Z
+  defaultBranch: master
+  headSha: 2a19734a178846f4b59c1b52504b8d8e1036623c
+  isTemplate: false
+  topics:
+    - otp
+    - 2fa
+    - 2factor
+    - totp
+    - hotp
+    - self-hosted
+    - webapp
+    - qrcode
+    - two-factor-authentication
+    - two-factor
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 16.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:25.488Z

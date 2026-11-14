@@ -1,0 +1,75 @@
+id: mearashadowfax__screwfast
+name: ScrewFast
+owner: mearashadowfax
+repo: mearashadowfax/ScrewFast
+url: https://github.com/mearashadowfax/ScrewFast
+homepage: https://screwfast.uk
+description: Open-source Astro website template with sleek, customizable TailwindCSS components
+kind: template
+platforms:
+  - web
+categories:
+  - landing
+  - blog-cms
+  - analytics
+stack:
+  - astro
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1437
+  forks: 391
+  openIssues: 0
+  pushedAt: 2026-11-09T12:46:22Z
+  createdAt: 2024-02-09T23:52:17Z
+  primaryLanguage: Astro
+  languages:
+    - Astro
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 6e733e7dd674bff226bf1962818d86c3ba58ee3c
+  isTemplate: true
+  topics:
+    - astro
+    - astro-template
+    - astro-theme
+    - blog
+    - landing-page
+    - preline-ui
+    - tailwindcss
+    - template
+    - theme
+    - website-template
+    - tailwindcss-template
+    - preline
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 12.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:36.707Z

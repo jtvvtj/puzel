@@ -1,0 +1,81 @@
+id: sylius__sylius
+name: Sylius
+owner: Sylius
+repo: Sylius/Sylius
+url: https://github.com/Sylius/Sylius
+homepage: https://sylius.com
+description: Headless open-source eCommerce platform on top of PHP/Symfony/API Platform
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - blog-cms
+stack:
+  - symfony
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 8571
+  forks: 2168
+  openIssues: 155
+  pushedAt: 2026-11-13T18:55:42Z
+  createdAt: 2011-11-05T22:05:52Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Gherkin
+    - Twig
+    - SCSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v2.3.2
+    publishedAt: 2026-10-22T15:49:42Z
+  defaultBranch: "2.3"
+  headSha: cc8c88eddbef2c431faa39e9423fb029f7eb5f1a
+  isTemplate: false
+  topics:
+    - sylius
+    - php
+    - symfony
+    - ecommerce
+    - ecommerce-platform
+    - shop
+    - shopping-cart
+    - framework
+    - symfony-bundle
+    - headless
+    - headless-ecommerce
+    - api
+    - rest-api
+    - restful-api
+    - api-ecommerce
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 18.6
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:24.801Z

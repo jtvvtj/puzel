@@ -1,0 +1,82 @@
+id: openziti__ziti
+name: ziti
+owner: openziti
+repo: openziti/ziti
+url: https://github.com/openziti/ziti
+homepage: https://openziti.io
+description: The parent project for OpenZiti. Here you will find the executables for a fully zero-trust, programmable network @OpenZiti
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4482
+  forks: 282
+  openIssues: 338
+  pushedAt: 2026-11-14T00:19:29Z
+  createdAt: 2019-11-22T15:27:24Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Go Template
+    - Shell
+    - HTML
+    - PowerShell
+    - HCL
+  latestRelease:
+    tag: v2.0.8
+    publishedAt: 2026-10-08T16:33:57Z
+  defaultBranch: main
+  headSha: 2f6a71b633622caa966f53eec8e1a745eb82496d
+  isTemplate: false
+  topics:
+    - networking
+    - vpn-2
+    - appsec
+    - network
+    - zero-trust
+    - zero-trust-cloud
+    - zero-trust-network
+    - zero-trust-network-access
+    - zero-trust-security
+    - ztaa
+    - ztha
+    - ztna
+    - overlay
+    - overlay-network
+    - netsec
+    - vpn
+    - zerotrust
+    - mesh
+    - golang
+    - secure-networking
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 16.3
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:19.459Z

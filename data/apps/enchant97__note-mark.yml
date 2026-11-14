@@ -1,0 +1,67 @@
+id: enchant97__note-mark
+name: note-mark
+owner: enchant97
+repo: enchant97/note-mark
+url: https://github.com/enchant97/note-mark
+homepage: https://notemark.docs.enchantedcode.co.uk/
+description: Note Mark is a lighting fast, web-based Markdown notes app.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+stack:
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 776
+  forks: 27
+  openIssues: 9
+  pushedAt: 2026-11-07T15:03:47Z
+  createdAt: 2021-02-18T10:27:08Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - Rust
+    - CSS
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v1.1.2
+    publishedAt: 2026-11-07T15:02:39Z
+  defaultBranch: main
+  headSha: 433c77361a2ee9e3b5853a35aed5ea60622a2281
+  isTemplate: false
+  topics:
+    - markdown
+    - notes
+    - notebook
+    - note-taking
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 9.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:00.809Z

@@ -1,0 +1,92 @@
+id: n8n-io__nod
+name: nod
+owner: n8n-io
+repo: n8n-io/nod
+url: https://github.com/n8n-io/nod
+homepage: https://nod.n8n.io/
+description: Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+  - finance
+stack:
+  - react
+  - electron
+  - fastify
+  - postgres
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1039
+  forks: 138
+  openIssues: 14
+  pushedAt: 2026-11-13T22:45:35Z
+  createdAt: 2026-09-25T13:46:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - Python
+  latestRelease:
+    tag: nod-v0.7.6
+    publishedAt: 2026-11-13T22:45:35Z
+  defaultBranch: main
+  headSha: e697ec36504826bb3151907f457e4498fb95cedc
+  isTemplate: false
+  topics:
+    - agents
+    - ai-agent
+    - ai-assistant
+    - anthropic
+    - automation
+    - browser-automation
+    - computer-use
+    - electron
+    - llm
+    - local-first
+    - mcp
+    - n8n
+    - openai
+    - personal-agent
+    - personal-assistant
+    - privacy
+    - self-hosted
+    - telegram-bot
+    - typescript
+    - whatsapp-bot
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 11
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:59.811Z

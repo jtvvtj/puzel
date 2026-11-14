@@ -1,0 +1,61 @@
+id: xxhuberrr__mineradio-paused
+name: Mineradio-paused
+owner: XxHuberrr
+repo: XxHuberrr/Mineradio-paused
+url: https://github.com/XxHuberrr/Mineradio-paused
+homepage: https://mineradio.cn/
+description: Mineradio 官网：mineradio.cn ｜ 一款以电影镜头、粒子视觉和歌词舞台为核心的沉浸式音乐播放器。
+kind: template
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 11417
+  forks: 899
+  openIssues: 356
+  pushedAt: 2026-11-09T07:02:59Z
+  createdAt: 2026-06-02T12:50:48Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - PowerShell
+    - NSIS
+    - Batchfile
+  latestRelease:
+    tag: v2.2.0
+    publishedAt: 2026-09-07T03:56:08Z
+  defaultBranch: main
+  headSha: 649c787d22fd283b5431899eca3ee6a509319247
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 19.7
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 3
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:08:57.112Z

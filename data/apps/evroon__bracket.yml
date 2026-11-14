@@ -1,0 +1,87 @@
+id: evroon__bracket
+name: bracket
+owner: evroon
+repo: evroon/bracket
+url: https://github.com/evroon/bracket
+homepage: https://docs.bracketapp.nl
+description: Selfhosted tournament system
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - fastapi
+  - postgres
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1758
+  forks: 184
+  openIssues: 50
+  pushedAt: 2026-11-10T04:10:40Z
+  createdAt: 2022-12-09T09:56:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - CSS
+    - Dockerfile
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v2.2.5
+    publishedAt: 2025-08-08T09:13:36Z
+  defaultBranch: master
+  headSha: cd2231b7d458e3d20c601de00638463bbfe3d1a7
+  isTemplate: false
+  topics:
+    - fastapi
+    - postgresql
+    - sports
+    - tournaments
+    - python
+    - brackets
+    - mantine
+    - tournament-bracket
+    - tournament-manager
+    - reactjs
+    - react
+    - web
+    - api
+    - docker
+    - selfhosted
+    - json
+    - docusaurus
+    - bracket
+    - vitejs
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 12.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:44.799Z

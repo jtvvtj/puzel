@@ -1,0 +1,73 @@
+id: cookiecutter__cookiecutter-django
+name: cookiecutter-django
+owner: cookiecutter
+repo: cookiecutter/cookiecutter-django
+url: https://github.com/cookiecutter/cookiecutter-django
+homepage: https://cookiecutter-django.readthedocs.io
+description: Cookiecutter Django is a framework for jumpstarting production-ready Django projects quickly.
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - django
+  - docker
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 13637
+  forks: 3069
+  openIssues: 78
+  pushedAt: 2026-11-13T11:32:26Z
+  createdAt: 2013-08-14T17:43:31Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Shell
+    - Dockerfile
+    - JavaScript
+    - Just
+  latestRelease:
+    tag: 2026.11.6
+    publishedAt: 2026-11-07T02:11:49Z
+  defaultBranch: main
+  headSha: adcbd39660c1fc5d40086ad8837099bdbc8b0b54
+  isTemplate: false
+  topics:
+    - python
+    - django
+    - cookiecutter
+    - cookiecutter-django
+    - django-cookiecutter
+    - project-template
+    - boilerplate
+    - docker
+    - heroku
+    - celery
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 20.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:28.190Z

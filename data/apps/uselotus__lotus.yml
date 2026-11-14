@@ -1,0 +1,79 @@
+id: uselotus__lotus
+name: lotus
+owner: uselotus
+repo: uselotus/lotus
+url: https://github.com/uselotus/lotus
+homepage: null
+description: Open Source Pricing & Packaging Infrastructure
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - analytics
+stack:
+  - django
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1844
+  forks: 138
+  openIssues: 24
+  pushedAt: 2026-11-11T19:19:31Z
+  createdAt: 2022-07-21T02:06:46Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Go
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: 0.10.2
+    publishedAt: 2023-03-23T06:16:15Z
+  defaultBranch: main
+  headSha: 9c4fe5daa746b0136a1ea0aed54930e37289ab78
+  isTemplate: false
+  topics:
+    - pricing
+    - python
+    - typescript
+    - analytics
+    - self-hosted
+    - api
+    - monetization
+    - price-optimization
+    - pricing-engine
+    - billing
+    - usage-based-billing
+    - usage-based-pricing
+    - product-led-pricing
+    - django
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 13.1
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.4
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:29.762Z

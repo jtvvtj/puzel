@@ -1,0 +1,84 @@
+id: qier222__yesplaymusic
+name: YesPlayMusic
+owner: qier222
+repo: qier222/YesPlayMusic
+url: https://github.com/qier222/YesPlayMusic
+homepage: https://music.qier222.com
+description: "高颜值的第三方网易云播放器，支持 Windows / macOS / Linux :electron:"
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - vue
+  - electron
+  - express
+  - docker
+license: MIT
+sources:
+  - awesome-vue
+metrics:
+  stars: 33632
+  forks: 4674
+  openIssues: 646
+  pushedAt: 2026-10-10T11:05:47Z
+  createdAt: 2020-10-09T10:04:21Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - JavaScript
+    - CSS
+    - SCSS
+    - Nix
+    - Dockerfile
+  latestRelease:
+    tag: v0.4.11
+    publishedAt: 2026-10-10T11:14:24Z
+  defaultBranch: master
+  headSha: 5d5fa23b7429c82a9932bbc2c9f6036403c5757b
+  isTemplate: false
+  topics:
+    - vue
+    - vuex
+    - vue-router
+    - vue-cli
+    - music
+    - javascript
+    - music-player
+    - web-music-player
+    - pwa
+    - pwa-apps
+    - progressive-web-app
+    - player
+    - electron
+    - windows
+    - mac
+    - macos
+    - linux
+    - netease-music
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.1
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 23.6
+  recency: 16
+  scorecard: 6.1
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:00.757Z

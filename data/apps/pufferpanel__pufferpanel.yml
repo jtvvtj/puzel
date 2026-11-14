@@ -1,0 +1,77 @@
+id: pufferpanel__pufferpanel
+name: pufferpanel
+owner: pufferpanel
+repo: pufferpanel/pufferpanel
+url: https://github.com/pufferpanel/pufferpanel
+homepage: https://pufferpanel.com
+description: PufferPanel is an open source game server management panel, designed for both small networks and personal use
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - games
+stack:
+  - vue
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1770
+  forks: 268
+  openIssues: 120
+  pushedAt: 2026-11-03T14:47:58Z
+  createdAt: 2013-10-21T15:48:42Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - SCSS
+    - Vue
+    - JavaScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v3.0.9
+    publishedAt: 2026-07-14T18:58:37Z
+  defaultBranch: v3
+  headSha: 9421ec26df60d446e809ac58c51c79a8dca703ff
+  isTemplate: false
+  topics:
+    - game-server
+    - minecraft
+    - srcds
+    - panel
+    - pufferpanel
+    - daemon
+    - packagecloud
+    - discord
+    - html
+    - game-servers
+    - golang
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6
+  scorecardDate: 2022-08-15
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 12.9
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:24.666Z

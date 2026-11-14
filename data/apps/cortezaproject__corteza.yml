@@ -1,0 +1,73 @@
+id: cortezaproject__corteza
+name: corteza
+owner: cortezaproject
+repo: cortezaproject/corteza
+url: https://github.com/cortezaproject/corteza
+homepage: https://cortezaproject.org
+description: Low-code platform
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - crm-erp
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2190
+  forks: 532
+  openIssues: 9
+  pushedAt: 2026-10-20T08:44:29Z
+  createdAt: 2019-05-21T19:59:46Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - TypeScript
+    - JavaScript
+    - CSS
+    - SCSS
+  latestRelease:
+    tag: 2026.9.0
+    publishedAt: 2026-10-19T12:03:54Z
+  defaultBranch: 2026.9.x
+  headSha: 229ac38e0ac164e554a9763d98a35a5dff658c98
+  isTemplate: false
+  topics:
+    - go
+    - golang
+    - javascript
+    - low-code
+    - typescipt
+    - vuejs
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 13.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:04.804Z

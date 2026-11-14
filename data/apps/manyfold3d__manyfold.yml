@@ -1,0 +1,75 @@
+id: manyfold3d__manyfold
+name: manyfold
+owner: manyfold3d
+repo: manyfold3d/manyfold
+url: https://github.com/manyfold3d/manyfold
+homepage: https://manyfold.app
+description: A self-hosted digital asset manager for 3d print files.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rails
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2246
+  forks: 149
+  openIssues: 511
+  pushedAt: 2026-11-13T20:34:38Z
+  createdAt: 2021-02-05T20:55:43Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - HTML
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - Dockerfile
+  latestRelease:
+    tag: v0.154.1
+    publishedAt: 2026-11-05T15:20:02Z
+  defaultBranch: main
+  headSha: b4baa367c2675785ab9af3341de63d6e668bbed0
+  isTemplate: false
+  topics:
+    - dam
+    - stl-files
+    - stl
+    - obj-files
+    - 3d-printing
+    - self-hosted
+    - three-js
+    - digital-asset-management
+    - rails
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:59.755Z

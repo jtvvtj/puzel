@@ -1,0 +1,88 @@
+id: bagisto__bagisto
+name: bagisto
+owner: bagisto
+repo: bagisto/bagisto
+url: https://github.com/bagisto/bagisto
+homepage: https://bagisto.com
+description: Open Source eCommerce & Multi-Vendor Marketplace Platform Built with Laravel for Enterprise-Scale Commerce, Supporting 10M+ SKUs
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - blog-cms
+stack:
+  - laravel
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - awesome-vue
+metrics:
+  stars: 28368
+  forks: 3389
+  openIssues: 25
+  pushedAt: 2026-11-13T23:37:57Z
+  createdAt: 2018-09-10T09:12:41Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v2.5.1
+    publishedAt: 2026-11-06T07:27:14Z
+  defaultBranch: "2.5"
+  headSha: c9209260c0f078e1b358c98050fe2e35a0ad75a4
+  isTemplate: false
+  topics:
+    - ecommerce-framework
+    - laravel
+    - php
+    - ecommerce
+    - ecommerce-platform
+    - laravel-application
+    - laravel-package
+    - multi-tenant
+    - multi-tenancy-plugin
+    - hacktoberfest
+    - headless-commerce
+    - nft-marketplace
+    - open-source
+    - blockchain-ecommerce
+    - opensource-ecommerce
+    - php-ecommerce
+    - multi-vendor-ecommerce
+    - laravel-ecommerce
+    - multivendor-ecommerce
+    - b2b-ecommerce
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 22.9
+  recency: 20
+  scorecard: 6.8
+  ci: 10
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:51.251Z

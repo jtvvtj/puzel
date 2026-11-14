@@ -1,0 +1,68 @@
+id: lissy93__who-dat
+name: who-dat
+owner: lissy93
+repo: lissy93/who-dat
+url: https://github.com/lissy93/who-dat
+homepage: https://who-dat.as93.net
+description: 🔎 A really complete domain lookup (RDAP + WHOIS) API for maximum TLD support
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 329
+  forks: 66
+  openIssues: 0
+  pushedAt: 2026-11-04T12:34:44Z
+  createdAt: 2024-01-05T15:53:18Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - CSS
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-07-05T19:15:26Z
+  defaultBranch: main
+  headSha: 8fd152df7eaa89cd03577cc9ba63d94397865fd0
+  isTemplate: false
+  topics:
+    - api
+    - go
+    - public-api
+    - rdap
+    - whois
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 6.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:20.665Z

@@ -1,0 +1,88 @@
+id: apptension__saas-boilerplate
+name: saas-boilerplate
+owner: apptension
+repo: apptension/saas-boilerplate
+url: https://github.com/apptension/saas-boilerplate
+homepage: https://apptension.com/saas-boilerplate
+description: SaaS Boilerplate - Open Source and free SaaS stack that lets you build SaaS products faster in React, Django and AWS. Focus on essential business logic instead of coding repeatable features!
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - saas
+stack:
+  - react
+  - django
+  - graphql
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3029
+  forks: 431
+  openIssues: 62
+  pushedAt: 2026-11-10T13:43:19Z
+  createdAt: 2020-04-14T09:31:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - MDX
+    - JavaScript
+    - Handlebars
+    - CSS
+  latestRelease:
+    tag: 5.0.0
+    publishedAt: 2026-03-05T20:46:36Z
+  defaultBranch: master
+  headSha: caa46d26e01f9cd2c29f0e67bb72ff073c755053
+  isTemplate: false
+  topics:
+    - cdk
+    - stack
+    - boilerplate
+    - frontend
+    - backend
+    - workers
+    - pipeline
+    - django
+    - docker
+    - saas
+    - serverless
+    - python
+    - react
+    - typescript
+    - vitejs
+    - aws
+    - business
+    - product
+    - aws-esc
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:29.534Z

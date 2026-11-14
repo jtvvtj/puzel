@@ -1,0 +1,77 @@
+id: org2ai__org2
+name: ORG2
+owner: org2AI
+repo: org2AI/ORG2
+url: https://github.com/org2AI/ORG2
+homepage: org2.dev
+description: "System of record for how agents build software: Built-in rust harness & 20+ CLIs."
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - supabase
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2590
+  forks: 125
+  openIssues: 47
+  pushedAt: 2026-11-03T11:30:18Z
+  createdAt: 2026-06-01T12:52:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - SCSS
+    - Python
+    - C++
+  latestRelease:
+    tag: v2.0.10
+    publishedAt: 2026-10-09T05:59:12Z
+  defaultBranch: develop
+  headSha: c3480fcf3f430f9dc17c56e6c0f56fad2802c4cb
+  isTemplate: false
+  topics:
+    - coding-agents
+    - ide
+    - reliability-engineering
+    - tuari
+    - ai-coding-assistant
+    - local-first
+    - rust
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:17.893Z

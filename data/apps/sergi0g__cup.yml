@@ -1,0 +1,83 @@
+id: sergi0g__cup
+name: cup
+owner: sergi0g
+repo: sergi0g/cup
+url: https://github.com/sergi0g/cup
+homepage: https://cup.sergi0g.dev
+description: 🥤Docker container updates made easy
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - media
+stack:
+  - react
+  - rust
+  - tailwind
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1371
+  forks: 30
+  openIssues: 43
+  pushedAt: 2026-11-06T13:11:11Z
+  createdAt: 2024-06-15T08:44:37Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - HTML
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v3.6.0
+    publishedAt: 2026-10-23T10:02:33Z
+  defaultBranch: main
+  headSha: d24ad702422787d8db8269a2731459eae40f2478
+  isTemplate: false
+  topics:
+    - container
+    - docker
+    - docker-container
+    - docker-image
+    - dockerhub
+    - update
+    - react
+    - rust
+    - updates
+    - cli
+    - self-hosted
+    - server
+    - tailwindcss
+    - terminal
+    - update-checker
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:43.299Z

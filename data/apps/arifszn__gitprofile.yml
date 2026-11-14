@@ -1,0 +1,83 @@
+id: arifszn__gitprofile
+name: gitprofile
+owner: arifszn
+repo: arifszn/gitprofile
+url: https://github.com/arifszn/gitprofile
+homepage: https://arifszn.github.io/gitprofile
+description: 🚀 Create and publish a GitHub-synced portfolio by just providing your GitHub username.
+kind: template
+platforms:
+  - web
+categories:
+  - landing
+stack:
+  - react
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2329
+  forks: 2157
+  openIssues: 0
+  pushedAt: 2026-09-01T08:18:09Z
+  createdAt: 2021-08-21T05:08:30Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: v4.0.0
+    publishedAt: 2025-07-06T12:44:25Z
+  defaultBranch: main
+  headSha: 0e58cd05cc68a1295694fc2003cf282c08c8f781
+  isTemplate: false
+  topics:
+    - portfolio
+    - personal-site
+    - react-portfolio
+    - github-portfolio
+    - personal-website
+    - template
+    - portfolio-website
+    - portfolio-site
+    - portfolio-page
+    - portfolio-template
+    - developer-portfolio
+    - portfolio-project
+    - github-api
+    - github
+    - github-pages
+    - hacktoberfest
+    - academic
+    - academic-porfolio
+    - academic-website
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13.9
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.4
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:49.557Z

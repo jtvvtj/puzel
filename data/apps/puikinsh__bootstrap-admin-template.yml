@@ -1,0 +1,78 @@
+id: puikinsh__bootstrap-admin-template
+name: Bootstrap-Admin-Template
+owner: puikinsh
+repo: puikinsh/Bootstrap-Admin-Template
+url: https://github.com/puikinsh/Bootstrap-Admin-Template
+homepage: https://preview.colorlib.com/theme/metis/
+description: Metis - Free Bootstrap 5 Admin Dashboard Template
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2858
+  forks: 1320
+  openIssues: 1
+  pushedAt: 2026-11-09T21:15:50Z
+  createdAt: 2013-02-14T17:00:22Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - JavaScript
+    - SCSS
+  latestRelease:
+    tag: v3.7.0
+    publishedAt: 2026-09-30T22:05:58Z
+  defaultBranch: master
+  headSha: 3ee469460fbafe29762dad1a7daecb8df4be0eb0
+  isTemplate: false
+  topics:
+    - admin
+    - admin-dashboard
+    - admin-panel
+    - admin-template
+    - bootstrap
+    - vite
+    - admin-dashboard-template
+    - admin-dashboard-ui
+    - admin-ui
+    - css
+    - dashboard
+    - dashboard-template
+    - dashboards
+    - html
+    - bootstrap-5-admin-template
+    - bootstrap-5-dashboard
+    - bootstrap-5-template
+    - bootstrap-admin-dashboard
+    - bootstrap-admin-panel
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 3.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 14.6
+  recency: 20
+  scorecard: 5.7
+  ci: 2
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:22.805Z

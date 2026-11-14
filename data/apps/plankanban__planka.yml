@@ -1,0 +1,72 @@
+id: plankanban__planka
+name: planka
+owner: plankanban
+repo: plankanban/planka
+url: https://github.com/plankanban/planka
+homepage: https://planka.app
+description: Elegant open source project tracking. Self-hosted Kanban for teams — free Community edition, with PLANKA Pro for organisations.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack:
+  - docker
+  - kubernetes
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 12681
+  forks: 1403
+  openIssues: 358
+  pushedAt: 2026-11-06T22:30:27Z
+  createdAt: 2019-08-30T20:35:36Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - SCSS
+    - Shell
+    - Python
+    - CSS
+    - Go Template
+  latestRelease:
+    tag: v2.3.1
+    publishedAt: 2026-11-05T12:18:32Z
+  defaultBranch: master
+  headSha: 2cf423824a09f84df7dc3acf0ded9a700292d882
+  isTemplate: false
+  topics:
+    - kanban
+    - collaboration
+    - docker
+    - project-management
+    - self-hosted
+    - task-management
+    - trello-alternative
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 20
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:51.978Z

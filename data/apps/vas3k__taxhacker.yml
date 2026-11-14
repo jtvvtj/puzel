@@ -1,0 +1,82 @@
+id: vas3k__taxhacker
+name: TaxHacker
+owner: vas3k
+repo: vas3k/TaxHacker
+url: https://github.com/vas3k/TaxHacker
+homepage: https://taxhacker.app
+description: Self-hosted AI accounting app. LLM analyzer for receipts, invoices, transactions with custom prompts and categories
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - finance
+stack:
+  - nextjs
+  - react
+  - prisma
+  - tailwind
+  - shadcn
+  - stripe
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 6824
+  forks: 1101
+  openIssues: 25
+  pushedAt: 2026-11-12T08:21:27Z
+  createdAt: 2025-03-10T13:25:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Dockerfile
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.8.5
+    publishedAt: 2026-07-20T16:42:39Z
+  defaultBranch: main
+  headSha: fdd787091ae642bf0c149701daec2114117eff5f
+  isTemplate: false
+  topics:
+    - accounting
+    - currency-exchange
+    - llm
+    - self-hosted
+    - taxes
+    - ai-analysis
+    - expenses
+    - invoices
+    - gemini
+    - ocr-recognition
+    - ollama
+    - openai
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 17.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:56.974Z

@@ -1,0 +1,76 @@
+id: overlayeddev__overlayed
+name: overlayed
+owner: overlayeddev
+repo: overlayeddev/overlayed
+url: https://github.com/overlayeddev/overlayed
+homepage: https://overlayed.dev
+description: A modern, open-source, and free voice chat overlay for Discord that supports Mac, Linux, and Windows
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - chat
+stack:
+  - astro
+  - react
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 692
+  forks: 43
+  openIssues: 24
+  pushedAt: 2026-10-27T13:07:31Z
+  createdAt: 2023-11-04T03:29:39Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Astro
+    - MDX
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v0.6.2
+    publishedAt: 2024-09-22T00:17:46Z
+  defaultBranch: main
+  headSha: ea02d23a9e786ea6e24c30be3d8a0af56c34ac17
+  isTemplate: false
+  topics:
+    - discord
+    - overlay
+    - tauri
+    - react
+    - tailwind
+    - vite
+    - discord-overlay
+    - tauri-app
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 9.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.6
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:45.703Z

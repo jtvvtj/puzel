@@ -1,0 +1,76 @@
+id: miaixzo__bus
+name: bus
+owner: miaixzo
+repo: miaixzo/bus
+url: https://github.com/miaixzo/bus
+homepage: https://miaixz.org
+description: Bus (Enterprise Application/Service Bus) is a foundational framework and service suite; a lightweight enterprise-grade application/service framework built on Java 21+, providing standardized service suites and distributed middleware solutions.
+kind: template
+platforms:
+  - web
+categories:
+  - ai
+  - finance
+stack:
+  - spring
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 805
+  forks: 37
+  openIssues: 0
+  pushedAt: 2026-11-12T01:10:50Z
+  createdAt: 2024-04-19T02:00:47Z
+  primaryLanguage: Java
+  languages:
+    - Java
+  latestRelease:
+    tag: 8.8.50
+    publishedAt: 2026-11-08T00:58:58Z
+  defaultBranch: main
+  headSha: 66424b8a32108f737e78bf4f177e0f757f655d99
+  isTemplate: false
+  topics:
+    - cache
+    - crypto
+    - hl7
+    - logger
+    - mybatis
+    - opencv
+    - socket
+    - spring-boot
+    - starter
+    - pagger
+    - dubbo
+    - sensitive
+    - tracer
+    - mapper
+    - limiter
+    - gateway
+    - graalvm
+    - ai
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 10.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:43.705Z

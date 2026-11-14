@@ -1,0 +1,75 @@
+id: bitwarden__server
+name: server
+owner: bitwarden
+repo: bitwarden/server
+url: https://github.com/bitwarden/server
+homepage: https://bitwarden.com
+description: Bitwarden infrastructure/backend (API, database, Docker, etc).
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - auth
+stack:
+  - dotnet
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 20633
+  forks: 1834
+  openIssues: 38
+  pushedAt: 2026-11-13T23:10:55Z
+  createdAt: 2015-11-23T23:45:33Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - TSQL
+    - Handlebars
+    - Rust
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v2026.10.1
+    publishedAt: 2026-10-28T00:45:02Z
+  defaultBranch: main
+  headSha: 341acc9d3d8988cec8fe05debfa6d557cf5ab749
+  isTemplate: false
+  topics:
+    - aspnetcore
+    - aspnet
+    - sql-server
+    - api
+    - sql
+    - csharp
+    - bitwarden
+    - dotnet-core
+    - dotnet
+    - docker
+    - signalr
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 21.8
+  recency: 20
+  scorecard: 9.2
+  ci: 2
+  license: 3
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:44.798Z

@@ -1,0 +1,72 @@
+id: mindroom-ai__mindroom
+name: mindroom
+owner: mindroom-ai
+repo: mindroom-ai/mindroom
+url: https://github.com/mindroom-ai/mindroom
+homepage: https://mindroom.chat
+description: AI agents that know you and your work, in a chat app anyone can use. Open source, any model, self-host or hosted.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 368
+  forks: 28
+  openIssues: 20
+  pushedAt: 2026-11-14T00:50:21Z
+  createdAt: 2026-01-19T23:06:18Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Swift
+    - Shell
+    - Go Template
+    - JavaScript
+  latestRelease:
+    tag: v2026.11.325
+    publishedAt: 2026-11-13T23:11:45Z
+  defaultBranch: main
+  headSha: 931ef6d71c1b84e3a314efbe1403a7a1a72fdfab
+  isTemplate: false
+  topics:
+    - ai-agents
+    - assistant
+    - chat
+    - llm
+    - local-llm
+    - matrix
+    - mcp
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 7.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:10.887Z

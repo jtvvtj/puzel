@@ -1,0 +1,79 @@
+id: tandoorrecipes__recipes
+name: recipes
+owner: TandoorRecipes
+repo: TandoorRecipes/recipes
+url: https://github.com/TandoorRecipes/recipes
+homepage: https://docs.tandoor.dev
+description: Application for managing recipes, planning meals, building shopping lists and much much more!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+stack:
+  - vue
+  - django
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 8734
+  forks: 905
+  openIssues: 346
+  pushedAt: 2026-11-12T17:23:21Z
+  createdAt: 2019-11-13T20:34:02Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - JavaScript
+    - TypeScript
+    - Fluent
+    - Python
+    - Vue
+  latestRelease:
+    tag: 2.7.2
+    publishedAt: 2026-10-27T13:12:44Z
+  defaultBranch: develop
+  headSha: 82a1ad8abff5f85b72daebbc644f13b3bff026e9
+  isTemplate: false
+  topics:
+    - django
+    - docker
+    - recipe
+    - cooking
+    - markdown
+    - selfhosted
+    - recipes
+    - shopping
+    - meal-planner
+    - food
+    - cookbook
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 18.7
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:38.836Z

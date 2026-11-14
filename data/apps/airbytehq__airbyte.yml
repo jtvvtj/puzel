@@ -1,0 +1,85 @@
+id: airbytehq__airbyte
+name: airbyte
+owner: airbytehq
+repo: airbytehq/airbyte
+url: https://github.com/airbytehq/airbyte
+homepage: https://airbyte.com
+description: Open-source data movement for ELT pipelines and AI agents — from APIs, databases & files to warehouses, lakes, and AI applications. Both self-hosted and Cloud.
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - ai
+stack:
+  - kotlin-android
+  - postgres
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 22375
+  forks: 5462
+  openIssues: 673
+  pushedAt: 2026-11-14T00:52:20Z
+  createdAt: 2020-07-27T23:55:54Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Kotlin
+    - Java
+    - MDX
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2025-10-15T21:21:41Z
+  defaultBranch: master
+  headSha: 7e705c7b2d07be5afa10ae1ec6c8f66731f0ee76
+  isTemplate: false
+  topics:
+    - data
+    - pipeline
+    - data-analysis
+    - data-engineering
+    - java
+    - python
+    - etl
+    - change-data-capture
+    - data-collection
+    - data-integration
+    - elt
+    - bigquery
+    - redshift
+    - snowflake
+    - data-pipeline
+    - mssql
+    - mysql
+    - postgresql
+    - s3
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 22.1
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:43.395Z

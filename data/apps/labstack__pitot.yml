@@ -1,0 +1,82 @@
+id: labstack__pitot
+name: pitot
+owner: labstack
+repo: labstack/pitot
+url: https://github.com/labstack/pitot
+homepage: https://pitot.dev
+description: Single-binary observability platform. Ingest OTLP, store as Parquet, query with DuckDB.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - analytics
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 119
+  forks: 2
+  openIssues: 24
+  pushedAt: 2026-11-12T21:00:30Z
+  createdAt: 2025-12-15T16:25:04Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - HTML
+    - MDX
+    - JavaScript
+    - Astro
+  latestRelease:
+    tag: v2026.11.7-alpha
+    publishedAt: 2026-11-12T16:09:56Z
+  defaultBranch: main
+  headSha: 61a40b1fc0b851fd7448d679c909103abbac390f
+  isTemplate: false
+  topics:
+    - ai-agent
+    - apm
+    - duckdb
+    - golang
+    - logging
+    - mcp
+    - metrics
+    - monitoring
+    - observability
+    - opentelemetry
+    - otlp
+    - parquet
+    - self-hosted
+    - single-binary
+    - tracing
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 3.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:35.836Z

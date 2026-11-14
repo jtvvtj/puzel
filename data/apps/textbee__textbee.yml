@@ -1,0 +1,85 @@
+id: textbee__textbee
+name: textbee
+owner: textbee
+repo: textbee/textbee
+url: https://github.com/textbee/textbee
+homepage: https://textbee.dev
+description: "Open-source SMS gateway. Turn your Android phone into an SMS API: send and receive SMS from your apps over REST and webhooks. Self-hostable, with a free hosted plan."
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - chat
+stack:
+  - kotlin-android
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 3356
+  forks: 526
+  openIssues: 38
+  pushedAt: 2026-11-13T20:54:36Z
+  createdAt: 2022-03-18T18:15:53Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Kotlin
+    - Java
+    - Handlebars
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v2.10.0
+    publishedAt: 2026-11-13T19:38:35Z
+  defaultBranch: main
+  headSha: 4ecd70dd307128905c4330824992e58cfecf457b
+  isTemplate: false
+  topics:
+    - gateway
+    - sms
+    - sms-gateway
+    - foss
+    - open-source
+    - android
+    - api
+    - sim
+    - android-sms
+    - android-sms-gateway
+    - android-sms-sender
+    - send-sms
+    - sms-sender
+    - text-message
+    - mcp-server
+    - self-hosted
+    - sms-api
+    - twilio-alternative
+    - webhooks
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:08.152Z

@@ -1,0 +1,83 @@
+id: prof-harita__terminai
+name: terminaI
+owner: Prof-Harita
+repo: Prof-Harita/terminaI
+url: https://github.com/Prof-Harita/terminaI
+homepage: https://terminai.org/
+description: "Open-source, local-first alternative to Cowork-style computer assistants: real PTY terminal ops, explicit approvals, JSONL audit logs. Windows + Linux + macOS. Model agnostic."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 426
+  forks: 37
+  openIssues: 52
+  pushedAt: 2026-11-11T16:40:12Z
+  createdAt: 2025-12-23T20:25:17Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - C++
+    - Rust
+    - Shell
+  latestRelease:
+    tag: v0.27.0
+    publishedAt: 2026-01-19T20:08:37Z
+  defaultBranch: main
+  headSha: 4b816c7acc5a89afb692d512c046cdc61bf6186b
+  isTemplate: false
+  topics:
+    - ai-agent
+    - claude-cowork
+    - cowork
+    - cowork-alternative
+    - cursor-for-pc
+    - desktop-agent
+    - devops
+    - linux
+    - local-first
+    - macos
+    - node-pty
+    - operator
+    - privacy
+    - pty
+    - self-hosted
+    - system-administration
+    - terminal
+    - windows
+    - goose-alternative
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 7.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:03.535Z

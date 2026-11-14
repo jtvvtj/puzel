@@ -1,0 +1,80 @@
+id: matomo-org__matomo
+name: matomo
+owner: matomo-org
+repo: matomo-org/matomo
+url: https://github.com/matomo-org/matomo
+homepage: https://matomo.org/
+description: Empowering People Ethically 🚀 — Matomo is hiring! Join us → https://matomo.org/jobs Matomo is the leading open-source alternative to Google Analytics, giving you complete control and built-in privacy. Easily collect, visualise, and analyse data from websites & apps. Star us on GitHub ⭐️  – Pull Requests welcome!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - vue
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 22027
+  forks: 2933
+  openIssues: 2431
+  pushedAt: 2026-11-13T18:30:04Z
+  createdAt: 2011-03-30T21:18:17Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - Vue
+    - TypeScript
+    - Twig
+    - Less
+  latestRelease:
+    tag: 5.14.2
+    publishedAt: 2026-10-22T02:49:53Z
+  defaultBranch: 6.x-dev
+  headSha: 58a86dee2acc2aaf73a526fe137871f835a59d86
+  isTemplate: false
+  topics:
+    - analytics
+    - php
+    - piwik
+    - log
+    - website
+    - privacy
+    - mobile
+    - intranet
+    - web-analytics
+    - marketing
+    - growth
+    - matomo
+    - mysql
+    - hacktoberfest
+    - security
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 92
+scoreBreakdown:
+  stars: 22
+  recency: 20
+  scorecard: 12
+  ci: 10
+  license: 8
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:41.848Z

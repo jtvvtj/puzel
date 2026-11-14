@@ -1,0 +1,82 @@
+id: ningbainb__deepseek-harness-desktop
+name: deepseek-harness-desktop
+owner: ningbainb
+repo: ningbainb/deepseek-harness-desktop
+url: https://github.com/ningbainb/deepseek-harness-desktop
+homepage: https://ningbainb.github.io/deepseek-harness-desktop/
+description: Open-source Windows desktop client and GUI for DeepSeek Harness — zero-setup installer with Codex, plugins, skills, SSH, mobile remote access, and 11 skins.
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+stack:
+  - electron
+  - typescript
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 930
+  forks: 31
+  openIssues: 13
+  pushedAt: 2026-11-04T16:18:46Z
+  createdAt: 2026-08-13T19:50:01Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - CSS
+    - HTML
+    - PowerShell
+    - NSIS
+  latestRelease:
+    tag: desktop-v5.2.0
+    publishedAt: 2026-11-04T18:54:40Z
+  defaultBranch: main
+  headSha: 98269f1334e09d886f23ce5ae02589c28e403b9e
+  isTemplate: false
+  topics:
+    - ai-agent
+    - deepseek
+    - deepseek-harness
+    - desktop-app
+    - electron
+    - open-source
+    - plugins
+    - skills
+    - windows
+    - dsh-plugin
+    - ai-coding-assistant
+    - codex
+    - dsh
+    - electron-app
+    - gui
+    - plugin-system
+    - remote-access
+    - ssh-client
+    - windows-desktop
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:18.661Z

@@ -1,0 +1,83 @@
+id: artokun__comfyui-mcp-panel
+name: comfyui-mcp-panel
+owner: artokun
+repo: artokun/comfyui-mcp-panel
+url: https://github.com/artokun/comfyui-mcp-panel
+homepage: https://comfyui-mcp.artokun.io/docs/panel
+description: "The local-first sidebar AI agent for ComfyUI — runs on your own Claude OR ChatGPT subscription (no API keys, no extra LLM costs). Drives your live graph: edits, workflows & installs in natural language. The panel UI for comfyui-mcp, the agent-native control plane for ComfyUI."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - ai
+  - media
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 139
+  forks: 30
+  openIssues: 64
+  pushedAt: 2026-10-26T09:29:30Z
+  createdAt: 2026-06-12T18:48:45Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Python
+    - Shell
+  latestRelease:
+    tag: v0.15.179
+    publishedAt: 2026-09-05T18:56:35Z
+  defaultBranch: main
+  headSha: 54603d56187c5b2871cf9c397718e43440f3316c
+  isTemplate: false
+  topics:
+    - ai-agent
+    - claude-code
+    - comfyui
+    - comfyui-custom-node
+    - comfyui-extension
+    - litegraph
+    - mcp
+    - sidebar
+    - ai-assistant
+    - chatgpt
+    - codex
+    - comfyui-agent
+    - comfyui-mcp
+    - copilot
+    - image-generation
+    - local-first
+    - local-llm
+    - offline
+    - ollama
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:04.824Z

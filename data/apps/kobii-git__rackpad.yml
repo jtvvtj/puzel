@@ -1,0 +1,84 @@
+id: kobii-git__rackpad
+name: rackpad
+owner: Kobii-git
+repo: Kobii-git/rackpad
+url: https://github.com/Kobii-git/rackpad
+homepage: https://rackpad.net
+description: "Self-hosted infrastructure inventory and operations for homelabs and labs: racks, devices, ports, cables, IPAM, VLANs, WiFi, compute, discovery, monitoring, reports, and topology visualization."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - react
+  - fastify
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 436
+  forks: 22
+  openIssues: 2
+  pushedAt: 2026-11-09T04:12:34Z
+  createdAt: 2026-05-01T11:47:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - PowerShell
+    - Dockerfile
+  latestRelease:
+    tag: v1.8.7
+    publishedAt: 2026-11-07T11:39:39Z
+  defaultBranch: main
+  headSha: 956819c8ac92c47c1d3bab7a14471d910defc114
+  isTemplate: false
+  topics:
+    - docker
+    - docker-compose
+    - fastify
+    - homelab
+    - inventory
+    - inventory-management-system
+    - ipam
+    - networking
+    - react
+    - self-hosted
+    - sqlite
+    - dcim
+    - infrastructure-management
+    - network-monitoring
+    - proxmox
+    - snmp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 7.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:54.703Z

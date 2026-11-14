@@ -1,0 +1,66 @@
+id: amclubs__am-cf-tunnel-sub
+name: am-cf-tunnel-sub
+owner: amclubs
+repo: amclubs/am-cf-tunnel-sub
+url: https://github.com/amclubs/am-cf-tunnel-sub
+homepage: https://youtube.com/@am_clubs
+description: 基于Vercel、Cloudflare 部署该脚本，你可以方便地将Cloudflare Workers 和 Pages的 VLESS、Trojan 配置信息使用在线配置转换到 Clash、 Singbox 、Quantumult X等工具中订阅使用。Cloudflare Workers 和 Pages 生成VLESS、Trojan节点,实现一键订阅节点。
+kind: template
+platforms:
+  - web
+categories: []
+stack: []
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1233
+  forks: 1361
+  openIssues: 0
+  pushedAt: 2026-10-05T10:26:07Z
+  createdAt: 2025-10-07T07:12:56Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v3.0.0
+    publishedAt: 2026-09-19T15:02:20Z
+  defaultBranch: main
+  headSha: 96703e0b869500a4d3beee3926d13b539b7599a3
+  isTemplate: true
+  topics:
+    - v2ray
+    - clash
+    - cloudflare
+    - hiddify
+    - openclash
+    - quantumultx
+    - singbox
+    - trojan
+    - vercel
+    - vless
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 11.6
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:09:00.565Z

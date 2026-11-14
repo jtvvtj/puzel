@@ -1,0 +1,84 @@
+id: javis603__token-monitor
+name: token-monitor
+owner: Javis603
+repo: Javis603/token-monitor
+url: https://github.com/Javis603/token-monitor
+homepage: http://javis-ai.com/token-monitor/
+description: Local-first desktop widget for tracking token usage, costs, limits, and session activity across 54+ AI coding tools—including Claude Code, Codex, Cursor, OpenCode, OpenClaw, and more—with multi-device sync.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+stack:
+  - electron
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3684
+  forks: 358
+  openIssues: 82
+  pushedAt: 2026-11-14T00:20:08Z
+  createdAt: 2026-05-19T09:33:54Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - Swift
+    - C#
+    - NSIS
+  latestRelease:
+    tag: v0.92.0
+    publishedAt: 2026-11-13T19:01:21Z
+  defaultBranch: main
+  headSha: 001f1d4710f6bdcaa1a56f8836335153ca5babf8
+  isTemplate: false
+  topics:
+    - ai-tools
+    - claude-code
+    - codex
+    - llm
+    - local-first
+    - self-hosted
+    - token-tracker
+    - token-usage
+    - cursor
+    - openclaw
+    - opencode
+    - ai
+    - linux
+    - macos
+    - windows
+    - hermes-agent
+    - antigravity
+    - deepseek
+    - deepseek-harness
+    - dsh
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:08.151Z

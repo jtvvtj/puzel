@@ -1,0 +1,84 @@
+id: fastcrw__crw
+name: crw
+owner: fastcrw
+repo: fastcrw/crw
+url: https://github.com/fastcrw/crw
+homepage: https://fastcrw.com
+description: Fast, lightweight Firecrawl/Tavily alternative in Rust. Web scraper, crawler & search API with MCP server for AI agents. Drop-in Firecrawl-compatible API (/scrape, /crawl, /search). 2.3x faster than Tavily, 1.5x faster than Firecrawl in 1K-URL benchmarks. 6 MB RAM, single binary. Self-host or use managed cloud.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - rust
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1254
+  forks: 99
+  openIssues: 5
+  pushedAt: 2026-11-13T16:27:42Z
+  createdAt: 2026-03-02T19:51:43Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Shell
+    - TypeScript
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v0.44.1
+    publishedAt: 2026-11-13T02:00:59Z
+  defaultBranch: main
+  headSha: 38b27633aef8270a34e0c11c3b28e97a40bfed22
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agents
+    - crawler
+    - data-extraction
+    - docker
+    - html-to-markdown
+    - llm
+    - markdown
+    - mcp
+    - rust
+    - self-hosted
+    - web-crawler
+    - web-scraper
+    - web-scraping
+    - firecrawl-alternative
+    - mcp-server
+    - scraping-api
+    - tavily-alternative
+    - web-search-api
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.2
+  scorecardDate: 2026-11-13T02:39:32Z
+  scorecardVulns: 0
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 11.7
+  recency: 20
+  scorecard: 10.8
+  ci: 10
+  license: 8
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:48.666Z

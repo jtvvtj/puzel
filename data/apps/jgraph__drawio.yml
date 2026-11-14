@@ -1,0 +1,65 @@
+id: jgraph__drawio
+name: drawio
+owner: jgraph
+repo: jgraph/drawio
+url: https://github.com/jgraph/drawio
+homepage: https://www.drawio.com
+description: draw.io is a JavaScript, client-side editor for general diagramming.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - design
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 9354
+  forks: 1377
+  openIssues: 41
+  pushedAt: 2026-11-04T18:20:39Z
+  createdAt: 2016-09-06T12:59:15Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Java
+    - CSS
+    - HTML
+    - Python
+  latestRelease:
+    tag: v32.6.10
+    publishedAt: 2026-11-04T18:21:51Z
+  defaultBranch: dev
+  headSha: c72c9a98b7a6ce392556ed04c05e0ff19f43f5c3
+  isTemplate: false
+  topics:
+    - diagram
+    - javascript
+    - whiteboard
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 5.1
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:43.041Z

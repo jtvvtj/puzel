@@ -1,0 +1,85 @@
+id: panelica__pnlcs
+name: pnlcs
+owner: Panelica
+repo: Panelica/pnlcs
+url: https://github.com/Panelica/pnlcs
+homepage: https://pnlcs.com
+description: "🧾 Open-source WHMCS alternative — self-hosted hosting billing & client portal. Laravel 13 + MySQL. Invoicing, domains, SSL, tickets, reseller, multi-language (30 locales), 16 themes. Free & MIT-licensed. Docs: https://docs.pnlcs.com"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+stack:
+  - laravel
+  - tailwind
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 129
+  forks: 43
+  openIssues: 1
+  pushedAt: 2026-11-12T20:36:24Z
+  createdAt: 2026-04-18T01:00:22Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - CSS
+    - Shell
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v1.27.0
+    publishedAt: 2026-11-12T20:36:22Z
+  defaultBranch: main
+  headSha: 0ebc97bd195eb6770ed330a7e6cde7023745fcfd
+  isTemplate: false
+  topics:
+    - alpinejs
+    - billing
+    - billing-system
+    - client-portal
+    - hosting
+    - hosting-management
+    - hosting-platform
+    - invoicing
+    - laravel
+    - laravel-13
+    - mysql
+    - open-source
+    - php
+    - php8
+    - reseller-hosting
+    - self-hosted
+    - tailwindcss
+    - whmcs
+    - whmcs-alternative
+    - hosting-billing
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:14.253Z

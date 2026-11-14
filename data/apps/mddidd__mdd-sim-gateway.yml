@@ -1,0 +1,75 @@
+id: mddidd__mdd-sim-gateway
+name: mdd-sim-gateway
+owner: MddIdd
+repo: MddIdd/mdd-sim-gateway
+url: https://github.com/MddIdd/mdd-sim-gateway
+homepage: null
+description: Self-hosted SIM/eSIM gateway for VoWiFi calling, SMS, cellular data and isolated regional egress
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 696
+  forks: 299
+  openIssues: 1
+  pushedAt: 2026-11-09T15:21:19Z
+  createdAt: 2026-08-10T10:51:24Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Shell
+    - CSS
+    - Jinja
+    - Dockerfile
+  latestRelease:
+    tag: v1.14.1
+    publishedAt: 2026-11-08T07:15:21Z
+  defaultBranch: main
+  headSha: 647d4b03d5861cd8ab0103dcf6fef391138f74f8
+  isTemplate: false
+  topics:
+    - arm64
+    - asterisk
+    - cellular
+    - eap-aka
+    - esim
+    - euicc
+    - ims
+    - modemmanager
+    - raspberry-pi
+    - self-hosted
+    - sim-card
+    - sing-box
+    - vowifi
+    - wifi-calling
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 9.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:24.384Z

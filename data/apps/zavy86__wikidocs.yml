@@ -1,0 +1,79 @@
+id: zavy86__wikidocs
+name: WikiDocs
+owner: Zavy86
+repo: Zavy86/WikiDocs
+url: https://github.com/Zavy86/WikiDocs
+homepage: https://www.wikidocs.app
+description: 📗 Just a databaseless markdown flat-file wiki
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - blog-cms
+stack:
+  - angular
+  - electron
+  - nestjs
+  - typescript
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 534
+  forks: 65
+  openIssues: 9
+  pushedAt: 2026-11-13T12:37:19Z
+  createdAt: 2019-01-02T08:29:50Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - SCSS
+    - JavaScript
+    - Makefile
+    - CSS
+  latestRelease:
+    tag: 2.0.4
+    publishedAt: 2026-11-13T12:37:29Z
+  defaultBranch: main
+  headSha: fae7c5a6ab47869b8fc5611f6c623cd7025ccd33
+  isTemplate: false
+  topics:
+    - wiki
+    - wiki-engine
+    - markdown
+    - wysiwyg
+    - flat-file
+    - databaseless
+    - cms
+    - angular
+    - electron
+    - nestjs
+    - sync
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:56.950Z

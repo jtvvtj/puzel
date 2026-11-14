@@ -1,0 +1,80 @@
+id: cloakhq__cloakbrowser-manager
+name: CloakBrowser-Manager
+owner: CloakHQ
+repo: CloakHQ/CloakBrowser-Manager
+url: https://github.com/CloakHQ/CloakBrowser-Manager
+homepage: https://cloakbrowser.dev/manager/
+description: Web-based browser profile manager for CloakBrowser — create, launch, and manage isolated browser profiles with unique fingerprints. Free, self-hosted   Multilogin alternative
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - fastapi
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1017
+  forks: 234
+  openIssues: 27
+  pushedAt: 2026-11-08T02:08:49Z
+  createdAt: 2026-03-11T04:24:38Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - PowerShell
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v0.2.1
+    publishedAt: 2026-11-08T02:16:03Z
+  defaultBranch: main
+  headSha: b162b455a59cf935a9a74a3f5afd646a4918f4dc
+  isTemplate: false
+  topics:
+    - anti-detect
+    - antidetect-browser
+    - browser-automation
+    - browser-fingerprint
+    - browser-profiles
+    - chromium
+    - docker
+    - fastapi
+    - fingerprint
+    - playwright
+    - profile-manager
+    - react
+    - self-hosted
+    - stealth-browser
+    - multilogin-alternative
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:02.706Z

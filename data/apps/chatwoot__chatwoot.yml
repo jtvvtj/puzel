@@ -1,0 +1,91 @@
+id: chatwoot__chatwoot
+name: chatwoot
+owner: chatwoot
+repo: chatwoot/chatwoot
+url: https://github.com/chatwoot/chatwoot
+homepage: https://www.chatwoot.com/help-center
+description: Open-source live-chat, email support, omni-channel desk. An alternative to Intercom, Zendesk, Salesforce Service Cloud etc. 🔥💬
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - chat
+  - media
+  - email
+  - crm-erp
+stack:
+  - vue
+  - rails
+  - tailwind
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 39818
+  forks: 9675
+  openIssues: 1058
+  pushedAt: 2026-11-13T13:03:19Z
+  createdAt: 2019-08-14T06:50:51Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - Vue
+    - JavaScript
+    - HTML
+    - Liquid
+    - Shell
+  latestRelease:
+    tag: v4.19.1
+    publishedAt: 2026-10-24T04:48:08Z
+  defaultBranch: develop
+  headSha: 1ef1d2b45ae0a17a35c5f1bd055e4ddf04dadabf
+  isTemplate: false
+  topics:
+    - vuejs
+    - intercom
+    - zendesk
+    - rails
+    - design
+    - sass
+    - actioncable
+    - opensource
+    - livechat
+    - javascript
+    - docker
+    - docker-image
+    - heroku
+    - conversation
+    - customer-support
+    - whatsapp
+    - chat-widget
+    - dashboard
+    - ruby
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 24.2
+  recency: 20
+  scorecard: 10.2
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.917Z

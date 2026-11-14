@@ -1,0 +1,80 @@
+id: vonholtencodes__slowbooks-pro-2026
+name: SlowBooks-Pro-2026
+owner: VonHoltenCodes
+repo: VonHoltenCodes/SlowBooks-Pro-2026
+url: https://github.com/VonHoltenCodes/SlowBooks-Pro-2026
+homepage: https://www.slowbookspro.com
+description: "Free, source-available accounting: double-entry bookkeeping, invoicing, US payroll, inventory, bank feeds - desktop app with built-in multi-user Server Edition (no Docker needed). A QuickBooks replacement. No cloud, no caps."
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - finance
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 864
+  forks: 156
+  openIssues: 5
+  pushedAt: 2026-11-13T16:20:13Z
+  createdAt: 2026-04-11T16:30:04Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - PowerShell
+    - Inno Setup
+  latestRelease:
+    tag: v2.31.14
+    publishedAt: 2026-11-11T21:48:35Z
+  defaultBranch: main
+  headSha: a7763a42751f7bda2f83318092a0310d0a2ddf88
+  isTemplate: false
+  topics:
+    - accounting-software
+    - free
+    - free-software
+    - localstorage
+    - quickbooks
+    - quickbooks-alternative
+    - quickbooks-api
+    - stripe-payments
+    - free-accounting-software
+    - local-accounting
+    - bookkeeping
+    - invoicing
+    - multi-user
+    - payroll
+    - self-hosted
+    - server
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 10.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:11.811Z

@@ -1,0 +1,83 @@
+id: drakkan__sftpgo
+name: sftpgo
+owner: drakkan
+repo: drakkan/sftpgo
+url: https://github.com/drakkan/sftpgo
+homepage: https://sftpgo.com
+description: Full-featured and highly configurable SFTP, HTTP/S, FTP/S and WebDAV server - S3, Google Cloud Storage, Azure Blob
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+  - auth
+stack:
+  - go
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 12807
+  forks: 985
+  openIssues: 164
+  pushedAt: 2026-11-13T10:05:12Z
+  createdAt: 2019-07-20T10:18:31Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - Shell
+    - JavaScript
+    - Inno Setup
+    - Dockerfile
+  latestRelease:
+    tag: v2.7.6
+    publishedAt: 2026-09-19T07:01:05Z
+  defaultBranch: main
+  headSha: 1f07c0ad7159061b5d3164017ea042072e8c7ddf
+  isTemplate: false
+  topics:
+    - sftp-server
+    - go
+    - sftp
+    - scp
+    - docker
+    - prometheus
+    - multi-factor-authentication
+    - portable
+    - proxy-protocol
+    - cloud-storage
+    - s3
+    - google-cloud-storage
+    - ftp-server
+    - ftp
+    - webdav
+    - webdav-server
+    - azure-blob
+    - data-at-rest-encryption
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.1
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 20.1
+  recency: 20
+  scorecard: 7.7
+  ci: 10
+  license: 8
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:53.912Z

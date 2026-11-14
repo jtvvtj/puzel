@@ -1,0 +1,65 @@
+id: agricidaniel__compass
+name: compass
+owner: AgriciDaniel
+repo: AgriciDaniel/compass
+url: https://github.com/AgriciDaniel/compass
+homepage: https://github.com/AI-Marketing-Hub/
+description: "Compass: run your whole life out of Obsidian. Daily questions, quarterly retreats, planning, habits, tasks, writing, and an AI assistant in the vault."
+kind: template
+platforms:
+  - web
+categories:
+  - productivity
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1044
+  forks: 127
+  openIssues: 2
+  pushedAt: 2026-09-13T23:18:38Z
+  createdAt: 2026-08-26T18:00:16Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+  latestRelease:
+    tag: v1.0.2
+    publishedAt: 2026-08-26T22:02:44Z
+  defaultBranch: main
+  headSha: ba2c1cf73a8e305c02fa8819f0236f028fd972b3
+  isTemplate: false
+  topics:
+    - claude-code
+    - journaling
+    - life-os
+    - obsidian
+    - obsidian-vault
+    - pkm
+    - template
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:42.270Z

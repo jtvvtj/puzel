@@ -1,0 +1,78 @@
+id: smilyorg__photofield
+name: photofield
+owner: SmilyOrg
+repo: SmilyOrg/photofield
+url: https://github.com/SmilyOrg/photofield
+homepage: https://photofield.dev/
+description: A self-hosted non-invasive single-binary photo gallery with a focus on speed and simplicity.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 618
+  forks: 19
+  openIssues: 37
+  pushedAt: 2026-11-13T17:49:25Z
+  createdAt: 2020-06-14T19:42:00Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - JavaScript
+    - TypeScript
+    - Shell
+    - Gherkin
+  latestRelease:
+    tag: v0.25.1
+    publishedAt: 2026-11-12T19:08:47Z
+  defaultBranch: main
+  headSha: 257344718482322783f5783cbc072a0a389d9119
+  isTemplate: false
+  topics:
+    - photos
+    - gallery
+    - photoviewer
+    - golang
+    - vue3
+    - self-hosted
+    - image
+    - image-viewer
+    - photo
+    - photo-gallery
+    - selfhosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 9.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:51.978Z

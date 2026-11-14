@@ -1,0 +1,75 @@
+id: enchant97__web-portal
+name: web-portal
+owner: enchant97
+repo: enchant97/web-portal
+url: https://github.com/enchant97/web-portal
+homepage: http://webportal.docs.enchantedcode.co.uk/
+description: Web Portal is a all-in-one web dashboard, providing many widgets to build a personal portal. With the ability to load external plugins.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 261
+  forks: 16
+  openIssues: 1
+  pushedAt: 2026-10-27T14:34:01Z
+  createdAt: 2021-02-09T13:11:56Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jinja
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v2.6.0
+    publishedAt: 2026-10-27T14:34:01Z
+  defaultBranch: main
+  headSha: 1f72f62e9fba0a403c5eb506fe17b0c913b54532
+  isTemplate: false
+  topics:
+    - python
+    - portal
+    - quart
+    - tortoise-orm
+    - python3
+    - asyncio
+    - dashboard
+    - self-hosted
+    - asynchronous
+    - mysql
+    - sqlite
+    - webapp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:49.083Z

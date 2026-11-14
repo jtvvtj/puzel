@@ -1,0 +1,78 @@
+id: avdept__jellyboxplayer
+name: JellyBoxPlayer
+owner: avdept
+repo: avdept/JellyBoxPlayer
+url: https://github.com/avdept/JellyBoxPlayer
+homepage: https://jellybox.app
+description: A native desktop and mobile music player for Jellyfin and Emby with spotify-like playlists, playback handoff between devices, Carplay and Android Auto
+kind: app
+platforms:
+  - ios
+  - android
+  - server
+categories:
+  - media
+stack:
+  - flutter
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 828
+  forks: 35
+  openIssues: 26
+  pushedAt: 2026-11-13T12:54:21Z
+  createdAt: 2023-07-25T11:48:59Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Swift
+    - Kotlin
+    - Java
+    - Objective-C
+    - C++
+  latestRelease:
+    tag: v2.12.0
+    publishedAt: 2026-11-13T11:40:08Z
+  defaultBranch: main
+  headSha: 006b3285ee77f60a8192021e2536fb3f9fde44c5
+  isTemplate: false
+  topics:
+    - audio-player
+    - jellyfin
+    - music
+    - player
+    - flac
+    - loseless
+    - self-hosted
+    - applemusic
+    - jellyfin-client
+    - spotify
+    - emby
+    - emby-client
+    - androidauto
+    - carplay
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 10.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:14.940Z

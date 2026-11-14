@@ -1,0 +1,80 @@
+id: iflytek__astron-rpa
+name: astron-rpa
+owner: iflytek
+repo: iflytek/astron-rpa
+url: https://github.com/iflytek/astron-rpa
+homepage: http://www.iflyrpa.com
+description: Agent-ready RPA suite with out-of-the-box automation tools. Built for individuals and enterprises.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - vue
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 5257
+  forks: 486
+  openIssues: 60
+  pushedAt: 2026-11-06T06:38:53Z
+  createdAt: 2025-09-20T08:51:40Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Java
+    - TypeScript
+    - Vue
+    - HCL
+    - JavaScript
+  latestRelease:
+    tag: v1.1.7
+    publishedAt: 2026-10-22T07:23:54Z
+  defaultBranch: main
+  headSha: ee92be781c1488797524ed31f8f2738e30f02c61
+  isTemplate: false
+  topics:
+    - agent
+    - ai
+    - automation
+    - enterprise
+    - low-code
+    - mcp
+    - no-code
+    - rpa
+    - astron
+    - llm
+    - python
+    - iflytek-astron
+    - data-privacy
+    - on-premise
+    - security-compliance
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:01.014Z

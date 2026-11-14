@@ -1,0 +1,76 @@
+id: rheeloaded__paperpull
+name: paperpull
+owner: rheeloaded
+repo: rheeloaded/paperpull
+url: https://github.com/rheeloaded/paperpull
+homepage: https://paperpull.net
+description: Download years of statements, receipts, pay stubs and tax forms from 60+ banks, cards, employers, stores and utilities as PDFs, then turn them into spreadsheets. You sign in, it only downloads and never pays a bill, moves money or changes a setting. Free, open source, no cloud. Windows, Mac, or PaperPull Server in Docker beside paperless-ngx.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finance
+  - forms
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 96
+  forks: 15
+  openIssues: 24
+  pushedAt: 2026-11-13T23:54:42Z
+  createdAt: 2026-08-16T14:17:31Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Batchfile
+    - Shell
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v0.66.0
+    publishedAt: 2026-11-13T17:08:54Z
+  defaultBranch: main
+  headSha: 2b761d6cd4c02fce8f83415758d737ade26176b6
+  isTemplate: false
+  topics:
+    - document-management
+    - paperless-ngx
+    - personal-finance
+    - playwright
+    - receipts
+    - statements
+    - bank-statements
+    - pdf
+    - privacy
+    - self-hosted
+    - spreadsheet
+    - docker
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 2.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:58:24.583Z

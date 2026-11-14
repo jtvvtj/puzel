@@ -1,0 +1,80 @@
+id: brocoders__extensive-react-boilerplate
+name: extensive-react-boilerplate
+owner: brocoders
+repo: brocoders/extensive-react-boilerplate
+url: https://github.com/brocoders/extensive-react-boilerplate
+homepage: https://react-boilerplate-coral.vercel.app
+description: "Extensive React Boilerplate:  ✔️NextJS  ✔️Auth   ✔️I18N   ✔️Shadcn   ✔️Forms"
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - auth
+  - forms
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 512
+  forks: 137
+  openIssues: 1
+  pushedAt: 2026-11-13T22:35:03Z
+  createdAt: 2023-07-05T06:59:52Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - EJS
+    - JavaScript
+    - Shell
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 842f17720b497c58398d0ad62a250313842de194
+  isTemplate: true
+  topics:
+    - authentication
+    - i18n
+    - nextjs
+    - reactjs
+    - typescript
+    - authorization
+    - file-upload
+    - refresh-token
+    - ssr
+    - translation
+    - user-management
+    - react-hook-form
+    - react-query
+    - e2e
+    - localization
+    - playwright
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:32.508Z

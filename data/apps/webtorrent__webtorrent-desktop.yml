@@ -1,0 +1,75 @@
+id: webtorrent__webtorrent-desktop
+name: webtorrent-desktop
+owner: webtorrent
+repo: webtorrent/webtorrent-desktop
+url: https://github.com/webtorrent/webtorrent-desktop
+homepage: https://webtorrent.io/desktop
+description: ❤️ Streaming torrent app for Mac, Windows, and Linux
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - electron
+license: MIT
+sources:
+  - awesome-electron
+metrics:
+  stars: 10149
+  forks: 1040
+  openIssues: 59
+  pushedAt: 2026-11-13T02:09:00Z
+  createdAt: 2015-05-04T05:21:35Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - EJS
+    - Shell
+  latestRelease:
+    tag: v0.24.0
+    publishedAt: 2020-08-29T00:28:38Z
+  defaultBranch: master
+  headSha: 6b671e8dfccf092ed49ae2a8cc2d171e1c6eec3b
+  isTemplate: false
+  topics:
+    - bittorrent
+    - javascript
+    - nodejs
+    - electron
+    - p2p
+    - streaming
+    - webrtc
+    - webtorrent
+    - macos
+    - windows
+    - linux
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 19.2
+  recency: 20
+  scorecard: 6
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:09.860Z

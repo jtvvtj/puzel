@@ -1,0 +1,83 @@
+id: colorlibhq__adminlte
+name: AdminLTE
+owner: ColorlibHQ
+repo: ColorlibHQ/AdminLTE
+url: https://github.com/ColorlibHQ/AdminLTE
+homepage: https://adminlte.io
+description: AdminLTE - Free admin dashboard template based on Bootstrap 5
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - astro
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 45693
+  forks: 18104
+  openIssues: 2
+  pushedAt: 2026-11-04T23:37:26Z
+  createdAt: 2013-12-25T02:52:40Z
+  primaryLanguage: Astro
+  languages:
+    - Astro
+    - CSS
+    - MDX
+    - SCSS
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: v4.10.1
+    publishedAt: 2026-10-08T06:52:38Z
+  defaultBranch: master
+  headSha: e13df78a4d0c287e5fa57308e293f63e44e9dd0f
+  isTemplate: false
+  topics:
+    - bootstrap
+    - admin-dashboard
+    - admin
+    - admin-template
+    - admin-panel
+    - admin-dashboard-template
+    - admin-dashboard-ui
+    - admin-ui
+    - css
+    - dashboard
+    - dashboard-template
+    - dashboards
+    - html
+    - bootstrap-admin-panel
+    - astro-template
+    - bootstrap5
+    - adminlte
+    - dark-mode
+    - responsive
+    - vanilla-js
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 94
+scoreBreakdown:
+  stars: 24.7
+  recency: 20
+  scorecard: 9.6
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:20.751Z

@@ -1,0 +1,89 @@
+id: noveum__orbit
+name: orbit
+owner: Noveum
+repo: Noveum/orbit
+url: https://github.com/Noveum/orbit
+homepage: https://orbit.noveum.ai
+description: Free, open source, realtime task manager. Issues, boards, sprints, projects and docs that sync instantly. Keyboard-first, self-hostable, with an MCP server for AI agents. No pricing, ever.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - ai
+stack:
+  - nextjs
+  - react
+  - postgres
+  - tailwind
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 82
+  forks: 28
+  openIssues: 48
+  pushedAt: 2026-11-09T00:41:32Z
+  createdAt: 2026-07-22T15:20:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PLpgSQL
+    - CSS
+    - Shell
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: 2026.11.08
+    publishedAt: 2026-11-08T00:15:29Z
+  defaultBranch: main
+  headSha: 95430fb6f4a18dca39ed662e0bd814cedd7ffb38
+  isTemplate: false
+  topics:
+    - agile
+    - bun
+    - issue-tracker
+    - jira-alternative
+    - kanban
+    - linear-alternative
+    - mcp
+    - mcp-server
+    - nextjs
+    - open-source
+    - postgresql
+    - project-management
+    - realtime
+    - scrum
+    - self-hosted
+    - sprint-planning
+    - team-collaboration
+    - typescript
+    - websockets
+    - task-manager
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 1.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:08.275Z

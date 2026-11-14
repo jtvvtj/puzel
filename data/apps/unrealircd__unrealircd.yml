@@ -1,0 +1,66 @@
+id: unrealircd__unrealircd
+name: unrealircd
+owner: unrealircd
+repo: unrealircd/unrealircd
+url: https://github.com/unrealircd/unrealircd
+homepage: https://www.unrealircd.org
+description: Official UnrealIRCd repository. Downloads are available from our site
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 528
+  forks: 159
+  openIssues: 0
+  pushedAt: 2026-11-13T18:07:11Z
+  createdAt: 2014-07-28T09:47:52Z
+  primaryLanguage: C
+  languages:
+    - C
+    - M4
+    - Shell
+    - Rich Text Format
+    - Makefile
+    - Inno Setup
+  latestRelease: null
+  defaultBranch: unreal60_dev
+  headSha: 33ea51ad0ae93b79890caea23d00c7bdffc256ce
+  isTemplate: false
+  topics:
+    - irc-server
+    - ircv3
+    - sasl
+    - irc
+    - unrealircd
+    - ircd
+    - c
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 8.5
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:46.670Z

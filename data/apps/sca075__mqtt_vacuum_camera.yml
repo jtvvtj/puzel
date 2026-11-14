@@ -1,0 +1,67 @@
+id: sca075__mqtt_vacuum_camera
+name: mqtt_vacuum_camera
+owner: sca075
+repo: sca075/mqtt_vacuum_camera
+url: https://github.com/sca075/mqtt_vacuum_camera
+homepage: null
+description: Camera Integration for Home Assistant to export and render all Vacuums connected via MQTT( including Valetudo Hypfer, Congaduto and RE(rand256)) Maps.
+kind: template
+platforms:
+  - web
+categories:
+  - iot
+stack: []
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 185
+  forks: 18
+  openIssues: 0
+  pushedAt: 2026-11-13T20:22:43Z
+  createdAt: 2023-05-11T14:58:52Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: 2026.10.0
+    publishedAt: 2026-10-06T17:34:12Z
+  defaultBranch: main
+  headSha: 1d44ee41023b46064e2a96743e5b49689deeb271
+  isTemplate: true
+  topics:
+    - camera
+    - camera-calibration
+    - home-assistant
+    - integration
+    - vacuum-robot
+    - valetudo
+    - valetudo-re
+    - hacs
+    - hacs-integration
+    - congaduto
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:24.187Z

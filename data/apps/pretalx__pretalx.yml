@@ -1,0 +1,74 @@
+id: pretalx__pretalx
+name: pretalx
+owner: pretalx
+repo: pretalx/pretalx
+url: https://github.com/pretalx/pretalx
+homepage: https://pretalx.com
+description: "Conference planning tool: CfP, scheduling, speaker management"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack:
+  - vue
+  - django
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 959
+  forks: 264
+  openIssues: 47
+  pushedAt: 2026-11-13T10:30:39Z
+  createdAt: 2017-02-24T20:46:51Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - CSS
+    - Vue
+    - Just
+  latestRelease:
+    tag: v2026.2.1
+    publishedAt: 2026-07-08T09:53:29Z
+  defaultBranch: main
+  headSha: 1510dea9aafd580d1b2d7b8466736a09cd0298ec
+  isTemplate: false
+  topics:
+    - conference
+    - conference-management
+    - call-for-papers
+    - scheduling
+    - events
+    - cfp
+    - call-for-paper
+    - python
+    - django
+    - pretalx
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 3.1
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 10.7
+  recency: 20
+  scorecard: 4.7
+  ci: 10
+  license: 3
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:01.537Z

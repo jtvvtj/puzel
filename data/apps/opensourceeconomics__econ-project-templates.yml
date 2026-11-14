@@ -1,0 +1,59 @@
+id: opensourceeconomics__econ-project-templates
+name: econ-project-templates
+owner: OpenSourceEconomics
+repo: OpenSourceEconomics/econ-project-templates
+url: https://github.com/OpenSourceEconomics/econ-project-templates
+homepage: https://econ-project-templates.readthedocs.io
+description: Templates for reproducible economics projects
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 183
+  forks: 56
+  openIssues: 0
+  pushedAt: 2026-11-13T13:24:54Z
+  createdAt: 2013-11-20T13:40:51Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TeX
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v0.12.5
+    publishedAt: 2026-08-25T05:55:41Z
+  defaultBranch: main
+  headSha: 8dcd9d0cb9fc928c6ddd87b72ce1b7901acd2831
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:24.187Z

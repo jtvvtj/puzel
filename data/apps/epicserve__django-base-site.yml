@@ -1,0 +1,69 @@
+id: epicserve__django-base-site
+name: django-base-site
+owner: epicserve
+repo: epicserve/django-base-site
+url: https://github.com/epicserve/django-base-site
+homepage: null
+description: The Django Base Site is a Django site that is built using the best Django practices and comes with all the common Django packages that you need to jumpstart your next project.
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - vue
+  - django
+  - tailwind
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 452
+  forks: 48
+  openIssues: 3
+  pushedAt: 2026-11-11T19:36:45Z
+  createdAt: 2011-02-11T18:03:20Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Vue
+    - JavaScript
+    - HTML
+    - Just
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 63de514a436f05f44118150be317750479b0cb83
+  isTemplate: false
+  topics:
+    - django
+    - python
+    - boilerplate
+    - starter-template
+    - tools
+    - vite
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:46.250Z

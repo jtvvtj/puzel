@@ -1,0 +1,81 @@
+id: pathwaycom__serviette
+name: serviette
+owner: pathwaycom
+repo: pathwaycom/serviette
+url: https://github.com/pathwaycom/serviette
+homepage: https://github.com/pathwaycom/serviette/blob/main/docs/README.md
+description: A no-code RAG server that keeps answers in sync with your documents. Works with 8 vector databases. Built on Pathway.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - mongodb
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 58710
+  forks: 1549
+  openIssues: 5
+  pushedAt: 2026-11-10T17:46:00Z
+  createdAt: 2023-07-19T08:43:37Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v0.1.8
+    publishedAt: 2026-11-02T13:15:54Z
+  defaultBranch: main
+  headSha: 53c6382ba8587b232cd9f3be5f316141b136b700
+  isTemplate: false
+  topics:
+    - pathway
+    - vector-database
+    - retrieval-augmented-generation
+    - rag
+    - chromadb
+    - document-qa
+    - duckdb
+    - live-data
+    - milvus
+    - mongodb
+    - no-code
+    - pgvector
+    - pinecone
+    - qdrant
+    - semantic-search
+    - weaviate
+    - document-search
+    - llm
+    - real-time
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:37.865Z

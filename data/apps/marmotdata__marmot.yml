@@ -1,0 +1,86 @@
+id: marmotdata__marmot
+name: marmot
+owner: marmotdata
+repo: marmotdata/marmot
+url: https://github.com/marmotdata/marmot
+homepage: https://marmotdata.io
+description: The open source knowledgehouse for your company. Marmot knows what your data means, governs who may use it and runs every query your people and agents make, checked and recorded. Catalog, lineage, governed SQL and an MCP server in one Go binary.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - svelte
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 636
+  forks: 33
+  openIssues: 20
+  pushedAt: 2026-11-13T15:50:21Z
+  createdAt: 2025-03-12T18:55:03Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Svelte
+    - MDX
+    - Python
+    - CSS
+  latestRelease:
+    tag: v0.13.0
+    publishedAt: 2026-11-13T14:58:43Z
+  defaultBranch: main
+  headSha: 84571902b668396060168e73c5f35ee02cc05e78
+  isTemplate: false
+  topics:
+    - bigdata
+    - data-catalog
+    - data-collaboration
+    - data-discovery
+    - data-exploration
+    - data-governance
+    - data-lineage
+    - data-observability
+    - datacatalog
+    - datadiscovery
+    - dataengineering
+    - lineage
+    - mcp
+    - mcp-server
+    - metadata
+    - agentic-ai
+    - ai-agents
+    - knowledgehouse
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:59.755Z

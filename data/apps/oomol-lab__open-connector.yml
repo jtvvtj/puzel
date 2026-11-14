@@ -1,0 +1,87 @@
+id: oomol-lab__open-connector
+name: open-connector
+owner: oomol-lab
+repo: oomol-lab/open-connector
+url: https://github.com/oomol-lab/open-connector
+homepage: https://oomol.com
+description: Open-source auth gateway connecting 1700+ SaaS providers to AI agents through SDK, CLI, MCP, HTTP, and OpenAPI.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - saas
+  - ai
+  - auth
+stack:
+  - hono
+  - postgres
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 6241
+  forks: 606
+  openIssues: 4
+  pushedAt: 2026-11-13T06:13:39Z
+  createdAt: 2026-06-29T10:49:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Python
+    - Go Template
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v1.10.0
+    publishedAt: 2026-11-12T07:10:26Z
+  defaultBranch: main
+  headSha: cda9ab9804c79abf23409d5012b86d49efb36bb9
+  isTemplate: false
+  topics:
+    - agent-tools
+    - ai-agents
+    - api-gateway
+    - automation
+    - cli
+    - cloudflare-workers
+    - connectors
+    - integration-platform
+    - mcp
+    - model-context-protocol
+    - oauth
+    - oomol
+    - openapi
+    - openconnector
+    - saas-integrations
+    - sdk
+    - self-hosted
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 17.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:00.899Z

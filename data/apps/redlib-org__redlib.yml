@@ -1,0 +1,68 @@
+id: redlib-org__redlib
+name: redlib
+owner: redlib-org
+repo: redlib-org/redlib
+url: https://github.com/redlib-org/redlib
+homepage: null
+description: Private front-end for Reddit
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack:
+  - rust
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4009
+  forks: 322
+  openIssues: 186
+  pushedAt: 2026-10-22T03:24:31Z
+  createdAt: 2023-12-26T22:52:23Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - HTML
+    - CSS
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.40.0
+    publishedAt: 2026-10-22T03:24:32Z
+  defaultBranch: main
+  headSha: ba116c1186f6b0f9d45f0ae50c827e13eb2f5ea2
+  isTemplate: false
+  topics:
+    - privacy
+    - privacy-friendly-alternatives
+    - privacy-frontend
+    - rust
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:44.333Z

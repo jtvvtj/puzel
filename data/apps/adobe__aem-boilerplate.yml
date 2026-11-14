@@ -1,0 +1,61 @@
+id: adobe__aem-boilerplate
+name: aem-boilerplate
+owner: adobe
+repo: adobe/aem-boilerplate
+url: https://github.com/adobe/aem-boilerplate
+homepage: https://main--aem-boilerplate--adobe.aem.page
+description: Use this repository template for new AEM projects.
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack: []
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 207
+  forks: 766
+  openIssues: 3
+  pushedAt: 2026-11-12T01:34:02Z
+  createdAt: 2020-12-11T08:23:05Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 3acb6d950e7ba0b8fb5bb163a35fafe351667734
+  isTemplate: true
+  topics:
+    - helix
+    - repository-template
+    - helix3
+    - helix5
+    - helix4
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 5.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:09:11.029Z

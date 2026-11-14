@@ -1,0 +1,74 @@
+id: jankapunkt__latexcv
+name: latexcv
+owner: jankapunkt
+repo: jankapunkt/latexcv
+url: https://github.com/jankapunkt/latexcv
+homepage: https://latexcv.pro/
+description: ":necktie: A collection of cv and resume templates written in LaTeX. Leave an issue if your language is not supported!"
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3369
+  forks: 635
+  openIssues: 0
+  pushedAt: 2026-10-30T10:00:21Z
+  createdAt: 2014-06-15T19:31:19Z
+  primaryLanguage: TeX
+  languages:
+    - TeX
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: minimalistic
+    publishedAt: 2025-02-05T10:30:13Z
+  defaultBranch: master
+  headSha: c4284b2ac9d20ba751e272fc805bb00accc6f1a8
+  isTemplate: false
+  topics:
+    - tex
+    - latex
+    - cv
+    - template
+    - infographic
+    - sidebar
+    - classic
+    - modern
+    - resume
+    - resume-template
+    - cv-template
+    - job
+    - application
+    - hacktoberfest
+    - carreer
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:49.556Z

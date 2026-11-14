@@ -1,0 +1,68 @@
+id: weewx__weewx
+name: weewx
+owner: weewx
+repo: weewx/weewx
+url: https://github.com/weewx/weewx
+homepage: http://weewx.com
+description: WeeWX code repository
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1211
+  forks: 325
+  openIssues: 5
+  pushedAt: 2026-11-13T18:43:58Z
+  createdAt: 2015-02-17T02:32:29Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Go Template
+    - Perl
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: v5.5.2
+    publishedAt: 2026-09-23T15:17:38Z
+  defaultBranch: master
+  headSha: fbdadbd226aa0a0df458b3e59ac9fd0bc32f170c
+  isTemplate: false
+  topics:
+    - weather
+    - python
+    - weewx
+    - raspberry-pi
+    - vantage-pro
+    - fine-offset
+    - weather-underground
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.5
+  recency: 20
+  scorecard: 6.1
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:56.950Z

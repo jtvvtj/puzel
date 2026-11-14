@@ -1,0 +1,73 @@
+id: invoiceplane__invoiceplane
+name: InvoicePlane
+owner: InvoicePlane
+repo: InvoicePlane/InvoicePlane
+url: https://github.com/InvoicePlane/InvoicePlane
+homepage: https://www.invoiceplane.com
+description: A self-hosted open source application for managing your invoices, clients and payments.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - finance
+  - crm-erp
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3285
+  forks: 889
+  openIssues: 70
+  pushedAt: 2026-11-13T21:06:28Z
+  createdAt: 2014-05-21T12:52:29Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - SCSS
+    - JavaScript
+    - Shell
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v1.7.2
+    publishedAt: 2026-08-28T09:00:53Z
+  defaultBranch: develop
+  headSha: d61f75a27a9f50b7c401df8d85337c6174487247
+  isTemplate: false
+  topics:
+    - php
+    - invoices
+    - invoicing
+    - open-source
+    - crm
+    - billing
+    - invoiceplane
+    - codeigniter
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 15.1
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 3
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:53.630Z

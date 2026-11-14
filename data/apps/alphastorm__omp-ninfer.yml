@@ -1,0 +1,81 @@
+id: alphastorm__omp-ninfer
+name: omp-ninfer
+owner: alphastorm
+repo: alphastorm/omp-ninfer
+url: https://github.com/alphastorm/omp-ninfer
+homepage: https://alphastorm.github.io/omp-ninfer/
+description: "Durable local inference for Oh My Pi: NInfer + Qwen3.8 27B on one RTX 3090/4090/5090, with restart-resumable OpenAI Responses state."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 50
+  forks: 5
+  openIssues: 6
+  pushedAt: 2026-11-14T00:00:04Z
+  createdAt: 2026-08-27T05:34:14Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - PowerShell
+    - HTML
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v0.19.0
+    publishedAt: 2026-11-13T20:57:56Z
+  defaultBranch: main
+  headSha: 50bb54a78f80031c80c98ec92afe9f262fa45fde
+  isTemplate: false
+  topics:
+    - coding-agent
+    - cuda
+    - local-llm
+    - nvidia
+    - oh-my-pi
+    - qwen
+    - rtx-5090
+    - self-hosted
+    - speculative-decoding
+    - rtx-3090
+    - rtx-4090
+    - directstorage
+    - ai-agent
+    - coding-assistant
+    - local-ai
+    - openai-compatible-api
+    - openai-responses-api
+    - qwen3
+    - stateful-inference
+    - persistent-kv-cache
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 0
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:20.100Z

@@ -1,0 +1,78 @@
+id: dboudreau00__conformiti
+name: Conformiti
+owner: dboudreau00
+repo: dboudreau00/Conformiti
+url: https://github.com/dboudreau00/Conformiti
+homepage: null
+description: A GRC Compliance tool for SaaS products to manage the entire lifecycle of security audits.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+stack:
+  - react
+  - django
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 93
+  forks: 12
+  openIssues: 0
+  pushedAt: 2026-11-13T23:45:20Z
+  createdAt: 2026-07-23T12:56:03Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Shell
+    - PowerShell
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v0.9.5oe
+    publishedAt: 2026-11-08T06:05:57Z
+  defaultBranch: main
+  headSha: 90eb4948a8c101001e3fd115bb7c516c0326b125
+  isTemplate: false
+  topics:
+    - audit
+    - compliance
+    - django
+    - evidence-collection
+    - grc
+    - iso27001
+    - pci-dss
+    - python
+    - react
+    - risk-management
+    - saas
+    - self-hosted
+    - soc2
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 2.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:33.808Z

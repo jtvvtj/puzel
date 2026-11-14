@@ -1,0 +1,85 @@
+id: docmost__docmost
+name: docmost
+owner: docmost
+repo: docmost/docmost
+url: https://github.com/docmost/docmost
+homepage: https://docmost.com
+description: Docmost is an open-source collaborative wiki and documentation software. It is an open-source alternative to Confluence and Notion.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - docs
+  - ai
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 22333
+  forks: 1683
+  openIssues: 239
+  pushedAt: 2026-11-13T23:56:07Z
+  createdAt: 2023-08-03T15:35:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v0.97.0
+    publishedAt: 2026-10-25T14:12:25Z
+  defaultBranch: main
+  headSha: 3a3e812f25e88ebcffd3babd682bd901d03e6cb5
+  isTemplate: false
+  topics:
+    - documentation
+    - knowledge-base
+    - opensource
+    - realtime-collaboration
+    - wiki
+    - confluence
+    - notion
+    - notion-alternative
+    - open-source
+    - mediawiki
+    - drawio
+    - miro
+    - quip
+    - ai
+    - ai-agents
+    - document
+    - documents
+    - dot
+    - dots
+    - collaborative
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 22.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:43.041Z

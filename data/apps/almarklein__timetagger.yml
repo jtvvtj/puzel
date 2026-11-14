@@ -1,0 +1,63 @@
+id: almarklein__timetagger
+name: timetagger
+owner: almarklein
+repo: almarklein/timetagger
+url: https://github.com/almarklein/timetagger
+homepage: https://timetagger.app
+description: Tag your time, get the insight
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1818
+  forks: 173
+  openIssues: 96
+  pushedAt: 2026-09-28T07:50:32Z
+  createdAt: 2020-12-30T11:29:32Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - SCSS
+    - HTML
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v26.1.3
+    publishedAt: 2026-02-02T12:22:59Z
+  defaultBranch: main
+  headSha: 6c4f1fc53b8557651e9c32191b3b5b03a4d098b5
+  isTemplate: false
+  topics:
+    - python
+    - timetracker
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 13
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:35.698Z

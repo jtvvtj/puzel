@@ -1,0 +1,83 @@
+id: next-hat__nanocl
+name: nanocl
+owner: next-hat
+repo: next-hat/nanocl
+url: https://github.com/next-hat/nanocl
+homepage: https://next-hat.com
+description: Work in progress distributed system that simplifies the orchestration of containers and virtual machines.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories: []
+stack:
+  - rust
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1004
+  forks: 53
+  openIssues: 13
+  pushedAt: 2026-11-13T20:16:19Z
+  createdAt: 2022-07-22T08:51:48Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - Dockerfile
+    - HTML
+    - Crystal
+    - PLpgSQL
+  latestRelease:
+    tag: nanocl-0.18.1
+    publishedAt: 2026-09-26T10:54:03Z
+  defaultBranch: nightly
+  headSha: b108dc2e558127d499b5b8fd70540b6efb6acc40
+  isTemplate: false
+  topics:
+    - hybrid-cloud
+    - self-hosted
+    - orchestrator
+    - cli
+    - containers
+    - dns-manager
+    - kubernetes-alternative
+    - proxy-manager
+    - self-hosting
+    - virtual-machines
+    - vpn-manager
+    - distributed
+    - networking
+    - distributed-systems
+    - daemon
+    - microservices
+    - hacktoberfest
+    - cloud-native
+    - platform-engineering
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 10.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:02.706Z

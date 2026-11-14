@@ -1,0 +1,73 @@
+id: octobercms__october
+name: october
+owner: octobercms
+repo: octobercms/october
+url: https://github.com/octobercms/october
+homepage: https://octobercms.com
+description: Self-hosted CMS platform based on the Laravel PHP Framework.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack:
+  - vue
+  - laravel
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 11159
+  forks: 2201
+  openIssues: 12
+  pushedAt: 2026-11-12T08:26:17Z
+  createdAt: 2013-11-26T23:30:43Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - Less
+    - HTML
+    - Hack
+  latestRelease:
+    tag: v4.4.0
+    publishedAt: 2026-08-30T22:26:58Z
+  defaultBranch: 4.x
+  headSha: f6914ea283c3820476fde0b587f17ba2ef12840a
+  isTemplate: false
+  topics:
+    - cms
+    - framework
+    - cmf
+    - laravel
+    - php
+    - platform
+    - octobercms
+    - backend
+    - cms-platform
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 19.6
+  recency: 20
+  scorecard: 6.9
+  ci: 0
+  license: 3
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:00.809Z

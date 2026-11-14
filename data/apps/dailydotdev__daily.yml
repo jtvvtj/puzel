@@ -1,0 +1,78 @@
+id: dailydotdev__daily
+name: daily
+owner: dailydotdev
+repo: dailydotdev/daily
+url: https://github.com/dailydotdev/daily
+homepage: https://daily.dev
+description: daily.dev is the personalized developer news feed and community. Get the best tech content from all over the web in your browser new tab or on mobile. Free and open source.
+kind: app
+platforms:
+  - web
+categories:
+  - devtools
+  - ai
+  - email
+stack:
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-vue
+metrics:
+  stars: 20138
+  forks: 575
+  openIssues: 11
+  pushedAt: 2026-11-13T14:27:55Z
+  createdAt: 2017-11-10T07:30:51Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+  latestRelease: null
+  defaultBranch: master
+  headSha: 07eebd36a8a683ee9f0c28d75545f3824b58f2a8
+  isTemplate: false
+  topics:
+    - chrome-extension
+    - developer-tools
+    - developer-portal
+    - professional-networking
+    - edge-extension
+    - ai
+    - community
+    - pwa
+    - ai-news
+    - browser-extension
+    - developer-news
+    - news-aggregator
+    - news-feed
+    - news-feed-aggregator
+    - newsfeed
+    - tech-news
+    - tech-newsletters
+    - vibe-coding-friendly
+    - hacker-news-alternative
+    - developer-marketing
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 21.7
+  recency: 20
+  scorecard: 8
+  ci: 0
+  license: 8
+  forks: 3.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:06.852Z

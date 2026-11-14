@@ -1,0 +1,68 @@
+id: chiefonboarding__chiefonboarding
+name: ChiefOnboarding
+owner: chiefonboarding
+repo: chiefonboarding/ChiefOnboarding
+url: https://github.com/chiefonboarding/ChiefOnboarding
+homepage: https://chiefonboarding.com
+description: Free and open-source employee onboarding platform. Onboard new hires through Slack or the web portal.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 937
+  forks: 166
+  openIssues: 62
+  pushedAt: 2026-11-08T01:05:29Z
+  createdAt: 2020-07-13T14:56:55Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v2.5.2
+    publishedAt: 2026-11-08T01:05:43Z
+  defaultBranch: master
+  headSha: cd28a043b717982516bc9bab46e2f12f56ac10ce
+  isTemplate: false
+  topics:
+    - slack
+    - slack-bot
+    - hires
+    - bot
+    - colleagues
+    - slack-team
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:14.709Z

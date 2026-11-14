@@ -1,0 +1,64 @@
+id: jsdom__jsdom
+name: jsdom
+owner: jsdom
+repo: jsdom/jsdom
+url: https://github.com/jsdom/jsdom
+homepage: null
+description: A JavaScript implementation of various web standards, for use with Node.js
+kind: app
+platforms:
+  - web
+categories: []
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 21755
+  forks: 1823
+  openIssues: 219
+  pushedAt: 2026-11-13T06:33:05Z
+  createdAt: 2010-01-19T06:55:19Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - WebIDL
+    - CSS
+    - Python
+  latestRelease:
+    tag: v31.0.1
+    publishedAt: 2026-11-13T06:34:31Z
+  defaultBranch: main
+  headSha: b76da26fd3b2786771b493f0bbec8dbd7a3d36d0
+  isTemplate: false
+  topics:
+    - jsdom
+    - html
+    - dom-apis
+    - nodejs
+    - javascript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 22
+  recency: 20
+  scorecard: 10.4
+  ci: 10
+  license: 3
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:59.282Z

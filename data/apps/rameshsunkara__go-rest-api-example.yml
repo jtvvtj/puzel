@@ -1,0 +1,75 @@
+id: rameshsunkara__go-rest-api-example
+name: go-rest-api-example
+owner: rameshsunkara
+repo: rameshsunkara/go-rest-api-example
+url: https://github.com/rameshsunkara/go-rest-api-example
+homepage: null
+description: Production-ready Go REST APIs without the enterprise bloat
+kind: example
+platforms:
+  - web
+categories: []
+stack:
+  - go
+  - mongodb
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 438
+  forks: 52
+  openIssues: 0
+  pushedAt: 2026-10-14T00:17:50Z
+  createdAt: 2022-05-23T22:47:24Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Makefile
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v2.1.0
+    publishedAt: 2025-11-11T02:31:18Z
+  defaultBranch: main
+  headSha: 282c3a17f7e92c96965d7b382ee524d036bccc4b
+  isTemplate: true
+  topics:
+    - boilerplate
+    - golang
+    - docker-compose
+    - mongodb
+    - go
+    - golangci-lint
+    - owasp
+    - api
+    - api-framework
+    - api-rest
+    - enterpriseservices
+    - rest-apis
+    - design-patterns
+    - production
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 7.9
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:46.251Z

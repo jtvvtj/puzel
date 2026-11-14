@@ -1,0 +1,66 @@
+id: athou__commafeed
+name: commafeed
+owner: Athou
+repo: Athou/commafeed
+url: https://github.com/Athou/commafeed
+homepage: https://www.commafeed.com
+description: Google Reader inspired self-hosted personal RSS reader.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 3649
+  forks: 418
+  openIssues: 49
+  pushedAt: 2026-11-13T22:59:55Z
+  createdAt: 2013-03-20T19:32:09Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - TypeScript
+    - Shell
+    - HTML
+  latestRelease:
+    tag: 7.4.1
+    publishedAt: 2026-10-22T15:29:16Z
+  defaultBranch: master
+  headSha: d12bd38358cd73925960a4735e821a02a25a48d2
+  isTemplate: false
+  topics:
+    - rss-reader
+    - java
+    - self-hosted
+    - web-application
+    - rss
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 7.5
+  scorecardDate: 2025-10-12T11:52:11Z
+  scorecardVulns: 9
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 15.5
+  recency: 20
+  scorecard: 11.3
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:04.804Z

@@ -1,0 +1,74 @@
+id: coralproject__talk
+name: talk
+owner: coralproject
+repo: coralproject/talk
+url: https://github.com/coralproject/talk
+homepage: https://coralproject.net
+description: A better commenting experience from Vox Media
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack:
+  - react
+  - graphql
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2004
+  forks: 375
+  openIssues: 53
+  pushedAt: 2026-11-06T18:16:02Z
+  createdAt: 2016-10-31T16:14:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Fluent
+    - CSS
+    - FreeMarker
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v9.11.9
+    publishedAt: 2026-11-06T18:16:03Z
+  defaultBranch: develop
+  headSha: 84a49d5626dd1f19da2149c9c035bb6f2179abca
+  isTemplate: false
+  topics:
+    - comments
+    - comments-widget
+    - react
+    - graphql
+    - nodejs
+    - javascript
+    - journalism
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 7.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 13.4
+  recency: 20
+  scorecard: 11.3
+  ci: 10
+  license: 3
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:04.804Z

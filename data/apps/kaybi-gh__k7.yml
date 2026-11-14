@@ -1,0 +1,81 @@
+id: kaybi-gh__k7
+name: K7
+owner: kaybi-gh
+repo: kaybi-gh/K7
+url: https://github.com/kaybi-gh/K7
+homepage: https://k7.kaybi.dev
+description: Self-hosted media server for a small circle of family and friends.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - dotnet
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 348
+  forks: 22
+  openIssues: 1
+  pushedAt: 2026-11-09T18:50:26Z
+  createdAt: 2026-07-05T13:18:14Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - CSS
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.17.3
+    publishedAt: 2026-11-06T21:30:13Z
+  defaultBranch: main
+  headSha: 1490792d1502e58bec6e76dbaa7aaef758066151
+  isTemplate: false
+  topics:
+    - aspnet-core
+    - blazor
+    - dotnet
+    - ffmpeg
+    - media-server
+    - self-hosted
+    - maui
+    - docker
+    - jellyfin
+    - plex
+    - csharp
+    - homelab
+    - movies
+    - music
+    - streaming
+    - transcoding
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:14.018Z

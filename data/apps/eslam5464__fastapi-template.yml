@@ -1,0 +1,71 @@
+id: eslam5464__fastapi-template
+name: Fastapi-Template
+owner: eslam5464
+repo: eslam5464/Fastapi-Template
+url: https://github.com/eslam5464/Fastapi-Template
+homepage: https://www.skills.sh/eslam5464/Fastapi-Template
+description: 🚀 Production-ready FastAPI template with JWT authentication, PostgreSQL integration, async support, clean architecture, and modern development tools.
+kind: template
+platforms:
+  - web
+categories:
+  - auth
+stack:
+  - fastapi
+  - postgres
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 71
+  forks: 6
+  openIssues: 0
+  pushedAt: 2026-11-13T18:13:49Z
+  createdAt: 2025-09-19T19:53:13Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+    - PowerShell
+    - Batchfile
+    - HTML
+  latestRelease:
+    tag: 1.3.0
+    publishedAt: 2026-11-13T16:06:23Z
+  defaultBranch: master
+  headSha: 3da7c073fd31d8b3a1cbc335538691817fece560
+  isTemplate: true
+  topics:
+    - api-template
+    - fastapi
+    - jwt
+    - postgresql
+    - python
+    - sqlalchemy
+    - starter-template
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 1.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:48.914Z

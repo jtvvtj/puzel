@@ -1,0 +1,88 @@
+id: fastapi__full-stack-fastapi-template
+name: full-stack-fastapi-template
+owner: fastapi
+repo: fastapi/full-stack-fastapi-template
+url: https://github.com/fastapi/full-stack-fastapi-template
+homepage: null
+description: Full-stack web application template with FastAPI, React, SQLModel, PostgreSQL, Vite, Tailwind CSS, shadcn/ui, FastAPI Cloud, and Docker Compose.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - react
+  - fastapi
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 46243
+  forks: 9217
+  openIssues: 0
+  pushedAt: 2026-11-03T13:46:50Z
+  createdAt: 2019-02-23T15:08:34Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - HTML
+    - CSS
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: 0.12.0
+    publishedAt: 2026-08-12T08:51:31Z
+  defaultBranch: master
+  headSha: aabb90126964a164e02aff39e7c385bb0598236d
+  isTemplate: true
+  topics:
+    - python
+    - docker
+    - postgresql
+    - fastapi
+    - jwt
+    - openapi
+    - react
+    - tanstack-query
+    - tanstack-router
+    - typescript
+    - sqlmodel
+    - docker-compose
+    - fastapi-cloud
+    - full-stack
+    - github-actions
+    - playwright
+    - pytest
+    - shadcn-ui
+    - tailwindcss
+    - vite
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 24.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:03.785Z

@@ -1,0 +1,72 @@
+id: shopperlabs__shopper
+name: shopper
+owner: shopperlabs
+repo: shopperlabs/shopper
+url: https://github.com/shopperlabs/shopper
+homepage: https://laravelshopper.dev
+description: Headless e-commerce administration built with Laravel to create and manage online store.
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - ecommerce
+  - blog-cms
+stack:
+  - laravel
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1265
+  forks: 188
+  openIssues: 3
+  pushedAt: 2026-11-06T11:26:21Z
+  createdAt: 2020-09-05T07:04:14Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - TypeScript
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v2.12.2
+    publishedAt: 2026-11-06T11:26:22Z
+  defaultBranch: 2.x
+  headSha: 9920f456ac88a7f20ccb2144db07a63714fdb712
+  isTemplate: false
+  topics:
+    - laravel
+    - e-commerce
+    - livewire
+    - tailwindcss
+    - admin-dashboard
+    - laravel-ecommerce
+    - laravel-shopper
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 11.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:39.491Z

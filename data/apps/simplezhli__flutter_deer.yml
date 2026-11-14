@@ -1,0 +1,85 @@
+id: simplezhli__flutter_deer
+name: flutter_deer
+owner: simplezhli
+repo: simplezhli/flutter_deer
+url: https://github.com/simplezhli/flutter_deer
+homepage: https://simplezhli.github.io/flutter_deer/
+description: 🦌 Flutter 练习项目(包括集成测试、可访问性测试)。内含完整UI设计图，更贴近真实项目的练习。Flutter practice project (including integration testing and accessibility testing). Contains complete UI design drawings for a more realistic practice project.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+categories:
+  - files
+  - design
+stack:
+  - flutter
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 8627
+  forks: 1754
+  openIssues: 0
+  pushedAt: 2026-11-08T06:35:28Z
+  createdAt: 2019-06-12T13:10:34Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - C++
+    - HTML
+    - CMake
+    - Java
+    - Ruby
+  latestRelease:
+    tag: 1.3.2
+    publishedAt: 2024-02-15T07:55:33Z
+  defaultBranch: master
+  headSha: 1acb3cd7486f09f75223b54027a9b63963f36b0a
+  isTemplate: false
+  topics:
+    - flutter
+    - android
+    - ios
+    - dart
+    - chart
+    - customview
+    - popup-window
+    - citypicker
+    - sticky-headers
+    - rxdart
+    - dio
+    - flutter-ui
+    - flutter-app
+    - flutter-widget
+    - provider
+    - amap
+    - sliver
+    - test-drive
+    - flutter-web
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 18.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.2
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:17.226Z

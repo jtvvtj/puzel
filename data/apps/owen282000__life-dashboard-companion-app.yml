@@ -1,0 +1,83 @@
+id: owen282000__life-dashboard-companion-app
+name: life-dashboard-companion-app
+owner: owen282000
+repo: owen282000/life-dashboard-companion-app
+url: https://github.com/owen282000/life-dashboard-companion-app
+homepage: https://owen282000.com/life-dashboard/android/
+description: Send Health Connect and screen time per app from your Android phone to Home Assistant, MQTT or your own webhook. 34 data types, a backfill of all your history, HMAC-signed, no cloud and no trackers. Part of Life Dashboard.
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - dashboard
+  - health
+  - iot
+stack:
+  - kotlin-android
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 99
+  forks: 18
+  openIssues: 5
+  pushedAt: 2026-11-12T09:42:27Z
+  createdAt: 2026-02-05T21:26:26Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Shell
+    - Python
+  latestRelease:
+    tag: 1.30.1
+    publishedAt: 2026-11-09T17:01:05Z
+  defaultBranch: main
+  headSha: 718b73b86883ed9c9644d6916ae821a29b1f4a3c
+  isTemplate: false
+  topics:
+    - android
+    - health-connect
+    - kotlin
+    - quantified-self
+    - screen-time
+    - self-hosted
+    - webhook
+    - home-assistant
+    - fitness-tracker
+    - mqtt
+    - digital-wellbeing
+    - fitbit
+    - gadgetbridge
+    - garmin
+    - google-health
+    - health-data
+    - samsung-health
+    - local-first
+    - homeassistant
+    - obtainium
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.7
+  scorecardDate: 2026-11-12T09:42:39Z
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 2.5
+  recency: 20
+  scorecard: 11.6
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:58:13.084Z

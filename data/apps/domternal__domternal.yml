@@ -1,0 +1,86 @@
+id: domternal__domternal
+name: domternal
+owner: domternal
+repo: domternal/domternal
+url: https://github.com/domternal/domternal
+homepage: https://domternal.dev
+description: Modern, extensible rich text editor toolkit built on ProseMirror. Classic and Notion-style editors out of the box. Or go headless and assemble from 65+ tree-shakeable extensions. First-class wrappers for Angular, React, Vue, and Vanilla.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack:
+  - react
+  - vue
+  - angular
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 234
+  forks: 7
+  openIssues: 0
+  pushedAt: 2026-11-08T11:31:53Z
+  createdAt: 2026-01-17T19:20:29Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - Python
+    - Vue
+    - HTML
+  latestRelease:
+    tag: v1.8.1
+    publishedAt: 2026-11-08T11:40:50Z
+  defaultBranch: main
+  headSha: 334c75eb108637e1de37705bbee1b927caf59530
+  isTemplate: false
+  topics:
+    - angular
+    - editor
+    - headless
+    - prosemirror
+    - rich-text-editor
+    - typescript
+    - wysiwyg
+    - angular-editor
+    - headless-editor
+    - javascript
+    - mit-license
+    - open-source
+    - react
+    - react-components
+    - vue
+    - vue3
+    - framework-agnostic
+    - self-hosted
+    - vanilla-javascript
+    - wysiwyg-editor
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:02.850Z

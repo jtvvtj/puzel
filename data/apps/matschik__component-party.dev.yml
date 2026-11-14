@@ -1,0 +1,82 @@
+id: matschik__component-party.dev
+name: component-party.dev
+owner: matschik
+repo: matschik/component-party.dev
+url: https://github.com/matschik/component-party.dev
+homepage: https://component-party.dev
+description: 🎉 Web component JS frameworks overview by their syntax and features
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - react
+  - vue
+  - angular
+  - solid
+  - qwik
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 3347
+  forks: 268
+  openIssues: 20
+  pushedAt: 2026-10-23T01:00:06Z
+  createdAt: 2022-03-28T19:02:15Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Svelte
+    - HTML
+    - Vue
+    - Marko
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2023-01-03T00:45:10Z
+  defaultBranch: main
+  headSha: ef3b7a29ad97749f1134a5de1083e7ff9ebdfb77
+  isTemplate: false
+  topics:
+    - react
+    - svelte
+    - vue
+    - angular
+    - solidjs
+    - alpine
+    - lit
+    - ember
+    - qwik
+    - aurelia
+    - vite
+    - ripple
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:52.820Z

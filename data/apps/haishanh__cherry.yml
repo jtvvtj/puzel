@@ -1,0 +1,70 @@
+id: haishanh__cherry
+name: cherry
+owner: haishanh
+repo: haishanh/cherry
+url: https://github.com/haishanh/cherry
+homepage: https://cherry.haishan.me
+description: Cherry is a self-hostable bookmark service
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 284
+  forks: 15
+  openIssues: 12
+  pushedAt: 2026-11-07T17:12:56Z
+  createdAt: 2022-05-07T09:43:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - Dockerfile
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: v0.0.10
+    publishedAt: 2026-09-08T13:55:07Z
+  defaultBranch: main
+  headSha: 5458bfee552ff1ea9b299ccc0db49df5d3e61f77
+  isTemplate: false
+  topics:
+    - bookmarks
+    - sqlite
+    - svelte
+    - selfhosted
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 6.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:04.813Z

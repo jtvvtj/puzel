@@ -1,0 +1,64 @@
+id: awaseem__foqos
+name: foqos
+owner: awaseem
+repo: awaseem/foqos
+url: https://github.com/awaseem/foqos
+homepage: https://www.foqos.app
+description: Foqos allows you to lock apps behind the tap of a NFC tag or scan of a QR code. Free and open source alternative to Brick, Opal, ScreenZen, Unpluq, Scrolly, Blok and more!
+kind: app
+platforms:
+  - ios
+categories:
+  - productivity
+stack:
+  - swiftui
+license: MIT
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 927
+  forks: 172
+  openIssues: 9
+  pushedAt: 2026-11-08T20:17:46Z
+  createdAt: 2024-10-08T02:15:15Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Shell
+    - Ruby
+    - Makefile
+    - Python
+  latestRelease:
+    tag: v2.5.1
+    publishedAt: 2026-11-05T02:32:18Z
+  defaultBranch: main
+  headSha: 23dada7160318ab739e72a761e83fd8e7f4143dc
+  isTemplate: false
+  topics:
+    - ios-app
+    - productivity
+    - swiftui
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:28.645Z

@@ -1,0 +1,82 @@
+id: codeswhat__drydock
+name: drydock
+owner: CodesWhat
+repo: CodesWhat/drydock
+url: https://github.com/CodesWhat/drydock
+homepage: https://getdrydock.com
+description: Open source container update monitoring — 23 registries, 21 triggers, audit log, OIDC auth, Prometheus metrics, and a modern dashboard.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - auth
+stack:
+  - nextjs
+  - react
+  - vue
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 279
+  forks: 14
+  openIssues: 14
+  pushedAt: 2026-11-13T23:51:39Z
+  createdAt: 2026-02-08T20:09:53Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - Vue
+    - JavaScript
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v1.7.1
+    publishedAt: 2026-11-11T18:00:07Z
+  defaultBranch: main
+  headSha: 808411a97209fffb9b2be04a98cde1265f7759ca
+  isTemplate: false
+  topics:
+    - containers
+    - devops
+    - docker
+    - docker-compose
+    - homelab
+    - monitoring
+    - notifications
+    - prometheus
+    - self-hosted
+    - typescript
+    - vuejs
+    - watchtower-alternative
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 9.5
+  scorecardDate: 2026-11-13T04:41:59Z
+  scorecardVulns: 9
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 6.2
+  recency: 20
+  scorecard: 14.3
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:41.277Z

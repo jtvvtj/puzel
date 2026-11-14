@@ -1,0 +1,80 @@
+id: kaelorlabs__smitline
+name: smitline
+owner: kaelorlabs
+repo: kaelorlabs/smitline
+url: https://github.com/kaelorlabs/smitline
+homepage: https://smitline.com
+description: "Make phone calls and join Zoom, Microsoft Teams and Google Meet meetings from any AI agent. Self-hosted MCP server, open source. Hosted version: smitline.com"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 133
+  forks: 18
+  openIssues: 2
+  pushedAt: 2026-11-14T00:46:42Z
+  createdAt: 2026-09-30T22:27:46Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.3.13
+    publishedAt: 2026-11-13T22:47:53Z
+  defaultBranch: main
+  headSha: e9f2dba61e4f6f07f00e69624337f0bc7aec464c
+  isTemplate: false
+  topics:
+    - ai-agents
+    - google-meet
+    - mcp
+    - mcp-server
+    - meeting-bot
+    - microsoft-teams
+    - model-context-protocol
+    - phone-calls
+    - self-hosted
+    - signalwire
+    - telephony
+    - twilio
+    - voice-agent
+    - zoom
+    - openai
+    - voice-ai
+    - smitline
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:08.613Z

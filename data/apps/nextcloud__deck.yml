@@ -1,0 +1,72 @@
+id: nextcloud__deck
+name: deck
+owner: nextcloud
+repo: nextcloud/deck
+url: https://github.com/nextcloud/deck
+homepage: https://apps.nextcloud.com/apps/deck
+description: 🗂 Kanban-style project & personal management tool for Nextcloud, similar to Trello
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - files
+stack:
+  - vue
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1439
+  forks: 367
+  openIssues: 770
+  pushedAt: 2026-11-14T00:57:05Z
+  createdAt: 2017-01-18T18:07:35Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - PHP
+    - Vue
+    - Gherkin
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: v1.19.2
+    publishedAt: 2026-11-05T15:49:46Z
+  defaultBranch: main
+  headSha: 298163464ba3ae5afd5ca156f1ca9b23f2e78441
+  isTemplate: false
+  topics:
+    - selfhosted
+    - organization
+    - team
+    - nextcloud
+    - deck
+    - cards
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.2
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 12.2
+  recency: 20
+  scorecard: 9.3
+  ci: 0
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:58.407Z

@@ -1,0 +1,82 @@
+id: greptimeteam__greptimedb
+name: greptimedb
+owner: GreptimeTeam
+repo: GreptimeTeam/greptimedb
+url: https://github.com/GreptimeTeam/greptimedb
+homepage: https://greptime.com/product/db
+description: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 6810
+  forks: 583
+  openIssues: 273
+  pushedAt: 2026-11-14T00:48:59Z
+  createdAt: 2022-04-11T03:46:48Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Shell
+    - TypeScript
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v1.3.1
+    publishedAt: 2026-11-13T12:04:54Z
+  defaultBranch: main
+  headSha: 7f7c003ff25e1ec59c4ad0f1071246def518c3df
+  isTemplate: false
+  topics:
+    - cloud-native
+    - rust
+    - metrics
+    - logs
+    - observability
+    - traces
+    - promql
+    - observability-database
+    - greptimedb
+    - object-storage
+    - opentelemetry
+    - prometheus
+    - ai-agents
+    - distributed-database
+    - high-cardinality
+    - self-hosted
+    - wide-events
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: pending
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 17.8
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:56.974Z

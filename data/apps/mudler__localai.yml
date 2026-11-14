@@ -1,0 +1,83 @@
+id: mudler__localai
+name: LocalAI
+owner: mudler
+repo: mudler/LocalAI
+url: https://github.com/mudler/LocalAI
+homepage: https://localai.io
+description: LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 50357
+  forks: 4600
+  openIssues: 105
+  pushedAt: 2026-11-13T23:40:37Z
+  createdAt: 2023-03-18T22:58:02Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - C++
+    - CSS
+    - Python
+    - Shell
+  latestRelease:
+    tag: v4.12.1
+    publishedAt: 2026-10-23T10:27:00Z
+  defaultBranch: master
+  headSha: 81fbb7c96574bd947032bafb13ed3e1f661c16e5
+  isTemplate: false
+  topics:
+    - llama
+    - ai
+    - llm
+    - stable-diffusion
+    - api
+    - tts
+    - musicgen
+    - mamba
+    - audio-generation
+    - image-generation
+    - text-generation
+    - rerank
+    - distributed
+    - libp2p
+    - decentralized
+    - object-detection
+    - mcp
+    - agents
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:57.993Z

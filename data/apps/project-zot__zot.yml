@@ -1,0 +1,71 @@
+id: project-zot__zot
+name: zot
+owner: project-zot
+repo: project-zot/zot
+url: https://github.com/project-zot/zot
+homepage: https://zotregistry.dev
+description: zot - A scale-out production-ready vendor-neutral OCI-native container image/artifact registry (purely based on OCI Distribution Specification)
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - go
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3005
+  forks: 302
+  openIssues: 56
+  pushedAt: 2026-11-13T22:45:45Z
+  createdAt: 2019-06-21T21:40:58Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Makefile
+    - JavaScript
+    - Go Template
+    - Dockerfile
+  latestRelease:
+    tag: v2.1.23
+    publishedAt: 2026-11-02T01:51:26Z
+  defaultBranch: main
+  headSha: 1d19229b739936c0daf7c5194fd6a8a77382ac3e
+  isTemplate: false
+  topics:
+    - zot
+    - opencontainers
+    - oci
+    - distribution-spec
+    - kubernetes
+    - oci-distribution
+    - helm
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.3
+  scorecardDate: 2026-11-13T19:29:48Z
+  scorecardVulns: 2
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 12.5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -8
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:20.828Z

@@ -1,0 +1,70 @@
+id: ferronweb__ferron
+name: ferron
+owner: ferronweb
+repo: ferronweb/ferron
+url: https://github.com/ferronweb/ferron
+homepage: https://ferron.sh
+description: A fast, modern web server built for production debugging.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rust
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2206
+  forks: 100
+  openIssues: 60
+  pushedAt: 2026-11-13T17:15:44Z
+  createdAt: 2025-02-09T13:20:22Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - Python
+    - PowerShell
+    - Nix
+    - JavaScript
+  latestRelease:
+    tag: 2.8.1
+    publishedAt: 2026-06-17T13:38:17Z
+  defaultBranch: develop-3.x
+  headSha: 8cecf97dbc05c409de38f0fb83a791219295f789
+  isTemplate: false
+  topics:
+    - rust
+    - server
+    - web
+    - webserver
+    - http
+    - http-server
+    - web-server
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13.7
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:00.491Z

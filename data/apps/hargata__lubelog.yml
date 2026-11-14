@@ -1,0 +1,65 @@
+id: hargata__lubelog
+name: lubelog
+owner: hargata
+repo: hargata/lubelog
+url: https://github.com/hargata/lubelog
+homepage: https://lubelogger.com
+description: LubeLogger is a web-based vehicle maintenance and fuel mileage tracker
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2958
+  forks: 201
+  openIssues: 48
+  pushedAt: 2026-11-13T18:46:21Z
+  createdAt: 2024-01-01T03:04:42Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - C#
+    - HTML
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v1.7.4
+    publishedAt: 2026-10-14T17:25:35Z
+  defaultBranch: main
+  headSha: 52d0e3fcd2df2436a6b84ac7af2f483e85d2fe45
+  isTemplate: false
+  topics:
+    - fuel-consumption
+    - vehicle
+    - vehicles
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:57.993Z

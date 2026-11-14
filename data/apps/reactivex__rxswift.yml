@@ -1,0 +1,68 @@
+id: reactivex__rxswift
+name: RxSwift
+owner: ReactiveX
+repo: ReactiveX/RxSwift
+url: https://github.com/ReactiveX/RxSwift
+homepage: null
+description: Reactive Programming in Swift
+kind: app
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: MIT
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 24629
+  forks: 4146
+  openIssues: 13
+  pushedAt: 2026-11-13T17:31:35Z
+  createdAt: 2015-04-07T21:25:17Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Objective-C
+    - Shell
+    - Ruby
+    - Makefile
+  latestRelease:
+    tag: 6.10.2
+    publishedAt: 2026-03-02T20:43:34Z
+  defaultBranch: main
+  headSha: 3e33f90c1bcd3cdea25bdb49bd4a594a50c3ab84
+  isTemplate: false
+  topics:
+    - swift
+    - reactivex
+    - reactive
+    - ios
+    - unidirectional
+    - observer
+    - functional
+    - rxswift
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 22.4
+  recency: 20
+  scorecard: 5.9
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:23.996Z

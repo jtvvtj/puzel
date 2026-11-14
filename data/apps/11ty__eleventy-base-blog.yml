@@ -1,0 +1,62 @@
+id: 11ty__eleventy-base-blog
+name: eleventy-base-blog
+owner: 11ty
+repo: 11ty/eleventy-base-blog
+url: https://github.com/11ty/eleventy-base-blog
+homepage: https://demo-base-blog.11ty.dev/
+description: A starter repository for a blog web site using the Eleventy static site generator.
+kind: template
+platforms:
+  - web
+categories:
+  - blog-cms
+  - analytics
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1547
+  forks: 711
+  openIssues: 17
+  pushedAt: 2026-11-07T02:14:58Z
+  createdAt: 2018-01-15T19:28:07Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Nunjucks
+    - CSS
+  latestRelease:
+    tag: v9.0.0
+    publishedAt: 2024-10-01T21:21:52Z
+  defaultBranch: main
+  headSha: ae47fc5ef40d8ebf53f0e185ee5f0e61e7e6e2d4
+  isTemplate: true
+  topics:
+    - eleventy
+    - eleventy-sample
+    - blog
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 3.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 12.4
+  recency: 20
+  scorecard: 5.3
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:08:56.872Z

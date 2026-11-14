@@ -1,0 +1,82 @@
+id: hemantkarya__bloomeetunes
+name: BloomeeTunes
+owner: HemantKArya
+repo: HemantKArya/BloomeeTunes
+url: https://github.com/HemantKArya/BloomeeTunes
+homepage: https://tunes.bloomeex.org
+description: 🌸Bloomee is a cross-platform music app designed to bring you ad-free tunes from various sources. 🌼🎵
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+categories:
+  - media
+stack:
+  - svelte
+  - flutter
+  - kotlin-android
+license: GPL-2.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 2316
+  forks: 224
+  openIssues: 179
+  pushedAt: 2026-10-21T01:58:35Z
+  createdAt: 2023-12-07T08:26:08Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Rust
+    - Svelte
+    - C++
+    - CMake
+    - Python
+  latestRelease:
+    tag: v3.1.0+207
+    publishedAt: 2026-10-21T01:53:26Z
+  defaultBranch: main
+  headSha: 40787cc3116f7c08868b66b06db04ebbf3553a1f
+  isTemplate: false
+  topics:
+    - android
+    - android-app
+    - bloc
+    - flutter
+    - flutter-apps
+    - just-audio
+    - music
+    - music-player
+    - downloader
+    - music-client
+    - windows
+    - dart
+    - audio-player
+    - entertainment
+    - offline-first
+    - plugin
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 13.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:39.420Z

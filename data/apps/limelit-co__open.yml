@@ -1,0 +1,80 @@
+id: limelit-co__open
+name: open
+owner: limelit-co
+repo: limelit-co/open
+url: https://github.com/limelit-co/open
+homepage: https://limelit.co
+description: Self-hosted AI visibility tracking (AEO / GEO / LLMO). Track how ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews mention and cite your brand. One Go binary, SQLite, MCP-first, bring your own keys.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 444
+  forks: 176
+  openIssues: 6
+  pushedAt: 2026-11-13T00:02:45Z
+  createdAt: 2026-09-11T18:00:25Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v0.1.0-rc.14
+    publishedAt: 2026-10-01T18:29:02Z
+  defaultBranch: main
+  headSha: 1c28afcc1f2c0ea851d609ae0f8d325790fbf0ec
+  isTemplate: false
+  topics:
+    - aeo
+    - ai-search-optimization
+    - ai-seo
+    - ai-visibility
+    - ai-visibility-tracker
+    - answer-engine-optimization
+    - brand-monitoring
+    - chatgpt
+    - generative-engine-optimization
+    - geo
+    - golang
+    - llmo
+    - mcp
+    - perplexity
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 7.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:54.158Z

@@ -1,0 +1,84 @@
+id: luanroger__electron-shadcn
+name: electron-shadcn
+owner: LuanRoger
+repo: LuanRoger/electron-shadcn
+url: https://github.com/LuanRoger/electron-shadcn
+homepage: https://docs.luanroger.dev/electron-shadcn/docs/overview
+description: ":electron: Electron Forge with shadcn-ui (Vite + Typescript)"
+kind: template
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 801
+  forks: 132
+  openIssues: 6
+  pushedAt: 2026-11-11T11:56:07Z
+  createdAt: 2024-01-11T13:29:15Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v1.4.1
+    publishedAt: 2026-07-13T22:22:50Z
+  defaultBranch: main
+  headSha: 080f081f303284bc92f475addbfee1e0a67d8cda
+  isTemplate: true
+  topics:
+    - electron
+    - linux
+    - macos
+    - react
+    - shadcn-ui
+    - tailwindcss
+    - typescript
+    - vite
+    - windows
+    - electron-forge
+    - github-actions
+    - playwright
+    - i18n
+    - geist
+    - icons
+    - postcss
+    - react-compiler
+    - biomejs
+    - ultracite
+    - vitest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 10
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:23.957Z

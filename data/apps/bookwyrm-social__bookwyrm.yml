@@ -1,0 +1,72 @@
+id: bookwyrm-social__bookwyrm
+name: bookwyrm
+owner: bookwyrm-social
+repo: bookwyrm-social/bookwyrm
+url: https://github.com/bookwyrm-social/bookwyrm
+homepage: http://joinbookwyrm.com/
+description: Social reading and reviewing, decentralized with ActivityPub
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack:
+  - django
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2815
+  forks: 346
+  openIssues: 401
+  pushedAt: 2026-11-11T17:59:26Z
+  createdAt: 2020-01-27T03:51:54Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - Shell
+    - SCSS
+    - Dockerfile
+  latestRelease:
+    tag: v0.9.4
+    publishedAt: 2026-10-29T08:30:31Z
+  defaultBranch: main
+  headSha: 86e3380e1d6ae9f14e09c44bf3e6a7143a96e0ff
+  isTemplate: false
+  topics:
+    - activitypub
+    - decentralization
+    - federation
+    - books
+    - reading
+    - social-media
+    - openlibrary
+    - bookwyrm
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 14.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:44.799Z

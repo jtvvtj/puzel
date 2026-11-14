@@ -1,0 +1,63 @@
+id: awesome-selfhosted__awesome-selfhosted
+name: awesome-selfhosted
+owner: awesome-selfhosted
+repo: awesome-selfhosted/awesome-selfhosted
+url: https://github.com/awesome-selfhosted/awesome-selfhosted
+homepage: https://awesome-selfhosted.net/
+description: A list of Free Software network services and web applications which can be hosted on your own servers
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 336760
+  forks: 15827
+  openIssues: 0
+  pushedAt: 2026-11-07T11:49:42Z
+  createdAt: 2015-06-01T02:33:17Z
+  primaryLanguage: null
+  languages: []
+  latestRelease:
+    tag: 1.0.0
+    publishedAt: 2023-08-22T13:54:23Z
+  defaultBranch: master
+  headSha: 55d61d874370f213f5553d5bbd0f5814b2872e45
+  isTemplate: false
+  topics:
+    - selfhosted
+    - awesome
+    - awesome-list
+    - privacy
+    - hosting
+    - cloud
+    - self-hosted
+    - free-software
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 6.1
+  ci: 0
+  license: 3
+  forks: 5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:37.865Z

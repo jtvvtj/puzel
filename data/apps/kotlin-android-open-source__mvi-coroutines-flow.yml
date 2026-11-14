@@ -1,0 +1,75 @@
+id: kotlin-android-open-source__mvi-coroutines-flow
+name: MVI-Coroutines-Flow
+owner: Kotlin-Android-Open-Source
+repo: Kotlin-Android-Open-Source/MVI-Coroutines-Flow
+url: https://github.com/Kotlin-Android-Open-Source/MVI-Coroutines-Flow
+homepage: https://github.com/hoc081098
+description: Play MVI with Kotlin Coroutines Flow | MVI pattern on Android using Kotlin Coroutines Flow | Dagger Hilt DI | Koin DI | SharedFlow | StateFlow | Arrow.kt Android Sample
+kind: template
+platforms:
+  - android
+categories: []
+stack:
+  - kotlin-android
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1117
+  forks: 117
+  openIssues: 3
+  pushedAt: 2026-11-13T22:14:06Z
+  createdAt: 2019-11-10T11:27:42Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+  latestRelease:
+    tag: 2.2.0
+    publishedAt: 2024-08-25T16:00:54Z
+  defaultBranch: master
+  headSha: 3b005e9b98c448ef43ba5f2e434f5492cec88a3a
+  isTemplate: true
+  topics:
+    - mvi-coroutines-flow
+    - kotlin-coroutines-flow
+    - android-mvi-sample
+    - android-mvi
+    - android-mvi-architecture
+    - android-mvi-flow
+    - coroutines-flow
+    - mvi-coroutines-flow-kotlin
+    - coroutines-flow-mvi
+    - unidirectional-data-flow
+    - mvi-clean-architecture
+    - mvi
+    - dagger-hilt
+    - sharedflow
+    - kotlin-coroutines
+    - coroutines
+    - kotlin-android
+    - arrow-kt
+    - android-arrow-kt
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:27.177Z

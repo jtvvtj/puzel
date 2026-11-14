@@ -1,0 +1,83 @@
+id: existence-master__sentient
+name: Sentient
+owner: existence-master
+repo: existence-master/Sentient
+url: https://github.com/existence-master/Sentient
+homepage: https://existence.technology/sentient
+description: Your personal AI assistant, running on your own computer. Long-running tasks, real memory, proactive help, voice, phones and smart glasses. Any model, local or cloud. No account.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - productivity
+  - ai
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 721
+  forks: 138
+  openIssues: 49
+  pushedAt: 2026-11-11T21:37:45Z
+  createdAt: 2025-02-20T04:33:41Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - C
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: e6d599ccd25b762e61880bcea0a1e052dee8d0b8
+  isTemplate: false
+  topics:
+    - agents
+    - artificial-intelligence
+    - automation
+    - memory
+    - open-source
+    - personalization
+    - artificial-general-intelligence
+    - context
+    - mcp
+    - proactive-ai
+    - ai-assistant
+    - desktop-app
+    - llm
+    - local-first
+    - ollama
+    - personal-assistant
+    - privacy
+    - self-hosted
+    - smart-glasses
+    - voice-assistant
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 9.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.4
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:23.130Z

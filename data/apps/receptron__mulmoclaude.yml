@@ -1,0 +1,88 @@
+id: receptron__mulmoclaude
+name: mulmoclaude
+owner: receptron
+repo: receptron/mulmoclaude
+url: https://github.com/receptron/mulmoclaude
+homepage: https://www.npmjs.com/package/mulmoclaude
+description: "Nurture your own AI assistant on your own computer. Local-first and MIT: memories, data and apps stay as plain files in your workspace. Chat summons the right GUI — wiki, spreadsheet, chart, form, 3D. Build small apps for an audience of one, no programming required."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - chat
+  - ai
+  - forms
+stack:
+  - vue
+  - express
+  - firebase
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 388
+  forks: 64
+  openIssues: 19
+  pushedAt: 2026-11-13T16:50:57Z
+  createdAt: 2026-03-29T02:37:30Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - Shell
+    - CSS
+    - VBScript
+  latestRelease:
+    tag: v2.12.0
+    publishedAt: 2026-11-07T12:23:05Z
+  defaultBranch: main
+  headSha: b2497b9de6f20528168a8e4db2693d1807186217
+  isTemplate: false
+  topics:
+    - ai-agents
+    - ai-assistant
+    - ai-native
+    - chat-ui
+    - claude
+    - claude-code
+    - knowledge-management
+    - local-first
+    - mcp
+    - no-code
+    - personal-assistant
+    - personal-wiki
+    - plugins
+    - privacy
+    - schema-driven
+    - self-hosted
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 7.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:05.194Z

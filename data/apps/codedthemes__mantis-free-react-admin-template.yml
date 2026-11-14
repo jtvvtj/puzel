@@ -1,0 +1,72 @@
+id: codedthemes__mantis-free-react-admin-template
+name: mantis-free-react-admin-template
+owner: codedthemes
+repo: codedthemes/mantis-free-react-admin-template
+url: https://github.com/codedthemes/mantis-free-react-admin-template
+homepage: https://mantisdashboard.com/free/
+description: Mantis is React Dashboard Template having combine tone of 2 popular react component library - MUI and Ant Design principles.
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 968
+  forks: 637
+  openIssues: 0
+  pushedAt: 2026-09-29T05:38:55Z
+  createdAt: 2021-08-06T06:29:20Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v2.2.0
+    publishedAt: 2026-05-23T09:19:44Z
+  defaultBranch: master
+  headSha: bec0222f77d2298897799c5ba28aaaca797f9c46
+  isTemplate: false
+  topics:
+    - material-ui
+    - ant-design
+    - react
+    - admin-template
+    - mui
+    - free
+    - freeadmintemplate
+    - dashboard-templates
+    - react-dashboard
+    - react-template
+    - react-theme
+    - react19
+    - mui9
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 10.7
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:10.874Z

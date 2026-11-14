@@ -1,0 +1,79 @@
+id: team-spotube__spotube
+name: spotube
+owner: team-spotube
+repo: team-spotube/spotube
+url: https://github.com/team-spotube/spotube
+homepage: https://spotube.cc/
+description: 🎧 Open source music streaming app! Available for both desktop & mobile!
+kind: app
+platforms:
+  - desktop
+  - android
+  - ios
+categories:
+  - media
+stack:
+  - flutter
+  - kotlin-android
+license: AGPL-3.0
+sources:
+  - top
+  - awesome-flutter
+metrics:
+  stars: 50750
+  forks: 2402
+  openIssues: 401
+  pushedAt: 2026-11-12T04:29:59Z
+  createdAt: 2021-02-14T03:17:58Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Mustache
+    - Swift
+    - Rust
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v6.0.0
+    publishedAt: 2026-11-10T03:40:12Z
+  defaultBranch: master
+  headSha: 5768ad7568665130bdbc057348bc2b9e1cf8cc38
+  isTemplate: false
+  topics:
+    - youtube
+    - desktop-client
+    - music-player
+    - music
+    - flutter
+    - flutter-desktop
+    - windows
+    - linux
+    - macos
+    - android
+    - android-client
+    - fdroid
+    - android-music-player
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:17.282Z

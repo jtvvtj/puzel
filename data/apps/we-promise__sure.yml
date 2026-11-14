@@ -1,0 +1,68 @@
+id: we-promise__sure
+name: sure
+owner: we-promise
+repo: we-promise/sure
+url: https://github.com/we-promise/sure
+homepage: https://sure.am
+description: The personal finance app for everyone (by everyone)
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories:
+  - finance
+stack:
+  - flutter
+  - rails
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 14734
+  forks: 1118
+  openIssues: 476
+  pushedAt: 2026-11-13T22:00:45Z
+  createdAt: 2025-07-23T04:13:55Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - HTML
+    - Dart
+    - JavaScript
+    - Rust
+    - Shell
+  latestRelease:
+    tag: v0.7.6-hotfix.1
+    publishedAt: 2026-11-12T21:54:09Z
+  defaultBranch: main
+  headSha: 8915cb1393bc319ee3cfd804b29e7898d0dc3fcd
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 20.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:24.801Z

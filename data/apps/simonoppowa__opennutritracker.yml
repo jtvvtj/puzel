@@ -1,0 +1,83 @@
+id: simonoppowa__opennutritracker
+name: OpenNutriTracker
+owner: simonoppowa
+repo: simonoppowa/OpenNutriTracker
+url: https://github.com/simonoppowa/OpenNutriTracker
+homepage: null
+description: 🍴 OpenNutriTracker is a free and open source calorie tracker with a focus on simplicity and privacy.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - health
+stack:
+  - flutter
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 2892
+  forks: 413
+  openIssues: 155
+  pushedAt: 2026-11-13T11:08:10Z
+  createdAt: 2022-09-21T17:58:48Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Kotlin
+    - Shell
+    - Python
+    - Swift
+    - Ruby
+  latestRelease:
+    tag: v2.7.0
+    publishedAt: 2026-11-09T09:36:26Z
+  defaultBranch: main
+  headSha: 5048a9b57f4ab08b17699af556c280f7f058e07c
+  isTemplate: false
+  topics:
+    - android
+    - calories-tracker
+    - flutter
+    - ios
+    - nutrition
+    - open-source
+    - fitness
+    - health
+    - clean-architecture
+    - dart
+    - diet
+    - barcode-scanner
+    - calorie-counter
+    - food-diary
+    - foss
+    - intermittent-fasting
+    - nutrition-tracker
+    - open-food-facts
+    - privacy
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:21.139Z

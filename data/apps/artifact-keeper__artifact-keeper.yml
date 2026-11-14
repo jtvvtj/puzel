@@ -1,0 +1,83 @@
+id: artifact-keeper__artifact-keeper
+name: artifact-keeper
+owner: artifact-keeper
+repo: artifact-keeper/artifact-keeper
+url: https://github.com/artifact-keeper/artifact-keeper
+homepage: https://artifactkeeper.com
+description: Open-source universal artifact registry. Drop-in Artifactory/Nexus alternative with 40+ package formats, security scanning, WASM plugins, and edge replication.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rust
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1287
+  forks: 182
+  openIssues: 207
+  pushedAt: 2026-11-13T18:21:22Z
+  createdAt: 2026-01-15T17:36:42Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - PLpgSQL
+    - Go
+    - Python
+    - Lean
+  latestRelease:
+    tag: v1.11.13
+    publishedAt: 2026-11-10T13:25:10Z
+  defaultBranch: main
+  headSha: ff3335fc60341611dc6cf1887d9cd1c5d79e4ef3
+  isTemplate: false
+  topics:
+    - artifact-registry
+    - cargo-registry
+    - container-registry
+    - devops
+    - docker-registry
+    - helm-registry
+    - maven-repository
+    - npm-registry
+    - nuget-server
+    - open-source
+    - package-manager
+    - pypi-server
+    - rust
+    - security-scanning
+    - self-hosted
+    - typescript
+    - vulnerability-scanner
+    - artifactory-alternative
+    - nexus-alternative
+    - wasm-plugins
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:48.260Z

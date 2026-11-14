@@ -1,0 +1,67 @@
+id: yourls__yourls
+name: YOURLS
+owner: YOURLS
+repo: YOURLS/YOURLS
+url: https://github.com/YOURLS/YOURLS
+homepage: https://yourls.org
+description: 🔗 The 𝘥𝘦 𝘧𝘢𝘤𝘵𝘰 standard, self hosted, powerful and customizable, URL shortener in PHP
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 12305
+  forks: 2080
+  openIssues: 45
+  pushedAt: 2026-11-11T12:25:40Z
+  createdAt: 2012-08-22T11:36:52Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: 1.10.6
+    publishedAt: 2026-08-30T08:24:15Z
+  defaultBranch: master
+  headSha: b5b94b944b945ff91963ca02d456e48034e1778c
+  isTemplate: false
+  topics:
+    - yourls
+    - php
+    - url-shortener
+    - short-url
+    - link-shortener
+    - shorten-urls
+    - shortener
+    - urlshortener
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 89
+scoreBreakdown:
+  stars: 19.9
+  recency: 20
+  scorecard: 9.8
+  ci: 10
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:29.374Z

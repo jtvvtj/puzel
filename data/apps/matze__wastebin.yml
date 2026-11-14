@@ -1,0 +1,69 @@
+id: matze__wastebin
+name: wastebin
+owner: matze
+repo: matze/wastebin
+url: https://github.com/matze/wastebin
+homepage: https://bin.bloerg.net
+description: wastebin is a pastebin 📝
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rust
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 889
+  forks: 69
+  openIssues: 12
+  pushedAt: 2026-10-20T18:45:46Z
+  createdAt: 2022-05-29T23:02:01Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - HTML
+    - CSS
+    - JavaScript
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: 3.9.0
+    publishedAt: 2026-10-15T13:48:04Z
+  defaultBranch: master
+  headSha: c0ec9687ba41e8806654f34841e9a739f0264ced
+  isTemplate: false
+  topics:
+    - pastebin
+    - rust
+    - sqlite
+    - axum
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:52.984Z

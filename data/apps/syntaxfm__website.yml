@@ -1,0 +1,72 @@
+id: syntaxfm__website
+name: website
+owner: syntaxfm
+repo: syntaxfm/website
+url: https://github.com/syntaxfm/website
+homepage: https://syntax.fm
+description: Syntax Podcast Website
+kind: app
+platforms:
+  - web
+categories:
+  - media
+stack:
+  - sveltekit
+  - svelte
+  - prisma
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 1214
+  forks: 517
+  openIssues: 49
+  pushedAt: 2026-11-13T23:27:18Z
+  createdAt: 2017-06-19T21:28:08Z
+  primaryLanguage: Svelte
+  languages:
+    - Svelte
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: 6f5d5c758778654668dfd4b710ae6348b756e507
+  isTemplate: false
+  topics:
+    - tasty
+    - treats
+    - javascript
+    - html
+    - css
+    - hacktoberfest
+    - svelte
+    - sveltekit
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 11.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:52.820Z

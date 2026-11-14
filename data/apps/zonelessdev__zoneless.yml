@@ -1,0 +1,82 @@
+id: zonelessdev__zoneless
+name: zoneless
+owner: zonelessdev
+repo: zonelessdev/zoneless
+url: https://github.com/zonelessdev/zoneless
+homepage: https://zoneless.com
+description: Open-source Stripe alternative for stablecoins. Checkout, subscriptions, and marketplace payouts. Stripe-compatible API. Your very own payments stack with no fees.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - ecommerce
+  - finance
+stack:
+  - angular
+  - express
+  - mongodb
+  - stripe
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 582
+  forks: 60
+  openIssues: 1
+  pushedAt: 2026-09-30T11:38:27Z
+  createdAt: 2026-03-23T13:06:49Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - SCSS
+    - Rust
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.1.0
+    publishedAt: 2026-03-23T13:23:01Z
+  defaultBranch: main
+  headSha: 5febc1a9d27ed7824a4c5d04e8e8b4c4c0fefab5
+  isTemplate: false
+  topics:
+    - open-source
+    - payments
+    - payouts
+    - solana
+    - stripe
+    - stripe-connect
+    - usdc
+    - marketplace
+    - self-hosted
+    - stablecoins
+    - subscriptions
+    - stripe-alternative
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 8.9
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:38.902Z

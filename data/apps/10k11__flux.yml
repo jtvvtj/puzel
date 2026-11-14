@@ -1,0 +1,83 @@
+id: 10k11__flux
+name: flux
+owner: 10k11
+repo: 10k11/flux
+url: https://github.com/10k11/flux
+homepage: null
+description: "Flux: a fast, private, self-hostable media workspace with desktop apps for Windows, macOS and Linux. No frontend build step."
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+  - media
+  - auth
+stack:
+  - electron
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 58
+  forks: 2
+  openIssues: 20
+  pushedAt: 2026-11-08T11:09:24Z
+  createdAt: 2026-11-07T12:26:42Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+    - Batchfile
+  latestRelease:
+    tag: v1.1.1
+    publishedAt: 2026-11-08T10:30:30Z
+  defaultBranch: main
+  headSha: de86ac84d29e5c781a54292ac7b87c5a31afbba3
+  isTemplate: false
+  topics:
+    - accessibility
+    - docker
+    - ffmpeg
+    - media-downloader
+    - nodejs
+    - oauth
+    - self-hosted
+    - vanilla-js
+    - ai-agents
+    - good-first-issue
+    - help-wanted
+    - llms-txt
+    - open-source
+    - video-downloader
+    - youtube-downloader
+    - desktop-app
+    - electron
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:37.998Z

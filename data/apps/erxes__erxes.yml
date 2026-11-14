@@ -1,0 +1,83 @@
+id: erxes__erxes
+name: erxes
+owner: erxes
+repo: erxes/erxes
+url: https://github.com/erxes/erxes
+homepage: https://erxes.io
+description: Experience Operating System (XOS) that unifies marketing, sales, operations, and support — run your core business seamlessly while replacing HubSpot, Zendesk, Linear, Wix and more.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm-erp
+stack:
+  - react
+  - express
+  - trpc
+  - firebase
+  - graphql
+  - mongodb
+  - tailwind
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4113
+  forks: 1336
+  openIssues: 563
+  pushedAt: 2026-11-13T23:28:55Z
+  createdAt: 2016-11-11T06:54:50Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: 3.4.22
+    publishedAt: 2026-11-13T15:48:55Z
+  defaultBranch: main
+  headSha: 65713f856df421ddd40cde68300d5407b396d853
+  isTemplate: false
+  topics:
+    - intercom-alternative
+    - hubspot-alternative
+    - zendesk-alternative
+    - experience-operating-system
+    - customer-experience
+    - employee-experience
+    - medallia-alternative
+    - front-alternative
+    - qualtrics-alternative
+    - wix-alternative
+    - linear-alternative
+    - hacktoberfest
+    - hacktoberfest2025
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.1
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 16
+  recency: 20
+  scorecard: 9.2
+  ci: 2
+  license: 3
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:04.265Z

@@ -1,0 +1,68 @@
+id: zhimin-dev__iptv-checker
+name: iptv-checker
+owner: zhimin-dev
+repo: zhimin-dev/iptv-checker
+url: https://github.com/zhimin-dev/iptv-checker
+homepage: null
+description: IPTV checker tool for Docker && CMD, check your playlist is available
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - tauri
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2070
+  forks: 206
+  openIssues: 2
+  pushedAt: 2026-09-25T02:28:11Z
+  createdAt: 2022-02-15T12:12:37Z
+  primaryLanguage: Makefile
+  languages:
+    - Makefile
+  latestRelease:
+    tag: v5.0.2
+    publishedAt: 2026-09-25T02:31:19Z
+  defaultBranch: main
+  headSha: 42a1607db731acf7070d1a7ed074269abbebc66a
+  isTemplate: false
+  topics:
+    - iptv-checker
+    - iptv-playlist
+    - iptv-m3u8
+    - iptv-m3u
+    - docker-image
+    - react
+    - rust
+    - tauri-app
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 13.5
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:38.764Z

@@ -1,0 +1,80 @@
+id: t3-oss__create-t3-app
+name: create-t3-app
+owner: t3-oss
+repo: t3-oss/create-t3-app
+url: https://github.com/t3-oss/create-t3-app
+homepage: https://create.t3.gg
+description: The best way to start a full-stack, typesafe Next.js app
+kind: app
+platforms:
+  - web
+  - cli
+categories:
+  - auth
+stack:
+  - nextjs
+  - trpc
+  - prisma
+  - tailwind
+  - typescript
+  - react
+license: MIT
+sources:
+  - top
+  - curated
+metrics:
+  stars: 29235
+  forks: 1552
+  openIssues: 80
+  pushedAt: 2025-12-13T10:39:23Z
+  createdAt: 2022-05-24T13:31:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Astro
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: create-t3-app@7.40.0
+    publishedAt: 2025-11-05T04:28:38Z
+  defaultBranch: main
+  headSha: 4709861f7e67a15564c0460c13e7b4b6cfcae40d
+  isTemplate: false
+  topics:
+    - cli
+    - next-auth
+    - nextjs
+    - npx
+    - tailwindcss
+    - trpc
+    - typescript
+    - prisma
+    - t3
+    - t3-stack
+    - hacktoberfest
+    - create-t3-app
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 23.1
+  recency: 7
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:52.227Z

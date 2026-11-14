@@ -1,0 +1,68 @@
+id: algolia__sup3rs3cretmes5age
+name: sup3rS3cretMes5age
+owner: algolia
+repo: algolia/sup3rS3cretMes5age
+url: https://github.com/algolia/sup3rS3cretMes5age
+homepage: null
+description: Simple to use, simple to deploy, one time self destruct messaging service, with hashicorp vault as a backend
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+stack:
+  - go
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 572
+  forks: 83
+  openIssues: 2
+  pushedAt: 2026-11-08T18:25:47Z
+  createdAt: 2017-08-30T11:13:09Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - HTML
+    - Dockerfile
+    - CSS
+    - Go Template
+  latestRelease:
+    tag: v0.4.4
+    publishedAt: 2026-06-22T08:47:11Z
+  defaultBranch: master
+  headSha: bb7c0c73d1201869a52cc7765a267b1d26fe80da
+  isTemplate: false
+  topics:
+    - golang
+    - vault
+    - security
+    - secrets
+    - hashicorp-vault
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 8.8
+  recency: 20
+  scorecard: 6.9
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.713Z

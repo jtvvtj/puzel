@@ -1,0 +1,64 @@
+id: openstreetmap__openstreetmap-website
+name: openstreetmap-website
+owner: openstreetmap
+repo: openstreetmap/openstreetmap-website
+url: https://github.com/openstreetmap/openstreetmap-website
+homepage: https://www.openstreetmap.org/
+description: The Rails application that powers OpenStreetMap
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rails
+  - docker
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2887
+  forks: 1103
+  openIssues: 548
+  pushedAt: 2026-11-12T12:53:47Z
+  createdAt: 2010-05-01T16:22:12Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - HTML
+    - JavaScript
+    - PLpgSQL
+    - SCSS
+    - C++
+  latestRelease: null
+  defaultBranch: master
+  headSha: cc4235a5faa7401952d3f118f313f5f45d2ee835
+  isTemplate: false
+  topics:
+    - openstreetmap
+    - rails-application
+    - ruby
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.9
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:19.458Z

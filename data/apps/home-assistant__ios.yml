@@ -1,0 +1,69 @@
+id: home-assistant__ios
+name: iOS
+owner: home-assistant
+repo: home-assistant/iOS
+url: https://github.com/home-assistant/iOS
+homepage: https://companion.home-assistant.io
+description: ":iphone: Home Assistant for Apple platforms"
+kind: app
+platforms:
+  - ios
+categories:
+  - iot
+stack:
+  - swiftui
+license: Apache-2.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 2412
+  forks: 560
+  openIssues: 323
+  pushedAt: 2026-11-13T06:09:35Z
+  createdAt: 2016-04-03T08:28:34Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Python
+    - Ruby
+    - Shell
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: release/2026.10.3/2026.3322
+    publishedAt: 2026-10-29T10:42:13Z
+  defaultBranch: main
+  headSha: f160c758cce93fa87531b91cfa7e65fd8a524032
+  isTemplate: false
+  topics:
+    - swift
+    - home-assistant
+    - home-automation
+    - open-source-app
+    - ios
+    - hacktoberfest
+    - macos
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 4.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 14
+  recency: 20
+  scorecard: 7.2
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:40.956Z

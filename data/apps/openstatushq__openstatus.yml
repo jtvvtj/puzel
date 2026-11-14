@@ -1,0 +1,86 @@
+id: openstatushq__openstatus
+name: openstatus
+owner: openstatusHQ
+repo: openstatusHQ/openstatus
+url: https://github.com/openstatusHQ/openstatus
+homepage: https://openstatus.dev
+description: Open-source status page, incident response and uptime monitoring
+kind: app
+platforms:
+  - web
+categories:
+  - analytics
+stack:
+  - nextjs
+  - react
+  - trpc
+  - tailwind
+  - stripe
+  - typescript
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - top
+metrics:
+  stars: 9264
+  forks: 810
+  openIssues: 34
+  pushedAt: 2026-11-13T22:51:03Z
+  createdAt: 2023-06-19T15:32:41Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - Go
+    - JavaScript
+    - Dockerfile
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: b378d3f05b2cc3f2f1046301e785e66feecd4b28
+  isTemplate: false
+  topics:
+    - observability
+    - open-source
+    - status-page
+    - turso
+    - tinybird
+    - monitoring
+    - on-call
+    - synthetic-monitoring
+    - uptime-checker
+    - uptime-monitor
+    - uptime
+    - statuspage
+    - monitoring-as-code
+    - incident-management
+    - mcp
+    - mcp-server
+    - alerting
+    - sre
+    - terraform
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.841Z

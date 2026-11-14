@@ -1,0 +1,77 @@
+id: mayukh4__linux-android
+name: linux-android
+owner: mayukh4
+repo: mayukh4/linux-android
+url: https://github.com/mayukh4/linux-android
+homepage: https://youtu.be/tYm2rQpkOcg
+description: Turn an old Android phone into a GPU-accelerated Linux desktop (XFCE4 / KDE Plasma / LXQt / MATE) or a Home Assistant smart home server — using Termux. No root, no PC, no cloud.
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - iot
+stack:
+  - kotlin-android
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3890
+  forks: 286
+  openIssues: 1
+  pushedAt: 2026-11-09T21:01:48Z
+  createdAt: 2026-03-01T20:26:26Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: d45e6b4b20fed39eb0fce1d02de96120d3d997bd
+  isTemplate: false
+  topics:
+    - adreno
+    - android
+    - bash-script
+    - desktop-environment
+    - gpu-acceleration
+    - home-assistant
+    - kde-plasma
+    - linux
+    - linux-on-android
+    - lxqt
+    - mesa
+    - no-root
+    - proot-distro
+    - self-hosted
+    - smart-home
+    - termux
+    - termux-x11
+    - turnip
+    - vulkan
+    - xfce
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 15.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:06.652Z

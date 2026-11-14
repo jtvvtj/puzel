@@ -1,0 +1,83 @@
+id: deeix-ai__deeix-chat
+name: DEEIX-Chat
+owner: DEEIX-AI
+repo: DEEIX-AI/DEEIX-Chat
+url: https://github.com/DEEIX-AI/DEEIX-Chat
+homepage: https://deeix.com
+description: An enterprise AI workspace for model routing, multimodal chat, files, tools, billing, identity, and operations.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - saas
+  - chat
+  - ai
+  - auth
+stack:
+  - nextjs
+  - react
+  - tauri
+  - go
+  - tailwind
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1637
+  forks: 249
+  openIssues: 3
+  pushedAt: 2026-10-31T09:17:54Z
+  createdAt: 2026-05-21T08:57:01Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Rust
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.4.6
+    publishedAt: 2026-10-22T05:37:24Z
+  defaultBranch: dev
+  headSha: a395739ddc4e74888960a608feb8b9307475177c
+  isTemplate: false
+  topics:
+    - ai
+    - ai-chatbots
+    - llm
+    - mcp
+    - open-source
+    - rag
+    - self-hosted
+    - ui
+    - webchat
+    - webui
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 12.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:34.580Z

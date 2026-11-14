@@ -1,0 +1,79 @@
+id: lightdash__lightdash
+name: lightdash
+owner: lightdash
+repo: lightdash/lightdash
+url: https://github.com/lightdash/lightdash
+homepage: https://lightdash.com
+description: Agentic BI. Analytics at the speed of code ⚡️
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - analytics
+  - ai
+stack:
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 6230
+  forks: 805
+  openIssues: 986
+  pushedAt: 2026-11-13T23:41:06Z
+  createdAt: 2021-03-19T09:44:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - CSS
+    - Shell
+    - JavaScript
+    - Python
+  latestRelease:
+    tag: 3.259.1
+    publishedAt: 2026-11-13T21:11:28Z
+  defaultBranch: main
+  headSha: e19eba88056c748d8310768b24febc4c592a8e9b
+  isTemplate: false
+  topics:
+    - dbt
+    - data-visualization
+    - data-analytics
+    - business-intelligence
+    - analytics-engineering
+    - chat-with-your-data
+    - data-analysis
+    - data-analyst
+    - data-app
+    - self-hosted
+    - slack-bot
+    - sql
+    - text-to-sql
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 17.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:00.899Z

@@ -1,0 +1,70 @@
+id: craftled__bordful
+name: bordful
+owner: craftled
+repo: craftled/bordful
+url: https://github.com/craftled/bordful
+homepage: https://bordful.com
+description: Bordful is a modern job board starter kit built with Next.js and Airtable.
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - graphql
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 73
+  forks: 39
+  openIssues: 0
+  pushedAt: 2026-11-12T14:56:17Z
+  createdAt: 2024-12-10T12:52:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-11-03T11:04:02Z
+  defaultBranch: main
+  headSha: fa458f6b4e9336031c0b8ee4d3265bf4e06892d9
+  isTemplate: false
+  topics:
+    - job-board
+    - nextjs-boilerplate
+    - nextjs-starter
+    - nextjs-template
+    - bordfeed
+    - bordful
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 1.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:06.624Z

@@ -1,0 +1,62 @@
+id: element-hq__element-ios
+name: element-ios
+owner: element-hq
+repo: element-hq/element-ios
+url: https://github.com/element-hq/element-ios
+homepage: https://element.io
+description: Element's Classic app for Matrix collaboration on iOS
+kind: template
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: AGPL-3.0
+sources:
+  - open-source-ios-apps
+  - github-search
+metrics:
+  stars: 1843
+  forks: 544
+  openIssues: 1742
+  pushedAt: 2026-09-24T11:39:02Z
+  createdAt: 2015-08-06T11:42:09Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Objective-C
+    - HTML
+    - Ruby
+    - Shell
+    - C
+  latestRelease:
+    tag: v1.11.41
+    publishedAt: 2026-09-24T11:38:57Z
+  defaultBranch: develop
+  headSha: 7ba8beb088978786a6fc0aa3c9324a33ee77c38a
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:30.437Z

@@ -1,0 +1,72 @@
+id: vercel__chatbot
+name: chatbot
+owner: vercel
+repo: vercel/chatbot
+url: https://github.com/vercel/chatbot
+homepage: https://chatbot.ai-sdk.dev
+description: A full-featured, hackable Next.js AI chatbot built by Vercel
+kind: example
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - drizzle
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+license: NOASSERTION
+sources:
+  - top
+  - official-examples
+  - github-search
+metrics:
+  stars: 21049
+  forks: 6780
+  openIssues: 14
+  pushedAt: 2026-11-03T18:02:17Z
+  createdAt: 2023-05-19T16:36:23Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: a8989b522fa3672a2ae52f053105e40993b36ca1
+  isTemplate: true
+  topics:
+    - ai
+    - nextjs
+    - shadcn-ui
+    - vercel
+    - chatgpt
+    - react
+    - redis
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 21.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:52.226Z

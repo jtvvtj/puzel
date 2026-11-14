@@ -1,0 +1,79 @@
+id: talmetis-labs__aizen
+name: aizen
+owner: talmetis-labs
+repo: talmetis-labs/aizen
+url: https://github.com/talmetis-labs/aizen
+homepage: https://aizen.talmetis.com
+description: Aizen is an AI coding agent that lives on your PC or VPS. Control it from your phone while it autonomously fixes code, runs tests, and reports the results back to you.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - rust
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 131
+  forks: 22
+  openIssues: 1
+  pushedAt: 2026-11-06T17:29:15Z
+  createdAt: 2026-07-05T11:36:06Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - PowerShell
+    - HTML
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v0.7.4
+    publishedAt: 2026-11-06T11:53:42Z
+  defaultBranch: main
+  headSha: 1b8e37733e5682a8c37daf6a4dcdb8257e2d4b64
+  isTemplate: false
+  topics:
+    - agentic-ai
+    - automation
+    - rust
+    - cli
+    - ai-coding-agent
+    - tui
+    - coding-agents
+    - developer-tools
+    - lsp
+    - multi-agent
+    - openai-compatible
+    - self-hosted
+    - telegram-bot
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:12.914Z

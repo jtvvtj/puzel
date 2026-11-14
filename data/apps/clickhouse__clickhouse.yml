@@ -1,0 +1,80 @@
+id: clickhouse__clickhouse
+name: ClickHouse
+owner: ClickHouse
+repo: ClickHouse/ClickHouse
+url: https://github.com/ClickHouse/ClickHouse
+homepage: https://clickhouse.com
+description: ClickHouse® is a real-time analytics database management system
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 50919
+  forks: 9261
+  openIssues: 6113
+  pushedAt: 2026-11-14T01:03:03Z
+  createdAt: 2016-06-02T08:28:18Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - Shell
+    - Assembly
+    - HTML
+    - C
+  latestRelease:
+    tag: v26.10.4.207-stable
+    publishedAt: 2026-11-13T22:19:54Z
+  defaultBranch: master
+  headSha: 99065824096fe2aeab9325c9521437fb1c60c12e
+  isTemplate: false
+  topics:
+    - dbms
+    - olap
+    - analytics
+    - sql
+    - big-data
+    - mpp
+    - clickhouse
+    - hacktoberfest
+    - cpp
+    - rust
+    - ai
+    - cloud-native
+    - database
+    - distributed
+    - embedded
+    - lakehouse
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 8.1
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:37.865Z

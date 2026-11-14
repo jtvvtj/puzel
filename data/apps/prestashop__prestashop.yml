@@ -1,0 +1,73 @@
+id: prestashop__prestashop
+name: PrestaShop
+owner: PrestaShop
+repo: PrestaShop/PrestaShop
+url: https://github.com/PrestaShop/PrestaShop
+homepage: https://www.prestashop-project.org/
+description: PrestaShop is the universal open-source software platform to build your e-commerce solution.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - blog-cms
+stack:
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 9256
+  forks: 5059
+  openIssues: 1474
+  pushedAt: 2026-11-13T08:20:29Z
+  createdAt: 2012-11-19T16:41:31Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - Gherkin
+    - Twig
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: 9.2.1
+    publishedAt: 2026-11-09T12:00:11Z
+  defaultBranch: develop
+  headSha: debbb203238eedc8cee7125f9fd6e931359ddd82
+  isTemplate: false
+  topics:
+    - prestashop
+    - ecommerce
+    - ecommerce-platform
+    - cms
+    - php
+    - php-framework
+    - ecommerce-framework
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 6.3
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:01.537Z

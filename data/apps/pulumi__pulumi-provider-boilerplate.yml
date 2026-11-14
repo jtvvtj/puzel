@@ -1,0 +1,59 @@
+id: pulumi__pulumi-provider-boilerplate
+name: pulumi-provider-boilerplate
+owner: pulumi
+repo: pulumi/pulumi-provider-boilerplate
+url: https://github.com/pulumi/pulumi-provider-boilerplate
+homepage: null
+description: Boilerplate showing how to create a native Pulumi provider
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - go
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 85
+  forks: 22
+  openIssues: 7
+  pushedAt: 2026-11-13T12:28:30Z
+  createdAt: 2020-03-10T06:13:59Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Go
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: v0.0.175
+    publishedAt: 2026-02-12T09:56:46Z
+  defaultBranch: main
+  headSha: 0b741c9477d322a40172a9b72cd573554cf0ed68
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 1.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:40.675Z

@@ -1,0 +1,76 @@
+id: daptin__daptin
+name: daptin
+owner: daptin
+repo: daptin/daptin
+url: https://github.com/daptin/daptin
+homepage: https://daptin.github.io/
+description: Self-hosted application server for schema-driven APIs, identity, files, automation, integrations, realtime, metering, and protocols.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - auth
+stack:
+  - go
+  - graphql
+  - docker
+license: LGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1899
+  forks: 123
+  openIssues: 16
+  pushedAt: 2026-11-13T09:27:29Z
+  createdAt: 2017-05-30T12:16:00Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - JavaScript
+    - Makefile
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v0.13.50
+    publishedAt: 2026-11-13T09:44:01Z
+  defaultBranch: master
+  headSha: da248f0bab1efe46cb51de951889bc8c4e919943
+  isTemplate: false
+  topics:
+    - headless-cms
+    - graphql
+    - json-api
+    - application-server
+    - backend-as-a-service
+    - daptin
+    - golang
+    - oauth2
+    - realtime
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 13.2
+  recency: 20
+  scorecard: 7.4
+  ci: 2
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:28.809Z

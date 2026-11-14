@@ -1,0 +1,74 @@
+id: dutchcoders__transfer.sh
+name: transfer.sh
+owner: dutchcoders
+repo: dutchcoders/transfer.sh
+url: https://github.com/dutchcoders/transfer.sh
+homepage: https://github.com/dutchcoders/transfer.sh
+description: Easy and fast file sharing from the command-line.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - ai
+  - files
+stack:
+  - go
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 15911
+  forks: 1580
+  openIssues: 48
+  pushedAt: 2026-11-12T19:07:25Z
+  createdAt: 2014-10-09T07:01:40Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Nix
+    - Shell
+    - Go Template
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v1.6.1
+    publishedAt: 2023-12-04T05:58:41Z
+  defaultBranch: main
+  headSha: 74bfa74777c93c2f8e3063dd4f9abf3e7edcec9b
+  isTemplate: false
+  topics:
+    - golang
+    - transfer
+    - docker
+    - share
+    - transfersh
+    - hacktoberfest
+    - hacktoberfest2021
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 20.9
+  recency: 20
+  scorecard: 7.5
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:44.618Z

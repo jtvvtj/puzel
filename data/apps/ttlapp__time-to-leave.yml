@@ -1,0 +1,75 @@
+id: ttlapp__time-to-leave
+name: time-to-leave
+owner: TTLApp
+repo: TTLApp/time-to-leave
+url: https://github.com/TTLApp/time-to-leave
+homepage: http://timetoleave.app
+description: Log work hours and get notified when it's time to leave the office and start to live.
+kind: app
+platforms:
+  - desktop
+categories:
+  - productivity
+  - analytics
+stack:
+  - electron
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 490
+  forks: 273
+  openIssues: 25
+  pushedAt: 2026-11-01T10:53:58Z
+  createdAt: 2019-09-13T22:57:09Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: 4.0.0
+    publishedAt: 2025-08-01T10:52:38Z
+  defaultBranch: main
+  headSha: 652663ddb494434e8cc7fc06796f9d41c57b4b6b
+  isTemplate: false
+  topics:
+    - electron
+    - electron-app
+    - js
+    - calendar
+    - time-tracker
+    - working-hours
+    - productivity
+    - eletronic-timecard
+    - timecard
+    - office
+    - hours
+    - notification
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:19.845Z

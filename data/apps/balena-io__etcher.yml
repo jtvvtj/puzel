@@ -1,0 +1,68 @@
+id: balena-io__etcher
+name: etcher
+owner: balena-io
+repo: balena-io/etcher
+url: https://github.com/balena-io/etcher
+homepage: https://etcher.io/
+description: Flash OS images to SD cards & USB drives, safely and easily.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - electron
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-electron
+metrics:
+  stars: 34700
+  forks: 2441
+  openIssues: 658
+  pushedAt: 2026-10-23T13:34:00Z
+  createdAt: 2015-10-27T16:53:23Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v2.1.9
+    publishedAt: 2026-10-22T19:24:32Z
+  defaultBranch: master
+  headSha: dbd6aaed37c4e844f7aed978db01d9f38680eff8
+  isTemplate: false
+  topics:
+    - etcher
+    - sd-cards
+    - cross-platform
+    - usb-drives
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 23.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:27.410Z

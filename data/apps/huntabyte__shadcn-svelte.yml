@@ -1,0 +1,74 @@
+id: huntabyte__shadcn-svelte
+name: shadcn-svelte
+owner: huntabyte
+repo: huntabyte/shadcn-svelte
+url: https://github.com/huntabyte/shadcn-svelte
+homepage: https://shadcn-svelte.com
+description: shadcn/ui, but for Svelte. ✨
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 9258
+  forks: 577
+  openIssues: 47
+  pushedAt: 2026-11-12T13:16:48Z
+  createdAt: 2023-05-16T03:26:53Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: "@shadcn-svelte/registry@0.1.2"
+    publishedAt: 2026-11-12T12:52:44Z
+  defaultBranch: main
+  headSha: 28f5a3bef5ea7934044a7fb60a3e6f201b3b090a
+  isTemplate: false
+  topics:
+    - bits-ui
+    - shadcn-svelte
+    - shadcn-ui
+    - svelte
+    - svelte-5
+    - svelte-components
+    - svelte-kit
+    - sveltejs
+    - sveltekit
+    - tailwindcss
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:17.226Z

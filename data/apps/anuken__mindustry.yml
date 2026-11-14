@@ -1,0 +1,76 @@
+id: anuken__mindustry
+name: Mindustry
+owner: Anuken
+repo: Anuken/Mindustry
+url: https://github.com/Anuken/Mindustry
+homepage: https://mindustrygame.github.io
+description: The automation tower defense RTS
+kind: app
+platforms:
+  - web
+  - android
+  - desktop
+  - server
+categories:
+  - games
+stack:
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - open-source-ios-apps
+metrics:
+  stars: 29820
+  forks: 3879
+  openIssues: 34
+  pushedAt: 2026-11-04T20:39:10Z
+  createdAt: 2017-04-30T01:24:29Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - GLSL
+    - JavaScript
+    - Shell
+    - Ruby
+    - Batchfile
+  latestRelease:
+    tag: v160.7
+    publishedAt: 2026-10-08T00:20:39Z
+  defaultBranch: master
+  headSha: 1a22b880576d2f8f97550280f76bfdd0d0069543
+  isTemplate: false
+  topics:
+    - game
+    - java
+    - multiplatform
+    - tower-defense
+    - sandbox-game
+    - rts
+    - mindustry
+    - desktop
+    - mobile-game
+    - android
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 23.1
+  recency: 20
+  scorecard: 5.6
+  ci: 10
+  license: 8
+  forks: 4.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:08.810Z

@@ -1,0 +1,70 @@
+id: jellyfin__jellyfin-ios
+name: jellyfin-ios
+owner: jellyfin
+repo: jellyfin/jellyfin-ios
+url: https://github.com/jellyfin/jellyfin-ios
+homepage: https://jellyfin.org
+description: Jellyfin for iOS
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - typescript
+license: MPL-2.0
+sources:
+  - top
+metrics:
+  stars: 623
+  forks: 153
+  openIssues: 59
+  pushedAt: 2026-11-13T02:09:21Z
+  createdAt: 2019-08-19T06:46:13Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Objective-C++
+    - Ruby
+    - Shell
+    - Objective-C
+  latestRelease:
+    tag: v1.8.0.5
+    publishedAt: 2026-08-14T22:00:31Z
+  defaultBranch: master
+  headSha: 50027663b14f8a3a555e75242086ea65f01bd8fc
+  isTemplate: false
+  topics:
+    - media-playback
+    - jellyfin
+    - expo
+    - react-native
+    - ios
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 9.1
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:17.282Z

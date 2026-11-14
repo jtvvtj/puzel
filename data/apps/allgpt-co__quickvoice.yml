@@ -1,0 +1,88 @@
+id: allgpt-co__quickvoice
+name: QuickVoice
+owner: allgpt-co
+repo: allgpt-co/QuickVoice
+url: https://github.com/allgpt-co/QuickVoice
+homepage: https://quickvoice.co
+description: Open-source, self-hostable platform for building and operating AI phone agents.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - express
+  - fastapi
+  - postgres
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 496
+  forks: 547
+  openIssues: 55
+  pushedAt: 2026-11-02T09:13:55Z
+  createdAt: 2026-03-23T15:20:22Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: b4197d79af5d3fc94efb3ef2b251bcab8de8d34c
+  isTemplate: false
+  topics:
+    - ai-voice-agents
+    - call-automation
+    - express
+    - livekit
+    - nextjs
+    - voice-ai
+    - open-source
+    - phone-agents
+    - postgres
+    - telnyx
+    - twilio
+    - agpl
+    - conversational-ai
+    - docker
+    - fastapi
+    - mcp
+    - python
+    - retell-alternative
+    - self-hosted
+    - voice-agents
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:46.439Z

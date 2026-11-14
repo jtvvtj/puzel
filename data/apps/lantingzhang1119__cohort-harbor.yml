@@ -1,0 +1,71 @@
+id: lantingzhang1119__cohort-harbor
+name: cohort-harbor
+owner: lantingzhang1119
+repo: lantingzhang1119/cohort-harbor
+url: https://github.com/lantingzhang1119/cohort-harbor
+homepage: null
+description: Self-hosted employee onboarding, policy learning, and assessment platform.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - education
+stack:
+  - nextjs
+  - react
+  - prisma
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 194
+  forks: 1
+  openIssues: 0
+  pushedAt: 2026-11-04T07:33:29Z
+  createdAt: 2026-08-11T14:35:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - PowerShell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 08d00b9348ed0deaa4bf168d8e28aada537f2c17
+  isTemplate: false
+  topics:
+    - employee-training
+    - learning-management-system
+    - nextjs
+    - onboarding
+    - prisma
+    - self-hosted
+    - sqlite
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:34.131Z

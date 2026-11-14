@@ -1,0 +1,78 @@
+id: msgbyte__tianji
+name: tianji
+owner: msgbyte
+repo: msgbyte/tianji
+url: https://github.com/msgbyte/tianji
+homepage: https://tianji.dev
+description: "Tianji: Insight into everything, Website Analytics + Uptime Monitor + Server Status. not only another GA alternatives"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 3119
+  forks: 199
+  openIssues: 135
+  pushedAt: 2026-11-13T19:03:23Z
+  createdAt: 2023-08-31T06:06:41Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Go
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v1.34.3
+    publishedAt: 2026-11-13T19:04:40Z
+  defaultBranch: master
+  headSha: d11d87b12555194061590b21e8f404e544f573d8
+  isTemplate: false
+  topics:
+    - analytics
+    - docker
+    - google-analytics
+    - monitor
+    - self-hosted
+    - selfhosted
+    - server-status
+    - statistics
+    - umami
+    - uptime
+    - uptime-monitor
+    - uptimekuma
+    - web-analytics
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 15
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:12.516Z

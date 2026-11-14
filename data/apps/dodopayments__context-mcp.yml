@@ -1,0 +1,72 @@
+id: dodopayments__context-mcp
+name: context-mcp
+owner: dodopayments
+repo: dodopayments/context-mcp
+url: https://github.com/dodopayments/context-mcp
+homepage: https://contextmcp.ai
+description: Self-hosted MCP server for your documentation
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - ai
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 89
+  forks: 23
+  openIssues: 2
+  pushedAt: 2026-11-13T15:01:51Z
+  createdAt: 2025-12-03T10:30:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v0.6.0
+    publishedAt: 2026-09-01T19:40:02Z
+  defaultBranch: main
+  headSha: d037f00e749e7d89d86ace97999d9ab7e3a9fc03
+  isTemplate: false
+  topics:
+    - context
+    - context-api
+    - context7
+    - documentation
+    - mcp
+    - mcp-server
+    - openai
+    - pinecone
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:46.877Z

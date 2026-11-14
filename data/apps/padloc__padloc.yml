@@ -1,0 +1,76 @@
+id: padloc__padloc
+name: padloc
+owner: padloc
+repo: padloc/padloc
+url: https://github.com/padloc/padloc
+homepage: https://padloc.app
+description: A modern, open source password manager for individuals and teams.
+kind: app
+platforms:
+  - desktop
+categories:
+  - finance
+  - auth
+stack:
+  - tauri
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 2941
+  forks: 271
+  openIssues: 88
+  pushedAt: 2026-11-10T10:27:03Z
+  createdAt: 2013-11-10T21:06:35Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - HTML
+    - Swift
+    - Kotlin
+    - Rust
+  latestRelease:
+    tag: v4.3.0
+    publishedAt: 2023-03-06T16:05:49Z
+  defaultBranch: main
+  headSha: 3288ce48034ded2a31be03805b607e8f708416df
+  isTemplate: false
+  topics:
+    - javascript
+    - lit-element
+    - lit-html
+    - password-generator
+    - password-manager
+    - progressive-web-app
+    - pwa
+    - tauri
+    - typescript
+    - cryptography
+    - end-to-end-encryption
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.7
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 7.1
+  ci: 2
+  license: 8
+  forks: 2.9
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:45.743Z

@@ -1,0 +1,74 @@
+id: nuphos__nuphos
+name: nuphos
+owner: nuphos
+repo: nuphos/nuphos
+url: https://github.com/nuphos/nuphos
+homepage: https://nuphos.ai
+description: Open-source Grok Bot alternative for teams. Always-on bots that run on your Claude Code or Codex subscription, in chats your whole team can join.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - ai
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 551
+  forks: 60
+  openIssues: 73
+  pushedAt: 2026-11-13T21:19:28Z
+  createdAt: 2026-10-01T18:31:39Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Kotlin
+    - Swift
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.118.0
+    publishedAt: 2026-11-13T14:26:04Z
+  defaultBranch: main
+  headSha: 31065c167fed6080bb673b0f162f6b93a7a940b4
+  isTemplate: false
+  topics:
+    - agent-workspace
+    - ai-agents
+    - claude-code
+    - codex
+    - grok-bot-alternative
+    - multiplayer
+    - personal-agent
+    - self-hosted
+    - grok-bot
+    - open-source
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:41.194Z

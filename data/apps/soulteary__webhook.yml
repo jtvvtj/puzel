@@ -1,0 +1,73 @@
+id: soulteary__webhook
+name: webhook
+owner: soulteary
+repo: soulteary/webhook
+url: https://github.com/soulteary/webhook
+homepage: https://zhuanlan.zhihu.com/p/690947190
+description: Hardened and observable webhook-to-command runner for self-hosted, edge, and private networks. Compatible with adnanh/webhook configs. / 稳定靠谱的网络钩子，快速连接各种系统。
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 144
+  forks: 15
+  openIssues: 0
+  pushedAt: 2026-11-13T15:38:11Z
+  createdAt: 2024-04-04T12:41:01Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Go Template
+    - JavaScript
+    - Shell
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: 7.4.0
+    publishedAt: 2026-11-13T09:54:19Z
+  defaultBranch: main
+  headSha: 120110f76d575000ea471f22cc01de3ed7fc7899
+  isTemplate: false
+  topics:
+    - docker-webhook
+    - docker-webhook-listener
+    - webhook
+    - webhook-api
+    - webhook-server
+    - webhooks
+    - time-saver
+    - devops-automation
+    - edge-computing
+    - self-hosted
+    - webhook-to-command
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 3.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:51.368Z

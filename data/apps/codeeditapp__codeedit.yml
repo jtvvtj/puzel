@@ -1,0 +1,75 @@
+id: codeeditapp__codeedit
+name: CodeEdit
+owner: CodeEditApp
+repo: CodeEditApp/CodeEdit
+url: https://github.com/CodeEditApp/CodeEdit
+homepage: https://codeedit.app
+description: 📝 CodeEdit App for macOS – Elevate your code editing experience. Open source, free forever.
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - swiftui
+license: MIT
+sources:
+  - top
+metrics:
+  stars: 23119
+  forks: 1197
+  openIssues: 191
+  pushedAt: 2026-10-17T18:45:36Z
+  createdAt: 2022-03-10T21:28:14Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Shell
+    - PHP
+    - Ruby
+    - C
+  latestRelease:
+    tag: v0.3.6
+    publishedAt: 2025-08-26T20:35:39Z
+  defaultBranch: main
+  headSha: fa2aebd86373211c78626074b53ab75010767575
+  isTemplate: false
+  topics:
+    - macos
+    - apple
+    - code-edit
+    - swift
+    - swiftui
+    - ios
+    - open-source
+    - ide
+    - code-editor
+    - app
+    - appkit
+    - code
+    - editor
+    - mac
+    - xcode
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 22.2
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:14.948Z

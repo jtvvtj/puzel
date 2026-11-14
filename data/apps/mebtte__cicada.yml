@@ -1,0 +1,73 @@
+id: mebtte__cicada
+name: cicada
+owner: mebtte
+repo: mebtte/cicada
+url: https://github.com/mebtte/cicada
+homepage: null
+description: 🎵 💻 📱 A multi-user music service for self-hosting.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1112
+  forks: 79
+  openIssues: 0
+  pushedAt: 2026-11-06T02:27:35Z
+  createdAt: 2021-06-13T07:05:09Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - Swift
+    - JavaScript
+    - Makefile
+    - HTML
+  latestRelease:
+    tag: 3.11.0
+    publishedAt: 2026-11-05T11:46:24Z
+  defaultBranch: v3
+  headSha: 57ce5c78bab89c044aefc374ef12e037085b106d
+  isTemplate: false
+  topics:
+    - music
+    - music-player
+    - music-service
+    - self-hosted
+    - docker
+    - pwa
+    - ffmpeg
+    - instrumental
+    - song
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:54.537Z

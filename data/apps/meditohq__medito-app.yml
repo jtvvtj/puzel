@@ -1,0 +1,73 @@
+id: meditohq__medito-app
+name: medito-app
+owner: meditohq
+repo: meditohq/medito-app
+url: https://github.com/meditohq/medito-app
+homepage: null
+description: The Medito app is a 100% free meditation app built with flutter. The app is available on Android and iOS.
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - flutter
+  - kotlin-android
+  - firebase
+license: AGPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 1335
+  forks: 173
+  openIssues: 5
+  pushedAt: 2026-11-12T13:49:00Z
+  createdAt: 2021-02-28T11:59:32Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - JavaScript
+    - CSS
+    - Kotlin
+    - C
+    - C++
+  latestRelease:
+    tag: v2.0.48
+    publishedAt: 2022-06-21T14:47:03Z
+  defaultBranch: develop
+  headSha: e3ebef1141c8d977ba422bb35b2aa4836e575c1f
+  isTemplate: false
+  topics:
+    - meditation
+    - meditation-app
+    - mindfulness
+    - flutter
+    - ios
+    - android
+    - wellbeing
+    - meditation-practice
+    - medito-foundation
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 11.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:40.956Z

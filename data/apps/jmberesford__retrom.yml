@@ -1,0 +1,66 @@
+id: jmberesford__retrom
+name: retrom
+owner: JMBeresford
+repo: JMBeresford/retrom
+url: https://github.com/JMBeresford/retrom
+homepage: null
+description: A centralized game library/collection management service with a focus on emulation
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - games
+stack:
+  - tauri
+  - rust
+  - typescript
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2108
+  forks: 45
+  openIssues: 65
+  pushedAt: 2026-11-01T23:25:42Z
+  createdAt: 2024-04-19T00:05:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - MDX
+    - Nix
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.8.4
+    publishedAt: 2026-06-14T20:33:50Z
+  defaultBranch: main
+  headSha: 1b13adfb89df66281aae21021978a660caa69757
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:35.257Z

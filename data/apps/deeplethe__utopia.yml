@@ -1,0 +1,80 @@
+id: deeplethe__utopia
+name: utopia
+owner: deeplethe
+repo: deeplethe/utopia
+url: https://github.com/deeplethe/utopia
+homepage: null
+description: World's first open-source enterprise world model.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - ai
+stack:
+  - rust
+  - postgres
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 8710
+  forks: 1189
+  openIssues: 42
+  pushedAt: 2026-11-14T00:18:50Z
+  createdAt: 2026-08-07T19:33:17Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - CSS
+    - PLpgSQL
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: 4fec6cb5108895288405e1ffdabae63b76579f3a
+  isTemplate: false
+  topics:
+    - agent-memory
+    - knowledge-base
+    - knowledge-graph
+    - llm
+    - pgvector
+    - postgresql
+    - rag
+    - rust
+    - self-hosted
+    - semantic-search
+    - ontology
+    - world-model
+    - bitemporal
+    - graphrag
+    - temporal-knowledge-graph
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 18.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:49.037Z

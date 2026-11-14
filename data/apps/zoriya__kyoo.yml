@@ -1,0 +1,81 @@
+id: zoriya__kyoo
+name: Kyoo
+owner: zoriya
+repo: zoriya/Kyoo
+url: https://github.com/zoriya/Kyoo
+homepage: https://kyoo.zoriya.dev
+description: A portable and vast media library solution.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories:
+  - media
+stack:
+  - nextjs
+  - react-native
+  - typescript
+  - docker
+  - react
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2566
+  forks: 84
+  openIssues: 42
+  pushedAt: 2026-11-12T22:32:45Z
+  createdAt: 2019-08-04T00:12:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - Python
+    - Hurl
+    - PLpgSQL
+    - Shell
+  latestRelease:
+    tag: v5.3.0
+    publishedAt: 2026-11-01T16:10:16Z
+  defaultBranch: master
+  headSha: ad1f8857f73ac9ba359da5c05b6047d4b6aa4ae8
+  isTemplate: false
+  topics:
+    - mediabrowser
+    - ffmpeg
+    - next
+    - python
+    - react-native
+    - docker
+    - self-hosted
+    - golang
+    - jellyfin
+    - netflix
+    - plex
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:25.464Z

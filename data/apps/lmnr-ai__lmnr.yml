@@ -1,0 +1,86 @@
+id: lmnr-ai__lmnr
+name: lmnr
+owner: lmnr-ai
+repo: lmnr-ai/lmnr
+url: https://github.com/lmnr-ai/lmnr
+homepage: https://laminar.sh
+description: Laminar - open-source observability platform purpose-built for AI agents. YC S24.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - devtools
+  - ai
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 3488
+  forks: 263
+  openIssues: 70
+  pushedAt: 2026-11-13T20:45:41Z
+  createdAt: 2024-08-29T03:45:28Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - PLpgSQL
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v0.3.4
+    publishedAt: 2026-11-10T08:54:38Z
+  defaultBranch: main
+  headSha: dc5f238c06f9f35caf07a2b4b17d5ce05fdef8bc
+  isTemplate: false
+  topics:
+    - aiops
+    - developer-tools
+    - observability
+    - agents
+    - ai
+    - rust-lang
+    - analytics
+    - llm-evaluation
+    - llm-observability
+    - monitoring
+    - open-source
+    - self-hosted
+    - ai-observability
+    - llmops
+    - evals
+    - evaluation
+    - typescript
+    - ts
+    - rust
+    - agent-observability
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 15.4
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:08.151Z

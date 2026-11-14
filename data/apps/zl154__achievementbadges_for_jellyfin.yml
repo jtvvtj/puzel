@@ -1,0 +1,72 @@
+id: zl154__achievementbadges_for_jellyfin
+name: AchievementBadges_for_Jellyfin
+owner: ZL154
+repo: ZL154/AchievementBadges_for_Jellyfin
+url: https://github.com/ZL154/AchievementBadges_for_Jellyfin
+homepage: null
+description: A Jellyfin plugin that adds achievement-style badges to user profiles based on viewing activity. Users unlock badges for milestones such as first watch, binge sessions and late-night viewing. Designed to gamify the Jellyfin experience and encourage engagement across libraries.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - dotnet
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 85
+  forks: 8
+  openIssues: 4
+  pushedAt: 2026-11-06T04:08:48Z
+  createdAt: 2026-03-11T19:08:08Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - C#
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v2.4.2
+    publishedAt: 2026-10-09T17:19:01Z
+  defaultBranch: main
+  headSha: 8939cd412d28a8d3ba0b54fc338c21847e83e6bd
+  isTemplate: false
+  topics:
+    - achievements
+    - csharp
+    - dotnet
+    - gamification
+    - jellyfin
+    - jellyfin-plugin
+    - jellyfin-web
+    - media-server
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.8
+  scorecardDate: 2026-11-10T13:38:08Z
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 1.9
+  recency: 20
+  scorecard: 13.2
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:58.720Z

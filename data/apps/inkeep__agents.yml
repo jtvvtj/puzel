@@ -1,0 +1,85 @@
+id: inkeep__agents
+name: agents
+owner: inkeep
+repo: inkeep/agents
+url: https://github.com/inkeep/agents
+homepage: https://docs.inkeep.com
+description: Create AI Agents in a No-Code Visual Builder or TypeScript SDK with full 2-way sync. For shipping AI assistants and multi-agent AI workflows.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1499
+  forks: 181
+  openIssues: 11
+  pushedAt: 2026-11-13T18:43:56Z
+  createdAt: 2025-09-05T12:23:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - Shell
+    - CSS
+    - PLpgSQL
+  latestRelease:
+    tag: v0.68.4
+    publishedAt: 2026-04-15T15:40:50Z
+  defaultBranch: main
+  headSha: b0ae6a0c2f2dcc9497eef2fa7e857cf87cbf5a62
+  isTemplate: false
+  topics:
+    - agent
+    - agent-builder
+    - agent-framework
+    - ai-agents
+    - mulit-agent
+    - no-code
+    - workflows
+    - agents-sdk
+    - ai
+    - ai-agent
+    - aiagentframework
+    - developer-sdk
+    - inkeep
+    - llms
+    - low-code
+    - mcp
+    - mcp-server
+    - self-hosted
+    - typescript
+    - workflow
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:42.149Z

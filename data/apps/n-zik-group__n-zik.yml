@@ -1,0 +1,81 @@
+id: n-zik-group__n-zik
+name: N-Zik
+owner: N-Zik-Group
+repo: N-Zik-Group/N-Zik
+url: https://github.com/N-Zik-Group/N-Zik
+homepage: https://n-zik.vercel.app
+description: A multilingual YouTube Music frontend for Android, focused on performance, UI/UX refinements, feature expansion, and long-term support.
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - media
+stack:
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 287
+  forks: 8
+  openIssues: 26
+  pushedAt: 2026-11-14T00:31:59Z
+  createdAt: 2025-05-17T15:48:29Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - HTML
+    - Python
+    - C
+    - CMake
+  latestRelease:
+    tag: v8.6.0
+    publishedAt: 2026-11-03T20:44:51Z
+  defaultBranch: main
+  headSha: 0b4634debc698b17448767a1b05e233b23c6e5ee
+  isTemplate: false
+  topics:
+    - android
+    - multilingual
+    - music-player
+    - youtube-music
+    - compose
+    - kotlin
+    - kotlin-multiplatform
+    - local-server
+    - open-source
+    - self-hosted
+    - android-app
+    - android-application
+    - youtube
+    - youtube-api
+    - youtube-dl
+    - youtube-downloader
+    - youtube-player
+    - youtube-video
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 6.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:37.726Z

@@ -1,0 +1,87 @@
+id: ling-stack-org__ling-stack
+name: ling-stack
+owner: ling-stack-org
+repo: ling-stack-org/ling-stack
+url: https://github.com/ling-stack-org/ling-stack
+homepage: null
+description: Local-first AI teammate workspace. Bring your own models and keep project conversations, tool approvals, and results together.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 980
+  forks: 112
+  openIssues: 1
+  pushedAt: 2026-11-13T23:29:03Z
+  createdAt: 2026-05-20T04:49:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - C++
+    - Rust
+    - PowerShell
+  latestRelease:
+    tag: v0.1.3
+    publishedAt: 2026-10-30T15:44:06Z
+  defaultBranch: main
+  headSha: bdd9e56c3612ce762400e7be7f9376e9e087c38f
+  isTemplate: false
+  topics:
+    - ai-agents
+    - ai-teammates
+    - ai-workspace
+    - anthropic
+    - electron
+    - llm
+    - local-first
+    - mcp
+    - multi-agent
+    - openai
+    - typescript
+    - agent
+    - agent-orchestration
+    - agent-skills
+    - agentic-ai
+    - ai
+    - developer-tools
+    - multi-model
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.8
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:02.706Z

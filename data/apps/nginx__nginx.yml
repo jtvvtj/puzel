@@ -1,0 +1,76 @@
+id: nginx__nginx
+name: nginx
+owner: nginx
+repo: nginx/nginx
+url: https://github.com/nginx/nginx
+homepage: https://nginx.org/
+description: The official NGINX Open Source repository.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: BSD-2-Clause
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 32119
+  forks: 8392
+  openIssues: 160
+  pushedAt: 2026-11-09T13:29:49Z
+  createdAt: 2015-06-23T10:26:27Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Vim Script
+    - XS
+    - Perl
+    - Makefile
+    - IL Assembly
+  latestRelease:
+    tag: release-1.31.8
+    publishedAt: 2026-10-21T15:27:35Z
+  defaultBranch: master
+  headSha: 2a3a19c6fdcdc9bd618b81c4a6d9a80ed67d50da
+  isTemplate: false
+  topics:
+    - content-cache
+    - load-balancer
+    - reverse-proxy
+    - web-server
+    - http
+    - https
+    - quic
+    - tls
+    - tcp-proxy-server
+    - mail-proxy-server
+    - udp-proxy-server
+    - http2
+    - http3
+    - nginx
+    - security
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 7.9
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 23.4
+  recency: 20
+  scorecard: 11.9
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:51.735Z

@@ -1,0 +1,62 @@
+id: gibbonedu__core
+name: core
+owner: GibbonEdu
+repo: GibbonEdu/core
+url: https://github.com/GibbonEdu/core
+homepage: https://gibbonedu.org
+description: Gibbon is a flexible, open source school management platform designed to make life better for teachers, students, parents and leaders.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - education
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 639
+  forks: 433
+  openIssues: 11
+  pushedAt: 2026-11-13T05:05:02Z
+  createdAt: 2013-09-11T22:24:34Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v30.0.02
+    publishedAt: 2026-11-13T03:04:28Z
+  defaultBranch: v31.0.00
+  headSha: f1261cc8bd15920eb31d1dc866a4a25bedfc2460
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 7.2
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:34.456Z

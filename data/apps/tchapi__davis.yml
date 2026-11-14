@@ -1,0 +1,68 @@
+id: tchapi__davis
+name: davis
+owner: tchapi
+repo: tchapi/davis
+url: https://github.com/tchapi/davis
+homepage: https://github.com/users/tchapi/projects/1/views/1
+description: 🗓 A modern, simple, feature-packed, fully translatable admin interface for sabre/dav based on Symfony 7 and Bootstrap
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - productivity
+stack:
+  - symfony
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 761
+  forks: 44
+  openIssues: 6
+  pushedAt: 2026-11-09T20:23:17Z
+  createdAt: 2019-10-29T11:01:11Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Twig
+    - JavaScript
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v5.6.3
+    publishedAt: 2026-10-30T20:38:25Z
+  defaultBranch: main
+  headSha: 67a05f0fdfd9677d3eed59146ca1926f0cb7805e
+  isTemplate: false
+  topics:
+    - caldav
+    - carddav
+    - webdav
+    - bootstrap5
+    - symfony
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:40.521Z

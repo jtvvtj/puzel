@@ -1,0 +1,72 @@
+id: samvera__hyrax
+name: hyrax
+owner: samvera
+repo: samvera/hyrax
+url: https://github.com/samvera/hyrax
+homepage: http://hyrax.samvera.org/
+description: Hyrax is a Ruby on Rails Engine built by the Samvera community. Hyrax provides a foundation for creating many different digital repository applications.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rails
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 201
+  forks: 140
+  openIssues: 510
+  pushedAt: 2026-11-13T05:38:45Z
+  createdAt: 2016-11-29T23:09:59Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - HTML
+    - JavaScript
+    - CSS
+    - SCSS
+    - XSLT
+  latestRelease:
+    tag: hyrax-v5.3.1
+    publishedAt: 2026-10-02T23:51:35Z
+  defaultBranch: main
+  headSha: a2e65dafe97683ada0dbeb3d7c7b73c72bb8c930
+  isTemplate: false
+  topics:
+    - repository
+    - sufia
+    - rails
+    - hydra-community
+    - fcrepo
+    - blacklight
+    - hyrax
+    - samvera
+    - samvera-community
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:18.017Z

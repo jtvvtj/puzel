@@ -1,0 +1,67 @@
+id: area44__astro-shadcn-ui-template
+name: astro-shadcn-ui-template
+owner: area44
+repo: area44/astro-shadcn-ui-template
+url: https://github.com/area44/astro-shadcn-ui-template
+homepage: https://astro-shadcn-ui-template.vercel.app
+description: The template helps you build apps with Astro, Tailwind CSS, and shadcn/ui.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - astro
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 210
+  forks: 34
+  openIssues: 1
+  pushedAt: 2026-11-08T12:54:25Z
+  createdAt: 2023-09-15T14:59:52Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Astro
+  latestRelease:
+    tag: v26.02.24
+    publishedAt: 2026-02-25T15:49:05Z
+  defaultBranch: main
+  headSha: 3020318a9bd28b77d62d983453f316a59d7954c4
+  isTemplate: true
+  topics:
+    - astro
+    - shadcn-ui
+    - ssg
+    - tailwindcss
+    - template
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:47:01.745Z

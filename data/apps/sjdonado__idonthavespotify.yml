@@ -1,0 +1,69 @@
+id: sjdonado__idonthavespotify
+name: idonthavespotify
+owner: sjdonado
+repo: sjdonado/idonthavespotify
+url: https://github.com/sjdonado/idonthavespotify
+homepage: https://idonthavespotify.sjdonado.com
+description: Effortlessly convert music links between streaming services
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1919
+  forks: 57
+  openIssues: 3
+  pushedAt: 2026-10-25T05:22:51Z
+  createdAt: 2023-03-25T11:57:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v1.10.0
+    publishedAt: 2026-10-25T05:22:52Z
+  defaultBranch: main
+  headSha: e65bca26d53712bdf5be4f0cae62fb9c2602fcd0
+  isTemplate: false
+  topics:
+    - tailwindcss
+    - bun
+    - htmx
+    - stimulus
+    - zod
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 13.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:28.809Z

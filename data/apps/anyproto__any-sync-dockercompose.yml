@@ -1,0 +1,63 @@
+id: anyproto__any-sync-dockercompose
+name: any-sync-dockercompose
+owner: anyproto
+repo: anyproto/any-sync-dockercompose
+url: https://github.com/anyproto/any-sync-dockercompose
+homepage: https://doc.anytype.io/
+description: Deploy your own any-sync network with Docker Compose - self-host Anytype backend
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 964
+  forks: 137
+  openIssues: 17
+  pushedAt: 2026-10-23T10:16:22Z
+  createdAt: 2023-03-19T16:43:33Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Python
+    - Makefile
+  latestRelease:
+    tag: v8.0.1
+    publishedAt: 2026-09-25T08:54:17Z
+  defaultBranch: main
+  headSha: 960805aab318d45854f4cbd735fb28059d835573
+  isTemplate: false
+  topics:
+    - anytype
+    - p2p
+    - self-hosted
+    - any-sync
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 10.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:05.097Z

@@ -1,0 +1,87 @@
+id: n8n-io__n8n
+name: n8n
+owner: n8n-io
+repo: n8n-io/n8n
+url: https://github.com/n8n-io/n8n
+homepage: https://n8n.io
+description: Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - ai
+stack:
+  - vue
+  - typescript
+license: NOASSERTION
+sources:
+  - top
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 210414
+  forks: 61495
+  openIssues: 329
+  pushedAt: 2026-11-13T23:26:58Z
+  createdAt: 2019-06-22T09:24:21Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - Python
+    - SCSS
+    - Handlebars
+  latestRelease:
+    tag: n8n@2.47.7
+    publishedAt: 2026-11-13T09:44:36Z
+  defaultBranch: master
+  headSha: 84c1a74b67636b2b834f5bc2d5e99876485b1f76
+  isTemplate: false
+  topics:
+    - automation
+    - ipaas
+    - n8n
+    - workflow
+    - typescript
+    - self-hosted
+    - integrations
+    - workflow-automation
+    - cli
+    - development
+    - low-code
+    - data-flow
+    - integration-framework
+    - apis
+    - low-code-platform
+    - no-code
+    - ai
+    - mcp
+    - mcp-client
+    - mcp-server
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 7.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 10.6
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.663Z

@@ -1,0 +1,75 @@
+id: antoniopaya22__go-rest-template
+name: go-rest-template
+owner: antoniopaya22
+repo: antoniopaya22/go-rest-template
+url: https://github.com/antoniopaya22/go-rest-template
+homepage: null
+description: "Modern Go 1.26 REST API template: chi, OpenAPI 3.1 validation, JWT auth, PostgreSQL/SQLite, slog, Prometheus metrics and CI"
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - analytics
+  - auth
+stack:
+  - go
+  - postgres
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 173
+  forks: 36
+  openIssues: 0
+  pushedAt: 2026-11-04T05:14:11Z
+  createdAt: 2020-07-31T10:34:22Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Makefile
+    - PowerShell
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 2.0.1
+    publishedAt: 2026-10-13T11:51:52Z
+  defaultBranch: master
+  headSha: 61a63bbf875c273ba8c35c588bafe5f1b7e985e8
+  isTemplate: true
+  topics:
+    - api-template
+    - backend
+    - boilerplate
+    - go
+    - golang
+    - rest-api
+    - chi
+    - clean-architecture
+    - jwt
+    - openapi
+    - postgresql
+    - prometheus
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 4.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:01.141Z

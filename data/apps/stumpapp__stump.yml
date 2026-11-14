@@ -1,0 +1,78 @@
+id: stumpapp__stump
+name: stump
+owner: stumpapp
+repo: stumpapp/stump
+url: https://github.com/stumpapp/stump
+homepage: https://stumpapp.dev
+description: A free and open source comics, manga and digital book server with OPDS support
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - media
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2783
+  forks: 179
+  openIssues: 117
+  pushedAt: 2026-11-14T00:08:58Z
+  createdAt: 2021-12-30T19:15:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Kotlin
+    - Swift
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v0.1.12
+    publishedAt: 2026-11-01T15:46:51Z
+  defaultBranch: main
+  headSha: 0769a29393e0b5c87d5c0d6a580fca2063ef3e7a
+  isTemplate: false
+  topics:
+    - rust
+    - opds
+    - comics
+    - media-server
+    - react
+    - tauri
+    - books
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.713Z

@@ -1,0 +1,89 @@
+id: aayush412__real-estate-website
+name: Real-Estate-Website
+owner: AAYUSH412
+repo: AAYUSH412/Real-Estate-Website
+url: https://github.com/AAYUSH412/Real-Estate-Website
+homepage: https://buildestate.vercel.app
+description: Open-source AI real estate website and admin panel built with the MERN stack and TypeScript (React, Node.js, Express, MongoDB). Runs locally in one command. Great for learning and final year projects.
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - ai
+  - education
+stack:
+  - react
+  - express
+  - mongodb
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 142
+  forks: 78
+  openIssues: 3
+  pushedAt: 2026-11-05T05:35:36Z
+  createdAt: 2025-01-07T05:56:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-11-05T05:35:37Z
+  defaultBranch: main
+  headSha: 1cf7a4f4efc874c0fef1e25c702ce4ae8d52e2db
+  isTemplate: false
+  topics:
+    - mern
+    - real-estate
+    - real-estate-platform
+    - real-estate-website
+    - admin-dashboard
+    - ai
+    - express
+    - final-year-project
+    - full-stack
+    - mern-stack
+    - mongodb
+    - nodejs
+    - nvidia
+    - property-listing
+    - react
+    - shadcn-ui
+    - student-project
+    - tailwindcss
+    - typescript
+    - vite
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 3.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:50.108Z

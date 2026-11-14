@@ -1,0 +1,64 @@
+id: bartoszjarocki__cv
+name: cv
+owner: BartoszJarocki
+repo: BartoszJarocki/cv
+url: https://github.com/BartoszJarocki/cv
+homepage: https://cv.jarocki.me
+description: Print-friendly, minimalist CV page
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 9677
+  forks: 1062
+  openIssues: 4
+  pushedAt: 2026-10-28T19:36:42Z
+  createdAt: 2023-12-23T22:15:18Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 8faa527766b0504f4a016bc283dbd960b0707314
+  isTemplate: true
+  topics:
+    - nextjs
+    - react
+    - shadcn-ui
+    - tailwindcss
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 19.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:04.484Z

@@ -1,0 +1,85 @@
+id: nelthaarion__breeze
+name: breeze
+owner: nelthaarion
+repo: nelthaarion/breeze
+url: https://github.com/nelthaarion/breeze
+homepage: https://nelthaarion.github.io/breeze
+description: Breeze — High-Performance Golang Web Framework
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+  - media
+  - auth
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 200
+  forks: 15
+  openIssues: 0
+  pushedAt: 2026-11-10T23:04:38Z
+  createdAt: 2025-10-29T13:30:28Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - CSS
+    - HTML
+    - Python
+    - PowerShell
+  latestRelease:
+    tag: v2.3.1
+    publishedAt: 2026-11-09T07:42:47Z
+  defaultBranch: main
+  headSha: 1302c9bc2507eb480b6143f6a258fff7417892f1
+  isTemplate: false
+  topics:
+    - api
+    - framework
+    - go
+    - golang
+    - performance
+    - template
+    - web
+    - dashboard
+    - go-framework
+    - golang-web
+    - openapi3
+    - opensource
+    - opensource-projects
+    - web-framework
+    - cli-tool
+    - frameworks
+    - grpc
+    - oauth2
+    - openapi
+    - streaming
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:46:52.607Z

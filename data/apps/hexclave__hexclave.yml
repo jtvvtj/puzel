@@ -1,0 +1,89 @@
+id: hexclave__hexclave
+name: hexclave
+owner: hexclave
+repo: hexclave/hexclave
+url: https://github.com/hexclave/hexclave
+homepage: https://hexclave.com
+description: The user infrastructure platform. You choose the frontend, backend, and database. Hexclave handles everything else.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - analytics
+  - finance
+  - auth
+  - email
+stack:
+  - nextjs
+  - supabase
+  - typescript
+  - react
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 6892
+  forks: 526
+  openIssues: 11
+  pushedAt: 2026-11-13T18:29:53Z
+  createdAt: 2024-02-28T13:01:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - Python
+    - Swift
+    - PLpgSQL
+  latestRelease:
+    tag: dashboard-v1.0.137
+    publishedAt: 2026-11-12T03:55:37Z
+  defaultBranch: dev
+  headSha: e746352b19783998c3e975c860274378e82ee55e
+  isTemplate: false
+  topics:
+    - authentication
+    - nextjs
+    - oauth
+    - auth0
+    - clerk
+    - analytics
+    - api-keys
+    - authorization
+    - billing
+    - emails
+    - multi-tenancy
+    - passkeys
+    - payments
+    - posthog
+    - rbac
+    - self-hosted
+    - subscriptions
+    - supabase
+    - teams
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 17.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:56.973Z

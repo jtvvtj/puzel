@@ -1,0 +1,84 @@
+id: vavallee__bindery
+name: bindery
+owner: vavallee
+repo: vavallee/bindery
+url: https://github.com/vavallee/bindery
+homepage: null
+description: Automated book download manager for Usenet. Monitor authors, search indexers, download via SABnzbd, and organize your library. The modern replacement for Readarr.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - react
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 573
+  forks: 80
+  openIssues: 18
+  pushedAt: 2026-11-14T00:37:16Z
+  createdAt: 2026-04-11T21:40:44Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v1.50.0
+    publishedAt: 2026-11-10T20:29:00Z
+  defaultBranch: main
+  headSha: 15c85b7d208129cc1e4bd7d4609c9809b5ab76e1
+  isTemplate: false
+  topics:
+    - audiobooks
+    - book-manager
+    - calibre
+    - docker
+    - ebooks
+    - go
+    - helm
+    - homelab
+    - opds
+    - react
+    - sabnzbd
+    - self-hosted
+    - sqlite
+    - usenet
+    - readarr-alternative
+    - i18n
+    - multilingual
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.5
+  scorecardDate: 2026-11-14T01:09:29Z
+  scorecardVulns: 9
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 8.8
+  recency: 20
+  scorecard: 12.8
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:38.912Z

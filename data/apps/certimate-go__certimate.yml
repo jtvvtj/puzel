@@ -1,0 +1,85 @@
+id: certimate-go__certimate
+name: certimate
+owner: certimate-go
+repo: certimate-go/certimate
+url: https://github.com/certimate-go/certimate
+homepage: https://docs.certimate.me
+description: An open-source and free self-hosted SSL certificates ACME tool, automates the full-cycle of issuance, deployment, renewal, and monitoring visually. 完全开源免费的自托管 SSL 证书 ACME 工具，申请、部署、续期、监控全流程自动化可视化，支持各大主流云厂商。
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 9448
+  forks: 924
+  openIssues: 55
+  pushedAt: 2026-11-13T15:14:31Z
+  createdAt: 2024-08-21T03:54:39Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Makefile
+  latestRelease:
+    tag: v0.4.37
+    publishedAt: 2026-11-09T03:21:34Z
+  defaultBranch: main
+  headSha: 320ff7c4af76e01ed5f2aee3d10a607786f67310
+  isTemplate: false
+  topics:
+    - ssl-certificate
+    - ssl-certificates
+    - ssl-cert
+    - https
+    - ssl
+    - automation
+    - https-certificate
+    - certbot
+    - letsencrypt
+    - acme
+    - lego
+    - acme-client
+    - devops
+    - self-hosted
+    - certificate
+    - certificate-management
+    - certificate-manager
+    - certificates
+    - google-trust-services
+    - zerossl
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 19
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:47.965Z

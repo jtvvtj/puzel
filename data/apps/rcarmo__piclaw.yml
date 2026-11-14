@@ -1,0 +1,76 @@
+id: rcarmo__piclaw
+name: piclaw
+owner: rcarmo
+repo: rcarmo/piclaw
+url: https://github.com/rcarmo/piclaw
+homepage: https://rcarmo.github.io/projects/piclaw/
+description: pi coding agent in a technicolor web trenchcoat
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 910
+  forks: 87
+  openIssues: 43
+  pushedAt: 2026-11-14T00:41:11Z
+  createdAt: 2026-02-17T19:06:49Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Gherkin
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v3.3.4
+    publishedAt: 2026-10-15T23:31:56Z
+  defaultBranch: main
+  headSha: 33d335ee378cb99e52d0f46cde65bca9d60b4cd4
+  isTemplate: false
+  topics:
+    - adaptive-cards
+    - ai-agent
+    - bun
+    - coding-agent
+    - docker
+    - llm
+    - pi-agent
+    - self-hosted
+    - typescript
+    - vnc
+    - web-ui
+    - workspace
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:09.603Z

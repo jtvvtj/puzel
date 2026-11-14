@@ -1,0 +1,74 @@
+id: calnode__calnode
+name: calnode
+owner: Calnode
+repo: Calnode/calnode
+url: https://github.com/Calnode/calnode
+homepage: https://calnode.com
+description: Lean, self-hostable Calendly & Cal.com alternative — a single Go binary + SQLite, API-first and MCP-native. Apache-2.0.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack:
+  - svelte
+  - vue
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 142
+  forks: 40
+  openIssues: 6
+  pushedAt: 2026-11-11T21:42:19Z
+  createdAt: 2026-06-23T00:12:46Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Svelte
+    - HTML
+    - JavaScript
+    - TypeScript
+    - Vue
+  latestRelease:
+    tag: v0.14.0
+    publishedAt: 2026-11-07T18:46:41Z
+  defaultBranch: main
+  headSha: 0aeb1ef0dd0afe7be2047124de25046273651bd1
+  isTemplate: false
+  topics:
+    - booking
+    - calendly-alternative
+    - go
+    - mcp
+    - scheduling
+    - self-hosted
+    - sqlite
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.2
+  scorecardDate: 2026-11-11T21:42:34Z
+  scorecardVulns: 0
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.8
+  recency: 20
+  scorecard: 9.3
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:56.853Z

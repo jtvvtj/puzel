@@ -1,0 +1,87 @@
+id: windshiftapp__core
+name: core
+owner: Windshiftapp
+repo: Windshiftapp/core
+url: https://github.com/Windshiftapp/core
+homepage: https://windshift.sh
+description: Self-hosted, open-source work management platform and Jira alternative (AGPL v3).
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - ai
+stack:
+  - svelte
+  - go
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 428
+  forks: 52
+  openIssues: 53
+  pushedAt: 2026-11-13T22:58:08Z
+  createdAt: 2025-12-15T14:26:44Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Svelte
+    - Shell
+    - PLpgSQL
+    - CSS
+  latestRelease:
+    tag: v0.9.4
+    publishedAt: 2026-11-10T15:04:59Z
+  defaultBranch: main
+  headSha: f99994051e78924e2e9d778d88eb4911252bbf7e
+  isTemplate: false
+  topics:
+    - agile
+    - agpl
+    - docker
+    - golang
+    - issue-tracker
+    - jira-alternative
+    - kanban
+    - project-management
+    - scrum
+    - self-hosted
+    - self-hosted-alternatives
+    - self-hosting
+    - svelte
+    - task-management
+    - work-management
+    - ai-agents
+    - mcp
+    - itsm
+    - kubernetes
+    - jql
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 7.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:03.535Z

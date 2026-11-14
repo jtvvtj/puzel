@@ -1,0 +1,78 @@
+id: sbmagar13__recipe-jar
+name: recipe-jar
+owner: sbmagar13
+repo: sbmagar13/recipe-jar
+url: https://github.com/sbmagar13/recipe-jar
+homepage: https://recipejar.app
+description: 🫙 Just the recipe, yours to keep. Paste a link, get a clean card; local-first, no account, no ads, works offline. Unlimited saves, on your device.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 65
+  forks: 4
+  openIssues: 0
+  pushedAt: 2026-10-27T11:36:37Z
+  createdAt: 2026-07-06T05:16:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - CSS
+    - JavaScript
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v1.24.2
+    publishedAt: 2026-10-27T11:40:40Z
+  defaultBranch: main
+  headSha: 20090062f7ab7c9b05f23193906c66bb56cc754b
+  isTemplate: false
+  topics:
+    - cooking
+    - indexeddb
+    - local-first
+    - offline-first
+    - privacy
+    - pwa
+    - recipe-manager
+    - recipes
+    - self-hosted
+    - svelte
+    - no-account
+    - recipe
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:04.295Z

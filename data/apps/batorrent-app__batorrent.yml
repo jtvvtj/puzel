@@ -1,0 +1,79 @@
+id: batorrent-app__batorrent
+name: BATorrent
+owner: BATorrent-app
+repo: BATorrent-app/BATorrent
+url: https://github.com/BATorrent-app/BATorrent
+homepage: http://batorrent.com/
+description: A modern, open-source BitTorrent client focused on privacy, performance, and clarity. No ads, no telemetry.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 165
+  forks: 4
+  openIssues: 5
+  pushedAt: 2026-10-22T23:02:22Z
+  createdAt: 2026-03-16T04:11:02Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - QML
+    - CMake
+    - Go
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: v4.9.0
+    publishedAt: 2026-10-09T03:53:05Z
+  defaultBranch: main
+  headSha: 4ae7943a288cdb16836461394767caeb6d1d4769
+  isTemplate: false
+  topics:
+    - bittorrent
+    - bittorrent-client
+    - cpp
+    - cross-platform
+    - libtorrent
+    - p2p
+    - privacy
+    - qml
+    - qt
+    - qt6
+    - rss
+    - self-hosted
+    - streaming
+    - torrent
+    - torrent-client
+    - torrent-downloader
+    - webui
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.2
+  scorecardDate: 2026-11-09T15:18:21Z
+  scorecardVulns: 7
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 4.3
+  recency: 20
+  scorecard: 9.3
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:32.977Z

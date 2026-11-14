@@ -1,0 +1,70 @@
+id: surajverma__homehub
+name: homehub
+owner: surajverma
+repo: surajverma/homehub
+url: https://github.com/surajverma/homehub
+homepage: null
+description: A private, lightweight, no-login, self-hosted family utility for your home and it comes with no config PWA.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - productivity
+stack:
+  - tailwind
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1253
+  forks: 80
+  openIssues: 2
+  pushedAt: 2026-11-10T16:58:11Z
+  createdAt: 2025-09-20T12:47:29Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v0.7.0
+    publishedAt: 2026-11-10T16:59:06Z
+  defaultBranch: main
+  headSha: a181a21d4a0448bda2949623ea74d293c797dc87
+  isTemplate: false
+  topics:
+    - family-dashboard
+    - no-tracking
+    - personal-dashboard
+    - private
+    - productivity
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 11.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:48.666Z

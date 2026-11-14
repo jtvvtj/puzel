@@ -1,0 +1,86 @@
+id: arcreel__arcreel
+name: ArcReel
+owner: ArcReel
+repo: ArcReel/ArcReel
+url: https://github.com/ArcReel/ArcReel
+homepage: https://arc-reel.com
+description: AI Agent 驱动的开源可自部署视频工作台：将小说与剧本转为角色、场景、道具资产、分镜、视频和剪映草稿，支持跨镜头一致性、多供应商与费用追踪 | Self-hosted AI video workspace for stories, storyboards and short-form video production
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+  - forms
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 6498
+  forks: 1298
+  openIssues: 60
+  pushedAt: 2026-11-13T20:09:04Z
+  createdAt: 2026-02-07T08:17:10Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v0.36.0
+    publishedAt: 2026-11-10T13:19:19Z
+  defaultBranch: main
+  headSha: 9506ca2fff57ed9f5460872d91eb68bcdbca7f3d
+  isTemplate: false
+  topics:
+    - claude-agent-sdk
+    - docker
+    - ai-agent
+    - ai-video-generator
+    - image-to-video
+    - storyboard
+    - video-generation
+    - agentic-workflow
+    - ai-animation
+    - capcut
+    - content-creation
+    - ffmpeg
+    - multi-provider
+    - novel-to-video
+    - reference-to-video
+    - script-to-video
+    - self-hosted
+    - short-drama
+    - short-video
+    - text-to-video
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 17.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:56.974Z

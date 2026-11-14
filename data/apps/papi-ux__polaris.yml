@@ -1,0 +1,76 @@
+id: papi-ux__polaris
+name: polaris
+owner: papi-ux
+repo: papi-ux/polaris
+url: https://github.com/papi-ux/polaris
+homepage: null
+description: linux game streaming that answers to you.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+  - games
+stack:
+  - vue
+  - tailwind
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 514
+  forks: 23
+  openIssues: 34
+  pushedAt: 2026-11-05T13:40:42Z
+  createdAt: 2026-04-06T15:02:10Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - JavaScript
+    - Vue
+    - Python
+    - Go
+    - Shell
+  latestRelease:
+    tag: v1.4.13
+    publishedAt: 2026-09-27T00:19:51Z
+  defaultBranch: master
+  headSha: 874bafc93a4f674552f63a0f0ff16b0a246af546
+  isTemplate: false
+  topics:
+    - archlinux
+    - fedora
+    - game-streaming
+    - gamestream
+    - linux
+    - moonlight
+    - remote-play
+    - self-hosted
+    - streaming
+    - wayland
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 8.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:45.207Z

@@ -1,0 +1,74 @@
+id: rhoopr__kei
+name: kei
+owner: rhoopr
+repo: rhoopr/kei
+url: https://github.com/rhoopr/kei
+homepage: null
+description: Fast, parallel backups for cloud-hosted photos and videos - one-time exports, local mirrors, and unattended Docker runs.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - media
+  - files
+stack:
+  - rust
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 163
+  forks: 14
+  openIssues: 44
+  pushedAt: 2026-11-13T19:30:19Z
+  createdAt: 2026-02-01T01:59:53Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Shell
+    - Just
+    - Dockerfile
+  latestRelease:
+    tag: v0.26.0
+    publishedAt: 2026-10-23T17:30:45Z
+  defaultBranch: main
+  headSha: 3cdd14f31d826fe77c18519910806bbe51fea8e9
+  isTemplate: false
+  topics:
+    - apple
+    - backup
+    - cli
+    - docker
+    - icloud
+    - icloud-photos
+    - photo-backup
+    - rust
+    - selfhosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 4.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:08.346Z

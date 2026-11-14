@@ -1,0 +1,87 @@
+id: slothflowlabs__duckle
+name: duckle
+owner: slothflowlabs
+repo: slothflowlabs/duckle
+url: https://github.com/slothflowlabs/duckle
+homepage: https://duckle.org/
+description: "Open-source ETL/ELT you deploy on your own servers or cloud. Built on DuckDB: no-code/low-code visual pipelines or SQL, 426 components, dbt, CDC, data quality, reverse ETL, lineage, MCP for AI agents. No vendor cloud, no per-row billing."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - devtools
+  - ai
+stack:
+  - rust
+  - typescript
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1569
+  forks: 121
+  openIssues: 74
+  pushedAt: 2026-11-13T10:43:59Z
+  createdAt: 2026-05-21T06:32:39Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - HTML
+    - CSS
+    - Python
+    - JavaScript
+  latestRelease:
+    tag: v0.8.0
+    publishedAt: 2026-11-09T13:17:57Z
+  defaultBranch: main
+  headSha: 8dad3f1822d8b71b67909389aa8b7c93d5d9eb9b
+  isTemplate: false
+  topics:
+    - data-engineering
+    - data-integration
+    - data-pipeline
+    - data-quality
+    - duckdb
+    - elt
+    - etl
+    - cdc
+    - connectors
+    - dbt
+    - no-code
+    - data-transformation
+    - reverse-etl
+    - data-orchestration
+    - lakehouse
+    - low-code
+    - mcp
+    - open-source
+    - self-hosted
+    - kubernetes
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:35.562Z

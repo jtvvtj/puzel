@@ -1,0 +1,81 @@
+id: netreconlab__parse-hipaa
+name: parse-hipaa
+owner: netreconlab
+repo: netreconlab/parse-hipaa
+url: https://github.com/netreconlab/parse-hipaa
+homepage: null
+description: HIPAA & GDPR compliant ready parse-server with postgres/mongo, parse-hipaa-dashboard. Compatible with ParseCareKit
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+  - health
+stack:
+  - graphql
+  - postgres
+  - mongodb
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 112
+  forks: 45
+  openIssues: 0
+  pushedAt: 2026-10-22T18:57:20Z
+  createdAt: 2020-03-16T03:54:35Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+    - Dockerfile
+    - Singularity
+  latestRelease:
+    tag: 9.10.6
+    publishedAt: 2026-10-22T18:57:20Z
+  defaultBranch: main
+  headSha: 38a0a52cdd5e1dc9063114128729b04341a94c3e
+  isTemplate: true
+  topics:
+    - parse-server
+    - postgres
+    - postgis
+    - backend-as-a-service
+    - graphql
+    - parse-dashboard
+    - hipaa
+    - mongodb
+    - baas
+    - mbaas
+    - cloud
+    - healthcare
+    - gdpr
+    - carekit
+    - hacktoberfest
+    - docker
+    - singularity
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 2.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:09:23.648Z

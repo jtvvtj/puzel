@@ -1,0 +1,72 @@
+id: inferstep__atlas
+name: ATLAS
+owner: inferstep
+repo: inferstep/ATLAS
+url: https://github.com/inferstep/ATLAS
+homepage: https://inferstep.com
+description: Adaptive Test-time Learning and Autonomous Specialization
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+  - education
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2111
+  forks: 201
+  openIssues: 112
+  pushedAt: 2026-11-12T19:18:24Z
+  createdAt: 2026-02-01T03:52:49Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Go
+    - Shell
+    - Go Template
+    - Dockerfile
+  latestRelease:
+    tag: v3.1.7
+    publishedAt: 2026-10-25T18:10:38Z
+  defaultBranch: main
+  headSha: d57d259b5cef37771ea76ef5df49b5a79ecb3e7f
+  isTemplate: false
+  topics:
+    - ai-agent
+    - ai-harness
+    - coding-agent
+    - developer-tools
+    - local-first
+    - llm
+    - local-llm
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.4
+  scorecardDate: 2026-11-09T13:08:08Z
+  scorecardVulns: 8
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 12.6
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:24.511Z

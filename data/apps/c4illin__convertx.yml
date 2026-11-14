@@ -1,0 +1,77 @@
+id: c4illin__convertx
+name: ConvertX
+owner: C4illin
+repo: C4illin/ConvertX
+url: https://github.com/C4illin/ConvertX
+homepage: null
+description: 💾 Self-hosted online file converter. Supports 1000+ formats ⚙️
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - tailwind
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 19710
+  forks: 1136
+  openIssues: 90
+  pushedAt: 2026-11-11T20:14:00Z
+  createdAt: 2024-04-07T16:21:39Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Dockerfile
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.20.0
+    publishedAt: 2026-10-28T22:24:57Z
+  defaultBranch: main
+  headSha: c819c894002b1deb24c906916e43b553c0681fe4
+  isTemplate: false
+  topics:
+    - bun
+    - elysia
+    - file-conversion
+    - file-converter
+    - typescript
+    - self-hosted
+    - conversion
+    - convert
+    - converter
+    - document-conversion
+    - pdf-converter
+    - hacktoberfest
+    - tailwindcss
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 21.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:04.804Z

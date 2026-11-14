@@ -1,0 +1,76 @@
+id: hugorcd__shelve
+name: shelve
+owner: HugoRCD
+repo: HugoRCD/shelve
+url: https://github.com/HugoRCD/shelve
+homepage: https://shelve.cloud
+description: Open-source secret & environment management. Secure, simple, collaborative. CLI & Github Sync
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - devtools
+stack:
+  - vue
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 463
+  forks: 43
+  openIssues: 7
+  pushedAt: 2026-11-13T23:32:12Z
+  createdAt: 2024-02-27T13:51:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: "@shelve/cli@5.3.0"
+    publishedAt: 2026-08-17T21:30:31Z
+  defaultBranch: main
+  headSha: 2b9960b5baebc6621687785c44d4723368377aaf
+  isTemplate: false
+  topics:
+    - cli
+    - env
+    - environment-variables
+    - secrets-management
+    - collaboration
+    - developer-experience
+    - developer-tools
+    - github
+    - open-source
+    - secrets
+    - security
+    - self-hosted
+    - workflow
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 8.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:49.378Z

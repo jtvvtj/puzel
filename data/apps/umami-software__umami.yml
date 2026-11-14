@@ -1,0 +1,77 @@
+id: umami-software__umami
+name: umami
+owner: umami-software
+repo: umami-software/umami
+url: https://github.com/umami-software/umami
+homepage: https://umami.is
+description: Umami is a privacy-first web and product analytics platform. Traffic, campaigns, behavior, conversions, and revenue in one place. No cookies, no surveillance, self-hosted or in the cloud.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - nextjs
+  - react
+  - prisma
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 40125
+  forks: 8542
+  openIssues: 33
+  pushedAt: 2026-11-12T23:12:03Z
+  createdAt: 2020-07-17T07:59:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v3.5.0
+    publishedAt: 2026-11-12T02:57:20Z
+  defaultBranch: master
+  headSha: b18d5144dfe7342edeeca6f61d13ba3baabed9ad
+  isTemplate: false
+  topics:
+    - analytics
+    - charts
+    - statistics
+    - google-analytics
+    - web-analytics
+    - audience-segmentation
+    - cohort-analysis
+    - product-analytics
+    - user-journey
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 24.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.841Z

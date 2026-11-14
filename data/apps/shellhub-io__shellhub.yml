@@ -1,0 +1,75 @@
+id: shellhub-io__shellhub
+name: shellhub
+owner: shellhub-io
+repo: shellhub-io/shellhub
+url: https://github.com/shellhub-io/shellhub
+homepage: https://shellhub.io
+description: ":computer: Get seamless remote access to any Linux device. Centralized SSH for the edge and cloud computing"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - iot
+stack:
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2249
+  forks: 202
+  openIssues: 13
+  pushedAt: 2026-11-14T00:26:09Z
+  createdAt: 2019-05-16T18:10:35Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - MDX
+    - Shell
+    - Astro
+    - JavaScript
+  latestRelease:
+    tag: v0.30.4
+    publishedAt: 2026-11-12T20:35:44Z
+  defaultBranch: master
+  headSha: bdeec77e03c3da56ac3862dc51cd71736cb22ec2
+  isTemplate: false
+  topics:
+    - ssh
+    - iot
+    - linux
+    - ssh-tunnel
+    - shellhub
+    - cloud-computing
+    - raspberry-pi
+    - embedded
+    - golang
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 9.8
+  ci: 2
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:53.912Z

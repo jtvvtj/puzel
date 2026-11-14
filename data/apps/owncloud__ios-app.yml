@@ -1,0 +1,65 @@
+id: owncloud__ios-app
+name: ios-app
+owner: owncloud
+repo: owncloud/ios-app
+url: https://github.com/owncloud/ios-app
+homepage: https://owncloud.org/news/new-ios-app-ready-public-app-store/
+description: 📱The all-new iOS app for ownCloud
+kind: app
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: GPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 252
+  forks: 143
+  openIssues: 232
+  pushedAt: 2026-11-12T03:10:35Z
+  createdAt: 2018-02-06T09:20:24Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Objective-C
+    - Ruby
+    - Shell
+    - Go Template
+  latestRelease:
+    tag: v12.7.1
+    publishedAt: 2026-09-02T13:54:08Z
+  defaultBranch: master
+  headSha: 81caf4b36026f3451de324ae5ebf7f0a93bd363c
+  isTemplate: false
+  topics:
+    - owncloud
+    - ios
+    - swift
+    - mobile
+    - owncloud-ios
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:38:55.911Z

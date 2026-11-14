@@ -1,0 +1,83 @@
+id: gitify-app__gitify
+name: gitify
+owner: gitify-app
+repo: gitify-app/gitify
+url: https://github.com/gitify-app/gitify
+homepage: https://gitify.io
+description: Git notifications on your menu bar. Available on macOS, Windows & Linux.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+stack:
+  - react
+  - electron
+  - graphql
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-electron
+metrics:
+  stars: 5399
+  forks: 299
+  openIssues: 10
+  pushedAt: 2026-11-13T17:06:09Z
+  createdAt: 2015-05-21T18:15:28Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v8.1.0
+    publishedAt: 2026-11-10T07:42:13Z
+  defaultBranch: main
+  headSha: 67c00229d77d09e0c7f7044da7c24b42b484dcb0
+  isTemplate: false
+  topics:
+    - github
+    - github-api
+    - electron
+    - react
+    - gitify
+    - notifications
+    - node
+    - tailwindcss
+    - bitbucket
+    - codeberg
+    - forgejo
+    - gitea
+    - menubar
+    - electron-menubar
+    - git
+    - gitlab
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 16.9
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:35:42.132Z

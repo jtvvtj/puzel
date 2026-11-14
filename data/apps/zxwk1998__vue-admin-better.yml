@@ -1,0 +1,81 @@
+id: zxwk1998__vue-admin-better
+name: vue-admin-better
+owner: zxwk1998
+repo: zxwk1998/vue-admin-better
+url: https://github.com/zxwk1998/vue-admin-better
+homepage: https://vuejs-core.cn/shop-vite/?form=github
+description: 🎉 vue admin,vue3 admin,vue3.0 admin,vue后台管理,vue-admin,vue3.0-admin,admin,vue-admin,vue-element-admin,ant-design,vab admin pro,vab admin plus,vue admin plus,vue admin pro
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - vue
+  - spring
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 18929
+  forks: 3917
+  openIssues: 0
+  pushedAt: 2026-11-08T08:25:05Z
+  createdAt: 2020-03-23T05:18:08Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - SCSS
+    - CSS
+    - HTML
+    - Shell
+  latestRelease: null
+  defaultBranch: master
+  headSha: b02834b2dd9148bca55fdb168347890eb1a35e88
+  isTemplate: false
+  topics:
+    - vue
+    - vue-admin
+    - element-ui
+    - element
+    - vuejs
+    - admin-dashboard
+    - admin-template
+    - vue-template
+    - vue3
+    - ant-design
+    - ant-design-vue
+    - axios
+    - vue-cli
+    - element-plus
+    - vue3-composition-api
+    - vue-element-admin
+    - spring-boot
+    - vite
+    - vue3-admin
+    - deepseek-harness
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 21.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:15.652Z

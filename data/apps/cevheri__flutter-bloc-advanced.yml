@@ -1,0 +1,74 @@
+id: cevheri__flutter-bloc-advanced
+name: flutter-bloc-advanced
+owner: cevheri
+repo: cevheri/flutter-bloc-advanced
+url: https://github.com/cevheri/flutter-bloc-advanced
+homepage: https://cevheri.github.io/flutter-bloc-advanced/
+description: "Flutter Template : Feature-First Clean-Arch - BLoC Pattern, Environments, Configuration, Themes, Desktop, Mobile and Web"
+kind: template
+platforms:
+  - web
+  - ios
+  - android
+categories:
+  - devtools
+stack:
+  - flutter
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 146
+  forks: 45
+  openIssues: 2
+  pushedAt: 2026-10-21T23:34:38Z
+  createdAt: 2023-10-08T20:06:27Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Kotlin
+    - C++
+    - TypeScript
+    - HTML
+    - CMake
+  latestRelease:
+    tag: v0.22.0
+    publishedAt: 2026-06-19T07:07:18Z
+  defaultBranch: main
+  headSha: 4eed22f9faf65cb11a837c56570ed932c02ac537
+  isTemplate: true
+  topics:
+    - api-client
+    - dart
+    - flutter
+    - flutter-bloc
+    - flutter-web
+    - internationalization
+    - state-management
+    - mock
+    - unit-test
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 3.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:01.923Z

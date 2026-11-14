@@ -1,0 +1,89 @@
+id: iib0011__omni-tools
+name: omni-tools
+owner: iib0011
+repo: iib0011/omni-tools
+url: https://github.com/iib0011/omni-tools
+homepage: https://omnitools.app
+description: Self-hosted collection of powerful web-based tools for everyday tasks. No ads, no tracking, just fast, accessible utilities right from your browser!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - devtools
+  - media
+stack:
+  - react
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 10719
+  forks: 765
+  openIssues: 60
+  pushedAt: 2026-10-24T12:13:14Z
+  createdAt: 2024-06-13T23:06:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v0.7.0
+    publishedAt: 2026-10-20T13:37:22Z
+  defaultBranch: main
+  headSha: 9244e02923d99cde143ddd5b8d761d9ed0997da4
+  isTemplate: false
+  topics:
+    - react
+    - tools
+    - devtools
+    - converter
+    - developer-tools
+    - productivity
+    - typescript
+    - alternative
+    - good-first-issue
+    - javascript
+    - frontend
+    - website
+    - self-hosted
+    - image-processing
+    - webapp
+    - data-manipulation
+    - swissarmyknife
+    - image-manipulation
+    - pdf-manipulation
+    - video-manipulation
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 19.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:09.198Z

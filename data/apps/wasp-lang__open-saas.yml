@@ -1,0 +1,92 @@
+id: wasp-lang__open-saas
+name: open-saas
+owner: wasp-lang
+repo: wasp-lang/open-saas
+url: https://github.com/wasp-lang/open-saas
+homepage: https://opensaas.sh
+description: "A 100% free modern JS SaaS boilerplate (React, NodeJS, Prisma). Full-featured: Auth (email, google, github, slack, MS), Email sending, Background jobs, Landing page, Payments (Stripe, Polar.sh), Shadcn UI, S3 file upload. AI-ready with tailored AGENTS.md, skills, and Claude Code plugin. One cmd deploy. Powered by Wasp full-stack framework."
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - saas
+  - landing
+  - ai
+  - finance
+  - auth
+stack:
+  - react
+  - prisma
+  - postgres
+  - typescript
+license: MIT
+sources:
+  - top
+  - curated
+  - awesome-saas-boilerplates
+  - github-search
+metrics:
+  stars: 16312
+  forks: 1975
+  openIssues: 103
+  pushedAt: 2026-11-11T17:08:31Z
+  createdAt: 2023-12-01T13:54:36Z
+  primaryLanguage: MDX
+  languages:
+    - MDX
+    - TypeScript
+    - Astro
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: wasp-v0.26-template
+    publishedAt: 2026-10-15T13:01:18Z
+  defaultBranch: main
+  headSha: 1793ce9f58c4690034e19d1548e6de8e4cc13154
+  isTemplate: false
+  topics:
+    - full-stack
+    - open-source
+    - saas
+    - nodejs
+    - prisma
+    - react
+    - boilerplate
+    - ai
+    - chatgpt
+    - postgresql
+    - saas-boilerplate
+    - typescript
+    - saas-template
+    - saas-starter
+    - authentication
+    - aws-s3
+    - google-auth
+    - openai-api
+    - typesafe
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 20.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:52.227Z

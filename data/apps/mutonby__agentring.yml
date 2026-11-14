@@ -1,0 +1,76 @@
+id: mutonby__agentring
+name: agentring
+owner: mutonby
+repo: mutonby/agentring
+url: https://github.com/mutonby/agentring
+homepage: https://agentring.io
+description: Let your AI agents call your phone over VoIP, and call them back. Your phone rings like a real call, even locked; a voice AI talks it through and returns the transcript. Self-hosted, open source, no phone numbers or Twilio.
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - ai
+stack:
+  - kotlin-android
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 419
+  forks: 67
+  openIssues: 7
+  pushedAt: 2026-11-12T18:11:13Z
+  createdAt: 2026-10-23T15:44:01Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Kotlin
+    - TypeScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.2.0
+    publishedAt: 2026-10-28T12:56:51Z
+  defaultBranch: main
+  headSha: f4b7ab84ee5a25ad46b14020420a9123d1c11400
+  isTemplate: false
+  topics:
+    - ai-agents
+    - android
+    - claude-code
+    - gemini-live
+    - livekit
+    - mcp
+    - mcp-server
+    - phone-calls
+    - self-hosted
+    - voice-ai
+    - voip
+    - webrtc
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 7.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:57.902Z

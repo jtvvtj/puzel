@@ -1,0 +1,84 @@
+id: wangwanjie__gately
+name: gately
+owner: wangwanjie
+repo: wangwanjie/gately
+url: https://github.com/wangwanjie/gately
+homepage: https://gately.cn
+description: "Open-source, auditable network gateway for homelabs, NAS and servers: DDNS, STUN traversal, port forwarding with SNI routing, reverse proxy and web server, ACME certificates, WAF, Tailscale, frp, Cloudflare Tunnel, Docker and web terminal in one binary. Runs on Docker, fnOS, OpenWrt, Linux, macOS and Windows."
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 504
+  forks: 54
+  openIssues: 0
+  pushedAt: 2026-11-13T20:05:05Z
+  createdAt: 2026-10-15T23:10:45Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - TypeScript
+    - JavaScript
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v0.6.6.2
+    publishedAt: 2026-11-13T19:40:22Z
+  defaultBranch: main
+  headSha: 38358ad112c93fb279ce169d5071f60ab1f0cc3d
+  isTemplate: false
+  topics:
+    - acme
+    - ddns
+    - frp
+    - golang
+    - homelab
+    - nas
+    - nat-traversal
+    - port-forwarding
+    - reverse-proxy
+    - self-hosted
+    - stun
+    - tailscale
+    - waf
+    - cloudflare-tunnel
+    - docker
+    - fnos
+    - openwrt
+    - sni-proxy
+    - web-terminal
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 8.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:43.898Z

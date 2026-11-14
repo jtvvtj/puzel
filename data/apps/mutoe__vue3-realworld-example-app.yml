@@ -1,0 +1,69 @@
+id: mutoe__vue3-realworld-example-app
+name: vue3-realworld-example-app
+owner: mutoe
+repo: mutoe/vue3-realworld-example-app
+url: https://github.com/mutoe/vue3-realworld-example-app
+homepage: https://vue3-realworld-example-app-mutoe.vercel.app
+description: Explore the charm of Vue composition API! Vite?
+kind: example
+platforms:
+  - web
+categories:
+  - devtools
+stack:
+  - vue
+  - typescript
+  - vite
+license: MIT
+sources:
+  - realworld
+metrics:
+  stars: 1081
+  forks: 537
+  openIssues: 0
+  pushedAt: 2026-08-28T23:33:09Z
+  createdAt: 2020-09-27T14:45:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - CSS
+    - HTML
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 741c215ef0f674f90fcb03c5493a1b3a3a7f1b03
+  isTemplate: false
+  topics:
+    - vue3
+    - vite
+    - typescript
+    - vue-test-utils
+    - realworld
+    - composition-api
+    - testing-library-vue
+    - cypress
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:14.949Z

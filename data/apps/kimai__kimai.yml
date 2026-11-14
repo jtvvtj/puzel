@@ -1,0 +1,82 @@
+id: kimai__kimai
+name: kimai
+owner: kimai
+repo: kimai/kimai
+url: https://github.com/kimai/kimai
+homepage: https://www.kimai.org
+description: "Kimai is the #1 open-source time-tracking application. From freelancers to companies and organisations - everyone can manage timesheets, generate reports, create invoices and so much more... Web-based multi-user application, available as On-Premise or SaaS version: https://www.kimai.org"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - productivity
+  - finance
+stack:
+  - symfony
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 5161
+  forks: 887
+  openIssues: 45
+  pushedAt: 2026-11-13T14:14:14Z
+  createdAt: 2016-10-20T17:06:34Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Twig
+    - JavaScript
+    - SCSS
+    - CSS
+    - Shell
+  latestRelease:
+    tag: 2.72.0
+    publishedAt: 2026-11-13T14:14:14Z
+  defaultBranch: main
+  headSha: b4ac77a622ffa060a534424cbb02540d2e8ff690
+  isTemplate: false
+  topics:
+    - timetracker
+    - timetracking
+    - doctrine
+    - twig
+    - kimai
+    - time-tracker
+    - time-tracking
+    - invoice
+    - symfony
+    - php
+    - multilanguage
+    - self-hosted
+    - invoicing
+    - tabler
+    - timetrackingapp
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.8
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 8.7
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:48.915Z
