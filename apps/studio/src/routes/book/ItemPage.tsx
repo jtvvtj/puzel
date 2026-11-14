@@ -392,6 +392,12 @@ function ItemView({ item }: { item: ManifestEntry }) {
                 </>
               )}
             </dl>
+            {item.source.licenseKind === 'restricted' && (
+              <p role="note" className="mt-3 rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-2 text-xs text-rose-900 dark:text-rose-200">
+                <b className="font-semibold">Uso privado.</b> Puedes usarlo dentro de tus propias apps, pero la licencia no permite redistribuir ni
+                revender el componente (por ejemplo, en otra librería o plantilla). Revisa el texto completo antes de publicarlo.
+              </p>
+            )}
             {item.source.attribution && <p className="mt-3 rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-900 dark:text-amber-200">{item.source.attribution}</p>}
             {libInfo?.notes && <p className="mt-3 text-xs text-muted-foreground">{libInfo.notes}</p>}
             <div className="mt-4 flex flex-wrap gap-2">

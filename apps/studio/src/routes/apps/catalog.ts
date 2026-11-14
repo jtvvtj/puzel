@@ -201,3 +201,10 @@ export function countValues(rows: IndexRow[], get: (r: IndexRow) => readonly str
   }
   return [...c.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, n)
 }
+
+/** Las descripciones de GitHub traen shortcodes de emoji (`:rocket:`) que fuera de GitHub se ven como texto: se quitan. */
+export const cleanDesc = (d: string) =>
+  d
+    .replace(/(^|\s):[a-z0-9_+-]{2,40}:(?=\s|$)/gi, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim()

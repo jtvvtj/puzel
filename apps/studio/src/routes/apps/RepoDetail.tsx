@@ -10,6 +10,7 @@ import { cn } from '@/lib/cn'
 import {
   ACTIVITY_LABELS,
   activityOf,
+  cleanDesc,
   cloneCommand,
   isVerified,
   KIND_LABELS,
@@ -98,7 +99,7 @@ function DetailBody({ r }: { r: IndexRow }) {
             </span>
           ))}
         </div>
-        {r.d && <p className="text-sm text-pretty">{r.d}</p>}
+        {r.d && <p className="text-sm text-pretty">{cleanDesc(r.d)}</p>}
         {r.n && <p className="rounded-md bg-amber-500/10 px-3 py-2 text-sm text-amber-900 dark:text-amber-100">{r.n}</p>}
         <div className="flex flex-wrap gap-2">
           {repo && (
