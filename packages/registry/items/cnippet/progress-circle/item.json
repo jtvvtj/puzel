@@ -53,6 +53,7 @@
     "licenseKind": "permissive",
     "author": "Deepak Negi"
   },
-  "status": "untested",
-  "addedAt": "2026-11-14"
+  "status": "broken",
+  "addedAt": "2026-11-14",
+  "smokeError": "Received NaN for the `strokeDashoffset` attribute. If this is expected, cast the value to a string. strokeDashoffset"
 }
