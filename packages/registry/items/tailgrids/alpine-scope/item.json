@@ -3,21 +3,45 @@
   "title": "TailGrids · Contenedor Alpine",
   "description": "Contenedor que interpreta en React, sin eval, el subconjunto de Alpine.js de los bloques de TailGrids (x-data, @click, @click.outside, x-show, :class renombrados a data-x-*). Lo usan los bloques interactivos de la librería.",
   "library": "tailgrids",
-  "categories": ["layout", "misc"],
-  "tags": ["tailgrids", "alpine", "interactivo", "tabs", "dropdown"],
-  "platforms": ["web"],
+  "categories": [
+    "layout",
+    "misc"
+  ],
+  "tags": [
+    "tailgrids",
+    "alpine",
+    "interactivo",
+    "tabs",
+    "dropdown"
+  ],
+  "platforms": [
+    "web"
+  ],
   "runtime": "react",
   "exportName": "AlpineScope",
-  "files": ["alpine-scope.tsx"],
+  "files": [
+    "alpine-scope.tsx"
+  ],
   "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [],
   "props": {
-    "children": { "type": "slot", "label": "Contenido" },
-    "className": { "type": "text", "label": "Clases del contenedor", "default": "contents" }
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "className": {
+      "type": "text",
+      "label": "Clases del contenedor",
+      "default": "contents"
+    }
   },
   "defaultProps": {},
-  "preview": { "height": 320, "layout": "centered", "theme": "both" },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
   "source": {
     "url": "https://github.com/TailGrids/tailgrids/tree/legacy",
     "repo": "https://github.com/TailGrids/tailgrids",
@@ -26,6 +50,6 @@
     "author": "TailGrids",
     "attribution": "Subconjunto de la sintaxis de Alpine.js usada por TailGrids (MIT)"
   },
-  "status": "untested",
+  "status": "ok",
   "addedAt": "2026-11-14"
 }

@@ -3,7 +3,7 @@
 <!-- Archivo generado por packages/registry/scripts/notices.ts — no editar a mano. -->
 <!-- Regenerar: pnpm --filter @tgh/registry notices -->
 
-Este repositorio incluye código de **34 librerías de terceros** (4.772 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
+Este repositorio incluye código de **43 librerías de terceros** (8.321 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
 
 > [!WARNING]
 > **Aceternity UI**, **Animate UI**, **React Bits** tienen licencias **restringidas**: se pueden usar dentro de aplicaciones, pero no redistribuir ni vender los componentes en sí. Por eso el Studio los marca como «Uso privado» y el exportador del canvas advierte y los señala en el README y THIRD_PARTY_NOTICES del proyecto exportado.
@@ -16,37 +16,46 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | --- | ---: | --- | --- | --- |
 | [8bitcn](#8bitcn) | 100 | MIT | Permisiva | <https://github.com/TheOrcDev/8bitcn-ui> |
 | [Aceternity UI](#aceternity-ui) | 117 | Aceternity UI License | Restringida (uso privado, no redistribuir) | <https://ui.aceternity.com> |
+| [Animata](#animata) | 202 | MIT | Permisiva | <https://github.com/codse/animata> |
 | [Animate UI](#animate-ui) | 132 | MIT + Commons Clause | Restringida (uso privado, no redistribuir) | <https://github.com/imskyleen/animate-ui> |
 | [Blocks.so](#blocksso) | 58 | MIT | Permisiva | <https://github.com/ephraimduncan/blocks> |
 | [BoldKit](#boldkit) | 90 | MIT | Permisiva | <https://github.com/ANIBIT14/boldkit> |
+| [Cnippet UI](#cnippet-ui) | 163 | MIT | Permisiva | <https://github.com/cnippet-dev/ui-cnippet> |
 | [coss ui](#coss-ui) | 586 | MIT | Permisiva | <https://github.com/cosscom/ui> |
 | [Cult UI](#cult-ui) | 114 | MIT | Permisiva | <https://github.com/nolly-studio/cult-ui> |
-| [Dashboard Blocks](#dashboard-blocks) | 212 | MIT | Permisiva | <https://github.com/LGLabGreg/dashboardblocks> |
+| [Dashboard Blocks](#dashboard-blocks) | 325 | MIT | Permisiva | <https://github.com/LGLabGreg/dashboardblocks> |
 | [Dice UI](#dice-ui) | 139 | MIT | Permisiva | <https://github.com/sadmann7/diceui> |
 | [Eldora UI](#eldora-ui) | 51 | MIT | Permisiva | <https://github.com/karthikmudunuri/eldoraui> |
 | [EvilCharts](#evilcharts) | 141 | MIT | Permisiva | <https://github.com/legions-developer/evilcharts> |
 | [Fancy Components](#fancy-components) | 39 | MIT | Permisiva | <https://github.com/danielpetho/fancy> |
-| [gluestack-ui](#gluestack-ui) | 35 | MIT | Permisiva | <https://github.com/gluestack/gluestack-ui> |
+| [Flowbite](#flowbite) | 554 | MIT | Permisiva | <https://github.com/themesberg/flowbite> |
+| [gluestack-ui](#gluestack-ui) | 44 | MIT | Permisiva | <https://github.com/gluestack/gluestack-ui> |
 | [HextaUI](#hextaui) | 26 | MIT | Permisiva | <https://github.com/preetsuthar17/hextaui> |
+| [HyperUI](#hyperui) | 289 | MIT | Permisiva | <https://github.com/markmead/hyperui> |
 | [Kibo UI](#kibo-ui) | 87 | MIT | Permisiva | <https://github.com/shadcnblocks/kibo> |
 | [Kokonut UI](#kokonut-ui) | 116 | MIT | Permisiva | <https://github.com/kokonut-labs/kokonutui> |
 | [Lucide Animated](#lucide-animated) | 468 | MIT | Permisiva | <https://github.com/pqoqubbw/icons> |
 | [Magic UI](#magic-ui) | 172 | MIT | Permisiva | <https://github.com/magicuidesign/magicui> |
+| [Mamba UI](#mamba-ui) | 141 | MIT | Permisiva | <https://github.com/Microwawe/mamba-ui> |
 | [Motion Primitives](#motion-primitives) | 33 | MIT | Permisiva | <https://github.com/ibelick/motion-primitives> |
 | [React Bits](#react-bits) | 216 | MIT+Commons-Clause | Restringida (uso privado, no redistribuir) | <https://github.com/DavidHDev/react-bits> |
 | [RetroUI](#retroui) | 53 | MIT | Permisiva | <https://github.com/Logging-Studio/RetroUI> |
 | [ReUI](#reui) | 23 | MIT | Permisiva | <https://github.com/keenthemes/reui> |
-| [React Native Reusables](#react-native-reusables) | 22 | MIT | Permisiva | <https://github.com/founded-labs/react-native-reusables> |
+| [React Native Reusables](#react-native-reusables) | 31 | MIT | Permisiva | <https://github.com/founded-labs/react-native-reusables> |
 | [shadcn/ui](#shadcnui) | 193 | MIT | Permisiva | <https://github.com/shadcn-ui/ui> |
 | [SmoothUI](#smoothui) | 261 | MIT | Permisiva | <https://github.com/educlopez/smoothui> |
 | [Spectrum UI](#spectrum-ui) | 269 | Apache-2.0 | Permisiva | <https://github.com/arihantcodes/spectrum-ui> |
 | [Systaliko UI](#systaliko-ui) | 101 | MIT | Permisiva | <https://github.com/YoucefBnm/Systaliko-UI> |
 | [Tailark](#tailark) | 189 | MIT | Permisiva | <https://github.com/tailark/blocks> |
+| [Tailblocks](#tailblocks) | 126 | MIT | Permisiva | <https://github.com/mertJF/tailblocks> |
+| [TailGrids](#tailgrids) | 102 | MIT | Permisiva | <https://github.com/TailGrids/tailgrids> |
+| [tgh Mobile](#tgh-mobile) | 35 | MIT | Permisiva | <https://github.com/jtvvtj/puzel> |
 | [Tremor](#tremor) | 37 | Apache-2.0 | Permisiva | <https://github.com/tremorlabs/tremor> |
 | [UI Layouts](#ui-layouts) | 267 | MIT | Permisiva | <https://github.com/ui-layouts/uilayouts> |
 | [Uiable](#uiable) | 127 | MIT | Permisiva | <https://github.com/codedthemes/uiable> |
 | [UI TripleD](#ui-tripled) | 152 | MIT | Permisiva | <https://github.com/moumen-soliman/uitripled> |
-| [Uiverse](#uiverse) | 60 | MIT | Permisiva | <https://github.com/uiverse-io/galaxy> |
+| [Uiverse](#uiverse) | 1310 | MIT | Permisiva | <https://github.com/uiverse-io/galaxy> |
+| [Watermelon UI](#watermelon-ui) | 556 | MIT | Permisiva | <https://github.com/WatermelonCorp/watermelon-platform> |
 | [Wigggle UI](#wigggle-ui) | 86 | MIT | Permisiva | <https://github.com/wigggle-ui/ui> |
 
 ## Librerías vendorizadas
@@ -134,6 +143,45 @@ Third-Party Components: Some Items may contain components sourced from elsewhere
 Ownership: The author retains ownership of the Item but grants you a license under these terms. This agreement is between you and the Item's author. ui.aceternity.com (Aceternity) is not a party to this agreement.
 
 Thank you for supporting the authors by adhering to these licensing terms.
+```
+
+</details>
+
+### Animata
+
+- **Carpeta:** `packages/registry/items/animata/` (202 componentes)
+- **Sitio:** <https://animata.design>
+- **Repositorio:** <https://github.com/codse/animata>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Animaciones e interacciones listas para copiar (Codse). Botones, tarjetas, widgets, textos animados, fondos y más, con Tailwind v4 y Motion.
+- **Autores:** Animata, Animata (AE-Hertz), Animata (Aadarsh Baral), Animata (AashishKatila), Animata (Abhi_Hertz), Animata (Abishkardhenga), Animata (AdashBaral), Animata (IliyaFaz), Animata (MEbandhan), Animata (Mahlawat2001), Animata (Pavan kumar), Animata (Pikachu-345) y 29 más
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) Animata
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 </details>
@@ -256,6 +304,44 @@ SOFTWARE.
 
 </details>
 
+### Cnippet UI
+
+- **Carpeta:** `packages/registry/items/cnippet/` (163 componentes)
+- **Sitio:** <https://ui.cnippet.dev>
+- **Repositorio:** <https://github.com/cnippet-dev/ui-cnippet>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Solo los componentes UI (Base UI); los ~1.270 bloques se omiten por volumen.
+- **Autores:** Deepak Negi
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2025 Deepak Negi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
 ### coss ui
 
 - **Carpeta:** `packages/registry/items/coss/` (586 componentes)
@@ -322,7 +408,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### Dashboard Blocks
 
-- **Carpeta:** `packages/registry/items/dashboardblocks/` (212 componentes)
+- **Carpeta:** `packages/registry/items/dashboardblocks/` (325 componentes)
 - **Sitio:** <https://www.dashboardblocks.com>
 - **Repositorio:** <https://github.com/LGLabGreg/dashboardblocks>
 - **Licencia:** MIT — Permisiva
@@ -507,9 +593,48 @@ SOFTWARE.
 
 </details>
 
+### Flowbite
+
+- **Carpeta:** `packages/registry/items/flowbite/` (554 componentes)
+- **Sitio:** <https://flowbite.com>
+- **Repositorio:** <https://github.com/themesberg/flowbite>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Ejemplos HTML + Tailwind de la documentación libre de Flowbite (v3.1.2, MIT), convertidos a React con @tgh/html2jsx. Los comportamientos JS (dropdown, modal, drawer, tabs, accordion, carousel, tooltip…) los aporta flowbite/flowbite-scope sin depender del paquete flowbite. No incluye Flowbite Pro.
+- **Autores:** Themesberg (Bergside Inc.)
+- **Atribución:** Basado en la API data-* de Flowbite (MIT)
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2023 Bergside Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
 ### gluestack-ui
 
-- **Carpeta:** `packages/registry/items/gluestack/` (35 componentes)
+- **Carpeta:** `packages/registry/items/gluestack/` (44 componentes)
 - **Sitio:** <https://gluestack.io>
 - **Repositorio:** <https://github.com/gluestack/gluestack-ui>
 - **Licencia:** MIT — Permisiva
@@ -561,6 +686,44 @@ SOFTWARE.
 MIT License
 
 Copyright (c) 2026 Preet Suthar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
+### HyperUI
+
+- **Carpeta:** `packages/registry/items/hyperui/` (289 componentes)
+- **Sitio:** <https://www.hyperui.dev>
+- **Repositorio:** <https://github.com/markmead/hyperui>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Componentes HTML + Tailwind CSS v4 de HyperUI (aplicación, marketing, neobrutalismo y plantillas), convertidos a JSX con @tgh/html2jsx. Se omiten los ejemplos que dependen de JavaScript propio (gráficos con Chart.js).
+- **Autores:** Mark Mead
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) Mark Mead
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -697,6 +860,44 @@ SOFTWARE.
 MIT License
 
 Copyright (c) Magic UI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
+### Mamba UI
+
+- **Carpeta:** `packages/registry/items/mamba/` (141 componentes)
+- **Sitio:** <https://mambaui.com>
+- **Repositorio:** <https://github.com/Microwawe/mamba-ui>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Componentes y plantillas de Mamba UI (Angular + Tailwind v3) aplanados a HTML estático y convertidos a JSX con @tgh/html2jsx. Tema claro/oscuro con la paleta original (primario violeta) vía clases dark:, clases portadas a Tailwind v4.
+- **Autores:** Mamba UI
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2020 Mamba UI
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -871,7 +1072,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### React Native Reusables
 
-- **Carpeta:** `packages/registry/items/rn-reusables/` (22 componentes)
+- **Carpeta:** `packages/registry/items/rn-reusables/` (31 componentes)
 - **Sitio:** <https://reactnativereusables.com>
 - **Repositorio:** <https://github.com/founded-labs/react-native-reusables>
 - **Licencia:** MIT — Permisiva
@@ -1275,6 +1476,121 @@ SOFTWARE.
 
 </details>
 
+### Tailblocks
+
+- **Carpeta:** `packages/registry/items/tailblocks/` (126 componentes)
+- **Sitio:** <https://tailblocks.cc>
+- **Repositorio:** <https://github.com/mertJF/tailblocks>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Bloques de página de Tailblocks (versiones clara y oscura) portados de Tailwind v1 a v4 y convertidos con @tgh/html2jsx. Color de acento fijo: indigo.
+- **Autores:** Mert Cukuren
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2020 Mert Cukuren
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```
+
+</details>
+
+### TailGrids
+
+- **Carpeta:** `packages/registry/items/tailgrids/` (102 componentes)
+- **Sitio:** <https://tailgrids.com>
+- **Repositorio:** <https://github.com/TailGrids/tailgrids>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Bloques HTML + Tailwind de la versión libre de TailGrids (rama legacy, MIT), convertidos a React con @tgh/html2jsx. Los tokens del plugin de TailGrids se reescriben a valores arbitrarios y la interactividad Alpine la aporta tailgrids/alpine-scope (intérprete mínimo sin eval). No incluye TailGrids Pro.
+- **Autores:** TailGrids
+- **Atribución:** Subconjunto de la sintaxis de Alpine.js usada por TailGrids (MIT)
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2021 TailGrids
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
+### tgh Mobile
+
+- **Carpeta:** `packages/registry/items/tgh-mobile/` (35 componentes)
+- **Sitio:** <https://github.com/jtvvtj/puzel>
+- **Repositorio:** <https://github.com/jtvvtj/puzel>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Pantallas móviles originales de tgh (React Native vía react-native-web): onboarding, auth, feed, chat, e-commerce, finanzas, mapas, música, fitness, reservas y más. Comparten el kit `tgh-mobile/kit` y usan algunos componentes de gluestack y rn-reusables.
+- **Autores:** tgh
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2026 tgh
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
 ### Tremor
 
 - **Carpeta:** `packages/registry/items/tremor/` (37 componentes)
@@ -1634,17 +1950,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### Uiverse
 
-- **Carpeta:** `packages/registry/items/uiverse/` (60 componentes)
+- **Carpeta:** `packages/registry/items/uiverse/` (1310 componentes)
 - **Sitio:** <https://uiverse.io>
 - **Repositorio:** <https://github.com/uiverse-io/galaxy>
 - **Licencia:** MIT — Permisiva
 - **Notas:** Elementos HTML/CSS de la comunidad de Uiverse.io (repo galaxy, MIT), convertidos a JSX con @tgh/html2jsx. Cada item acredita a su autor original.
-- **Autores:** 3bdel3ziz-T, AmIt-DasIT, Arqui9897, JaydipPrajapati1910, JkHuger, LilaRest, Na3ar-17, Navarog21, Praashoo7, Pradeepsaranbishnoi, Ratinax, Saiyed-Tanvir y 31 más
+- **Autores:** 010binary, 0x3ther, 0xnihilism, 1osm, 3bdel3ziz-T, A-nshuman, AHMED-MIT, AIVIIID, AKAspidey01, ARUSH221617, Admin12121, Adrwaan y 497 más
+- **Atribución:** From Uiverse.io by 010binary
+- **Atribución:** From Uiverse.io by 0x3ther
+- **Atribución:** From Uiverse.io by 0xnihilism
+- **Atribución:** From Uiverse.io by 1osm
 - **Atribución:** From Uiverse.io by 3bdel3ziz-T
-- **Atribución:** From Uiverse.io by AmIt-DasIT
-- **Atribución:** From Uiverse.io by Arqui9897
-- **Atribución:** From Uiverse.io by JaydipPrajapati1910
-- **Atribución:** From Uiverse.io by JkHuger
 
 <details>
 <summary>Texto de la licencia (MIT)</summary>
@@ -1653,6 +1969,44 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 MIT License
 
 Copyright (c) 2023 Uiverse.io
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
+### Watermelon UI
+
+- **Carpeta:** `packages/registry/items/watermelon/` (556 componentes)
+- **Sitio:** <https://ui.watermelon.sh>
+- **Repositorio:** <https://github.com/WatermelonCorp/watermelon-platform>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Se importa la variante Radix/motion; las variantes "-base" duplicadas se omiten. Items con react-icons/hugeicons/tabler se descartan (paquetes no instalados).
+- **Autores:** Watermelon Platform Contributors
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2026 Watermelon Platform Contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
