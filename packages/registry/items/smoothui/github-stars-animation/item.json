@@ -60,6 +60,7 @@
     "licenseKind": "permissive",
     "author": "Eduardo Calvo"
   },
-  "status": "untested",
-  "addedAt": "2026-11-13"
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "Failed to load resource: the server responded with a status of 401 ()"
 }
