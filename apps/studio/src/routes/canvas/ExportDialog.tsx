@@ -47,7 +47,39 @@ function CopyBlock({ text, label }: { text: string; label: string }) {
   )
 }
 
-export function ExportDialog({ result, onClose }: { result: ExportResult | null; onClose: () => void }) {
+/** Checkbox compartido por los diálogos de export (Vite y Expo). */
+export function ExcludeRestrictedToggle({ checked, disabled, onChange }: { checked: boolean; disabled?: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label className="flex cursor-pointer items-start gap-2 text-xs">
+      <input
+        type="checkbox"
+        className="mt-0.5"
+        checked={checked}
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.checked)}
+        data-testid="export-exclude-restricted"
+      />
+      <span>
+        Excluir componentes con licencia restringida
+        <span className="block text-muted-foreground">Se reemplazan por un comentario en el código y no se copian, ni suman dependencias ni avisos de licencia.</span>
+      </span>
+    </label>
+  )
+}
+
+export function ExportDialog({
+  result,
+  onClose,
+  excludeRestricted = false,
+  onExcludeRestrictedChange,
+  busy = false,
+}: {
+  result: ExportResult | null
+  onClose: () => void
+  excludeRestricted?: boolean
+  onExcludeRestrictedChange?: (v: boolean) => void
+  busy?: boolean
+}) {
   const [tab, setTab] = useState<Tab>('vite')
   const restricted = result ? result.items.filter((i) => isRestricted(i, librariesById.get(i.library)?.licenseKind)) : []
   const codeFiles = result ? codeOnlyFiles(result) : {}
@@ -73,11 +105,11 @@ export function ExportDialog({ result, onClose }: { result: ExportResult | null;
               Cerrar
             </Button>
             {tab === 'code' ? (
-              <Button variant="primary" onClick={() => void downloadCode()}>
+              <Button variant="primary" disabled={busy} onClick={() => void downloadCode()}>
                 <Download size={14} /> Descargar {result.name}-codigo.zip
               </Button>
             ) : (
-              <Button variant="primary" onClick={() => void downloadZip(result).then(() => toast('ZIP descargado'))}>
+              <Button variant="primary" disabled={busy} data-testid="export-download-zip" onClick={() => void downloadZip(result).then(() => toast('ZIP descargado'))}>
                 <Download size={14} /> Descargar {result.name}.zip
               </Button>
             )}
@@ -101,6 +133,15 @@ export function ExportDialog({ result, onClose }: { result: ExportResult | null;
               </button>
             ))}
           </div>
+
+          {onExcludeRestrictedChange && <ExcludeRestrictedToggle checked={excludeRestricted} disabled={busy} onChange={onExcludeRestrictedChange} />}
+
+          {result.excluded.length > 0 && (
+            <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-xs" data-testid="export-excluded">
+              Se excluyeron {result.excluded.length} componente(s) con licencia restringida o que dependen de uno: {result.excluded.map((r) => r.id).join(', ')}. Quedan como comentario en{' '}
+              <code>src/page.tsx</code>.
+            </p>
+          )}
 
           {restricted.length > 0 && (
             <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-xs">

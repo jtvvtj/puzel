@@ -1,4 +1,5 @@
 /** Exportación del canvas: page.tsx y proyecto Vite en ZIP (usa @tgh/exporter en el navegador). */
+import { useCallback, useState } from 'react'
 import { exportProject, generatePage, zipFiles, type ExportResult, type PuckData } from '@tgh/exporter'
 import themeCss from '@/styles/theme.css?raw'
 import { loadSource, manifest } from '@/lib/registry'
@@ -11,8 +12,9 @@ const manifestLike = manifest as unknown as Parameters<typeof generatePage>[1]
 
 export const pageSource = (data: PuckData) => generatePage(data, manifestLike)
 
-export async function buildProject(data: PuckData, projectName: string): Promise<ExportResult> {
+export async function buildProject(data: PuckData, projectName: string, opts: { excludeRestricted?: boolean } = {}): Promise<ExportResult> {
   return exportProject({
+    excludeRestricted: opts.excludeRestricted ?? false,
     data,
     manifest: manifestLike,
     loadSource,
@@ -35,4 +37,29 @@ export function downloadBlob(blob: Blob, filename: string) {
   a.download = filename
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+/* ── preferencia "Excluir componentes con licencia restringida" (compartida por los export Vite y Expo) ── */
+
+const EXCLUDE_KEY = 'tgh:export:excludeRestricted'
+
+export function readExcludeRestricted(): boolean {
+  try {
+    return localStorage.getItem(EXCLUDE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+export function useExcludeRestricted(): [boolean, (v: boolean) => void] {
+  const [value, setValue] = useState(readExcludeRestricted)
+  const set = useCallback((v: boolean) => {
+    setValue(v)
+    try {
+      localStorage.setItem(EXCLUDE_KEY, v ? '1' : '0')
+    } catch {
+      /* sin almacenamiento: queda solo en memoria */
+    }
+  }, [])
+  return [value, set]
 }

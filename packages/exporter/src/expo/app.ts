@@ -6,14 +6,14 @@
  */
 import { jsxAttr, jsxElement, jsxText } from '../jsx'
 import { pascalCase, safeUrl } from '../primitives'
-import { HEIGHT_PROP, INTERNAL_PROPS, isFillItem, resolveView, slotKeys } from '../registry-node'
+import { exclusionMessage, HEIGHT_PROP, INTERNAL_PROPS, isFillItem, resolveView, slotKeys, type ExclusionInfo } from '../registry-node'
 import type { ManifestEntry, ManifestLike, PuckData, PuckNode } from '../types'
 
 export type ExpoTheme = 'light' | 'dark'
 
 export interface OmittedNode {
   type: string
-  reason: 'web-only' | 'custom-jsx' | 'icon' | 'unknown'
+  reason: 'web-only' | 'custom-jsx' | 'icon' | 'unknown' | 'restricted'
   title?: string
 }
 
@@ -172,7 +172,7 @@ const comment = (text: string) => `{/* ${text.replace(/\*\//g, '* /').replace(/[
 
 /* ───────────────────────── generador ───────────────────────── */
 
-export function generateExpoAppSource(data: PuckData, manifest: ManifestLike, opts: { theme?: ExpoTheme; title?: string } = {}): ExpoAppSource {
+export function generateExpoAppSource(data: PuckData, manifest: ManifestLike, opts: { theme?: ExpoTheme; title?: string; exclude?: Map<string, ExclusionInfo> } = {}): ExpoAppSource {
   const theme: ExpoTheme = opts.theme ?? 'light'
   const C: Palette = EXPO_COLORS[theme]
   const itemsById = new Map(manifest.items.map((i) => [i.id, i]))
@@ -403,6 +403,11 @@ export function generateExpoAppSource(data: PuckData, manifest: ManifestLike, op
     if (!item) {
       warnings.push(`Componente desconocido "${node.type}": se omitió del código exportado.`)
       return omit(node, 'unknown', `Componente no disponible: ${node.type}`)
+    }
+    const ex = opts.exclude?.get(item.id)
+    if (ex) {
+      warnings.push(exclusionMessage(item.id, ex))
+      return omit(node, 'restricted', `Componente omitido (licencia restringida): ${item.id}`, item.title)
     }
     if (!isNativeItem(item)) {
       warnings.push(`${item.id} es solo web (runtime ${item.runtime}); se omitió del proyecto Expo.`)

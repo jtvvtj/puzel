@@ -7,6 +7,8 @@ import { Smartphone } from 'lucide-react'
 import { exportExpoProject, zipFiles, type ExpoExportResult, type PuckData } from '@tgh/exporter'
 import { loadSource, manifest } from '@/lib/registry'
 import { Button, Dialog, toast } from '@/components/ui'
+import { useExcludeRestricted } from '@/lib/canvas/export'
+import { ExcludeRestrictedToggle } from './ExportDialog'
 
 const REG = '../../../../../packages/registry/'
 const libSources = import.meta.glob<string>('../../../../../packages/registry/lib/*', { query: '?raw', import: 'default' })
@@ -26,8 +28,9 @@ function download(bytes: Uint8Array, filename: string) {
 export function ExportExpoButton({ getData, projectName = 'mi-app' }: { getData: () => unknown; projectName?: string }) {
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState<ExpoExportResult | null>(null)
+  const [excludeRestricted, setExcludeRestricted] = useExcludeRestricted()
 
-  const prepare = async () => {
+  const prepare = async (exclude = excludeRestricted) => {
     setBusy(true)
     try {
       setResult(
@@ -38,6 +41,7 @@ export function ExportExpoButton({ getData, projectName = 'mi-app' }: { getData:
           loadLibSource: async (path) => (await libSources[`${REG}lib/${path}`]?.()) ?? null,
           loadLicense: async (library) => (await licenses[`${REG}items/${library}/LICENSE`]?.()) ?? null,
           projectName,
+          excludeRestricted: exclude,
         }),
       )
     } catch (e) {
@@ -66,6 +70,7 @@ export function ExportExpoButton({ getData, projectName = 'mi-app' }: { getData:
               </Button>
               <Button
                 variant="primary"
+                disabled={busy}
                 onClick={() =>
                   void zipFiles(result.files, result.name).then((bytes) => {
                     download(bytes, `${result.name}-expo.zip`)
@@ -85,15 +90,28 @@ export function ExportExpoButton({ getData, projectName = 'mi-app' }: { getData:
               {Object.keys(result.files).length} archivos · {result.items.length} componentes móviles de {result.libraries.length} librerías ·{' '}
               {Object.keys(result.dependencies).length} dependencias.
             </p>
+            <ExcludeRestrictedToggle
+              checked={excludeRestricted}
+              disabled={busy}
+              onChange={(v) => {
+                setExcludeRestricted(v)
+                void prepare(v)
+              }}
+            />
+            {result.excluded.length > 0 && (
+              <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-amber-700 dark:text-amber-300">
+                Se excluyeron {result.excluded.length} componente(s) con licencia restringida: {result.excluded.map((r) => r.id).join(', ')} (quedan comentados en App.tsx).
+              </p>
+            )}
             <pre className="overflow-x-auto rounded-md bg-neutral-950 p-3 font-mono text-xs text-neutral-100">{result.commands.map((c) => c.command).join('\n')}</pre>
             {result.items.length === 0 && (
               <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-amber-700 dark:text-amber-300">
                 El canvas no tiene componentes React Native: la app solo tendrá las primitivas (títulos, textos, botones, imágenes). Agrega componentes con plataforma móvil desde el libro.
               </p>
             )}
-            {result.omitted.length > 0 && (
+            {result.omitted.some((o) => o.reason !== 'restricted') && (
               <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-amber-700 dark:text-amber-300">
-                Se omitieron {result.omitted.length} bloque(s) solo web (quedan comentados en App.tsx).
+                Se omitieron {result.omitted.filter((o) => o.reason !== 'restricted').length} bloque(s) solo web (quedan comentados en App.tsx).
               </p>
             )}
             {result.restricted.length > 0 && (

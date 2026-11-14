@@ -6,7 +6,7 @@
 import { tryFormatTsx } from './format'
 import { depName, importSpecifiers, packageName, parseRegSpecifier, rewriteRegistryImports } from './imports'
 import { generatePageSource, type CustomComponentFile } from './page'
-import { isRestricted } from './registry-node'
+import { exclusionMessage, isRestricted, restrictedClosure } from './registry-node'
 import { shadcnCommands as buildShadcnCommands } from './shadcn'
 import { PERMISSIVE_ICON_SETS } from './icons'
 import type { FileMap, LibraryInfo, ManifestEntry, ManifestLike, PuckData } from './types'
@@ -27,6 +27,11 @@ export interface ExportInput {
   registryVersions?: Record<string, string>
   projectName?: string
   theme?: 'light' | 'dark'
+  /**
+   * Omite los items con licencia `restricted` (y los que dependen de ellos): en page.tsx quedan como
+   * comentario, no se copian, no suman dependencias ni avisos de licencia. Por defecto false.
+   */
+  excludeRestricted?: boolean
 }
 
 export interface RestrictedUse {
@@ -48,6 +53,8 @@ export interface ExportResult {
   items: ManifestEntry[]
   libraries: (LibraryInfo & { items: string[] })[]
   restricted: RestrictedUse[]
+  /** items excluidos por `excludeRestricted` (los del canvas y los arrastrados por dependencias) */
+  excluded: RestrictedUse[]
   warnings: string[]
   commands: { label: string; command: string }[]
   /** comandos `npx shadcn add` alternativos para items que vienen de registries shadcn */
@@ -85,7 +92,10 @@ export async function exportProject(input: ExportInput): Promise<ExportResult> {
   const title = (typeof data.root?.props?.title === 'string' && data.root.props.title.trim()) || input.projectName || 'Mi proyecto'
   const name = slugify(input.projectName || title)
 
-  const page = generatePageSource(data, manifest)
+  const exclude = input.excludeRestricted ? restrictedClosure(manifest) : undefined
+  const excludedIds = new Set<string>()
+  const page = generatePageSource(data, manifest, { exclude })
+  for (const id of page.excluded) excludedIds.add(id)
   const warnings = [...page.warnings]
   const files: FileMap = {}
   const npm = new Set<string>(BASE_RUNTIME_DEPS)
@@ -119,6 +129,13 @@ export async function exportProject(input: ExportInput): Promise<ExportResult> {
 
   while (queue.length) {
     const { item, demo } = queue.shift()!
+    const ex = exclude?.get(item.id)
+    if (ex) {
+      // un import directo (no declarado en registryDependencies) hacia un item excluido: queda roto
+      if (!excludedIds.has(item.id)) warnings.push(`${exclusionMessage(item.id, ex)} Revisa los imports que lo usan.`)
+      excludedIds.add(item.id)
+      continue
+    }
     const prev = included.get(item.id)
     if (prev && (prev.demo || !demo)) continue
     const needFiles = prev ? (demo && item.demo ? [item.demo] : []) : [...item.files, ...(demo && item.demo ? [item.demo] : [])]
@@ -201,6 +218,10 @@ export async function exportProject(input: ExportInput): Promise<ExportResult> {
   const restricted: RestrictedUse[] = includedItems
     .filter((it) => isRestricted(it, libsById.get(it.library)?.licenseKind))
     .map((it) => ({ id: it.id, title: it.title, license: it.source.license, library: it.library }))
+  const excluded: RestrictedUse[] = [...excludedIds]
+    .sort()
+    .map((id) => itemsById.get(id)!)
+    .map((it) => ({ id: it.id, title: it.title, license: it.source.license, library: it.library }))
   const licenseTexts = new Map<string, string | null>()
   for (const l of libraries) licenseTexts.set(l.library, input.loadLicense ? await input.loadLicense(l.library).catch(() => null) : null)
 
@@ -254,7 +275,7 @@ export async function exportProject(input: ExportInput): Promise<ExportResult> {
     .map(([k, v]) => (v === 'latest' ? k : `${k}@${v}`))
     .map((s) => (/^[\w@/.^~-]+$/.test(s) ? s : `"${s}"`))
     .join(' ')}`
-  files['README.md'] = readmeMd({ title, name, libraries, restricted, commands, dependencies })
+  files['README.md'] = readmeMd({ title, name, libraries, restricted, excluded, commands, dependencies })
 
   return {
     name,
@@ -265,6 +286,7 @@ export async function exportProject(input: ExportInput): Promise<ExportResult> {
     items: includedItems,
     libraries,
     restricted,
+    excluded,
     warnings: [...new Set(warnings)],
     commands,
     shadcnCommands,
@@ -451,6 +473,7 @@ function readmeMd(o: {
   name: string
   libraries: ExportResult['libraries']
   restricted: RestrictedUse[]
+  excluded?: RestrictedUse[]
   commands: ExportResult['commands']
   dependencies: Record<string, string>
 }) {
@@ -487,6 +510,17 @@ function readmeMd(o: {
     ...(o.restricted.length
       ? [
           '> **Atención, licencias restringidas:** ' + o.restricted.map((r) => `\`${r.id}\``).join(', ') + ' no se pueden redistribuir libremente. Úsalos solo en privado o reemplázalos antes de publicar.',
+          '',
+        ]
+      : []),
+    ...(o.excluded?.length
+      ? [
+          '## Componentes excluidos',
+          '',
+          'Se exportó con la opción «Excluir componentes con licencia restringida». Estos componentes no se copiaron',
+          '(en `src/page.tsx` quedan como comentario `Componente omitido`); reemplázalos por alternativas con licencia permisiva:',
+          '',
+          ...o.excluded.map((r) => `- \`${r.id}\``),
           '',
         ]
       : []),

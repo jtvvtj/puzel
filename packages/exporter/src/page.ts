@@ -7,7 +7,7 @@
  */
 import { jsxAttr, jsxElement, jsxText, isVoidTag } from './jsx'
 import { PRIMITIVES_BY_NAME, pascalCase, type ElementSpec, type SpecChild } from './primitives'
-import { fillWrapperClass, INTERNAL_PROPS, resolveView, slotKeys } from './registry-node'
+import { exclusionMessage, type ExclusionInfo, fillWrapperClass, INTERNAL_PROPS, resolveView, slotKeys } from './registry-node'
 import type { ManifestEntry, ManifestLike, PuckData, PuckNode } from './types'
 
 export interface CustomComponentFile {
@@ -26,6 +26,8 @@ export interface PageSource {
   usesIconify: boolean
   /** íconos Iconify usados (`set:nombre`), ordenados */
   icons: string[]
+  /** ids de items del canvas excluidos por licencia (opción `exclude`), sin repetir */
+  excluded: string[]
   warnings: string[]
 }
 
@@ -78,7 +80,13 @@ class Imports {
   }
 }
 
-export function generatePageSource(data: PuckData, manifest: ManifestLike, opts: { componentName?: string } = {}): PageSource {
+export interface PageOptions {
+  componentName?: string
+  /** items a omitir (p. ej. `restrictedClosure(manifest)`): se reemplazan por un comentario y un aviso */
+  exclude?: Map<string, ExclusionInfo>
+}
+
+export function generatePageSource(data: PuckData, manifest: ManifestLike, opts: PageOptions = {}): PageSource {
   const itemsById = new Map(manifest.items.map((i) => [i.id, i]))
   const imports = new Imports()
   const warnings: string[] = []
@@ -87,6 +95,7 @@ export function generatePageSource(data: PuckData, manifest: ManifestLike, opts:
   const compNames = new Map<string, string>() // `${id}#${view}` → identificador local
   let iconName: string | null = null
   const icons = new Set<string>()
+  const excluded = new Set<string>()
 
   const iconLocal = () => {
     if (!iconName) {
@@ -157,6 +166,12 @@ export function generatePageSource(data: PuckData, manifest: ManifestLike, opts:
       warnings.push(`Componente desconocido "${node.type}": se omitió del código exportado.`)
       return `{/* Componente no disponible: ${node.type.replace(/\*\//g, '')} */}`
     }
+    const ex = opts.exclude?.get(item.id)
+    if (ex) {
+      if (!excluded.has(item.id)) warnings.push(exclusionMessage(item.id, ex))
+      excluded.add(item.id)
+      return `{/* Componente omitido (licencia restringida): ${item.id.replace(/\*\//g, '')} */}`
+    }
     if (item.status === 'broken') warnings.push(`${item.id} está marcado como "broken" en el registry; revisa que compile.`)
     const view = resolveView(item, props)
     const local = registryLocal(item, view)
@@ -196,5 +211,5 @@ export function generatePageSource(data: PuckData, manifest: ManifestLike, opts:
   const main = jsxElement('main', ['className="min-h-screen bg-background text-foreground"'], body)
   const head = imports.render()
   const code = `${head ? head + '\n\n' : ''}export default function ${name}() {\n  return (\n${main}\n  )\n}\n`
-  return { code, items: [...usedItems.values()], customComponents, usesIconify: iconName !== null, icons: [...icons].sort(), warnings }
+  return { code, items: [...usedItems.values()], customComponents, usesIconify: iconName !== null, icons: [...icons].sort(), excluded: [...excluded], warnings }
 }

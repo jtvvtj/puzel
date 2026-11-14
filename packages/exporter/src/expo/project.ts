@@ -7,7 +7,7 @@
  */
 import { tryFormatTsx } from '../format'
 import { depName, importSpecifiers, packageName, parseRegSpecifier, rewriteRegistryImports } from '../imports'
-import { isRestricted } from '../registry-node'
+import { exclusionMessage, isRestricted, restrictedClosure } from '../registry-node'
 import { slugify, type RestrictedUse } from '../project'
 import type { FileMap, LibraryInfo, ManifestEntry, ManifestLike, PuckData } from '../types'
 import { REGISTRY_VERSIONS } from '../versions'
@@ -27,6 +27,8 @@ export interface ExpoExportInput {
   registryVersions?: Record<string, string>
   projectName?: string
   theme?: ExpoTheme
+  /** Omite los items con licencia `restricted` (y los que dependen de ellos). Por defecto false. */
+  excludeRestricted?: boolean
 }
 
 export interface ExpoExportResult {
@@ -42,6 +44,8 @@ export interface ExpoExportResult {
   items: ManifestEntry[]
   libraries: (LibraryInfo & { items: string[] })[]
   restricted: RestrictedUse[]
+  /** items excluidos por `excludeRestricted` */
+  excluded: RestrictedUse[]
   /** nodos del canvas que no se exportaron (solo-web, JSX personalizado, íconos, desconocidos) */
   omitted: OmittedNode[]
   warnings: string[]
@@ -75,7 +79,9 @@ export async function exportExpoProject(input: ExpoExportInput): Promise<ExpoExp
   const name = slugify(input.projectName || title)
   const theme: ExpoTheme = input.theme ?? 'light'
 
-  const app = generateExpoAppSource(data, manifest, { theme, title })
+  const exclude = input.excludeRestricted ? restrictedClosure(manifest) : undefined
+  const app = generateExpoAppSource(data, manifest, { theme, title, exclude })
+  const excludedIds = new Set<string>(app.omitted.filter((o) => o.reason === 'restricted').map((o) => o.type))
   const warnings = [...app.warnings]
   const files: FileMap = {}
   const npm = new Set<string>()
@@ -105,6 +111,12 @@ export async function exportExpoProject(input: ExpoExportInput): Promise<ExpoExp
 
   while (queue.length) {
     const { item, demo } = queue.shift()!
+    const ex = exclude?.get(item.id)
+    if (ex) {
+      if (!excludedIds.has(item.id)) warnings.push(`${exclusionMessage(item.id, ex)} Revisa los imports que lo usan.`)
+      excludedIds.add(item.id)
+      continue
+    }
     const prev = included.get(item.id)
     if (prev && (prev.demo || !demo)) continue
     const needFiles = prev ? (demo && item.demo ? [item.demo] : []) : [...item.files, ...(demo && item.demo ? [item.demo] : [])]
@@ -188,6 +200,10 @@ export async function exportExpoProject(input: ExpoExportInput): Promise<ExpoExp
   const restricted: RestrictedUse[] = includedItems
     .filter((it) => isRestricted(it, libsById.get(it.library)?.licenseKind))
     .map((it) => ({ id: it.id, title: it.title, license: it.source.license, library: it.library }))
+  const excluded: RestrictedUse[] = [...excludedIds]
+    .sort()
+    .flatMap((id) => (itemsById.get(id) ? [itemsById.get(id)!] : []))
+    .map((it) => ({ id: it.id, title: it.title, license: it.source.license, library: it.library }))
   const licenseTexts = new Map<string, string | null>()
   for (const l of libraries) licenseTexts.set(l.library, input.loadLicense ? await input.loadLicense(l.library).catch(() => null) : null)
 
@@ -241,6 +257,7 @@ export async function exportExpoProject(input: ExpoExportInput): Promise<ExpoExp
     items: includedItems,
     libraries,
     restricted,
+    excluded,
     omitted: app.omitted,
     warnings: [...new Set(warnings)],
     commands,
@@ -352,6 +369,7 @@ const OMIT_REASON: Record<OmittedNode['reason'], string> = {
   'custom-jsx': 'JSX personalizado (HTML + Tailwind)',
   icon: 'ícono de Iconify',
   unknown: 'componente desconocido',
+  restricted: 'licencia restringida (excluido a pedido)',
 }
 
 function readmeMd(o: {

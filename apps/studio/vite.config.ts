@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -20,6 +21,8 @@ export default defineConfig({
     extensions: ['.web.tsx', '.web.ts', '.web.jsx', '.web.js', '.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json'],
   },
   optimizeDeps: { include: ['react-native-web'] },
+  // vitest: los specs de Playwright (e2e/) no son tests unitarios
+  test: { exclude: ['**/node_modules/**', '**/.git/**', 'e2e/**'] },
   server: { port: 5173, fs: { allow: ['../..'] } },
   build: {
     target: 'es2022',
