@@ -1,0 +1,45 @@
+{
+  "name": "default-search-bar",
+  "title": "Buscador · Search bar example",
+  "description": "Ejemplo «Search bar example» del componente buscador de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "flowbite",
+    "search-input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DefaultSearchBar",
+  "files": [
+    "default-search-bar.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Search"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/forms/search-input/#default-search-bar",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

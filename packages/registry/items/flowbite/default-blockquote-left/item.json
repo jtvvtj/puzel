@@ -1,0 +1,45 @@
+{
+  "name": "default-blockquote-left",
+  "title": "Cita · Left",
+  "description": "Ejemplo «Left» del componente cita de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "flowbite",
+    "blockquote"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DefaultBlockquoteLeft",
+  "files": [
+    "default-blockquote-left.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "\"Flowbite is just awesome. It contains tons of predesigned components and pages starting from login screen to complex dashboard. Perfect choice for your next SaaS application.\""
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/typography/blockquote/#default-blockquote-left",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

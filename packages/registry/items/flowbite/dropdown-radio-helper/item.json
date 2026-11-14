@@ -1,0 +1,48 @@
+{
+  "name": "dropdown-radio-helper",
+  "title": "Menú desplegable · Helper text",
+  "description": "Ejemplo «Helper text» del componente menú desplegable de Flowbite (HTML + Tailwind), convertido a React; la interactividad la aporta FlowbiteScope.",
+  "library": "flowbite",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "flowbite",
+    "dropdowns",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DropdownRadioHelper",
+  "files": [
+    "dropdown-radio-helper.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "flowbite/flowbite-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Dropdown radio"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/dropdowns/#dropdown-radio-helper",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

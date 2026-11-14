@@ -1,0 +1,45 @@
+{
+  "name": "text-font-leading-normal",
+  "title": "Texto · Leading normal",
+  "description": "Ejemplo «Leading normal» del componente texto de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "flowbite",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextFontLeadingNormal",
+  "files": [
+    "text-font-leading-normal.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "The Al-powered app will help you improve yourself by analysing your everyday life."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/typography/text/#font-leading-normal",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

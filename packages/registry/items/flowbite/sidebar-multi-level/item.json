@@ -1,0 +1,49 @@
+{
+  "name": "sidebar-multi-level",
+  "title": "Barra lateral · Multi-level menu",
+  "description": "Ejemplo «Multi-level menu» del componente barra lateral de Flowbite (HTML + Tailwind), convertido a React; la interactividad la aporta FlowbiteScope.",
+  "library": "flowbite",
+  "categories": [
+    "navigation",
+    "layout"
+  ],
+  "tags": [
+    "flowbite",
+    "sidebar",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SidebarMultiLevel",
+  "files": [
+    "sidebar-multi-level.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "flowbite/flowbite-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Open sidebar"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/sidebar/#sidebar-multi-level",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

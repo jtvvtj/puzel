@@ -1,0 +1,48 @@
+{
+  "name": "timepicker-drawer",
+  "title": "Selector de hora · Drawer with timepicker",
+  "description": "Ejemplo «Drawer with timepicker» del componente selector de hora de Flowbite (HTML + Tailwind), convertido a React; la interactividad la aporta FlowbiteScope.",
+  "library": "flowbite",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "flowbite",
+    "timepicker",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TimepickerDrawer",
+  "files": [
+    "timepicker-drawer.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "flowbite/flowbite-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Set time schedule"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 880,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/forms/timepicker/#timepicker-drawer",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

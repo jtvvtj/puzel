@@ -1,0 +1,48 @@
+{
+  "name": "navbar-dropdown",
+  "title": "Barra de navegación · Navbar with dropdown",
+  "description": "Ejemplo «Navbar with dropdown» del componente barra de navegación de Flowbite (HTML + Tailwind), convertido a React; la interactividad la aporta FlowbiteScope.",
+  "library": "flowbite",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "flowbite",
+    "navbar",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NavbarDropdown",
+  "files": [
+    "navbar-dropdown.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "flowbite/flowbite-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Open main menu"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/navbar/#navbar-dropdown",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

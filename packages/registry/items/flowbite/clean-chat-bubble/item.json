@@ -1,0 +1,46 @@
+{
+  "name": "clean-chat-bubble",
+  "title": "Burbuja de chat · Clean chat bubble",
+  "description": "Ejemplo «Clean chat bubble» del componente burbuja de chat de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "card",
+    "list"
+  ],
+  "tags": [
+    "flowbite",
+    "chat-bubble"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CleanChatBubble",
+  "files": [
+    "clean-chat-bubble.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "That's awesome. I think our users will really appreciate the improvements."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 220,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/chat-bubble/#clean-chat-bubble",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "avatar-placeholder",
+  "title": "Avatar · Placeholder icon",
+  "description": "Ejemplo «Placeholder icon» del componente avatar de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [
+    "flowbite",
+    "avatar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AvatarPlaceholder",
+  "files": [
+    "avatar-placeholder.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/avatar/#avatar-placeholder",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

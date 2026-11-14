@@ -1,0 +1,48 @@
+{
+  "name": "dropdown-notification",
+  "title": "Menú desplegable · Notification bell",
+  "description": "Ejemplo «Notification bell» del componente menú desplegable de Flowbite (HTML + Tailwind), convertido a React; la interactividad la aporta FlowbiteScope.",
+  "library": "flowbite",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "flowbite",
+    "dropdowns",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DropdownNotification",
+  "files": [
+    "dropdown-notification.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "flowbite/flowbite-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "posted a new video: Glassmorphism - learn how to implement the new design trend."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 660,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/dropdowns/#dropdown-notification",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

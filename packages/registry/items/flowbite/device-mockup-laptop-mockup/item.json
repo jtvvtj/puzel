@@ -1,0 +1,39 @@
+{
+  "name": "device-mockup-laptop-mockup",
+  "title": "Maqueta de dispositivo · Laptop mockup",
+  "description": "Ejemplo «Laptop mockup» del componente maqueta de dispositivo de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "flowbite",
+    "device-mockups"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DeviceMockupLaptopMockup",
+  "files": [
+    "device-mockup-laptop-mockup.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/device-mockups/#laptop-mockup",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

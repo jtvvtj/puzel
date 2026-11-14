@@ -1,0 +1,46 @@
+{
+  "name": "checkbox-horizontal-list",
+  "title": "Checkbox · Horizontal list group",
+  "description": "Ejemplo «Horizontal list group» del componente checkbox de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "flowbite",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CheckboxHorizontalList",
+  "files": [
+    "checkbox-horizontal-list.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Identification"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/forms/checkbox/#checkbox-horizontal-list",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}
