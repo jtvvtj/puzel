@@ -1,1 +1,774 @@
-[]
+[
+  {
+    "id": "dashboardblocks/activity-feed-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'tone')\n\nThe above error occurred in the <ActivityFeed2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'tone')\n ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'tone')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/ai-usage",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'cached')\n\nThe above error occurred in the <TokenSplitBar> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'cached",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'cached')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/ai-usage-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'input')\n\nThe above error occurred in the <AiUsage4> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'input')\n    ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'input')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/alerts",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'tone')\n\nThe above error occurred in the <SeverityLabel> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'tone')\n ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'tone')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/animated-number",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'toString')\n\nThe above error occurred in the <AnimatedNumber> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'toS",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'toString')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/announcements",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <Announcements> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n   ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/app-shell-01",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading '0')\n\nThe above error occurred in the <AppShell1> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading '0')\n    at AppS",
+      "ErrorBoundary: Cannot read properties of undefined (reading '0')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/app-shell",
+    "errors": [
+      "Error: useSidebar must be used within a SidebarProvider.\n\nThe above error occurred in the <AppBrand> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n Error: useSidebar must be used within a SidebarProvider.\n    at useSidebar (h",
+      "ErrorBoundary: useSidebar must be used within a SidebarProvider."
+    ]
+  },
+  {
+    "id": "dashboardblocks/app-shell-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading '0')\n\nThe above error occurred in the <AppShell3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading '0')\n    at AppS",
+      "ErrorBoundary: Cannot read properties of undefined (reading '0')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/app-shell-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <AppNav> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    at App",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/app-shell-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'name')\n\nThe above error occurred in the <UserMenu> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'name')\n    at",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'name')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/auth-01",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'name')\n\nThe above error occurred in the <Auth1> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'name')\n    at Au",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'name')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/billing",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'tone')\n\nThe above error occurred in the <InvoiceStatusLabel> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'ton",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'tone')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/billing-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <Billing2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getTime')\n",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getTime')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/billing-05",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'interval')\n\nThe above error occurred in the <Billing5> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'interval'",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'interval')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/breakdown",
+    "errors": [
+      "InvalidCharacterError: Failed to execute 'createElement' on 'Document': The tag name provided ('color-mix(in oklab, var(--color-muted-foreground) 35%, transparent)') is not a valid name.\n\nThe above error occurred in the <color-mix(in oklab, var(--color-muted-foreground) 35%, transparent)> component.",
+      "ErrorBoundary: Failed to execute 'createElement' on 'Document': The tag name provided ('color-mix(in oklab, var(--color-muted-foreground) 35%, transparent)') is not a valid name."
+    ]
+  },
+  {
+    "id": "dashboardblocks/breakdown-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'find')\n\nThe above error occurred in the <Breakdown2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'find')\n    ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'find')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/calendar-01",
+    "errors": [
+      "RangeError: Invalid time value\n\nThe above error occurred in the <Calendar1> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n RangeError: Invalid time value\n    at DateTimeFormat.formatToParts (<anonymous>)\n    at zonedParts (ht",
+      "ErrorBoundary: Invalid time value"
+    ]
+  },
+  {
+    "id": "dashboardblocks/calendar",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'color')\n\nThe above error occurred in the <CalendarEventDetails> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading '",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'color')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/calendar-03",
+    "errors": [
+      "RangeError: Invalid time value\n\nThe above error occurred in the <Calendar3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n RangeError: Invalid time value\n    at DateTimeFormat.formatToParts (<anonymous>)\n    at zonedParts (ht",
+      "ErrorBoundary: Invalid time value"
+    ]
+  },
+  {
+    "id": "dashboardblocks/calendar-02",
+    "errors": [
+      "RangeError: Invalid time value\n\nThe above error occurred in the <Calendar2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n RangeError: Invalid time value\n    at DateTimeFormat.formatToParts (<anonymous>)\n    at zonedParts (ht",
+      "ErrorBoundary: Invalid time value"
+    ]
+  },
+  {
+    "id": "dashboardblocks/calendar-04",
+    "errors": [
+      "RangeError: Invalid time value\n\nThe above error occurred in the <Calendar4> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n RangeError: Invalid time value\n    at DateTimeFormat.formatToParts (<anonymous>)\n    at zonedParts (ht",
+      "ErrorBoundary: Invalid time value"
+    ]
+  },
+  {
+    "id": "dashboardblocks/chart-panel-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <ChartPanel3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    a",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/chart-panel-06",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <ChartPanel6> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    a",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/choice-cards",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <ChoiceCards> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    a"
+    ]
+  },
+  {
+    "id": "dashboardblocks/command-menu",
+    "errors": [
+      "?\n\n?\n\n?\n TypeError: Cannot read properties of undefined (reading '0')\n    at CommandMenu (http://localhost:5612/@fs/ruta/al/proyecto/packages/registry/items/dashboardblocks/command-menu/command-menu.tsx:53:23)\n    at Object.react_stack_bottom_frame (http://localhost:5612/node_modules/.vite/deps/clien"
+    ]
+  },
+  {
+    "id": "dashboardblocks/command-menu-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'heading')\n\nThe above error occurred in the <CommandMenu> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'heading",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'heading')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/comments",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'avatar')\n\nThe above error occurred in the <CommentAvatar> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'avatar",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'avatar')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/comments-01",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'avatar')\n\nThe above error occurred in the <CommentAvatar> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'avatar",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'avatar')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/comments-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <Comments2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    at ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/comments-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'title')\n\nThe above error occurred in the <Comments3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'title')\n   ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'title')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/comments-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <Comments4> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    at ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/dashboard-01",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <Dashboard1> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getTime'"
+    ]
+  },
+  {
+    "id": "dashboardblocks/dashboard-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <Dashboard4> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getTime'",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getTime')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/dashboard-05",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <Dashboard5> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getTime'",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getTime')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/dashboard-header-01",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <DashboardHeader1> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'ge",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getTime')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/dashboard-header",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <AddFilterMenu> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n   ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/dashboard-header-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <DashboardHeader2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'ge",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getTime')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/dashboard-header-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <DashboardHeader3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'ge",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getTime')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/dashboard-header-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <DateRangePicker> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'get",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getTime')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/data-table",
+    "errors": [
+      "TypeError: Cannot destructure property 'column' of 'header' as it is undefined.\n\nThe above error occurred in the <DataTableColumnHead> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot destructure property 'col",
+      "ErrorBoundary: Cannot destructure property 'column' of 'header' as it is undefined."
+    ]
+  },
+  {
+    "id": "dashboardblocks/deployments",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <DeployHistory> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n   ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/distribution",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'length')\n\nThe above error occurred in the <BoxPlot> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'length')\n   ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'length')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/error-pages-01",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <ErrorPages1> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    a",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/error-pages-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'name')\n\nThe above error occurred in the <ErrorPages2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'name')\n   ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'name')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/error-pages-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <ErrorPages4> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getTime",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getTime')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/feedback",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <SentimentChart> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n  ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/error-pages-05",
+    "errors": [
+      "TypeError: reasons[reason] is not a function\n\nThe above error occurred in the <ErrorPages5> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: reasons[reason] is not a function\n    at ErrorPages5 (http://localhost:5612",
+      "ErrorBoundary: reasons[reason] is not a function"
+    ]
+  },
+  {
+    "id": "dashboardblocks/files",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'findIndex')\n\nThe above error occurred in the <FileActionsMenu> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'f",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'findIndex')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/files-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'id')\n\nThe above error occurred in the <Files4> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'id')\n    at Files",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'id')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/flow",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <FlowChart> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    at ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/flow-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'revenue')\n\nThe above error occurred in the <Flow3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'revenue')\n   ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'revenue')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/forecast",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'tone')\n\nThe above error occurred in the <ForecastStatusLabel> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'to",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'tone')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/forecast-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <Forecast2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getTime')",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getTime')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/forecast-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'base')\n\nThe above error occurred in the <Forecast4> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'base')\n    a",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'base')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/forms-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading '0')\n\nThe above error occurred in the <Forms2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading '0')\n    at Forms2 ",
+      "ErrorBoundary: Cannot read properties of undefined (reading '0')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/forms-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading '0')\n\nThe above error occurred in the <Forms3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading '0')\n    at Forms3 ",
+      "ErrorBoundary: Cannot read properties of undefined (reading '0')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/funnel-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <Funnel4> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    at Fu",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/gauge",
+    "errors": [
+      "Received NaN for the `strokeDashoffset` attribute. If this is expected, cast the value to a string. strokeDashoffset"
+    ]
+  },
+  {
+    "id": "dashboardblocks/gauge-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'length')\n\nThe above error occurred in the <Gauge2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'length')\n    ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'length')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/gauge-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'warning')\n\nThe above error occurred in the <Gauge3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'warning')\n  ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'warning')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/goals-01",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <Goals1> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getTime')\n  ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getTime')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/goals-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'length')\n\nThe above error occurred in the <Goals3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'length')\n    ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'length')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/heatmap-01",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'charAt')\n\nThe above error occurred in the <Heatmap1> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'charAt')\n  ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'charAt')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/heatmap-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getUTCDay')\n\nThe above error occurred in the <Heatmap3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getUTCDa",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getUTCDay')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/insights",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'length')\n\nThe above error occurred in the <InsightDrivers> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'lengt",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'length')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/inventory-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <Inventory4> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getTime'",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getTime')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/invoice",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'toUpperCase')\n\nThe above error occurred in the <Barcode> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'toUpper",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'toUpperCase')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/invoice-01",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <Invoice1> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getTime')\n",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getTime')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/invoice-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'reduce')\n\nThe above error occurred in the <Invoice2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'reduce')\n  ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'reduce')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/invoice-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <Invoice3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getTime')\n",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getTime')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/invoice-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'name')\n\nThe above error occurred in the <Invoice4> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'name')\n    at",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'name')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/kanban-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'lost')\n\nThe above error occurred in the <Kanban2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'lost')\n    at ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'lost')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/kanban-03",
+    "errors": [
+      "TypeError: columns is not iterable\n\nThe above error occurred in the <Kanban3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: columns is not iterable\n    at Kanban3 (http://localhost:5612/@fs/ruta/al/proyecto/package",
+      "ErrorBoundary: columns is not iterable"
+    ]
+  },
+  {
+    "id": "dashboardblocks/kpi-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'filters')\n\nThe above error occurred in the <KPI4> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'filters')\n    ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'filters')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/kpi-05",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <KPI5> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    at KPI5 ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/kpi-provenance",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'description')\n\nThe above error occurred in the <KPIProvenance> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'd",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'description')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/line-chart-kpi-01",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'charAt')\n\nThe above error occurred in the <LineChartKPI1> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'charAt",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'charAt')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/onboarding-01",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'find')\n\nThe above error occurred in the <Onboarding1> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'find')\n   ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'find')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/onboarding-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <Onboarding2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    a",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/option-select",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <OptionSelect> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/onboarding-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <OptionSelect> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/page-header-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <PageHeader2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    a",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/page-header-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'href')\n\nThe above error occurred in the <PageHeader3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'href')\n   ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'href')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/page-header-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'toLowerCase')\n\nThe above error occurred in the <PageHeader4> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'toL",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'toLowerCase')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/pipeline-01",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <Pipeline1> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    at ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/pipeline-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <Pipeline3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    at ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/pipeline-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <Pipeline4> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    at ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/retention",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <CohortTable> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    a"
+    ]
+  },
+  {
+    "id": "dashboardblocks/scatter",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'text')\n\nThe above error occurred in the <RiskLevelLabel> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'text')\n",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'text')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/scatter-01",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <Scatter1> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    at S",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/scatter-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <Scatter3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    at S",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/scatter-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading '1')\n\nThe above error occurred in the <Scatter2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading '1')\n    at Scatt",
+      "ErrorBoundary: Cannot read properties of undefined (reading '1')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/schedule",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'calendar')\n\nThe above error occurred in the <EventRow> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'calendar'",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'calendar')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/schedule-02",
+    "errors": [
+      "RangeError: Invalid time value\n\nThe above error occurred in the <Schedule2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n RangeError: Invalid time value\n    at DateTimeFormat.formatToParts (<anonymous>)\n    at zonedParts (ht",
+      "ErrorBoundary: Invalid time value"
+    ]
+  },
+  {
+    "id": "dashboardblocks/schedule-04",
+    "errors": [
+      "RangeError: Invalid time value\n\nThe above error occurred in the <Schedule4> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n RangeError: Invalid time value\n    at DateTimeFormat.formatToParts (<anonymous>)\n    at zonedParts (ht",
+      "ErrorBoundary: Invalid time value"
+    ]
+  },
+  {
+    "id": "dashboardblocks/security",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'tone')\n\nThe above error occurred in the <AuditSeverityLabel> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'ton",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'tone')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/settings",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'tone')\n\nThe above error occurred in the <ConnectionStatusLabel> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading '",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'tone')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/settings-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'filter')\n\nThe above error occurred in the <Settings3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'filter')\n ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'filter')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/settings-06",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'map')\n\nThe above error occurred in the <Settings6> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'map')\n    at ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'map')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/spend-01",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <Spend1> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getTime')\n  ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getTime')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/states-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'length')\n\nThe above error occurred in the <States3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'length')\n   ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'length')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/status",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'tone')\n\nThe above error occurred in the <StatusIndicator> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'tone')",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'tone')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/status-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'length')\n\nThe above error occurred in the <Status3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'length')\n   ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'length')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/team",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'slice')\n\nThe above error occurred in the <AvatarStack> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'slice')\n ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'slice')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/team-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <Team4> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getTime')\n   ",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getTime')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/timeline",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getUTCMonth')\n\nThe above error occurred in the <Timeline> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getUTC",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getUTCMonth')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/timeline-03",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getUTCMonth')\n\nThe above error occurred in the <Timeline3> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getUT",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getUTCMonth')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/timeline-04",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getUTCMonth')\n\nThe above error occurred in the <Timeline4> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getUT",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getUTCMonth')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/usage-meter-01",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <UsageMeter1> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getTime",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'getTime')"
+    ]
+  },
+  {
+    "id": "dashboardblocks/usage-meter-02",
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'toLowerCase')\n\nThe above error occurred in the <UsageMeter2> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'toL",
+      "ErrorBoundary: Cannot read properties of undefined (reading 'toLowerCase')"
+    ]
+  }
+]
