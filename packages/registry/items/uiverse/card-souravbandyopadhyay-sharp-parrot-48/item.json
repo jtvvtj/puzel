@@ -1,0 +1,50 @@
+{
+  "name": "card-souravbandyopadhyay-sharp-parrot-48",
+  "title": "Tarjeta Sharp Parrot",
+  "description": "Tarjeta de Uiverse.io creado por SouravBandyopadhyay. Etiquetas: card, profilecard, business card, portfolio, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "profilecard",
+    "business card",
+    "portfolio",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardSouravbandyopadhyaySharpParrot48",
+  "files": [
+    "card-souravbandyopadhyay-sharp-parrot-48.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Portfolio"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SouravBandyopadhyay/sharp-parrot-48",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SouravBandyopadhyay",
+    "attribution": "From Uiverse.io by SouravBandyopadhyay"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

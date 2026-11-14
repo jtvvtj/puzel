@@ -1,0 +1,48 @@
+{
+  "name": "neo-inputs-1",
+  "title": "Campo neobrutalista: Base",
+  "description": "Campo neobrutalista de HyperUI (Inputs). Base",
+  "library": "hyperui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "neobrutalism",
+    "inputs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NeoInputs1",
+  "files": [
+    "neo-inputs-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Email"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/neobrutalism/inputs",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

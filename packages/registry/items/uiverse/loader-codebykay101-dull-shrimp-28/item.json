@@ -1,0 +1,44 @@
+{
+  "name": "loader-codebykay101-dull-shrimp-28",
+  "title": "Loader Dull Shrimp",
+  "description": "Loader de Uiverse.io creado por codebykay101. Etiquetas: animation, neon, css, effects.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "neon",
+    "css",
+    "effects"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderCodebykay101DullShrimp28",
+  "files": [
+    "loader-codebykay101-dull-shrimp-28.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/codebykay101/dull-shrimp-28",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "codebykay101",
+    "attribution": "From Uiverse.io by codebykay101"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

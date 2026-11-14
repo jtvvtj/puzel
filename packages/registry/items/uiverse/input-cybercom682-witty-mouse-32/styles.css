@@ -1,0 +1,38 @@
+.tgh-uiverse-input-cybercom682-witty-mouse-32 .number-control {
+  display: flex;
+  align-items: center;
+}
+
+.tgh-uiverse-input-cybercom682-witty-mouse-32 .number-left::before, .tgh-uiverse-input-cybercom682-witty-mouse-32 .number-right::after {
+  content: attr(data-content);
+  background-color: #333333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid black;
+  width: 20px;
+  color: white;
+  transition: background-color 0.3s;
+  cursor: pointer;
+}
+
+.tgh-uiverse-input-cybercom682-witty-mouse-32 .number-left::before {
+  content: "-";
+}
+
+.tgh-uiverse-input-cybercom682-witty-mouse-32 .number-right::after {
+  content: "+";
+}
+
+.tgh-uiverse-input-cybercom682-witty-mouse-32 .number-quantity {
+  padding: 0.25rem;
+  border: 0;
+  width: 50px;
+  -moz-appearance: textfield;
+  border-top: 1px solid black;
+  border-bottom: 1px solid black;
+}
+
+.tgh-uiverse-input-cybercom682-witty-mouse-32 .number-left:hover::before, .tgh-uiverse-input-cybercom682-witty-mouse-32 .number-right:hover::after {
+  background-color: #666666;
+}

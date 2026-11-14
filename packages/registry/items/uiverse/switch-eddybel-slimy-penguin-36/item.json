@@ -1,0 +1,41 @@
+{
+  "name": "switch-eddybel-slimy-penguin-36",
+  "title": "Interruptor Slimy Penguin",
+  "description": "Interruptor de Uiverse.io creado por EddyBel. Etiquetas: switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchEddybelSlimyPenguin36",
+  "files": [
+    "switch-eddybel-slimy-penguin-36.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/EddyBel/slimy-penguin-36",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "EddyBel",
+    "attribution": "From Uiverse.io by EddyBel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

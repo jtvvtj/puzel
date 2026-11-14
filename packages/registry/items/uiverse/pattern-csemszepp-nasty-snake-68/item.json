@@ -1,0 +1,43 @@
+{
+  "name": "pattern-csemszepp-nasty-snake-68",
+  "title": "Patrón Nasty Snake",
+  "description": "Patrón de Uiverse.io creado por csemszepp. Etiquetas: simple, pattern, christmas.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "pattern",
+    "christmas"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternCsemszeppNastySnake68",
+  "files": [
+    "pattern-csemszepp-nasty-snake-68.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/csemszepp/nasty-snake-68",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "csemszepp",
+    "attribution": "From Uiverse.io by csemszepp"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

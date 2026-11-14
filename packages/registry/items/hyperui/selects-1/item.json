@@ -1,0 +1,48 @@
+{
+  "name": "selects-1",
+  "title": "Select: Base",
+  "description": "Select de HyperUI (Selects). Base",
+  "library": "hyperui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "selects"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Selects1",
+  "files": [
+    "selects-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Headliner"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/selects",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

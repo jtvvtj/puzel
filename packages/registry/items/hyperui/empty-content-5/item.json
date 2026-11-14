@@ -1,0 +1,53 @@
+{
+  "name": "empty-content-5",
+  "title": "Contenido vacío: No stock",
+  "description": "Contenido vacío de HyperUI (Empty Content). No stock",
+  "library": "hyperui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "empty-content"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EmptyContent5",
+  "files": [
+    "empty-content-5.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Out of stock"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "This item is currently unavailable. Check back soon or explore similar products."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/empty-content",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

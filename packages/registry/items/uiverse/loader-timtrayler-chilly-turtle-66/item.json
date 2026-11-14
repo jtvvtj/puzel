@@ -1,0 +1,41 @@
+{
+  "name": "loader-timtrayler-chilly-turtle-66",
+  "title": "Loader Chilly Turtle",
+  "description": "Loader de Uiverse.io creado por TimTrayler. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderTimtraylerChillyTurtle66",
+  "files": [
+    "loader-timtrayler-chilly-turtle-66.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/TimTrayler/chilly-turtle-66",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TimTrayler",
+    "attribution": "From Uiverse.io by TimTrayler"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

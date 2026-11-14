@@ -1,0 +1,50 @@
+{
+  "name": "tooltip-yaya12085-average-earwig-11",
+  "title": "Tooltip Average Earwig",
+  "description": "Tooltip de Uiverse.io creado por Yaya12085. Etiquetas: tooltip, icon, message, custom.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "icon",
+    "message",
+    "custom"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipYaya12085AverageEarwig11",
+  "files": [
+    "tooltip-yaya12085-average-earwig-11.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Uiverse.io"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Yaya12085/average-earwig-11",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Yaya12085",
+    "attribution": "From Uiverse.io by Yaya12085"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

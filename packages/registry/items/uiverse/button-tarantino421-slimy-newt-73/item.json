@@ -1,0 +1,49 @@
+{
+  "name": "button-tarantino421-slimy-newt-73",
+  "title": "Botón Slimy Newt",
+  "description": "Botón de Uiverse.io creado por tarantino421. Etiquetas: button, hover button, snow.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "hover button",
+    "snow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonTarantino421SlimyNewt73",
+  "files": [
+    "button-tarantino421-slimy-newt-73.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "SNOW"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/tarantino421/slimy-newt-73",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tarantino421",
+    "attribution": "From Uiverse.io by tarantino421"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "switch-admin12121-massive-dodo-67",
+  "title": "Interruptor Massive Dodo",
+  "description": "Interruptor de Uiverse.io creado por Admin12121. Etiquetas: switch, animated, click effect.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "animated",
+    "click effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchAdmin12121MassiveDodo67",
+  "files": [
+    "switch-admin12121-massive-dodo-67.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Admin12121/massive-dodo-67",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Admin12121",
+    "attribution": "From Uiverse.io by Admin12121"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

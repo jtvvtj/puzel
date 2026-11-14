@@ -1,0 +1,49 @@
+{
+  "name": "card-ahmed150up-clever-fly-79",
+  "title": "Tarjeta Clever Fly",
+  "description": "Tarjeta de Uiverse.io creado por ahmed150up. Etiquetas: card, chat, chatgpt.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "chat",
+    "chatgpt"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAhmed150upCleverFly79",
+  "files": [
+    "card-ahmed150up-clever-fly-79.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ahmed150up/clever-fly-79",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ahmed150up",
+    "attribution": "From Uiverse.io by ahmed150up"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

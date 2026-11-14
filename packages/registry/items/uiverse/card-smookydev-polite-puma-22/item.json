@@ -1,0 +1,53 @@
+{
+  "name": "card-smookydev-polite-puma-22",
+  "title": "Tarjeta Polite Puma",
+  "description": "Tarjeta de Uiverse.io creado por SmookyDev. Etiquetas: neumorphism, minimalist, card, product, cool card, card animation, card hover, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "minimalist",
+    "card",
+    "product",
+    "cool card",
+    "card animation",
+    "card hover",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardSmookydevPolitePuma22",
+  "files": [
+    "card-smookydev-polite-puma-22.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "One of Kind & Unique Plants Collection Here at SMKY."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SmookyDev/polite-puma-22",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SmookyDev",
+    "attribution": "From Uiverse.io by SmookyDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

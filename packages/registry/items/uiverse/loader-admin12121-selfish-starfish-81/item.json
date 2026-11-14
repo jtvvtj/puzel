@@ -1,0 +1,43 @@
+{
+  "name": "loader-admin12121-selfish-starfish-81",
+  "title": "Loader Selfish Starfish",
+  "description": "Loader de Uiverse.io creado por Admin12121. Etiquetas: loader, animal, trending.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "animal",
+    "trending"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAdmin12121SelfishStarfish81",
+  "files": [
+    "loader-admin12121-selfish-starfish-81.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Admin12121/selfish-starfish-81",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Admin12121",
+    "attribution": "From Uiverse.io by Admin12121"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

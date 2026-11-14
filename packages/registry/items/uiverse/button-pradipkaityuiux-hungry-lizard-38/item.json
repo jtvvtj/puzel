@@ -1,0 +1,50 @@
+{
+  "name": "button-pradipkaityuiux-hungry-lizard-38",
+  "title": "Botón Hungry Lizard",
+  "description": "Botón de Uiverse.io creado por pradipkaityuiux. Etiquetas: button, oval button, desined button, bootsrap button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "oval button",
+    "desined button",
+    "bootsrap button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonPradipkaityuiuxHungryLizard38",
+  "files": [
+    "button-pradipkaityuiux-hungry-lizard-38.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Subscribe"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/pradipkaityuiux/hungry-lizard-38",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "pradipkaityuiux",
+    "attribution": "From Uiverse.io by pradipkaityuiux"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

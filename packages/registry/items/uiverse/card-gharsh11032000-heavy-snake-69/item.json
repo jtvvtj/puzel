@@ -1,0 +1,54 @@
+{
+  "name": "card-gharsh11032000-heavy-snake-69",
+  "title": "Tarjeta Heavy Snake",
+  "description": "Tarjeta de Uiverse.io creado por gharsh11032000. Etiquetas: animation, card, hover effect, css effect, cool card, cardhover, card animation, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "card",
+    "hover effect",
+    "css effect",
+    "cool card",
+    "cardhover",
+    "card animation",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardGharsh11032000HeavySnake69",
+  "files": [
+    "card-gharsh11032000-heavy-snake-69.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Modi laboriosam at voluptas minus culpa deserunt delectus sapiente inventore pariatur"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gharsh11032000/heavy-snake-69",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gharsh11032000",
+    "attribution": "From Uiverse.io by gharsh11032000"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "neo-buttons-1",
+  "title": "Botón neobrutalista: Base",
+  "description": "Botón neobrutalista de HyperUI (Buttons). Base",
+  "library": "hyperui",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "neobrutalism",
+    "buttons"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NeoButtons1",
+  "files": [
+    "neo-buttons-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Click Here"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/neobrutalism/buttons",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

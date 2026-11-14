@@ -1,0 +1,49 @@
+{
+  "name": "form-admin12121-shy-gecko-42",
+  "title": "Formulario Shy Gecko",
+  "description": "Formulario de Uiverse.io creado por Admin12121. Etiquetas: form, contacts form, coolform.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "contacts form",
+    "coolform"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormAdmin12121ShyGecko42",
+  "files": [
+    "form-admin12121-shy-gecko-42.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Create project"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Admin12121/shy-gecko-42",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Admin12121",
+    "attribution": "From Uiverse.io by Admin12121"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

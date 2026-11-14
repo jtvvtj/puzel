@@ -1,0 +1,47 @@
+{
+  "name": "switch-jkhuger-itchy-turtle-45",
+  "title": "Interruptor Itchy Turtle",
+  "description": "Interruptor de Uiverse.io creado por JkHuger. Etiquetas: switch, dark, theme, light, moon, sun, theme-switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "dark",
+    "theme",
+    "light",
+    "moon",
+    "sun",
+    "theme-switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchJkhugerItchyTurtle45",
+  "files": [
+    "switch-jkhuger-itchy-turtle-45.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JkHuger/itchy-turtle-45",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JkHuger",
+    "attribution": "From Uiverse.io by JkHuger"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

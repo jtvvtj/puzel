@@ -1,0 +1,49 @@
+{
+  "name": "switch-r7chardgh-dry-rabbit-69",
+  "title": "Interruptor Dry Rabbit",
+  "description": "Interruptor de Uiverse.io creado por r7chardgh. Etiquetas: switch, toggle switch, on/off.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "toggle switch",
+    "on/off"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchR7chardghDryRabbit69",
+  "files": [
+    "switch-r7chardgh-dry-rabbit-69.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "off"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/r7chardgh/dry-rabbit-69",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "r7chardgh",
+    "attribution": "From Uiverse.io by r7chardgh"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

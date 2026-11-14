@@ -1,0 +1,47 @@
+{
+  "name": "button-kitoc-curly-cheetah-59",
+  "title": "Botón Curly Cheetah",
+  "description": "Botón de Uiverse.io creado por KitoC. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonKitocCurlyCheetah59",
+  "files": [
+    "button-kitoc-curly-cheetah-59.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Don't get lost"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/KitoC/curly-cheetah-59",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "KitoC",
+    "attribution": "From Uiverse.io by KitoC"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

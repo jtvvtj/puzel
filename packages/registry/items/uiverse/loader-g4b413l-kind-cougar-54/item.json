@@ -1,0 +1,41 @@
+{
+  "name": "loader-g4b413l-kind-cougar-54",
+  "title": "Loader Kind Cougar",
+  "description": "Loader de Uiverse.io creado por G4b413l. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderG4b413lKindCougar54",
+  "files": [
+    "loader-g4b413l-kind-cougar-54.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/G4b413l/kind-cougar-54",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "G4b413l",
+    "attribution": "From Uiverse.io by G4b413l"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

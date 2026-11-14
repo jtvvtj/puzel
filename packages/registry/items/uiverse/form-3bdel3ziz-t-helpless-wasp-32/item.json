@@ -1,0 +1,54 @@
+{
+  "name": "form-3bdel3ziz-t-helpless-wasp-32",
+  "title": "Formulario Helpless Wasp",
+  "description": "Formulario de Uiverse.io creado por 3bdel3ziz-T. Etiquetas: material design, tooltip, form, text animation, click animation, cool card, cardhover, card animation.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "tooltip",
+    "form",
+    "text animation",
+    "click animation",
+    "cool card",
+    "cardhover",
+    "card animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "Form3bdel3zizTHelplessWasp32",
+  "files": [
+    "form-3bdel3ziz-t-helpless-wasp-32.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Card holder full name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/3bdel3ziz-T/helpless-wasp-32",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "3bdel3ziz-T",
+    "attribution": "From Uiverse.io by 3bdel3ziz-T"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

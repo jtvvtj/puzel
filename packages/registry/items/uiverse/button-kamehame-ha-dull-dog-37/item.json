@@ -1,0 +1,51 @@
+{
+  "name": "button-kamehame-ha-dull-dog-37",
+  "title": "Botón Dull Dog",
+  "description": "Botón de Uiverse.io creado por kamehame-ha. Etiquetas: button, hover, discord, dark, light.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "hover",
+    "discord",
+    "dark",
+    "light"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonKamehameHaDullDog37",
+  "files": [
+    "button-kamehame-ha-dull-dog-37.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Discord"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/kamehame-ha/dull-dog-37",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "kamehame-ha",
+    "attribution": "From Uiverse.io by kamehame-ha"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

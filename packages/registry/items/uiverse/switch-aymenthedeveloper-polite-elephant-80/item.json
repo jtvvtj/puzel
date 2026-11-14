@@ -1,0 +1,46 @@
+{
+  "name": "switch-aymenthedeveloper-polite-elephant-80",
+  "title": "Interruptor Polite Elephant",
+  "description": "Interruptor de Uiverse.io creado por aymenthedeveloper. Etiquetas: icon, animation, button, toggle, light&dark, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "animation",
+    "button",
+    "toggle",
+    "light&dark",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchAymenthedeveloperPoliteElephant80",
+  "files": [
+    "switch-aymenthedeveloper-polite-elephant-80.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/aymenthedeveloper/polite-elephant-80",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "aymenthedeveloper",
+    "attribution": "From Uiverse.io by aymenthedeveloper"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

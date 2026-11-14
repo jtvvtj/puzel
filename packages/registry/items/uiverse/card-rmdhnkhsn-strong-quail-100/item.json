@@ -1,0 +1,54 @@
+{
+  "name": "card-rmdhnkhsn-strong-quail-100",
+  "title": "Tarjeta Strong Quail",
+  "description": "Tarjeta de Uiverse.io creado por rmdhnkhsn. Etiquetas: simple, green, card, css effect, card template, cardhover, card animation, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "green",
+    "card",
+    "css effect",
+    "card template",
+    "cardhover",
+    "card animation",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardRmdhnkhsnStrongQuail100",
+  "files": [
+    "card-rmdhnkhsn-strong-quail-100.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Every year, we award travelers’ favorite destinations, hotels, restaurants, and things to do around the world."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/rmdhnkhsn/strong-quail-100",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "rmdhnkhsn",
+    "attribution": "From Uiverse.io by rmdhnkhsn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

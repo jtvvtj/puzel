@@ -1,0 +1,48 @@
+{
+  "name": "button-lokesh1379-rude-mule-58",
+  "title": "Botón Rude Mule",
+  "description": "Botón de Uiverse.io creado por Lokesh1379. Etiquetas: simple, 3d, social, twitter, facebook, instagram, button, light.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "3d",
+    "social",
+    "twitter",
+    "facebook",
+    "instagram",
+    "button",
+    "light"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonLokesh1379RudeMule58",
+  "files": [
+    "button-lokesh1379-rude-mule-58.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Lokesh1379/rude-mule-58",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Lokesh1379",
+    "attribution": "From Uiverse.io by Lokesh1379"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

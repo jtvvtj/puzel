@@ -1,0 +1,46 @@
+{
+  "name": "card-wittyhydra-fluffy-newt-18",
+  "title": "Tarjeta Fluffy Newt",
+  "description": "Tarjeta de Uiverse.io creado por WittyHydra.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardWittyhydraFluffyNewt18",
+  "files": [
+    "card-wittyhydra-fluffy-newt-18.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/WittyHydra/fluffy-newt-18",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "WittyHydra",
+    "attribution": "From Uiverse.io by WittyHydra"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "loader-steveblox-wise-moose-53",
+  "title": "Loader Wise Moose",
+  "description": "Loader de Uiverse.io creado por SteveBloX. Etiquetas: loading, progress, progress bar, loader, dark, animated, loader, background.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "progress",
+    "progress bar",
+    "loader",
+    "dark",
+    "animated",
+    "loader",
+    "background"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderStevebloxWiseMoose53",
+  "files": [
+    "loader-steveblox-wise-moose-53.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SteveBloX/wise-moose-53",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SteveBloX",
+    "attribution": "From Uiverse.io by SteveBloX"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

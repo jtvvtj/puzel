@@ -1,0 +1,49 @@
+{
+  "name": "card-sahilxkhadka-clever-catfish-31",
+  "title": "Tarjeta Clever Catfish",
+  "description": "Tarjeta de Uiverse.io creado por sahilxkhadka. Etiquetas: card, creditcard, minimal, bankcard.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "creditcard",
+    "minimal",
+    "bankcard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardSahilxkhadkaCleverCatfish31",
+  "files": [
+    "card-sahilxkhadka-clever-catfish-31.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "5430 4900 3232 9755"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sahilxkhadka/clever-catfish-31",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sahilxkhadka",
+    "attribution": "From Uiverse.io by sahilxkhadka"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "empty-content-3",
+  "title": "Contenido vacío: Coming soon",
+  "description": "Contenido vacío de HyperUI (Empty Content). Coming soon",
+  "library": "hyperui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "empty-content"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EmptyContent3",
+  "files": [
+    "empty-content-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Coming soon!"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "We're working on something exciting. Be the first to know when it launches."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Notify Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/empty-content",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

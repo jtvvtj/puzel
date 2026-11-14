@@ -1,0 +1,49 @@
+{
+  "name": "button-mikeandrewdesigner-evil-snake-57",
+  "title": "Botón Evil Snake",
+  "description": "Botón de Uiverse.io creado por MikeAndrewDesigner. Etiquetas: button, creative, cool btn.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "creative",
+    "cool btn"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonMikeandrewdesignerEvilSnake57",
+  "files": [
+    "button-mikeandrewdesigner-evil-snake-57.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "VERSE"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MikeAndrewDesigner/evil-snake-57",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MikeAndrewDesigner",
+    "attribution": "From Uiverse.io by MikeAndrewDesigner"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "card-khaledmatalkah-fuzzy-bullfrog-8",
+  "title": "Tarjeta Fuzzy Bullfrog",
+  "description": "Tarjeta de Uiverse.io creado por KhaledMatalkah. Etiquetas: animation, card, hover, cube.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "card",
+    "hover",
+    "cube"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardKhaledmatalkahFuzzyBullfrog8",
+  "files": [
+    "card-khaledmatalkah-fuzzy-bullfrog-8.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Bottom"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/KhaledMatalkah/fuzzy-bullfrog-8",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "KhaledMatalkah",
+    "attribution": "From Uiverse.io by KhaledMatalkah"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

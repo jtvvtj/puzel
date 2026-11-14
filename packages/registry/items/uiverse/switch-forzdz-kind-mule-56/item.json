@@ -1,0 +1,43 @@
+{
+  "name": "switch-forzdz-kind-mule-56",
+  "title": "Interruptor Kind Mule",
+  "description": "Interruptor de Uiverse.io creado por ForzDz. Etiquetas: switch, starrating, 3d cool effect.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "starrating",
+    "3d cool effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchForzdzKindMule56",
+  "files": [
+    "switch-forzdz-kind-mule-56.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ForzDz/kind-mule-56",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ForzDz",
+    "attribution": "From Uiverse.io by ForzDz"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

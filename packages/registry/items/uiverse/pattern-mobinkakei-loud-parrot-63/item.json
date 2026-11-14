@@ -1,0 +1,43 @@
+{
+  "name": "pattern-mobinkakei-loud-parrot-63",
+  "title": "Patrón Loud Parrot",
+  "description": "Patrón de Uiverse.io creado por mobinkakei. Etiquetas: simple, white, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "white",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternMobinkakeiLoudParrot63",
+  "files": [
+    "pattern-mobinkakei-loud-parrot-63.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mobinkakei/loud-parrot-63",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mobinkakei",
+    "attribution": "From Uiverse.io by mobinkakei"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

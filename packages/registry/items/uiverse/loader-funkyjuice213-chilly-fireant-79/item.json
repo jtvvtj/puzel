@@ -1,0 +1,42 @@
+{
+  "name": "loader-funkyjuice213-chilly-fireant-79",
+  "title": "Loader Chilly Fireant",
+  "description": "Loader de Uiverse.io creado por funkyjuice213. Etiquetas: loader, glow.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "glow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderFunkyjuice213ChillyFireant79",
+  "files": [
+    "loader-funkyjuice213-chilly-fireant-79.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/funkyjuice213/chilly-fireant-79",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "funkyjuice213",
+    "attribution": "From Uiverse.io by funkyjuice213"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

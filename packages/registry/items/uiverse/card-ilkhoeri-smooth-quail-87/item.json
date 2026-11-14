@@ -1,0 +1,53 @@
+{
+  "name": "card-ilkhoeri-smooth-quail-87",
+  "title": "Tarjeta Smooth Quail",
+  "description": "Tarjeta de Uiverse.io creado por ilkhoeri. Etiquetas: simple, action, card, text animation, text, click effect, terminal.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "action",
+    "card",
+    "text animation",
+    "text",
+    "click effect",
+    "terminal"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardIlkhoeriSmoothQuail87",
+  "files": [
+    "card-ilkhoeri-smooth-quail-87.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Terminal"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ilkhoeri/smooth-quail-87",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ilkhoeri",
+    "attribution": "From Uiverse.io by ilkhoeri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

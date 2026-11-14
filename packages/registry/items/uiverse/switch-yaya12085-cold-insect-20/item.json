@@ -1,0 +1,46 @@
+{
+  "name": "switch-yaya12085-cold-insect-20",
+  "title": "Interruptor Cold Insect",
+  "description": "Interruptor de Uiverse.io creado por Yaya12085. Etiquetas: animation, 3d, switch, light, svg, fingerprint.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "3d",
+    "switch",
+    "light",
+    "svg",
+    "fingerprint"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchYaya12085ColdInsect20",
+  "files": [
+    "switch-yaya12085-cold-insect-20.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Yaya12085/cold-insect-20",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Yaya12085",
+    "attribution": "From Uiverse.io by Yaya12085"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

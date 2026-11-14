@@ -1,0 +1,53 @@
+{
+  "name": "toasts-5",
+  "title": "Toast: With action button",
+  "description": "Toast de HyperUI (Toasts). With action button",
+  "library": "hyperui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "toasts"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Toasts5",
+  "files": [
+    "toasts-5.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ducimus, dignissimos."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Accept"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/toasts",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

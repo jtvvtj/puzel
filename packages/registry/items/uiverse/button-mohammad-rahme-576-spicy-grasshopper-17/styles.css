@@ -1,0 +1,280 @@
+.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button {
+  position: relative;
+  padding: 15px 30px; /* Button padding */
+  font-size: 18px; /* Button font size */
+  font-weight: bold;
+  color: #ffffff; /* Text color */
+  background: #8a2be2; /* Purple background */
+  border: 2px solid #8a2be2;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow:
+    0 0 10px #8a2be2,
+    0 0 20px #4b0082,
+    0 0 30px #da70d6;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: "Arial", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-size: 200% 200%;
+  animation:
+    gradientShift-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 5s ease infinite,
+    pulse-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 2s infinite;
+  isolation: isolate;
+}
+
+.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button::before, .tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, #e6e6fa 20%, transparent 70%);
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+  pointer-events: none;
+}
+
+.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button::before {
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+  z-index: -1;
+}
+
+.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button::after {
+  background: linear-gradient(
+    45deg,
+    transparent 0%,
+    rgba(218, 112, 214, 0.8) 25%,
+    rgba(138, 43, 226, 0.8) 50%,
+    rgba(218, 112, 214, 0.8) 75%,
+    transparent 100%
+  );
+  filter: blur(5px);
+  transform: translateX(-100%) rotate(45deg);
+}
+
+.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:hover {
+  background: linear-gradient(
+    135deg,
+    #8a2be2,
+    #4b0082
+  ); /* Gradient background on hover */
+  transform: scale(1.05) translateY(-3px) rotateY(10deg);
+  box-shadow:
+    0 0 20px #8a2be2,
+    0 0 40px #4b0082,
+    0 0 60px #da70d6;
+  perspective: 1000px;
+  border-color: rgba(218, 112, 214, 0.5);
+  filter: brightness(1.1) contrast(1.1);
+  animation:
+    gradientShift-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 5s ease infinite,
+    pulse-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 2s infinite,
+    gradientBorder-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 2s linear infinite;
+}
+
+.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:hover::before {
+  opacity: 0.3;
+  transform: translateX(100%);
+  animation: pulseGlow-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 2s infinite;
+}
+
+.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:hover::after {
+  opacity: 0.5;
+  animation: shineEffect-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 1.5s infinite;
+}
+
+.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:active {
+  transform: scale(0.98) translateY(2px);
+  box-shadow:
+    0 0 10px rgba(138, 43, 226, 0.6),
+    0 0 20px rgba(138, 43, 226, 0.4) inset;
+}
+
+.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button span {
+  position: relative;
+  z-index: 1;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+}
+
+.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:hover span {
+  animation:
+    textGlow-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 1.5s infinite alternate,
+    textFloat-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 0.3s ease-out;
+}
+
+@keyframes pulseGlow-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.5;
+  }
+}
+
+@keyframes shineEffect-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+  0% {
+    transform: translateX(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) rotate(45deg);
+  }
+}
+
+@keyframes ripple-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+  0% {
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(0.8);
+  }
+}
+
+@keyframes textGlow-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+  0% {
+    text-shadow: 0 0 5px #e6e6fa;
+  }
+  100% {
+    text-shadow:
+      0 0 20px #e6e6fa,
+      0 0 35px #da70d6;
+  }
+}
+
+@keyframes gradientShift-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes focusPulse-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 4px rgba(138, 43, 226, 0.4),
+      0 0 30px rgba(218, 112, 214, 0.6);
+  }
+  50% {
+    box-shadow:
+      0 0 0 8px rgba(138, 43, 226, 0.2),
+      0 0 40px rgba(218, 112, 214, 0.4);
+  }
+}
+
+@keyframes textFloat-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes particleBurst-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes gradientBorder-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+  0% {
+    border-color: rgba(218, 112, 214, 0.5);
+  }
+  50% {
+    border-color: rgba(138, 43, 226, 0.5);
+  }
+  100% {
+    border-color: rgba(218, 112, 214, 0.5);
+  }
+}
+
+@keyframes pulse-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:focus {
+  outline: none;
+  box-shadow:
+    0 0 0 4px rgba(138, 43, 226, 0.4),
+    0 0 30px rgba(218, 112, 214, 0.6);
+  animation: focusPulse-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 1.5s infinite;
+}
+
+.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:focus-visible {
+  outline: 2px solid #da70d6;
+  outline-offset: 2px;
+}
+
+.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:active::before {
+  opacity: 1;
+  transform: translateX(0) rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:active::before {
+  animation: particleBurst-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 0.5s ease-out;
+}
+
+.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button {
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+@media (max-width: 768px) {
+  .tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button {
+    padding: 12px 24px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button {
+    padding: 18px 36px;
+    font-size: 20px;
+  }
+}

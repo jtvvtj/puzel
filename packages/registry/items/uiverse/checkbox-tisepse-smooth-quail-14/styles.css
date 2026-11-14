@@ -1,0 +1,85 @@
+.tgh-uiverse-checkbox-tisepse-smooth-quail-14 .checkbox-label {
+  font-size: 22px;
+  color: #fefefe;
+  padding: 10px 50px 10px 5px;
+  font-family: Arial, Helvetica, sans-serif;
+  user-select: none;
+  display: flex;
+  position: relative;
+  align-items: center;
+  transition: all 0.3s;
+}
+
+.tgh-uiverse-checkbox-tisepse-smooth-quail-14 .checkbox {
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  margin-right: -22px;
+  appearance: none;
+  border-radius: 5px;
+  background-color: #64ccc5;
+  z-index: 2;
+  transition: all 0.3s;
+}
+
+.tgh-uiverse-checkbox-tisepse-smooth-quail-14 .container {
+  width: 35px;
+  height: 35px;
+  position: relative;
+  top: 4px;
+  left: -8%;
+  border-radius: 5px;
+  background-color: #dafffb;
+  transition: all 0.3s;
+}
+
+.tgh-uiverse-checkbox-tisepse-smooth-quail-14 .checkbox::before {
+  content: "";
+  background-color: #ffc8c8;
+  position: relative;
+  display: flex;
+  top: 45%;
+  left: 50%;
+  width: 55px;
+  height: 3px;
+  border-radius: 25px;
+  transform: translate(100px, 0px) scale(0);
+  transition: ease-out 0.15s;
+}
+
+.tgh-uiverse-checkbox-tisepse-smooth-quail-14 .checkbox:checked::before {
+  transform: translateX(2em);
+  top: 12px;
+  transition: ease-out 0.15s;
+}
+
+.tgh-uiverse-checkbox-tisepse-smooth-quail-14 .checkbox:hover {
+  transform: translate(4px, 4px);
+  transition: ease-out 0.15s;
+  background-color: #ffc8c8;
+}
+
+.tgh-uiverse-checkbox-tisepse-smooth-quail-14 .checkbox:checked {
+  transform: translate(4px, 4px);
+  transition: ease-out 0.15s;
+  background-color: #ffc8c8;
+}
+
+.tgh-uiverse-checkbox-tisepse-smooth-quail-14 .svg-icon {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  display: flex;
+  z-index: 3;
+  top: 35%;
+  left: 11%;
+  color: #fefefe;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  transform: rotate(0deg) scale(0);
+  transition: ease-in 0.2s;
+}
+
+.tgh-uiverse-checkbox-tisepse-smooth-quail-14 .checkbox:checked ~ .svg-icon {
+  transform: rotate(360deg) scale(1);
+  transition: ease-in 0.2s;
+}

@@ -1,0 +1,45 @@
+{
+  "name": "loader-vinodjangid07-tall-termite-75",
+  "title": "Loader Tall Termite",
+  "description": "Loader de Uiverse.io creado por vinodjangid07. Etiquetas: animation, loading, loader, book, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loading",
+    "loader",
+    "book",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderVinodjangid07TallTermite75",
+  "files": [
+    "loader-vinodjangid07-tall-termite-75.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vinodjangid07/tall-termite-75",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vinodjangid07",
+    "attribution": "From Uiverse.io by vinodjangid07"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

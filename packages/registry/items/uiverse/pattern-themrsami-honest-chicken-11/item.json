@@ -1,0 +1,44 @@
+{
+  "name": "pattern-themrsami-honest-chicken-11",
+  "title": "Patrón Honest Chicken",
+  "description": "Patrón de Uiverse.io creado por themrsami. Etiquetas: red, blue, pattern, thmrsami.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "red",
+    "blue",
+    "pattern",
+    "thmrsami"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternThemrsamiHonestChicken11",
+  "files": [
+    "pattern-themrsami-honest-chicken-11.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/themrsami/honest-chicken-11",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "themrsami",
+    "attribution": "From Uiverse.io by themrsami"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

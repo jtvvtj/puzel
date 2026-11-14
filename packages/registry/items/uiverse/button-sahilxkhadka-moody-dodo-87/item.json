@@ -1,0 +1,51 @@
+{
+  "name": "button-sahilxkhadka-moody-dodo-87",
+  "title": "Botón Moody Dodo",
+  "description": "Botón de Uiverse.io creado por sahilxkhadka. Etiquetas: loading, button, spinner, submit, click effect, click animation.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "button",
+    "spinner",
+    "submit",
+    "click effect",
+    "click animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonSahilxkhadkaMoodyDodo87",
+  "files": [
+    "button-sahilxkhadka-moody-dodo-87.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hold Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sahilxkhadka/moody-dodo-87",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sahilxkhadka",
+    "attribution": "From Uiverse.io by sahilxkhadka"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

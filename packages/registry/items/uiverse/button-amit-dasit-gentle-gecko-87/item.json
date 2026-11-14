@@ -1,0 +1,47 @@
+{
+  "name": "button-amit-dasit-gentle-gecko-87",
+  "title": "Botón Gentle Gecko",
+  "description": "Botón de Uiverse.io creado por AmIt-DasIT. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAmitDasitGentleGecko87",
+  "files": [
+    "button-amit-dasit-gentle-gecko-87.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Learn More"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AmIt-DasIT/gentle-gecko-87",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AmIt-DasIT",
+    "attribution": "From Uiverse.io by AmIt-DasIT"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

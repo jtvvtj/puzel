@@ -1,0 +1,53 @@
+{
+  "name": "button-javierrocadev-witty-ape-6",
+  "title": "Botón Witty Ape",
+  "description": "Botón de Uiverse.io creado por Javierrocadev. Etiquetas: tooltip, blue, button, hover, linkedin, hover effect, hoverme, hover button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "blue",
+    "button",
+    "hover",
+    "linkedin",
+    "hover effect",
+    "hoverme",
+    "hover button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonJavierrocadevWittyApe6",
+  "files": [
+    "button-javierrocadev-witty-ape-6.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "See my profile!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Javierrocadev/witty-ape-6",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Javierrocadev",
+    "attribution": "From Uiverse.io by Javierrocadev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "button-lucaasbre-quiet-bat-17",
+  "title": "Botón Quiet Bat",
+  "description": "Botón de Uiverse.io creado por Lucaasbre. Etiquetas: button, active, delete, animated, css.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "active",
+    "delete",
+    "animated",
+    "css"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonLucaasbreQuietBat17",
+  "files": [
+    "button-lucaasbre-quiet-bat-17.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Lucaasbre/quiet-bat-17",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Lucaasbre",
+    "attribution": "From Uiverse.io by Lucaasbre"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

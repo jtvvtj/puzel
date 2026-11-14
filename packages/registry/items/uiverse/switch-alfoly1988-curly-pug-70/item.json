@@ -1,0 +1,44 @@
+{
+  "name": "switch-alfoly1988-curly-pug-70",
+  "title": "Interruptor Curly Pug",
+  "description": "Interruptor de Uiverse.io creado por alfoly1988. Etiquetas: simple, black, switch, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "black",
+    "switch",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchAlfoly1988CurlyPug70",
+  "files": [
+    "switch-alfoly1988-curly-pug-70.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/alfoly1988/curly-pug-70",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "alfoly1988",
+    "attribution": "From Uiverse.io by alfoly1988"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

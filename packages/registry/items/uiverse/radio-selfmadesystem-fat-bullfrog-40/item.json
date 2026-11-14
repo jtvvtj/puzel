@@ -1,0 +1,42 @@
+{
+  "name": "radio-selfmadesystem-fat-bullfrog-40",
+  "title": "Radio Fat Bullfrog",
+  "description": "Radio de Uiverse.io creado por SelfMadeSystem. Etiquetas: radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioSelfmadesystemFatBullfrog40",
+  "files": [
+    "radio-selfmadesystem-fat-bullfrog-40.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SelfMadeSystem/fat-bullfrog-40",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SelfMadeSystem",
+    "attribution": "From Uiverse.io by SelfMadeSystem"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

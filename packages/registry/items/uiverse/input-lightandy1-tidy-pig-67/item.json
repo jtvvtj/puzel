@@ -1,0 +1,45 @@
+{
+  "name": "input-lightandy1-tidy-pig-67",
+  "title": "Campo Tidy Pig",
+  "description": "Campo de Uiverse.io creado por LightAndy1. Etiquetas: simple, icon, input, dark, search.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "icon",
+    "input",
+    "dark",
+    "search"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputLightandy1TidyPig67",
+  "files": [
+    "input-lightandy1-tidy-pig-67.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/LightAndy1/tidy-pig-67",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LightAndy1",
+    "attribution": "From Uiverse.io by LightAndy1"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

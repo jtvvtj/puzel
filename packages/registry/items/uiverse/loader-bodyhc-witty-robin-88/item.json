@@ -1,0 +1,44 @@
+{
+  "name": "loader-bodyhc-witty-robin-88",
+  "title": "Loader Witty Robin",
+  "description": "Loader de Uiverse.io creado por Bodyhc. Etiquetas: loader, car loader, 3d loader, 3d cude loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "car loader",
+    "3d loader",
+    "3d cude loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderBodyhcWittyRobin88",
+  "files": [
+    "loader-bodyhc-witty-robin-88.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Bodyhc/witty-robin-88",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Bodyhc",
+    "attribution": "From Uiverse.io by Bodyhc"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

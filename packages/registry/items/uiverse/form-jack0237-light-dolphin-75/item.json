@@ -1,0 +1,50 @@
+{
+  "name": "form-jack0237-light-dolphin-75",
+  "title": "Formulario Light Dolphin",
+  "description": "Formulario de Uiverse.io creado por jack0237. Etiquetas: simple, email, form, dark.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "email",
+    "form",
+    "dark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormJack0237LightDolphin75",
+  "files": [
+    "form-jack0237-light-dolphin-75.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "SUBMIT"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/jack0237/light-dolphin-75",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "jack0237",
+    "attribution": "From Uiverse.io by jack0237"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

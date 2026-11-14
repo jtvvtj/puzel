@@ -1,0 +1,49 @@
+{
+  "name": "button-hannahyockel-young-termite-87",
+  "title": "Botón Young Termite",
+  "description": "Botón de Uiverse.io creado por hannahyockel. Etiquetas: button, remove, trash.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "remove",
+    "trash"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonHannahyockelYoungTermite87",
+  "files": [
+    "button-hannahyockel-young-termite-87.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "remove"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/hannahyockel/young-termite-87",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "hannahyockel",
+    "attribution": "From Uiverse.io by hannahyockel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

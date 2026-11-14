@@ -1,0 +1,48 @@
+{
+  "name": "form-glisovic01-stale-chipmunk-33",
+  "title": "Formulario Stale Chipmunk",
+  "description": "Formulario de Uiverse.io creado por glisovic01. Etiquetas: login, form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "login",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormGlisovic01StaleChipmunk33",
+  "files": [
+    "form-glisovic01-stale-chipmunk-33.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Sign up!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/glisovic01/stale-chipmunk-33",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "glisovic01",
+    "attribution": "From Uiverse.io by glisovic01"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

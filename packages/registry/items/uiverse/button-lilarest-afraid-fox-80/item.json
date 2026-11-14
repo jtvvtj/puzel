@@ -1,0 +1,54 @@
+{
+  "name": "button-lilarest-afraid-fox-80",
+  "title": "Botón Afraid Fox",
+  "description": "Botón de Uiverse.io creado por LilaRest. Etiquetas: neumorphism, skeuomorphism, animation, minimalist, social, facebook, button, like.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "skeuomorphism",
+    "animation",
+    "minimalist",
+    "social",
+    "facebook",
+    "button",
+    "like"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonLilarestAfraidFox80",
+  "files": [
+    "button-lilarest-afraid-fox-80.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Like"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/LilaRest/afraid-fox-80",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LilaRest",
+    "attribution": "From Uiverse.io by LilaRest"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

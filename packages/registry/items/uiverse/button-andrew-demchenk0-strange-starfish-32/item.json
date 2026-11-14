@@ -1,0 +1,50 @@
+{
+  "name": "button-andrew-demchenk0-strange-starfish-32",
+  "title": "Botón Strange Starfish",
+  "description": "Botón de Uiverse.io creado por andrew-demchenk0. Etiquetas: animation, blue, button, message.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "blue",
+    "button",
+    "message"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAndrewDemchenk0StrangeStarfish32",
+  "files": [
+    "button-andrew-demchenk0-strange-starfish-32.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/andrew-demchenk0/strange-starfish-32",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "andrew-demchenk0",
+    "attribution": "From Uiverse.io by andrew-demchenk0"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

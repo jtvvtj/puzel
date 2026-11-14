@@ -1,0 +1,100 @@
+.tgh-uiverse-form-reshades-pink-bobcat-64 .form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #00000000;
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8.2px);
+  -webkit-backdrop-filter: blur(8.2px);
+  border: 1px solid #369eff66;
+  width: 14em;
+  height: 14em;
+}
+
+.tgh-uiverse-form-reshades-pink-bobcat-64 .content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.tgh-uiverse-form-reshades-pink-bobcat-64 .form p {
+  color: #fff;
+  font-weight: bolder;
+}
+
+.tgh-uiverse-form-reshades-pink-bobcat-64 .path {
+  fill: #369eff
+}
+
+.tgh-uiverse-form-reshades-pink-bobcat-64 .svg {
+  filter: blur(20px);
+  z-index: -1;
+  position: absolute;
+  opacity: 50%;
+  animation: anim-tgh-uiverse-form-reshades-pink-bobcat-64 3s infinite;
+}
+
+.tgh-uiverse-form-reshades-pink-bobcat-64 .inp {
+  margin-left: auto;
+  margin-right: auto;
+  white-space: 4px;
+}
+
+.tgh-uiverse-form-reshades-pink-bobcat-64 .input + .input {
+  margin-left: 0.3em
+}
+
+.tgh-uiverse-form-reshades-pink-bobcat-64 .input {
+  color: #fff;
+  height: 2em;
+  width: 2em;
+  float: left;
+  text-align: center;
+  background: #00000000;
+  outline: none;
+  border: 1px #369eff solid;
+  border-radius: 10px;
+  transition: all 0.6s ease;
+}
+
+.tgh-uiverse-form-reshades-pink-bobcat-64 .input:focus {
+  outline: none;
+  border: 1px #fff solid;
+}
+
+.tgh-uiverse-form-reshades-pink-bobcat-64 .input:not(:placeholder-shown) {
+  opacity: 40%
+}
+
+.tgh-uiverse-form-reshades-pink-bobcat-64 .form button {
+  margin-left: auto;
+  margin-right: auto;
+  background-color: #00000000;
+  color: #fff;
+  width: 8.5em;
+  height: 2.3em;
+  border: #369eff 0.2em solid;
+  border-radius: 11px;
+  transition: all 0.5s ease;
+}
+
+.tgh-uiverse-form-reshades-pink-bobcat-64 .form button:hover {
+  background-color: #369eff;
+}
+
+@keyframes anim-tgh-uiverse-form-reshades-pink-bobcat-64 {
+  0% {
+    transform: translateY(-70px);
+  }
+
+  50% {
+    transform: translateY(-19px);
+  }
+
+  100% {
+    transform: translateY(-70px);
+  }
+}

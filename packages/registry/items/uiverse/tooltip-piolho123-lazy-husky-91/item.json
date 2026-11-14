@@ -1,0 +1,49 @@
+{
+  "name": "tooltip-piolho123-lazy-husky-91",
+  "title": "Tooltip Lazy Husky",
+  "description": "Tooltip de Uiverse.io creado por piolho123. Etiquetas: simple, tooltip, pink.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "tooltip",
+    "pink"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipPiolho123LazyHusky91",
+  "files": [
+    "tooltip-piolho123-lazy-husky-91.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Uiverse.io"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/piolho123/lazy-husky-91",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "piolho123",
+    "attribution": "From Uiverse.io by piolho123"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

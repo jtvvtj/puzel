@@ -1,0 +1,44 @@
+{
+  "name": "loader-saiyed-tanvir-blue-tiger-12",
+  "title": "Loader Blue Tiger",
+  "description": "Loader de Uiverse.io creado por Saiyed-Tanvir. Etiquetas: loader, box, blocky, box-shadow.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "box",
+    "blocky",
+    "box-shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSaiyedTanvirBlueTiger12",
+  "files": [
+    "loader-saiyed-tanvir-blue-tiger-12.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Saiyed-Tanvir/blue-tiger-12",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Saiyed-Tanvir",
+    "attribution": "From Uiverse.io by Saiyed-Tanvir"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

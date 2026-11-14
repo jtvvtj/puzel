@@ -1,0 +1,46 @@
+{
+  "name": "switch-simontheonlyone-bad-mole-99",
+  "title": "Interruptor Bad Mole",
+  "description": "Interruptor de Uiverse.io creado por simontheonlyone. Etiquetas: apple, minimalist, switch, dark, light&dark, battery.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "apple",
+    "minimalist",
+    "switch",
+    "dark",
+    "light&dark",
+    "battery"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchSimontheonlyoneBadMole99",
+  "files": [
+    "switch-simontheonlyone-bad-mole-99.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/simontheonlyone/bad-mole-99",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "simontheonlyone",
+    "attribution": "From Uiverse.io by simontheonlyone"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

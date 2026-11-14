@@ -1,0 +1,47 @@
+{
+  "name": "form-phelix652-selfish-pug-28",
+  "title": "Formulario Selfish Pug",
+  "description": "Formulario de Uiverse.io creado por Phelix652. Etiquetas: form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormPhelix652SelfishPug28",
+  "files": [
+    "form-phelix652-selfish-pug-28.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Forgot Password"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Phelix652/selfish-pug-28",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Phelix652",
+    "attribution": "From Uiverse.io by Phelix652"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

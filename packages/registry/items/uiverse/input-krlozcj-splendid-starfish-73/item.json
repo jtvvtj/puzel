@@ -1,0 +1,42 @@
+{
+  "name": "input-krlozcj-splendid-starfish-73",
+  "title": "Campo Splendid Starfish",
+  "description": "Campo de Uiverse.io creado por krlozCJ. Etiquetas: input, search.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "search"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputKrlozcjSplendidStarfish73",
+  "files": [
+    "input-krlozcj-splendid-starfish-73.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/krlozCJ/splendid-starfish-73",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "krlozCJ",
+    "attribution": "From Uiverse.io by krlozCJ"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

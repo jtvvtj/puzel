@@ -1,0 +1,15 @@
+.tgh-uiverse-loader-bodyhc-witty-robin-88 .loader {
+  width: calc(90px / 0.707);
+  height: 20px;
+  background: repeating-linear-gradient(135deg, #766DF4 0 15px,#0000 0 20px) left top,
+    repeating-linear-gradient( 45deg, #766DF4 0 15px,#0000 0 20px) left bottom;
+  background-size: 300% 50%;
+  background-repeat: no-repeat;
+  animation: i4-tgh-uiverse-loader-bodyhc-witty-robin-88 2s infinite linear;
+}
+
+@keyframes i4-tgh-uiverse-loader-bodyhc-witty-robin-88 {
+  100% {
+    background-position: top right,bottom right
+  }
+}

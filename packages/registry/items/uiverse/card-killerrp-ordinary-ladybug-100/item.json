@@ -1,0 +1,43 @@
+{
+  "name": "card-killerrp-ordinary-ladybug-100",
+  "title": "Tarjeta Ordinary Ladybug",
+  "description": "Tarjeta de Uiverse.io creado por KillerRP. Etiquetas: 3d, clock, animated.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "clock",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardKillerrpOrdinaryLadybug100",
+  "files": [
+    "card-killerrp-ordinary-ladybug-100.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/KillerRP/ordinary-ladybug-100",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "KillerRP",
+    "attribution": "From Uiverse.io by KillerRP"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

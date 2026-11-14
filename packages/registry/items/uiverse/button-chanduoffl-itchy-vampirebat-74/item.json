@@ -1,0 +1,54 @@
+{
+  "name": "button-chanduoffl-itchy-vampirebat-74",
+  "title": "Botón Itchy Vampirebat",
+  "description": "Botón de Uiverse.io creado por ChanduOffl. Etiquetas: icon, animation, white, button, message, btn, buttons, hover button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "animation",
+    "white",
+    "button",
+    "message",
+    "btn",
+    "buttons",
+    "hover button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonChanduofflItchyVampirebat74",
+  "files": [
+    "button-chanduoffl-itchy-vampirebat-74.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ChanduOffl/itchy-vampirebat-74",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ChanduOffl",
+    "attribution": "From Uiverse.io by ChanduOffl"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

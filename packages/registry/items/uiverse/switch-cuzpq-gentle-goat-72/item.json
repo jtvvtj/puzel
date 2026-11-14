@@ -1,0 +1,43 @@
+{
+  "name": "switch-cuzpq-gentle-goat-72",
+  "title": "Interruptor Gentle Goat",
+  "description": "Interruptor de Uiverse.io creado por cuzpq. Etiquetas: switch, theme, light&dark.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "theme",
+    "light&dark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchCuzpqGentleGoat72",
+  "files": [
+    "switch-cuzpq-gentle-goat-72.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/cuzpq/gentle-goat-72",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "cuzpq",
+    "attribution": "From Uiverse.io by cuzpq"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

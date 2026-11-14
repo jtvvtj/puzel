@@ -1,0 +1,48 @@
+{
+  "name": "card-mobinkakei-tough-seahorse-37",
+  "title": "Tarjeta Tough Seahorse",
+  "description": "Tarjeta de Uiverse.io creado por mobinkakei. Etiquetas: card, card template, modal.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "card template",
+    "modal"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardMobinkakeiToughSeahorse37",
+  "files": [
+    "card-mobinkakei-tough-seahorse-37.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Confirm"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mobinkakei/tough-seahorse-37",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mobinkakei",
+    "attribution": "From Uiverse.io by mobinkakei"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

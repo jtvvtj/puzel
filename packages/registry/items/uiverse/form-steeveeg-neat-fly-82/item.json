@@ -1,0 +1,54 @@
+{
+  "name": "form-steeveeg-neat-fly-82",
+  "title": "Formulario Neat Fly",
+  "description": "Formulario de Uiverse.io creado por SteeveeG. Etiquetas: login, sign-up, login form, rounded, simple, blue, password, email.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "login",
+    "sign-up",
+    "login form",
+    "rounded",
+    "simple",
+    "blue",
+    "password",
+    "email"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormSteeveegNeatFly82",
+  "files": [
+    "form-steeveeg-neat-fly-82.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Forgot password?"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SteeveeG/neat-fly-82",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SteeveeG",
+    "attribution": "From Uiverse.io by SteeveeG"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

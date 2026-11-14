@@ -1,0 +1,44 @@
+{
+  "name": "pattern-elijahgummer-brown-cheetah-84",
+  "title": "Patrón Brown Cheetah",
+  "description": "Patrón de Uiverse.io creado por elijahgummer. Etiquetas: simple, blue, modern, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "blue",
+    "modern",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternElijahgummerBrownCheetah84",
+  "files": [
+    "pattern-elijahgummer-brown-cheetah-84.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahgummer/brown-cheetah-84",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahgummer",
+    "attribution": "From Uiverse.io by elijahgummer"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

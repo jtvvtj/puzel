@@ -1,0 +1,48 @@
+{
+  "name": "buttons-1",
+  "title": "Botón: Solid and bordered",
+  "description": "Botón de HyperUI (Buttons). Primary and neutral pill buttons with modern focus states and subtle elevation.",
+  "library": "hyperui",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "buttons"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Buttons1",
+  "files": [
+    "buttons-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Get started"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/buttons",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

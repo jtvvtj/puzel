@@ -1,0 +1,49 @@
+{
+  "name": "card-sabbircoder07-quick-panther-36",
+  "title": "Tarjeta Quick Panther",
+  "description": "Tarjeta de Uiverse.io creado por sabbircoder07. Etiquetas: animated, card template, result card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animated",
+    "card template",
+    "result card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSabbircoder07QuickPanther36",
+  "files": [
+    "card-sabbircoder07-quick-panther-36.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Continue"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sabbircoder07/quick-panther-36",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sabbircoder07",
+    "attribution": "From Uiverse.io by sabbircoder07"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

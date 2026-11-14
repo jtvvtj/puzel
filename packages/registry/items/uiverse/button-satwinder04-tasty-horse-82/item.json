@@ -1,0 +1,49 @@
+{
+  "name": "button-satwinder04-tasty-horse-82",
+  "title": "Botón Tasty Horse",
+  "description": "Botón de Uiverse.io creado por Satwinder04. Etiquetas: blue, button, ripple.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "blue",
+    "button",
+    "ripple"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonSatwinder04TastyHorse82",
+  "files": [
+    "button-satwinder04-tasty-horse-82.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "hover me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Satwinder04/tasty-horse-82",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Satwinder04",
+    "attribution": "From Uiverse.io by Satwinder04"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

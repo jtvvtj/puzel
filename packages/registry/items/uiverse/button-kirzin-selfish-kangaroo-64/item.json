@@ -1,0 +1,48 @@
+{
+  "name": "button-kirzin-selfish-kangaroo-64",
+  "title": "Botón Selfish Kangaroo",
+  "description": "Botón de Uiverse.io creado por kirzin. Etiquetas: gradient, button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonKirzinSelfishKangaroo64",
+  "files": [
+    "button-kirzin-selfish-kangaroo-64.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "HOVER ME"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/kirzin/selfish-kangaroo-64",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "kirzin",
+    "attribution": "From Uiverse.io by kirzin"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

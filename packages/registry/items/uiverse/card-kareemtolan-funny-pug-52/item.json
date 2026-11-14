@@ -1,0 +1,47 @@
+{
+  "name": "card-kareemtolan-funny-pug-52",
+  "title": "Tarjeta Funny Pug",
+  "description": "Tarjeta de Uiverse.io creado por KareemTolan. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardKareemtolanFunnyPug52",
+  "files": [
+    "card-kareemtolan-funny-pug-52.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/KareemTolan/funny-pug-52",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "KareemTolan",
+    "attribution": "From Uiverse.io by KareemTolan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "card-santhoshsj-dev-strong-ladybug-68",
+  "title": "Tarjeta Strong Ladybug",
+  "description": "Tarjeta de Uiverse.io creado por SanthoshSJ-Dev. Etiquetas: card, challenge, sea, bottle.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "challenge",
+    "sea",
+    "bottle"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSanthoshsjDevStrongLadybug68",
+  "files": [
+    "card-santhoshsj-dev-strong-ladybug-68.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SanthoshSJ-Dev/strong-ladybug-68",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SanthoshSJ-Dev",
+    "attribution": "From Uiverse.io by SanthoshSJ-Dev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

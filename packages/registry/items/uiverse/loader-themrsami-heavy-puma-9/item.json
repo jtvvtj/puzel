@@ -1,0 +1,43 @@
+{
+  "name": "loader-themrsami-heavy-puma-9",
+  "title": "Loader Heavy Puma",
+  "description": "Loader de Uiverse.io creado por themrsami. Etiquetas: loader, tailwind, tailwindcss, themrsami.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "tailwind",
+    "tailwindcss",
+    "themrsami"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderThemrsamiHeavyPuma9",
+  "files": [
+    "loader-themrsami-heavy-puma-9.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/themrsami/heavy-puma-9",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "themrsami",
+    "attribution": "From Uiverse.io by themrsami"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

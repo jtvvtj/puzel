@@ -1,0 +1,47 @@
+{
+  "name": "header-5",
+  "title": "Header 5",
+  "description": "Header de Mamba UI (componente header5), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "header"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Header5",
+  "files": [
+    "header-5.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Log in"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/header",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

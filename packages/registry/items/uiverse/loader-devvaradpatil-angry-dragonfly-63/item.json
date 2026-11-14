@@ -1,0 +1,44 @@
+{
+  "name": "loader-devvaradpatil-angry-dragonfly-63",
+  "title": "Loader Angry Dragonfly",
+  "description": "Loader de Uiverse.io creado por DevVaradPatil. Etiquetas: black, gradient, loader, dark.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "black",
+    "gradient",
+    "loader",
+    "dark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderDevvaradpatilAngryDragonfly63",
+  "files": [
+    "loader-devvaradpatil-angry-dragonfly-63.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/DevVaradPatil/angry-dragonfly-63",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "DevVaradPatil",
+    "attribution": "From Uiverse.io by DevVaradPatil"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

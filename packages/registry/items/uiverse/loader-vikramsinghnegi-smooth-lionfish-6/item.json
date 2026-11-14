@@ -1,0 +1,43 @@
+{
+  "name": "loader-vikramsinghnegi-smooth-lionfish-6",
+  "title": "Loader Smooth Lionfish",
+  "description": "Loader de Uiverse.io creado por vikramsinghnegi. Etiquetas: animation, loader, factory.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loader",
+    "factory"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderVikramsinghnegiSmoothLionfish6",
+  "files": [
+    "loader-vikramsinghnegi-smooth-lionfish-6.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vikramsinghnegi/smooth-lionfish-6",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vikramsinghnegi",
+    "attribution": "From Uiverse.io by vikramsinghnegi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,105 @@
+.tgh-uiverse-button-li-deheng-shy-moth-10 .btn-conteiner {
+  display: flex;
+  justify-content: center;
+  --color-text: #ffffff;
+  --color-background: #ff135a;
+  --color-outline: #ff145b80;
+  --color-shadow: #00000080;
+}
+
+.tgh-uiverse-button-li-deheng-shy-moth-10 .btn-content {
+  display: flex;
+  align-items: center;
+  padding: 5px 30px;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 30px;
+  color: var(--color-text);
+  background: var(--color-background);
+  transition: 1s;
+  border-radius: 100px;
+  box-shadow: 0 0 0.2em 0 var(--color-background);
+}
+
+.tgh-uiverse-button-li-deheng-shy-moth-10 .btn-content:hover, .tgh-uiverse-button-li-deheng-shy-moth-10 .btn-content:focus {
+  transition: 0.5s;
+  -webkit-animation: btn-content-tgh-uiverse-button-li-deheng-shy-moth-10 1s;
+  animation: btn-content-tgh-uiverse-button-li-deheng-shy-moth-10 1s;
+  outline: 0.1em solid transparent;
+  outline-offset: 0.2em;
+  box-shadow: 0 0 0.4em 0 var(--color-background);
+}
+
+.tgh-uiverse-button-li-deheng-shy-moth-10 .btn-content .icon-arrow {
+  transition: 0.5s;
+  margin-right: 0px;
+  transform: scale(0.6);
+}
+
+.tgh-uiverse-button-li-deheng-shy-moth-10 .btn-content:hover .icon-arrow {
+  transition: 0.5s;
+  margin-right: 25px;
+}
+
+.tgh-uiverse-button-li-deheng-shy-moth-10 .icon-arrow {
+  width: 20px;
+  margin-left: 15px;
+  position: relative;
+  top: 6%;
+}
+  
+/* SVG */
+.tgh-uiverse-button-li-deheng-shy-moth-10 #arrow-icon-one {
+  transition: 0.4s;
+  transform: translateX(-60%);
+}
+
+.tgh-uiverse-button-li-deheng-shy-moth-10 #arrow-icon-two {
+  transition: 0.5s;
+  transform: translateX(-30%);
+}
+
+.tgh-uiverse-button-li-deheng-shy-moth-10 .btn-content:hover #arrow-icon-three {
+  animation: color_anim-tgh-uiverse-button-li-deheng-shy-moth-10 1s infinite 0.2s;
+}
+
+.tgh-uiverse-button-li-deheng-shy-moth-10 .btn-content:hover #arrow-icon-one {
+  transform: translateX(0%);
+  animation: color_anim-tgh-uiverse-button-li-deheng-shy-moth-10 1s infinite 0.6s;
+}
+
+.tgh-uiverse-button-li-deheng-shy-moth-10 .btn-content:hover #arrow-icon-two {
+  transform: translateX(0%);
+  animation: color_anim-tgh-uiverse-button-li-deheng-shy-moth-10 1s infinite 0.4s;
+}
+
+/* SVG animations */
+@keyframes color_anim-tgh-uiverse-button-li-deheng-shy-moth-10 {
+  0% {
+    fill: white;
+  }
+
+  50% {
+    fill: var(--color-background);
+  }
+
+  100% {
+    fill: white;
+  }
+}
+
+/* Button animations */
+@-webkit-keyframes btn-content-tgh-uiverse-button-li-deheng-shy-moth-10 {
+  0% {
+    outline: 0.2em solid var(--color-background);
+    outline-offset: 0;
+  }
+}
+
+@keyframes btn-content-tgh-uiverse-button-li-deheng-shy-moth-10 {
+  0% {
+    outline: 0.2em solid var(--color-background);
+    outline-offset: 0;
+  }
+}

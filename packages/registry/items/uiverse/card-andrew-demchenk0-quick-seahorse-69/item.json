@@ -1,0 +1,54 @@
+{
+  "name": "card-andrew-demchenk0-quick-seahorse-69",
+  "title": "Tarjeta Quick Seahorse",
+  "description": "Tarjeta de Uiverse.io creado por andrew-demchenk0. Etiquetas: card, product, price, img, description, hover effect, buy now, title.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "product",
+    "price",
+    "img",
+    "description",
+    "hover effect",
+    "buy now",
+    "title"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAndrewDemchenk0QuickSeahorse69",
+  "files": [
+    "card-andrew-demchenk0-quick-seahorse-69.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Product description. Lorem ipsum dolor sit amet, consectetur adipisicing elit."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/andrew-demchenk0/quick-seahorse-69",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "andrew-demchenk0",
+    "attribution": "From Uiverse.io by andrew-demchenk0"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

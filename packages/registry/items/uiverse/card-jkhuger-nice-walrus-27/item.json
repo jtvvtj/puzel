@@ -1,0 +1,47 @@
+{
+  "name": "card-jkhuger-nice-walrus-27",
+  "title": "Tarjeta Nice Walrus",
+  "description": "Tarjeta de Uiverse.io creado por JkHuger. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardJkhugerNiceWalrus27",
+  "files": [
+    "card-jkhuger-nice-walrus-27.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JkHuger/nice-walrus-27",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JkHuger",
+    "attribution": "From Uiverse.io by JkHuger"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

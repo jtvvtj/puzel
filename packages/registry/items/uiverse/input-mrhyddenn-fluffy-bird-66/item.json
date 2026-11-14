@@ -1,0 +1,48 @@
+{
+  "name": "input-mrhyddenn-fluffy-bird-66",
+  "title": "Campo Fluffy Bird",
+  "description": "Campo de Uiverse.io creado por mrhyddenn. Etiquetas: material design, input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputMrhyddennFluffyBird66",
+  "files": [
+    "input-mrhyddenn-fluffy-bird-66.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mrhyddenn/fluffy-bird-66",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mrhyddenn",
+    "attribution": "From Uiverse.io by mrhyddenn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

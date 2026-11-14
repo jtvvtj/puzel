@@ -1,0 +1,51 @@
+{
+  "name": "button-simontheonlyone-happy-baboon-60",
+  "title": "Botón Happy Baboon",
+  "description": "Botón de Uiverse.io creado por simontheonlyone. Etiquetas: tooltip, button, download, unique, file explorer.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "button",
+    "download",
+    "unique",
+    "file explorer"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonSimontheonlyoneHappyBaboon60",
+  "files": [
+    "button-simontheonlyone-happy-baboon-60.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "File Explorer"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/simontheonlyone/happy-baboon-60",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "simontheonlyone",
+    "attribution": "From Uiverse.io by simontheonlyone"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "input-omriluz-good-parrot-26",
+  "title": "Campo Good Parrot",
+  "description": "Campo de Uiverse.io creado por omriluz. Etiquetas: simple, action, input, copy.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "action",
+    "input",
+    "copy"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputOmriluzGoodParrot26",
+  "files": [
+    "input-omriluz-good-parrot-26.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/omriluz/good-parrot-26",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "omriluz",
+    "attribution": "From Uiverse.io by omriluz"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

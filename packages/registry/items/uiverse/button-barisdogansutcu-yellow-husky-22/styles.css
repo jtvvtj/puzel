@@ -1,0 +1,169 @@
+.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 button {
+  width: 180px;
+  height: 55px;
+  border-radius: 50px;
+  border: solid 4px rgba(255, 255, 255, 0);
+  background-clip: padding-box;
+  box-shadow: 0 4px 20px -2px rgba(39, 94, 254, 0.5);
+  background-color: hsl(241deg 44% 49%);
+  font-size: 20px;
+  letter-spacing: 1px;
+  font-weight: 100;
+  position: relative;
+  cursor: pointer;
+  color: white;
+}
+
+.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 .loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  z-index: 0;
+}
+
+.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 .loading i {
+  width: 5px;
+  height: 5px;
+  background-color: white;
+  display: inline-flex;
+  border-radius: 100%;
+  animation-name: loading5234-tgh-uiverse-button-barisdogansutcu-yellow-husky-22;
+  animation-iteration-count: infinite;
+  animation-duration: 1s;
+}
+
+@keyframes loading5234-tgh-uiverse-button-barisdogansutcu-yellow-husky-22 {
+  100% {
+    opacity: 0;
+  }
+}
+
+.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 input:checked + button {
+  transition-delay: 4s;
+  background-color: #31cb20;
+  box-shadow: 0 4px 20px -2px rgb(49 203 32);
+}
+
+.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 .title, .tgh-uiverse-button-barisdogansutcu-yellow-husky-22 .approved {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: 100%;
+  display: block;
+  font-size: 15px;
+}
+
+.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 button .title {
+  background-color: hsl(241deg 44% 49%);
+  width: 90%;
+}
+
+.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 input:checked + button .approved {
+  transition-delay: 4s;
+  visibility: visible;
+  opacity: 1;
+  background-color: #31cb20;
+  width: 90%;
+}
+
+.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 input:checked + button .title {
+  visibility: hidden;
+  opacity: 0;
+  transition: all .5s ease;
+}
+
+.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 input:not(:checked) + button .approved {
+  visibility: hidden;
+  opacity: 1;
+}
+
+.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 input {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 999;
+  outline: none;
+  width: 210px;
+  height: 60px;
+  border-radius: 50px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 .plane {
+  width: 55px;
+  height: 55px;
+  border-radius: 100%;
+  position: absolute;
+  left: 0;
+  z-index: 9;
+  top: 0;
+  transition: none;
+  background-color: transparent;
+  opacity: 0;
+}
+
+.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 .plane svg {
+  width: 45px;
+  height: 45px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  transform: rotate(90deg) translate(-50%,-40%) scale(1);
+  transition: all 0s ease;
+  fill: #3c4a57;
+}
+
+.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 input:checked + button .plane {
+  animation: airplane-route-tgh-uiverse-button-barisdogansutcu-yellow-husky-22 4s forwards;
+  animation-timing-function: cubic-bezier(0, 0, 0, 0);
+}
+
+@keyframes airplane-route-tgh-uiverse-button-barisdogansutcu-yellow-husky-22 {
+  0% {
+    left: -300px;
+    opacity: 1;
+    transform: scale(2);
+  }
+
+  20% {
+    left: 0px;
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  40% {
+    left: 100%;
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+
+  60% {
+    left: 100%;
+    opacity: 1;
+    transform: translateX(-100%) translateY(-6%) rotate(180deg);
+  }
+
+  80% {
+    left: 0%;
+    opacity: 1;
+    top: -6px;
+    transform: translateX(0%) rotate(180deg);
+  }
+
+  100% {
+    left: 0%;
+    opacity: 1;
+    transform: translateX(0%) rotate(360deg);
+  }
+}

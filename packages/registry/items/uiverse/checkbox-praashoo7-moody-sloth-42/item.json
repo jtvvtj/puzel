@@ -1,0 +1,50 @@
+{
+  "name": "checkbox-praashoo7-moody-sloth-42",
+  "title": "Checkbox Moody Sloth",
+  "description": "Checkbox de Uiverse.io creado por Praashoo7. Etiquetas: checkbox, thumb, like.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "thumb",
+    "like"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxPraashoo7MoodySloth42",
+  "files": [
+    "checkbox-praashoo7-moody-sloth-42.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Liked!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Praashoo7/moody-sloth-42",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Praashoo7",
+    "attribution": "From Uiverse.io by Praashoo7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

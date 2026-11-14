@@ -1,0 +1,45 @@
+{
+  "name": "card-sushma-godawari-college-tiny-pig-87",
+  "title": "Tarjeta Tiny Pig",
+  "description": "Tarjeta de Uiverse.io creado por sushma-godawari-college.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardSushmaGodawariCollegeTinyPig87",
+  "files": [
+    "card-sushma-godawari-college-tiny-pig-87.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate, praesentium voluptatem omnis atque culpa repellendus."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sushma-godawari-college/tiny-pig-87",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sushma-godawari-college",
+    "attribution": "From Uiverse.io by sushma-godawari-college"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

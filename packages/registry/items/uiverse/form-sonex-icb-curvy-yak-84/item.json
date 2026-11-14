@@ -1,0 +1,50 @@
+{
+  "name": "form-sonex-icb-curvy-yak-84",
+  "title": "Formulario Curvy Yak",
+  "description": "Formulario de Uiverse.io creado por sonex-ICB. Etiquetas: simple, form, login form, subscribe.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "form",
+    "login form",
+    "subscribe"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormSonexIcbCurvyYak84",
+  "files": [
+    "form-sonex-icb-curvy-yak-84.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "SUBSCRIBE"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sonex-ICB/curvy-yak-84",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sonex-ICB",
+    "attribution": "From Uiverse.io by sonex-ICB"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

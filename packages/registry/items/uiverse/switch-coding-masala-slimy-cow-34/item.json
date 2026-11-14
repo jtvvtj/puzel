@@ -1,0 +1,41 @@
+{
+  "name": "switch-coding-masala-slimy-cow-34",
+  "title": "Interruptor Slimy Cow",
+  "description": "Interruptor de Uiverse.io creado por coding-masala. Etiquetas: switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchCodingMasalaSlimyCow34",
+  "files": [
+    "switch-coding-masala-slimy-cow-34.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/coding-masala/slimy-cow-34",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coding-masala",
+    "attribution": "From Uiverse.io by coding-masala"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

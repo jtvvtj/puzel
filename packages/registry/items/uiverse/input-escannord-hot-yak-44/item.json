@@ -1,0 +1,43 @@
+{
+  "name": "input-escannord-hot-yak-44",
+  "title": "Campo Hot Yak",
+  "description": "Campo de Uiverse.io creado por escannord. Etiquetas: input, light, search.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "light",
+    "search"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputEscannordHotYak44",
+  "files": [
+    "input-escannord-hot-yak-44.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/escannord/hot-yak-44",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "escannord",
+    "attribution": "From Uiverse.io by escannord"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

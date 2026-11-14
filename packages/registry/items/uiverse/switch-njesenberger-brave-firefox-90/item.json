@@ -1,0 +1,45 @@
+{
+  "name": "switch-njesenberger-brave-firefox-90",
+  "title": "Interruptor Brave Firefox",
+  "description": "Interruptor de Uiverse.io creado por njesenberger. Etiquetas: skeuomorphism, switch, realistic, toggle, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "skeuomorphism",
+    "switch",
+    "realistic",
+    "toggle",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchNjesenbergerBraveFirefox90",
+  "files": [
+    "switch-njesenberger-brave-firefox-90.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/njesenberger/brave-firefox-90",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "njesenberger",
+    "attribution": "From Uiverse.io by njesenberger"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

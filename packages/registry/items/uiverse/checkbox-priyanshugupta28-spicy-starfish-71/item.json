@@ -1,0 +1,45 @@
+{
+  "name": "checkbox-priyanshugupta28-spicy-starfish-71",
+  "title": "Checkbox Spicy Starfish",
+  "description": "Checkbox de Uiverse.io creado por PriyanshuGupta28. Etiquetas: checkbox, toggle switch, cool switch, tick mark swicth.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "toggle switch",
+    "cool switch",
+    "tick mark swicth"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxPriyanshugupta28SpicyStarfish71",
+  "files": [
+    "checkbox-priyanshugupta28-spicy-starfish-71.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/PriyanshuGupta28/spicy-starfish-71",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "PriyanshuGupta28",
+    "attribution": "From Uiverse.io by PriyanshuGupta28"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

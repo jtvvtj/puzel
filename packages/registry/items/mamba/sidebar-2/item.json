@@ -1,0 +1,48 @@
+{
+  "name": "sidebar-2",
+  "title": "Barra lateral 2",
+  "description": "Barra lateral de Mamba UI (componente sidebar2), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "navigation",
+    "menu"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "sidebar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sidebar2",
+  "files": [
+    "sidebar-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Leroy Jenkins"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/sidebar",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

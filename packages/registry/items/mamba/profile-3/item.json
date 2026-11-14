@@ -1,0 +1,48 @@
+{
+  "name": "profile-3",
+  "title": "Perfil 3",
+  "description": "Perfil de Mamba UI (componente profile3), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "card",
+    "avatar"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "profile"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Profile3",
+  "files": [
+    "profile-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Leroy Jenkins"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/profile",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

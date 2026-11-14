@@ -1,0 +1,48 @@
+{
+  "name": "button-groups-1",
+  "title": "Grupo de botones: Base",
+  "description": "Grupo de botones de HyperUI (Button Groups). Base",
+  "library": "hyperui",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "button-groups"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonGroups1",
+  "files": [
+    "button-groups-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "View"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/button-groups",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

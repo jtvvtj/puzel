@@ -1,0 +1,48 @@
+{
+  "name": "form-yaya12085-polite-goose-24",
+  "title": "Formulario Polite Goose",
+  "description": "Formulario de Uiverse.io creado por Yaya12085. Etiquetas: login, form, register.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "login",
+    "form",
+    "register"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FormYaya12085PoliteGoose24",
+  "files": [
+    "form-yaya12085-polite-goose-24.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Create an account"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Yaya12085/polite-goose-24",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Yaya12085",
+    "attribution": "From Uiverse.io by Yaya12085"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

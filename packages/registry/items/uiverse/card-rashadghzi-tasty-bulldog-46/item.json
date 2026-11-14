@@ -1,0 +1,52 @@
+{
+  "name": "card-rashadghzi-tasty-bulldog-46",
+  "title": "Tarjeta Tasty Bulldog",
+  "description": "Tarjeta de Uiverse.io creado por RashadGhzi. Etiquetas: simple, card, modern, futuristic, creative, card template, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "card",
+    "modern",
+    "futuristic",
+    "creative",
+    "card template",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardRashadghziTastyBulldog46",
+  "files": [
+    "card-rashadghzi-tasty-bulldog-46.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Learn More"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/RashadGhzi/tasty-bulldog-46",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "RashadGhzi",
+    "attribution": "From Uiverse.io by RashadGhzi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "loader-bek-uz-time-old-dodo-74",
+  "title": "Loader Old Dodo",
+  "description": "Loader de Uiverse.io creado por bek_uz_time. Etiquetas: red, loader, css.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "red",
+    "loader",
+    "css"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderBekUzTimeOldDodo74",
+  "files": [
+    "loader-bek-uz-time-old-dodo-74.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/bek_uz_time/old-dodo-74",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "bek_uz_time",
+    "attribution": "From Uiverse.io by bek_uz_time"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

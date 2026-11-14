@@ -1,0 +1,44 @@
+{
+  "name": "loader-doniaskima-pretty-dolphin-47",
+  "title": "Loader Pretty Dolphin",
+  "description": "Loader de Uiverse.io creado por doniaskima. Etiquetas: simple, material design, neumorphism, loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "neumorphism",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderDoniaskimaPrettyDolphin47",
+  "files": [
+    "loader-doniaskima-pretty-dolphin-47.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/doniaskima/pretty-dolphin-47",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "doniaskima",
+    "attribution": "From Uiverse.io by doniaskima"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

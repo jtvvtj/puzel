@@ -1,0 +1,44 @@
+{
+  "name": "switch-priyanshugupta28-ordinary-ape-65",
+  "title": "Interruptor Ordinary Ape",
+  "description": "Interruptor de Uiverse.io creado por PriyanshuGupta28. Etiquetas: switch, light switch, 3d switch, cool switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "light switch",
+    "3d switch",
+    "cool switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchPriyanshugupta28OrdinaryApe65",
+  "files": [
+    "switch-priyanshugupta28-ordinary-ape-65.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/PriyanshuGupta28/ordinary-ape-65",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "PriyanshuGupta28",
+    "attribution": "From Uiverse.io by PriyanshuGupta28"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

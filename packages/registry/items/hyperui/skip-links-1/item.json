@@ -1,0 +1,48 @@
+{
+  "name": "skip-links-1",
+  "title": "Enlace de salto: Basic skip link",
+  "description": "Enlace de salto de HyperUI (Skip Links). Basic skip link",
+  "library": "hyperui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "skip-links"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SkipLinks1",
+  "files": [
+    "skip-links-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Skip to main content"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/skip-links",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

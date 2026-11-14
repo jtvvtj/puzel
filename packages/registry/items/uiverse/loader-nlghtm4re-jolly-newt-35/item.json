@@ -1,0 +1,45 @@
+{
+  "name": "loader-nlghtm4re-jolly-newt-35",
+  "title": "Loader Jolly Newt",
+  "description": "Loader de Uiverse.io creado por NlghtM4re. Etiquetas: 3d, green, loader, smooth, tree.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "green",
+    "loader",
+    "smooth",
+    "tree"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderNlghtm4reJollyNewt35",
+  "files": [
+    "loader-nlghtm4re-jolly-newt-35.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/NlghtM4re/jolly-newt-35",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "NlghtM4re",
+    "attribution": "From Uiverse.io by NlghtM4re"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

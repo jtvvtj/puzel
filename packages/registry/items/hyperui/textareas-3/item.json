@@ -1,0 +1,48 @@
+{
+  "name": "textareas-3",
+  "title": "Área de texto: Actions outside",
+  "description": "Área de texto de HyperUI (Textareas). Actions outside",
+  "library": "hyperui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "textareas"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Textareas3",
+  "files": [
+    "textareas-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Clear"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/textareas",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

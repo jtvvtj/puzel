@@ -1,0 +1,51 @@
+{
+  "name": "tooltip-steveblox-orange-fox-41",
+  "title": "Tooltip Orange Fox",
+  "description": "Tooltip de Uiverse.io creado por SteveBloX. Etiquetas: material design, tooltip, shadow, md, md3.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "tooltip",
+    "shadow",
+    "md",
+    "md3"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipStevebloxOrangeFox41",
+  "files": [
+    "tooltip-steveblox-orange-fox-41.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SteveBloX/orange-fox-41",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SteveBloX",
+    "attribution": "From Uiverse.io by SteveBloX"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "snackbar-1",
+  "title": "Snackbar 1",
+  "description": "Snackbar de Mamba UI (componente snackbar1), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "snackbar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Snackbar1",
+  "files": [
+    "snackbar-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus?"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/snackbar",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

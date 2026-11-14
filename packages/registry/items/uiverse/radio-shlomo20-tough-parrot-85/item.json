@@ -1,0 +1,42 @@
+{
+  "name": "radio-shlomo20-tough-parrot-85",
+  "title": "Radio Tough Parrot",
+  "description": "Radio de Uiverse.io creado por shlomo20. Etiquetas: radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioShlomo20ToughParrot85",
+  "files": [
+    "radio-shlomo20-tough-parrot-85.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/shlomo20/tough-parrot-85",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shlomo20",
+    "attribution": "From Uiverse.io by shlomo20"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

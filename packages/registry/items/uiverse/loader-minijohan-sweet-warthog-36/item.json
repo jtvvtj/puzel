@@ -1,0 +1,44 @@
+{
+  "name": "loader-minijohan-sweet-warthog-36",
+  "title": "Loader Sweet Warthog",
+  "description": "Loader de Uiverse.io creado por MiniJohan. Etiquetas: animation, loader, flip, gold.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loader",
+    "flip",
+    "gold"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderMinijohanSweetWarthog36",
+  "files": [
+    "loader-minijohan-sweet-warthog-36.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MiniJohan/sweet-warthog-36",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MiniJohan",
+    "attribution": "From Uiverse.io by MiniJohan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

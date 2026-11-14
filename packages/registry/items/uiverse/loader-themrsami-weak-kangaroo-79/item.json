@@ -1,0 +1,47 @@
+{
+  "name": "loader-themrsami-weak-kangaroo-79",
+  "title": "Loader Weak Kangaroo",
+  "description": "Loader de Uiverse.io creado por themrsami. Etiquetas: material design, blue, loading, loader, spinner, smooth, dark, glitch.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "blue",
+    "loading",
+    "loader",
+    "spinner",
+    "smooth",
+    "dark",
+    "glitch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderThemrsamiWeakKangaroo79",
+  "files": [
+    "loader-themrsami-weak-kangaroo-79.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/themrsami/weak-kangaroo-79",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "themrsami",
+    "attribution": "From Uiverse.io by themrsami"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

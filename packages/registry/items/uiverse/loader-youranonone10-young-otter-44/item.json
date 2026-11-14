@@ -1,0 +1,43 @@
+{
+  "name": "loader-youranonone10-young-otter-44",
+  "title": "Loader Young Otter",
+  "description": "Loader de Uiverse.io creado por youranonone10. Etiquetas: animation, minimalist, loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "minimalist",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderYouranonone10YoungOtter44",
+  "files": [
+    "loader-youranonone10-young-otter-44.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/youranonone10/young-otter-44",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "youranonone10",
+    "attribution": "From Uiverse.io by youranonone10"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

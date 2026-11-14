@@ -1,0 +1,52 @@
+{
+  "name": "radio-pradeepsaranbishnoi-tiny-tiger-4",
+  "title": "Radio Tiny Tiger",
+  "description": "Radio de Uiverse.io creado por Pradeepsaranbishnoi. Etiquetas: flashy, green, bubble, radio, click.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "flashy",
+    "green",
+    "bubble",
+    "radio",
+    "click"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioPradeepsaranbishnoiTinyTiger4",
+  "files": [
+    "radio-pradeepsaranbishnoi-tiny-tiger-4.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Bubble 1"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Pradeepsaranbishnoi/tiny-tiger-4",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pradeepsaranbishnoi",
+    "attribution": "From Uiverse.io by Pradeepsaranbishnoi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

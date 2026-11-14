@@ -1,0 +1,54 @@
+{
+  "name": "button-mchaxyt-evil-parrot-13",
+  "title": "Botón Evil Parrot",
+  "description": "Botón de Uiverse.io creado por McHaXYT. Etiquetas: neumorphism, flashy, icon, purple, button, hover, futuristic, creative.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "flashy",
+    "icon",
+    "purple",
+    "button",
+    "hover",
+    "futuristic",
+    "creative"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonMchaxytEvilParrot13",
+  "files": [
+    "button-mchaxyt-evil-parrot-13.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Create"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/McHaXYT/evil-parrot-13",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "McHaXYT",
+    "attribution": "From Uiverse.io by McHaXYT"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

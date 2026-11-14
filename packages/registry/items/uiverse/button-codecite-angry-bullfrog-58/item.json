@@ -1,0 +1,49 @@
+{
+  "name": "button-codecite-angry-bullfrog-58",
+  "title": "Botón Angry Bullfrog",
+  "description": "Botón de Uiverse.io creado por Codecite. Etiquetas: gradient, button, round.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "button",
+    "round"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonCodeciteAngryBullfrog58",
+  "files": [
+    "button-codecite-angry-bullfrog-58.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Get started"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Codecite/angry-bullfrog-58",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Codecite",
+    "attribution": "From Uiverse.io by Codecite"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

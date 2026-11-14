@@ -1,0 +1,47 @@
+{
+  "name": "loader-akshdeep74644-friendly-turtle-73",
+  "title": "Loader Friendly Turtle",
+  "description": "Loader de Uiverse.io creado por Akshdeep74644. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAkshdeep74644FriendlyTurtle73",
+  "files": [
+    "loader-akshdeep74644-friendly-turtle-73.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Loading....."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Akshdeep74644/friendly-turtle-73",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Akshdeep74644",
+    "attribution": "From Uiverse.io by Akshdeep74644"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "input-adamgiebl-hot-cat-14",
+  "title": "Campo Hot Cat",
+  "description": "Campo de Uiverse.io creado por adamgiebl. Etiquetas: gradient, input, modern, animated.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "input",
+    "modern",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputAdamgieblHotCat14",
+  "files": [
+    "input-adamgiebl-hot-cat-14.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/adamgiebl/hot-cat-14",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "adamgiebl",
+    "attribution": "From Uiverse.io by adamgiebl"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

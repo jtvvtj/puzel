@@ -1,0 +1,48 @@
+{
+  "name": "input-blackisplay-black-tiger-82",
+  "title": "Campo Black Tiger",
+  "description": "Campo de Uiverse.io creado por BlackisPlay. Etiquetas: simple, animation, 3d, minimalist, white, active, input, shadow.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "3d",
+    "minimalist",
+    "white",
+    "active",
+    "input",
+    "shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputBlackisplayBlackTiger82",
+  "files": [
+    "input-blackisplay-black-tiger-82.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/BlackisPlay/black-tiger-82",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BlackisPlay",
+    "attribution": "From Uiverse.io by BlackisPlay"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

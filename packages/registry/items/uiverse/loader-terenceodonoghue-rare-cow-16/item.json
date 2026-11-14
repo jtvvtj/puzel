@@ -1,0 +1,41 @@
+{
+  "name": "loader-terenceodonoghue-rare-cow-16",
+  "title": "Loader Rare Cow",
+  "description": "Loader de Uiverse.io creado por terenceodonoghue. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderTerenceodonoghueRareCow16",
+  "files": [
+    "loader-terenceodonoghue-rare-cow-16.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/terenceodonoghue/rare-cow-16",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "terenceodonoghue",
+    "attribution": "From Uiverse.io by terenceodonoghue"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

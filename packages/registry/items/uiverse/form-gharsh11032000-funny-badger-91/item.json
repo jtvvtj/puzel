@@ -1,0 +1,50 @@
+{
+  "name": "form-gharsh11032000-funny-badger-91",
+  "title": "Formulario Funny Badger",
+  "description": "Formulario de Uiverse.io creado por gharsh11032000. Etiquetas: form, password, simple form, forgot password.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "password",
+    "simple form",
+    "forgot password"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormGharsh11032000FunnyBadger91",
+  "files": [
+    "form-gharsh11032000-funny-badger-91.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Email"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gharsh11032000/funny-badger-91",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gharsh11032000",
+    "attribution": "From Uiverse.io by gharsh11032000"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

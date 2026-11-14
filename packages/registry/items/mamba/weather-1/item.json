@@ -1,0 +1,47 @@
+{
+  "name": "weather-1",
+  "title": "Clima 1",
+  "description": "Clima de Mamba UI (componente weather1), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "weather"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Weather1",
+  "files": [
+    "weather-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Stockholm"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/weather",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

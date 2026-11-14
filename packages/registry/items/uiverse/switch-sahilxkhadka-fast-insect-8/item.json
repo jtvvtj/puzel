@@ -1,0 +1,43 @@
+{
+  "name": "switch-sahilxkhadka-fast-insect-8",
+  "title": "Interruptor Fast Insect",
+  "description": "Interruptor de Uiverse.io creado por sahilxkhadka. Etiquetas: toggle, dynamic, mute.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "toggle",
+    "dynamic",
+    "mute"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchSahilxkhadkaFastInsect8",
+  "files": [
+    "switch-sahilxkhadka-fast-insect-8.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sahilxkhadka/fast-insect-8",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sahilxkhadka",
+    "attribution": "From Uiverse.io by sahilxkhadka"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

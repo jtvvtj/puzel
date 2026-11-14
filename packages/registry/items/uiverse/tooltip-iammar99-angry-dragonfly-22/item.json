@@ -1,0 +1,46 @@
+{
+  "name": "tooltip-iammar99-angry-dragonfly-22",
+  "title": "Tooltip Angry Dragonfly",
+  "description": "Tooltip de Uiverse.io creado por iammar99. Etiquetas: tooltip, button, click, menu, tooltip on click, animated tooltip.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "button",
+    "click",
+    "menu",
+    "tooltip on click",
+    "animated tooltip"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipIammar99AngryDragonfly22",
+  "files": [
+    "tooltip-iammar99-angry-dragonfly-22.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/iammar99/angry-dragonfly-22",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "iammar99",
+    "attribution": "From Uiverse.io by iammar99"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

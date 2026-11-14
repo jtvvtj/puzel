@@ -1,0 +1,48 @@
+{
+  "name": "inputs-3",
+  "title": "Campo de texto: Base with button",
+  "description": "Campo de texto de HyperUI (Inputs). Search input with an integrated action button",
+  "library": "hyperui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "inputs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Inputs3",
+  "files": [
+    "inputs-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Search"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/inputs",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

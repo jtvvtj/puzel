@@ -1,0 +1,42 @@
+{
+  "name": "checkbox-ke1221-dangerous-puma-90",
+  "title": "Checkbox Dangerous Puma",
+  "description": "Checkbox de Uiverse.io creado por ke1221. Etiquetas: checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxKe1221DangerousPuma90",
+  "files": [
+    "checkbox-ke1221-dangerous-puma-90.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ke1221/dangerous-puma-90",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ke1221",
+    "attribution": "From Uiverse.io by ke1221"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

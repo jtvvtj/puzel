@@ -1,0 +1,40 @@
+{
+  "name": "switch-zjssun-friendly-sheep-29",
+  "title": "Interruptor Friendly Sheep",
+  "description": "Interruptor de Uiverse.io creado por zjssun. Etiquetas: switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchZjssunFriendlySheep29",
+  "files": [
+    "switch-zjssun-friendly-sheep-29.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/zjssun/friendly-sheep-29",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "zjssun",
+    "attribution": "From Uiverse.io by zjssun"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

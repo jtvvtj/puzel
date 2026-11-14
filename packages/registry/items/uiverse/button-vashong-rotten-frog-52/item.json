@@ -1,0 +1,53 @@
+{
+  "name": "button-vashong-rotten-frog-52",
+  "title": "Botón Rotten Frog",
+  "description": "Botón de Uiverse.io creado por VashonG. Etiquetas: flashy, button, game, 3d button, shimmer, cred, neopop.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "flashy",
+    "button",
+    "game",
+    "3d button",
+    "shimmer",
+    "cred",
+    "neopop"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonVashongRottenFrog52",
+  "files": [
+    "button-vashong-rotten-frog-52.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Play Now"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/VashonG/rotten-frog-52",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "VashonG",
+    "attribution": "From Uiverse.io by VashonG"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

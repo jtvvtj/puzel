@@ -1,0 +1,44 @@
+{
+  "name": "card-pranali9922-honest-grasshopper-12",
+  "title": "Tarjeta Honest Grasshopper",
+  "description": "Tarjeta de Uiverse.io creado por Pranali9922. Etiquetas: card, cool card, card animation, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "cool card",
+    "card animation",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardPranali9922HonestGrasshopper12",
+  "files": [
+    "card-pranali9922-honest-grasshopper-12.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Pranali9922/honest-grasshopper-12",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pranali9922",
+    "attribution": "From Uiverse.io by Pranali9922"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

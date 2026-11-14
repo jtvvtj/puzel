@@ -1,0 +1,52 @@
+{
+  "name": "error-2",
+  "title": "Página de error 2",
+  "description": "Página de error de Mamba UI (componente error2), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "error"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Error2",
+  "files": [
+    "error-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Looks like our services are currently offline"
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Back to homepage"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/error",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

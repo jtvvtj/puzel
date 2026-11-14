@@ -1,0 +1,112 @@
+.tgh-uiverse-button-shrinildhorda-pink-zebra-4 .crushbtn {
+  font-size: 2rem;
+  padding: 0.7rem 2.4rem;
+  letter-spacing: .3rem;
+  border-radius: 1.5rem;
+  position: relative;
+  background-color: #e8e8e8;
+  color: red;
+  border: none;
+  text-shadow: 0 0 3px #ff6e6e;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.7s;
+  z-index: 2;
+}
+
+.tgh-uiverse-button-shrinildhorda-pink-zebra-4 .heart1 svg {
+  position: absolute;
+  left: 4.5rem;
+  top: 1.8rem;
+  opacity: 0;
+  fill: red;
+  stroke: none;
+  transition: 0.7s;
+  width: 2rem;
+  height: 2rem;
+  animation: move1-tgh-uiverse-button-shrinildhorda-pink-zebra-4 5s ease-in-out infinite alternate-reverse;
+}
+
+.tgh-uiverse-button-shrinildhorda-pink-zebra-4 .heart2 svg {
+  position: absolute;
+  left: 0.8rem;
+  opacity: 0;
+  top: 0.3rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: red;
+  stroke: none;
+  transform: rotate(-20deg );
+  animation: move2-tgh-uiverse-button-shrinildhorda-pink-zebra-4 5s ease infinite alternate-reverse;
+}
+
+.tgh-uiverse-button-shrinildhorda-pink-zebra-4 .heart3 svg {
+  position: absolute;
+  right: 1rem;
+  top: 0.5rem;
+  opacity: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  transform: rotate(20deg);
+  fill: red;
+  stroke: none;
+  z-index: -1;
+  animation: move3-tgh-uiverse-button-shrinildhorda-pink-zebra-4 5s ease infinite alternate-reverse;
+}
+
+@keyframes move1-tgh-uiverse-button-shrinildhorda-pink-zebra-4 {
+  0% {
+    top: 2rem;
+  }
+
+  50% {
+    top: 4rem;
+  }
+
+  100% {
+    top: 2rem;
+  }
+}
+
+@keyframes move2-tgh-uiverse-button-shrinildhorda-pink-zebra-4 {
+  0% {
+    top: 0.3rem;
+  }
+
+  50% {
+    top: 1.5rem;
+  }
+
+  100% {
+    top: 0.3rem;
+  }
+}
+
+@keyframes move3-tgh-uiverse-button-shrinildhorda-pink-zebra-4 {
+  0% {
+    top: 1.5rem;
+  }
+
+  50% {
+    top: .6rem;
+  }
+
+  100% {
+    top: 1.5rem;
+  }
+}
+
+.tgh-uiverse-button-shrinildhorda-pink-zebra-4 .crushbtn:hover .heart1 svg, .tgh-uiverse-button-shrinildhorda-pink-zebra-4 .crushbtn:hover .heart2 svg, .tgh-uiverse-button-shrinildhorda-pink-zebra-4 .crushbtn:hover .heart3 svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 10px #ff6e6e)
+}
+
+.tgh-uiverse-button-shrinildhorda-pink-zebra-4 .crushbtn:hover {
+  color: red;
+  box-shadow: 0 0 10px inset #ff6e6e;
+  scale: 105%;
+}
+
+.tgh-uiverse-button-shrinildhorda-pink-zebra-4 .crushbtn:active {
+  scale: 100%;
+}

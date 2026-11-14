@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-bocikond-spotty-elephant-13",
+  "title": "Checkbox Spotty Elephant",
+  "description": "Checkbox de Uiverse.io creado por bociKond. Etiquetas: checkbox, pulse, color.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "pulse",
+    "color"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxBocikondSpottyElephant13",
+  "files": [
+    "checkbox-bocikond-spotty-elephant-13.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/bociKond/spotty-elephant-13",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "bociKond",
+    "attribution": "From Uiverse.io by bociKond"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

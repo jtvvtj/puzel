@@ -1,0 +1,47 @@
+{
+  "name": "button-mrhyddenn-cuddly-moth-41",
+  "title": "Botón Cuddly Moth",
+  "description": "Botón de Uiverse.io creado por mrhyddenn. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonMrhyddennCuddlyMoth41",
+  "files": [
+    "button-mrhyddenn-cuddly-moth-41.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mrhyddenn/cuddly-moth-41",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mrhyddenn",
+    "attribution": "From Uiverse.io by mrhyddenn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

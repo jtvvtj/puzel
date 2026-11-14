@@ -1,0 +1,41 @@
+{
+  "name": "loader-satyamchaudharydev-strange-turkey-17",
+  "title": "Loader Strange Turkey",
+  "description": "Loader de Uiverse.io creado por satyamchaudharydev. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSatyamchaudharydevStrangeTurkey17",
+  "files": [
+    "loader-satyamchaudharydev-strange-turkey-17.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/satyamchaudharydev/strange-turkey-17",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "satyamchaudharydev",
+    "attribution": "From Uiverse.io by satyamchaudharydev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

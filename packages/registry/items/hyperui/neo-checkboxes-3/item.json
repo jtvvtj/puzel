@@ -1,0 +1,49 @@
+{
+  "name": "neo-checkboxes-3",
+  "title": "Checkbox neobrutalista: Grouped",
+  "description": "Checkbox neobrutalista de HyperUI (Checkboxes). Grouped",
+  "library": "hyperui",
+  "categories": [
+    "input",
+    "toggle"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "neobrutalism",
+    "checkboxes"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NeoCheckboxes3",
+  "files": [
+    "neo-checkboxes-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/neobrutalism/checkboxes",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

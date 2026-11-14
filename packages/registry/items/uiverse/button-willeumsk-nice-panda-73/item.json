@@ -1,0 +1,51 @@
+{
+  "name": "button-willeumsk-nice-panda-73",
+  "title": "Botón Nice Panda",
+  "description": "Botón de Uiverse.io creado por willeumsk. Etiquetas: blue, social, twitter, button, shadow, glow.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "blue",
+    "social",
+    "twitter",
+    "button",
+    "shadow",
+    "glow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonWilleumskNicePanda73",
+  "files": [
+    "button-willeumsk-nice-panda-73.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Twitter"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/willeumsk/nice-panda-73",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "willeumsk",
+    "attribution": "From Uiverse.io by willeumsk"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

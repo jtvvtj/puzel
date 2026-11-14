@@ -1,0 +1,44 @@
+{
+  "name": "switch-javierrocadev-chilly-zebra-32",
+  "title": "Interruptor Chilly Zebra",
+  "description": "Interruptor de Uiverse.io creado por Javierrocadev. Etiquetas: red, gradient, switch, box-shadow, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "red",
+    "gradient",
+    "switch",
+    "box-shadow",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchJavierrocadevChillyZebra32",
+  "files": [
+    "switch-javierrocadev-chilly-zebra-32.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Javierrocadev/chilly-zebra-32",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Javierrocadev",
+    "attribution": "From Uiverse.io by Javierrocadev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

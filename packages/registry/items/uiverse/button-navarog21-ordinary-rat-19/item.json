@@ -1,0 +1,47 @@
+{
+  "name": "button-navarog21-ordinary-rat-19",
+  "title": "Botón Ordinary Rat",
+  "description": "Botón de Uiverse.io creado por Navarog21. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonNavarog21OrdinaryRat19",
+  "files": [
+    "button-navarog21-ordinary-rat-19.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "P L A Y"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Navarog21/ordinary-rat-19",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Navarog21",
+    "attribution": "From Uiverse.io by Navarog21"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

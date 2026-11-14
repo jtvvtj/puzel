@@ -1,0 +1,52 @@
+{
+  "name": "input-vinodjangid07-good-donkey-28",
+  "title": "Campo Good Donkey",
+  "description": "Campo de Uiverse.io creado por vinodjangid07. Etiquetas: input, message, send, image, upload, file.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "message",
+    "send",
+    "image",
+    "upload",
+    "file"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputVinodjangid07GoodDonkey28",
+  "files": [
+    "input-vinodjangid07-good-donkey-28.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Add an image"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vinodjangid07/good-donkey-28",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vinodjangid07",
+    "attribution": "From Uiverse.io by vinodjangid07"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

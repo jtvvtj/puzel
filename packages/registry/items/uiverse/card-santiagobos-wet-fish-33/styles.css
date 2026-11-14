@@ -1,0 +1,40 @@
+.tgh-uiverse-card-santiagobos-wet-fish-33 .card {
+  width: 190px;
+  height: 254px;
+  background: rgb(0, 0, 0);
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 20px;
+}
+
+.tgh-uiverse-card-santiagobos-wet-fish-33 .card:hover {
+  width: 190px;
+  height: 254px;
+  background: rgb(255, 255, 255);
+  border: 2px solid rgb(200, 200, 200);
+  border-radius: 20px;
+  background-color: #dfdfdf;
+  transition: all .5s;
+}
+
+.tgh-uiverse-card-santiagobos-wet-fish-33 .secondAnimation {
+  --hoverContorno: #959595;
+}
+
+.tgh-uiverse-card-santiagobos-wet-fish-33 .secondAnimation:hover, .tgh-uiverse-card-santiagobos-wet-fish-33 .secondAnimation:focus {
+  -webkit-animation: cardAnimacion-tgh-uiverse-card-santiagobos-wet-fish-33 1.4s;
+  animation: cardAnimacion-tgh-uiverse-card-santiagobos-wet-fish-33 1.4s;
+  box-shadow: 0 0 0 0.8em rgba(255, 255, 255, 0);
+  border-radius: 20px;
+}
+
+@-webkit-keyframes cardAnimacion-tgh-uiverse-card-santiagobos-wet-fish-33 {
+  0% {
+    box-shadow: 0 0 0 0 var(--hoverContorno);
+  }
+}
+
+@keyframes cardAnimacion-tgh-uiverse-card-santiagobos-wet-fish-33 {
+  0% {
+    box-shadow: 0 0 0 0 var(--hoverContorno);
+  }
+}

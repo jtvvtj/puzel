@@ -1,0 +1,45 @@
+{
+  "name": "switch-gharsh11032000-green-liger-89",
+  "title": "Interruptor Green Liger",
+  "description": "Interruptor de Uiverse.io creado por gharsh11032000. Etiquetas: apple, switch, checkbox, toggle, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "apple",
+    "switch",
+    "checkbox",
+    "toggle",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchGharsh11032000GreenLiger89",
+  "files": [
+    "switch-gharsh11032000-green-liger-89.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gharsh11032000/green-liger-89",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gharsh11032000",
+    "attribution": "From Uiverse.io by gharsh11032000"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "form-guilhermeyohan-warm-mule-6",
+  "title": "Formulario Warm Mule",
+  "description": "Formulario de Uiverse.io creado por guilhermeyohan. Etiquetas: form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormGuilhermeyohanWarmMule6",
+  "files": [
+    "form-guilhermeyohan-warm-mule-6.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "SEND"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/guilhermeyohan/warm-mule-6",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "guilhermeyohan",
+    "attribution": "From Uiverse.io by guilhermeyohan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

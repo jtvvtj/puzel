@@ -1,0 +1,46 @@
+{
+  "name": "loader-mahendrameghwal-heavy-shrimp-48",
+  "title": "Loader Heavy Shrimp",
+  "description": "Loader de Uiverse.io creado por mahendrameghwal. Etiquetas: animation, loading, loader, circle loader, loading animation, tailwind, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loading",
+    "loader",
+    "circle loader",
+    "loading animation",
+    "tailwind",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderMahendrameghwalHeavyShrimp48",
+  "files": [
+    "loader-mahendrameghwal-heavy-shrimp-48.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mahendrameghwal/heavy-shrimp-48",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mahendrameghwal",
+    "attribution": "From Uiverse.io by mahendrameghwal"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

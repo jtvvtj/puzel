@@ -1,0 +1,45 @@
+{
+  "name": "card-steveblox-purple-panther-21",
+  "title": "Tarjeta Purple Panther",
+  "description": "Tarjeta de Uiverse.io creado por SteveBloX. Etiquetas: white, card, hover, active, claymorphism.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "white",
+    "card",
+    "hover",
+    "active",
+    "claymorphism"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardStevebloxPurplePanther21",
+  "files": [
+    "card-steveblox-purple-panther-21.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SteveBloX/purple-panther-21",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SteveBloX",
+    "attribution": "From Uiverse.io by SteveBloX"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

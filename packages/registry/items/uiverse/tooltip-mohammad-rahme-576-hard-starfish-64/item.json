@@ -1,0 +1,47 @@
+{
+  "name": "tooltip-mohammad-rahme-576-hard-starfish-64",
+  "title": "Tooltip Hard Starfish",
+  "description": "Tooltip de Uiverse.io creado por Mohammad-Rahme-576. Etiquetas: tooltip.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipMohammadRahme576HardStarfish64",
+  "files": [
+    "tooltip-mohammad-rahme-576-hard-starfish-64.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Share"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Mohammad-Rahme-576/hard-starfish-64",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mohammad-Rahme-576",
+    "attribution": "From Uiverse.io by Mohammad-Rahme-576"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

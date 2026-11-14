@@ -1,0 +1,49 @@
+{
+  "name": "card-eduardo-amaro-maciel-witty-gecko-70",
+  "title": "Tarjeta Witty Gecko",
+  "description": "Tarjeta de Uiverse.io creado por eduardo-amaro-maciel. Etiquetas: card, hover, rainbow.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover",
+    "rainbow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardEduardoAmaroMacielWittyGecko70",
+  "files": [
+    "card-eduardo-amaro-maciel-witty-gecko-70.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Lorem Ipsum is simply dummy text of the printing and typesetting industry."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/eduardo-amaro-maciel/witty-gecko-70",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "eduardo-amaro-maciel",
+    "attribution": "From Uiverse.io by eduardo-amaro-maciel"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

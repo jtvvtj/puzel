@@ -1,0 +1,47 @@
+{
+  "name": "radio-spj2401dev-lucky-moth-60",
+  "title": "Radio Lucky Moth",
+  "description": "Radio de Uiverse.io creado por spj2401Dev.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioSpj2401devLuckyMoth60",
+  "files": [
+    "radio-spj2401dev-lucky-moth-60.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Frameworks"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/spj2401Dev/lucky-moth-60",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "spj2401Dev",
+    "attribution": "From Uiverse.io by spj2401Dev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

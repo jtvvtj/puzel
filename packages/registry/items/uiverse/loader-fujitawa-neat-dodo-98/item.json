@@ -1,0 +1,41 @@
+{
+  "name": "loader-fujitawa-neat-dodo-98",
+  "title": "Loader Neat Dodo",
+  "description": "Loader de Uiverse.io creado por Fujitawa. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderFujitawaNeatDodo98",
+  "files": [
+    "loader-fujitawa-neat-dodo-98.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Fujitawa/neat-dodo-98",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Fujitawa",
+    "attribution": "From Uiverse.io by Fujitawa"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

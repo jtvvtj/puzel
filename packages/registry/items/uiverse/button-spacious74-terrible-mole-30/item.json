@@ -1,0 +1,51 @@
+{
+  "name": "button-spacious74-terrible-mole-30",
+  "title": "Botón Terrible Mole",
+  "description": "Botón de Uiverse.io creado por Spacious74. Etiquetas: flashy, social, button, btn, 3d button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "flashy",
+    "social",
+    "button",
+    "btn",
+    "3d button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonSpacious74TerribleMole30",
+  "files": [
+    "button-spacious74-terrible-mole-30.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Generate"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Spacious74/terrible-mole-30",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Spacious74",
+    "attribution": "From Uiverse.io by Spacious74"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

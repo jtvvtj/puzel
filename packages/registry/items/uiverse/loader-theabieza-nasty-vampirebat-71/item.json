@@ -1,0 +1,48 @@
+{
+  "name": "loader-theabieza-nasty-vampirebat-71",
+  "title": "Loader Nasty Vampirebat",
+  "description": "Loader de Uiverse.io creado por TheAbieza. Etiquetas: flat design, loader, github, rotate, animated, vscode, music, box-shadow.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "flat design",
+    "loader",
+    "github",
+    "rotate",
+    "animated",
+    "vscode",
+    "music",
+    "box-shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderTheabiezaNastyVampirebat71",
+  "files": [
+    "loader-theabieza-nasty-vampirebat-71.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/TheAbieza/nasty-vampirebat-71",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheAbieza",
+    "attribution": "From Uiverse.io by TheAbieza"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

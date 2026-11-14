@@ -1,0 +1,54 @@
+{
+  "name": "button-marcelodolza-fat-zebra-11",
+  "title": "Botón Fat Zebra",
+  "description": "Botón de Uiverse.io creado por marcelodolza. Etiquetas: simple, neumorphism, skeuomorphism, animation, minimalist, button, css, box-shadow.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "neumorphism",
+    "skeuomorphism",
+    "animation",
+    "minimalist",
+    "button",
+    "css",
+    "box-shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonMarcelodolzaFatZebra11",
+  "files": [
+    "button-marcelodolza-fat-zebra-11.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "S"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/marcelodolza/fat-zebra-11",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "marcelodolza",
+    "attribution": "From Uiverse.io by marcelodolza"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "card-smit-prajapati-spicy-rat-83",
+  "title": "Tarjeta Spicy Rat",
+  "description": "Tarjeta de Uiverse.io creado por Smit-Prajapati. Etiquetas: card, business card, card animation, card hover, simple cards.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "business card",
+    "card animation",
+    "card hover",
+    "simple cards"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSmitPrajapatiSpicyRat83",
+  "files": [
+    "card-smit-prajapati-spicy-rat-83.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "universe of ui"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Smit-Prajapati/spicy-rat-83",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Smit-Prajapati",
+    "attribution": "From Uiverse.io by Smit-Prajapati"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

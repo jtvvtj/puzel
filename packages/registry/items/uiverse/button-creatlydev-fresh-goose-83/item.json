@@ -1,0 +1,54 @@
+{
+  "name": "button-creatlydev-fresh-goose-83",
+  "title": "Botón Fresh Goose",
+  "description": "Botón de Uiverse.io creado por Creatlydev. Etiquetas: button, arrow, button, text, circular, modern, purple, interactive.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "arrow",
+    "button",
+    "text",
+    "circular",
+    "modern",
+    "purple",
+    "interactive"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonCreatlydevFreshGoose83",
+  "files": [
+    "button-creatlydev-fresh-goose-83.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "A"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Creatlydev/fresh-goose-83",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Creatlydev",
+    "attribution": "From Uiverse.io by Creatlydev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

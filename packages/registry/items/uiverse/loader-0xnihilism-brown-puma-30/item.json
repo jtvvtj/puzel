@@ -1,0 +1,52 @@
+{
+  "name": "loader-0xnihilism-brown-puma-30",
+  "title": "Loader Brown Puma",
+  "description": "Loader de Uiverse.io creado por 0xnihilism. Etiquetas: loading, loader, animated, light&dark, brutalism, orwellian.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "loader",
+    "animated",
+    "light&dark",
+    "brutalism",
+    "orwellian"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "Loader0xnihilismBrownPuma30",
+  "files": [
+    "loader-0xnihilism-brown-puma-30.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "BIG BROTHER IS LOADING"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/0xnihilism/brown-puma-30",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "0xnihilism",
+    "attribution": "From Uiverse.io by 0xnihilism"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "checkbox-andrew-demchenk0-happy-vampirebat-41",
+  "title": "Checkbox Happy Vampirebat",
+  "description": "Checkbox de Uiverse.io creado por andrew-demchenk0. Etiquetas: red, checkbox, like, heart.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "red",
+    "checkbox",
+    "like",
+    "heart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxAndrewDemchenk0HappyVampirebat41",
+  "files": [
+    "checkbox-andrew-demchenk0-happy-vampirebat-41.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/andrew-demchenk0/happy-vampirebat-41",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "andrew-demchenk0",
+    "attribution": "From Uiverse.io by andrew-demchenk0"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

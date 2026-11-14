@@ -1,0 +1,44 @@
+{
+  "name": "input-smit-prajapati-brave-hound-66",
+  "title": "Campo Brave Hound",
+  "description": "Campo de Uiverse.io creado por Smit-Prajapati. Etiquetas: input, search, search bar, css input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "search",
+    "search bar",
+    "css input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputSmitPrajapatiBraveHound66",
+  "files": [
+    "input-smit-prajapati-brave-hound-66.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Smit-Prajapati/brave-hound-66",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Smit-Prajapati",
+    "attribution": "From Uiverse.io by Smit-Prajapati"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

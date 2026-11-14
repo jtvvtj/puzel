@@ -1,0 +1,48 @@
+{
+  "name": "footers-2",
+  "title": "Footer: Simple stacked",
+  "description": "Footer de HyperUI (Footers). Simple stacked",
+  "library": "hyperui",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "footers"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footers2",
+  "files": [
+    "footers-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hiring-3 Statistics"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/footers",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

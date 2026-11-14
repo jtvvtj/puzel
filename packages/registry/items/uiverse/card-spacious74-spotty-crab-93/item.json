@@ -1,0 +1,51 @@
+{
+  "name": "card-spacious74-spotty-crab-93",
+  "title": "Tarjeta Spotty Crab",
+  "description": "Tarjeta de Uiverse.io creado por Spacious74. Etiquetas: animation, 3d, social, card, 3d card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "3d",
+    "social",
+    "card",
+    "3d card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSpacious74SpottyCrab93",
+  "files": [
+    "card-spacious74-spotty-crab-93.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "⚠ Always follow traffic rules."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Spacious74/spotty-crab-93",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Spacious74",
+    "attribution": "From Uiverse.io by Spacious74"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

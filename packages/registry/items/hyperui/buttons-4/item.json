@@ -1,0 +1,48 @@
+{
+  "name": "buttons-4",
+  "title": "Botón: CTA with icon bubble",
+  "description": "Botón de HyperUI (Buttons). Strong CTA buttons with a framed icon bubble and a lighter secondary treatment.",
+  "library": "hyperui",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "buttons"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Buttons4",
+  "files": [
+    "buttons-4.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "View pricing"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/buttons",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

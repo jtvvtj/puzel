@@ -1,0 +1,49 @@
+{
+  "name": "card-akshat-patel28-light-otter-66",
+  "title": "Tarjeta Light Otter",
+  "description": "Tarjeta de Uiverse.io creado por akshat-patel28. Etiquetas: card, box-shadow, widget.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "box-shadow",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAkshatPatel28LightOtter66",
+  "files": [
+    "card-akshat-patel28-light-otter-66.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Wednesday, June 15th"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/akshat-patel28/light-otter-66",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "akshat-patel28",
+    "attribution": "From Uiverse.io by akshat-patel28"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

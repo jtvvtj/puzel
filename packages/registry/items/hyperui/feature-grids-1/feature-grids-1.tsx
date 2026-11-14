@@ -1,0 +1,100 @@
+export interface FeatureGrids1Props {
+  /** Título */
+  title?: string
+  /** Descripción */
+  description?: string
+  /** Clase CSS */
+  className?: string
+}
+
+export function FeatureGrids1({ title = "Features for growth", description = "Lorem ipsum dolor sit, amet consectetur adipisicing elit. Veritatis tenetur, nemo quam voluptas sunt impedit dolorem asperiores aliquid doloribus fugit.", className }: FeatureGrids1Props) {
+  return (
+    <div className={className ? "w-full " + className : "w-full"}>
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-lg text-center">
+          <h2 className="text-3xl/tight font-bold text-gray-900 sm:text-4xl dark:text-white">
+            {title}
+          </h2>
+          <p className="mt-4 text-lg text-pretty text-gray-700 dark:text-gray-200">{description}</p>
+        </div>
+        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div className="rounded-lg border border-gray-200 p-6 dark:border-gray-700">
+            <div className="inline-flex rounded-lg bg-gray-100 p-3 text-gray-700 dark:bg-gray-800 dark:text-gray-200">
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth="1.5"
+                stroke="currentColor"
+                className="size-6"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"
+                />
+              </svg>
+            </div>
+            <h3 className="mt-4 text-lg font-semibold text-gray-900 dark:text-white">
+              High performance
+            </h3>
+            <p className="mt-2 text-pretty text-gray-700 dark:text-gray-200">
+              Lightning-quick load times optimized for every device
+            </p>
+          </div>
+          <div className="rounded-lg border border-gray-200 p-6 dark:border-gray-700">
+            <div className="inline-flex rounded-lg bg-gray-100 p-3 text-gray-700 dark:bg-gray-800 dark:text-gray-200">
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth="1.5"
+                stroke="currentColor"
+                className="size-6"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"
+                />
+              </svg>
+            </div>
+            <h3 className="mt-4 text-lg font-semibold text-gray-900 dark:text-white">
+              Enterprise security
+            </h3>
+            <p className="mt-2 text-pretty text-gray-700 dark:text-gray-200">
+              Enterprise-grade security built into every layer
+            </p>
+          </div>
+          <div className="rounded-lg border border-gray-200 p-6 dark:border-gray-700">
+            <div className="inline-flex rounded-lg bg-gray-100 p-3 text-gray-700 dark:bg-gray-800 dark:text-gray-200">
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth="1.5"
+                stroke="currentColor"
+                className="size-6"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6 13.5V3.75m0 9.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 3.75V16.5m12-3V3.75m0 9.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 3.75V16.5m-6-9V3.75m0 3.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 9.75V10.5"
+                />
+              </svg>
+            </div>
+            <h3 className="mt-4 text-lg font-semibold text-gray-900 dark:text-white">
+              Highly configurable
+            </h3>
+            <p className="mt-2 text-pretty text-gray-700 dark:text-gray-200">
+              Adapt every aspect to match your brand and needs
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

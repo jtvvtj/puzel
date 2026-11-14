@@ -1,0 +1,42 @@
+{
+  "name": "checkbox-ercnersoy-rare-robin-39",
+  "title": "Checkbox Rare Robin",
+  "description": "Checkbox de Uiverse.io creado por ercnersoy. Etiquetas: checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxErcnersoyRareRobin39",
+  "files": [
+    "checkbox-ercnersoy-rare-robin-39.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ercnersoy/rare-robin-39",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ercnersoy",
+    "attribution": "From Uiverse.io by ercnersoy"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

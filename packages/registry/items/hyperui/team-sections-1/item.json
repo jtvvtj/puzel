@@ -1,0 +1,48 @@
+{
+  "name": "team-sections-1",
+  "title": "Equipo: Base",
+  "description": "Equipo de HyperUI (Team Sections). Base",
+  "library": "hyperui",
+  "categories": [
+    "feature"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "team-sections"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TeamSections1",
+  "files": [
+    "team-sections-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Eric Johnson"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/team-sections",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

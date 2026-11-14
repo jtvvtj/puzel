@@ -1,0 +1,52 @@
+{
+  "name": "tooltip-neerajbaniwal-gentle-turkey-54",
+  "title": "Tooltip Gentle Turkey",
+  "description": "Tooltip de Uiverse.io creado por neerajbaniwal. Etiquetas: simple, neumorphism, glassmorphism, tooltip, hover, hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "neumorphism",
+    "glassmorphism",
+    "tooltip",
+    "hover",
+    "hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipNeerajbaniwalGentleTurkey54",
+  "files": [
+    "tooltip-neerajbaniwal-gentle-turkey-54.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Uiverse.io"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/neerajbaniwal/gentle-turkey-54",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "neerajbaniwal",
+    "attribution": "From Uiverse.io by neerajbaniwal"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

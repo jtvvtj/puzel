@@ -1,0 +1,48 @@
+{
+  "name": "radio-slowless0-helpless-termite-82",
+  "title": "Radio Helpless Termite",
+  "description": "Radio de Uiverse.io creado por SlowLess0. Etiquetas: radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioSlowless0HelplessTermite82",
+  "files": [
+    "radio-slowless0-helpless-termite-82.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Earth"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SlowLess0/helpless-termite-82",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SlowLess0",
+    "attribution": "From Uiverse.io by SlowLess0"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

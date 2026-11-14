@@ -1,0 +1,49 @@
+{
+  "name": "checkboxes-3",
+  "title": "Checkbox: Described with divide",
+  "description": "Checkbox de HyperUI (Checkboxes). Described with divide",
+  "library": "hyperui",
+  "categories": [
+    "input",
+    "toggle"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "checkboxes"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Checkboxes3",
+  "files": [
+    "checkboxes-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/checkboxes",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

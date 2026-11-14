@@ -1,0 +1,41 @@
+{
+  "name": "loader-shoh2008-weak-chipmunk-86",
+  "title": "Loader Weak Chipmunk",
+  "description": "Loader de Uiverse.io creado por Shoh2008. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderShoh2008WeakChipmunk86",
+  "files": [
+    "loader-shoh2008-weak-chipmunk-86.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Shoh2008/weak-chipmunk-86",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Shoh2008",
+    "attribution": "From Uiverse.io by Shoh2008"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

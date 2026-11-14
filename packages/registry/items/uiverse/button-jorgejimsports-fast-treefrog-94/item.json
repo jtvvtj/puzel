@@ -1,0 +1,48 @@
+{
+  "name": "button-jorgejimsports-fast-treefrog-94",
+  "title": "Botón Fast Treefrog",
+  "description": "Botón de Uiverse.io creado por JorgeJimSports. Etiquetas: button, login, signin.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "login",
+    "signin"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonJorgejimsportsFastTreefrog94",
+  "files": [
+    "button-jorgejimsports-fast-treefrog-94.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Sign in with Apple"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JorgeJimSports/fast-treefrog-94",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JorgeJimSports",
+    "attribution": "From Uiverse.io by JorgeJimSports"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

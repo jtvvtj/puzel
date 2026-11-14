@@ -1,0 +1,44 @@
+{
+  "name": "card-tsd29142-grumpy-chicken-19",
+  "title": "Tarjeta Grumpy Chicken",
+  "description": "Tarjeta de Uiverse.io creado por tsd29142. Etiquetas: card, hover, box-shadow, aesthetic.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover",
+    "box-shadow",
+    "aesthetic"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardTsd29142GrumpyChicken19",
+  "files": [
+    "card-tsd29142-grumpy-chicken-19.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/tsd29142/grumpy-chicken-19",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tsd29142",
+    "attribution": "From Uiverse.io by tsd29142"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

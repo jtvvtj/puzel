@@ -1,0 +1,47 @@
+{
+  "name": "switch-elijahwgummer-poc-giant-panda-93",
+  "title": "Interruptor Giant Panda",
+  "description": "Interruptor de Uiverse.io creado por elijahwgummer-poc. Etiquetas: simple, switch, yes, no, animated, start/stop, wobble.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "switch",
+    "yes",
+    "no",
+    "animated",
+    "start/stop",
+    "wobble"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchElijahwgummerPocGiantPanda93",
+  "files": [
+    "switch-elijahwgummer-poc-giant-panda-93.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahwgummer-poc/giant-panda-93",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahwgummer-poc",
+    "attribution": "From Uiverse.io by elijahwgummer-poc"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "loaders-5",
+  "title": "Loader: Dots pulse",
+  "description": "Loader de HyperUI (Loaders). Three animated dots with sequential pulse effect",
+  "library": "hyperui",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "loaders"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Loaders5",
+  "files": [
+    "loaders-5.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/loaders",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

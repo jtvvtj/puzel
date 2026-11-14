@@ -1,0 +1,54 @@
+{
+  "name": "button-deri-kurniawan-moody-cat-79",
+  "title": "Botón Moody Cat",
+  "description": "Botón de Uiverse.io creado por Deri-Kurniawan. Etiquetas: blue, button, hover, smooth, hover effect, hoverme, hover button, button hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "blue",
+    "button",
+    "hover",
+    "smooth",
+    "hover effect",
+    "hoverme",
+    "hover button",
+    "button hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonDeriKurniawanMoodyCat79",
+  "files": [
+    "button-deri-kurniawan-moody-cat-79.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Wavy Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Deri-Kurniawan/moody-cat-79",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deri-Kurniawan",
+    "attribution": "From Uiverse.io by Deri-Kurniawan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

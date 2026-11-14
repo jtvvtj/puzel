@@ -1,0 +1,50 @@
+{
+  "name": "card-javierrocadev-curly-wolverine-36",
+  "title": "Tarjeta Curly Wolverine",
+  "description": "Tarjeta de Uiverse.io creado por Javierrocadev. Etiquetas: blue, card, svg, hover button, card template.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "blue",
+    "card",
+    "svg",
+    "hover button",
+    "card template"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardJavierrocadevCurlyWolverine36",
+  "files": [
+    "card-javierrocadev-curly-wolverine-36.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "See more films"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Javierrocadev/curly-wolverine-36",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Javierrocadev",
+    "attribution": "From Uiverse.io by Javierrocadev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

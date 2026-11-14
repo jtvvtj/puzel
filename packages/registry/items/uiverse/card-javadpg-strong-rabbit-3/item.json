@@ -1,0 +1,45 @@
+{
+  "name": "card-javadpg-strong-rabbit-3",
+  "title": "Tarjeta Strong Rabbit",
+  "description": "Tarjeta de Uiverse.io creado por javadpg. Etiquetas: card, hover, modern, neon, blur filter.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover",
+    "modern",
+    "neon",
+    "blur filter"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardJavadpgStrongRabbit3",
+  "files": [
+    "card-javadpg-strong-rabbit-3.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/javadpg/strong-rabbit-3",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "javadpg",
+    "attribution": "From Uiverse.io by javadpg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

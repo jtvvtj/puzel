@@ -1,0 +1,45 @@
+{
+  "name": "switch-praashoo7-witty-dodo-51",
+  "title": "Interruptor Witty Dodo",
+  "description": "Interruptor de Uiverse.io creado por Praashoo7. Etiquetas: switch, on, off, realistic, lever.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "on",
+    "off",
+    "realistic",
+    "lever"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchPraashoo7WittyDodo51",
+  "files": [
+    "switch-praashoo7-witty-dodo-51.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Praashoo7/witty-dodo-51",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Praashoo7",
+    "attribution": "From Uiverse.io by Praashoo7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

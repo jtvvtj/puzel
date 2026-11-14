@@ -1,0 +1,47 @@
+{
+  "name": "button-ksaplay-lazy-lion-26",
+  "title": "Botón Lazy Lion",
+  "description": "Botón de Uiverse.io creado por KSAplay. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonKsaplayLazyLion26",
+  "files": [
+    "button-ksaplay-lazy-lion-26.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "PREMIUM"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/KSAplay/lazy-lion-26",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "KSAplay",
+    "attribution": "From Uiverse.io by KSAplay"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

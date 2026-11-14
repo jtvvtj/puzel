@@ -1,0 +1,53 @@
+{
+  "name": "input-minka1902-neat-bear-54",
+  "title": "Campo Neat Bear",
+  "description": "Campo de Uiverse.io creado por Minka1902. Etiquetas: input, code, click, border, html, css, css effect.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "code",
+    "click",
+    "border",
+    "html",
+    "css",
+    "css effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputMinka1902NeatBear54",
+  "files": [
+    "input-minka1902-neat-bear-54.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Input title"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Minka1902/neat-bear-54",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Minka1902",
+    "attribution": "From Uiverse.io by Minka1902"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

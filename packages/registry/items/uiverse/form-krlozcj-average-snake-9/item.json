@@ -1,0 +1,49 @@
+{
+  "name": "form-krlozcj-average-snake-9",
+  "title": "Formulario Average Snake",
+  "description": "Formulario de Uiverse.io creado por krlozCJ. Etiquetas: neumorphism, login, form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "login",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormKrlozcjAverageSnake9",
+  "files": [
+    "form-krlozcj-average-snake-9.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Sign Up"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/krlozCJ/average-snake-9",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "krlozCJ",
+    "attribution": "From Uiverse.io by krlozCJ"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

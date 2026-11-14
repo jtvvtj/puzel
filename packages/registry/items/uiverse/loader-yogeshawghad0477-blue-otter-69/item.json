@@ -1,0 +1,45 @@
+{
+  "name": "loader-yogeshawghad0477-blue-otter-69",
+  "title": "Loader Blue Otter",
+  "description": "Loader de Uiverse.io creado por Yogeshawghad0477. Etiquetas: simple, animation, loader, html, css.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "loader",
+    "html",
+    "css"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderYogeshawghad0477BlueOtter69",
+  "files": [
+    "loader-yogeshawghad0477-blue-otter-69.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Yogeshawghad0477/blue-otter-69",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Yogeshawghad0477",
+    "attribution": "From Uiverse.io by Yogeshawghad0477"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "checkbox-vishnupprajapat-wicked-catfish-29",
+  "title": "Checkbox Wicked Catfish",
+  "description": "Checkbox de Uiverse.io creado por vishnupprajapat. Etiquetas: button, checkbox, switcher, click effect, cool checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "checkbox",
+    "switcher",
+    "click effect",
+    "cool checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxVishnupprajapatWickedCatfish29",
+  "files": [
+    "checkbox-vishnupprajapat-wicked-catfish-29.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Checkbox"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vishnupprajapat/wicked-catfish-29",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vishnupprajapat",
+    "attribution": "From Uiverse.io by vishnupprajapat"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

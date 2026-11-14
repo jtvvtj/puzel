@@ -1,0 +1,52 @@
+{
+  "name": "radio-sandeepgopan-fluffy-catfish-36",
+  "title": "Radio Fluffy Catfish",
+  "description": "Radio de Uiverse.io creado por sandeepgopan. Etiquetas: hover, input, theme-switch, radio, futuristic-radio-buttons.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "hover",
+    "input",
+    "theme-switch",
+    "radio",
+    "futuristic-radio-buttons"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioSandeepgopanFluffyCatfish36",
+  "files": [
+    "radio-sandeepgopan-fluffy-catfish-36.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Option 1"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sandeepgopan/fluffy-catfish-36",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sandeepgopan",
+    "attribution": "From Uiverse.io by sandeepgopan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

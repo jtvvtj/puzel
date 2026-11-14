@@ -1,0 +1,42 @@
+{
+  "name": "input-laminelawal-helpless-bulldog-88",
+  "title": "Campo Helpless Bulldog",
+  "description": "Campo de Uiverse.io creado por laminelawal. Etiquetas: input, html.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "html"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputLaminelawalHelplessBulldog88",
+  "files": [
+    "input-laminelawal-helpless-bulldog-88.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/laminelawal/helpless-bulldog-88",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "laminelawal",
+    "attribution": "From Uiverse.io by laminelawal"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

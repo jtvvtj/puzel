@@ -1,0 +1,53 @@
+{
+  "name": "button-htwarriors108-tender-cobra-44",
+  "title": "Botón Tender Cobra",
+  "description": "Botón de Uiverse.io creado por htwarriors108. Etiquetas: gradient, button, hover, clean, color, hover effect, buttons.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "button",
+    "hover",
+    "clean",
+    "color",
+    "hover effect",
+    "buttons"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonHtwarriors108TenderCobra44",
+  "files": [
+    "button-htwarriors108-tender-cobra-44.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "i love it"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/htwarriors108/tender-cobra-44",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "htwarriors108",
+    "attribution": "From Uiverse.io by htwarriors108"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

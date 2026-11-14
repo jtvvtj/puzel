@@ -1,0 +1,48 @@
+{
+  "name": "card-notreal22-popular-gecko-14",
+  "title": "Tarjeta Popular Gecko",
+  "description": "Tarjeta de Uiverse.io creado por NotReal22. Etiquetas: card, stylish.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "stylish"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardNotreal22PopularGecko14",
+  "files": [
+    "card-notreal22-popular-gecko-14.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Welcome"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/NotReal22/popular-gecko-14",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "NotReal22",
+    "attribution": "From Uiverse.io by NotReal22"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

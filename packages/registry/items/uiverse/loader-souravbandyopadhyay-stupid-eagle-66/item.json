@@ -1,0 +1,46 @@
+{
+  "name": "loader-souravbandyopadhyay-stupid-eagle-66",
+  "title": "Loader Stupid Eagle",
+  "description": "Loader de Uiverse.io creado por SouravBandyopadhyay. Etiquetas: loading, loader, spinner, spin, loading animation, infinite spin.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "loader",
+    "spinner",
+    "spin",
+    "loading animation",
+    "infinite spin"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSouravbandyopadhyayStupidEagle66",
+  "files": [
+    "loader-souravbandyopadhyay-stupid-eagle-66.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SouravBandyopadhyay/stupid-eagle-66",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SouravBandyopadhyay",
+    "attribution": "From Uiverse.io by SouravBandyopadhyay"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

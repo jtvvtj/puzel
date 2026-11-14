@@ -1,0 +1,48 @@
+{
+  "name": "switch-amit-dasit-average-robin-42",
+  "title": "Interruptor Average Robin",
+  "description": "Interruptor de Uiverse.io creado por AmIt-DasIT. Etiquetas: switch, animated.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchAmitDasitAverageRobin42",
+  "files": [
+    "switch-amit-dasit-average-robin-42.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Night"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AmIt-DasIT/average-robin-42",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AmIt-DasIT",
+    "attribution": "From Uiverse.io by AmIt-DasIT"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

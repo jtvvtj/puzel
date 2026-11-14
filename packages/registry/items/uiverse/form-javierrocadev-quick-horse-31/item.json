@@ -1,0 +1,51 @@
+{
+  "name": "form-javierrocadev-quick-horse-31",
+  "title": "Formulario Quick Horse",
+  "description": "Formulario de Uiverse.io creado por Javierrocadev. Etiquetas: newsletter, form, light, blur filter, violet, rose.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "newsletter",
+    "form",
+    "light",
+    "blur filter",
+    "violet",
+    "rose"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FormJavierrocadevQuickHorse31",
+  "files": [
+    "form-javierrocadev-quick-horse-31.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Subscribe"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Javierrocadev/quick-horse-31",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Javierrocadev",
+    "attribution": "From Uiverse.io by Javierrocadev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

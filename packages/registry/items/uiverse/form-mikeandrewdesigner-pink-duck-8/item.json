@@ -1,0 +1,50 @@
+{
+  "name": "form-mikeandrewdesigner-pink-duck-8",
+  "title": "Formulario Pink Duck",
+  "description": "Formulario de Uiverse.io creado por MikeAndrewDesigner. Etiquetas: animation, form, login form, hover button.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "form",
+    "login form",
+    "hover button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormMikeandrewdesignerPinkDuck8",
+  "files": [
+    "form-mikeandrewdesigner-pink-duck-8.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Login"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MikeAndrewDesigner/pink-duck-8",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MikeAndrewDesigner",
+    "attribution": "From Uiverse.io by MikeAndrewDesigner"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

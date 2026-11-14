@@ -1,0 +1,44 @@
+{
+  "name": "input-desarrollo3hq5-yellow-goat-19",
+  "title": "Campo Yellow Goat",
+  "description": "Campo de Uiverse.io creado por Desarrollo3HQ5. Etiquetas: simple, login, form, input, account.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "login",
+    "form",
+    "input",
+    "account"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputDesarrollo3hq5YellowGoat19",
+  "files": [
+    "input-desarrollo3hq5-yellow-goat-19.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Desarrollo3HQ5/yellow-goat-19",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Desarrollo3HQ5",
+    "attribution": "From Uiverse.io by Desarrollo3HQ5"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

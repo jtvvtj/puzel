@@ -1,0 +1,63 @@
+.tgh-uiverse-button-codecite-evil-ape-86 .icon-conatiner {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 20px 20px 15px 0 #ababab4d;
+  cursor: pointer;
+}
+
+.tgh-uiverse-button-codecite-evil-ape-86 .icon-conatiner svg {
+  width: 50px;
+  height: auto;
+}
+
+.tgh-uiverse-button-codecite-evil-ape-86 .icon-conatiner svg:last-child {
+  position: absolute;
+}
+
+.tgh-uiverse-button-codecite-evil-ape-86 .icon-conatiner:active {
+  animation: press-tgh-uiverse-button-codecite-evil-ape-86 0.2s 1 linear;
+}
+
+.tgh-uiverse-button-codecite-evil-ape-86 .icon-conatiner:active svg:last-child {
+  animation: bounce-tgh-uiverse-button-codecite-evil-ape-86 0.2s 1 linear;
+}
+
+.tgh-uiverse-button-codecite-evil-ape-86 .text {
+  color: #666;
+  font-family: sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 20px;
+  user-select: none;
+}
+
+@keyframes press-tgh-uiverse-button-codecite-evil-ape-86 {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(0.92);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce-tgh-uiverse-button-codecite-evil-ape-86 {
+  50% {
+    transform: rotate(5deg) translate(20px, -50px);
+  }
+
+  to {
+    transform: scale(0.9) rotate(10deg) translate(50px, -80px);
+    opacity: 0;
+  }
+}

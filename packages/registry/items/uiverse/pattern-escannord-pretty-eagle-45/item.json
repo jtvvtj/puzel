@@ -1,0 +1,45 @@
+{
+  "name": "pattern-escannord-pretty-eagle-45",
+  "title": "Patrón Pretty Eagle",
+  "description": "Patrón de Uiverse.io creado por escannord. Etiquetas: 3d, white, black, gradient, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "white",
+    "black",
+    "gradient",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternEscannordPrettyEagle45",
+  "files": [
+    "pattern-escannord-pretty-eagle-45.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/escannord/pretty-eagle-45",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "escannord",
+    "attribution": "From Uiverse.io by escannord"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "switch-elijahgummer-light-jellyfish-4",
+  "title": "Interruptor Light Jellyfish",
+  "description": "Interruptor de Uiverse.io creado por elijahgummer. Etiquetas: simple, black, switch, dark, light, realistic, glow, modern.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "black",
+    "switch",
+    "dark",
+    "light",
+    "realistic",
+    "glow",
+    "modern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchElijahgummerLightJellyfish4",
+  "files": [
+    "switch-elijahgummer-light-jellyfish-4.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahgummer/light-jellyfish-4",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahgummer",
+    "attribution": "From Uiverse.io by elijahgummer"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

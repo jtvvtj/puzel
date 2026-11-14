@@ -1,0 +1,53 @@
+{
+  "name": "button-javierrocadev-angry-dodo-51",
+  "title": "Botón Angry Dodo",
+  "description": "Botón de Uiverse.io creado por Javierrocadev. Etiquetas: gradient, button, hover, hover effect, hoverme, hover button, tailwind, tailwindbutton.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "button",
+    "hover",
+    "hover effect",
+    "hoverme",
+    "hover button",
+    "tailwind",
+    "tailwindbutton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonJavierrocadevAngryDodo51",
+  "files": [
+    "button-javierrocadev-angry-dodo-51.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Javierrocadev/angry-dodo-51",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Javierrocadev",
+    "attribution": "From Uiverse.io by Javierrocadev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

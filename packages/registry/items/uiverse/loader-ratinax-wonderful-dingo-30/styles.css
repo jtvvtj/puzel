@@ -1,0 +1,82 @@
+.tgh-uiverse-loader-ratinax-wonderful-dingo-30 .sun {
+  position: relative;
+  animation: rotate-tgh-uiverse-loader-ratinax-wonderful-dingo-30 4s linear infinite;
+  --color: yellow;
+  --scale: 0.4;
+}
+
+.tgh-uiverse-loader-ratinax-wonderful-dingo-30 .center {
+  height: calc(var(--scale) * 10em);
+  width: calc(var(--scale) * 10em);
+  transition: background-color 2s linear, box-shadow 2s linear;
+  background-color: var(--color);
+  border-radius: 50%;
+  box-shadow: 0 0 calc(var(--scale) * 3em) var(--color);
+}
+
+.tgh-uiverse-loader-ratinax-wonderful-dingo-30 .ray {
+  position: absolute;
+  height: calc(var(--scale) * 3em);
+  width: calc(var(--scale) * 0.5em);
+  transition: background-color 2s ease-in-out, box-shadow 2s ease-in-out;
+  box-shadow: 0 0 calc(var(--scale) * 1em) var(--color);
+  background-color: var(--color);
+}
+
+.tgh-uiverse-loader-ratinax-wonderful-dingo-30 .r-1 {
+  margin-left: calc(var(--scale) * 4.75em);
+  margin-top: calc(var(--scale) * 1em);
+}
+
+.tgh-uiverse-loader-ratinax-wonderful-dingo-30 .r-2 {
+  margin-left: calc(var(--scale) * 12.25em);
+  margin-top: calc(var(--scale) * -6.25em);
+  transform: rotate(90deg);
+}
+
+.tgh-uiverse-loader-ratinax-wonderful-dingo-30 .r-3 {
+  margin-left: calc(var(--scale) * 4.75em);
+  margin-top: calc(var(--scale) * -14em);
+}
+
+.tgh-uiverse-loader-ratinax-wonderful-dingo-30 .r-4 {
+  margin-left: calc(var(--scale) * -2.75em);
+  margin-top: calc(var(--scale) * -6.25em);
+  transform: rotate(90deg);
+}
+
+.tgh-uiverse-loader-ratinax-wonderful-dingo-30 .r-5 {
+  margin-left: calc(var(--scale) * -0.5em);
+  margin-top: calc(var(--scale) * -1em);
+  transform: rotate(45deg);
+}
+
+.tgh-uiverse-loader-ratinax-wonderful-dingo-30 .r-6 {
+  margin-left: calc(var(--scale) * 9.75em);
+  margin-top: calc(var(--scale) * -1em);
+  transform: rotate(-45deg);
+}
+
+.tgh-uiverse-loader-ratinax-wonderful-dingo-30 .r-7 {
+  margin-left: calc(var(--scale) * 10.25em);
+  margin-top: calc(var(--scale) * -11.75em);
+  transform: rotate(45deg);
+}
+
+.tgh-uiverse-loader-ratinax-wonderful-dingo-30 .r-8 {
+  margin-left: calc(var(--scale) * -0.5em);
+  margin-top: calc(var(--scale) * -11.75em);
+  transform: rotate(-45deg);
+}
+
+@keyframes rotate-tgh-uiverse-loader-ratinax-wonderful-dingo-30 {
+  0% {
+    transform: rotate(0deg);
+    --color: yellow;
+  }
+
+  100% {
+    transform: rotate(360deg);
+    --color: orange;
+  }
+}

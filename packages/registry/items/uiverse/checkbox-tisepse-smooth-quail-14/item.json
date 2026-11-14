@@ -1,0 +1,50 @@
+{
+  "name": "checkbox-tisepse-smooth-quail-14",
+  "title": "Checkbox Smooth Quail",
+  "description": "Checkbox de Uiverse.io creado por TISEPSE. Etiquetas: animation, action, checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "action",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxTisepseSmoothQuail14",
+  "files": [
+    "checkbox-tisepse-smooth-quail-14.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Three"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/TISEPSE/smooth-quail-14",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TISEPSE",
+    "attribution": "From Uiverse.io by TISEPSE"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

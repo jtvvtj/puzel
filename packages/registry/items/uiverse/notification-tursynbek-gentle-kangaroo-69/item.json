@@ -1,0 +1,47 @@
+{
+  "name": "notification-tursynbek-gentle-kangaroo-69",
+  "title": "Notificación Gentle Kangaroo",
+  "description": "Notificación de Uiverse.io creado por tursynbek. Etiquetas: notification.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "notification"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "NotificationTursynbekGentleKangaroo69",
+  "files": [
+    "notification-tursynbek-gentle-kangaroo-69.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "LEVEL UP!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/tursynbek/gentle-kangaroo-69",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tursynbek",
+    "attribution": "From Uiverse.io by tursynbek"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

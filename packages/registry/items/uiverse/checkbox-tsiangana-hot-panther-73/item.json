@@ -1,0 +1,46 @@
+{
+  "name": "checkbox-tsiangana-hot-panther-73",
+  "title": "Checkbox Hot Panther",
+  "description": "Checkbox de Uiverse.io creado por Tsiangana. Etiquetas: simple, red, checkbox, heart, click effect.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "red",
+    "checkbox",
+    "heart",
+    "click effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxTsianganaHotPanther73",
+  "files": [
+    "checkbox-tsiangana-hot-panther-73.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Tsiangana/hot-panther-73",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Tsiangana",
+    "attribution": "From Uiverse.io by Tsiangana"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,54 @@
+{
+  "name": "button-burgisimon-strange-hound-0",
+  "title": "Botón Strange Hound",
+  "description": "Botón de Uiverse.io creado por BurgiSimon. Etiquetas: flashy, 3d, white, gradient, button, hover, smooth, neon.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "flashy",
+    "3d",
+    "white",
+    "gradient",
+    "button",
+    "hover",
+    "smooth",
+    "neon"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonBurgisimonStrangeHound0",
+  "files": [
+    "button-burgisimon-strange-hound-0.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "HOVER ME"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/BurgiSimon/strange-hound-0",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BurgiSimon",
+    "attribution": "From Uiverse.io by BurgiSimon"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

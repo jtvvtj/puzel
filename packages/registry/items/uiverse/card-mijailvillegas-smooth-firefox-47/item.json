@@ -1,0 +1,47 @@
+{
+  "name": "card-mijailvillegas-smooth-firefox-47",
+  "title": "Tarjeta Smooth Firefox",
+  "description": "Tarjeta de Uiverse.io creado por MijailVillegas. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardMijailvillegasSmoothFirefox47",
+  "files": [
+    "card-mijailvillegas-smooth-firefox-47.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MijailVillegas/smooth-firefox-47",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MijailVillegas",
+    "attribution": "From Uiverse.io by MijailVillegas"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

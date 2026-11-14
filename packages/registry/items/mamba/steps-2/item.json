@@ -1,0 +1,57 @@
+{
+  "name": "steps-2",
+  "title": "Pasos 2",
+  "description": "Pasos de Mamba UI (componente steps2), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "steps"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Steps2",
+  "files": [
+    "steps-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Quo et liber recusabo"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Graeco causae vim cu, alii option ancillae sea ut. Ad mea alii pertinax, ei sed falli ponderum adipisci. Vis iisque scripta cu. Sea ex mollis consulatu dissentiet, dicta viris volutpat mea an, et nec discere epicuri"
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Mucius"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/steps",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

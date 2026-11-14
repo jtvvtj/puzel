@@ -1,0 +1,49 @@
+{
+  "name": "card-thomasfadi-fast-puma-64",
+  "title": "Tarjeta Fast Puma",
+  "description": "Tarjeta de Uiverse.io creado por Thomasfadi. Etiquetas: action, card, creative.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "action",
+    "card",
+    "creative"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardThomasfadiFastPuma64",
+  "files": [
+    "card-thomasfadi-fast-puma-64.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Thomas.F"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Thomasfadi/fast-puma-64",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Thomasfadi",
+    "attribution": "From Uiverse.io by Thomasfadi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "loaders-4",
+  "title": "Loader: Progress bar",
+  "description": "Loader de HyperUI (Loaders). Horizontal bar indicator showing loading progress",
+  "library": "hyperui",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "loaders"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Loaders4",
+  "files": [
+    "loaders-4.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Loading..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/loaders",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

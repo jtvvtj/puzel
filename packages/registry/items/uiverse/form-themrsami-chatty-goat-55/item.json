@@ -1,0 +1,50 @@
+{
+  "name": "form-themrsami-chatty-goat-55",
+  "title": "Formulario Chatty Goat",
+  "description": "Formulario de Uiverse.io creado por themrsami. Etiquetas: form, tailwind, tailwindcss, job application form, themrsami.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "tailwind",
+    "tailwindcss",
+    "job application form",
+    "themrsami"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FormThemrsamiChattyGoat55",
+  "files": [
+    "form-themrsami-chatty-goat-55.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Apply"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/themrsami/chatty-goat-55",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "themrsami",
+    "attribution": "From Uiverse.io by themrsami"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

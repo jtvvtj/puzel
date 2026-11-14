@@ -1,0 +1,44 @@
+{
+  "name": "switch-gharsh11032000-warm-elephant-21",
+  "title": "Interruptor Warm Elephant",
+  "description": "Interruptor de Uiverse.io creado por gharsh11032000. Etiquetas: switch, checkbox, click effect, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "checkbox",
+    "click effect",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchGharsh11032000WarmElephant21",
+  "files": [
+    "switch-gharsh11032000-warm-elephant-21.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gharsh11032000/warm-elephant-21",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gharsh11032000",
+    "attribution": "From Uiverse.io by gharsh11032000"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

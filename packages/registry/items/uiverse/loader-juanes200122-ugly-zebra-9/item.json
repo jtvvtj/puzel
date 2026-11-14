@@ -1,0 +1,46 @@
+{
+  "name": "loader-juanes200122-ugly-zebra-9",
+  "title": "Loader Ugly Zebra",
+  "description": "Loader de Uiverse.io creado por Juanes200122. Etiquetas: simple, animation, loader, circle, html, css.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "loader",
+    "circle",
+    "html",
+    "css"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderJuanes200122UglyZebra9",
+  "files": [
+    "loader-juanes200122-ugly-zebra-9.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Juanes200122/ugly-zebra-9",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Juanes200122",
+    "attribution": "From Uiverse.io by Juanes200122"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

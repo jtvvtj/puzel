@@ -1,0 +1,54 @@
+{
+  "name": "card-joe-watson-sbf-honest-bullfrog-6",
+  "title": "Tarjeta Honest Bullfrog",
+  "description": "Tarjeta de Uiverse.io creado por joe-watson-sbf. Etiquetas: glassmorphism, animation, card, hover, card template, cardhover, card animation, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "animation",
+    "card",
+    "hover",
+    "card template",
+    "cardhover",
+    "card animation",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardJoeWatsonSbfHonestBullfrog6",
+  "files": [
+    "card-joe-watson-sbf-honest-bullfrog-6.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "0000 000 000 0000"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/joe-watson-sbf/honest-bullfrog-6",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "joe-watson-sbf",
+    "attribution": "From Uiverse.io by joe-watson-sbf"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

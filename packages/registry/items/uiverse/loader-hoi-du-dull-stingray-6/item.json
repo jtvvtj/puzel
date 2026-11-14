@@ -1,0 +1,46 @@
+{
+  "name": "loader-hoi-du-dull-stingray-6",
+  "title": "Loader Dull Stingray",
+  "description": "Loader de Uiverse.io creado por hoi-du. Etiquetas: white, loading, loader, spinner, spin, css.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "white",
+    "loading",
+    "loader",
+    "spinner",
+    "spin",
+    "css"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderHoiDuDullStingray6",
+  "files": [
+    "loader-hoi-du-dull-stingray-6.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/hoi-du/dull-stingray-6",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "hoi-du",
+    "attribution": "From Uiverse.io by hoi-du"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "switch-pradeepsaranbishnoi-honest-penguin-58",
+  "title": "Interruptor Honest Penguin",
+  "description": "Interruptor de Uiverse.io creado por Pradeepsaranbishnoi. Etiquetas: skeuomorphism, switch, realistic.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "skeuomorphism",
+    "switch",
+    "realistic"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchPradeepsaranbishnoiHonestPenguin58",
+  "files": [
+    "switch-pradeepsaranbishnoi-honest-penguin-58.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Pradeepsaranbishnoi/honest-penguin-58",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pradeepsaranbishnoi",
+    "attribution": "From Uiverse.io by Pradeepsaranbishnoi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

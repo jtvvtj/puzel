@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-barisdogansutcu-white-sloth-20",
+  "title": "Checkbox White Sloth",
+  "description": "Checkbox de Uiverse.io creado por barisdogansutcu. Etiquetas: button, checkbox, volume.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "checkbox",
+    "volume"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxBarisdogansutcuWhiteSloth20",
+  "files": [
+    "checkbox-barisdogansutcu-white-sloth-20.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/barisdogansutcu/white-sloth-20",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "barisdogansutcu",
+    "attribution": "From Uiverse.io by barisdogansutcu"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

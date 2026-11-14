@@ -1,0 +1,53 @@
+{
+  "name": "button-deepak16375-ugly-crab-3",
+  "title": "Botón Ugly Crab",
+  "description": "Botón de Uiverse.io creado por deepak16375. Etiquetas: gradient, button, animated, gradients, hover effect, hoverme, hover button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "button",
+    "animated",
+    "gradients",
+    "hover effect",
+    "hoverme",
+    "hover button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonDeepak16375UglyCrab3",
+  "files": [
+    "button-deepak16375-ugly-crab-3.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover me!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/deepak16375/ugly-crab-3",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "deepak16375",
+    "attribution": "From Uiverse.io by deepak16375"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

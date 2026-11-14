@@ -1,0 +1,52 @@
+{
+  "name": "loader-csozidev-curly-crab-48",
+  "title": "Loader Curly Crab",
+  "description": "Loader de Uiverse.io creado por csozidev. Etiquetas: simple, loader, animated, svg, loop, custom.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "loader",
+    "animated",
+    "svg",
+    "loop",
+    "custom"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderCsozidevCurlyCrab48",
+  "files": [
+    "loader-csozidev-curly-crab-48.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Works with any svg logo"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/csozidev/curly-crab-48",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "csozidev",
+    "attribution": "From Uiverse.io by csozidev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

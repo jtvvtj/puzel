@@ -1,0 +1,41 @@
+{
+  "name": "loader-schawnnahj-tough-baboon-87",
+  "title": "Loader Tough Baboon",
+  "description": "Loader de Uiverse.io creado por SchawnnahJ. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSchawnnahjToughBaboon87",
+  "files": [
+    "loader-schawnnahj-tough-baboon-87.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SchawnnahJ/tough-baboon-87",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SchawnnahJ",
+    "attribution": "From Uiverse.io by SchawnnahJ"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

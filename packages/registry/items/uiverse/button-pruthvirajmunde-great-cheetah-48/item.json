@@ -1,0 +1,49 @@
+{
+  "name": "button-pruthvirajmunde-great-cheetah-48",
+  "title": "Botón Great Cheetah",
+  "description": "Botón de Uiverse.io creado por Pruthvirajmunde. Etiquetas: simple, button, smooth.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "button",
+    "smooth"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonPruthvirajmundeGreatCheetah48",
+  "files": [
+    "button-pruthvirajmunde-great-cheetah-48.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hire Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Pruthvirajmunde/great-cheetah-48",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pruthvirajmunde",
+    "attribution": "From Uiverse.io by Pruthvirajmunde"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

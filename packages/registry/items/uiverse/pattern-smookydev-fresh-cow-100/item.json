@@ -1,0 +1,46 @@
+{
+  "name": "pattern-smookydev-fresh-cow-100",
+  "title": "Patrón Fresh Cow",
+  "description": "Patrón de Uiverse.io creado por SmookyDev. Etiquetas: glassmorphism, animation, transition, css, css effect, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "animation",
+    "transition",
+    "css",
+    "css effect",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternSmookydevFreshCow100",
+  "files": [
+    "pattern-smookydev-fresh-cow-100.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SmookyDev/fresh-cow-100",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SmookyDev",
+    "attribution": "From Uiverse.io by SmookyDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

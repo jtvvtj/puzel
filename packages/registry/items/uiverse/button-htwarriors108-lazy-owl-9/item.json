@@ -1,0 +1,54 @@
+{
+  "name": "button-htwarriors108-lazy-owl-9",
+  "title": "Botón Lazy Owl",
+  "description": "Botón de Uiverse.io creado por htwarriors108. Etiquetas: gradient, button, animated, colorful, hover effect, click effect, click animation, box-shadow.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "button",
+    "animated",
+    "colorful",
+    "hover effect",
+    "click effect",
+    "click animation",
+    "box-shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonHtwarriors108LazyOwl9",
+  "files": [
+    "button-htwarriors108-lazy-owl-9.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Click Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/htwarriors108/lazy-owl-9",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "htwarriors108",
+    "attribution": "From Uiverse.io by htwarriors108"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

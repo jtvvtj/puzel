@@ -1,0 +1,50 @@
+{
+  "name": "card-david-mohseni-young-frog-89",
+  "title": "Tarjeta Young Frog",
+  "description": "Tarjeta de Uiverse.io creado por david-mohseni. Etiquetas: skeuomorphism, card, realistic, clock.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "skeuomorphism",
+    "card",
+    "realistic",
+    "clock"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardDavidMohseniYoungFrog89",
+  "files": [
+    "card-david-mohseni-young-frog-89.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "II"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/david-mohseni/young-frog-89",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "david-mohseni",
+    "attribution": "From Uiverse.io by david-mohseni"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,60 @@
+/* Hide the default checkbox */
+.tgh-uiverse-checkbox-gharsh11032000-young-baboon-42 .container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.tgh-uiverse-checkbox-gharsh11032000-young-baboon-42 .container {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  font-size: 20px;
+  user-select: none;
+}
+
+/* Create a custom checkbox */
+.tgh-uiverse-checkbox-gharsh11032000-young-baboon-42 .checkmark {
+  position: relative;
+  top: 0;
+  left: 0;
+  height: 1.3em;
+  width: 1.3em;
+  border: 2px solid #414141;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+/* When the checkbox is checked */
+.tgh-uiverse-checkbox-gharsh11032000-young-baboon-42 .container input:checked ~ .checkmark {
+  background: #0974f1;
+  border-color: #0974f1;
+  filter: drop-shadow(5px 5px);
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.tgh-uiverse-checkbox-gharsh11032000-young-baboon-42 .checkmark:after {
+  content: "";
+  position: absolute;
+}
+
+.tgh-uiverse-checkbox-gharsh11032000-young-baboon-42 .container .checkmark:after {
+  inset: 0;
+  margin: auto;
+  width: 0.5em;
+  height: 0.5em;
+  background-color: #414141;
+  border-width: 0 0.15em 0.15em 0;
+}
+
+/* Show the checkmark when checked */
+.tgh-uiverse-checkbox-gharsh11032000-young-baboon-42 .container input:checked ~ .checkmark:after {
+  width: 0.25em;
+  height: 0.5em;
+  border: solid #414141;
+  border-width: 0 0.15em 0.15em 0;
+  border-color: white;
+  background-color: transparent;
+  transform: rotate(45deg);
+}

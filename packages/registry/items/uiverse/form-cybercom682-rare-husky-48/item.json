@@ -1,0 +1,48 @@
+{
+  "name": "form-cybercom682-rare-husky-48",
+  "title": "Formulario Rare Husky",
+  "description": "Formulario de Uiverse.io creado por Cybercom682. Etiquetas: login, form, modern.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "login",
+    "form",
+    "modern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FormCybercom682RareHusky48",
+  "files": [
+    "form-cybercom682-rare-husky-48.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Let's Go"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Cybercom682/rare-husky-48",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Cybercom682",
+    "attribution": "From Uiverse.io by Cybercom682"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

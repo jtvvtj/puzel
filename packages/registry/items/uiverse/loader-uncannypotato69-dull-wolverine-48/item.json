@@ -1,0 +1,54 @@
+{
+  "name": "loader-uncannypotato69-dull-wolverine-48",
+  "title": "Loader Dull Wolverine",
+  "description": "Loader de Uiverse.io creado por Uncannypotato69. Etiquetas: simple, animation, white, black, loading, loader, text animation, css.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "white",
+    "black",
+    "loading",
+    "loader",
+    "text animation",
+    "css"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderUncannypotato69DullWolverine48",
+  "files": [
+    "loader-uncannypotato69-dull-wolverine-48.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Loading..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Uncannypotato69/dull-wolverine-48",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Uncannypotato69",
+    "attribution": "From Uiverse.io by Uncannypotato69"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

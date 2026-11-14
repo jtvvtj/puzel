@@ -1,0 +1,47 @@
+{
+  "name": "input-akshdeep74644-dry-mouse-37",
+  "title": "Campo Dry Mouse",
+  "description": "Campo de Uiverse.io creado por Akshdeep74644. Etiquetas: input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputAkshdeep74644DryMouse37",
+  "files": [
+    "input-akshdeep74644-dry-mouse-37.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Full Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Akshdeep74644/dry-mouse-37",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Akshdeep74644",
+    "attribution": "From Uiverse.io by Akshdeep74644"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

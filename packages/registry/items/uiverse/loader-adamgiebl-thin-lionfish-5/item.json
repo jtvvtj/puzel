@@ -1,0 +1,44 @@
+{
+  "name": "loader-adamgiebl-thin-lionfish-5",
+  "title": "Loader Thin Lionfish",
+  "description": "Loader de Uiverse.io creado por adamgiebl. Etiquetas: blue, loader, dots, pulse.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "blue",
+    "loader",
+    "dots",
+    "pulse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAdamgieblThinLionfish5",
+  "files": [
+    "loader-adamgiebl-thin-lionfish-5.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/adamgiebl/thin-lionfish-5",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "adamgiebl",
+    "attribution": "From Uiverse.io by adamgiebl"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

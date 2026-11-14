@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-themrsami-ugly-panther-10",
+  "title": "Checkbox Ugly Panther",
+  "description": "Checkbox de Uiverse.io creado por themrsami. Etiquetas: white, checkbox, tailwind, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "white",
+    "checkbox",
+    "tailwind",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CheckboxThemrsamiUglyPanther10",
+  "files": [
+    "checkbox-themrsami-ugly-panther-10.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/themrsami/ugly-panther-10",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "themrsami",
+    "attribution": "From Uiverse.io by themrsami"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

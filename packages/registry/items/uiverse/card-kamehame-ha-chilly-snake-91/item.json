@@ -1,0 +1,50 @@
+{
+  "name": "card-kamehame-ha-chilly-snake-91",
+  "title": "Tarjeta Chilly Snake",
+  "description": "Tarjeta de Uiverse.io creado por kamehame-ha. Etiquetas: simple, animated, clean, sample.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animated",
+    "clean",
+    "sample"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardKamehameHaChillySnake91",
+  "files": [
+    "card-kamehame-ha-chilly-snake-91.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Lorem Ipsum"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/kamehame-ha/chilly-snake-91",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "kamehame-ha",
+    "attribution": "From Uiverse.io by kamehame-ha"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

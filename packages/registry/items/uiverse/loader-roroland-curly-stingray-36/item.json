@@ -1,0 +1,51 @@
+{
+  "name": "loader-roroland-curly-stingray-36",
+  "title": "Loader Curly Stingray",
+  "description": "Loader de Uiverse.io creado por roroland. Etiquetas: 3d, gradient, loader, text animation, particles.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "gradient",
+    "loader",
+    "text animation",
+    "particles"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderRorolandCurlyStingray36",
+  "files": [
+    "loader-roroland-curly-stingray-36.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "loading..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/roroland/curly-stingray-36",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "roroland",
+    "attribution": "From Uiverse.io by roroland"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

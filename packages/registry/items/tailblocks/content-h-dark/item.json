@@ -1,0 +1,55 @@
+{
+  "name": "content-h-dark",
+  "title": "Contenido H (oscuro)",
+  "description": "Bloque «Contenido» H de Tailblocks, versión oscura, portado a Tailwind v4.",
+  "library": "tailblocks",
+  "categories": [
+    "feature",
+    "layout"
+  ],
+  "tags": [
+    "tailblocks",
+    "tailwind",
+    "content",
+    "oscuro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContentHDark",
+  "files": [
+    "content-h-dark.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Space The Final Frontier"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Street art subway tile salvia four dollar toast bitters selfies quinoa yuccie synth meditation iPhone intelligentsia prism tofu. Viral gochujang bitters dreamcatcher."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 600,
+    "layout": "fill",
+    "theme": "dark",
+    "background": "#111827"
+  },
+  "source": {
+    "url": "https://tailblocks.cc",
+    "repo": "https://github.com/mertJF/tailblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mert Cukuren"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "form-jkhuger-afraid-frog-82",
+  "title": "Formulario Afraid Frog",
+  "description": "Formulario de Uiverse.io creado por JkHuger. Etiquetas: form, sign-up.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "sign-up"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormJkhugerAfraidFrog82",
+  "files": [
+    "form-jkhuger-afraid-frog-82.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Enter"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JkHuger/afraid-frog-82",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JkHuger",
+    "attribution": "From Uiverse.io by JkHuger"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

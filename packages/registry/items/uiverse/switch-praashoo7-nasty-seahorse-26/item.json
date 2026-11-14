@@ -1,0 +1,43 @@
+{
+  "name": "switch-praashoo7-nasty-seahorse-26",
+  "title": "Interruptor Nasty Seahorse",
+  "description": "Interruptor de Uiverse.io creado por Praashoo7. Etiquetas: switch, torch, flashlight.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "torch",
+    "flashlight"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchPraashoo7NastySeahorse26",
+  "files": [
+    "switch-praashoo7-nasty-seahorse-26.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Praashoo7/nasty-seahorse-26",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Praashoo7",
+    "attribution": "From Uiverse.io by Praashoo7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,46 @@
+{
+  "name": "loader-techbyelijah-ugly-termite-49",
+  "title": "Loader Ugly Termite",
+  "description": "Loader de Uiverse.io creado por TechByElijah. Etiquetas: loader, animated, superhero, webstorm, comicbook, spiderman.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "animated",
+    "superhero",
+    "webstorm",
+    "comicbook",
+    "spiderman"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderTechbyelijahUglyTermite49",
+  "files": [
+    "loader-techbyelijah-ugly-termite-49.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/TechByElijah/ugly-termite-49",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TechByElijah",
+    "attribution": "From Uiverse.io by TechByElijah"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

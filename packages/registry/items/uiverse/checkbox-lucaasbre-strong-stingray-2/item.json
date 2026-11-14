@@ -1,0 +1,52 @@
+{
+  "name": "checkbox-lucaasbre-strong-stingray-2",
+  "title": "Checkbox Strong Stingray",
+  "description": "Checkbox de Uiverse.io creado por Lucaasbre. Etiquetas: simple, button, checkbox, menu, light&dark.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "button",
+    "checkbox",
+    "menu",
+    "light&dark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxLucaasbreStrongStingray2",
+  "files": [
+    "checkbox-lucaasbre-strong-stingray-2.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "A"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Lucaasbre/strong-stingray-2",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Lucaasbre",
+    "attribution": "From Uiverse.io by Lucaasbre"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

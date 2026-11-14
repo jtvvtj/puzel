@@ -1,0 +1,44 @@
+{
+  "name": "loader-aqfox-tiny-wolverine-88",
+  "title": "Loader Tiny Wolverine",
+  "description": "Loader de Uiverse.io creado por AqFox. Etiquetas: blue, loader, spinner, wheel.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "blue",
+    "loader",
+    "spinner",
+    "wheel"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAqfoxTinyWolverine88",
+  "files": [
+    "loader-aqfox-tiny-wolverine-88.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AqFox/tiny-wolverine-88",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AqFox",
+    "attribution": "From Uiverse.io by AqFox"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

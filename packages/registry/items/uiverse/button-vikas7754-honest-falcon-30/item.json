@@ -1,0 +1,49 @@
+{
+  "name": "button-vikas7754-honest-falcon-30",
+  "title": "Botón Honest Falcon",
+  "description": "Botón de Uiverse.io creado por vikas7754. Etiquetas: button, 3d button, mac button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "3d button",
+    "mac button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonVikas7754HonestFalcon30",
+  "files": [
+    "button-vikas7754-honest-falcon-30.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "command"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vikas7754/honest-falcon-30",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vikas7754",
+    "attribution": "From Uiverse.io by vikas7754"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

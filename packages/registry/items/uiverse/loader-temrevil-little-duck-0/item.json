@@ -1,0 +1,54 @@
+{
+  "name": "loader-temrevil-little-duck-0",
+  "title": "Loader Little Duck",
+  "description": "Loader de Uiverse.io creado por TemRevil. Etiquetas: simple, animation, blue, loading, loader, spinner, smooth, space.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "blue",
+    "loading",
+    "loader",
+    "spinner",
+    "smooth",
+    "space"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderTemrevilLittleDuck0",
+  "files": [
+    "loader-temrevil-little-duck-0.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "X"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/TemRevil/little-duck-0",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TemRevil",
+    "attribution": "From Uiverse.io by TemRevil"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

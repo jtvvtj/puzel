@@ -1,0 +1,53 @@
+{
+  "name": "card-mi-series-splendid-eagle-61",
+  "title": "Tarjeta Splendid Eagle",
+  "description": "Tarjeta de Uiverse.io creado por mi-series. Etiquetas: simple, material design, pricing, green, minimalist, card, chatgpt.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "pricing",
+    "green",
+    "minimalist",
+    "card",
+    "chatgpt"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardMiSeriesSplendidEagle61",
+  "files": [
+    "card-mi-series-splendid-eagle-61.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Upgrade"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mi-series/splendid-eagle-61",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mi-series",
+    "attribution": "From Uiverse.io by mi-series"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

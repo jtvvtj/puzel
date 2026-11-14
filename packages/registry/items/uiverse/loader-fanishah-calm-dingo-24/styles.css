@@ -1,0 +1,194 @@
+.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader {
+  display: block;
+  width: 150px;
+  height: auto;
+}
+
+.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_body, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_front, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_handlebars, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_pedals, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_pedals-spin, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_seat, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_spokes, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_spokes-spin, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_tire {
+  animation: bikeBody-tgh-uiverse-loader-fanishah-calm-dingo-24 3s ease-in-out infinite;
+  stroke: var(--primary);
+  transition: stroke var(--trans-dur);
+}
+
+.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_front {
+  animation-name: bikeFront-tgh-uiverse-loader-fanishah-calm-dingo-24;
+}
+
+.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_handlebars {
+  animation-name: bikeHandlebars-tgh-uiverse-loader-fanishah-calm-dingo-24;
+}
+
+.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_pedals {
+  animation-name: bikePedals-tgh-uiverse-loader-fanishah-calm-dingo-24;
+}
+
+.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_pedals-spin {
+  animation-name: bikePedalsSpin-tgh-uiverse-loader-fanishah-calm-dingo-24;
+}
+
+.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_seat {
+  animation-name: bikeSeat-tgh-uiverse-loader-fanishah-calm-dingo-24;
+}
+
+.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_spokes, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_tire {
+  stroke: currentColor;
+}
+
+.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_spokes {
+  animation-name: bikeSpokes-tgh-uiverse-loader-fanishah-calm-dingo-24;
+}
+
+.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_spokes-spin {
+  animation-name: bikeSpokesSpin-tgh-uiverse-loader-fanishah-calm-dingo-24;
+}
+
+.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_tire {
+  animation-name: bikeTire-tgh-uiverse-loader-fanishah-calm-dingo-24;
+}
+
+  /* Dark theme */
+@media (prefers-color-scheme: dark) {
+  .tgh-uiverse-loader-fanishah-calm-dingo-24 {
+    --bg: hsl(var(--hue), 90%, 10%);
+    --fg: hsl(var(--hue), 90%, 90%);
+  }
+}
+
+  /* Animations */
+@keyframes bikeBody-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+  from {
+    stroke-dashoffset: 79;
+  }
+
+  33%,
+    67% {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -79;
+  }
+}
+
+@keyframes bikeFront-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+  from {
+    stroke-dashoffset: 19;
+  }
+
+  33%,
+    67% {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -19;
+  }
+}
+
+@keyframes bikeHandlebars-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+  from {
+    stroke-dashoffset: 10;
+  }
+
+  33%,
+    67% {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+@keyframes bikePedals-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+  from {
+    animation-timing-function: ease-in;
+    stroke-dashoffset: -25.133;
+  }
+
+  33%,
+    67% {
+    animation-timing-function: ease-out;
+    stroke-dashoffset: -21.991;
+  }
+
+  to {
+    stroke-dashoffset: -25.133;
+  }
+}
+
+@keyframes bikePedalsSpin-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+  from {
+    transform: rotate(0.1875turn);
+  }
+
+  to {
+    transform: rotate(3.1875turn);
+  }
+}
+
+@keyframes bikeSeat-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+  from {
+    stroke-dashoffset: 5;
+  }
+
+  33%,
+    67% {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -5;
+  }
+}
+
+@keyframes bikeSpokes-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+  from {
+    animation-timing-function: ease-in;
+    stroke-dashoffset: -31.416;
+  }
+
+  33%,
+    67% {
+    animation-timing-function: ease-out;
+    stroke-dashoffset: -23.562;
+  }
+
+  to {
+    stroke-dashoffset: -31.416;
+  }
+}
+
+@keyframes bikeSpokesSpin-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(3turn);
+  }
+}
+
+@keyframes bikeTire-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+  from {
+    animation-timing-function: ease-in;
+    stroke-dashoffset: 56.549;
+    transform: rotate(0);
+  }
+
+  33% {
+    stroke-dashoffset: 0;
+    transform: rotate(0.33turn);
+  }
+
+  67% {
+    animation-timing-function: ease-out;
+    stroke-dashoffset: 0;
+    transform: rotate(0.67turn);
+  }
+
+  to {
+    stroke-dashoffset: -56.549;
+    transform: rotate(1turn);
+  }
+}

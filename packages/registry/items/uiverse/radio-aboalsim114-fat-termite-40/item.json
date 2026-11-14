@@ -1,0 +1,42 @@
+{
+  "name": "radio-aboalsim114-fat-termite-40",
+  "title": "Radio Fat Termite",
+  "description": "Radio de Uiverse.io creado por aboalsim114. Etiquetas: radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioAboalsim114FatTermite40",
+  "files": [
+    "radio-aboalsim114-fat-termite-40.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/aboalsim114/fat-termite-40",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "aboalsim114",
+    "attribution": "From Uiverse.io by aboalsim114"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

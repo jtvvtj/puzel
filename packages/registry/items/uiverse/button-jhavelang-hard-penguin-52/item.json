@@ -1,0 +1,49 @@
+{
+  "name": "button-jhavelang-hard-penguin-52",
+  "title": "Botón Hard Penguin",
+  "description": "Botón de Uiverse.io creado por JhaveLang. Etiquetas: simple, animation, simple button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "simple button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonJhavelangHardPenguin52",
+  "files": [
+    "button-jhavelang-hard-penguin-52.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Enter"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JhaveLang/hard-penguin-52",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JhaveLang",
+    "attribution": "From Uiverse.io by JhaveLang"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

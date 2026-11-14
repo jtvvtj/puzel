@@ -1,0 +1,49 @@
+{
+  "name": "loader-csemszepp-happy-dog-58",
+  "title": "Loader Happy Dog",
+  "description": "Loader de Uiverse.io creado por csemszepp. Etiquetas: loader, animated, #darthvader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "animated",
+    "#darthvader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderCsemszeppHappyDog58",
+  "files": [
+    "loader-csemszepp-happy-dog-58.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "qpoziomek"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/csemszepp/happy-dog-58",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "csemszepp",
+    "attribution": "From Uiverse.io by csemszepp"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "business-2",
+  "title": "Plantilla de negocio 2",
+  "description": "Plantilla de negocio de Mamba UI (plantilla business2), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "layout",
+    "hero"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "business"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Business2",
+  "files": [
+    "business-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Aliquip definiebas ad est"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Quando cetero his ne, eum admodum sapientem ut."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Subscribe"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/templates/business",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

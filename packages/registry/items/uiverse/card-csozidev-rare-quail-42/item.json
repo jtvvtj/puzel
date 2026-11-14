@@ -1,0 +1,52 @@
+{
+  "name": "card-csozidev-rare-quail-42",
+  "title": "Tarjeta Rare Quail",
+  "description": "Tarjeta de Uiverse.io creado por csozidev. Etiquetas: simple, animation, card, hover, spotify, animated.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "card",
+    "hover",
+    "spotify",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardCsozidevRareQuail42",
+  "files": [
+    "card-csozidev-rare-quail-42.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Soldiers Rage"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/csozidev/rare-quail-42",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "csozidev",
+    "attribution": "From Uiverse.io by csozidev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

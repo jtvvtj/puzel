@@ -1,0 +1,49 @@
+{
+  "name": "loader-flowelife-slippery-catfish-7",
+  "title": "Loader Slippery Catfish",
+  "description": "Loader de Uiverse.io creado por Flowelife. Etiquetas: loader, connect, loop.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "connect",
+    "loop"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderFlowelifeSlipperyCatfish7",
+  "files": [
+    "loader-flowelife-slippery-catfish-7.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Loading..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Flowelife/slippery-catfish-7",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Flowelife",
+    "attribution": "From Uiverse.io by Flowelife"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

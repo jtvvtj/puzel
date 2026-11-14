@@ -1,0 +1,47 @@
+{
+  "name": "tooltip-siyu1017-giant-catfish-51",
+  "title": "Tooltip Giant Catfish",
+  "description": "Tooltip de Uiverse.io creado por Siyu1017. Etiquetas: tooltip.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipSiyu1017GiantCatfish51",
+  "files": [
+    "tooltip-siyu1017-giant-catfish-51.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Uiverse.io"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Siyu1017/giant-catfish-51",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Siyu1017",
+    "attribution": "From Uiverse.io by Siyu1017"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

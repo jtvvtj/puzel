@@ -1,0 +1,48 @@
+{
+  "name": "card-zstarpanda0210-wise-monkey-27",
+  "title": "Tarjeta Wise Monkey",
+  "description": "Tarjeta de Uiverse.io creado por ZstarPanda0210. Etiquetas: order, card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "order",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardZstarpanda0210WiseMonkey27",
+  "files": [
+    "card-zstarpanda0210-wise-monkey-27.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Track my package"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ZstarPanda0210/wise-monkey-27",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ZstarPanda0210",
+    "attribution": "From Uiverse.io by ZstarPanda0210"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

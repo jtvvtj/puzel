@@ -1,0 +1,42 @@
+{
+  "name": "loaders-1",
+  "title": "Loader: Spinner",
+  "description": "Loader de HyperUI (Loaders). Circular spinning loader for general loading states",
+  "library": "hyperui",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "loaders"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Loaders1",
+  "files": [
+    "loaders-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/loaders",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

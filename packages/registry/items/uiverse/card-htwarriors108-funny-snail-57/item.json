@@ -1,0 +1,48 @@
+{
+  "name": "card-htwarriors108-funny-snail-57",
+  "title": "Tarjeta Funny Snail",
+  "description": "Tarjeta de Uiverse.io creado por htwarriors108. Etiquetas: gradient, card, hover, flip, neon, blur filter, animated, hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "card",
+    "hover",
+    "flip",
+    "neon",
+    "blur filter",
+    "animated",
+    "hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardHtwarriors108FunnySnail57",
+  "files": [
+    "card-htwarriors108-funny-snail-57.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/htwarriors108/funny-snail-57",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "htwarriors108",
+    "attribution": "From Uiverse.io by htwarriors108"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

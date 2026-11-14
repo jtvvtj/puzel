@@ -1,0 +1,49 @@
+{
+  "name": "button-emacoto-breezy-cobra-71",
+  "title": "Botón Breezy Cobra",
+  "description": "Botón de Uiverse.io creado por EmaCoto. Etiquetas: icon, green, button, add.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "green",
+    "button",
+    "add"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonEmacotoBreezyCobra71",
+  "files": [
+    "button-emacoto-breezy-cobra-71.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Add Item"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/EmaCoto/breezy-cobra-71",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "EmaCoto",
+    "attribution": "From Uiverse.io by EmaCoto"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

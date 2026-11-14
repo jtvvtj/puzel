@@ -1,0 +1,47 @@
+{
+  "name": "card-krokettenkoal-blue-wombat-33",
+  "title": "Tarjeta Blue Wombat",
+  "description": "Tarjeta de Uiverse.io creado por krokettenkoal. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardKrokettenkoalBlueWombat33",
+  "files": [
+    "card-krokettenkoal-blue-wombat-33.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/krokettenkoal/blue-wombat-33",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "krokettenkoal",
+    "attribution": "From Uiverse.io by krokettenkoal"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

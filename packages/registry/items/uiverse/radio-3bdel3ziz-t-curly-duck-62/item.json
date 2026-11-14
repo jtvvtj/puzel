@@ -1,0 +1,40 @@
+{
+  "name": "radio-3bdel3ziz-t-curly-duck-62",
+  "title": "Radio Curly Duck",
+  "description": "Radio de Uiverse.io creado por 3bdel3ziz-T.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Radio3bdel3zizTCurlyDuck62",
+  "files": [
+    "radio-3bdel3ziz-t-curly-duck-62.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/3bdel3ziz-T/curly-duck-62",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "3bdel3ziz-T",
+    "attribution": "From Uiverse.io by 3bdel3ziz-T"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

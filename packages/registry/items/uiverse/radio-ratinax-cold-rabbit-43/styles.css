@@ -1,0 +1,58 @@
+.tgh-uiverse-radio-ratinax-cold-rabbit-43 .radio-input {
+  display: flex;
+  scale: 0.15;
+  transform: rotate(180deg);
+}
+
+.tgh-uiverse-radio-ratinax-cold-rabbit-43 .star {
+  margin: 1em;
+  appearance: none;
+  --color: white;
+  border-left: 6.4721359549996em solid transparent;
+  border-right: 6.4721359549996em solid transparent;
+  border-bottom: 4em solid var(--color);
+  transform: rotate(0deg);
+  cursor: pointer;
+}
+
+.tgh-uiverse-radio-ratinax-cold-rabbit-43 .star:before {
+  content: "";
+  border-left: 6.4721359549996em solid transparent;
+  border-right: 6.4721359549996em solid transparent;
+  border-top: 4em solid var(--color);
+  position: absolute;
+  left: -6.4721359549996em;
+  transform: rotate(108deg);
+}
+
+.tgh-uiverse-radio-ratinax-cold-rabbit-43 .star:after {
+  content: "";
+  border-left: 6.4721359549996em solid transparent;
+  border-right: 6.4721359549996em solid transparent;
+  border-top: 4em solid var(--color);
+  position: absolute;
+  left: -6.4721359549996em;
+  transform: rotate(253deg);
+}
+
+.tgh-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:hover ~ .star, .tgh-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:hover, .tgh-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:checked ~ .star, .tgh-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:checked {
+  --color: yellow;
+}
+
+.tgh-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:checked ~ .star, .tgh-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:checked {
+  animation: rotate-tgh-uiverse-radio-ratinax-cold-rabbit-43 0.5s linear forwards;
+  transform: rotate(360deg);
+  transition: transform 0.3s;
+}
+
+@keyframes rotate-tgh-uiverse-radio-ratinax-cold-rabbit-43 {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    scale: 1.5;
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

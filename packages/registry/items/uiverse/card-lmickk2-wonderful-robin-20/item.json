@@ -1,0 +1,50 @@
+{
+  "name": "card-lmickk2-wonderful-robin-20",
+  "title": "Tarjeta Wonderful Robin",
+  "description": "Tarjeta de Uiverse.io creado por Lmickk2. Etiquetas: card, space, creative, inset.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "space",
+    "creative",
+    "inset"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardLmickk2WonderfulRobin20",
+  "files": [
+    "card-lmickk2-wonderful-robin-20.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Lmickk2/wonderful-robin-20",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Lmickk2",
+    "attribution": "From Uiverse.io by Lmickk2"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

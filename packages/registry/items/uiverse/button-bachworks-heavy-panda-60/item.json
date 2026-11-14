@@ -1,0 +1,49 @@
+{
+  "name": "button-bachworks-heavy-panda-60",
+  "title": "Botón Heavy Panda",
+  "description": "Botón de Uiverse.io creado por BachWorks. Etiquetas: button, tailwind, tailwindbutton, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "tailwind",
+    "tailwindbutton",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonBachworksHeavyPanda60",
+  "files": [
+    "button-bachworks-heavy-panda-60.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/BachWorks/heavy-panda-60",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BachWorks",
+    "attribution": "From Uiverse.io by BachWorks"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

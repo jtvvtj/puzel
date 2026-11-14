@@ -1,0 +1,47 @@
+{
+  "name": "button-zjssun-curly-seahorse-76",
+  "title": "Botón Curly Seahorse",
+  "description": "Botón de Uiverse.io creado por zjssun. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonZjssunCurlySeahorse76",
+  "files": [
+    "button-zjssun-curly-seahorse-76.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/zjssun/curly-seahorse-76",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "zjssun",
+    "attribution": "From Uiverse.io by zjssun"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

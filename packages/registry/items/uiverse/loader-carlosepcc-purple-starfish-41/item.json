@@ -1,0 +1,47 @@
+{
+  "name": "loader-carlosepcc-purple-starfish-41",
+  "title": "Loader Purple Starfish",
+  "description": "Loader de Uiverse.io creado por carlosepcc. Etiquetas: simple, skeuomorphism, animation, yellow, loader, game, circle, coin.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "skeuomorphism",
+    "animation",
+    "yellow",
+    "loader",
+    "game",
+    "circle",
+    "coin"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderCarlosepccPurpleStarfish41",
+  "files": [
+    "loader-carlosepcc-purple-starfish-41.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/carlosepcc/purple-starfish-41",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "carlosepcc",
+    "attribution": "From Uiverse.io by carlosepcc"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

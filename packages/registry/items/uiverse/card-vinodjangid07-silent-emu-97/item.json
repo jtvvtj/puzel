@@ -1,0 +1,54 @@
+{
+  "name": "card-vinodjangid07-silent-emu-97",
+  "title": "Tarjeta Silent Emu",
+  "description": "Tarjeta de Uiverse.io creado por vinodjangid07. Etiquetas: gradient, card, social media, radio, rate, rating, feedback, icons.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "card",
+    "social media",
+    "radio",
+    "rate",
+    "rating",
+    "feedback",
+    "icons"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardVinodjangid07SilentEmu97",
+  "files": [
+    "card-vinodjangid07-silent-emu-97.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Please Rate Your Experience"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vinodjangid07/silent-emu-97",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vinodjangid07",
+    "attribution": "From Uiverse.io by vinodjangid07"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

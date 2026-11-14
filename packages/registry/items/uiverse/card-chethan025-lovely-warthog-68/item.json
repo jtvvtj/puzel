@@ -1,0 +1,49 @@
+{
+  "name": "card-chethan025-lovely-warthog-68",
+  "title": "Tarjeta Lovely Warthog",
+  "description": "Tarjeta de Uiverse.io creado por chethan025. Etiquetas: white, card, hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "white",
+    "card",
+    "hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardChethan025LovelyWarthog68",
+  "files": [
+    "card-chethan025-lovely-warthog-68.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "League of legends"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/chethan025/lovely-warthog-68",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "chethan025",
+    "attribution": "From Uiverse.io by chethan025"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

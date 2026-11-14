@@ -1,0 +1,41 @@
+{
+  "name": "loader-lanicet-fluffy-otter-43",
+  "title": "Loader Fluffy Otter",
+  "description": "Loader de Uiverse.io creado por Lanicet. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderLanicetFluffyOtter43",
+  "files": [
+    "loader-lanicet-fluffy-otter-43.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Lanicet/fluffy-otter-43",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Lanicet",
+    "attribution": "From Uiverse.io by Lanicet"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

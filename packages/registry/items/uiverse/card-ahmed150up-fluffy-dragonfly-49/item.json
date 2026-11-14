@@ -1,0 +1,46 @@
+{
+  "name": "card-ahmed150up-fluffy-dragonfly-49",
+  "title": "Tarjeta Fluffy Dragonfly",
+  "description": "Tarjeta de Uiverse.io creado por ahmed150up. Etiquetas: twitter, instagram, card, discord, social media, whatsapp.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "twitter",
+    "instagram",
+    "card",
+    "discord",
+    "social media",
+    "whatsapp"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAhmed150upFluffyDragonfly49",
+  "files": [
+    "card-ahmed150up-fluffy-dragonfly-49.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ahmed150up/fluffy-dragonfly-49",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ahmed150up",
+    "attribution": "From Uiverse.io by ahmed150up"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

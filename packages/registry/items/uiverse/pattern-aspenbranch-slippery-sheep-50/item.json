@@ -1,0 +1,43 @@
+{
+  "name": "pattern-aspenbranch-slippery-sheep-50",
+  "title": "Patrón Slippery Sheep",
+  "description": "Patrón de Uiverse.io creado por AspenBranch. Etiquetas: simple, light, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "light",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternAspenbranchSlipperySheep50",
+  "files": [
+    "pattern-aspenbranch-slippery-sheep-50.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AspenBranch/slippery-sheep-50",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AspenBranch",
+    "attribution": "From Uiverse.io by AspenBranch"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

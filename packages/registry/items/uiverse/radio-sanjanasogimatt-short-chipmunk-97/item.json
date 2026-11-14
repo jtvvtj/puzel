@@ -1,0 +1,55 @@
+{
+  "name": "radio-sanjanasogimatt-short-chipmunk-97",
+  "title": "Radio Short Chipmunk",
+  "description": "Radio de Uiverse.io creado por SanjanaSogimatt. Etiquetas: neumorphism, skeuomorphism, minimalist, gradient, button, hover, glow, radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "skeuomorphism",
+    "minimalist",
+    "gradient",
+    "button",
+    "hover",
+    "glow",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioSanjanasogimattShortChipmunk97",
+  "files": [
+    "radio-sanjanasogimatt-short-chipmunk-97.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "STANDARD"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SanjanaSogimatt/short-chipmunk-97",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SanjanaSogimatt",
+    "attribution": "From Uiverse.io by SanjanaSogimatt"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

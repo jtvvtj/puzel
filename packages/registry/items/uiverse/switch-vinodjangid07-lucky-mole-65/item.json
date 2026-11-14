@@ -1,0 +1,43 @@
+{
+  "name": "switch-vinodjangid07-lucky-mole-65",
+  "title": "Interruptor Lucky Mole",
+  "description": "Interruptor de Uiverse.io creado por vinodjangid07. Etiquetas: skeuomorphism, switch, metal.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "skeuomorphism",
+    "switch",
+    "metal"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchVinodjangid07LuckyMole65",
+  "files": [
+    "switch-vinodjangid07-lucky-mole-65.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vinodjangid07/lucky-mole-65",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vinodjangid07",
+    "attribution": "From Uiverse.io by vinodjangid07"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

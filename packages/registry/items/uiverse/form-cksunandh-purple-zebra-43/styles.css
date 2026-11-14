@@ -1,0 +1,46 @@
+.tgh-uiverse-form-cksunandh-purple-zebra-43 .file-upload-container {
+  width: 50%;
+  max-width: 500px;
+}
+
+.tgh-uiverse-form-cksunandh-purple-zebra-43 .file-upload {
+  position: relative;
+  border: 2px dashed #b8bcbf;
+  border-radius: 10px;
+  padding: 40px;
+  text-align: center;
+  background-color: rgb(255, 255, 255);
+  transition: background-color 0.3s ease-in-out;
+}
+
+.tgh-uiverse-form-cksunandh-purple-zebra-43 .file-upload:hover {
+  background-color: #e2e6ea;
+}
+
+.tgh-uiverse-form-cksunandh-purple-zebra-43 .file-input {
+  display: none;
+}
+
+.tgh-uiverse-form-cksunandh-purple-zebra-43 .file-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.tgh-uiverse-form-cksunandh-purple-zebra-43 .upload-icon {
+  font-size: 50px;
+  color: #007bff;
+  margin-bottom: 10px;
+}
+
+.tgh-uiverse-form-cksunandh-purple-zebra-43 .file-upload p {
+  margin: 0;
+  font-size: 16px;
+  color: #6c757d;
+}
+
+.tgh-uiverse-form-cksunandh-purple-zebra-43 .file-upload.dragover {
+  background-color: #007bff;
+  color: white;
+}

@@ -1,0 +1,44 @@
+{
+  "name": "switch-shadowfax29-sweet-warthog-93",
+  "title": "Interruptor Sweet Warthog",
+  "description": "Interruptor de Uiverse.io creado por shadowfax29. Etiquetas: switch, toggle switch, plant, seed.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "toggle switch",
+    "plant",
+    "seed"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchShadowfax29SweetWarthog93",
+  "files": [
+    "switch-shadowfax29-sweet-warthog-93.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/shadowfax29/sweet-warthog-93",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadowfax29",
+    "attribution": "From Uiverse.io by shadowfax29"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

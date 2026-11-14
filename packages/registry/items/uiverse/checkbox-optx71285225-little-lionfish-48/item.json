@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-optx71285225-little-lionfish-48",
+  "title": "Checkbox Little Lionfish",
+  "description": "Checkbox de Uiverse.io creado por OptX71285225. Etiquetas: simple, green, checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "green",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxOptx71285225LittleLionfish48",
+  "files": [
+    "checkbox-optx71285225-little-lionfish-48.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/OptX71285225/little-lionfish-48",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "OptX71285225",
+    "attribution": "From Uiverse.io by OptX71285225"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

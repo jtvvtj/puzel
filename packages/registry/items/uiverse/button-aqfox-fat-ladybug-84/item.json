@@ -1,0 +1,50 @@
+{
+  "name": "button-aqfox-fat-ladybug-84",
+  "title": "Botón Fat Ladybug",
+  "description": "Botón de Uiverse.io creado por AqFox. Etiquetas: 3d, blue, button, glossy.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "blue",
+    "button",
+    "glossy"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAqfoxFatLadybug84",
+  "files": [
+    "button-aqfox-fat-ladybug-84.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "BUTTON"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AqFox/fat-ladybug-84",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AqFox",
+    "attribution": "From Uiverse.io by AqFox"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

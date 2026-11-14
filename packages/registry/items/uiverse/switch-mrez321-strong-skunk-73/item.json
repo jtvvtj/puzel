@@ -1,0 +1,45 @@
+{
+  "name": "switch-mrez321-strong-skunk-73",
+  "title": "Interruptor Strong Skunk",
+  "description": "Interruptor de Uiverse.io creado por MRez321. Etiquetas: button, switch, checkbox, theme-switch, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "switch",
+    "checkbox",
+    "theme-switch",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchMrez321StrongSkunk73",
+  "files": [
+    "switch-mrez321-strong-skunk-73.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MRez321/strong-skunk-73",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MRez321",
+    "attribution": "From Uiverse.io by MRez321"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

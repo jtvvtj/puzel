@@ -1,0 +1,54 @@
+{
+  "name": "loader-pravusagar-tidy-zebra-16",
+  "title": "Loader Tidy Zebra",
+  "description": "Loader de Uiverse.io creado por pravusagar. Etiquetas: loader, smooth, dark, light, neon, game, circle, text animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "smooth",
+    "dark",
+    "light",
+    "neon",
+    "game",
+    "circle",
+    "text animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderPravusagarTidyZebra16",
+  "files": [
+    "loader-pravusagar-tidy-zebra-16.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Loading..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/pravusagar/tidy-zebra-16",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "pravusagar",
+    "attribution": "From Uiverse.io by pravusagar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

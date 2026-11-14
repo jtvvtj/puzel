@@ -1,0 +1,58 @@
+{
+  "name": "hero-f",
+  "title": "Hero F",
+  "description": "Bloque «Hero» F de Tailblocks, versión clara, portado a Tailwind v4.",
+  "library": "tailblocks",
+  "categories": [
+    "hero"
+  ],
+  "tags": [
+    "tailblocks",
+    "tailwind",
+    "hero",
+    "claro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HeroF",
+  "files": [
+    "hero-f.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Knausgaard typewriter readymade marfa"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Kickstarter biodiesel roof party wayfarers cold-pressed. Palo santo live-edge tumeric scenester copper mug flexitarian. Prism vice offal plaid everyday carry. Gluten-free chia VHS squid listicle artisan."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 600,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailblocks.cc",
+    "repo": "https://github.com/mertJF/tailblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mert Cukuren"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

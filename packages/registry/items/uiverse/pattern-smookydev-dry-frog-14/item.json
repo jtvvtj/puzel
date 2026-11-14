@@ -1,0 +1,45 @@
+{
+  "name": "pattern-smookydev-dry-frog-14",
+  "title": "Patrón Dry Frog",
+  "description": "Patrón de Uiverse.io creado por SmookyDev. Etiquetas: cube, creative, css, premium, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "cube",
+    "creative",
+    "css",
+    "premium",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternSmookydevDryFrog14",
+  "files": [
+    "pattern-smookydev-dry-frog-14.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SmookyDev/dry-frog-14",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SmookyDev",
+    "attribution": "From Uiverse.io by SmookyDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "card-zanina-yassine-fast-bobcat-88",
+  "title": "Tarjeta Fast Bobcat",
+  "description": "Tarjeta de Uiverse.io creado por zanina-yassine. Etiquetas: login, card, sign-up, testimonials, gradients.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "login",
+    "card",
+    "sign-up",
+    "testimonials",
+    "gradients"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardZaninaYassineFastBobcat88",
+  "files": [
+    "card-zanina-yassine-fast-bobcat-88.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Sign In"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/zanina-yassine/fast-bobcat-88",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "zanina-yassine",
+    "attribution": "From Uiverse.io by zanina-yassine"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

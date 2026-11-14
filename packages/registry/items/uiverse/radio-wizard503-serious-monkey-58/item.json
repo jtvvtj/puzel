@@ -1,0 +1,48 @@
+{
+  "name": "radio-wizard503-serious-monkey-58",
+  "title": "Radio Serious Monkey",
+  "description": "Radio de Uiverse.io creado por wizard503. Etiquetas: radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioWizard503SeriousMonkey58",
+  "files": [
+    "radio-wizard503-serious-monkey-58.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Dreaming"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/wizard503/serious-monkey-58",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "wizard503",
+    "attribution": "From Uiverse.io by wizard503"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "input-vijinv-mean-goose-92",
+  "title": "Campo Mean Goose",
+  "description": "Campo de Uiverse.io creado por VijinV. Etiquetas: input, animated.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputVijinvMeanGoose92",
+  "files": [
+    "input-vijinv-mean-goose-92.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Username"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/VijinV/mean-goose-92",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "VijinV",
+    "attribution": "From Uiverse.io by VijinV"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

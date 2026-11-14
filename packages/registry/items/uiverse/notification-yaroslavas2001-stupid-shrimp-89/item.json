@@ -1,0 +1,47 @@
+{
+  "name": "notification-yaroslavas2001-stupid-shrimp-89",
+  "title": "Notificación Stupid Shrimp",
+  "description": "Notificación de Uiverse.io creado por yaroslavas2001. Etiquetas: notification.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "notification"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "NotificationYaroslavas2001StupidShrimp89",
+  "files": [
+    "notification-yaroslavas2001-stupid-shrimp-89.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Next Level"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/yaroslavas2001/stupid-shrimp-89",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "yaroslavas2001",
+    "attribution": "From Uiverse.io by yaroslavas2001"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

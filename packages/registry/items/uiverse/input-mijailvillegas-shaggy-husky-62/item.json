@@ -1,0 +1,41 @@
+{
+  "name": "input-mijailvillegas-shaggy-husky-62",
+  "title": "Campo Shaggy Husky",
+  "description": "Campo de Uiverse.io creado por MijailVillegas. Etiquetas: input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputMijailvillegasShaggyHusky62",
+  "files": [
+    "input-mijailvillegas-shaggy-husky-62.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MijailVillegas/shaggy-husky-62",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MijailVillegas",
+    "attribution": "From Uiverse.io by MijailVillegas"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "card-steveblox-dangerous-warthog-85",
+  "title": "Tarjeta Dangerous Warthog",
+  "description": "Tarjeta de Uiverse.io creado por SteveBloX. Etiquetas: glassmorphism, card, hover, active.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "card",
+    "hover",
+    "active"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardStevebloxDangerousWarthog85",
+  "files": [
+    "card-steveblox-dangerous-warthog-85.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Click me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SteveBloX/dangerous-warthog-85",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SteveBloX",
+    "attribution": "From Uiverse.io by SteveBloX"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

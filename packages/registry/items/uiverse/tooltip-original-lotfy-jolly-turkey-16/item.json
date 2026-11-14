@@ -1,0 +1,54 @@
+{
+  "name": "tooltip-original-lotfy-jolly-turkey-16",
+  "title": "Tooltip Jolly Turkey",
+  "description": "Tooltip de Uiverse.io creado por original-lotfy. Etiquetas: simple, material design, glassmorphism, flashy, tooltip, action, purple, pink.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "glassmorphism",
+    "flashy",
+    "tooltip",
+    "action",
+    "purple",
+    "pink"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipOriginalLotfyJollyTurkey16",
+  "files": [
+    "tooltip-original-lotfy-jolly-turkey-16.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "this is a test"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/original-lotfy/jolly-turkey-16",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "original-lotfy",
+    "attribution": "From Uiverse.io by original-lotfy"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "card-alexmaracinaru-tender-fly-40",
+  "title": "Tarjeta Tender Fly",
+  "description": "Tarjeta de Uiverse.io creado por alexmaracinaru. Etiquetas: simple, green, card, quote, monochromatic.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "green",
+    "card",
+    "quote",
+    "monochromatic"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAlexmaracinaruTenderFly40",
+  "files": [
+    "card-alexmaracinaru-tender-fly-40.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "(Latin poet)"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/alexmaracinaru/tender-fly-40",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "alexmaracinaru",
+    "attribution": "From Uiverse.io by alexmaracinaru"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-ayuulima-helpless-vampirebat-96",
+  "title": "Checkbox Helpless Vampirebat",
+  "description": "Checkbox de Uiverse.io creado por AyuuLima. Etiquetas: checkbox, click effect, css effect.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "click effect",
+    "css effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxAyuulimaHelplessVampirebat96",
+  "files": [
+    "checkbox-ayuulima-helpless-vampirebat-96.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AyuuLima/helpless-vampirebat-96",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AyuuLima",
+    "attribution": "From Uiverse.io by AyuuLima"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

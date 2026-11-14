@@ -1,0 +1,169 @@
+.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .card {
+  padding: 4.4rem 1.4rem;
+  display: flex;
+  gap: 1.5rem;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .card::before {
+  content: '';
+  width: 5rem;
+  height: 5rem;
+  border-radius: 100%;
+  position: absolute;
+  top: 0%;
+  left: 0%;
+  background-color: rgb(163, 159, 198);
+  filter: blur(50px) saturate(5);
+  animation: top-tgh-uiverse-card-shrinildhorda-strong-mayfly-18 8s infinite ease-in-out;
+}
+
+.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .card::after {
+  content: '';
+  width: 5rem;
+  height: 5rem;
+  border-radius: 100%;
+  position: absolute;
+  bottom: 0%;
+  left: 85%;
+  background-color: rgba(163, 159, 198);
+  filter: blur(50px) saturate(5);
+  animation: bottom-tgh-uiverse-card-shrinildhorda-strong-mayfly-18 8s infinite ease-in-out;
+}
+
+.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .card .heading {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.3rem;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+}
+
+.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .card .heading span {
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4rem;
+  text-shadow: 0 0 19px rgba(255, 255, 255, 0.695), 0 0 20px rgba(255, 255, 255, 0.568), 0 0 30px #1a0e34, 0 0 40px #721faad9, 0 0 50px #2c26729f, 0 0 60px #180e5c5c, 0 0 70px #101d3548;
+  border-radius: 70%;
+  padding: 0.5rem;
+  position: relative;
+}
+
+.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .card .content {
+  display: flex;
+}
+
+.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .card .content .item {
+  padding: 0.7rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 70%;
+  transition: 0.5s ease;
+  margin: 0 0.5rem;
+  position: relative;
+  border-radius: 2rem;
+}
+
+.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .item::before {
+  content: '';
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 100%;
+  background-color: rgba(255, 255, 255, 0.466);
+  position: absolute;
+  filter: blur(20px);
+  top: 0%;
+}
+
+.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 button {
+  background-color: transparent;
+  font-size: 1.3rem;
+  padding: 1rem;
+  color: rgba(255, 255, 255, 0.948);
+  transition: 0.5s ease-in-out;
+  cursor: pointer;
+  position: relative;
+  border: none;
+  border-radius: 2rem;
+  box-shadow: 0px 10px 70px 33px rgba(0,0,0,0.1);
+  background: linear-gradient(90deg, rgba(221, 218, 222, 0.185) 20%, rgba(16, 9, 9, 0.311) 100%);
+  background-size: 400% 400%;
+  animation: gradient-tgh-uiverse-card-shrinildhorda-strong-mayfly-18 13s ease infinite;
+}
+
+.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 button::before {
+  content: '';
+  width: 10rem;
+  height: 2.5rem;
+  border-radius: 100%;
+  background-color: rgb(163, 159, 198,0.3);
+  position: absolute;
+  filter: blur(25px);
+  top: 10%;
+}
+
+.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 button:hover {
+  scale: 102%;
+}
+
+@keyframes gradient-tgh-uiverse-card-shrinildhorda-strong-mayfly-18 {
+  0% {
+    background-position: 0% 50%;
+    transform: rotateY(10deg);
+  }
+
+  50% {
+    background-position: 100% 50%;
+    transform: rotateY(13deg);
+  }
+
+  100% {
+    background-position: 0% 50%;
+    transform: rotateY(10deg);
+  }
+}
+
+@keyframes top-tgh-uiverse-card-shrinildhorda-strong-mayfly-18 {
+  0% {
+    top: 0%;
+    transform: rotate(0deg);
+  }
+
+  50% {
+    top: 10%;
+    transform: rotate(180deg);
+  }
+
+  100% {
+    top: 0%;
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes bottom-tgh-uiverse-card-shrinildhorda-strong-mayfly-18 {
+  0% {
+    bottom: 0%;
+    transform: rotate(0deg);
+  }
+
+  50% {
+    bottom: 10%;
+    transform: rotate(180deg);
+  }
+
+  100% {
+    bottom: 0%;
+    transform: rotate(0deg);
+  }
+}
+
+.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .card .content .item:hover {
+  opacity: 100%;
+  transform: translateY(-5px);
+}

@@ -1,0 +1,54 @@
+{
+  "name": "button-smookydev-kind-firefox-93",
+  "title": "Botón Kind Firefox",
+  "description": "Botón de Uiverse.io creado por SmookyDev. Etiquetas: animation, gradient, button, neon, css, css effect, buttons, button hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "gradient",
+    "button",
+    "neon",
+    "css",
+    "css effect",
+    "buttons",
+    "button hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonSmookydevKindFirefox93",
+  "files": [
+    "button-smookydev-kind-firefox-93.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "UIVERSE"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SmookyDev/kind-firefox-93",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SmookyDev",
+    "attribution": "From Uiverse.io by SmookyDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

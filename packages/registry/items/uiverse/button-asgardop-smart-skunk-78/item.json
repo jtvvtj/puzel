@@ -1,0 +1,48 @@
+{
+  "name": "button-asgardop-smart-skunk-78",
+  "title": "Botón Smart Skunk",
+  "description": "Botón de Uiverse.io creado por asgardOP. Etiquetas: icon, social, button, hover, dark, modern, social media, buttons.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "social",
+    "button",
+    "hover",
+    "dark",
+    "modern",
+    "social media",
+    "buttons"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAsgardopSmartSkunk78",
+  "files": [
+    "button-asgardop-smart-skunk-78.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/asgardOP/smart-skunk-78",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "asgardOP",
+    "attribution": "From Uiverse.io by asgardOP"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

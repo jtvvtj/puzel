@@ -1,0 +1,51 @@
+{
+  "name": "form-john-cfo-spicy-horse-10",
+  "title": "Formulario Spicy Horse",
+  "description": "Formulario de Uiverse.io creado por John-CFO. Etiquetas: sign-in, form, sign-up, login, login form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "sign-in",
+    "form",
+    "sign-up",
+    "login",
+    "login form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormJohnCfoSpicyHorse10",
+  "files": [
+    "form-john-cfo-spicy-horse-10.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Sign in"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/John-CFO/spicy-horse-10",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "John-CFO",
+    "attribution": "From Uiverse.io by John-CFO"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

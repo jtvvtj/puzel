@@ -1,0 +1,47 @@
+{
+  "name": "card-pradeepsaranbishnoi-quick-horse-75",
+  "title": "Tarjeta Quick Horse",
+  "description": "Tarjeta de Uiverse.io creado por Pradeepsaranbishnoi. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardPradeepsaranbishnoiQuickHorse75",
+  "files": [
+    "card-pradeepsaranbishnoi-quick-horse-75.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Wallet"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Pradeepsaranbishnoi/quick-horse-75",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pradeepsaranbishnoi",
+    "attribution": "From Uiverse.io by Pradeepsaranbishnoi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

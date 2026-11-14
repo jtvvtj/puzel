@@ -1,0 +1,70 @@
+.tgh-uiverse-checkbox-010binary-empty-falcon-21 .radio-input {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 20px;
+  display: flex;
+}
+
+.tgh-uiverse-checkbox-010binary-empty-falcon-21 .radio-input input[type="radio"] {
+  display: none;
+}
+
+.tgh-uiverse-checkbox-010binary-empty-falcon-21 .radio-input input[type="radio"] + label {
+  color: #333;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.tgh-uiverse-checkbox-010binary-empty-falcon-21 .radio-input input[type="radio"] + label span {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  margin: -1px 4px 0 0;
+  vertical-align: middle;
+  cursor: pointer;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.33);
+  background-repeat: no-repeat;
+  background-position: center;
+  text-align: center;
+  line-height: 44px;
+  transition: background-color 0.3s ease;
+}
+
+.tgh-uiverse-checkbox-010binary-empty-falcon-21 .radio-input input[type="radio"] + label span svg {
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.tgh-uiverse-checkbox-010binary-empty-falcon-21 .radio-input input[type="radio"]#color-1 + label span {
+  background-color: #b0b0b0;
+}
+
+.tgh-uiverse-checkbox-010binary-empty-falcon-21 .radio-input input[type="radio"]#color-2 + label span {
+  background-color: #b0b0b0;
+}
+
+.tgh-uiverse-checkbox-010binary-empty-falcon-21 .radio-input input[type="radio"]#color-3 + label span {
+  background-color: #b0b0b0;
+}
+
+.tgh-uiverse-checkbox-010binary-empty-falcon-21 .radio-input input[type="radio"]:checked + label span {
+  background-color: #ff4500; /* Change to orange when checked */
+}
+
+.tgh-uiverse-checkbox-010binary-empty-falcon-21 .radio-input input[type="radio"]:checked + label span svg {
+  opacity: 1;
+}
+
+.tgh-uiverse-checkbox-010binary-empty-falcon-21 .radio-input input[type="radio"]#color-1:checked ~ label[for="color-2"] span, .tgh-uiverse-checkbox-010binary-empty-falcon-21 .radio-input input[type="radio"]#color-1:checked ~ label[for="color-3"] span {
+  background-color: #b0b0b0; /* Gray color when not checked */
+}
+
+.tgh-uiverse-checkbox-010binary-empty-falcon-21 .radio-input input[type="radio"]#color-2:checked ~ label[for="color-1"] span, .tgh-uiverse-checkbox-010binary-empty-falcon-21 .radio-input input[type="radio"]#color-2:checked ~ label[for="color-3"] span {
+  background-color: #b0b0b0; /* Gray color when not checked */
+}
+
+.tgh-uiverse-checkbox-010binary-empty-falcon-21 .radio-input input[type="radio"]#color-3:checked ~ label[for="color-1"] span, .tgh-uiverse-checkbox-010binary-empty-falcon-21 .radio-input input[type="radio"]#color-3:checked ~ label[for="color-2"] span {
+  background-color: #b0b0b0; /* Gray color when not checked */
+}

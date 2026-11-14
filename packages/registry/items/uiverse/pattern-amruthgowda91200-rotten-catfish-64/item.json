@@ -1,0 +1,46 @@
+{
+  "name": "pattern-amruthgowda91200-rotten-catfish-64",
+  "title": "Patrón Rotten Catfish",
+  "description": "Patrón de Uiverse.io creado por AmruthGowda91200. Etiquetas: simple, blue, minimalist, html, css, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "blue",
+    "minimalist",
+    "html",
+    "css",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternAmruthgowda91200RottenCatfish64",
+  "files": [
+    "pattern-amruthgowda91200-rotten-catfish-64.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AmruthGowda91200/rotten-catfish-64",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AmruthGowda91200",
+    "attribution": "From Uiverse.io by AmruthGowda91200"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

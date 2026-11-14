@@ -1,0 +1,50 @@
+{
+  "name": "card-na3ar-17-bitter-moth-75",
+  "title": "Tarjeta Bitter Moth",
+  "description": "Tarjeta de Uiverse.io creado por Na3ar-17. Etiquetas: simple, card, html, css.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "card",
+    "html",
+    "css"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardNa3ar17BitterMoth75",
+  "files": [
+    "card-na3ar-17-bitter-moth-75.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "03.04.2024 - 04.04.2024"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Na3ar-17/bitter-moth-75",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Na3ar-17",
+    "attribution": "From Uiverse.io by Na3ar-17"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

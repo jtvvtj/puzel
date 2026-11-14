@@ -1,0 +1,112 @@
+.tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 .card {
+  background-color: #191825;
+  padding: 2em;
+  border-radius: 2em;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: all 0.2s linear;
+  color: #FFA3FD;
+  font-weight: bold;
+}
+
+.tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 .card * {
+  z-index: 1;
+}
+
+.tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 .card::before {
+  content: '';
+  background-color: #E384FF;
+  position: absolute;
+  width: 6em;
+  height: 36em;
+  animation: rotate-tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 5s linear infinite;
+}
+
+.tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 .card::after {
+  content: '';
+  background-color: #191825;
+  position: absolute;
+  inset: .1em;
+  border-radius: 2em;
+}
+
+.tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 .card:hover {
+  scale: 1.1;
+}
+
+.tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 .heading {
+  text-align: center;
+  font-size: 1.33em;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 .heading>span {
+  font-size: 1.5em;
+  color: #FFA3FD;
+  text-shadow: 0 0 .5em #FFA3FD;
+}
+
+.tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 .content, .tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 button {
+  margin-top: 2em;
+}
+
+.tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 .content {
+  display: flex;
+}
+
+.tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 .item {
+  border: 1px #FFA3FD solid;
+  padding: 0.75em;
+  border-radius: 0.75em;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s linear;
+}
+
+.tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 .item>span {
+  margin-left: .33em;
+}
+
+.tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 .item + .item {
+  margin-left: 1em;
+}
+
+.tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 .item:hover {
+  background-color: #FFA3FD;
+  box-shadow: 0 0 .5em .2em #FFA3FD;
+  cursor: pointer;
+}
+
+.tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 button {
+  padding: .75em 1.5em;
+  border-radius: 1.5em;
+  background-color: #FFA3FD;
+  color: #191825;
+  font-weight: bold;
+  border: none;
+  transition: all 0.2s linear;
+}
+
+.tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 button:hover {
+  background-color: #191825;
+  color: #FFA3FD;
+  outline: none;
+  scale: 1.1;
+  border: #FFA3FD 1px solid;
+  cursor: pointer;
+}
+
+@keyframes rotate-tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "button-vishal2231179-giant-frog-58",
+  "title": "Botón Giant Frog",
+  "description": "Botón de Uiverse.io creado por vishal2231179. Etiquetas: button, light&dark, hover effect, hoverme, hover button, 3d button, button hover effect, generate button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "light&dark",
+    "hover effect",
+    "hoverme",
+    "hover button",
+    "3d button",
+    "button hover effect",
+    "generate button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonVishal2231179GiantFrog58",
+  "files": [
+    "button-vishal2231179-giant-frog-58.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vishal2231179/giant-frog-58",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vishal2231179",
+    "attribution": "From Uiverse.io by vishal2231179"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

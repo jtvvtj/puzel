@@ -1,0 +1,43 @@
+{
+  "name": "card-hoseinnaqvi-terrible-hound-31",
+  "title": "Tarjeta Terrible Hound",
+  "description": "Tarjeta de Uiverse.io creado por Hoseinnaqvi. Etiquetas: logo, one-div, fruit.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "logo",
+    "one-div",
+    "fruit"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardHoseinnaqviTerribleHound31",
+  "files": [
+    "card-hoseinnaqvi-terrible-hound-31.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Hoseinnaqvi/terrible-hound-31",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hoseinnaqvi",
+    "attribution": "From Uiverse.io by Hoseinnaqvi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

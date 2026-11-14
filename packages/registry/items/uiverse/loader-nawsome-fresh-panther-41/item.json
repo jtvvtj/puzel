@@ -1,0 +1,42 @@
+{
+  "name": "loader-nawsome-fresh-panther-41",
+  "title": "Loader Fresh Panther",
+  "description": "Loader de Uiverse.io creado por Nawsome. Etiquetas: loader, gears.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "gears"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderNawsomeFreshPanther41",
+  "files": [
+    "loader-nawsome-fresh-panther-41.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Nawsome/fresh-panther-41",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nawsome",
+    "attribution": "From Uiverse.io by Nawsome"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

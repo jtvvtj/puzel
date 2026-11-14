@@ -1,0 +1,48 @@
+{
+  "name": "announcements-1",
+  "title": "Anuncio: Base",
+  "description": "Anuncio de HyperUI (Announcements). Base",
+  "library": "hyperui",
+  "categories": [
+    "cta"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "announcements"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Announcements1",
+  "files": [
+    "announcements-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "sit amet consectetur"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/announcements",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

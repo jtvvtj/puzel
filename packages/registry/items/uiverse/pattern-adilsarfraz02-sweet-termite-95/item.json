@@ -1,0 +1,45 @@
+{
+  "name": "pattern-adilsarfraz02-sweet-termite-95",
+  "title": "Patrón Sweet Termite",
+  "description": "Patrón de Uiverse.io creado por adilsarfraz02. Etiquetas: simple, realistic, modern, premium, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "realistic",
+    "modern",
+    "premium",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternAdilsarfraz02SweetTermite95",
+  "files": [
+    "pattern-adilsarfraz02-sweet-termite-95.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/adilsarfraz02/sweet-termite-95",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "adilsarfraz02",
+    "attribution": "From Uiverse.io by adilsarfraz02"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

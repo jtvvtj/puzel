@@ -1,0 +1,49 @@
+{
+  "name": "form-tasneemhatem97-strange-deer-62",
+  "title": "Formulario Strange Deer",
+  "description": "Formulario de Uiverse.io creado por TasneemHatem97. Etiquetas: form, password, login form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "password",
+    "login form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormTasneemhatem97StrangeDeer62",
+  "files": [
+    "form-tasneemhatem97-strange-deer-62.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Sign up"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/TasneemHatem97/strange-deer-62",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TasneemHatem97",
+    "attribution": "From Uiverse.io by TasneemHatem97"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "input-chethan025-tasty-gecko-98",
+  "title": "Campo Tasty Gecko",
+  "description": "Campo de Uiverse.io creado por chethan025. Etiquetas: input, search, hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "search",
+    "hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputChethan025TastyGecko98",
+  "files": [
+    "input-chethan025-tasty-gecko-98.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/chethan025/tasty-gecko-98",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "chethan025",
+    "attribution": "From Uiverse.io by chethan025"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

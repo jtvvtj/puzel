@@ -1,0 +1,57 @@
+{
+  "name": "contact-1",
+  "title": "Contacto 1",
+  "description": "Contacto de Mamba UI (componente contact1), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "contact"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Contact1",
+  "files": [
+    "contact-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Get in touch"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Fill in the form to start a conversation"
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Submit"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/contact",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

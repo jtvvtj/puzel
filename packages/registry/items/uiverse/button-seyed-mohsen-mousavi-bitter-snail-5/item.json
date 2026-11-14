@@ -1,0 +1,53 @@
+{
+  "name": "button-seyed-mohsen-mousavi-bitter-snail-5",
+  "title": "Botón Bitter Snail",
+  "description": "Botón de Uiverse.io creado por seyed-mohsen-mousavi. Etiquetas: 3d, black, button, dark, shadow, rotate, box-shadow.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "black",
+    "button",
+    "dark",
+    "shadow",
+    "rotate",
+    "box-shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonSeyedMohsenMousaviBitterSnail5",
+  "files": [
+    "button-seyed-mohsen-mousavi-bitter-snail-5.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "3D Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/seyed-mohsen-mousavi/bitter-snail-5",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "seyed-mohsen-mousavi",
+    "attribution": "From Uiverse.io by seyed-mohsen-mousavi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

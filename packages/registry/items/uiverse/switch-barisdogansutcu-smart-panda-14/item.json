@@ -1,0 +1,47 @@
+{
+  "name": "switch-barisdogansutcu-smart-panda-14",
+  "title": "Interruptor Smart Panda",
+  "description": "Interruptor de Uiverse.io creado por barisdogansutcu. Etiquetas: switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchBarisdogansutcuSmartPanda14",
+  "files": [
+    "switch-barisdogansutcu-smart-panda-14.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Added to Favorites"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/barisdogansutcu/smart-panda-14",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "barisdogansutcu",
+    "attribution": "From Uiverse.io by barisdogansutcu"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "card-sachinkumar666-spicy-tiger-75",
+  "title": "Tarjeta Spicy Tiger",
+  "description": "Tarjeta de Uiverse.io creado por SachinKumar666. Etiquetas: simple, material design, animation, card, shadow, glow, code.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "animation",
+    "card",
+    "shadow",
+    "glow",
+    "code"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSachinkumar666SpicyTiger75",
+  "files": [
+    "card-sachinkumar666-spicy-tiger-75.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SachinKumar666/spicy-tiger-75",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SachinKumar666",
+    "attribution": "From Uiverse.io by SachinKumar666"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

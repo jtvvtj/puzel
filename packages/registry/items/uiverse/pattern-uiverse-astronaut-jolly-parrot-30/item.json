@@ -1,0 +1,43 @@
+{
+  "name": "pattern-uiverse-astronaut-jolly-parrot-30",
+  "title": "Patrón Jolly Parrot",
+  "description": "Patrón de Uiverse.io creado por uiverse-astronaut. Etiquetas: purple, diamond, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "purple",
+    "diamond",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternUiverseAstronautJollyParrot30",
+  "files": [
+    "pattern-uiverse-astronaut-jolly-parrot-30.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/uiverse-astronaut/jolly-parrot-30",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "uiverse-astronaut",
+    "attribution": "From Uiverse.io by uiverse-astronaut"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

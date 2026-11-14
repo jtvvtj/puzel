@@ -1,0 +1,42 @@
+{
+  "name": "badges-4",
+  "title": "Badge: Icon only",
+  "description": "Badge de HyperUI (Badges). Compact icon-only badges without text labels",
+  "library": "hyperui",
+  "categories": [
+    "badge"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "badges"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Badges4",
+  "files": [
+    "badges-4.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/badges",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

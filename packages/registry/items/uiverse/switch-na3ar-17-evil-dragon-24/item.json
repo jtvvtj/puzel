@@ -1,0 +1,49 @@
+{
+  "name": "switch-na3ar-17-evil-dragon-24",
+  "title": "Interruptor Evil Dragon",
+  "description": "Interruptor de Uiverse.io creado por Na3ar-17. Etiquetas: action, switch, download.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "action",
+    "switch",
+    "download"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchNa3ar17EvilDragon24",
+  "files": [
+    "switch-na3ar-17-evil-dragon-24.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Download"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Na3ar-17/evil-dragon-24",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Na3ar-17",
+    "attribution": "From Uiverse.io by Na3ar-17"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "tooltip-vikas7754-evil-mule-52",
+  "title": "Tooltip Evil Mule",
+  "description": "Tooltip de Uiverse.io creado por vikas7754. Etiquetas: neumorphism, tooltip, 3d, dark, modern.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "tooltip",
+    "3d",
+    "dark",
+    "modern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipVikas7754EvilMule52",
+  "files": [
+    "tooltip-vikas7754-evil-mule-52.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "LinkedIn"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vikas7754/evil-mule-52",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vikas7754",
+    "attribution": "From Uiverse.io by vikas7754"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

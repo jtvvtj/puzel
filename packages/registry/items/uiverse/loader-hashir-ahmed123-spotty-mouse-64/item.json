@@ -1,0 +1,48 @@
+{
+  "name": "loader-hashir-ahmed123-spotty-mouse-64",
+  "title": "Loader Spotty Mouse",
+  "description": "Loader de Uiverse.io creado por Hashir-Ahmed123. Etiquetas: animation, red, green, blue, purple, pink, gradient, smooth.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "red",
+    "green",
+    "blue",
+    "purple",
+    "pink",
+    "gradient",
+    "smooth"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderHashirAhmed123SpottyMouse64",
+  "files": [
+    "loader-hashir-ahmed123-spotty-mouse-64.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Hashir-Ahmed123/spotty-mouse-64",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hashir-Ahmed123",
+    "attribution": "From Uiverse.io by Hashir-Ahmed123"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "loader-jamik-dev-giant-duck-87",
+  "title": "Loader Giant Duck",
+  "description": "Loader de Uiverse.io creado por jamik-dev. Etiquetas: loader, smooth, cube, modern, animated.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "smooth",
+    "cube",
+    "modern",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderJamikDevGiantDuck87",
+  "files": [
+    "loader-jamik-dev-giant-duck-87.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/jamik-dev/giant-duck-87",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "jamik-dev",
+    "attribution": "From Uiverse.io by jamik-dev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

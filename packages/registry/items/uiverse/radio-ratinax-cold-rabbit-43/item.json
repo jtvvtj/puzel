@@ -1,0 +1,41 @@
+{
+  "name": "radio-ratinax-cold-rabbit-43",
+  "title": "Radio Cold Rabbit",
+  "description": "Radio de Uiverse.io creado por Ratinax.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioRatinaxColdRabbit43",
+  "files": [
+    "radio-ratinax-cold-rabbit-43.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Ratinax/cold-rabbit-43",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ratinax",
+    "attribution": "From Uiverse.io by Ratinax"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

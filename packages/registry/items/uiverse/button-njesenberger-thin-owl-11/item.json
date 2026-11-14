@@ -1,0 +1,52 @@
+{
+  "name": "button-njesenberger-thin-owl-11",
+  "title": "Botón Thin Owl",
+  "description": "Botón de Uiverse.io creado por njesenberger. Etiquetas: skeuomorphism, 3d, button, active, css, btn.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "skeuomorphism",
+    "3d",
+    "button",
+    "active",
+    "css",
+    "btn"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonNjesenbergerThinOwl11",
+  "files": [
+    "button-njesenberger-thin-owl-11.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "3D Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/njesenberger/thin-owl-11",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "njesenberger",
+    "attribution": "From Uiverse.io by njesenberger"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

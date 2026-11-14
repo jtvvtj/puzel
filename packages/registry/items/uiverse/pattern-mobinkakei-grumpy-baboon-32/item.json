@@ -1,0 +1,43 @@
+{
+  "name": "pattern-mobinkakei-grumpy-baboon-32",
+  "title": "Patrón Grumpy Baboon",
+  "description": "Patrón de Uiverse.io creado por mobinkakei. Etiquetas: simple, blue, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "blue",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternMobinkakeiGrumpyBaboon32",
+  "files": [
+    "pattern-mobinkakei-grumpy-baboon-32.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mobinkakei/grumpy-baboon-32",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mobinkakei",
+    "attribution": "From Uiverse.io by mobinkakei"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "form-amit-dasit-stale-snail-53",
+  "title": "Formulario Stale Snail",
+  "description": "Formulario de Uiverse.io creado por AmIt-DasIT. Etiquetas: form, 3d card, 3d cool effect.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "3d card",
+    "3d cool effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormAmitDasitStaleSnail53",
+  "files": [
+    "form-amit-dasit-stale-snail-53.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Signup"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AmIt-DasIT/stale-snail-53",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AmIt-DasIT",
+    "attribution": "From Uiverse.io by AmIt-DasIT"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

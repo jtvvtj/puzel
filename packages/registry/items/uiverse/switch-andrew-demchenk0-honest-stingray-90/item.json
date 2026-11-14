@@ -1,0 +1,44 @@
+{
+  "name": "switch-andrew-demchenk0-honest-stingray-90",
+  "title": "Interruptor Honest Stingray",
+  "description": "Interruptor de Uiverse.io creado por andrew-demchenk0. Etiquetas: switch, dark, light, theme-switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "dark",
+    "light",
+    "theme-switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchAndrewDemchenk0HonestStingray90",
+  "files": [
+    "switch-andrew-demchenk0-honest-stingray-90.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/andrew-demchenk0/honest-stingray-90",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "andrew-demchenk0",
+    "attribution": "From Uiverse.io by andrew-demchenk0"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

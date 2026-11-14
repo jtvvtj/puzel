@@ -1,0 +1,107 @@
+.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .switch {
+  font-size: 17px;
+  position: relative;
+  display: inline-block;
+  width: 64px;
+  height: 34px;
+}
+
+.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #73C0FC;
+  transition: .4s;
+  border-radius: 30px;
+}
+
+.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .slider:before {
+  position: absolute;
+  content: "";
+  height: 30px;
+  width: 30px;
+  border-radius: 20px;
+  left: 2px;
+  bottom: 2px;
+  z-index: 2;
+  background-color: #e8e8e8;
+  transition: .4s;
+}
+
+.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .sun svg {
+  position: absolute;
+  top: 6px;
+  left: 36px;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+}
+
+.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .moon svg {
+  fill: #73C0FC;
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+}
+
+/* .switch:hover */.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .sun svg {
+  animation: rotate-tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 15s linear infinite;
+}
+
+@keyframes rotate-tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 {
+ 
+  0% {
+    transform: rotate(0);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* .switch:hover */.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .moon svg {
+  animation: tilt-tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 5s linear infinite;
+}
+
+@keyframes tilt-tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 {
+ 
+  0% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-10deg);
+  }
+
+  75% {
+    transform: rotate(10deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .input:checked + .slider {
+  background-color: #183153;
+}
+
+.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .input:focus + .slider {
+  box-shadow: 0 0 1px #183153;
+}
+
+.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .input:checked + .slider:before {
+  transform: translateX(30px);
+}

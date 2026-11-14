@@ -1,0 +1,44 @@
+{
+  "name": "tooltip-cobp-serious-termite-83",
+  "title": "Tooltip Serious Termite",
+  "description": "Tooltip de Uiverse.io creado por Cobp. Etiquetas: tooltip, dark, hover effect, html, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "dark",
+    "hover effect",
+    "html",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TooltipCobpSeriousTermite83",
+  "files": [
+    "tooltip-cobp-serious-termite-83.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Cobp/serious-termite-83",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Cobp",
+    "attribution": "From Uiverse.io by Cobp"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

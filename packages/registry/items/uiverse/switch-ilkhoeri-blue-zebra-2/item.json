@@ -1,0 +1,41 @@
+{
+  "name": "switch-ilkhoeri-blue-zebra-2",
+  "title": "Interruptor Blue Zebra",
+  "description": "Interruptor de Uiverse.io creado por ilkhoeri. Etiquetas: switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchIlkhoeriBlueZebra2",
+  "files": [
+    "switch-ilkhoeri-blue-zebra-2.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ilkhoeri/blue-zebra-2",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ilkhoeri",
+    "attribution": "From Uiverse.io by ilkhoeri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

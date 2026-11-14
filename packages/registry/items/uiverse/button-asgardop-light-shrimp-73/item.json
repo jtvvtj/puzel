@@ -1,0 +1,54 @@
+{
+  "name": "button-asgardop-light-shrimp-73",
+  "title": "Botón Light Shrimp",
+  "description": "Botón de Uiverse.io creado por asgardOP. Etiquetas: simple, animation, white, button, message, modern, btn, click animation.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "white",
+    "button",
+    "message",
+    "modern",
+    "btn",
+    "click animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAsgardopLightShrimp73",
+  "files": [
+    "button-asgardop-light-shrimp-73.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/asgardOP/light-shrimp-73",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "asgardOP",
+    "attribution": "From Uiverse.io by asgardOP"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

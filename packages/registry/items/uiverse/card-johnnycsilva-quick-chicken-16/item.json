@@ -1,0 +1,49 @@
+{
+  "name": "card-johnnycsilva-quick-chicken-16",
+  "title": "Tarjeta Quick Chicken",
+  "description": "Tarjeta de Uiverse.io creado por JohnnyCSilva. Etiquetas: card, crypto, ethereum.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "crypto",
+    "ethereum"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardJohnnycsilvaQuickChicken16",
+  "files": [
+    "card-johnnycsilva-quick-chicken-16.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "1.654,34€"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JohnnyCSilva/quick-chicken-16",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JohnnyCSilva",
+    "attribution": "From Uiverse.io by JohnnyCSilva"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

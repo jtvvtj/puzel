@@ -1,0 +1,41 @@
+{
+  "name": "input-marcos700x-hot-dragonfly-100",
+  "title": "Campo Hot Dragonfly",
+  "description": "Campo de Uiverse.io creado por marcos700x. Etiquetas: input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputMarcos700xHotDragonfly100",
+  "files": [
+    "input-marcos700x-hot-dragonfly-100.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/marcos700x/hot-dragonfly-100",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "marcos700x",
+    "attribution": "From Uiverse.io by marcos700x"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

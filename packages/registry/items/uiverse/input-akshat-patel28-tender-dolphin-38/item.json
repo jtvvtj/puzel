@@ -1,0 +1,45 @@
+{
+  "name": "input-akshat-patel28-tender-dolphin-38",
+  "title": "Campo Tender Dolphin",
+  "description": "Campo de Uiverse.io creado por akshat-patel28. Etiquetas: input, neon, fillup, box-shadow, file upload.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "neon",
+    "fillup",
+    "box-shadow",
+    "file upload"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputAkshatPatel28TenderDolphin38",
+  "files": [
+    "input-akshat-patel28-tender-dolphin-38.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/akshat-patel28/tender-dolphin-38",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "akshat-patel28",
+    "attribution": "From Uiverse.io by akshat-patel28"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

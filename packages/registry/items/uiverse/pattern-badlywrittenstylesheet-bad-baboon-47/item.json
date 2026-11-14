@@ -1,0 +1,47 @@
+{
+  "name": "pattern-badlywrittenstylesheet-bad-baboon-47",
+  "title": "Patrón Bad Baboon",
+  "description": "Patrón de Uiverse.io creado por BadlyWrittenStylesheet. Etiquetas: gradient, dark, colorful, rainbow, multicolor, pattern, background.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "dark",
+    "colorful",
+    "rainbow",
+    "multicolor",
+    "pattern",
+    "background"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternBadlywrittenstylesheetBadBaboon47",
+  "files": [
+    "pattern-badlywrittenstylesheet-bad-baboon-47.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/BadlyWrittenStylesheet/bad-baboon-47",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BadlyWrittenStylesheet",
+    "attribution": "From Uiverse.io by BadlyWrittenStylesheet"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

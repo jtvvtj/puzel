@@ -1,0 +1,43 @@
+{
+  "name": "pattern-aspenbranch-thin-bulldog-22",
+  "title": "Patrón Thin Bulldog",
+  "description": "Patrón de Uiverse.io creado por AspenBranch. Etiquetas: simple, white, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "white",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternAspenbranchThinBulldog22",
+  "files": [
+    "pattern-aspenbranch-thin-bulldog-22.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AspenBranch/thin-bulldog-22",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AspenBranch",
+    "attribution": "From Uiverse.io by AspenBranch"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

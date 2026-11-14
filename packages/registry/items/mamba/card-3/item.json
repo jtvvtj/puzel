@@ -1,0 +1,47 @@
+{
+  "name": "card-3",
+  "title": "Tarjeta 3",
+  "description": "Tarjeta de Mamba UI (componente card3), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Card3",
+  "files": [
+    "card-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "leroy_jenkins72"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/card",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

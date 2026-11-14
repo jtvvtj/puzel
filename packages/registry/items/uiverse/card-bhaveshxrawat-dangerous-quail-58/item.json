@@ -1,0 +1,47 @@
+{
+  "name": "card-bhaveshxrawat-dangerous-quail-58",
+  "title": "Tarjeta Dangerous Quail",
+  "description": "Tarjeta de Uiverse.io creado por bhaveshxrawat. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardBhaveshxrawatDangerousQuail58",
+  "files": [
+    "card-bhaveshxrawat-dangerous-quail-58.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "CARD"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/bhaveshxrawat/dangerous-quail-58",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "bhaveshxrawat",
+    "attribution": "From Uiverse.io by bhaveshxrawat"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

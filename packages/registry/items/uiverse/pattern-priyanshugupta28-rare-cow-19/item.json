@@ -1,0 +1,43 @@
+{
+  "name": "pattern-priyanshugupta28-rare-cow-19",
+  "title": "Patrón Rare Cow",
+  "description": "Patrón de Uiverse.io creado por PriyanshuGupta28. Etiquetas: simple, material design, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternPriyanshugupta28RareCow19",
+  "files": [
+    "pattern-priyanshugupta28-rare-cow-19.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/PriyanshuGupta28/rare-cow-19",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "PriyanshuGupta28",
+    "attribution": "From Uiverse.io by PriyanshuGupta28"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

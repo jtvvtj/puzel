@@ -1,0 +1,43 @@
+{
+  "name": "loader-ahmed-mit-serious-mule-65",
+  "title": "Loader Serious Mule",
+  "description": "Loader de Uiverse.io creado por AHMED-MIT. Etiquetas: loader, about me, accept call.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "about me",
+    "accept call"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAhmedMitSeriousMule65",
+  "files": [
+    "loader-ahmed-mit-serious-mule-65.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AHMED-MIT/serious-mule-65",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AHMED-MIT",
+    "attribution": "From Uiverse.io by AHMED-MIT"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

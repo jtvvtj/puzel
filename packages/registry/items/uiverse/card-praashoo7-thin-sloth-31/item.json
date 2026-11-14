@@ -1,0 +1,50 @@
+{
+  "name": "card-praashoo7-thin-sloth-31",
+  "title": "Tarjeta Thin Sloth",
+  "description": "Tarjeta de Uiverse.io creado por Praashoo7. Etiquetas: media, card, spotify, now playing.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "media",
+    "card",
+    "spotify",
+    "now playing"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardPraashoo7ThinSloth31",
+  "files": [
+    "card-praashoo7-thin-sloth-31.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Currently Playing"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Praashoo7/thin-sloth-31",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Praashoo7",
+    "attribution": "From Uiverse.io by Praashoo7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "switch-ratinax-lucky-puma-4",
+  "title": "Interruptor Lucky Puma",
+  "description": "Interruptor de Uiverse.io creado por Ratinax. Etiquetas: minimalist, switch, color.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "minimalist",
+    "switch",
+    "color"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchRatinaxLuckyPuma4",
+  "files": [
+    "switch-ratinax-lucky-puma-4.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Ratinax/lucky-puma-4",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ratinax",
+    "attribution": "From Uiverse.io by Ratinax"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

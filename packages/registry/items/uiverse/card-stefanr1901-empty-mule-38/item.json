@@ -1,0 +1,43 @@
+{
+  "name": "card-stefanr1901-empty-mule-38",
+  "title": "Tarjeta Empty Mule",
+  "description": "Tarjeta de Uiverse.io creado por StefanR1901. Etiquetas: card, heart, pump.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "heart",
+    "pump"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardStefanr1901EmptyMule38",
+  "files": [
+    "card-stefanr1901-empty-mule-38.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/StefanR1901/empty-mule-38",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "StefanR1901",
+    "attribution": "From Uiverse.io by StefanR1901"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "card-javierrocadev-stupid-baboon-34",
+  "title": "Tarjeta Stupid Baboon",
+  "description": "Tarjeta de Uiverse.io creado por Javierrocadev. Etiquetas: card, star, moon, rotate, keyframes, rocket.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "star",
+    "moon",
+    "rotate",
+    "keyframes",
+    "rocket"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardJavierrocadevStupidBaboon34",
+  "files": [
+    "card-javierrocadev-stupid-baboon-34.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "To the moon!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Javierrocadev/stupid-baboon-34",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Javierrocadev",
+    "attribution": "From Uiverse.io by Javierrocadev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

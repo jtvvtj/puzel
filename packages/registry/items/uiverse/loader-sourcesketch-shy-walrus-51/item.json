@@ -1,0 +1,50 @@
+{
+  "name": "loader-sourcesketch-shy-walrus-51",
+  "title": "Loader Shy Walrus",
+  "description": "Loader de Uiverse.io creado por Sourcesketch. Etiquetas: glassmorphism, green, loader, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "green",
+    "loader",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSourcesketchShyWalrus51",
+  "files": [
+    "loader-sourcesketch-shy-walrus-51.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Loading…"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Sourcesketch/shy-walrus-51",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Sourcesketch",
+    "attribution": "From Uiverse.io by Sourcesketch"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "notification-jyefu013-unlucky-bird-53",
+  "title": "Notificación Unlucky Bird",
+  "description": "Notificación de Uiverse.io creado por jyefu013. Etiquetas: notification.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "notification"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "NotificationJyefu013UnluckyBird53",
+  "files": [
+    "notification-jyefu013-unlucky-bird-53.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "New Level Unlocked!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/jyefu013/unlucky-bird-53",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "jyefu013",
+    "attribution": "From Uiverse.io by jyefu013"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

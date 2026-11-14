@@ -1,0 +1,44 @@
+{
+  "name": "button-rashadghzi-green-sloth-90",
+  "title": "Botón Green Sloth",
+  "description": "Botón de Uiverse.io creado por RashadGhzi. Etiquetas: simple, button, download, modern, hover button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "button",
+    "download",
+    "modern",
+    "hover button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonRashadghziGreenSloth90",
+  "files": [
+    "button-rashadghzi-green-sloth-90.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/RashadGhzi/green-sloth-90",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "RashadGhzi",
+    "attribution": "From Uiverse.io by RashadGhzi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

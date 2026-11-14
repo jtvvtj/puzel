@@ -1,0 +1,42 @@
+{
+  "name": "checkbox-aiviiid-hungry-robin-21",
+  "title": "Checkbox Hungry Robin",
+  "description": "Checkbox de Uiverse.io creado por AIVIIID. Etiquetas: checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxAiviiidHungryRobin21",
+  "files": [
+    "checkbox-aiviiid-hungry-robin-21.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AIVIIID/hungry-robin-21",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AIVIIID",
+    "attribution": "From Uiverse.io by AIVIIID"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

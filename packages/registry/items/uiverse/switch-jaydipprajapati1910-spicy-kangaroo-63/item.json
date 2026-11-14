@@ -1,0 +1,49 @@
+{
+  "name": "switch-jaydipprajapati1910-spicy-kangaroo-63",
+  "title": "Interruptor Spicy Kangaroo",
+  "description": "Interruptor de Uiverse.io creado por JaydipPrajapati1910. Etiquetas: switch, toggle, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "toggle",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchJaydipprajapati1910SpicyKangaroo63",
+  "files": [
+    "switch-jaydipprajapati1910-spicy-kangaroo-63.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Check"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JaydipPrajapati1910/spicy-kangaroo-63",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JaydipPrajapati1910",
+    "attribution": "From Uiverse.io by JaydipPrajapati1910"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

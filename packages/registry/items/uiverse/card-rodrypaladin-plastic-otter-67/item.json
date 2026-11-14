@@ -1,0 +1,52 @@
+{
+  "name": "card-rodrypaladin-plastic-otter-67",
+  "title": "Tarjeta Plastic Otter",
+  "description": "Tarjeta de Uiverse.io creado por Rodrypaladin. Etiquetas: animation, purple, pink, card, text animation, click animation.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "purple",
+    "pink",
+    "card",
+    "text animation",
+    "click animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardRodrypaladinPlasticOtter67",
+  "files": [
+    "card-rodrypaladin-plastic-otter-67.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "uiverse"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Rodrypaladin/plastic-otter-67",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Rodrypaladin",
+    "attribution": "From Uiverse.io by Rodrypaladin"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

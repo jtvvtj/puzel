@@ -1,0 +1,87 @@
+.tgh-uiverse-switch-aymenthedeveloper-polite-elephant-80 .toggle-btn {
+  --bg: #e8e8e8;
+  --fg: #212121;
+  background-color: var(--bg);
+  border-radius: 10px;
+  --dimensions: 50px;
+  width: var(--dimensions);
+  height: var(--dimensions);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.tgh-uiverse-switch-aymenthedeveloper-polite-elephant-80 .toggle-btn .main-circle {
+  --dimensions: 20px;
+  width: var(--dimensions);
+  height: var(--dimensions);
+  background-color: var(--fg);
+  border-radius: 50%;
+  position: absolute;
+  transition: transform 0.4s ease 0.2s;
+}
+
+.tgh-uiverse-switch-aymenthedeveloper-polite-elephant-80 .toggle-btn .main-circle::after {
+  content: "";
+  background-color: var(--bg);
+  border-radius: 50%;
+  --dimensions: 15px;
+  width: var(--dimensions);
+  height: var(--dimensions);
+  position: absolute;
+  top: 1px;
+  right: -1px;
+  transform-origin: right top;
+  transform: scale(0);
+  transition: transform 0.4s ease 0.2s;
+}
+
+.tgh-uiverse-switch-aymenthedeveloper-polite-elephant-80 .toggle-btn .sun-rays {
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s ease 0.2s;
+}
+
+.tgh-uiverse-switch-aymenthedeveloper-polite-elephant-80 .toggle-btn .sun-rays, .tgh-uiverse-switch-aymenthedeveloper-polite-elephant-80 .toggle-btn .sun-rays::after, .tgh-uiverse-switch-aymenthedeveloper-polite-elephant-80 .toggle-btn .sun-rays::before {
+  --width: 3px;
+  --height: 6px;
+  width: var(--width);
+  height: var(--height);
+  background-color: var(--fg);
+  position: absolute;
+  box-shadow: 0 16px 0 var(--fg), 0 -16px 0 var(--fg);
+}
+
+.tgh-uiverse-switch-aymenthedeveloper-polite-elephant-80 .toggle-btn .sun-rays::after {
+  content: "";
+  transform: rotate(120deg);
+}
+
+.tgh-uiverse-switch-aymenthedeveloper-polite-elephant-80 .toggle-btn .sun-rays::before {
+  content: "";
+  transform: rotate(240deg);
+}
+
+.tgh-uiverse-switch-aymenthedeveloper-polite-elephant-80 .toggle-btn:focus .main-circle {
+  transform: scale(1.2);
+}
+
+.tgh-uiverse-switch-aymenthedeveloper-polite-elephant-80 .toggle-btn:focus .main-circle::after {
+  transform: scale(1);
+}
+
+.tgh-uiverse-switch-aymenthedeveloper-polite-elephant-80 .toggle-btn:focus .sun-rays {
+  transition: transform 0.4s;
+  transform: scale(0);
+}
+
+@media (prefers-color-scheme: dark) {
+  .tgh-uiverse-switch-aymenthedeveloper-polite-elephant-80 .toggle-btn {
+    --bg: #212121;
+    --fg: #e8e8e8;
+  }
+}

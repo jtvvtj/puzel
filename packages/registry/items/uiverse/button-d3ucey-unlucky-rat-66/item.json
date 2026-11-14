@@ -1,0 +1,54 @@
+{
+  "name": "button-d3ucey-unlucky-rat-66",
+  "title": "Botón Unlucky Rat",
+  "description": "Botón de Uiverse.io creado por d3uceY. Etiquetas: icon, animation, red, button, hover, active, rounded, download.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "animation",
+    "red",
+    "button",
+    "hover",
+    "active",
+    "rounded",
+    "download"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonD3uceyUnluckyRat66",
+  "files": [
+    "button-d3ucey-unlucky-rat-66.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Download"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/d3uceY/unlucky-rat-66",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "d3uceY",
+    "attribution": "From Uiverse.io by d3uceY"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

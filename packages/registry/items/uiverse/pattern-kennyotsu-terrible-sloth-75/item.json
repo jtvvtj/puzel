@@ -1,0 +1,44 @@
+{
+  "name": "pattern-kennyotsu-terrible-sloth-75",
+  "title": "Patrón Terrible Sloth",
+  "description": "Patrón de Uiverse.io creado por kennyotsu. Etiquetas: simple, pink, pattern, dog bone.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "pink",
+    "pattern",
+    "dog bone"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternKennyotsuTerribleSloth75",
+  "files": [
+    "pattern-kennyotsu-terrible-sloth-75.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/kennyotsu/terrible-sloth-75",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "kennyotsu",
+    "attribution": "From Uiverse.io by kennyotsu"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

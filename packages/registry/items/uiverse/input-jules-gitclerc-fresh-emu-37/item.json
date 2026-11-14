@@ -1,0 +1,39 @@
+{
+  "name": "input-jules-gitclerc-fresh-emu-37",
+  "title": "Campo Fresh Emu",
+  "description": "Campo de Uiverse.io creado por Jules-gitclerc.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputJulesGitclercFreshEmu37",
+  "files": [
+    "input-jules-gitclerc-fresh-emu-37.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Jules-gitclerc/fresh-emu-37",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Jules-gitclerc",
+    "attribution": "From Uiverse.io by Jules-gitclerc"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "card-muhammadhasann-hot-liger-0",
+  "title": "Tarjeta Hot Liger",
+  "description": "Tarjeta de Uiverse.io creado por MuhammadHasann. Etiquetas: animation, minimalist, card, card animation.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "minimalist",
+    "card",
+    "card animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardMuhammadhasannHotLiger0",
+  "files": [
+    "card-muhammadhasann-hot-liger-0.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Passionate about creating, beautiful and functional websites"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MuhammadHasann/hot-liger-0",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MuhammadHasann",
+    "attribution": "From Uiverse.io by MuhammadHasann"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}
