@@ -1,0 +1,43 @@
+{
+  "name": "menu-animation",
+  "title": "Menu list",
+  "description": "Animation for menu list",
+  "library": "animata",
+  "categories": [
+    "list",
+    "menu"
+  ],
+  "tags": [
+    "animata",
+    "list"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MenuAnimation",
+  "files": [
+    "menu-animation.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/list/menu-animation",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (Sumin Gurung)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

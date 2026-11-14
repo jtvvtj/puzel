@@ -1,0 +1,13 @@
+/* Tokens de styles/globals.css de Animata (MIT) que usa este item; animaciones con prefijo anm- */
+@theme {
+  --animate-anm-fadeIn: anm-fadeIn 0.5s ease-in;
+  @keyframes anm-fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+}
+

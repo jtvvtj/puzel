@@ -1,0 +1,82 @@
+{
+  "name": "aperture-reveal",
+  "title": "Aperture Reveal",
+  "description": "A photograph opens out of a pill-shaped gap in the headline. The words part, the image fills the stage, and the caption is read in word by word as you scroll.",
+  "library": "animata",
+  "categories": [
+    "scroll",
+    "text-animation",
+    "badge"
+  ],
+  "tags": [
+    "animata",
+    "scroll"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ApertureReveal",
+  "files": [
+    "aperture-reveal.tsx",
+    "use-prefers-reduced-motion.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "lead": {
+      "type": "text",
+      "label": "Lead",
+      "default": "Leave early,"
+    },
+    "trail": {
+      "type": "text",
+      "label": "Estela",
+      "default": "arrive at first light"
+    },
+    "src": {
+      "type": "textarea",
+      "label": "Imagen (URL)",
+      "default": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=80"
+    },
+    "alt": {
+      "type": "textarea",
+      "label": "Texto alternativo",
+      "default": "Montañas nevadas sobre un valle boscoso y un río trenzado"
+    },
+    "text": {
+      "type": "textarea",
+      "label": "Texto",
+      "default": "El sendero de la cresta abre dos horas antes del amanecer. Sal con un guía, llega al mirador cuando el valle se llena de luz y baja antes del calor."
+    },
+    "hint": {
+      "type": "text",
+      "label": "Hint",
+      "default": "Scroll"
+    },
+    "viewportHeight": {
+      "type": "number",
+      "label": "Viewport Height",
+      "default": 640
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/scroll/aperture-reveal",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

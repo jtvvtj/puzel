@@ -1,0 +1,90 @@
+{
+  "name": "team-clock",
+  "title": "Team Clock",
+  "description": "A customizable, animated clock displaying multiple time zones for remote teams.",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "misc"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TeamClock",
+  "files": [
+    "team-clock.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "clockSize": {
+      "type": "number",
+      "label": "Clock Size",
+      "default": 250
+    },
+    "animationDuration": {
+      "type": "number",
+      "label": "Duración de la animación",
+      "default": 0.3
+    },
+    "accentColor": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#34D399"
+    },
+    "backgroundColor": {
+      "type": "color",
+      "label": "Color de fondo",
+      "default": "#ECFDF5"
+    },
+    "textColor": {
+      "type": "color",
+      "label": "Color del texto",
+      "default": "#065F46"
+    },
+    "borderColor": {
+      "type": "color",
+      "label": "Color del borde",
+      "default": "#D1FAE5"
+    },
+    "hoverBackgroundColor": {
+      "type": "color",
+      "label": "Hover Background Color",
+      "default": "#D1FAE5"
+    },
+    "showSeconds": {
+      "type": "boolean",
+      "label": "Mostrar segundos",
+      "default": true
+    },
+    "use24HourFormat": {
+      "type": "boolean",
+      "label": "Formato 24 h",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/team-clock",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (arjuncodess)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

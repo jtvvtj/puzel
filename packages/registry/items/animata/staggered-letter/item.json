@@ -1,0 +1,67 @@
+{
+  "name": "staggered-letter",
+  "title": "Staggered Letter",
+  "description": "A staggered up/drop letter animation.",
+  "library": "animata",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StaggeredLetter",
+  "files": [
+    "staggered-letter.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Animata"
+    },
+    "delay": {
+      "type": "number",
+      "label": "Retraso",
+      "default": 0.09
+    },
+    "applyMask": {
+      "type": "boolean",
+      "label": "Apply Mask",
+      "default": true
+    },
+    "direction": {
+      "type": "select",
+      "label": "Dirección",
+      "options": [
+        "up",
+        "drop"
+      ],
+      "default": "drop"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/staggered-letter",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (morphhyy)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

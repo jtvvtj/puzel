@@ -1,0 +1,44 @@
+{
+  "name": "receipt",
+  "title": "Receipt",
+  "description": "Receipt-style loading placeholder with header icons and staggered line items.",
+  "library": "animata",
+  "categories": [
+    "loader",
+    "navigation",
+    "icon"
+  ],
+  "tags": [
+    "animata",
+    "skeleton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Receipt",
+  "files": [
+    "receipt.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/skeleton/receipt",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

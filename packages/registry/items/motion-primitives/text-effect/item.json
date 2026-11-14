@@ -29,19 +29,28 @@
       "label": "Contenido"
     },
     "delay": {
-      "type": "number"
+      "type": "number",
+      "label": "Retraso (s)",
+      "default": 0
     },
     "speedReveal": {
-      "type": "number"
+      "type": "number",
+      "label": "Velocidad de aparición",
+      "default": 1
     },
     "speedSegment": {
-      "type": "number"
+      "type": "number",
+      "label": "Velocidad por segmento",
+      "default": 1
     },
     "trigger": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Activar",
+      "default": true
     },
     "segmentWrapperClassName": {
-      "type": "text"
+      "type": "text",
+      "label": "Clases del segmento"
     }
   },
   "defaultProps": {},
@@ -57,6 +66,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

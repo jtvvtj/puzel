@@ -1,0 +1,42 @@
+{
+  "name": "nine",
+  "title": "Nine",
+  "description": "Bento grid with nine items",
+  "library": "animata",
+  "categories": [
+    "layout",
+    "card",
+    "feature"
+  ],
+  "tags": [
+    "animata",
+    "bento-grid"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Nine",
+  "files": [
+    "nine.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/bento-grid/nine",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

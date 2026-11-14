@@ -1,0 +1,85 @@
+{
+  "name": "wave-reveal",
+  "title": "Wave Reveal",
+  "description": "Reveal letter or word one by one with a wave effect & optional blur effect.",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WaveReveal",
+  "files": [
+    "wave-reveal.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hola mundo"
+    },
+    "direction": {
+      "type": "select",
+      "label": "Dirección",
+      "options": [
+        "up",
+        "down"
+      ],
+      "default": "down"
+    },
+    "mode": {
+      "type": "select",
+      "label": "Modo",
+      "options": [
+        "letter",
+        "word"
+      ],
+      "default": "letter"
+    },
+    "duration": {
+      "type": "text",
+      "label": "Duración",
+      "default": "2000ms"
+    },
+    "delay": {
+      "type": "number",
+      "label": "Retraso",
+      "default": 0
+    },
+    "blur": {
+      "type": "boolean",
+      "label": "Desenfoque",
+      "default": true
+    },
+    "letterClassName": {
+      "type": "text",
+      "label": "Letter Class Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/wave-reveal",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

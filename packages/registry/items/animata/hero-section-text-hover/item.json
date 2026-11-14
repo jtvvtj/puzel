@@ -1,0 +1,44 @@
+{
+  "name": "hero-section-text-hover",
+  "title": "Hero Section Text Hover",
+  "description": "Hover on \"Uncharted Adventures\" and \"Feel Alive\" text to reveal the images.",
+  "library": "animata",
+  "categories": [
+    "hero",
+    "text-animation",
+    "media"
+  ],
+  "tags": [
+    "animata",
+    "hero"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HeroSectionTextHover",
+  "files": [
+    "hero-section-text-hover.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/hero/hero-section-text-hover",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (RBchiranjibi)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

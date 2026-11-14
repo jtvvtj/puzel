@@ -1,0 +1,50 @@
+{
+  "name": "expandable",
+  "title": "Expandable",
+  "description": "On hover, the image expands to show image details.",
+  "library": "animata",
+  "categories": [
+    "carousel",
+    "media",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "carousel"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Expandable",
+  "files": [
+    "expandable.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "animata/wave-reveal"
+  ],
+  "props": {
+    "autoPlay": {
+      "type": "boolean",
+      "label": "Reproducción automática",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/carousel/expandable",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (morphhyy)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

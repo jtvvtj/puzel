@@ -1,0 +1,44 @@
+{
+  "name": "code",
+  "title": "Code",
+  "description": "Code-block skeleton with a Lucide icon and stacked text bars.",
+  "library": "animata",
+  "categories": [
+    "loader",
+    "text-animation",
+    "icon"
+  ],
+  "tags": [
+    "animata",
+    "skeleton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Code",
+  "files": [
+    "code.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/skeleton/code",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

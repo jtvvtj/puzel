@@ -29,7 +29,8 @@
       "label": "Contenido"
     },
     "activeIndex": {
-      "type": "number"
+      "type": "number",
+      "label": "Índice activo"
     }
   },
   "defaultProps": {},
@@ -45,6 +46,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

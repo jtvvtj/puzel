@@ -28,16 +28,24 @@
       "label": "Contenido"
     },
     "duration": {
-      "type": "number"
+      "type": "number",
+      "label": "Duración (s)",
+      "default": 10
     },
     "reverse": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Invertir",
+      "default": false
     },
     "fontSize": {
-      "type": "number"
+      "type": "number",
+      "label": "Tamaño de fuente",
+      "default": 1
     },
     "radius": {
-      "type": "number"
+      "type": "number",
+      "label": "Radio",
+      "default": 5
     }
   },
   "defaultProps": {},
@@ -53,6 +61,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

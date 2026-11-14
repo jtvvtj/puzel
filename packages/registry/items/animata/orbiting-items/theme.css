@@ -1,0 +1,13 @@
+/* Tokens de styles/globals.css de Animata (MIT) que usa este item; animaciones con prefijo anm- */
+@theme {
+  --animate-anm-rotate-full: anm-rotate-full 45s linear infinite;
+  @keyframes anm-rotate-full {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+}
+

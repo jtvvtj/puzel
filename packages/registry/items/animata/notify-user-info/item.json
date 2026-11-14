@@ -1,0 +1,73 @@
+{
+  "name": "notify-user-info",
+  "title": "Notify User Info",
+  "description": "Componente \"Notify User Info\" de Animata (card).",
+  "library": "animata",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NotifyUserInfo",
+  "files": [
+    "notify-user-info.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "aiName": {
+      "type": "text",
+      "label": "Ai Name",
+      "default": "Rostra AI"
+    },
+    "userName": {
+      "type": "text",
+      "label": "Nombre de usuario",
+      "default": "Sandra"
+    },
+    "paperTopic": {
+      "type": "text",
+      "label": "Paper Topic",
+      "default": "neural conditions"
+    },
+    "doctorName": {
+      "type": "text",
+      "label": "Doctor Name",
+      "default": "DoctorLLM"
+    },
+    "earnings": {
+      "type": "text",
+      "label": "Earnings",
+      "default": "$0.25c"
+    },
+    "weekTotal": {
+      "type": "text",
+      "label": "Week Total",
+      "default": "$400"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/notify-user-info",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,46 @@
+{
+  "name": "three",
+  "title": "Three",
+  "description": "Bento grid with 3 items",
+  "library": "animata",
+  "categories": [
+    "layout",
+    "card",
+    "feature"
+  ],
+  "tags": [
+    "animata",
+    "bento-grid"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Three",
+  "files": [
+    "three.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "animata/expense-tracker"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/bento-grid/three",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

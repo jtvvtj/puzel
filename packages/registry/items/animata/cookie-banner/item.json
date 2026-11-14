@@ -1,0 +1,40 @@
+{
+  "name": "cookie-banner",
+  "title": "Cookie Banner",
+  "description": "Consent-style skeleton with body copy lines and a full-width action bar.",
+  "library": "animata",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "animata",
+    "skeleton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CookieBanner",
+  "files": [
+    "cookie-banner.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/skeleton/cookie-banner",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

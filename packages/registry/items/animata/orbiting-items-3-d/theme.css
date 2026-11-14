@@ -1,0 +1,14 @@
+/* Tokens de styles/globals.css de Animata (MIT) que usa este item; animaciones con prefijo anm- */
+@theme {
+  --animate-anm-float: anm-float 3s ease-in-out infinite;
+  @keyframes anm-float {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-40px);
+      }
+    }
+}
+

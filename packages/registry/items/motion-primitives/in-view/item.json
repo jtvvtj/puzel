@@ -28,7 +28,9 @@
       "label": "Contenido"
     },
     "once": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Solo una vez",
+      "default": false
     }
   },
   "defaultProps": {},
@@ -44,6 +46,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

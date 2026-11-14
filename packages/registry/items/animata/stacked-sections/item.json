@@ -1,0 +1,69 @@
+{
+  "name": "stacked-sections",
+  "title": "Stacked Sections",
+  "description": "A vertical deck primitive that pins each child as a sticky pane, leaving a thin strip of the one before visible above — a true stack of cards.",
+  "library": "animata",
+  "categories": [
+    "scroll",
+    "card",
+    "layout"
+  ],
+  "tags": [
+    "animata",
+    "scroll"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StackedSections",
+  "files": [
+    "stacked-sections.tsx",
+    "next-font.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "withDramaEffect": {
+      "type": "boolean",
+      "label": "With Drama Effect",
+      "default": true
+    },
+    "scrollRunway": {
+      "type": "text",
+      "label": "Scroll Runway",
+      "default": "min(75vh, 32rem)"
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "stackOffset": {
+      "type": "number",
+      "label": "Stack Offset",
+      "default": 48
+    },
+    "paneGap": {
+      "type": "text",
+      "label": "Pane Gap",
+      "default": "gap-2"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/scroll/stacked-sections",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

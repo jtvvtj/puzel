@@ -1,0 +1,73 @@
+{
+  "name": "vertical-tiles",
+  "title": "Vertical Tiles",
+  "description": "A preloader component that makes transition to any section look vivid",
+  "library": "animata",
+  "categories": [
+    "loader",
+    "layout"
+  ],
+  "tags": [
+    "animata",
+    "preloader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VerticalTiles",
+  "files": [
+    "vertical-tiles.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "tileClassName": {
+      "type": "text",
+      "label": "Tile Class Name",
+      "default": "bg-linear-to-r from-zinc-100 to-zinc-300"
+    },
+    "minTileWidth": {
+      "type": "number",
+      "label": "Min Tile Width",
+      "default": 32
+    },
+    "animationDuration": {
+      "type": "number",
+      "label": "Duración de la animación",
+      "default": 0.5
+    },
+    "animationDelay": {
+      "type": "number",
+      "label": "Retraso de la animación",
+      "default": 1
+    },
+    "stagger": {
+      "type": "number",
+      "label": "Escalonado",
+      "default": 0.05
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/preloader/vertical-tiles",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (SatyamVyas04)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

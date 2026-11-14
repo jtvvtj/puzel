@@ -28,25 +28,39 @@
       "label": "Contenido"
     },
     "duration": {
-      "type": "number"
+      "type": "number",
+      "label": "Duración (s)",
+      "default": 1
     },
     "zDistance": {
-      "type": "number"
+      "type": "number",
+      "label": "Distancia Z",
+      "default": 10
     },
     "xDistance": {
-      "type": "number"
+      "type": "number",
+      "label": "Distancia X",
+      "default": 2
     },
     "yDistance": {
-      "type": "number"
+      "type": "number",
+      "label": "Distancia Y",
+      "default": -2
     },
     "spread": {
-      "type": "number"
+      "type": "number",
+      "label": "Dispersión",
+      "default": 1
     },
     "scaleDistance": {
-      "type": "number"
+      "type": "number",
+      "label": "Escala máxima",
+      "default": 1.1
     },
     "rotateYDistance": {
-      "type": "number"
+      "type": "number",
+      "label": "Rotación Y",
+      "default": 10
     }
   },
   "defaultProps": {},
@@ -62,6 +76,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

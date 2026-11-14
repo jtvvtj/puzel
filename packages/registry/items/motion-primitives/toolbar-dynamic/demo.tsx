@@ -56,12 +56,12 @@ export default function ToolbarDynamic() {
             <div className='overflow-hidden p-2'>
               {!isOpen ? (
                 <div className='flex space-x-2'>
-                  <Button disabled ariaLabel='User profile'>
+                  <Button disabled ariaLabel='Perfil de usuario'>
                     <User className='h-5 w-5' />
                   </Button>
                   <Button
                     onClick={() => setIsOpen(true)}
-                    ariaLabel='Search notes'
+                    ariaLabel='Buscar notas'
                   >
                     <Search className='h-5 w-5' />
                   </Button>
@@ -75,7 +75,7 @@ export default function ToolbarDynamic() {
                     <input
                       className='h-9 w-full rounded-lg border border-zinc-950/10 bg-transparent p-2 text-zinc-900 placeholder-zinc-500 focus:outline-hidden'
                       autoFocus
-                      placeholder='Search notes'
+                      placeholder='Buscar notas'
                     />
                     <div className='absolute right-1 top-0 flex h-full items-center justify-center'></div>
                   </div>

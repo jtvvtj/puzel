@@ -8,21 +8,21 @@ export function TabsTransitionPanel() {
   const ITEMS = [
     {
       title: 'Aesthetics',
-      subtitle: 'Refining Visual Harmony',
+      subtitle: 'Afinar la armonía visual',
       content:
-        'Explore the principles of motion aesthetics that enhance the visual appeal of interfaces. Learn to balance timing, easing, and the flow of motion to create seamless user experiences.',
+        'Explora los principios estéticos del movimiento que hacen más atractivas las interfaces. Aprende a equilibrar tiempos, curvas y flujo para lograr experiencias sin fricción.',
     },
     {
       title: 'Art',
-      subtitle: 'Narrative and Expression',
+      subtitle: 'Narrativa y expresión',
       content:
-        'Delve into how motion can be used as an artistic tool to tell stories and evoke emotions, making digital interactions feel more human and expressive.',
+        'Descubre cómo usar el movimiento como herramienta artística para contar historias y despertar emociones, haciendo las interacciones digitales más humanas y expresivas.',
     },
     {
       title: 'Technique',
-      subtitle: 'Mastering Motion Tools',
+      subtitle: 'Dominar las herramientas de movimiento',
       content:
-        'Gain proficiency in advanced techniques such as physics-based animations, 3D transformations, and complex sequencing to elevate your design skills and implementation.',
+        'Domina técnicas avanzadas como animaciones basadas en física, transformaciones 3D y secuencias complejas para llevar tu diseño e implementación a otro nivel.',
     },
   ];
 

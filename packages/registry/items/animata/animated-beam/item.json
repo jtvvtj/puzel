@@ -1,0 +1,48 @@
+{
+  "name": "animated-beam",
+  "title": "Animated Beam",
+  "description": "A dark section background where light beams streak diagonally down a grid of faint lines, each at its own length and speed.",
+  "library": "animata",
+  "categories": [
+    "background",
+    "effect",
+    "layout"
+  ],
+  "tags": [
+    "animata",
+    "background"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedBeam",
+  "files": [
+    "animated-beam.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/background/animated-beam",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

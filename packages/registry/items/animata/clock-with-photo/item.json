@@ -1,0 +1,42 @@
+{
+  "name": "clock-with-photo",
+  "title": "Clock With Photo",
+  "description": "A widget to display clock with photo",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "media"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ClockWithPhoto",
+  "files": [
+    "clock-with-photo.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/clock-with-photo",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (AashishKatila)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

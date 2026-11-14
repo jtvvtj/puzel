@@ -25,13 +25,18 @@
   "registryDependencies": [],
   "props": {
     "value": {
-      "type": "number"
+      "type": "number",
+      "label": "Valor"
     },
     "padStart": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Rellenar con cero",
+      "default": false
     },
     "decimalSeparator": {
-      "type": "text"
+      "type": "text",
+      "label": "Separador decimal",
+      "default": "."
     }
   },
   "defaultProps": {},
@@ -47,6 +52,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

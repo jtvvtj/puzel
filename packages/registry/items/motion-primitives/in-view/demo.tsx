@@ -3,7 +3,7 @@ import { InView } from './in-view';
 export function InViewBasic() {
   return (
     <div className='h-[350px] w-full overflow-auto'>
-      <div className='py-12 text-center text-sm'>Scroll down</div>
+      <div className='py-12 text-center text-sm'>Desplázate hacia abajo</div>
       <div className='flex h-[500px] items-end justify-center px-4 pb-24'>
         <InView
           variants={{
@@ -16,7 +16,7 @@ export function InViewBasic() {
           <div className='max-w-96'>
             <p className=''>
               <strong className='font-medium'>
-                Craft beautiful animated components with Motion-Primitives.
+                Crea componentes animados preciosos con Motion-Primitives.
               </strong>{' '}
               Designed for developers and designers. The library leverages the
               power of Motion, with intuitive APIs that simplifies creating

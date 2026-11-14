@@ -1,0 +1,42 @@
+{
+  "name": "storage-status",
+  "title": "Storage Status",
+  "description": "This widget shows storage occupied by different file.",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "feedback"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StorageStatus",
+  "files": [
+    "storage-status.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/storage-status",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (sanjaya22780)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

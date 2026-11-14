@@ -28,13 +28,16 @@
       "label": "Contenido"
     },
     "distance": {
-      "type": "number"
+      "type": "number",
+      "label": "Distancia"
     },
     "panelHeight": {
-      "type": "number"
+      "type": "number",
+      "label": "Alto del panel"
     },
     "magnification": {
-      "type": "number"
+      "type": "number",
+      "label": "Aumento"
     }
   },
   "defaultProps": {},
@@ -50,6 +53,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

@@ -1,0 +1,50 @@
+{
+  "name": "study-timer",
+  "title": "Study Timer",
+  "description": "Displays a study timer with segmented time tracking.",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "tabs"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StudyTimer",
+  "files": [
+    "study-timer.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "sessionCount": {
+      "type": "number",
+      "label": "Session Count",
+      "default": 21
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/study-timer",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

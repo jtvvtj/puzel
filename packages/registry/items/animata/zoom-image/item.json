@@ -1,0 +1,61 @@
+{
+  "name": "zoom-image",
+  "title": "Zoom Image",
+  "description": "Image will zoom in or out while hover",
+  "library": "animata",
+  "categories": [
+    "media",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "image"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ZoomImage",
+  "files": [
+    "zoom-image.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "src": {
+      "type": "textarea",
+      "label": "Imagen (URL)",
+      "default": "https://plus.unsplash.com/premium_vector-1689096672037-98309fdc7f44?bg=FFFFFF&q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    },
+    "alt": {
+      "type": "text",
+      "label": "Texto alternativo",
+      "default": "Random"
+    },
+    "zoom": {
+      "type": "select",
+      "label": "Zoom",
+      "options": [
+        "zoomIn",
+        "zoomOut"
+      ],
+      "default": "zoomIn"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/image/zoom-image",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (Sumingurung9)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -28,7 +28,7 @@ export function MorphingDialogBasicOne() {
       >
         <MorphingDialogImage
           src='/eb-27-lamp-edouard-wilfrid-buquet.jpg'
-          alt='A desk lamp designed by Edouard Wilfrid Buquet in 1925. It features a double-arm design and is made from nickel-plated brass, aluminium and varnished wood.'
+          alt='Lámpara de escritorio diseñada por Edouard Wilfrid Buquet en 1925, con doble brazo y hecha de latón niquelado, aluminio y madera barnizada.'
           className='h-48 w-full object-cover'
         />
         <div className='flex grow flex-row items-end justify-between px-3 py-2'>
@@ -43,7 +43,7 @@ export function MorphingDialogBasicOne() {
           <button
             type='button'
             className='relative ml-1 flex h-6 w-6 shrink-0 scale-100 select-none appearance-none items-center justify-center rounded-lg border border-zinc-950/10 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 focus-visible:ring-2 active:scale-[0.98] dark:border-zinc-50/10 dark:bg-zinc-900 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 dark:focus-visible:ring-zinc-500'
-            aria-label='Open dialog'
+            aria-label='Abrir diálogo'
           >
             <PlusIcon size={12} />
           </button>
@@ -58,7 +58,7 @@ export function MorphingDialogBasicOne() {
         >
           <MorphingDialogImage
             src='/eb-27-lamp-edouard-wilfrid-buquet.jpg'
-            alt='A desk lamp designed by Edouard Wilfrid Buquet in 1925. It features a double-arm design and is made from nickel-plated brass, aluminium and varnished wood.'
+            alt='Lámpara de escritorio diseñada por Edouard Wilfrid Buquet en 1925, con doble brazo y hecha de latón niquelado, aluminio y madera barnizada.'
             className='h-full w-full'
           />
           <div className='p-6'>
@@ -77,14 +77,10 @@ export function MorphingDialogBasicOne() {
               }}
             >
               <p className='mt-2 text-zinc-500 dark:text-zinc-500'>
-                Little is known about the life of Édouard-Wilfrid Buquet. He was
-                born in France in 1866, but the time and place of his death is
-                unfortunately a mystery.
+                Se sabe poco de la vida de Édouard-Wilfrid Buquet. Nació en Francia en 1866, pero el momento y el lugar de su muerte siguen siendo un misterio.
               </p>
               <p className='text-zinc-500'>
-                Research conducted in the 1970s revealed that he’d designed the
-                “EB 27” double-arm desk lamp in 1925, handcrafting it from
-                nickel-plated brass, aluminium and varnished wood.
+                Investigaciones de los años setenta revelaron que diseñó en 1925 la lámpara de doble brazo “EB 27”, fabricada a mano en latón niquelado, aluminio y madera barnizada.
               </p>
               <a
                 className='mt-2 inline-flex text-zinc-500 underline'

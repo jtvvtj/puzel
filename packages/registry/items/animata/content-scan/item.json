@@ -1,0 +1,62 @@
+{
+  "name": "content-scan",
+  "title": "Content Scan",
+  "description": "A scanning component to highlight detected words to predict AI content probability",
+  "library": "animata",
+  "categories": [
+    "feature",
+    "card",
+    "text-animation"
+  ],
+  "tags": [
+    "animata",
+    "feature-cards"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContentScanner",
+  "files": [
+    "content-scan.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "content": {
+      "type": "textarea",
+      "label": "Contenido",
+      "default": "Ten years ago there were only five private prisons in the country, with a population of 2,000 inmates; now, 30 there are 100, with 62,000 inmates. It is expected that by the coming decade, the number will hit 360,000 according to reports. The private contracting of prisoners for work fosters."
+    },
+    "scanDuration": {
+      "type": "number",
+      "label": "Scan Duration",
+      "default": 4
+    },
+    "reverseDuration": {
+      "type": "number",
+      "label": "Reverse Duration",
+      "default": 1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/feature-cards/content-scan",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (MEbandhan)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

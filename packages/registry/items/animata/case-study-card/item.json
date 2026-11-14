@@ -1,0 +1,77 @@
+{
+  "name": "case-study-card",
+  "title": "Case Study Card",
+  "description": "An interactive case study card that expands on hover, revealing a hidden tab with a clickable link to read comments.",
+  "library": "animata",
+  "categories": [
+    "card",
+    "tabs",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CaseStudyCard",
+  "files": [
+    "case-study-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "textarea",
+      "label": "Título",
+      "default": "Cómo Delivery Hero simplifica los reportes de marketing de todas sus marcas con Clarisights"
+    },
+    "category": {
+      "type": "text",
+      "label": "Category",
+      "default": "BOOKS"
+    },
+    "logo": {
+      "type": "textarea",
+      "label": "Logo",
+      "default": "https://plus.unsplash.com/premium_photo-1686593923007-218c4db786ca?q=80&w=3095&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    },
+    "link": {
+      "type": "text",
+      "label": "Enlace",
+      "default": "https://github.com/codse/animata"
+    },
+    "type": {
+      "type": "select",
+      "label": "Tipo",
+      "options": [
+        "content",
+        "simple-image"
+      ],
+      "default": "content"
+    },
+    "image": {
+      "type": "textarea",
+      "label": "Imagen (URL)",
+      "default": "https://images.unsplash.com/photo-1675285410608-ddd6bb430b19?q=80&w=2938&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/case-study-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (parankarj)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

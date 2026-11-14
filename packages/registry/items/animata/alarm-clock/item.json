@@ -1,0 +1,46 @@
+{
+  "name": "alarm-clock",
+  "title": "Alarm Clock",
+  "description": "Toggle one or two alarms on a compact card — built for a morning routine glance.",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "toggle"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AlarmClock",
+  "files": [
+    "alarm-clock.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "animata/toggle-switch"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/alarm-clock",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (Sumingurung9)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

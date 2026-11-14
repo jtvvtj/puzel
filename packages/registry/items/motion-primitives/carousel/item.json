@@ -28,13 +28,14 @@
       "label": "Contenido"
     },
     "initialIndex": {
-      "type": "number"
-    },
-    "index": {
-      "type": "number"
+      "type": "number",
+      "label": "Índice inicial",
+      "default": 0
     },
     "disableDrag": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Desactivar arrastre",
+      "default": false
     }
   },
   "defaultProps": {},
@@ -50,6 +51,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

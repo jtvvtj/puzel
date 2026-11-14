@@ -1,0 +1,42 @@
+{
+  "name": "reveal-image",
+  "title": "Reveal images",
+  "description": "Reveals the images on hover.",
+  "library": "animata",
+  "categories": [
+    "list",
+    "media",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "list"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RevealImageList",
+  "files": [
+    "reveal-image.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/list/reveal-image",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

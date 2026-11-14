@@ -1,0 +1,43 @@
+{
+  "name": "cursor-tracker",
+  "title": "Cursor Tracker",
+  "description": "A wrapper component that tracks the cursor moving within it",
+  "library": "animata",
+  "categories": [
+    "layout",
+    "chart",
+    "cursor"
+  ],
+  "tags": [
+    "animata",
+    "container"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CursorTracker",
+  "files": [
+    "cursor-tracker.tsx",
+    "use-mouse-position.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/container/cursor-tracker",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

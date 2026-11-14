@@ -1,0 +1,63 @@
+{
+  "name": "score-card",
+  "title": "Score Card",
+  "description": "Componente \"Score Card\" de Animata (card).",
+  "library": "animata",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LiveScoreWidget",
+  "files": [
+    "score-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "homeScore": {
+      "type": "number",
+      "label": "Home Score",
+      "default": 1
+    },
+    "awayScore": {
+      "type": "number",
+      "label": "Away Score",
+      "default": 2
+    },
+    "matchTime": {
+      "type": "text",
+      "label": "Match Time",
+      "default": "2nd Half - 70'"
+    },
+    "scorer": {
+      "type": "text",
+      "label": "Scorer",
+      "default": "Foden"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/score-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -33,10 +33,9 @@
       "label": "Contenido"
     },
     "defaultOpen": {
-      "type": "boolean"
-    },
-    "open": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Abierto al inicio",
+      "default": false
     }
   },
   "defaultProps": {},
@@ -52,6 +51,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

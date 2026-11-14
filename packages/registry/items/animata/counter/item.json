@@ -1,0 +1,62 @@
+{
+  "name": "counter",
+  "title": "Counter",
+  "description": "A counter component that counts up to given number. Works with both increment and decrement.",
+  "library": "animata",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Counter",
+  "files": [
+    "counter.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "targetValue": {
+      "type": "number",
+      "label": "Valor objetivo",
+      "default": 1000
+    },
+    "direction": {
+      "type": "select",
+      "label": "Dirección",
+      "options": [
+        "up",
+        "down"
+      ],
+      "default": "up"
+    },
+    "delay": {
+      "type": "number",
+      "label": "Retraso",
+      "default": 0
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/counter",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

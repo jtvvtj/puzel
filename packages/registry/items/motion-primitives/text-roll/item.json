@@ -28,7 +28,9 @@
       "label": "Contenido"
     },
     "duration": {
-      "type": "number"
+      "type": "number",
+      "label": "Duración (s)",
+      "default": 0.5
     }
   },
   "defaultProps": {},
@@ -44,6 +46,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

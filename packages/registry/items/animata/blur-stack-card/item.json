@@ -1,0 +1,44 @@
+{
+  "name": "blur-stack-card",
+  "title": "Blur Stack Card",
+  "description": "A list of stack cards that change with animation when clicked.",
+  "library": "animata",
+  "categories": [
+    "card",
+    "list",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BlueStackCards",
+  "files": [
+    "blur-stack-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/blur-stack-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (morphhyy)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

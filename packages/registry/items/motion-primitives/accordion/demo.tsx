@@ -10,57 +10,41 @@ export function AccordionBasic() {
     <Accordion className='flex w-full flex-col divide-y divide-zinc-200 dark:divide-zinc-700'>
       <AccordionItem value='getting-started'>
         <AccordionTrigger className='w-full py-0.5 text-left text-zinc-950 dark:text-zinc-50'>
-          Getting Started
+          Primeros pasos
         </AccordionTrigger>
         <AccordionContent>
           <p className='text-zinc-500 dark:text-zinc-400'>
-            Discover the fundamental concepts of Motion-Primitives. This section
-            guides you through the installation process and provides an overview
-            of how to integrate these components into your projects. Learn about
-            the core functionalities and how to set up your first animation
-            effectively.
+            Descubre los conceptos fundamentales de Motion-Primitives. Esta sección te guía por la instalación y muestra cómo integrar estos componentes en tus proyectos. Aprende las funciones principales y cómo armar tu primera animación.
           </p>
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value='animation-properties'>
         <AccordionTrigger className='w-full py-0.5 text-left text-zinc-950 dark:text-zinc-50'>
-          Animation Properties
+          Propiedades de animación
         </AccordionTrigger>
         <AccordionContent>
           <p className='text-zinc-500 dark:text-zinc-400'>
-            Explore the comprehensive range of animation properties available in
-            Motion-Primitives. Understand how to manipulate timing, easing, and
-            delays to create smooth, dynamic animations. This segment also
-            covers the customization of animations to fit the flow and style of
-            your web applications.
+            Explora todas las propiedades de animación de Motion-Primitives. Entiende cómo manejar tiempos, curvas y retrasos para lograr animaciones fluidas y dinámicas, y cómo adaptarlas al estilo de tus aplicaciones web.
           </p>
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value='advanced-usage'>
         <AccordionTrigger className='w-full py-0.5 text-left text-zinc-950 dark:text-zinc-50'>
-          Advanced Usage
+          Uso avanzado
         </AccordionTrigger>
         <AccordionContent>
           <p className='text-zinc-500 dark:text-zinc-400'>
-            Dive deeper into advanced techniques and features of
-            Motion-Primitives. Learn about chaining animations, creating complex
-            sequences, and utilizing motion sensors for interactive animations.
-            Gain insights on how to leverage these advanced features to enhance
-            user experience and engagement.
+            Profundiza en técnicas avanzadas de Motion-Primitives: encadenar animaciones, crear secuencias complejas y usar sensores de movimiento para animaciones interactivas que mejoren la experiencia de uso.
           </p>
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value='community-and-support'>
         <AccordionTrigger className='w-full py-0.5 text-left text-zinc-950 dark:text-zinc-50'>
-          Community and Support
+          Comunidad y soporte
         </AccordionTrigger>
         <AccordionContent>
           <p className='text-zinc-500 dark:text-zinc-400'>
-            Engage with the Motion-Primitives community to gain additional
-            support and insight. Find out how to participate in discussions,
-            contribute to the project, and access a wealth of shared knowledge
-            and resources. Learn about upcoming features, best practices, and
-            how to get help with your specific use cases.
+            Participa en la comunidad de Motion-Primitives para conseguir ayuda e ideas: únete a las conversaciones, contribuye al proyecto y aprovecha el conocimiento compartido, las próximas novedades y las buenas prácticas.
           </p>
         </AccordionContent>
       </AccordionItem>

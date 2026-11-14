@@ -1,0 +1,62 @@
+{
+  "name": "speed-dial",
+  "title": "Speed Dial",
+  "description": "FAB that expands into a row of actions on click. CSS stagger, no hover gate.",
+  "library": "animata",
+  "categories": [
+    "button",
+    "menu",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "fabs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SpeedDial",
+  "files": [
+    "speed-dial.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "direction": {
+      "type": "select",
+      "label": "Dirección",
+      "options": [
+        "up",
+        "down",
+        "left",
+        "right"
+      ],
+      "default": "right"
+    },
+    "triggerLabel": {
+      "type": "text",
+      "label": "Etiqueta del disparador",
+      "default": "Acciones del documento"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/fabs/speed-dial",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (masabinhok)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

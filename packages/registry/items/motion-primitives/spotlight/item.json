@@ -24,7 +24,9 @@
   "registryDependencies": [],
   "props": {
     "size": {
-      "type": "number"
+      "type": "number",
+      "label": "Tamaño",
+      "default": 200
     }
   },
   "defaultProps": {},
@@ -40,6 +42,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

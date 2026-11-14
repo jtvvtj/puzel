@@ -1,0 +1,17 @@
+/* Tokens de styles/globals.css de Animata (MIT) que usa este item; animaciones con prefijo anm- */
+@theme {
+  --background-image-striped: repeating-linear-gradient( 45deg, #3b3a3d 0px, #3b3a3d 5px, transparent 5px, transparent 20px );
+  --animate-anm-blink-red: anm-blink-red 2s infinite linear;
+  @keyframes anm-blink-red {
+      0%,
+      100% {
+        background-color: rgba(239, 68, 68, 0.7);
+        box-shadow: 0 0 30px 10px rgba(239, 68, 68, 0.5);
+      }
+      50% {
+        background-color: rgba(239, 68, 68, 0.5);
+        box-shadow: 0 0 30px 10px rgba(239, 68, 68, 1);
+      }
+    }
+}
+

@@ -1,0 +1,72 @@
+{
+  "name": "underline-hover-text",
+  "title": "Underline hover text",
+  "description": "A customizable text component with an underline hover effect.",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "UnderlineHoverText",
+  "files": [
+    "underline-hover-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Pasa el cursor por aquí"
+    },
+    "textColor": {
+      "type": "text",
+      "label": "Color del texto",
+      "default": "text-zinc-900 dark:text-zinc-100"
+    },
+    "hoverTextColor": {
+      "type": "text",
+      "label": "Hover Text Color",
+      "default": ""
+    },
+    "hoverColor": {
+      "type": "text",
+      "label": "Color al pasar",
+      "default": "bg-zinc-900 dark:bg-zinc-100"
+    },
+    "fontSize": {
+      "type": "text",
+      "label": "Tamaño de fuente",
+      "default": "text-2xl"
+    },
+    "fontWeight": {
+      "type": "text",
+      "label": "Grosor de fuente",
+      "default": "font-medium"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/underline-hover-text",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (RBChiranjibi)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

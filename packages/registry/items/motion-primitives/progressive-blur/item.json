@@ -24,10 +24,14 @@
   "registryDependencies": [],
   "props": {
     "blurLayers": {
-      "type": "number"
+      "type": "number",
+      "label": "Capas de desenfoque",
+      "default": 8
     },
     "blurIntensity": {
-      "type": "number"
+      "type": "number",
+      "label": "Intensidad del desenfoque",
+      "default": 0.25
     }
   },
   "defaultProps": {},
@@ -43,6 +47,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

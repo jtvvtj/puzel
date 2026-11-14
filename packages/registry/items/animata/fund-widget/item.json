@@ -1,0 +1,53 @@
+{
+  "name": "fund-widget",
+  "title": "Fund Widget",
+  "description": "This component is a financial dashboard-like UI element for showing the current status of the funds.",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "feedback"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FundWidget",
+  "files": [
+    "fund-widget.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "backgroundClassName": {
+      "type": "text",
+      "label": "Background Class Name"
+    },
+    "containerClassName": {
+      "type": "text",
+      "label": "Container Class Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/fund-widget",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (i_v1shal_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

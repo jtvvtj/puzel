@@ -1,0 +1,48 @@
+{
+  "name": "flipping-cards",
+  "title": "Flipping cards",
+  "description": "A list of flip cards arranged, each card representing an item or concept. Hovering on a card flips it to reveal additional details.",
+  "library": "animata",
+  "categories": [
+    "list",
+    "card",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "list"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FlippingCards",
+  "files": [
+    "flipping-cards.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "animata/flip-card",
+    "animata/marquee"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/list/flipping-cards",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (morphhyy)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "circular-text",
+  "title": "Circular Text",
+  "description": "Displays text arranged in a rotating circular path with customizable speed.",
+  "library": "animata",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CircularText",
+  "files": [
+    "circular-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "CIRCULAR•TEXT•COMPONENT•"
+    },
+    "spinDuration": {
+      "type": "number",
+      "label": "Spin Duration",
+      "default": 30
+    },
+    "radius": {
+      "type": "number",
+      "label": "Radio",
+      "default": 5
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/circular-text",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (Sanj__P)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

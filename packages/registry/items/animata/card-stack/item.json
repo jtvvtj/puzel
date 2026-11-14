@@ -1,0 +1,53 @@
+{
+  "name": "card-stack",
+  "title": "Card Stack",
+  "description": "Click-through card stack. The deck loops; cards shuffle in one motion.",
+  "library": "animata",
+  "categories": [
+    "card",
+    "layout"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardStack",
+  "files": [
+    "card-stack.tsx",
+    "card-stack-mask-defs.tsx",
+    "card-stack-profile.tsx",
+    "use-prefers-reduced-motion.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "depth": {
+      "type": "number",
+      "label": "Profundidad",
+      "default": 3
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/card-stack",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (hari)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

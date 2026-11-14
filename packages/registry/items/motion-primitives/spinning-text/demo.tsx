@@ -7,7 +7,7 @@ export function SpinningTextBasic() {
       fontSize={1.2}
       className='font-medium leading-none'
     >
-      {`pre-order • pre-order • pre-order • `}
+      {`preventa • preventa • preventa • `}
     </SpinningText>
   );
 }

@@ -1,0 +1,45 @@
+{
+  "name": "music-stack-interaction",
+  "title": "Music Stack Interaction",
+  "description": "widget for Music stack and unstacking",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "media"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MusicStackInteraction",
+  "files": [
+    "music-stack-interaction.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/music-stack-interaction",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (Mahlawat2001)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

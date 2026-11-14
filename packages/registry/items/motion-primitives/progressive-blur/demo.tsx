@@ -16,7 +16,7 @@ export function ProgressiveBlurBasic() {
         <div className='flex flex-col items-start gap-0 px-5 py-4'>
           <p className='text-base font-medium text-white'>Benjamin Spiers</p>
           <span className='mb-2 text-base text-zinc-300'>Moonlight 2023</span>
-          <p className='text-base text-white'>Oil on linen. 40cm by 30cm</p>
+          <p className='text-base text-white'>Óleo sobre lino. 40 × 30 cm</p>
         </div>
       </div>
     </div>

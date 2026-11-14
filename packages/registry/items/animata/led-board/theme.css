@@ -1,0 +1,19 @@
+/* Tokens de styles/globals.css de Animata (MIT) que usa este item; animaciones con prefijo anm- */
+@theme {
+  --animate-anm-led: anm-led 100ms ease-in-out;
+  @keyframes anm-led {
+      0% {
+        fill: currentColor;
+        brightness: 1;
+      }
+      50% {
+        fill: #a855f7;
+        brightness: 500%;
+      }
+      100% {
+        fill: currentColor;
+        brightness: 1;
+      }
+    }
+}
+

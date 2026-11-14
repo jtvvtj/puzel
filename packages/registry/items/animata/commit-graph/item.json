@@ -1,0 +1,40 @@
+{
+  "name": "commit-graph",
+  "title": "Commit Graph",
+  "description": "A commit graph for your projects",
+  "library": "animata",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "animata",
+    "graphs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CommitGraph",
+  "files": [
+    "commit-graph.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/graphs/commit-graph",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (Aadarsh Baral)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

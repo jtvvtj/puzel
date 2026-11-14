@@ -28,10 +28,14 @@
       "label": "Contenido"
     },
     "rotationFactor": {
-      "type": "number"
+      "type": "number",
+      "label": "Factor de rotación",
+      "default": 15
     },
     "isRevese": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Invertir",
+      "default": false
     }
   },
   "defaultProps": {},
@@ -47,6 +51,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

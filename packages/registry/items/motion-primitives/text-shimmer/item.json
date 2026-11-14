@@ -28,10 +28,12 @@
       "label": "Contenido"
     },
     "duration": {
-      "type": "number"
+      "type": "number",
+      "label": "Duración (s)"
     },
     "spread": {
-      "type": "number"
+      "type": "number",
+      "label": "Dispersión"
     }
   },
   "defaultProps": {},
@@ -47,6 +49,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

@@ -1,0 +1,70 @@
+{
+  "name": "vpn-widget",
+  "title": "VPN Connection",
+  "description": "See server, speed, and connection status at a glance — with a slide-to-connect control.",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "carousel"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VpnConnection",
+  "files": [
+    "vpn-widget.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "serverName": {
+      "type": "text",
+      "label": "Server Name",
+      "default": "Tokyo"
+    },
+    "latency": {
+      "type": "text",
+      "label": "Latency",
+      "default": "48 ms"
+    },
+    "downloadMbps": {
+      "type": "text",
+      "label": "Download Mbps",
+      "default": "112.3"
+    },
+    "defaultConnected": {
+      "type": "boolean",
+      "label": "Default Connected",
+      "default": true
+    },
+    "connected": {
+      "type": "boolean",
+      "label": "Conectado",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/vpn-widget",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

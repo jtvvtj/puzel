@@ -1,0 +1,57 @@
+{
+  "name": "moving-gradient",
+  "title": "Moving Gradient",
+  "description": "Animated moving gradient background",
+  "library": "animata",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "animata",
+    "background"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MovingGradient",
+  "files": [
+    "moving-gradient.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "animated": {
+      "type": "boolean",
+      "label": "Animado",
+      "default": true
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "gradientClassName": {
+      "type": "text",
+      "label": "Gradient Class Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/background/moving-gradient",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

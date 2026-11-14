@@ -1,0 +1,43 @@
+{
+  "name": "transaction-list",
+  "title": "Transaction List",
+  "description": "A simple component to list all the recent transaction.",
+  "library": "animata",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "animata",
+    "list"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TransactionList",
+  "files": [
+    "transaction-list.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/list/transaction-list",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (m_jinprince)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

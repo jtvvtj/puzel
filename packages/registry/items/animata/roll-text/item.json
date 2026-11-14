@@ -1,0 +1,79 @@
+{
+  "name": "roll-text",
+  "title": "Roll text",
+  "description": "Stacked text layers that roll vertically on hover — top slides up, bottom rises in. Playback latches until the animation finishes.",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "carousel",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RollText",
+  "files": [
+    "roll-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Miembro del equipo"
+    },
+    "stagger": {
+      "type": "select",
+      "label": "Escalonado",
+      "options": [
+        "none",
+        "word",
+        "character"
+      ],
+      "default": "character"
+    },
+    "staggerMs": {
+      "type": "number",
+      "label": "Escalonado (ms)",
+      "default": 32
+    },
+    "durationMs": {
+      "type": "number",
+      "label": "Duración (ms)",
+      "default": 250
+    },
+    "groupHover": {
+      "type": "boolean",
+      "label": "Group Hover",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/roll-text",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (sudhashrestha)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

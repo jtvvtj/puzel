@@ -1,0 +1,48 @@
+{
+  "name": "calendar-event",
+  "title": "Calendar event",
+  "description": "Show today’s date plus the next events — built for a calendar home-screen widget.",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "input"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CalendarEvent",
+  "files": [
+    "calendar-event.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "maxVisible": {
+      "type": "number",
+      "label": "Máximo visible",
+      "default": 2
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/calendar-event",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (Sumin Gurung)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}
