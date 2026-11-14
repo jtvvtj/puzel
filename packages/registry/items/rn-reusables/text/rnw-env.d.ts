@@ -32,6 +32,7 @@ declare module 'react-native-web' {
   }
   export const Easing: Record<string, (...a: unknown[]) => unknown> & { inOut(e: unknown): unknown; ease: unknown }
   export const Platform: { OS: string; select<T>(o: Record<string, T>): T | undefined }
+  export const Linking: { openURL(url: string): Promise<void>; canOpenURL(url: string): Promise<boolean> }
   export function useColorScheme(): 'light' | 'dark' | null
   export function useWindowDimensions(): { width: number; height: number }
 }

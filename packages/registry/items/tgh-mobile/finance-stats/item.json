@@ -1,0 +1,78 @@
+{
+  "name": "finance-stats",
+  "title": "Análisis de gastos",
+  "description": "Gastos con gráfico de barras semanal/anual, presupuesto y categorías con Progress de gluestack.",
+  "library": "tgh-mobile",
+  "categories": [
+    "mobile-screen",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "finanzas",
+    "gastos",
+    "presupuesto",
+    "gráfico"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "FinanceStats",
+  "files": [
+    "finance-stats.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "tgh-mobile/kit",
+    "gluestack/progress"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Mis gastos"
+    },
+    "totalSpent": {
+      "type": "text",
+      "label": "Total gastado",
+      "default": "$557.200"
+    },
+    "budget": {
+      "type": "text",
+      "label": "Presupuesto",
+      "default": "$700.000"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#0ea5e9"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/tgh-mobile/finance-stats",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tgh"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

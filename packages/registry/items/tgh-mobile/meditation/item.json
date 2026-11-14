@@ -1,0 +1,79 @@
+{
+  "name": "meditation",
+  "title": "Meditación",
+  "description": "Respiración guiada con círculo que se expande y contrae, fases y temporizador.",
+  "library": "tgh-mobile",
+  "categories": [
+    "mobile-screen",
+    "effect"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "meditación",
+    "respiración",
+    "bienestar",
+    "calma"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Meditation",
+  "files": [
+    "meditation.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "tgh-mobile/kit"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Respiración 4·4·6"
+    },
+    "subtitle": {
+      "type": "text",
+      "label": "Subtítulo",
+      "default": "Para bajar la ansiedad antes de dormir"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#a78bfa"
+    },
+    "bg": {
+      "type": "color",
+      "label": "Fondo",
+      "default": "#1e1b4b"
+    },
+    "minutes": {
+      "type": "number",
+      "label": "Minutos",
+      "default": 5,
+      "min": 1,
+      "max": 60,
+      "step": 1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/tgh-mobile/meditation",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tgh"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

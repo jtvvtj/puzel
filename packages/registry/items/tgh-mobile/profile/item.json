@@ -1,0 +1,89 @@
+{
+  "name": "profile",
+  "title": "Perfil de usuario",
+  "description": "Perfil con portada, avatar de gluestack, estadísticas, seguir/mensaje y grilla de fotos.",
+  "library": "tgh-mobile",
+  "categories": [
+    "mobile-screen",
+    "avatar",
+    "card"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "perfil",
+    "usuario",
+    "social"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Profile",
+  "files": [
+    "profile.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "tgh-mobile/kit",
+    "gluestack/avatar"
+  ],
+  "props": {
+    "name": {
+      "type": "text",
+      "label": "Nombre",
+      "default": "Antonia Herrera"
+    },
+    "handle": {
+      "type": "text",
+      "label": "Usuario",
+      "default": "@anto.herrera"
+    },
+    "bio": {
+      "type": "textarea",
+      "label": "Biografía",
+      "default": "Diseñadora UX en Santiago 🇨🇱 · Fotografía análoga, café de especialidad y bici los domingos."
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#2563eb"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    },
+    "followers": {
+      "type": "number",
+      "label": "Seguidores",
+      "default": 12480,
+      "min": 0
+    },
+    "following": {
+      "type": "number",
+      "label": "Siguiendo",
+      "default": 318,
+      "min": 0
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/tgh-mobile/profile",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tgh"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}
