@@ -1,0 +1,41 @@
+{
+  "name": "loader-cornerstone-04-terrible-termite-49",
+  "title": "Loader Terrible Termite",
+  "description": "Loader de Uiverse.io creado por Cornerstone-04. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderCornerstone04TerribleTermite49",
+  "files": [
+    "loader-cornerstone-04-terrible-termite-49.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Cornerstone-04/terrible-termite-49",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Cornerstone-04",
+    "attribution": "From Uiverse.io by Cornerstone-04"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

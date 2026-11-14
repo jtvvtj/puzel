@@ -1,0 +1,49 @@
+{
+  "name": "input-amine-maker-ordinary-wombat-53",
+  "title": "Campo Ordinary Wombat",
+  "description": "Campo de Uiverse.io creado por Amine-maker. Etiquetas: active, input, account.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "active",
+    "input",
+    "account"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputAmineMakerOrdinaryWombat53",
+  "files": [
+    "input-amine-maker-ordinary-wombat-53.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Amine-maker/ordinary-wombat-53",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Amine-maker",
+    "attribution": "From Uiverse.io by Amine-maker"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

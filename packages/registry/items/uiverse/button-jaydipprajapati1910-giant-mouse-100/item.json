@@ -1,0 +1,50 @@
+{
+  "name": "button-jaydipprajapati1910-giant-mouse-100",
+  "title": "Botón Giant Mouse",
+  "description": "Botón de Uiverse.io creado por JaydipPrajapati1910. Etiquetas: red, button, hover, play.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "red",
+    "button",
+    "hover",
+    "play"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonJaydipprajapati1910GiantMouse100",
+  "files": [
+    "button-jaydipprajapati1910-giant-mouse-100.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Play Now"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JaydipPrajapati1910/giant-mouse-100",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JaydipPrajapati1910",
+    "attribution": "From Uiverse.io by JaydipPrajapati1910"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

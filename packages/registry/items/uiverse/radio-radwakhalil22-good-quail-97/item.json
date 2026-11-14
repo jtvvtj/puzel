@@ -1,0 +1,41 @@
+{
+  "name": "radio-radwakhalil22-good-quail-97",
+  "title": "Radio Good Quail",
+  "description": "Radio de Uiverse.io creado por radwakhalil22.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioRadwakhalil22GoodQuail97",
+  "files": [
+    "radio-radwakhalil22-good-quail-97.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/radwakhalil22/good-quail-97",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "radwakhalil22",
+    "attribution": "From Uiverse.io by radwakhalil22"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

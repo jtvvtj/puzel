@@ -1,0 +1,50 @@
+{
+  "name": "loader-seyed-mohsen-mousavi-tough-termite-47",
+  "title": "Loader Tough Termite",
+  "description": "Loader de Uiverse.io creado por seyed-mohsen-mousavi. Etiquetas: loading, loader, btn, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "loader",
+    "btn",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSeyedMohsenMousaviToughTermite47",
+  "files": [
+    "loader-seyed-mohsen-mousavi-tough-termite-47.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Loading ..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/seyed-mohsen-mousavi/tough-termite-47",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "seyed-mohsen-mousavi",
+    "attribution": "From Uiverse.io by seyed-mohsen-mousavi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

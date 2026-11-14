@@ -1,0 +1,88 @@
+.tgh-uiverse-button-anushkaps-nasty-mouse-56 .button {
+  cursor: pointer;
+  height: 6em;
+  width: 18em;
+  border-radius: 1em;
+  border-top: 0.2em solid #b0b1b0;
+  border-bottom: 0.2em solid #50504f;
+  border-left: 0.2em solid #848584;
+  border-right: 0.2em solid #848584;
+  box-shadow: 0.3em 0.3em 0.5em #a9aaa9;
+  background: linear-gradient(to bottom, #fbfcfb, #ecedec);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.tgh-uiverse-button-anushkaps-nasty-mouse-56 .button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  padding: 0.2em;
+  background: linear-gradient(135deg, #b0b1b0, #848584, #50504f);
+  z-index: -1;
+}
+
+.tgh-uiverse-button-anushkaps-nasty-mouse-56 .in {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 4.8em;
+  width: 16.9em;
+  border-radius: 2em;
+  background: linear-gradient(to bottom, #eceeec, #ffffff);
+  transition: background 2s, transform 2s ease;
+}
+
+.tgh-uiverse-button-anushkaps-nasty-mouse-56 .text {
+  font-size: 21px;
+  font-weight: bold;
+  width: 9em;
+  color: #252625;
+  transition: transform 0.6s ease-in-out;
+}
+
+.tgh-uiverse-button-anushkaps-nasty-mouse-56 .image {
+  padding-left: 1.2em;
+  transition: transform 0.3s ease-in-out;
+}
+
+.tgh-uiverse-button-anushkaps-nasty-mouse-56 .image svg {
+  transition: transform 0.6s ease-in-out; /* Smooth rotation */
+}
+
+.tgh-uiverse-button-anushkaps-nasty-mouse-56 .button:hover .in {
+  background: linear-gradient(to bottom, #ffffff, #eceeec);
+  transform: scale(1.05);
+}
+
+.tgh-uiverse-button-anushkaps-nasty-mouse-56 .button:hover .image {
+  animation: fly-1-tgh-uiverse-button-anushkaps-nasty-mouse-56 0.6s ease-in-out infinite alternate;
+}
+
+.tgh-uiverse-button-anushkaps-nasty-mouse-56 .button:hover svg {
+  transform: translateX(6.5em) rotate(2deg);
+}
+
+.tgh-uiverse-button-anushkaps-nasty-mouse-56 .button:hover .text {
+  transform: translateX(9em);
+}
+
+.tgh-uiverse-button-anushkaps-nasty-mouse-56 .button:active {
+  transform: scale(0.95);
+}
+
+@keyframes fly-1-tgh-uiverse-button-anushkaps-nasty-mouse-56 {
+  from {
+    transform: translateY(0.1em);
+  }
+  to {
+    transform: translateY(-0.1em);
+  }
+}

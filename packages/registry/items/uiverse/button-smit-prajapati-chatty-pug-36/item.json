@@ -1,0 +1,44 @@
+{
+  "name": "button-smit-prajapati-chatty-pug-36",
+  "title": "Botón Chatty Pug",
+  "description": "Botón de Uiverse.io creado por Smit-Prajapati. Etiquetas: gradient, button, hover effect, glass button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "button",
+    "hover effect",
+    "glass button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonSmitPrajapatiChattyPug36",
+  "files": [
+    "button-smit-prajapati-chatty-pug-36.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Smit-Prajapati/chatty-pug-36",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Smit-Prajapati",
+    "attribution": "From Uiverse.io by Smit-Prajapati"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

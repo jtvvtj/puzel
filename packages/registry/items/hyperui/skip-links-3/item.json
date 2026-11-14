@@ -1,0 +1,48 @@
+{
+  "name": "skip-links-3",
+  "title": "Enlace de salto: Skip links with title and light background",
+  "description": "Enlace de salto de HyperUI (Skip Links). Skip links with title and light background",
+  "library": "hyperui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "skip-links"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SkipLinks3",
+  "files": [
+    "skip-links-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Navigation"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/skip-links",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

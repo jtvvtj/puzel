@@ -1,0 +1,283 @@
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .outer {
+  position: relative;
+  border-radius: 0.75rem;
+  border: 2px solid #242325;
+  width: 17rem;
+  --angle: 155deg;
+  animation: uwu 5s infinite linear paused;
+  height: 3rem;
+  transition: height 1s ease;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .a {
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    var(--angle),
+    #d8b1d9,
+    #ff00ff 20%,
+    #ff00ff00 30%,
+    #5b49d600 70%,
+    #3863ff 80%,
+    #c2baf8
+  );
+  border-radius: calc(0.75rem + 2px);
+  filter: blur(2px);
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .b {
+  position: absolute;
+  inset: 0px;
+  background: linear-gradient(
+    var(--angle),
+    #ff00ff,
+    #ff00ff00,
+    #5b49d600,
+    #3863ff
+  );
+  border-radius: calc(0.75rem + 0px);
+  filter: blur(10px);
+  opacity: 0.3;
+  transition: opacity 0.5s;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .outer:has(input:focus) :is(.b, .c) {
+  opacity: 0.75;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .label {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: #000;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  box-sizing: content-box;
+  padding: 0.35rem;
+  border-radius: 0.75rem;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .c {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  inset: -20px;
+  background: linear-gradient(
+    var(--angle),
+    #ff00ff,
+    #ff00ff00,
+    #5b49d600,
+    #3863ff
+  );
+  filter: blur(30px);
+  opacity: 0.5;
+  transition: opacity 0.5s;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .text-field {
+  background-color: transparent;
+  flex-grow: 1;
+  border: none;
+  outline: 0 !important;
+  color: #fff;
+  height: 2rem;
+  margin: 0 0.5rem;
+  min-width: 0;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .text-field::placeholder {
+  color: #999999;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .search {
+  fill: url(#myGradient);
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .searched-thing {
+  display: flex;
+  align-items: center;
+  z-index: 1;
+  margin-left: 0.25rem;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .searched-thing svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .filter {
+  z-index: 1;
+  background: linear-gradient(#100f1e, #413d54, #100f1e);
+  position: relative;
+  border: none;
+  border-radius: 0.5rem;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .filter-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5rem;
+  background: linear-gradient(#413d54, #100f1e, #413d54);
+  transition: all 0.5s;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .filter:active .filter-outer {
+  opacity: 0;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .filter-inner {
+  position: absolute;
+  inset: 2px;
+  background: linear-gradient(#1c1a3b, #0a071e, #1f1c4d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(0.5rem - 2px);
+  transition: all 0.5s;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .filter-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: url(#myOtherGradient);
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 #searched:checked ~ .outer {
+  height: 20rem;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 :is(.search-path, .filter) {
+  transition: opacity 1s;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 #searched:checked ~ .outer :is(.search-path, .filter) {
+  transition: opacity 0.5s;
+  opacity: 0;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .chevron-path {
+  opacity: 0;
+  transition: opacity 0.5s;
+  fill: #fdf;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 #searched:checked ~ .outer .chevron-path {
+  opacity: 1;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .text-field {
+  transition: font-size 1s;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 #searched:checked ~ .outer .text-field {
+  transition: font-size 0.5s;
+  font-size: large;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .results {
+  position: absolute;
+  opacity: 0;
+  top: 3rem;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 1rem;
+  transition: opacity 0.5s;
+  overflow: hidden;
+  background: #0004;
+  z-index: 1;
+  border-radius: 1rem;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 #searched:checked ~ .outer .results {
+  transition: opacity 1s;
+  opacity: 1;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .link {
+  color: #6882e3;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .description {
+  color: #fffa;
+  font-size: small;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .dotdotdot, .tgh-uiverse-input-selfmadesystem-ancient-goat-9 .dotdotdot::before, .tgh-uiverse-input-selfmadesystem-ancient-goat-9 .dotdotdot::after {
+  content: "";
+  width: 0.25rem;
+  height: 0.25rem;
+  background-color: #fffa;
+  border-radius: 100%;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .dotdotdot {
+  margin: 1.25rem auto 0 auto;
+  left: 50%;
+  bottom: 1.4rem;
+  transform: translate(-50%, -50%);
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .dotdotdot::before {
+  position: absolute;
+  transform: translateY(-200%);
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .dotdotdot::after {
+  position: absolute;
+  transform: translateY(200%);
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .tooltip {
+  pointer-events: none;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  top: -6rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+  opacity: 0;
+  transition: top 0.3s ease-in, opacity 0.3s linear;
+  background: linear-gradient(
+    var(--angle),
+    #ff00ff44,
+    #ff00ff00,
+    #5b49d600,
+    #3863ff44
+  );
+  background-color: #000;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  width: 8rem;
+  height: 2rem;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .tooltip .label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .tooltip .label span {
+  transform: rotate(180deg);
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 .tooltip :is(.b, .c) {
+  opacity: 0.5 !important;
+}
+
+.tgh-uiverse-input-selfmadesystem-ancient-goat-9 #searched:not(:checked) ~ .outer:hover .tooltip {
+  transition: top 0.75s ease, opacity 0.5s linear;
+  top: -3.5rem;
+  opacity: 1;
+}

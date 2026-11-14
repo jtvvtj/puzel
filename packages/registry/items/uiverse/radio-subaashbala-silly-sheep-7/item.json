@@ -1,0 +1,52 @@
+{
+  "name": "radio-subaashbala-silly-sheep-7",
+  "title": "Radio Silly Sheep",
+  "description": "Radio de Uiverse.io creado por Subaashbala. Etiquetas: skeuomorphism, realistic, radio, rotate, click effect.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "skeuomorphism",
+    "realistic",
+    "radio",
+    "rotate",
+    "click effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioSubaashbalaSillySheep7",
+  "files": [
+    "radio-subaashbala-silly-sheep-7.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "1"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Subaashbala/silly-sheep-7",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Subaashbala",
+    "attribution": "From Uiverse.io by Subaashbala"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

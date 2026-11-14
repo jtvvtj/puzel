@@ -1,0 +1,52 @@
+{
+  "name": "card-muhammadhasann-heavy-skunk-16",
+  "title": "Tarjeta Heavy Skunk",
+  "description": "Tarjeta de Uiverse.io creado por MuhammadHasann. Etiquetas: subscription, purple, minimalist, card, rounded, smooth.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "subscription",
+    "purple",
+    "minimalist",
+    "card",
+    "rounded",
+    "smooth"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardMuhammadhasannHeavySkunk16",
+  "files": [
+    "card-muhammadhasann-heavy-skunk-16.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Get pro now"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MuhammadHasann/heavy-skunk-16",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MuhammadHasann",
+    "attribution": "From Uiverse.io by MuhammadHasann"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

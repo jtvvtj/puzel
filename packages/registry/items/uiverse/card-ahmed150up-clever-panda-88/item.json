@@ -1,0 +1,47 @@
+{
+  "name": "card-ahmed150up-clever-panda-88",
+  "title": "Tarjeta Clever Panda",
+  "description": "Tarjeta de Uiverse.io creado por ahmed150up. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAhmed150upCleverPanda88",
+  "files": [
+    "card-ahmed150up-clever-panda-88.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ahmed150up/clever-panda-88",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ahmed150up",
+    "attribution": "From Uiverse.io by ahmed150up"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

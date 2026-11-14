@@ -1,0 +1,44 @@
+{
+  "name": "radio-jkhuger-silly-insect-34",
+  "title": "Radio Silly Insect",
+  "description": "Radio de Uiverse.io creado por JkHuger. Etiquetas: select, option, emotion.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "select",
+    "option",
+    "emotion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioJkhugerSillyInsect34",
+  "files": [
+    "radio-jkhuger-silly-insect-34.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JkHuger/silly-insect-34",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JkHuger",
+    "attribution": "From Uiverse.io by JkHuger"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

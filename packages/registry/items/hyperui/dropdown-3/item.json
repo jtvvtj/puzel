@@ -1,0 +1,48 @@
+{
+  "name": "dropdown-3",
+  "title": "Desplegable: Grouped",
+  "description": "Desplegable de HyperUI (Dropdowns). Grouped",
+  "library": "hyperui",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "dropdown"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dropdown3",
+  "files": [
+    "dropdown-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Product"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/dropdown",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

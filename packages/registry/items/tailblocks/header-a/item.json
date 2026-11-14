@@ -1,0 +1,48 @@
+{
+  "name": "header-a",
+  "title": "Header A",
+  "description": "Bloque «Header» A de Tailblocks, versión clara, portado a Tailwind v4.",
+  "library": "tailblocks",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "tailblocks",
+    "tailwind",
+    "header",
+    "claro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HeaderA",
+  "files": [
+    "header-a.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 600,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailblocks.cc",
+    "repo": "https://github.com/mertJF/tailblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mert Cukuren"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

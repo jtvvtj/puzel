@@ -1,0 +1,48 @@
+{
+  "name": "switch-darlley-jolly-yak-41",
+  "title": "Interruptor Jolly Yak",
+  "description": "Interruptor de Uiverse.io creado por Darlley. Etiquetas: switch, checkbox, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "checkbox",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchDarlleyJollyYak41",
+  "files": [
+    "switch-darlley-jolly-yak-41.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Figma"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Darlley/jolly-yak-41",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Darlley",
+    "attribution": "From Uiverse.io by Darlley"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

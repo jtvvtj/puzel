@@ -1,0 +1,48 @@
+{
+  "name": "review-1",
+  "title": "Reseña 1",
+  "description": "Reseña de Mamba UI (componente review1), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "testimonial",
+    "card"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "review"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Review1",
+  "files": [
+    "review-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Vivamus sit amet turpis leo. Praesent varius eleifend elit, eu dictum lectus consequat vitae. Etiam ut dolor id justo fringilla finibus."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/review",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

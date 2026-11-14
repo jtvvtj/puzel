@@ -1,0 +1,49 @@
+{
+  "name": "card-xantha01-odd-eagle-16",
+  "title": "Tarjeta Odd Eagle",
+  "description": "Tarjeta de Uiverse.io creado por xantha01. Etiquetas: card, animated, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "animated",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardXantha01OddEagle16",
+  "files": [
+    "card-xantha01-odd-eagle-16.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Picture 1"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/xantha01/odd-eagle-16",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "xantha01",
+    "attribution": "From Uiverse.io by xantha01"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "button-watchakorn-18k-chilly-cow-66",
+  "title": "Botón Chilly Cow",
+  "description": "Botón de Uiverse.io creado por watchakorn-18k. Etiquetas: gradient, button, transition.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "button",
+    "transition"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonWatchakorn18kChillyCow66",
+  "files": [
+    "button-watchakorn-18k-chilly-cow-66.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/watchakorn-18k/chilly-cow-66",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "watchakorn-18k",
+    "attribution": "From Uiverse.io by watchakorn-18k"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

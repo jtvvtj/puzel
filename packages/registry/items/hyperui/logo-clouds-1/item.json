@@ -1,0 +1,42 @@
+{
+  "name": "logo-clouds-1",
+  "title": "Nube de logos: Base",
+  "description": "Nube de logos de HyperUI (Logo Clouds). Base",
+  "library": "hyperui",
+  "categories": [
+    "feature"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "logo-clouds"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LogoClouds1",
+  "files": [
+    "logo-clouds-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/logo-clouds",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

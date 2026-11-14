@@ -1,0 +1,54 @@
+{
+  "name": "card-rodrypaladin-funny-grasshopper-66",
+  "title": "Tarjeta Funny Grasshopper",
+  "description": "Tarjeta de Uiverse.io creado por Rodrypaladin. Etiquetas: animation, blue, button, card, modern, gradients, click effect, click animation.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "blue",
+    "button",
+    "card",
+    "modern",
+    "gradients",
+    "click effect",
+    "click animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardRodrypaladinFunnyGrasshopper66",
+  "files": [
+    "card-rodrypaladin-funny-grasshopper-66.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Show"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Rodrypaladin/funny-grasshopper-66",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Rodrypaladin",
+    "attribution": "From Uiverse.io by Rodrypaladin"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

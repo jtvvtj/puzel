@@ -1,0 +1,43 @@
+{
+  "name": "pattern-aadium-soft-panda-93",
+  "title": "Patrón Soft Panda",
+  "description": "Patrón de Uiverse.io creado por aadium. Etiquetas: dual-tone, pattern, mosaic.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "dual-tone",
+    "pattern",
+    "mosaic"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternAadiumSoftPanda93",
+  "files": [
+    "pattern-aadium-soft-panda-93.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/aadium/soft-panda-93",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "aadium",
+    "attribution": "From Uiverse.io by aadium"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

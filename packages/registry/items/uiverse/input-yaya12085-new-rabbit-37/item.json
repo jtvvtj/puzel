@@ -1,0 +1,48 @@
+{
+  "name": "input-yaya12085-new-rabbit-37",
+  "title": "Campo New Rabbit",
+  "description": "Campo de Uiverse.io creado por Yaya12085. Etiquetas: animation, gradient, button, input, focus, challenge, input effect, input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "gradient",
+    "button",
+    "input",
+    "focus",
+    "challenge",
+    "input effect",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputYaya12085NewRabbit37",
+  "files": [
+    "input-yaya12085-new-rabbit-37.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Yaya12085/new-rabbit-37",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Yaya12085",
+    "attribution": "From Uiverse.io by Yaya12085"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

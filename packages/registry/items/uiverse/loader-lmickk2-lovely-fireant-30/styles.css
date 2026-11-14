@@ -1,0 +1,34 @@
+.tgh-uiverse-loader-lmickk2-lovely-fireant-30 .loader {
+  display: flex;
+  transition: all 0.4s;
+}
+
+.tgh-uiverse-loader-lmickk2-lovely-fireant-30 .loader div {
+  margin-left: 0.8rem;
+  background-color: rgb(34, 34, 34);
+  box-shadow: inset 2px 2px 10px black;
+  border-radius: 100%;
+  height: 1rem;
+  width: 1rem;
+}
+
+.tgh-uiverse-loader-lmickk2-lovely-fireant-30 .box-load1 {
+  animation: brighten-tgh-uiverse-loader-lmickk2-lovely-fireant-30 1.2s infinite;
+}
+
+.tgh-uiverse-loader-lmickk2-lovely-fireant-30 .box-load2 {
+  animation: brighten-tgh-uiverse-loader-lmickk2-lovely-fireant-30 1.2s infinite;
+  animation-delay: .2s;
+}
+
+.tgh-uiverse-loader-lmickk2-lovely-fireant-30 .box-load3 {
+  animation: brighten-tgh-uiverse-loader-lmickk2-lovely-fireant-30 1.2s infinite;
+  animation-delay: .4s;
+}
+
+@keyframes brighten-tgh-uiverse-loader-lmickk2-lovely-fireant-30 {
+  100% {
+    background-color: rgb(165, 165, 165);
+    box-shadow: none;
+  }
+}

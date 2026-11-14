@@ -1,0 +1,47 @@
+{
+  "name": "switch-muhammadhasann-popular-seahorse-73",
+  "title": "Interruptor Popular Seahorse",
+  "description": "Interruptor de Uiverse.io creado por MuhammadHasann. Etiquetas: neumorphism, switch, checkbox, smooth, on, off, toggle.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "switch",
+    "checkbox",
+    "smooth",
+    "on",
+    "off",
+    "toggle"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchMuhammadhasannPopularSeahorse73",
+  "files": [
+    "switch-muhammadhasann-popular-seahorse-73.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MuhammadHasann/popular-seahorse-73",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MuhammadHasann",
+    "attribution": "From Uiverse.io by MuhammadHasann"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

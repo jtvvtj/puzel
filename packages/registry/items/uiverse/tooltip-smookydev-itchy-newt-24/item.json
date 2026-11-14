@@ -1,0 +1,50 @@
+{
+  "name": "tooltip-smookydev-itchy-newt-24",
+  "title": "Tooltip Itchy Newt",
+  "description": "Tooltip de Uiverse.io creado por SmookyDev. Etiquetas: tooltip, animation, transition, advanced, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "animation",
+    "transition",
+    "advanced",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TooltipSmookydevItchyNewt24",
+  "files": [
+    "tooltip-smookydev-itchy-newt-24.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hope You Like It 😉"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SmookyDev/itchy-newt-24",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SmookyDev",
+    "attribution": "From Uiverse.io by SmookyDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

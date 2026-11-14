@@ -1,0 +1,43 @@
+{
+  "name": "switch-sabin-koju-spicy-robin-42",
+  "title": "Interruptor Spicy Robin",
+  "description": "Interruptor de Uiverse.io creado por sabin-koju. Etiquetas: switch, toggle, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "toggle",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchSabinKojuSpicyRobin42",
+  "files": [
+    "switch-sabin-koju-spicy-robin-42.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sabin-koju/spicy-robin-42",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sabin-koju",
+    "attribution": "From Uiverse.io by sabin-koju"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

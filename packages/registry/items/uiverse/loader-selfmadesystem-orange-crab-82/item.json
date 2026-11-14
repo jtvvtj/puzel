@@ -1,0 +1,46 @@
+{
+  "name": "loader-selfmadesystem-orange-crab-82",
+  "title": "Loader Orange Crab",
+  "description": "Loader de Uiverse.io creado por SelfMadeSystem. Etiquetas: animation, loader, animated, svg, steam, valve.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loader",
+    "animated",
+    "svg",
+    "steam",
+    "valve"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSelfmadesystemOrangeCrab82",
+  "files": [
+    "loader-selfmadesystem-orange-crab-82.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SelfMadeSystem/orange-crab-82",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SelfMadeSystem",
+    "attribution": "From Uiverse.io by SelfMadeSystem"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

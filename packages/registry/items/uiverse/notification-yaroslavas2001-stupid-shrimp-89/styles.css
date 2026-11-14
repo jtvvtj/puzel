@@ -1,0 +1,241 @@
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .notification {
+  height: 12em;
+  width: 19em;
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow {
+  height: 12em;
+  width: 19em;
+  position: relative;
+  background: linear-gradient(45deg, #6720D9, #0062FF, #0085FF, #009CFF, #00AED3, #00BD9B);
+  background-size: 400% 400%;
+  animation: gradient-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s ease infinite;
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment {
+  position: absolute;
+  filter: blur(5px);
+  fill: rgba(252, 252, 252, 0.7);
+  transition: all 2s ease-in-out;
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment {
+  height: 0em;
+  width: 0em;
+  filter: blur(10px);
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment1 {
+  width: 9.5em;
+  height: 7.5em;
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment1 {
+  transform: translate(-15px, -15px);
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment2 {
+  width: 8em;
+  height: 6.5em;
+  bottom: 0px;
+  left: 0px;
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment2 {
+  transform: translate(-15px, 15px);
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment3 {
+  width: 7em;
+  height: 7em;
+  top: 0px;
+  right: 25%;
+  left: 40%;
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment3 {
+  transform: translate(0px, -15px);
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment4 {
+  width: 8em;
+  height: 7em;
+  top: 0px;
+  right: 0px
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment4 {
+  transform: translate(15px, -15px);
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment5 {
+  width: 12em;
+  height: 6em;
+  bottom: 0px;
+  right: 0px;
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment5 {
+  transform: translate(15px, 15px);
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .level {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .btn_block {
+  display: flex;
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .level_text {
+  font-weight: bold;
+  font-size: 22px;
+  color: #fff;
+  margin: 0px 0px 5px 0px;
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .level_sub_text {
+  font-size: 13px;
+  color: #fff;
+  margin: 0px 0px 10px 0px;
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .btn {
+  background: transparent;
+  border: 1px solid #fff;
+  border-radius: 14px;
+  cursor: pointer;
+  margin: 0px 2px;
+  color: #fff;
+  font-size: 12px;
+  transition: all 1s ease-in-out;
+  padding: 2px 6px;
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+@keyframes gradient-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star {
+  position: absolute;
+  height: 28px;
+  width: 28px;
+  fill: yellow;
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star1 {
+  animation: Orbita1-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
+}
+
+@keyframes Orbita1-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
+  from {
+    transform: rotate(0deg) translateX(80px) rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg) translateX(80px) rotate(-360deg);
+  }
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star2 {
+  animation: Orbita2-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
+}
+
+@keyframes Orbita2-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
+  from {
+    transform: rotate(50deg) translateX(80px) rotate(50deg);
+  }
+
+  to {
+    transform: rotate(410deg) translateX(80px) rotate(-410deg);
+  }
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star3 {
+  animation: Orbita3-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
+}
+
+@keyframes Orbita3-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
+  from {
+    transform: rotate(100deg) translateX(80px) rotate(100deg);
+  }
+
+  to {
+    transform: rotate(460deg) translateX(80px) rotate(-460deg);
+  }
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star4 {
+  animation: Orbita4-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
+}
+
+@keyframes Orbita4-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
+  from {
+    transform: rotate(150deg) translateX(80px) rotate(150deg);
+  }
+
+  to {
+    transform: rotate(510deg) translateX(80px) rotate(-510deg);
+  }
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star5 {
+  animation: Orbita5-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
+}
+
+@keyframes Orbita5-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
+  from {
+    transform: rotate(200deg) translateX(80px) rotate(200deg);
+  }
+
+  to {
+    transform: rotate(560deg) translateX(80px) rotate(-560deg);
+  }
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star6 {
+  animation: Orbita6-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
+}
+
+@keyframes Orbita6-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
+  from {
+    transform: rotate(250deg) translateX(80px) rotate(250deg);
+  }
+
+  to {
+    transform: rotate(610deg) translateX(80px) rotate(-610deg);
+  }
+}
+
+.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star7 {
+  animation: Orbita7-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
+}
+
+@keyframes Orbita7-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
+  from {
+    transform: rotate(310deg) translateX(80px) rotate(310deg);
+  }
+
+  to {
+    transform: rotate(670deg) translateX(80px) rotate(-670deg);
+  }
+}

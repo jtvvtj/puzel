@@ -1,0 +1,50 @@
+{
+  "name": "card-admin12121-purple-parrot-82",
+  "title": "Tarjeta Purple Parrot",
+  "description": "Tarjeta de Uiverse.io creado por Admin12121. Etiquetas: cardgift, card template, card animation, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "cardgift",
+    "card template",
+    "card animation",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAdmin12121PurpleParrot82",
+  "files": [
+    "card-admin12121-purple-parrot-82.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Education"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Admin12121/purple-parrot-82",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Admin12121",
+    "attribution": "From Uiverse.io by Admin12121"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "card-cybercom682-ordinary-duck-36",
+  "title": "Tarjeta Ordinary Duck",
+  "description": "Tarjeta de Uiverse.io creado por Cybercom682. Etiquetas: alert, progress, card, dark, info.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "alert",
+    "progress",
+    "card",
+    "dark",
+    "info"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardCybercom682OrdinaryDuck36",
+  "files": [
+    "card-cybercom682-ordinary-duck-36.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Details"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Cybercom682/ordinary-duck-36",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Cybercom682",
+    "attribution": "From Uiverse.io by Cybercom682"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

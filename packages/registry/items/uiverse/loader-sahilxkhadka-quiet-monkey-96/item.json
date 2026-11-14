@@ -1,0 +1,44 @@
+{
+  "name": "loader-sahilxkhadka-quiet-monkey-96",
+  "title": "Loader Quiet Monkey",
+  "description": "Loader de Uiverse.io creado por sahilxkhadka. Etiquetas: loading, form, loader, animated, skeleton loading.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "form",
+    "loader",
+    "animated",
+    "skeleton loading"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderSahilxkhadkaQuietMonkey96",
+  "files": [
+    "loader-sahilxkhadka-quiet-monkey-96.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sahilxkhadka/quiet-monkey-96",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sahilxkhadka",
+    "attribution": "From Uiverse.io by sahilxkhadka"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,67 @@
+.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .cube-container {
+  width: 200px;
+  height: 200px;
+  perspective: 800px;
+  margin: 50px auto;
+}
+
+.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: rotate-tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 8s infinite linear;
+}
+
+.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .face {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  color: rgb(214, 21, 21);
+  font-size: 18px;
+  text-align: center;
+  line-height: 200px;
+  background: transparent;
+  opacity: 0.9;
+  border: 2px solid;
+  border-image: linear-gradient(to right, #ff6b6b, #355c7d, #557d35, #cfcf16, #a51f1f) 1;
+  box-shadow: 0 0 100px rgba(245, 8, 8, 0.8);
+}
+
+.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .front {
+  transform: translateZ(100px);
+}
+
+.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .back {
+  transform: rotateY(180deg) translateZ(100px);
+}
+
+.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .right {
+  transform: rotateY(90deg) translateZ(100px);
+}
+
+.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .left {
+  transform: rotateY(-90deg) translateZ(100px);
+}
+
+.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .top {
+  transform: rotateX(90deg) translateZ(100px);
+}
+
+.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .bottom {
+  transform: rotateX(-90deg) translateZ(100px);
+}
+
+.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .cube-container:hover .cube {
+  animation-play-state: paused;
+}
+
+@keyframes rotate-tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 {
+  0% {
+    transform: rotateX(0) rotateY(0) rotateZ(0);
+  }
+
+  100% {
+    transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+  }
+}

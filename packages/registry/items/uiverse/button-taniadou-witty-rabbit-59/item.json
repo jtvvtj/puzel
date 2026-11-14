@@ -1,0 +1,50 @@
+{
+  "name": "button-taniadou-witty-rabbit-59",
+  "title": "Botón Witty Rabbit",
+  "description": "Botón de Uiverse.io creado por TaniaDou. Etiquetas: gradient, button, modern, neon.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "button",
+    "modern",
+    "neon"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonTaniadouWittyRabbit59",
+  "files": [
+    "button-taniadou-witty-rabbit-59.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/TaniaDou/witty-rabbit-59",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TaniaDou",
+    "attribution": "From Uiverse.io by TaniaDou"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

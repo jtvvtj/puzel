@@ -1,0 +1,49 @@
+{
+  "name": "button-reshades-purple-otter-7",
+  "title": "Botón Purple Otter",
+  "description": "Botón de Uiverse.io creado por reshades. Etiquetas: button, animated, glass button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "animated",
+    "glass button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonReshadesPurpleOtter7",
+  "files": [
+    "button-reshades-purple-otter-7.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/reshades/purple-otter-7",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "reshades",
+    "attribution": "From Uiverse.io by reshades"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

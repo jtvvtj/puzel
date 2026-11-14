@@ -1,0 +1,60 @@
+{
+  "name": "content-g-dark",
+  "title": "Contenido G (oscuro)",
+  "description": "Bloque «Contenido» G de Tailblocks, versión oscura, portado a Tailwind v4.",
+  "library": "tailblocks",
+  "categories": [
+    "feature",
+    "layout"
+  ],
+  "tags": [
+    "tailblocks",
+    "tailwind",
+    "content",
+    "oscuro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContentGDark",
+  "files": [
+    "content-g-dark.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Buy YouTube Videos"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Williamsburg occupy sustainable snackwave gochujang. Pinterest cornhole brunch, slow-carb neutra irony."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 600,
+    "layout": "fill",
+    "theme": "dark",
+    "background": "#111827"
+  },
+  "source": {
+    "url": "https://tailblocks.cc",
+    "repo": "https://github.com/mertJF/tailblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mert Cukuren"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "pattern-kennyotsu-short-warthog-33",
+  "title": "Patrón Short Warthog",
+  "description": "Patrón de Uiverse.io creado por kennyotsu. Etiquetas: pattern, figma, dot.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "pattern",
+    "figma",
+    "dot"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternKennyotsuShortWarthog33",
+  "files": [
+    "pattern-kennyotsu-short-warthog-33.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/kennyotsu/short-warthog-33",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "kennyotsu",
+    "attribution": "From Uiverse.io by kennyotsu"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

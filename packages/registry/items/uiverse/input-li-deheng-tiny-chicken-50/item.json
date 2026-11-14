@@ -1,0 +1,54 @@
+{
+  "name": "input-li-deheng-tiny-chicken-50",
+  "title": "Campo Tiny Chicken",
+  "description": "Campo de Uiverse.io creado por Li-Deheng. Etiquetas: button, input, copy, color, line, hover effect, input effect, hover button.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "input",
+    "copy",
+    "color",
+    "line",
+    "hover effect",
+    "input effect",
+    "hover button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputLiDehengTinyChicken50",
+  "files": [
+    "input-li-deheng-tiny-chicken-50.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "RGBA"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Li-Deheng/tiny-chicken-50",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Li-Deheng",
+    "attribution": "From Uiverse.io by Li-Deheng"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,54 @@
+{
+  "name": "card-saad3092003-pretty-quail-56",
+  "title": "Tarjeta Pretty Quail",
+  "description": "Tarjeta de Uiverse.io creado por Saad3092003. Etiquetas: animation, card, hover, shadow, animated, shake, hover effect, box-shadow.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "card",
+    "hover",
+    "shadow",
+    "animated",
+    "shake",
+    "hover effect",
+    "box-shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSaad3092003PrettyQuail56",
+  "files": [
+    "card-saad3092003-pretty-quail-56.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hello There"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Saad3092003/pretty-quail-56",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Saad3092003",
+    "attribution": "From Uiverse.io by Saad3092003"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

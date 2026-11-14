@@ -1,0 +1,44 @@
+{
+  "name": "switch-njesenberger-rude-stingray-22",
+  "title": "Interruptor Rude Stingray",
+  "description": "Interruptor de Uiverse.io creado por njesenberger. Etiquetas: skeuomorphism, switch, toggle, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "skeuomorphism",
+    "switch",
+    "toggle",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchNjesenbergerRudeStingray22",
+  "files": [
+    "switch-njesenberger-rude-stingray-22.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/njesenberger/rude-stingray-22",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "njesenberger",
+    "attribution": "From Uiverse.io by njesenberger"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

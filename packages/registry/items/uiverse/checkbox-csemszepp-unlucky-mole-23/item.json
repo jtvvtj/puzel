@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-csemszepp-unlucky-mole-23",
+  "title": "Checkbox Unlucky Mole",
+  "description": "Checkbox de Uiverse.io creado por csemszepp. Etiquetas: red, green, checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "red",
+    "green",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxCsemszeppUnluckyMole23",
+  "files": [
+    "checkbox-csemszepp-unlucky-mole-23.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/csemszepp/unlucky-mole-23",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "csemszepp",
+    "attribution": "From Uiverse.io by csemszepp"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

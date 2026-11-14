@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-mikeandrewdesigner-jolly-gecko-33",
+  "title": "Checkbox Jolly Gecko",
+  "description": "Checkbox de Uiverse.io creado por MikeAndrewDesigner. Etiquetas: checkbox, rounded, clean.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "rounded",
+    "clean"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxMikeandrewdesignerJollyGecko33",
+  "files": [
+    "checkbox-mikeandrewdesigner-jolly-gecko-33.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MikeAndrewDesigner/jolly-gecko-33",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MikeAndrewDesigner",
+    "attribution": "From Uiverse.io by MikeAndrewDesigner"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

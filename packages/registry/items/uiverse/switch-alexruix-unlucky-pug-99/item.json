@@ -1,0 +1,39 @@
+{
+  "name": "switch-alexruix-unlucky-pug-99",
+  "title": "Interruptor Unlucky Pug",
+  "description": "Interruptor de Uiverse.io creado por alexruix.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchAlexruixUnluckyPug99",
+  "files": [
+    "switch-alexruix-unlucky-pug-99.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/alexruix/unlucky-pug-99",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "alexruix",
+    "attribution": "From Uiverse.io by alexruix"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

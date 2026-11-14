@@ -1,0 +1,51 @@
+{
+  "name": "input-roroland-stale-bobcat-33",
+  "title": "Campo Stale Bobcat",
+  "description": "Campo de Uiverse.io creado por roroland. Etiquetas: form, input, rounded, fluid, animated.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "input",
+    "rounded",
+    "fluid",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputRorolandStaleBobcat33",
+  "files": [
+    "input-roroland-stale-bobcat-33.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "My nice input"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/roroland/stale-bobcat-33",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "roroland",
+    "attribution": "From Uiverse.io by roroland"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

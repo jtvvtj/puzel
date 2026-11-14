@@ -1,0 +1,49 @@
+{
+  "name": "form-praashoo7-brave-moose-56",
+  "title": "Formulario Brave Moose",
+  "description": "Formulario de Uiverse.io creado por Praashoo7. Etiquetas: neumorphism, login, form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "login",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormPraashoo7BraveMoose56",
+  "files": [
+    "form-praashoo7-brave-moose-56.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Forgot Password"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Praashoo7/brave-moose-56",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Praashoo7",
+    "attribution": "From Uiverse.io by Praashoo7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

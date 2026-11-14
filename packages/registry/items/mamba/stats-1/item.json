@@ -1,0 +1,48 @@
+{
+  "name": "stats-1",
+  "title": "Estadísticas 1",
+  "description": "Estadísticas de Mamba UI (componente stats1), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "feature",
+    "dashboard"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "stats"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Stats1",
+  "files": [
+    "stats-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Trusted by the industry leaders"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/stats",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

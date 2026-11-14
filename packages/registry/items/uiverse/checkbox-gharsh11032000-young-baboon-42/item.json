@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-gharsh11032000-young-baboon-42",
+  "title": "Checkbox Young Baboon",
+  "description": "Checkbox de Uiverse.io creado por gharsh11032000. Etiquetas: checkbox, toggle, click effect.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "toggle",
+    "click effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxGharsh11032000YoungBaboon42",
+  "files": [
+    "checkbox-gharsh11032000-young-baboon-42.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gharsh11032000/young-baboon-42",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gharsh11032000",
+    "attribution": "From Uiverse.io by gharsh11032000"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

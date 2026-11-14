@@ -1,0 +1,46 @@
+{
+  "name": "checkbox-catraco-hungry-squid-59",
+  "title": "Checkbox Hungry Squid",
+  "description": "Checkbox de Uiverse.io creado por catraco. Etiquetas: checkbox, animated, click animation, cool checkbox, checkmark.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "animated",
+    "click animation",
+    "cool checkbox",
+    "checkmark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxCatracoHungrySquid59",
+  "files": [
+    "checkbox-catraco-hungry-squid-59.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/catraco/hungry-squid-59",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "catraco",
+    "attribution": "From Uiverse.io by catraco"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

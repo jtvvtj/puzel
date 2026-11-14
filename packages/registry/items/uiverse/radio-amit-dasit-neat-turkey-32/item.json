@@ -1,0 +1,45 @@
+{
+  "name": "radio-amit-dasit-neat-turkey-32",
+  "title": "Radio Neat Turkey",
+  "description": "Radio de Uiverse.io creado por AmIt-DasIT. Etiquetas: dark, shadow, radio, neumorphism.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "dark",
+    "shadow",
+    "radio",
+    "neumorphism"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioAmitDasitNeatTurkey32",
+  "files": [
+    "radio-amit-dasit-neat-turkey-32.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AmIt-DasIT/neat-turkey-32",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AmIt-DasIT",
+    "attribution": "From Uiverse.io by AmIt-DasIT"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

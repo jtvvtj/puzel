@@ -1,0 +1,53 @@
+{
+  "name": "blog-4",
+  "title": "Blog 4",
+  "description": "Blog de Mamba UI (componente blog4), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "card",
+    "list"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "blog"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Blog4",
+  "files": [
+    "blog-4.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Sed diam massa, semper a condimentum"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Morbi porttitor mi in diam scelerisque commodo. Proin sed laoreet libero. Fusce faucibus porttitor lacus, at blandit mauris blandit eget. Donec facilisis lorem et risus commodo, quis auctor nulla varius. Pellentesque facilisis feugiat turpis, id molestie augue semper quis. Nunc ornare eget est sit amet elementum."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/blog",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

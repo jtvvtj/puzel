@@ -1,0 +1,48 @@
+{
+  "name": "contact-forms-1",
+  "title": "Formulario de contacto: Base",
+  "description": "Formulario de contacto de HyperUI (Contact Forms). Base",
+  "library": "hyperui",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "contact-forms"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContactForms1",
+  "files": [
+    "contact-forms-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/contact-forms",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

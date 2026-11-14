@@ -1,0 +1,41 @@
+{
+  "name": "button-nawsome-tiny-chipmunk-51",
+  "title": "Botón Tiny Chipmunk",
+  "description": "Botón de Uiverse.io creado por Nawsome. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonNawsomeTinyChipmunk51",
+  "files": [
+    "button-nawsome-tiny-chipmunk-51.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Nawsome/tiny-chipmunk-51",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nawsome",
+    "attribution": "From Uiverse.io by Nawsome"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "switch-muhammadhasann-nasty-moth-15",
+  "title": "Interruptor Nasty Moth",
+  "description": "Interruptor de Uiverse.io creado por MuhammadHasann. Etiquetas: animation, minimalist, switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "minimalist",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchMuhammadhasannNastyMoth15",
+  "files": [
+    "switch-muhammadhasann-nasty-moth-15.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MuhammadHasann/nasty-moth-15",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MuhammadHasann",
+    "attribution": "From Uiverse.io by MuhammadHasann"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

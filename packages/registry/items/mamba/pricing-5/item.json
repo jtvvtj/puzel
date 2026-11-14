@@ -1,0 +1,57 @@
+{
+  "name": "pricing-5",
+  "title": "Precios 5",
+  "description": "Precios de Mamba UI (componente pricing5), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "pricing"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "pricing"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Pricing5",
+  "files": [
+    "pricing-5.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Choose your best plan"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Etiam ac convallis enim, eget euismod dolor."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Get Started"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/pricing",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

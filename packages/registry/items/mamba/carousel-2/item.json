@@ -1,0 +1,42 @@
+{
+  "name": "carousel-2",
+  "title": "Carrusel 2",
+  "description": "Carrusel de Mamba UI (componente carousel2), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "carousel",
+    "media"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "carousel"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Carousel2",
+  "files": [
+    "carousel-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/carousel",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

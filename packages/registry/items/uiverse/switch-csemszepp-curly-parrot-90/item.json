@@ -1,0 +1,48 @@
+{
+  "name": "switch-csemszepp-curly-parrot-90",
+  "title": "Interruptor Curly Parrot",
+  "description": "Interruptor de Uiverse.io creado por csemszepp. Etiquetas: switch, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchCsemszeppCurlyParrot90",
+  "files": [
+    "switch-csemszepp-curly-parrot-90.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Dark Mode"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/csemszepp/curly-parrot-90",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "csemszepp",
+    "attribution": "From Uiverse.io by csemszepp"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

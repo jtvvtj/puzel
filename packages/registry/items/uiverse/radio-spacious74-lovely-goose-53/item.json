@@ -1,0 +1,50 @@
+{
+  "name": "radio-spacious74-lovely-goose-53",
+  "title": "Radio Lovely Goose",
+  "description": "Radio de Uiverse.io creado por Spacious74. Etiquetas: active, radio, menu.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "active",
+    "radio",
+    "menu"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioSpacious74LovelyGoose53",
+  "files": [
+    "radio-spacious74-lovely-goose-53.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "React"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Spacious74/lovely-goose-53",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Spacious74",
+    "attribution": "From Uiverse.io by Spacious74"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

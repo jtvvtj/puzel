@@ -1,0 +1,48 @@
+{
+  "name": "card-vinodjangid07-horrible-eel-23",
+  "title": "Tarjeta Horrible Eel",
+  "description": "Tarjeta de Uiverse.io creado por vinodjangid07. Etiquetas: twitter, instagram, card, social media, whatsapp, hover effect, click effect, linkdin.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "twitter",
+    "instagram",
+    "card",
+    "social media",
+    "whatsapp",
+    "hover effect",
+    "click effect",
+    "linkdin"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardVinodjangid07HorribleEel23",
+  "files": [
+    "card-vinodjangid07-horrible-eel-23.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vinodjangid07/horrible-eel-23",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vinodjangid07",
+    "attribution": "From Uiverse.io by vinodjangid07"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

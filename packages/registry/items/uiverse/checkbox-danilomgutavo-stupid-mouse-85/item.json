@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-danilomgutavo-stupid-mouse-85",
+  "title": "Checkbox Stupid Mouse",
+  "description": "Checkbox de Uiverse.io creado por DaniloMGutavo. Etiquetas: checkbox, cool checkbox, check.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "cool checkbox",
+    "check"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxDanilomgutavoStupidMouse85",
+  "files": [
+    "checkbox-danilomgutavo-stupid-mouse-85.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/DaniloMGutavo/stupid-mouse-85",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "DaniloMGutavo",
+    "attribution": "From Uiverse.io by DaniloMGutavo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

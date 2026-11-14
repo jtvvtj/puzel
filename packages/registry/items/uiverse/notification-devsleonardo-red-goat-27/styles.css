@@ -1,0 +1,52 @@
+.tgh-uiverse-notification-devsleonardo-red-goat-27 .notification {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 50px;
+  color: white;
+}
+
+.tgh-uiverse-notification-devsleonardo-red-goat-27 .trophy {
+  fill: gold;
+  width: 80px;
+  height: 80px;
+  animation: bounce-tgh-uiverse-notification-devsleonardo-red-goat-27 0.5s ease-in-out 1;
+}
+
+.tgh-uiverse-notification-devsleonardo-red-goat-27 .trophy:hover {
+  animation: spin-tgh-uiverse-notification-devsleonardo-red-goat-27 1s ease-in-out 1;
+}
+
+@keyframes bounce-tgh-uiverse-notification-devsleonardo-red-goat-27 {
+  0% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(-20px);
+  }
+
+  50% {
+    transform: translateY(0);
+  }
+
+  75% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin-tgh-uiverse-notification-devsleonardo-red-goat-27 {
+  0% {
+    transform: rotate(0);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}

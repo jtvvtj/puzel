@@ -1,0 +1,43 @@
+{
+  "name": "loader-sabbircoder07-fresh-tiger-75",
+  "title": "Loader Fresh Tiger",
+  "description": "Loader de Uiverse.io creado por sabbircoder07. Etiquetas: loader, animated, css3.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "animated",
+    "css3"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSabbircoder07FreshTiger75",
+  "files": [
+    "loader-sabbircoder07-fresh-tiger-75.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sabbircoder07/fresh-tiger-75",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sabbircoder07",
+    "attribution": "From Uiverse.io by sabbircoder07"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

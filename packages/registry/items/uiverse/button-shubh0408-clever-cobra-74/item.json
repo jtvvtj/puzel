@@ -1,0 +1,48 @@
+{
+  "name": "button-shubh0408-clever-cobra-74",
+  "title": "Botón Clever Cobra",
+  "description": "Botón de Uiverse.io creado por Shubh0408. Etiquetas: button, tailwindbutton, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "tailwindbutton",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonShubh0408CleverCobra74",
+  "files": [
+    "button-shubh0408-clever-cobra-74.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "S"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Shubh0408/clever-cobra-74",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Shubh0408",
+    "attribution": "From Uiverse.io by Shubh0408"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

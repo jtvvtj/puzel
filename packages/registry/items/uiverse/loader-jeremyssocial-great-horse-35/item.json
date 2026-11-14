@@ -1,0 +1,48 @@
+{
+  "name": "loader-jeremyssocial-great-horse-35",
+  "title": "Loader Great Horse",
+  "description": "Loader de Uiverse.io creado por jeremyssocial. Etiquetas: 3d, hover, loader, cube, click, hover effect, click effect, 3d loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "hover",
+    "loader",
+    "cube",
+    "click",
+    "hover effect",
+    "click effect",
+    "3d loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderJeremyssocialGreatHorse35",
+  "files": [
+    "loader-jeremyssocial-great-horse-35.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/jeremyssocial/great-horse-35",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "jeremyssocial",
+    "attribution": "From Uiverse.io by jeremyssocial"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

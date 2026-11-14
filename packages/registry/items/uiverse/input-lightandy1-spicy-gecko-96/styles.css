@@ -1,0 +1,21 @@
+.tgh-uiverse-input-lightandy1-spicy-gecko-96 .input {
+  margin-top: 1rem;
+  border-radius: 10px;
+  outline: 2px solid #00a6fb;
+  border: 0;
+  font-family: "Montserrat", sans-serif;
+  background-color: #d6f1ff;
+  outline-offset: 3px;
+  padding: 10px 12.5px;
+  transition: all 0.2s ease;
+  width: 250px;
+}
+
+.tgh-uiverse-input-lightandy1-spicy-gecko-96 .input:hover {
+  background-color: #fff;
+}
+
+.tgh-uiverse-input-lightandy1-spicy-gecko-96 .input:focus {
+  outline-offset: -6px;
+  background-color: #d6f1ff;
+}

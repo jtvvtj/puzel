@@ -1,0 +1,65 @@
+.tgh-uiverse-loader-jeremyssocial-great-horse-35 .loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 10em;
+  perspective: 800px;
+}
+
+.tgh-uiverse-loader-jeremyssocial-great-horse-35 .loader-cube {
+  position: relative;
+  width: 5em;
+  height: 5em;
+  transform-style: preserve-3d;
+  animation: rotateCube-tgh-uiverse-loader-jeremyssocial-great-horse-35 2s infinite linear;
+}
+
+.tgh-uiverse-loader-jeremyssocial-great-horse-35 .loader-side {
+  position: absolute;
+  width: 5em;
+  height: 5em;
+  background: #333; /* Custom property for theming */
+  border: 0.1em solid #fff; /* Relative sizing for border */
+}
+
+.tgh-uiverse-loader-jeremyssocial-great-horse-35 .front {
+  transform: translateZ(2.5em);
+}
+.tgh-uiverse-loader-jeremyssocial-great-horse-35 .back {
+  transform: rotateY(180deg) translateZ(2.5em);
+}
+.tgh-uiverse-loader-jeremyssocial-great-horse-35 .right {
+  transform: rotateY(90deg) translateZ(2.5em);
+}
+.tgh-uiverse-loader-jeremyssocial-great-horse-35 .left {
+  transform: rotateY(-90deg) translateZ(2.5em);
+}
+.tgh-uiverse-loader-jeremyssocial-great-horse-35 .top {
+  transform: rotateX(90deg) translateZ(2.5em);
+}
+.tgh-uiverse-loader-jeremyssocial-great-horse-35 .bottom {
+  transform: rotateX(-90deg) translateZ(2.5em);
+}
+
+/* Keyframes for continuous rotation */
+@keyframes rotateCube-tgh-uiverse-loader-jeremyssocial-great-horse-35 {
+  from {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(360deg) rotateY(360deg);
+  }
+}
+
+/* Interactive states using pseudo-classes */
+.tgh-uiverse-loader-jeremyssocial-great-horse-35 .loader-side:hover {
+  background: #555; /* Darker shade on hover */
+}
+
+.tgh-uiverse-loader-jeremyssocial-great-horse-35 .loader-side:focus {
+  border: 0.1em solid #999; /* Different border color on focus */
+}
+
+.tgh-uiverse-loader-jeremyssocial-great-horse-35 .loader-side:active {
+  opacity: 0.8; /* Slight transparency on active */
+}

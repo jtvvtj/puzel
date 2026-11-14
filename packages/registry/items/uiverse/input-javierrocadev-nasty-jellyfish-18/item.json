@@ -1,0 +1,44 @@
+{
+  "name": "input-javierrocadev-nasty-jellyfish-18",
+  "title": "Campo Nasty Jellyfish",
+  "description": "Campo de Uiverse.io creado por Javierrocadev. Etiquetas: pink, hover, input, light, select.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "pink",
+    "hover",
+    "input",
+    "light",
+    "select"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputJavierrocadevNastyJellyfish18",
+  "files": [
+    "input-javierrocadev-nasty-jellyfish-18.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Javierrocadev/nasty-jellyfish-18",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Javierrocadev",
+    "attribution": "From Uiverse.io by Javierrocadev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

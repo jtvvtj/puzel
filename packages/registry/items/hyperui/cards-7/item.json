@@ -1,0 +1,48 @@
+{
+  "name": "cards-7",
+  "title": "Tarjeta: Shaped with Image and Content",
+  "description": "Tarjeta de HyperUI (Cards). Shaped with Image and Content",
+  "library": "hyperui",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "cards"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Cards7",
+  "files": [
+    "cards-7.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Branding / Signage"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/cards",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

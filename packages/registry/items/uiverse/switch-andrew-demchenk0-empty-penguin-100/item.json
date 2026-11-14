@@ -1,0 +1,48 @@
+{
+  "name": "switch-andrew-demchenk0-empty-penguin-100",
+  "title": "Interruptor Empty Penguin",
+  "description": "Interruptor de Uiverse.io creado por andrew-demchenk0. Etiquetas: blue, switch, on, off, toggle, text animation, switcher, color.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "blue",
+    "switch",
+    "on",
+    "off",
+    "toggle",
+    "text animation",
+    "switcher",
+    "color"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchAndrewDemchenk0EmptyPenguin100",
+  "files": [
+    "switch-andrew-demchenk0-empty-penguin-100.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/andrew-demchenk0/empty-penguin-100",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "andrew-demchenk0",
+    "attribution": "From Uiverse.io by andrew-demchenk0"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

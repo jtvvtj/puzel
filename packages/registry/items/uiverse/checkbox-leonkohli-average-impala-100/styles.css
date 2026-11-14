@@ -1,0 +1,67 @@
+.tgh-uiverse-checkbox-leonkohli-average-impala-100 .bookmark-checkbox {
+  display: inline-block;
+}
+
+.tgh-uiverse-checkbox-leonkohli-average-impala-100 .bookmark-checkbox__input {
+  display: none;
+}
+
+.tgh-uiverse-checkbox-leonkohli-average-impala-100 .bookmark-checkbox__label {
+  cursor: pointer;
+}
+
+.tgh-uiverse-checkbox-leonkohli-average-impala-100 .bookmark-checkbox__icon {
+  width: 2em;
+  height: 2em;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s, fill 0.3s;
+}
+
+.tgh-uiverse-checkbox-leonkohli-average-impala-100 .bookmark-checkbox__icon-back {
+  stroke: #333;
+  transition: transform 0.3s;
+}
+
+.tgh-uiverse-checkbox-leonkohli-average-impala-100 .bookmark-checkbox__icon-check {
+  stroke: #fff;
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  transition: stroke-dashoffset 0.3s, transform 0.3s;
+  transform: translateX(2px);
+}
+
+.tgh-uiverse-checkbox-leonkohli-average-impala-100 .bookmark-checkbox__input:checked
+  + .bookmark-checkbox__label
+  .bookmark-checkbox__icon {
+  fill: #ff5a5f;
+}
+
+.tgh-uiverse-checkbox-leonkohli-average-impala-100 .bookmark-checkbox__input:checked
+  + .bookmark-checkbox__label
+  .bookmark-checkbox__icon-back {
+  stroke: #ff5a5f;
+  transform: scale(1.1);
+  animation: bookmark-pop-tgh-uiverse-checkbox-leonkohli-average-impala-100 0.4s ease;
+}
+
+.tgh-uiverse-checkbox-leonkohli-average-impala-100 .bookmark-checkbox__input:checked
+  + .bookmark-checkbox__label
+  .bookmark-checkbox__icon-check {
+  stroke-dashoffset: 0;
+  transition-delay: 0.2s;
+}
+
+@keyframes bookmark-pop-tgh-uiverse-checkbox-leonkohli-average-impala-100 {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "card-0xnihilism-moody-moth-91",
+  "title": "Tarjeta Moody Moth",
+  "description": "Tarjeta de Uiverse.io creado por 0xnihilism. Etiquetas: simple, card, light.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "card",
+    "light"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "Card0xnihilismMoodyMoth91",
+  "files": [
+    "card-0xnihilism-moody-moth-91.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Product Designer"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/0xnihilism/moody-moth-91",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "0xnihilism",
+    "attribution": "From Uiverse.io by 0xnihilism"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

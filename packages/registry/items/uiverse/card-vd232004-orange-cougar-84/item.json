@@ -1,0 +1,49 @@
+{
+  "name": "card-vd232004-orange-cougar-84",
+  "title": "Tarjeta Orange Cougar",
+  "description": "Tarjeta de Uiverse.io creado por VD232004. Etiquetas: profilecard, card template, product card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "profilecard",
+    "card template",
+    "product card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardVd232004OrangeCougar84",
+  "files": [
+    "card-vd232004-orange-cougar-84.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "More info"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/VD232004/orange-cougar-84",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "VD232004",
+    "attribution": "From Uiverse.io by VD232004"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

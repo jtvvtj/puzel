@@ -1,0 +1,45 @@
+{
+  "name": "switch-radwakhalil22-afraid-donkey-40",
+  "title": "Interruptor Afraid Donkey",
+  "description": "Interruptor de Uiverse.io creado por radwakhalil22. Etiquetas: gradient, switch, checkbox, glow, animated.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "switch",
+    "checkbox",
+    "glow",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchRadwakhalil22AfraidDonkey40",
+  "files": [
+    "switch-radwakhalil22-afraid-donkey-40.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/radwakhalil22/afraid-donkey-40",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "radwakhalil22",
+    "attribution": "From Uiverse.io by radwakhalil22"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

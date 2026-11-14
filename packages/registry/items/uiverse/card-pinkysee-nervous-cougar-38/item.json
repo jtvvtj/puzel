@@ -1,0 +1,47 @@
+{
+  "name": "card-pinkysee-nervous-cougar-38",
+  "title": "Tarjeta Nervous Cougar",
+  "description": "Tarjeta de Uiverse.io creado por PINKYSEE. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardPinkyseeNervousCougar38",
+  "files": [
+    "card-pinkysee-nervous-cougar-38.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/PINKYSEE/nervous-cougar-38",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "PINKYSEE",
+    "attribution": "From Uiverse.io by PINKYSEE"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

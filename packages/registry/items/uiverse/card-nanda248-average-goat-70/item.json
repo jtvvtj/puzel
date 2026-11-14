@@ -1,0 +1,43 @@
+{
+  "name": "card-nanda248-average-goat-70",
+  "title": "Tarjeta Average Goat",
+  "description": "Tarjeta de Uiverse.io creado por nanda248. Etiquetas: card, playing card, uno.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "playing card",
+    "uno"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardNanda248AverageGoat70",
+  "files": [
+    "card-nanda248-average-goat-70.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/nanda248/average-goat-70",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "nanda248",
+    "attribution": "From Uiverse.io by nanda248"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

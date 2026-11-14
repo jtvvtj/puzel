@@ -1,0 +1,49 @@
+{
+  "name": "radio-groups-3",
+  "title": "Grupo de radios: Color variant",
+  "description": "Grupo de radios de HyperUI (Radio Groups). Color variant",
+  "library": "hyperui",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "radio-groups"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadioGroups3",
+  "files": [
+    "radio-groups-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/radio-groups",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

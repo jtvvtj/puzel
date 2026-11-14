@@ -1,0 +1,43 @@
+{
+  "name": "loader-gsperandio-shaggy-kangaroo-12",
+  "title": "Loader Shaggy Kangaroo",
+  "description": "Loader de Uiverse.io creado por gsperandio. Etiquetas: simple, 3d, loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "3d",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderGsperandioShaggyKangaroo12",
+  "files": [
+    "loader-gsperandio-shaggy-kangaroo-12.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gsperandio/shaggy-kangaroo-12",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gsperandio",
+    "attribution": "From Uiverse.io by gsperandio"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

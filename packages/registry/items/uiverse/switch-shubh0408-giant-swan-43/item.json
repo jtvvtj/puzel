@@ -1,0 +1,40 @@
+{
+  "name": "switch-shubh0408-giant-swan-43",
+  "title": "Interruptor Giant Swan",
+  "description": "Interruptor de Uiverse.io creado por Shubh0408. Etiquetas: switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchShubh0408GiantSwan43",
+  "files": [
+    "switch-shubh0408-giant-swan-43.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Shubh0408/giant-swan-43",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Shubh0408",
+    "attribution": "From Uiverse.io by Shubh0408"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

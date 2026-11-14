@@ -1,0 +1,54 @@
+{
+  "name": "button-anushkaps-nasty-mouse-56",
+  "title": "Botón Nasty Mouse",
+  "description": "Botón de Uiverse.io creado por anushkaps. Etiquetas: animation, alert, gradient, button, code, svg, arrow, 2d button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "alert",
+    "gradient",
+    "button",
+    "code",
+    "svg",
+    "arrow",
+    "2d button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAnushkapsNastyMouse56",
+  "files": [
+    "button-anushkaps-nasty-mouse-56.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/anushkaps/nasty-mouse-56",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "anushkaps",
+    "attribution": "From Uiverse.io by anushkaps"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

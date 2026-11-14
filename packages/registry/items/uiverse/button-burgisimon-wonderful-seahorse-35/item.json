@@ -1,0 +1,54 @@
+{
+  "name": "button-burgisimon-wonderful-seahorse-35",
+  "title": "Botón Wonderful Seahorse",
+  "description": "Botón de Uiverse.io creado por BurgiSimon. Etiquetas: simple, green, gradient, button, glow, html, css, click animation.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "green",
+    "gradient",
+    "button",
+    "glow",
+    "html",
+    "css",
+    "click animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonBurgisimonWonderfulSeahorse35",
+  "files": [
+    "button-burgisimon-wonderful-seahorse-35.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hold Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/BurgiSimon/wonderful-seahorse-35",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BurgiSimon",
+    "attribution": "From Uiverse.io by BurgiSimon"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

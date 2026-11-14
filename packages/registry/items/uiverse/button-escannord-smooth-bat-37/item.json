@@ -1,0 +1,44 @@
+{
+  "name": "button-escannord-smooth-bat-37",
+  "title": "Botón Smooth Bat",
+  "description": "Botón de Uiverse.io creado por escannord. Etiquetas: 3d, button, danger, self-destruct.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "button",
+    "danger",
+    "self-destruct"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonEscannordSmoothBat37",
+  "files": [
+    "button-escannord-smooth-bat-37.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/escannord/smooth-bat-37",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "escannord",
+    "attribution": "From Uiverse.io by escannord"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

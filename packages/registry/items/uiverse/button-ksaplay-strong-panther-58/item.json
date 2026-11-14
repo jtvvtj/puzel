@@ -1,0 +1,47 @@
+{
+  "name": "button-ksaplay-strong-panther-58",
+  "title": "Botón Strong Panther",
+  "description": "Botón de Uiverse.io creado por KSAplay. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonKsaplayStrongPanther58",
+  "files": [
+    "button-ksaplay-strong-panther-58.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Play"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/KSAplay/strong-panther-58",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "KSAplay",
+    "attribution": "From Uiverse.io by KSAplay"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

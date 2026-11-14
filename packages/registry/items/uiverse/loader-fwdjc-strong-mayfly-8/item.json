@@ -1,0 +1,47 @@
+{
+  "name": "loader-fwdjc-strong-mayfly-8",
+  "title": "Loader Strong Mayfly",
+  "description": "Loader de Uiverse.io creado por FWDJc. Etiquetas: minimalist, loader, css, eye, loading animation, aesthetic, css animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "minimalist",
+    "loader",
+    "css",
+    "eye",
+    "loading animation",
+    "aesthetic",
+    "css animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderFwdjcStrongMayfly8",
+  "files": [
+    "loader-fwdjc-strong-mayfly-8.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/FWDJc/strong-mayfly-8",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "FWDJc",
+    "attribution": "From Uiverse.io by FWDJc"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

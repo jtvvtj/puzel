@@ -1,0 +1,51 @@
+{
+  "name": "card-uncannypotato69-serious-frog-21",
+  "title": "Tarjeta Serious Frog",
+  "description": "Tarjeta de Uiverse.io creado por Uncannypotato69. Etiquetas: simple, purple, gradient, card, dark, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "purple",
+    "gradient",
+    "card",
+    "dark",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardUncannypotato69SeriousFrog21",
+  "files": [
+    "card-uncannypotato69-serious-frog-21.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Uncannypotato69/serious-frog-21",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Uncannypotato69",
+    "attribution": "From Uiverse.io by Uncannypotato69"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

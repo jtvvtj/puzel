@@ -1,0 +1,54 @@
+{
+  "name": "tooltip-andrew-demchenk0-bad-sloth-57",
+  "title": "Tooltip Bad Sloth",
+  "description": "Tooltip de Uiverse.io creado por andrew-demchenk0. Etiquetas: tooltip, animation, action, green, button, hover, click, border.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "animation",
+    "action",
+    "green",
+    "button",
+    "hover",
+    "click",
+    "border"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipAndrewDemchenk0BadSloth57",
+  "files": [
+    "tooltip-andrew-demchenk0-bad-sloth-57.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Show Tooltip"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/andrew-demchenk0/bad-sloth-57",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "andrew-demchenk0",
+    "attribution": "From Uiverse.io by andrew-demchenk0"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

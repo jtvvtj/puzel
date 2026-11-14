@@ -1,0 +1,53 @@
+{
+  "name": "login-5",
+  "title": "Login 5",
+  "description": "Login de Mamba UI (componente login5), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "auth",
+    "form"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "login"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Login5",
+  "files": [
+    "login-5.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Login to your account"
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Sign in"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/login",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

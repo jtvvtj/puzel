@@ -1,0 +1,49 @@
+{
+  "name": "checkbox-3bdel3ziz-t-angry-grasshopper-50",
+  "title": "Checkbox Angry Grasshopper",
+  "description": "Checkbox de Uiverse.io creado por 3bdel3ziz-T. Etiquetas: material design, animation, checkbox, hamburger, menu, click effect, click animation, close.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "animation",
+    "checkbox",
+    "hamburger",
+    "menu",
+    "click effect",
+    "click animation",
+    "close"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "Checkbox3bdel3zizTAngryGrasshopper50",
+  "files": [
+    "checkbox-3bdel3ziz-t-angry-grasshopper-50.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/3bdel3ziz-T/angry-grasshopper-50",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "3bdel3ziz-T",
+    "attribution": "From Uiverse.io by 3bdel3ziz-T"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

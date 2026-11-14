@@ -1,0 +1,53 @@
+{
+  "name": "button-uncannypotato69-loud-cow-23",
+  "title": "Botón Loud Cow",
+  "description": "Botón de Uiverse.io creado por Uncannypotato69. Etiquetas: simple, red, button, click, hover effect, hover button, tailwindbutton, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "red",
+    "button",
+    "click",
+    "hover effect",
+    "hover button",
+    "tailwindbutton",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonUncannypotato69LoudCow23",
+  "files": [
+    "button-uncannypotato69-loud-cow-23.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Delete Account"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Uncannypotato69/loud-cow-23",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Uncannypotato69",
+    "attribution": "From Uiverse.io by Uncannypotato69"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

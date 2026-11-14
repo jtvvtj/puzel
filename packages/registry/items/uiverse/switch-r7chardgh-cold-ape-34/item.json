@@ -1,0 +1,43 @@
+{
+  "name": "switch-r7chardgh-cold-ape-34",
+  "title": "Interruptor Cold Ape",
+  "description": "Interruptor de Uiverse.io creado por r7chardgh. Etiquetas: switch, lever, mincraft.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "lever",
+    "mincraft"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchR7chardghColdApe34",
+  "files": [
+    "switch-r7chardgh-cold-ape-34.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/r7chardgh/cold-ape-34",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "r7chardgh",
+    "attribution": "From Uiverse.io by r7chardgh"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "card-madflows-great-chipmunk-4",
+  "title": "Tarjeta Great Chipmunk",
+  "description": "Tarjeta de Uiverse.io creado por Madflows. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardMadflowsGreatChipmunk4",
+  "files": [
+    "card-madflows-great-chipmunk-4.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "web-dev"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Madflows/great-chipmunk-4",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Madflows",
+    "attribution": "From Uiverse.io by Madflows"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "loader-tsiangana-purple-fly-11",
+  "title": "Loader Purple Fly",
+  "description": "Loader de Uiverse.io creado por Tsiangana. Etiquetas: animation, loader, animated, creative, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loader",
+    "animated",
+    "creative",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderTsianganaPurpleFly11",
+  "files": [
+    "loader-tsiangana-purple-fly-11.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Tsiangana/purple-fly-11",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Tsiangana",
+    "attribution": "From Uiverse.io by Tsiangana"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

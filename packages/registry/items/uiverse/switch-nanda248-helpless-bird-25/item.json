@@ -1,0 +1,43 @@
+{
+  "name": "switch-nanda248-helpless-bird-25",
+  "title": "Interruptor Helpless Bird",
+  "description": "Interruptor de Uiverse.io creado por nanda248. Etiquetas: switch, light&dark, am/pm.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "light&dark",
+    "am/pm"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchNanda248HelplessBird25",
+  "files": [
+    "switch-nanda248-helpless-bird-25.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/nanda248/helpless-bird-25",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "nanda248",
+    "attribution": "From Uiverse.io by nanda248"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

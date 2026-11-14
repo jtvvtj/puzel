@@ -1,0 +1,45 @@
+{
+  "name": "checkbox-shubh0408-bad-vampirebat-82",
+  "title": "Checkbox Bad Vampirebat",
+  "description": "Checkbox de Uiverse.io creado por Shubh0408. Etiquetas: checkbox, toggle, play, tailwind, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "toggle",
+    "play",
+    "tailwind",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CheckboxShubh0408BadVampirebat82",
+  "files": [
+    "checkbox-shubh0408-bad-vampirebat-82.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Shubh0408/bad-vampirebat-82",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Shubh0408",
+    "attribution": "From Uiverse.io by Shubh0408"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

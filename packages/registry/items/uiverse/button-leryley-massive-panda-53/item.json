@@ -1,0 +1,48 @@
+{
+  "name": "button-leryley-massive-panda-53",
+  "title": "Botón Massive Panda",
+  "description": "Botón de Uiverse.io creado por LeryLey. Etiquetas: button, shadow, submit.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "shadow",
+    "submit"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonLeryleyMassivePanda53",
+  "files": [
+    "button-leryley-massive-panda-53.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Telegram"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/LeryLey/massive-panda-53",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LeryLey",
+    "attribution": "From Uiverse.io by LeryLey"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

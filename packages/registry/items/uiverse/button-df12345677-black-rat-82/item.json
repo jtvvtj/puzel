@@ -1,0 +1,49 @@
+{
+  "name": "button-df12345677-black-rat-82",
+  "title": "Botón Black Rat",
+  "description": "Botón de Uiverse.io creado por Df12345677. Etiquetas: button, animated, add.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "animated",
+    "add"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonDf12345677BlackRat82",
+  "files": [
+    "button-df12345677-black-rat-82.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Add to cart"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Df12345677/black-rat-82",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Df12345677",
+    "attribution": "From Uiverse.io by Df12345677"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

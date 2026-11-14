@@ -1,0 +1,52 @@
+{
+  "name": "input-jamaldine-hub-cowardly-jellyfish-52",
+  "title": "Campo Cowardly Jellyfish",
+  "description": "Campo de Uiverse.io creado por jamaldine-hub. Etiquetas: animation, active, input, dark, light, modern.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "active",
+    "input",
+    "dark",
+    "light",
+    "modern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputJamaldineHubCowardlyJellyfish52",
+  "files": [
+    "input-jamaldine-hub-cowardly-jellyfish-52.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Content"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/jamaldine-hub/cowardly-jellyfish-52",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "jamaldine-hub",
+    "attribution": "From Uiverse.io by jamaldine-hub"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

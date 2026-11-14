@@ -1,0 +1,45 @@
+{
+  "name": "loader-forgingdestiny-brave-fireant-72",
+  "title": "Loader Brave Fireant",
+  "description": "Loader de Uiverse.io creado por forgingdestiny. Etiquetas: simple, minimalist, loader, wave, css effect.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "minimalist",
+    "loader",
+    "wave",
+    "css effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderForgingdestinyBraveFireant72",
+  "files": [
+    "loader-forgingdestiny-brave-fireant-72.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/forgingdestiny/brave-fireant-72",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "forgingdestiny",
+    "attribution": "From Uiverse.io by forgingdestiny"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

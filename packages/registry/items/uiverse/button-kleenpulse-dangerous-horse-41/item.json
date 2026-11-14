@@ -1,0 +1,48 @@
+{
+  "name": "button-kleenpulse-dangerous-horse-41",
+  "title": "Botón Dangerous Horse",
+  "description": "Botón de Uiverse.io creado por kleenpulse. Etiquetas: gradient, button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonKleenpulseDangerousHorse41",
+  "files": [
+    "button-kleenpulse-dangerous-horse-41.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/kleenpulse/dangerous-horse-41",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "kleenpulse",
+    "attribution": "From Uiverse.io by kleenpulse"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

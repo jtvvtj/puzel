@@ -1,0 +1,49 @@
+{
+  "name": "button-peary74-ugly-parrot-58",
+  "title": "Botón Ugly Parrot",
+  "description": "Botón de Uiverse.io creado por Peary74. Etiquetas: red, button, heart.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "red",
+    "button",
+    "heart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonPeary74UglyParrot58",
+  "files": [
+    "button-peary74-ugly-parrot-58.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "HEART"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Peary74/ugly-parrot-58",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Peary74",
+    "attribution": "From Uiverse.io by Peary74"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

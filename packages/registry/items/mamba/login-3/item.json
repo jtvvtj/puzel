@@ -1,0 +1,48 @@
+{
+  "name": "login-3",
+  "title": "Login 3",
+  "description": "Login de Mamba UI (componente login3), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "auth",
+    "form"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "login"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Login3",
+  "files": [
+    "login-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Sign in"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/login",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "pattern-csemszepp-ugly-bear-28",
+  "title": "Patrón Ugly Bear",
+  "description": "Patrón de Uiverse.io creado por csemszepp. Etiquetas: simple, material design, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternCsemszeppUglyBear28",
+  "files": [
+    "pattern-csemszepp-ugly-bear-28.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/csemszepp/ugly-bear-28",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "csemszepp",
+    "attribution": "From Uiverse.io by csemszepp"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

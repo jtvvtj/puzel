@@ -1,0 +1,44 @@
+{
+  "name": "loader-escannord-strange-falcon-84",
+  "title": "Loader Strange Falcon",
+  "description": "Loader de Uiverse.io creado por escannord. Etiquetas: animation, 3d, loader, light.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "3d",
+    "loader",
+    "light"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderEscannordStrangeFalcon84",
+  "files": [
+    "loader-escannord-strange-falcon-84.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/escannord/strange-falcon-84",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "escannord",
+    "attribution": "From Uiverse.io by escannord"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

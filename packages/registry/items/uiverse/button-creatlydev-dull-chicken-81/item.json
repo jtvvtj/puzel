@@ -1,0 +1,50 @@
+{
+  "name": "button-creatlydev-dull-chicken-81",
+  "title": "Botón Dull Chicken",
+  "description": "Botón de Uiverse.io creado por Creatlydev. Etiquetas: button, hover effect, click effect, tailwind, tailwindbutton.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "hover effect",
+    "click effect",
+    "tailwind",
+    "tailwindbutton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonCreatlydevDullChicken81",
+  "files": [
+    "button-creatlydev-dull-chicken-81.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "REMOVE"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Creatlydev/dull-chicken-81",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Creatlydev",
+    "attribution": "From Uiverse.io by Creatlydev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

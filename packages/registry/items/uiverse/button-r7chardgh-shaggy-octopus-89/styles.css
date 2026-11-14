@@ -1,0 +1,48 @@
+.tgh-uiverse-button-r7chardgh-shaggy-octopus-89 .button {
+  position: relative;
+  border: 0;
+  padding: 1em 2em;
+  font-weight: 700;
+  cursor: pointer;
+  outline: .5em solid #fff;
+  outline-offset: -.3em;
+  color: #fff;
+  background-color: #333;
+  text-transform: uppercase;
+}
+
+.tgh-uiverse-button-r7chardgh-shaggy-octopus-89 .button:hover {
+  animation: shake-tgh-uiverse-button-r7chardgh-shaggy-octopus-89 500ms infinite,glitch-tgh-uiverse-button-r7chardgh-shaggy-octopus-89 400ms infinite steps(4);
+}
+
+@keyframes shake-tgh-uiverse-button-r7chardgh-shaggy-octopus-89 {
+  0% {
+  }
+
+  25% {
+    transform: translate(-.1em,-.1em);
+  }
+
+  50% {
+    transform: translate(.3em,0);
+  }
+
+  75% {
+    transform: translate(0,.3em);
+  }
+
+  100% {
+  }
+}
+
+@keyframes glitch-tgh-uiverse-button-r7chardgh-shaggy-octopus-89 {
+  from {
+    box-shadow: .8em .8em  rgba(240, 84, 219),
+  -.8em -.8em rgba(84, 240, 232);
+  }
+
+  to {
+    text-shadow: .3em .2em  rgba(240, 84, 219),
+  -.3em -.2em rgba(84, 240, 232);
+  }
+}

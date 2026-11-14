@@ -1,0 +1,53 @@
+{
+  "name": "shopping-cart-2",
+  "title": "Carrito 2",
+  "description": "Carrito de Mamba UI (componente cart2), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "card",
+    "list"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "shopping-cart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ShoppingCart2",
+  "files": [
+    "shopping-cart-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Order items"
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Go to checkout"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/shopping-cart",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

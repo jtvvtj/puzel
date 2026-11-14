@@ -1,0 +1,50 @@
+{
+  "name": "form-vinodjangid07-ordinary-stingray-51",
+  "title": "Formulario Ordinary Stingray",
+  "description": "Formulario de Uiverse.io creado por vinodjangid07. Etiquetas: button, otp, form, input.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "otp",
+    "form",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormVinodjangid07OrdinaryStingray51",
+  "files": [
+    "form-vinodjangid07-ordinary-stingray-51.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Resend Code"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vinodjangid07/ordinary-stingray-51",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vinodjangid07",
+    "attribution": "From Uiverse.io by vinodjangid07"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

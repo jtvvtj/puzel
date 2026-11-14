@@ -1,0 +1,48 @@
+{
+  "name": "loader-chaudaryhammad-horrible-ape-25",
+  "title": "Loader Horrible Ape",
+  "description": "Loader de Uiverse.io creado por ChaudaryHammad. Etiquetas: neumorphism, loader, spinner, circle loader, spin, css, cool loader, 3d loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "loader",
+    "spinner",
+    "circle loader",
+    "spin",
+    "css",
+    "cool loader",
+    "3d loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderChaudaryhammadHorribleApe25",
+  "files": [
+    "loader-chaudaryhammad-horrible-ape-25.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ChaudaryHammad/horrible-ape-25",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ChaudaryHammad",
+    "attribution": "From Uiverse.io by ChaudaryHammad"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

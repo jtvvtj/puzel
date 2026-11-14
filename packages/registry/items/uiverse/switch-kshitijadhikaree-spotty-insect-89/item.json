@@ -1,0 +1,44 @@
+{
+  "name": "switch-kshitijadhikaree-spotty-insect-89",
+  "title": "Interruptor Spotty Insect",
+  "description": "Interruptor de Uiverse.io creado por KshitijAdhikaree. Etiquetas: switch, moon, sun, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "moon",
+    "sun",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchKshitijadhikareeSpottyInsect89",
+  "files": [
+    "switch-kshitijadhikaree-spotty-insect-89.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/KshitijAdhikaree/spotty-insect-89",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "KshitijAdhikaree",
+    "attribution": "From Uiverse.io by KshitijAdhikaree"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

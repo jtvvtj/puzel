@@ -1,0 +1,48 @@
+{
+  "name": "radio-peary74-quiet-pug-68",
+  "title": "Radio Quiet Pug",
+  "description": "Radio de Uiverse.io creado por Peary74. Etiquetas: radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioPeary74QuietPug68",
+  "files": [
+    "radio-peary74-quiet-pug-68.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Moon"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Peary74/quiet-pug-68",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Peary74",
+    "attribution": "From Uiverse.io by Peary74"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

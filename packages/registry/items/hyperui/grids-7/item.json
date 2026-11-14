@@ -1,0 +1,42 @@
+{
+  "name": "grids-7",
+  "title": "Grid: 2x1x1",
+  "description": "Grid de HyperUI (Grids). 2x1x1",
+  "library": "hyperui",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "grids"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Grids7",
+  "files": [
+    "grids-7.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/grids",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

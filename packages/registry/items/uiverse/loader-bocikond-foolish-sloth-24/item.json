@@ -1,0 +1,46 @@
+{
+  "name": "loader-bocikond-foolish-sloth-24",
+  "title": "Loader Foolish Sloth",
+  "description": "Loader de Uiverse.io creado por bociKond. Etiquetas: minimalist, loading, loader, animated, color, minimal.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "minimalist",
+    "loading",
+    "loader",
+    "animated",
+    "color",
+    "minimal"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderBocikondFoolishSloth24",
+  "files": [
+    "loader-bocikond-foolish-sloth-24.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/bociKond/foolish-sloth-24",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "bociKond",
+    "attribution": "From Uiverse.io by bociKond"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

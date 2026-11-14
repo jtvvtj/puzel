@@ -1,0 +1,9 @@
+{
+  "library": "tailblocks",
+  "title": "Tailblocks",
+  "url": "https://tailblocks.cc",
+  "repo": "https://github.com/mertJF/tailblocks",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Bloques de página de Tailblocks (versiones clara y oscura) portados de Tailwind v1 a v4 y convertidos con @tgh/html2jsx. Color de acento fijo: indigo."
+}

@@ -1,0 +1,51 @@
+{
+  "name": "input-priyanshugupta28-bitter-bulldog-63",
+  "title": "Campo Bitter Bulldog",
+  "description": "Campo de Uiverse.io creado por PriyanshuGupta28. Etiquetas: input, input effect, css input, html input, cool input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "input effect",
+    "css input",
+    "html input",
+    "cool input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputPriyanshugupta28BitterBulldog63",
+  "files": [
+    "input-priyanshugupta28-bitter-bulldog-63.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Name:"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/PriyanshuGupta28/bitter-bulldog-63",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "PriyanshuGupta28",
+    "attribution": "From Uiverse.io by PriyanshuGupta28"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

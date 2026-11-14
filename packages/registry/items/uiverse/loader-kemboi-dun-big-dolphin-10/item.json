@@ -1,0 +1,48 @@
+{
+  "name": "loader-kemboi-dun-big-dolphin-10",
+  "title": "Loader Big Dolphin",
+  "description": "Loader de Uiverse.io creado por Kemboi-Dun. Etiquetas: simple, animation, blue, minimalist, loading, loader, cube, animated.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "blue",
+    "minimalist",
+    "loading",
+    "loader",
+    "cube",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderKemboiDunBigDolphin10",
+  "files": [
+    "loader-kemboi-dun-big-dolphin-10.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Kemboi-Dun/big-dolphin-10",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kemboi-Dun",
+    "attribution": "From Uiverse.io by Kemboi-Dun"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

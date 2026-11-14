@@ -1,0 +1,39 @@
+{
+  "name": "loader-deri-kurniawan-young-wolverine-83",
+  "title": "Loader Young Wolverine",
+  "description": "Loader de Uiverse.io creado por Deri-Kurniawan.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderDeriKurniawanYoungWolverine83",
+  "files": [
+    "loader-deri-kurniawan-young-wolverine-83.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Deri-Kurniawan/young-wolverine-83",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deri-Kurniawan",
+    "attribution": "From Uiverse.io by Deri-Kurniawan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

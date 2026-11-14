@@ -1,0 +1,44 @@
+{
+  "name": "radio-aadium-massive-turtle-43",
+  "title": "Radio Massive Turtle",
+  "description": "Radio de Uiverse.io creado por aadium. Etiquetas: cyberpunk, radio, futuristic.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "cyberpunk",
+    "radio",
+    "futuristic"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioAadiumMassiveTurtle43",
+  "files": [
+    "radio-aadium-massive-turtle-43.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/aadium/massive-turtle-43",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "aadium",
+    "attribution": "From Uiverse.io by aadium"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

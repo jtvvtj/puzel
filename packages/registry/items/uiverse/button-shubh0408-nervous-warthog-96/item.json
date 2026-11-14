@@ -1,0 +1,50 @@
+{
+  "name": "button-shubh0408-nervous-warthog-96",
+  "title": "Botón Nervous Warthog",
+  "description": "Botón de Uiverse.io creado por Shubh0408. Etiquetas: button, toggle, click effect, toggle switch, tailwindbutton.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "toggle",
+    "click effect",
+    "toggle switch",
+    "tailwindbutton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonShubh0408NervousWarthog96",
+  "files": [
+    "button-shubh0408-nervous-warthog-96.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "𝝞"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Shubh0408/nervous-warthog-96",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Shubh0408",
+    "attribution": "From Uiverse.io by Shubh0408"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

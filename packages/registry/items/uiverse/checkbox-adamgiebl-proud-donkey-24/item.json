@@ -1,0 +1,42 @@
+{
+  "name": "checkbox-adamgiebl-proud-donkey-24",
+  "title": "Checkbox Proud Donkey",
+  "description": "Checkbox de Uiverse.io creado por adamgiebl. Etiquetas: checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxAdamgieblProudDonkey24",
+  "files": [
+    "checkbox-adamgiebl-proud-donkey-24.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/adamgiebl/proud-donkey-24",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "adamgiebl",
+    "attribution": "From Uiverse.io by adamgiebl"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "tooltip-elijahgummer-slimy-bobcat-84",
+  "title": "Tooltip Slimy Bobcat",
+  "description": "Tooltip de Uiverse.io creado por elijahgummer. Etiquetas: simple, tooltip, animation, blue, modern, transition.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "tooltip",
+    "animation",
+    "blue",
+    "modern",
+    "transition"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipElijahgummerSlimyBobcat84",
+  "files": [
+    "tooltip-elijahgummer-slimy-bobcat-84.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Uiverse.io"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahgummer/slimy-bobcat-84",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahgummer",
+    "attribution": "From Uiverse.io by elijahgummer"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "button-jaydipprajapati1910-big-horse-30",
+  "title": "Botón Big Horse",
+  "description": "Botón de Uiverse.io creado por JaydipPrajapati1910. Etiquetas: glassmorphism, animation, blue, button, circle.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "animation",
+    "blue",
+    "button",
+    "circle"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonJaydipprajapati1910BigHorse30",
+  "files": [
+    "button-jaydipprajapati1910-big-horse-30.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JaydipPrajapati1910/big-horse-30",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JaydipPrajapati1910",
+    "attribution": "From Uiverse.io by JaydipPrajapati1910"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

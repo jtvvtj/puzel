@@ -1,0 +1,43 @@
+{
+  "name": "loader-javierrocadev-hard-horse-30",
+  "title": "Loader Hard Horse",
+  "description": "Loader de Uiverse.io creado por Javierrocadev. Etiquetas: blue, loader, bounce animation, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "blue",
+    "loader",
+    "bounce animation",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderJavierrocadevHardHorse30",
+  "files": [
+    "loader-javierrocadev-hard-horse-30.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Javierrocadev/hard-horse-30",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Javierrocadev",
+    "attribution": "From Uiverse.io by Javierrocadev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "input-ozgeozkaraa01-sharp-rattlesnake-74",
+  "title": "Campo Sharp Rattlesnake",
+  "description": "Campo de Uiverse.io creado por ozgeozkaraa01. Etiquetas: input, input effect, hover input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "input effect",
+    "hover input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputOzgeozkaraa01SharpRattlesnake74",
+  "files": [
+    "input-ozgeozkaraa01-sharp-rattlesnake-74.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ozgeozkaraa01/sharp-rattlesnake-74",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ozgeozkaraa01",
+    "attribution": "From Uiverse.io by ozgeozkaraa01"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

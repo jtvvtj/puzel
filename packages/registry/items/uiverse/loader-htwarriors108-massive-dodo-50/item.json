@@ -1,0 +1,48 @@
+{
+  "name": "loader-htwarriors108-massive-dodo-50",
+  "title": "Loader Massive Dodo",
+  "description": "Loader de Uiverse.io creado por htwarriors108. Etiquetas: animation, 3d, loader, cube, rotate, animated, color, hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "3d",
+    "loader",
+    "cube",
+    "rotate",
+    "animated",
+    "color",
+    "hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderHtwarriors108MassiveDodo50",
+  "files": [
+    "loader-htwarriors108-massive-dodo-50.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/htwarriors108/massive-dodo-50",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "htwarriors108",
+    "attribution": "From Uiverse.io by htwarriors108"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

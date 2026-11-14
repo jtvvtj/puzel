@@ -1,0 +1,47 @@
+{
+  "name": "card-satwinder04-sour-panda-50",
+  "title": "Tarjeta Sour Panda",
+  "description": "Tarjeta de Uiverse.io creado por Satwinder04. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSatwinder04SourPanda50",
+  "files": [
+    "card-satwinder04-sour-panda-50.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Card description goes here."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Satwinder04/sour-panda-50",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Satwinder04",
+    "attribution": "From Uiverse.io by Satwinder04"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

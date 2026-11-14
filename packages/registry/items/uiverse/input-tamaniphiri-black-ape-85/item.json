@@ -1,0 +1,45 @@
+{
+  "name": "input-tamaniphiri-black-ape-85",
+  "title": "Campo Black Ape",
+  "description": "Campo de Uiverse.io creado por TamaniPhiri. Etiquetas: simple, email, input, login, login form, input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "email",
+    "input",
+    "login",
+    "login form",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputTamaniphiriBlackApe85",
+  "files": [
+    "input-tamaniphiri-black-ape-85.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/TamaniPhiri/black-ape-85",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TamaniPhiri",
+    "attribution": "From Uiverse.io by TamaniPhiri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "button-r7chardgh-shaggy-octopus-89",
+  "title": "Botón Shaggy Octopus",
+  "description": "Botón de Uiverse.io creado por r7chardgh. Etiquetas: button, hover, glitch.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "hover",
+    "glitch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonR7chardghShaggyOctopus89",
+  "files": [
+    "button-r7chardgh-shaggy-octopus-89.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "glitch"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/r7chardgh/shaggy-octopus-89",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "r7chardgh",
+    "attribution": "From Uiverse.io by r7chardgh"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

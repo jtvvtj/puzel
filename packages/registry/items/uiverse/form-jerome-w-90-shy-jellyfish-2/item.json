@@ -1,0 +1,51 @@
+{
+  "name": "form-jerome-w-90-shy-jellyfish-2",
+  "title": "Formulario Shy Jellyfish",
+  "description": "Formulario de Uiverse.io creado por Jerome-W-90. Etiquetas: animation, action, form, image, transition.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "action",
+    "form",
+    "image",
+    "transition"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormJeromeW90ShyJellyfish2",
+  "files": [
+    "form-jerome-w-90-shy-jellyfish-2.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Alternatively, you can select a file by"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Jerome-W-90/shy-jellyfish-2",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Jerome-W-90",
+    "attribution": "From Uiverse.io by Jerome-W-90"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

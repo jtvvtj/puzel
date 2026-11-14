@@ -1,0 +1,48 @@
+{
+  "name": "polls-3",
+  "title": "Encuesta: Rating poll",
+  "description": "Encuesta de HyperUI (Polls). Rating poll",
+  "library": "hyperui",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "polls"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Polls3",
+  "files": [
+    "polls-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Leave a rating"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/polls",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

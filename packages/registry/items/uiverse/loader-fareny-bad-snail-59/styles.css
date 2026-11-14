@@ -1,0 +1,90 @@
+.tgh-uiverse-loader-fareny-bad-snail-59 .loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #141218;
+}
+
+.tgh-uiverse-loader-fareny-bad-snail-59 .iconLoaderProgress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation-duration: 2s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-name: rotateLoader-tgh-uiverse-loader-fareny-bad-snail-59;
+}
+
+.tgh-uiverse-loader-fareny-bad-snail-59 .iconLoaderProgress svg {
+  stroke-width: 16px;
+  fill: none;
+  transform-origin: center;
+  z-index: 999;
+}
+
+.tgh-uiverse-loader-fareny-bad-snail-59 .iconLoaderProgressFirst circle, .tgh-uiverse-loader-fareny-bad-snail-59 .iconLoaderProgressSecond circle, .tgh-uiverse-loader-fareny-bad-snail-59 .iconLoaderProgressFirst, .tgh-uiverse-loader-fareny-bad-snail-59 .iconLoaderProgressSecond {
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.tgh-uiverse-loader-fareny-bad-snail-59 .iconLoaderProgressFirst circle, .tgh-uiverse-loader-fareny-bad-snail-59 .iconLoaderProgressSecond circle {
+  animation-duration: 3s;
+  border-radius: 15px;
+}
+
+.tgh-uiverse-loader-fareny-bad-snail-59 .iconLoaderProgressFirst, .tgh-uiverse-loader-fareny-bad-snail-59 .iconLoaderProgressSecond {
+  position: absolute;
+  animation-duration: 6s;
+}
+
+.tgh-uiverse-loader-fareny-bad-snail-59 .iconLoaderProgressFirst circle {
+  animation-name: circleFirst-tgh-uiverse-loader-fareny-bad-snail-59;
+  stroke-dasharray: 628, 628;
+  stroke-dashoffset: 0;
+  stroke: #7c57f4;
+  stroke-linecap: round;
+}
+
+.tgh-uiverse-loader-fareny-bad-snail-59 .iconLoaderProgressSecond {
+  transform: rotate(-14deg);
+}
+
+.tgh-uiverse-loader-fareny-bad-snail-59 .iconLoaderProgressSecond circle {
+  animation-name: circleSecond-tgh-uiverse-loader-fareny-bad-snail-59;
+  stroke-dasharray: 628, 628;
+  stroke-dashoffset: 0;
+  stroke: #bfb2f7;
+  stroke-linecap: round;
+}
+
+@keyframes circleFirst-tgh-uiverse-loader-fareny-bad-snail-59 {
+  from,
+  to {
+    stroke-dashoffset: 50;
+  }
+
+  50% {
+    stroke-dashoffset: 625;
+  }
+}
+
+@keyframes circleSecond-tgh-uiverse-loader-fareny-bad-snail-59 {
+  from,
+  to {
+    stroke-dashoffset: -625;
+  }
+
+  50% {
+    stroke-dashoffset: -50;
+  }
+}
+
+@keyframes rotateLoader-tgh-uiverse-loader-fareny-bad-snail-59 {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}

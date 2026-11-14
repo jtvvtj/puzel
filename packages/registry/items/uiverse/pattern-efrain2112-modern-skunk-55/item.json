@@ -1,0 +1,43 @@
+{
+  "name": "pattern-efrain2112-modern-skunk-55",
+  "title": "Patrón Modern Skunk",
+  "description": "Patrón de Uiverse.io creado por Efrain2112. Etiquetas: simple, white, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "white",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternEfrain2112ModernSkunk55",
+  "files": [
+    "pattern-efrain2112-modern-skunk-55.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Efrain2112/modern-skunk-55",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Efrain2112",
+    "attribution": "From Uiverse.io by Efrain2112"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

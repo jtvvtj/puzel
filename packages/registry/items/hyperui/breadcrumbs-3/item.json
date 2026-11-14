@@ -1,0 +1,48 @@
+{
+  "name": "breadcrumbs-3",
+  "title": "Migas de pan: Slash divider",
+  "description": "Migas de pan de HyperUI (Breadcrumbs). Slash divider",
+  "library": "hyperui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "breadcrumbs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Breadcrumbs3",
+  "files": [
+    "breadcrumbs-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Category"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/breadcrumbs",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

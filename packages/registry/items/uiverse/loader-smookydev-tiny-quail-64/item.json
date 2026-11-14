@@ -1,0 +1,45 @@
+{
+  "name": "loader-smookydev-tiny-quail-64",
+  "title": "Loader Tiny Quail",
+  "description": "Loader de Uiverse.io creado por SmookyDev. Etiquetas: animation, loader, circle loader, effect loader, loading animation, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loader",
+    "circle loader",
+    "effect loader",
+    "loading animation",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderSmookydevTinyQuail64",
+  "files": [
+    "loader-smookydev-tiny-quail-64.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SmookyDev/tiny-quail-64",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SmookyDev",
+    "attribution": "From Uiverse.io by SmookyDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

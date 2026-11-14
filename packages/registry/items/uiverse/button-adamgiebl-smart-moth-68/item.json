@@ -1,0 +1,51 @@
+{
+  "name": "button-adamgiebl-smart-moth-68",
+  "title": "Botón Smart Moth",
+  "description": "Botón de Uiverse.io creado por adamgiebl. Etiquetas: icon, animation, button, send, fly.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "animation",
+    "button",
+    "send",
+    "fly"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAdamgieblSmartMoth68",
+  "files": [
+    "button-adamgiebl-smart-moth-68.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/adamgiebl/smart-moth-68",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "adamgiebl",
+    "attribution": "From Uiverse.io by adamgiebl"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

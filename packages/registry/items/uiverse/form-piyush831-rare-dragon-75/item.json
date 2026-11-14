@@ -1,0 +1,49 @@
+{
+  "name": "form-piyush831-rare-dragon-75",
+  "title": "Formulario Rare Dragon",
+  "description": "Formulario de Uiverse.io creado por Piyush831. Etiquetas: form, creative, box-shadow.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "creative",
+    "box-shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormPiyush831RareDragon75",
+  "files": [
+    "form-piyush831-rare-dragon-75.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Log-in"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Piyush831/rare-dragon-75",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Piyush831",
+    "attribution": "From Uiverse.io by Piyush831"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

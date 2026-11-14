@@ -1,0 +1,54 @@
+{
+  "name": "card-aryan-81-rare-rattlesnake-22",
+  "title": "Tarjeta Rare Rattlesnake",
+  "description": "Tarjeta de Uiverse.io creado por Aryan-81. Etiquetas: card, black, square, gradient, minimalistic, card, neon, glow.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "black",
+    "square",
+    "gradient",
+    "minimalistic",
+    "card",
+    "neon",
+    "glow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAryan81RareRattlesnake22",
+  "files": [
+    "card-aryan-81-rare-rattlesnake-22.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "More Info"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Aryan-81/rare-rattlesnake-22",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Aryan-81",
+    "attribution": "From Uiverse.io by Aryan-81"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

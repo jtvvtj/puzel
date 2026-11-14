@@ -1,0 +1,61 @@
+.tgh-uiverse-button-metablue2000-hard-fly-61 .button {
+  cursor: pointer;
+  border-radius: 15px;
+  border: solid 3px #a86bdd;
+  width: 210px;
+  height: 75px;
+  transform: rotate3d(1, 1, 1, 335deg);
+  padding-left: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(#bf76f9, #9a48dd);
+  backdrop-filter: blur(2px, black);
+  box-shadow: -8px 7px 1px #865ba9;
+  transition: all 0.4s ease-in-out;
+}
+
+.tgh-uiverse-button-metablue2000-hard-fly-61 .arrow {
+  padding: 5px;
+  width: 55px;
+  transition: all 0.4s ease-in-out;
+}
+
+.tgh-uiverse-button-metablue2000-hard-fly-61 .msg {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tgh-uiverse-button-metablue2000-hard-fly-61 .button:hover .arrow {
+  transform: translateX(5px);
+}
+
+.tgh-uiverse-button-metablue2000-hard-fly-61 .button:hover {
+  transform: translateX(10px);
+}
+
+.tgh-uiverse-button-metablue2000-hard-fly-61 .button p span {
+  display: inline-block;
+  opacity: 1;
+  animation: slideDown 0.8s ease forwards calc(var(--i) * 0.03s);
+}
+.tgh-uiverse-button-metablue2000-hard-fly-61 .button:hover p span {
+  opacity: 1;
+  animation: wave-tgh-uiverse-button-metablue2000-hard-fly-61 0.5s ease forwards calc(var(--i) * 0.02s);
+}
+@keyframes wave-tgh-uiverse-button-metablue2000-hard-fly-61 {
+  30% {
+    opacity: 1;
+    transform: translateY(12px) translateX(0) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px) translateX(0) rotate(0);
+    color: var(--primary);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) rotate(0);
+  }
+}

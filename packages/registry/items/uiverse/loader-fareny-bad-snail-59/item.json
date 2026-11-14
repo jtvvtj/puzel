@@ -1,0 +1,47 @@
+{
+  "name": "loader-fareny-bad-snail-59",
+  "title": "Loader Bad Snail",
+  "description": "Loader de Uiverse.io creado por Fareny. Etiquetas: simple, purple, loader, like, circle, html, css.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "purple",
+    "loader",
+    "like",
+    "circle",
+    "html",
+    "css"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderFarenyBadSnail59",
+  "files": [
+    "loader-fareny-bad-snail-59.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Fareny/bad-snail-59",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Fareny",
+    "attribution": "From Uiverse.io by Fareny"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

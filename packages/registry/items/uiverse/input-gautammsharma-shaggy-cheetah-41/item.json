@@ -1,0 +1,46 @@
+{
+  "name": "input-gautammsharma-shaggy-cheetah-41",
+  "title": "Campo Shaggy Cheetah",
+  "description": "Campo de Uiverse.io creado por Gautammsharma. Etiquetas: clean, material design, minimalist, input, search, glow.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "clean",
+    "material design",
+    "minimalist",
+    "input",
+    "search",
+    "glow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputGautammsharmaShaggyCheetah41",
+  "files": [
+    "input-gautammsharma-shaggy-cheetah-41.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Gautammsharma/shaggy-cheetah-41",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gautammsharma",
+    "attribution": "From Uiverse.io by Gautammsharma"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

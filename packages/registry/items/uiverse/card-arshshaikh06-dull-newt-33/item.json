@@ -1,0 +1,52 @@
+{
+  "name": "card-arshshaikh06-dull-newt-33",
+  "title": "Tarjeta Dull Newt",
+  "description": "Tarjeta de Uiverse.io creado por arshshaikh06. Etiquetas: card, fluid, animated, colorful, palette, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "fluid",
+    "animated",
+    "colorful",
+    "palette",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardArshshaikh06DullNewt33",
+  "files": [
+    "card-arshshaikh06-dull-newt-33.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "#CECE5A"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/arshshaikh06/dull-newt-33",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "arshshaikh06",
+    "attribution": "From Uiverse.io by arshshaikh06"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

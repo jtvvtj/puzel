@@ -1,0 +1,52 @@
+{
+  "name": "card-elektroraks-sour-otter-25",
+  "title": "Tarjeta Sour Otter",
+  "description": "Tarjeta de Uiverse.io creado por ElektroRaks. Etiquetas: card, polygon, blur filter, text animation, rotate, clip-path.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "polygon",
+    "blur filter",
+    "text animation",
+    "rotate",
+    "clip-path"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardElektroraksSourOtter25",
+  "files": [
+    "card-elektroraks-sour-otter-25.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Custom card"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ElektroRaks/sour-otter-25",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ElektroRaks",
+    "attribution": "From Uiverse.io by ElektroRaks"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

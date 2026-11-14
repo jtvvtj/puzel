@@ -1,0 +1,47 @@
+{
+  "name": "hero-4",
+  "title": "Hero 4",
+  "description": "Hero de Mamba UI (componente hero4), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "hero"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "hero"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero4",
+  "files": [
+    "hero-4.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Suspendisse"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/hero",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

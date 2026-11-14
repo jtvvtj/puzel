@@ -1,0 +1,45 @@
+{
+  "name": "checkbox-elijahgummer-friendly-wombat-2",
+  "title": "Checkbox Friendly Wombat",
+  "description": "Checkbox de Uiverse.io creado por elijahgummer. Etiquetas: simple, animation, green, checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "green",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxElijahgummerFriendlyWombat2",
+  "files": [
+    "checkbox-elijahgummer-friendly-wombat-2.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahgummer/friendly-wombat-2",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahgummer",
+    "attribution": "From Uiverse.io by elijahgummer"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "button-jdm-encompass-clever-lizard-42",
+  "title": "Botón Clever Lizard",
+  "description": "Botón de Uiverse.io creado por jdm-encompass. Etiquetas: button, social media, animated, follow.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "social media",
+    "animated",
+    "follow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonJdmEncompassCleverLizard42",
+  "files": [
+    "button-jdm-encompass-clever-lizard-42.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/jdm-encompass/clever-lizard-42",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "jdm-encompass",
+    "attribution": "From Uiverse.io by jdm-encompass"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

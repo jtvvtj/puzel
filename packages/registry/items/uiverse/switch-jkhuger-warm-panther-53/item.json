@@ -1,0 +1,41 @@
+{
+  "name": "switch-jkhuger-warm-panther-53",
+  "title": "Interruptor Warm Panther",
+  "description": "Interruptor de Uiverse.io creado por JkHuger. Etiquetas: switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchJkhugerWarmPanther53",
+  "files": [
+    "switch-jkhuger-warm-panther-53.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JkHuger/warm-panther-53",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JkHuger",
+    "attribution": "From Uiverse.io by JkHuger"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

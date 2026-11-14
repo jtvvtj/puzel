@@ -1,0 +1,47 @@
+{
+  "name": "checkbox-gamerlord295-shaggy-mule-36",
+  "title": "Checkbox Shaggy Mule",
+  "description": "Checkbox de Uiverse.io creado por gamerlord295. Etiquetas: checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CheckboxGamerlord295ShaggyMule36",
+  "files": [
+    "checkbox-gamerlord295-shaggy-mule-36.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Front-end"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gamerlord295/shaggy-mule-36",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gamerlord295",
+    "attribution": "From Uiverse.io by gamerlord295"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

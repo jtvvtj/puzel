@@ -1,0 +1,50 @@
+{
+  "name": "button-santhoshsj-dev-slimy-lionfish-25",
+  "title": "Botón Slimy Lionfish",
+  "description": "Botón de Uiverse.io creado por SanthoshSJ-Dev. Etiquetas: glassmorphism, button, colorful, battery.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "button",
+    "colorful",
+    "battery"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonSanthoshsjDevSlimyLionfish25",
+  "files": [
+    "button-santhoshsj-dev-slimy-lionfish-25.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Battery"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SanthoshSJ-Dev/slimy-lionfish-25",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SanthoshSJ-Dev",
+    "attribution": "From Uiverse.io by SanthoshSJ-Dev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

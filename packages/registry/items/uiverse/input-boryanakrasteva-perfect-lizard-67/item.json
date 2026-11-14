@@ -1,0 +1,42 @@
+{
+  "name": "input-boryanakrasteva-perfect-lizard-67",
+  "title": "Campo Perfect Lizard",
+  "description": "Campo de Uiverse.io creado por boryanakrasteva. Etiquetas: input, search.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "search"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputBoryanakrastevaPerfectLizard67",
+  "files": [
+    "input-boryanakrasteva-perfect-lizard-67.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/boryanakrasteva/perfect-lizard-67",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "boryanakrasteva",
+    "attribution": "From Uiverse.io by boryanakrasteva"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

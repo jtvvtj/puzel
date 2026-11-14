@@ -1,0 +1,41 @@
+{
+  "name": "card-gerente-s4v1t4r-shaggy-kangaroo-21",
+  "title": "Tarjeta Shaggy Kangaroo",
+  "description": "Tarjeta de Uiverse.io creado por Gerente-S4V1T4R. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardGerenteS4v1t4rShaggyKangaroo21",
+  "files": [
+    "card-gerente-s4v1t4r-shaggy-kangaroo-21.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Gerente-S4V1T4R/shaggy-kangaroo-21",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gerente-S4V1T4R",
+    "attribution": "From Uiverse.io by Gerente-S4V1T4R"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "loader-carhtube-happy-puma-68",
+  "title": "Loader Happy Puma",
+  "description": "Loader de Uiverse.io creado por carhtube. Etiquetas: animation, loading, loader, circle loader, click animation, effect loader, bounce animation, 3d loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loading",
+    "loader",
+    "circle loader",
+    "click animation",
+    "effect loader",
+    "bounce animation",
+    "3d loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderCarhtubeHappyPuma68",
+  "files": [
+    "loader-carhtube-happy-puma-68.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/carhtube/happy-puma-68",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "carhtube",
+    "attribution": "From Uiverse.io by carhtube"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

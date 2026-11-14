@@ -1,0 +1,43 @@
+{
+  "name": "loader-bodyhc-wonderful-panther-25",
+  "title": "Loader Wonderful Panther",
+  "description": "Loader de Uiverse.io creado por Bodyhc. Etiquetas: loading, loader, circle loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "loader",
+    "circle loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderBodyhcWonderfulPanther25",
+  "files": [
+    "loader-bodyhc-wonderful-panther-25.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Bodyhc/wonderful-panther-25",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Bodyhc",
+    "attribution": "From Uiverse.io by Bodyhc"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

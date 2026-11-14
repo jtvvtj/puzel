@@ -1,0 +1,47 @@
+{
+  "name": "card-selfmadesystem-smooth-vampirebat-98",
+  "title": "Tarjeta Smooth Vampirebat",
+  "description": "Tarjeta de Uiverse.io creado por SelfMadeSystem. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSelfmadesystemSmoothVampirebat98",
+  "files": [
+    "card-selfmadesystem-smooth-vampirebat-98.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SelfMadeSystem/smooth-vampirebat-98",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SelfMadeSystem",
+    "attribution": "From Uiverse.io by SelfMadeSystem"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

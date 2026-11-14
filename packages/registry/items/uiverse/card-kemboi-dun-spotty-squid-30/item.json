@@ -1,0 +1,47 @@
+{
+  "name": "card-kemboi-dun-spotty-squid-30",
+  "title": "Tarjeta Spotty Squid",
+  "description": "Tarjeta de Uiverse.io creado por Kemboi-Dun. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardKemboiDunSpottySquid30",
+  "files": [
+    "card-kemboi-dun-spotty-squid-30.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "johndoe@admin: ~"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Kemboi-Dun/spotty-squid-30",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kemboi-Dun",
+    "attribution": "From Uiverse.io by Kemboi-Dun"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "input-cybercom682-witty-mouse-32",
+  "title": "Campo Witty Mouse",
+  "description": "Campo de Uiverse.io creado por Cybercom682. Etiquetas: input, number, quantity.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "number",
+    "quantity"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputCybercom682WittyMouse32",
+  "files": [
+    "input-cybercom682-witty-mouse-32.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Cybercom682/witty-mouse-32",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Cybercom682",
+    "attribution": "From Uiverse.io by Cybercom682"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

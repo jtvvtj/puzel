@@ -1,0 +1,41 @@
+{
+  "name": "loader-mrhyddenn-sweet-fish-92",
+  "title": "Loader Sweet Fish",
+  "description": "Loader de Uiverse.io creado por mrhyddenn. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderMrhyddennSweetFish92",
+  "files": [
+    "loader-mrhyddenn-sweet-fish-92.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mrhyddenn/sweet-fish-92",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mrhyddenn",
+    "attribution": "From Uiverse.io by mrhyddenn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

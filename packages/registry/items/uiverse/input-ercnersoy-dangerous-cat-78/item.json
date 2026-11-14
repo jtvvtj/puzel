@@ -1,0 +1,42 @@
+{
+  "name": "input-ercnersoy-dangerous-cat-78",
+  "title": "Campo Dangerous Cat",
+  "description": "Campo de Uiverse.io creado por ercnersoy. Etiquetas: neumorphism, input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputErcnersoyDangerousCat78",
+  "files": [
+    "input-ercnersoy-dangerous-cat-78.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ercnersoy/dangerous-cat-78",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ercnersoy",
+    "attribution": "From Uiverse.io by ercnersoy"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

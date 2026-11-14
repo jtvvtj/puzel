@@ -1,0 +1,51 @@
+{
+  "name": "card-cobp-itchy-ape-77",
+  "title": "Tarjeta Itchy Ape",
+  "description": "Tarjeta de Uiverse.io creado por Cobp. Etiquetas: material design, animation, 3d, card, modern.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "animation",
+    "3d",
+    "card",
+    "modern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardCobpItchyApe77",
+  "files": [
+    "card-cobp-itchy-ape-77.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Access the list (Topic)"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Cobp/itchy-ape-77",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Cobp",
+    "attribution": "From Uiverse.io by Cobp"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

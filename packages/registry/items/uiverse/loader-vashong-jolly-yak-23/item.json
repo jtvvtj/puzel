@@ -1,0 +1,44 @@
+{
+  "name": "loader-vashong-jolly-yak-23",
+  "title": "Loader Jolly Yak",
+  "description": "Loader de Uiverse.io creado por VashonG. Etiquetas: loader, disney, magical, wand.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "disney",
+    "magical",
+    "wand"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderVashongJollyYak23",
+  "files": [
+    "loader-vashong-jolly-yak-23.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/VashonG/jolly-yak-23",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "VashonG",
+    "attribution": "From Uiverse.io by VashonG"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

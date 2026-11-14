@@ -1,0 +1,48 @@
+{
+  "name": "switch-yaya12085-lovely-firefox-94",
+  "title": "Interruptor Lovely Firefox",
+  "description": "Interruptor de Uiverse.io creado por Yaya12085. Etiquetas: neumorphism, skeuomorphism, icon, 3d, button, switch, realistic, toggle.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "skeuomorphism",
+    "icon",
+    "3d",
+    "button",
+    "switch",
+    "realistic",
+    "toggle"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchYaya12085LovelyFirefox94",
+  "files": [
+    "switch-yaya12085-lovely-firefox-94.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Yaya12085/lovely-firefox-94",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Yaya12085",
+    "attribution": "From Uiverse.io by Yaya12085"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

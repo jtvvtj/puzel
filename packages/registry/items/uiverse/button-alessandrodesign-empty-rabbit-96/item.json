@@ -1,0 +1,47 @@
+{
+  "name": "button-alessandrodesign-empty-rabbit-96",
+  "title": "Botón Empty Rabbit",
+  "description": "Botón de Uiverse.io creado por alessandrodesign. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAlessandrodesignEmptyRabbit96",
+  "files": [
+    "button-alessandrodesign-empty-rabbit-96.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/alessandrodesign/empty-rabbit-96",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "alessandrodesign",
+    "attribution": "From Uiverse.io by alessandrodesign"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

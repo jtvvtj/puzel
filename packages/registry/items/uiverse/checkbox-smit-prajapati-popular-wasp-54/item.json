@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-smit-prajapati-popular-wasp-54",
+  "title": "Checkbox Popular Wasp",
+  "description": "Checkbox de Uiverse.io creado por Smit-Prajapati. Etiquetas: checkbox, cool checkbox, checkmark.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "cool checkbox",
+    "checkmark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxSmitPrajapatiPopularWasp54",
+  "files": [
+    "checkbox-smit-prajapati-popular-wasp-54.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Smit-Prajapati/popular-wasp-54",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Smit-Prajapati",
+    "attribution": "From Uiverse.io by Smit-Prajapati"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

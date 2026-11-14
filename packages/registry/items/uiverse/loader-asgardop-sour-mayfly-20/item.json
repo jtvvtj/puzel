@@ -1,0 +1,48 @@
+{
+  "name": "loader-asgardop-sour-mayfly-20",
+  "title": "Loader Sour Mayfly",
+  "description": "Loader de Uiverse.io creado por asgardOP. Etiquetas: animation, alert, notification, loading, loader, dark, wave, css.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "alert",
+    "notification",
+    "loading",
+    "loader",
+    "dark",
+    "wave",
+    "css"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAsgardopSourMayfly20",
+  "files": [
+    "loader-asgardop-sour-mayfly-20.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/asgardOP/sour-mayfly-20",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "asgardOP",
+    "attribution": "From Uiverse.io by asgardOP"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

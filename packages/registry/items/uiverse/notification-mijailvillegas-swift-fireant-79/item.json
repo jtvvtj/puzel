@@ -1,0 +1,47 @@
+{
+  "name": "notification-mijailvillegas-swift-fireant-79",
+  "title": "Notificación Swift Fireant",
+  "description": "Notificación de Uiverse.io creado por MijailVillegas. Etiquetas: notification.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "notification"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "NotificationMijailvillegasSwiftFireant79",
+  "files": [
+    "notification-mijailvillegas-swift-fireant-79.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Reload or click ↓"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MijailVillegas/swift-fireant-79",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MijailVillegas",
+    "attribution": "From Uiverse.io by MijailVillegas"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

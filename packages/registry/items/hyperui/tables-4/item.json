@@ -1,0 +1,48 @@
+{
+  "name": "tables-4",
+  "title": "Tabla: Sticky headings",
+  "description": "Tabla de HyperUI (Tables). Sticky headings",
+  "library": "hyperui",
+  "categories": [
+    "table"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "tables"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tables4",
+  "files": [
+    "tables-4.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Familiar/Vampire Hunter"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/tables",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,55 @@
+{
+  "name": "checkbox-leonkohli-wise-puma-87",
+  "title": "Checkbox Wise Puma",
+  "description": "Checkbox de Uiverse.io creado por LeonKohli. Etiquetas: icon, animation, minimalist, checkbox, rounded, smooth, light, clean.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "animation",
+    "minimalist",
+    "checkbox",
+    "rounded",
+    "smooth",
+    "light",
+    "clean"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxLeonkohliWisePuma87",
+  "files": [
+    "checkbox-leonkohli-wise-puma-87.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Check me!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/LeonKohli/wise-puma-87",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LeonKohli",
+    "attribution": "From Uiverse.io by LeonKohli"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "switch-omar-alghaish-smooth-chipmunk-60",
+  "title": "Interruptor Smooth Chipmunk",
+  "description": "Interruptor de Uiverse.io creado por omar-alghaish. Etiquetas: switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchOmarAlghaishSmoothChipmunk60",
+  "files": [
+    "switch-omar-alghaish-smooth-chipmunk-60.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/omar-alghaish/smooth-chipmunk-60",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "omar-alghaish",
+    "attribution": "From Uiverse.io by omar-alghaish"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

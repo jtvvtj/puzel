@@ -1,0 +1,50 @@
+{
+  "name": "tooltip-theleaderofenemy-rotten-liger-72",
+  "title": "Tooltip Rotten Liger",
+  "description": "Tooltip de Uiverse.io creado por theleaderofenemy. Etiquetas: simple, tooltip, action, light.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "tooltip",
+    "action",
+    "light"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipTheleaderofenemyRottenLiger72",
+  "files": [
+    "tooltip-theleaderofenemy-rotten-liger-72.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Uiverse.io"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/theleaderofenemy/rotten-liger-72",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "theleaderofenemy",
+    "attribution": "From Uiverse.io by theleaderofenemy"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

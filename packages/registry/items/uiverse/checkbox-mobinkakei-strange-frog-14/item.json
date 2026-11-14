@@ -1,0 +1,43 @@
+{
+  "name": "checkbox-mobinkakei-strange-frog-14",
+  "title": "Checkbox Strange Frog",
+  "description": "Checkbox de Uiverse.io creado por mobinkakei. Etiquetas: checkbox, lock.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "lock"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxMobinkakeiStrangeFrog14",
+  "files": [
+    "checkbox-mobinkakei-strange-frog-14.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mobinkakei/strange-frog-14",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mobinkakei",
+    "attribution": "From Uiverse.io by mobinkakei"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

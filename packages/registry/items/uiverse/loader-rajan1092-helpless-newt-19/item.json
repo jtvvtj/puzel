@@ -1,0 +1,42 @@
+{
+  "name": "loader-rajan1092-helpless-newt-19",
+  "title": "Loader Helpless Newt",
+  "description": "Loader de Uiverse.io creado por Rajan1092. Etiquetas: 3d loader, dotted loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "3d loader",
+    "dotted loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderRajan1092HelplessNewt19",
+  "files": [
+    "loader-rajan1092-helpless-newt-19.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Rajan1092/helpless-newt-19",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Rajan1092",
+    "attribution": "From Uiverse.io by Rajan1092"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

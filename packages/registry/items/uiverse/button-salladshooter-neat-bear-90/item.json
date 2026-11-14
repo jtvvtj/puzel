@@ -1,0 +1,49 @@
+{
+  "name": "button-salladshooter-neat-bear-90",
+  "title": "Botón Neat Bear",
+  "description": "Botón de Uiverse.io creado por SalladShooter. Etiquetas: simple, gradient, button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "gradient",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonSalladshooterNeatBear90",
+  "files": [
+    "button-salladshooter-neat-bear-90.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Share"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SalladShooter/neat-bear-90",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SalladShooter",
+    "attribution": "From Uiverse.io by SalladShooter"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

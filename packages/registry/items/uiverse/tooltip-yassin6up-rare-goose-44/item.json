@@ -1,0 +1,53 @@
+{
+  "name": "tooltip-yassin6up-rare-goose-44",
+  "title": "Tooltip Rare Goose",
+  "description": "Tooltip de Uiverse.io creado por Yassin6up. Etiquetas: simple, material design, tooltip, subscription, 3d, action, black.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "tooltip",
+    "subscription",
+    "3d",
+    "action",
+    "black"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipYassin6upRareGoose44",
+  "files": [
+    "tooltip-yassin6up-rare-goose-44.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Uiverse.io"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Yassin6up/rare-goose-44",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Yassin6up",
+    "attribution": "From Uiverse.io by Yassin6up"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

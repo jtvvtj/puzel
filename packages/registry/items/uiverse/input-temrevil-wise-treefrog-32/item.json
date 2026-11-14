@@ -1,0 +1,40 @@
+{
+  "name": "input-temrevil-wise-treefrog-32",
+  "title": "Campo Wise Treefrog",
+  "description": "Campo de Uiverse.io creado por TemRevil.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputTemrevilWiseTreefrog32",
+  "files": [
+    "input-temrevil-wise-treefrog-32.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/TemRevil/wise-treefrog-32",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TemRevil",
+    "attribution": "From Uiverse.io by TemRevil"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

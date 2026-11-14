@@ -1,0 +1,46 @@
+{
+  "name": "pattern-isweat-exe-ancient-bulldog-55",
+  "title": "Patrón Ancient Bulldog",
+  "description": "Patrón de Uiverse.io creado por iSweat-exe. Etiquetas: material design, glassmorphism, success, pattern, background, 3d.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "glassmorphism",
+    "success",
+    "pattern",
+    "background",
+    "3d"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternIsweatExeAncientBulldog55",
+  "files": [
+    "pattern-isweat-exe-ancient-bulldog-55.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/iSweat-exe/ancient-bulldog-55",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "iSweat-exe",
+    "attribution": "From Uiverse.io by iSweat-exe"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

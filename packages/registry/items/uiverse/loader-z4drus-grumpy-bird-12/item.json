@@ -1,0 +1,48 @@
+{
+  "name": "loader-z4drus-grumpy-bird-12",
+  "title": "Loader Grumpy Bird",
+  "description": "Loader de Uiverse.io creado por Z4drus. Etiquetas: simple, glassmorphism, minimalist, white, black, loading, loader, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "glassmorphism",
+    "minimalist",
+    "white",
+    "black",
+    "loading",
+    "loader",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderZ4drusGrumpyBird12",
+  "files": [
+    "loader-z4drus-grumpy-bird-12.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Z4drus/grumpy-bird-12",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Z4drus",
+    "attribution": "From Uiverse.io by Z4drus"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

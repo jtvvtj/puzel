@@ -1,0 +1,54 @@
+{
+  "name": "carts-3",
+  "title": "Carrito: Page",
+  "description": "Carrito de HyperUI (Carts). Page",
+  "library": "hyperui",
+  "categories": [
+    "card",
+    "list"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "carts"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Carts3",
+  "files": [
+    "carts-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Basic Tee 6-Pack"
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "View my cart (2)"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/carts",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

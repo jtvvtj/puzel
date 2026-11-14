@@ -1,0 +1,42 @@
+{
+  "name": "checkbox-boryanakrasteva-calm-lionfish-10",
+  "title": "Checkbox Calm Lionfish",
+  "description": "Checkbox de Uiverse.io creado por boryanakrasteva. Etiquetas: checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxBoryanakrastevaCalmLionfish10",
+  "files": [
+    "checkbox-boryanakrasteva-calm-lionfish-10.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/boryanakrasteva/calm-lionfish-10",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "boryanakrasteva",
+    "attribution": "From Uiverse.io by boryanakrasteva"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

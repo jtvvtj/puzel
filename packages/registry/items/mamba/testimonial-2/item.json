@@ -1,0 +1,47 @@
+{
+  "name": "testimonial-2",
+  "title": "Testimonios 2",
+  "description": "Testimonios de Mamba UI (componente testimonial2), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "testimonial"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Testimonial2",
+  "files": [
+    "testimonial-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "What our customers are saying about us"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/testimonial",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

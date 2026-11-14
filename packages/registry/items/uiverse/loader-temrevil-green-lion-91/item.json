@@ -1,0 +1,48 @@
+{
+  "name": "loader-temrevil-green-lion-91",
+  "title": "Loader Green Lion",
+  "description": "Loader de Uiverse.io creado por TemRevil. Etiquetas: simple, blue, loading, loader, game, circle loader, effect loader, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "blue",
+    "loading",
+    "loader",
+    "game",
+    "circle loader",
+    "effect loader",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderTemrevilGreenLion91",
+  "files": [
+    "loader-temrevil-green-lion-91.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/TemRevil/green-lion-91",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TemRevil",
+    "attribution": "From Uiverse.io by TemRevil"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

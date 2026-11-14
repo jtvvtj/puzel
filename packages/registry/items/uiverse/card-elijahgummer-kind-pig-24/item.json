@@ -1,0 +1,53 @@
+{
+  "name": "card-elijahgummer-kind-pig-24",
+  "title": "Tarjeta Kind Pig",
+  "description": "Tarjeta de Uiverse.io creado por elijahgummer. Etiquetas: glassmorphism, animation, badge, card, glass, version, shiny.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "animation",
+    "badge",
+    "card",
+    "glass",
+    "version",
+    "shiny"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardElijahgummerKindPig24",
+  "files": [
+    "card-elijahgummer-kind-pig-24.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "v2.7"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahgummer/kind-pig-24",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahgummer",
+    "attribution": "From Uiverse.io by elijahgummer"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

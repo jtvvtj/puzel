@@ -1,0 +1,49 @@
+{
+  "name": "form-praashoo7-bitter-pig-24",
+  "title": "Formulario Bitter Pig",
+  "description": "Formulario de Uiverse.io creado por Praashoo7. Etiquetas: login, form, stitched.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "login",
+    "form",
+    "stitched"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormPraashoo7BitterPig24",
+  "files": [
+    "form-praashoo7-bitter-pig-24.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Submit"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Praashoo7/bitter-pig-24",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Praashoo7",
+    "attribution": "From Uiverse.io by Praashoo7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

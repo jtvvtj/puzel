@@ -1,0 +1,204 @@
+.tgh-uiverse-card-nayzerftn-mighty-goat-69 .card {
+  height: 350px;
+  width: 300px;
+  overflow: hidden;
+  border: none;
+  border-radius: 10px;
+  background-image: linear-gradient(to bottom right,darkblue, 180px,purple);
+  filter: blur(0.4px);
+  box-shadow: -10px 10px 15px black;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  transition: all 1s linear;
+  animation: fly-tgh-uiverse-card-nayzerftn-mighty-goat-69 4s linear infinite alternate;
+}
+
+.tgh-uiverse-card-nayzerftn-mighty-goat-69 .card::before {
+  content: '';
+  position: absolute;
+  height: 100%;
+  width: 800px;
+  top: 0;
+  z-index: -1;
+  background-image: linear-gradient(180deg, rgb(0, 183, 255), rgb(255, 48, 255));
+  animation: rotate-tgh-uiverse-card-nayzerftn-mighty-goat-69 5s linear infinite;
+  transition: all 0.2s linear;
+}
+
+.tgh-uiverse-card-nayzerftn-mighty-goat-69 .card::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  z-index: -1;
+  border-radius: 10px;
+  background-image: linear-gradient(to bottom right,darkblue, 180px,purple);
+}
+
+@keyframes rotate-tgh-uiverse-card-nayzerftn-mighty-goat-69 {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fly-tgh-uiverse-card-nayzerftn-mighty-goat-69 {
+  0% {
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(10px);
+  }
+}
+
+.tgh-uiverse-card-nayzerftn-mighty-goat-69 .heading {
+  margin-top: 30px;
+  font-size: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tgh-uiverse-card-nayzerftn-mighty-goat-69 .content {
+  height: 150px;
+  width: auto;
+  font-size: 20px;
+  font-family: monospace;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item {
+  border-radius: 10px;
+  height: 100px;
+  width: 100px;
+  margin-top: 15px;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item--create:hover {
+  transition: all 0.3s linear;
+  transform: translateY(-10px);
+  background-color: rgb(48, 48, 48);
+}
+
+.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item--inspire:hover {
+  transition: all 0.3s linear;
+  transform: translateY(-10px);
+  background-color: grey;
+}
+
+.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item--post:hover {
+  transition: all 0.3s linear;
+  transform: translateY(-10px);
+  background-color: purple;
+}
+
+.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item svg {
+  fill: #ffffff;
+  height: 26px;
+  margin-bottom: 10px;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item .item--create {
+  border: 1px solid white;
+}
+
+.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item--create svg {
+  animation: spin-tgh-uiverse-card-nayzerftn-mighty-goat-69 2s linear infinite;
+}
+
+.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item--post svg {
+  animation: flying-tgh-uiverse-card-nayzerftn-mighty-goat-69 2s linear infinite alternate;
+}
+
+.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item--inspire svg {
+  animation: flash-tgh-uiverse-card-nayzerftn-mighty-goat-69 2s linear infinite;
+}
+
+@keyframes flash-tgh-uiverse-card-nayzerftn-mighty-goat-69 {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes flying-tgh-uiverse-card-nayzerftn-mighty-goat-69 {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-2px);
+  }
+
+  100% {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes spin-tgh-uiverse-card-nayzerftn-mighty-goat-69 {
+  from {
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tgh-uiverse-card-nayzerftn-mighty-goat-69 button {
+  height: 40px;
+  width: auto;
+  background: transparent;
+  border: 2px solid white;
+  border-radius: 5px;
+  font-size: 15px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 10px 10px;
+  margin-top: 55px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: all 0.5s ease;
+  color: white;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.tgh-uiverse-card-nayzerftn-mighty-goat-69 button:hover {
+  filter: blur(1px);
+  transform: scale(1.1);
+}

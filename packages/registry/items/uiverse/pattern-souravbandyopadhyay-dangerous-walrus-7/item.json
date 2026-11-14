@@ -1,0 +1,44 @@
+{
+  "name": "pattern-souravbandyopadhyay-dangerous-walrus-7",
+  "title": "Patrón Dangerous Walrus",
+  "description": "Patrón de Uiverse.io creado por SouravBandyopadhyay. Etiquetas: alert, minimalist, theme-switch, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "alert",
+    "minimalist",
+    "theme-switch",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternSouravbandyopadhyayDangerousWalrus7",
+  "files": [
+    "pattern-souravbandyopadhyay-dangerous-walrus-7.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SouravBandyopadhyay/dangerous-walrus-7",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SouravBandyopadhyay",
+    "attribution": "From Uiverse.io by SouravBandyopadhyay"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

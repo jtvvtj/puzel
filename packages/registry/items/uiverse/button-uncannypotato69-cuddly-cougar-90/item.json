@@ -1,0 +1,54 @@
+{
+  "name": "button-uncannypotato69-cuddly-cougar-90",
+  "title": "Botón Cuddly Cougar",
+  "description": "Botón de Uiverse.io creado por Uncannypotato69. Etiquetas: simple, button, hover, light, modern, click, btn, simple button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "button",
+    "hover",
+    "light",
+    "modern",
+    "click",
+    "btn",
+    "simple button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonUncannypotato69CuddlyCougar90",
+  "files": [
+    "button-uncannypotato69-cuddly-cougar-90.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Uncannypotato69/cuddly-cougar-90",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Uncannypotato69",
+    "attribution": "From Uiverse.io by Uncannypotato69"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "card-sahilxkhadka-hot-octopus-44",
+  "title": "Tarjeta Hot Octopus",
+  "description": "Tarjeta de Uiverse.io creado por sahilxkhadka. Etiquetas: card, claymorphism, social media, animated, design, info.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "claymorphism",
+    "social media",
+    "animated",
+    "design",
+    "info"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSahilxkhadkaHotOctopus44",
+  "files": [
+    "card-sahilxkhadka-hot-octopus-44.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "(HTML, CSS & JS)"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sahilxkhadka/hot-octopus-44",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sahilxkhadka",
+    "attribution": "From Uiverse.io by sahilxkhadka"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

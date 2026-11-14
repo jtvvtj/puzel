@@ -1,0 +1,35 @@
+export interface RadioWhitenervosaShyWalrus83Props {
+  /** Texto */
+  text?: string
+  /** Clase CSS */
+  className?: string
+}
+
+export function RadioWhitenervosaShyWalrus83({ text = "Option", className }: RadioWhitenervosaShyWalrus83Props) {
+  return (
+    <div
+      className={className ? "tgh-uiverse-radio-whitenervosa-shy-walrus-83 " + className : "tgh-uiverse-radio-whitenervosa-shy-walrus-83"}
+      style={{ display: "contents" }}
+    >
+      <div className="customCheckBoxHolder">
+        <input className="customCheckBoxInput" id="cCB1" type="checkbox" />
+        {" "}
+        <label className="customCheckBoxWrapper" htmlFor="cCB1">
+          <div className="customCheckBox"><div className="inner">{text}</div></div>
+        </label>
+        {" "}
+        <input className="customCheckBoxInput" id="cCB2" type="checkbox" />
+        {" "}
+        <label className="customCheckBoxWrapper" htmlFor="cCB2">
+          <div className="customCheckBox"><div className="inner">Option</div></div>
+        </label>
+        {" "}
+        <input className="customCheckBoxInput" id="cCB3" type="checkbox" />
+        {" "}
+        <label className="customCheckBoxWrapper" htmlFor="cCB3">
+          <div className="customCheckBox"><div className="inner">Option</div></div>
+        </label>
+      </div>
+    </div>
+  )
+}

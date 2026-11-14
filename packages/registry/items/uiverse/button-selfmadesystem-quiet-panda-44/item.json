@@ -1,0 +1,52 @@
+{
+  "name": "button-selfmadesystem-quiet-panda-44",
+  "title": "Botón Quiet Panda",
+  "description": "Botón de Uiverse.io creado por SelfMadeSystem. Etiquetas: animation, button, upload, line, lineart, line-art.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "button",
+    "upload",
+    "line",
+    "lineart",
+    "line-art"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonSelfmadesystemQuietPanda44",
+  "files": [
+    "button-selfmadesystem-quiet-panda-44.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Upload"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SelfMadeSystem/quiet-panda-44",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SelfMadeSystem",
+    "attribution": "From Uiverse.io by SelfMadeSystem"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

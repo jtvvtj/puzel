@@ -1,0 +1,45 @@
+{
+  "name": "loader-shadowmurphy-big-lionfish-7",
+  "title": "Loader Big Lionfish",
+  "description": "Loader de Uiverse.io creado por shadowmurphy. Etiquetas: simple, material design, neumorphism, skeuomorphism, loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "neumorphism",
+    "skeuomorphism",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderShadowmurphyBigLionfish7",
+  "files": [
+    "loader-shadowmurphy-big-lionfish-7.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/shadowmurphy/big-lionfish-7",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadowmurphy",
+    "attribution": "From Uiverse.io by shadowmurphy"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "input-bodyhc-plastic-dodo-97",
+  "title": "Campo Plastic Dodo",
+  "description": "Campo de Uiverse.io creado por Bodyhc. Etiquetas: hover, hover effect, input effect.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "hover",
+    "hover effect",
+    "input effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputBodyhcPlasticDodo97",
+  "files": [
+    "input-bodyhc-plastic-dodo-97.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Bodyhc/plastic-dodo-97",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Bodyhc",
+    "attribution": "From Uiverse.io by Bodyhc"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

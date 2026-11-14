@@ -1,0 +1,48 @@
+{
+  "name": "testimonials-1",
+  "title": "Testimonios: Single quote, centered",
+  "description": "Testimonios de HyperUI (Testimonials). Single quote, centered",
+  "library": "hyperui",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "testimonials"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Testimonials1",
+  "files": [
+    "testimonials-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "We moved our entire onboarding flow over in an afternoon. Support tickets about “how do I find X” dropped by half in the first week."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/testimonials",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

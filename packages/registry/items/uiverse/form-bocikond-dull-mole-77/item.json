@@ -1,0 +1,51 @@
+{
+  "name": "form-bocikond-dull-mole-77",
+  "title": "Formulario Dull Mole",
+  "description": "Formulario de Uiverse.io creado por bociKond. Etiquetas: form, hover, focus, submit, label.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "hover",
+    "focus",
+    "submit",
+    "label"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormBocikondDullMole77",
+  "files": [
+    "form-bocikond-dull-mole-77.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Forgot password?"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/bociKond/dull-mole-77",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "bociKond",
+    "attribution": "From Uiverse.io by bociKond"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

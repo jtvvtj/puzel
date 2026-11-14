@@ -1,0 +1,55 @@
+.tgh-uiverse-card-ahmedyasserdev-fat-warthog-51 .unique-card {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tgh-uiverse-card-ahmedyasserdev-fat-warthog-51 .unique-card:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.tgh-uiverse-card-ahmedyasserdev-fat-warthog-51 .card-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #888;
+  z-index: 2;
+  transition: color 0.3s;
+}
+
+.tgh-uiverse-card-ahmedyasserdev-fat-warthog-51 .unique-card:hover .card-content {
+  color: #ff7e5f;
+}
+
+.tgh-uiverse-card-ahmedyasserdev-fat-warthog-51 .background-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(52, 73, 94, 0.7);
+  border-radius: 15px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tgh-uiverse-card-ahmedyasserdev-fat-warthog-51 .unique-card:hover .background-overlay {
+  opacity: 1;
+}
+
+.tgh-uiverse-card-ahmedyasserdev-fat-warthog-51 .card-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.tgh-uiverse-card-ahmedyasserdev-fat-warthog-51 .card-description {
+  font-size: 16px;
+}

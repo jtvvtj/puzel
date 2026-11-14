@@ -1,0 +1,45 @@
+{
+  "name": "switch-wrongcodeu-brave-mule-53",
+  "title": "Interruptor Brave Mule",
+  "description": "Interruptor de Uiverse.io creado por WrongCodeU. Etiquetas: simple, green, black, switch, dark.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "green",
+    "black",
+    "switch",
+    "dark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchWrongcodeuBraveMule53",
+  "files": [
+    "switch-wrongcodeu-brave-mule-53.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/WrongCodeU/brave-mule-53",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "WrongCodeU",
+    "attribution": "From Uiverse.io by WrongCodeU"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

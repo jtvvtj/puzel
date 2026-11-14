@@ -1,0 +1,49 @@
+{
+  "name": "button-raspberrybee-warm-mouse-87",
+  "title": "Botón Warm Mouse",
+  "description": "Botón de Uiverse.io creado por RaspberryBee. Etiquetas: send, button, rounded.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "send",
+    "button",
+    "rounded"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonRaspberrybeeWarmMouse87",
+  "files": [
+    "button-raspberrybee-warm-mouse-87.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/RaspberryBee/warm-mouse-87",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "RaspberryBee",
+    "attribution": "From Uiverse.io by RaspberryBee"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

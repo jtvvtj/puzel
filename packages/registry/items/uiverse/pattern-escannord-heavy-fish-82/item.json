@@ -1,0 +1,43 @@
+{
+  "name": "pattern-escannord-heavy-fish-82",
+  "title": "Patrón Heavy Fish",
+  "description": "Patrón de Uiverse.io creado por escannord. Etiquetas: simple, gradients, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "gradients",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternEscannordHeavyFish82",
+  "files": [
+    "pattern-escannord-heavy-fish-82.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/escannord/heavy-fish-82",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "escannord",
+    "attribution": "From Uiverse.io by escannord"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

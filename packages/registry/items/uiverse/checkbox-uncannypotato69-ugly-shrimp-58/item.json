@@ -1,0 +1,46 @@
+{
+  "name": "checkbox-uncannypotato69-ugly-shrimp-58",
+  "title": "Checkbox Ugly Shrimp",
+  "description": "Checkbox de Uiverse.io creado por Uncannypotato69.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CheckboxUncannypotato69UglyShrimp58",
+  "files": [
+    "checkbox-uncannypotato69-ugly-shrimp-58.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Make the project"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Uncannypotato69/ugly-shrimp-58",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Uncannypotato69",
+    "attribution": "From Uiverse.io by Uncannypotato69"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

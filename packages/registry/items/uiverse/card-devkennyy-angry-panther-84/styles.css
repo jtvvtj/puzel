@@ -1,0 +1,85 @@
+.tgh-uiverse-card-devkennyy-angry-panther-84 .card {
+  color: #fff;
+  margin: 40px auto;
+  background-color: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  width: 100%;
+  border-radius: 15px;
+  padding: 32px;
+  backdrop-filter: blur(10px);
+}
+
+.tgh-uiverse-card-devkennyy-angry-panther-84 .heading {
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-align: center;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.tgh-uiverse-card-devkennyy-angry-panther-84 .heading span {
+  display: inline-block;
+  background-clip: text;
+  color: #3498db;
+}
+
+.tgh-uiverse-card-devkennyy-angry-panther-84 .content {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px
+}
+
+.tgh-uiverse-card-devkennyy-angry-panther-84 .item {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.tgh-uiverse-card-devkennyy-angry-panther-84 .item svg {
+  height: 48px;
+  margin-bottom: 5px;
+  width: 48px;
+}
+
+.tgh-uiverse-card-devkennyy-angry-panther-84 .item--create, .tgh-uiverse-card-devkennyy-angry-panther-84 .item--post, .tgh-uiverse-card-devkennyy-angry-panther-84 .item--inspire {
+  color: #5a5aeb !important;
+}
+
+.tgh-uiverse-card-devkennyy-angry-panther-84 .content .item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-transform: uppercase;
+  font-weight: 700
+}
+
+.tgh-uiverse-card-devkennyy-angry-panther-84 .content .item span {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #f1f1f1;
+  font-weight: 400;
+  cursor: pointer
+}
+
+.tgh-uiverse-card-devkennyy-angry-panther-84 button {
+  display: inline-block;
+  padding: 24px 32px;
+  border: 0;
+  text-decoration: none;
+  border-radius: 15px;
+  background-color: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(30px);
+  color: rgba(255,255,255,0.8);
+  font-size: 14px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.tgh-uiverse-card-devkennyy-angry-panther-84 button:hover {
+  background-color: rgba(255,255,255,0.2);
+}

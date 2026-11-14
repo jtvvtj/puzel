@@ -1,0 +1,48 @@
+{
+  "name": "radio-werlynrodriguez-fuzzy-yak-55",
+  "title": "Radio Fuzzy Yak",
+  "description": "Radio de Uiverse.io creado por WerlynRodriguez. Etiquetas: radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioWerlynrodriguezFuzzyYak55",
+  "files": [
+    "radio-werlynrodriguez-fuzzy-yak-55.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Cyber Punk"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/WerlynRodriguez/fuzzy-yak-55",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "WerlynRodriguez",
+    "attribution": "From Uiverse.io by WerlynRodriguez"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

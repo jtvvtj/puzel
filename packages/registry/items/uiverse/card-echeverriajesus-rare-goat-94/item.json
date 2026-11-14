@@ -1,0 +1,51 @@
+{
+  "name": "card-echeverriajesus-rare-goat-94",
+  "title": "Tarjeta Rare Goat",
+  "description": "Tarjeta de Uiverse.io creado por EcheverriaJesus. Etiquetas: simple, gradient, card, hover, tailwind, card tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "gradient",
+    "card",
+    "hover",
+    "tailwind",
+    "card tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardEcheverriajesusRareGoat94",
+  "files": [
+    "card-echeverriajesus-rare-goat-94.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Jesus Echeverria"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/EcheverriaJesus/rare-goat-94",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "EcheverriaJesus",
+    "attribution": "From Uiverse.io by EcheverriaJesus"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

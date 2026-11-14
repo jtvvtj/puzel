@@ -1,0 +1,48 @@
+{
+  "name": "loader-zadrus-sweet-dragon-8",
+  "title": "Loader Sweet Dragon",
+  "description": "Loader de Uiverse.io creado por Zadrus. Etiquetas: simple, red, minimalist, gradient, loader, spinner, animated, gradients.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "red",
+    "minimalist",
+    "gradient",
+    "loader",
+    "spinner",
+    "animated",
+    "gradients"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderZadrusSweetDragon8",
+  "files": [
+    "loader-zadrus-sweet-dragon-8.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Zadrus/sweet-dragon-8",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Zadrus",
+    "attribution": "From Uiverse.io by Zadrus"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "tables-1",
+  "title": "Tabla: Base",
+  "description": "Tabla de HyperUI (Tables). Base",
+  "library": "hyperui",
+  "categories": [
+    "table"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "tables"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tables1",
+  "files": [
+    "tables-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Familiar/Vampire Hunter"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/tables",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

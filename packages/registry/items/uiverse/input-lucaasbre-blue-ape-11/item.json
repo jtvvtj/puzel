@@ -1,0 +1,54 @@
+{
+  "name": "input-lucaasbre-blue-ape-11",
+  "title": "Campo Blue Ape",
+  "description": "Campo de Uiverse.io creado por Lucaasbre. Etiquetas: simple, red, minimalist, black, input, dark, login, input effect.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "red",
+    "minimalist",
+    "black",
+    "input",
+    "dark",
+    "login",
+    "input effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputLucaasbreBlueApe11",
+  "files": [
+    "input-lucaasbre-blue-ape-11.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Type here"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Lucaasbre/blue-ape-11",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Lucaasbre",
+    "attribution": "From Uiverse.io by Lucaasbre"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "button-na3ar-17-sweet-horse-64",
+  "title": "Botón Sweet Horse",
+  "description": "Botón de Uiverse.io creado por Na3ar-17. Etiquetas: simple, action, button, hover button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "action",
+    "button",
+    "hover button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonNa3ar17SweetHorse64",
+  "files": [
+    "button-na3ar-17-sweet-horse-64.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Na3ar-17/sweet-horse-64",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Na3ar-17",
+    "attribution": "From Uiverse.io by Na3ar-17"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

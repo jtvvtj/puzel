@@ -1,0 +1,53 @@
+{
+  "name": "card-andrew-demchenk0-hard-cougar-86",
+  "title": "Tarjeta Hard Cougar",
+  "description": "Tarjeta de Uiverse.io creado por andrew-demchenk0. Etiquetas: animation, card, hover, light, product, project, hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "card",
+    "hover",
+    "light",
+    "product",
+    "project",
+    "hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAndrewDemchenk0HardCougar86",
+  "files": [
+    "card-andrew-demchenk0-hard-cougar-86.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Type of work"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/andrew-demchenk0/hard-cougar-86",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "andrew-demchenk0",
+    "attribution": "From Uiverse.io by andrew-demchenk0"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

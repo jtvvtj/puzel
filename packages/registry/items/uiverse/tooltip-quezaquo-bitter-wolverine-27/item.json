@@ -1,0 +1,49 @@
+{
+  "name": "tooltip-quezaquo-bitter-wolverine-27",
+  "title": "Tooltip Bitter Wolverine",
+  "description": "Tooltip de Uiverse.io creado por Quezaquo. Etiquetas: simple, tooltip, transition.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "tooltip",
+    "transition"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipQuezaquoBitterWolverine27",
+  "files": [
+    "tooltip-quezaquo-bitter-wolverine-27.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Heyy👋"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Quezaquo/bitter-wolverine-27",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Quezaquo",
+    "attribution": "From Uiverse.io by Quezaquo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "vertical-menu-3",
+  "title": "Menú vertical: Base with icon",
+  "description": "Menú vertical de HyperUI (Vertical Menu). Base with icon",
+  "library": "hyperui",
+  "categories": [
+    "navigation",
+    "menu"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "vertical-menu"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VerticalMenu3",
+  "files": [
+    "vertical-menu-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Invoices"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/vertical-menu",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

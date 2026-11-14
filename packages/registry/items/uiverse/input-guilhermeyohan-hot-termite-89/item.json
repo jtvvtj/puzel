@@ -1,0 +1,47 @@
+{
+  "name": "input-guilhermeyohan-hot-termite-89",
+  "title": "Campo Hot Termite",
+  "description": "Campo de Uiverse.io creado por guilhermeyohan. Etiquetas: input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputGuilhermeyohanHotTermite89",
+  "files": [
+    "input-guilhermeyohan-hot-termite-89.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Click Here"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/guilhermeyohan/hot-termite-89",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "guilhermeyohan",
+    "attribution": "From Uiverse.io by guilhermeyohan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

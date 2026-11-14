@@ -1,0 +1,45 @@
+{
+  "name": "loader-santhoshsj-dev-big-parrot-60",
+  "title": "Loader Big Parrot",
+  "description": "Loader de Uiverse.io creado por SanthoshSJ-Dev. Etiquetas: loader, spinner, gears, small, two.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "spinner",
+    "gears",
+    "small",
+    "two"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSanthoshsjDevBigParrot60",
+  "files": [
+    "loader-santhoshsj-dev-big-parrot-60.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SanthoshSJ-Dev/big-parrot-60",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SanthoshSJ-Dev",
+    "attribution": "From Uiverse.io by SanthoshSJ-Dev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "radio-watchakorn-18k-slimy-eel-61",
+  "title": "Radio Slimy Eel",
+  "description": "Radio de Uiverse.io creado por watchakorn-18k. Etiquetas: radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioWatchakorn18kSlimyEel61",
+  "files": [
+    "radio-watchakorn-18k-slimy-eel-61.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/watchakorn-18k/slimy-eel-61",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "watchakorn-18k",
+    "attribution": "From Uiverse.io by watchakorn-18k"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

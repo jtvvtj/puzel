@@ -1,0 +1,51 @@
+{
+  "name": "switch-troyrandall-curvy-eagle-61",
+  "title": "Interruptor Curvy Eagle",
+  "description": "Interruptor de Uiverse.io creado por TroyRandall. Etiquetas: icon, button, switch, like, heart.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "button",
+    "switch",
+    "like",
+    "heart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchTroyrandallCurvyEagle61",
+  "files": [
+    "switch-troyrandall-curvy-eagle-61.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "14"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/TroyRandall/curvy-eagle-61",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TroyRandall",
+    "attribution": "From Uiverse.io by TroyRandall"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,53 @@
+{
+  "name": "card-themrsami-friendly-dodo-71",
+  "title": "Tarjeta Friendly Dodo",
+  "description": "Tarjeta de Uiverse.io creado por themrsami. Etiquetas: material design, black, card, smooth, dark, creative, cool card, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "black",
+    "card",
+    "smooth",
+    "dark",
+    "creative",
+    "cool card",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardThemrsamiFriendlyDodo71",
+  "files": [
+    "card-themrsami-friendly-dodo-71.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Like"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/themrsami/friendly-dodo-71",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "themrsami",
+    "attribution": "From Uiverse.io by themrsami"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

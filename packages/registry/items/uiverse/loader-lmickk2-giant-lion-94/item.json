@@ -1,0 +1,43 @@
+{
+  "name": "loader-lmickk2-giant-lion-94",
+  "title": "Loader Giant Lion",
+  "description": "Loader de Uiverse.io creado por Lmickk2. Etiquetas: loader, light, animated.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "light",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderLmickk2GiantLion94",
+  "files": [
+    "loader-lmickk2-giant-lion-94.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Lmickk2/giant-lion-94",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Lmickk2",
+    "attribution": "From Uiverse.io by Lmickk2"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

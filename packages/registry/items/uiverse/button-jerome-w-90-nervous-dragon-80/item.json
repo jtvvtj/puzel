@@ -1,0 +1,50 @@
+{
+  "name": "button-jerome-w-90-nervous-dragon-80",
+  "title": "Botón Nervous Dragon",
+  "description": "Botón de Uiverse.io creado por Jerome-W-90. Etiquetas: 3d, button, realistic, 3d button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "button",
+    "realistic",
+    "3d button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonJeromeW90NervousDragon80",
+  "files": [
+    "button-jerome-w-90-nervous-dragon-80.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "A"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Jerome-W-90/nervous-dragon-80",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Jerome-W-90",
+    "attribution": "From Uiverse.io by Jerome-W-90"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

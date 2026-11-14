@@ -1,0 +1,47 @@
+{
+  "name": "notification-alexruix-gentle-octopus-87",
+  "title": "Notificación Gentle Octopus",
+  "description": "Notificación de Uiverse.io creado por alexruix. Etiquetas: notification.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "notification"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "NotificationAlexruixGentleOctopus87",
+  "files": [
+    "notification-alexruix-gentle-octopus-87.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "level 15!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/alexruix/gentle-octopus-87",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "alexruix",
+    "attribution": "From Uiverse.io by alexruix"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

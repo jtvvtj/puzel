@@ -1,0 +1,57 @@
+{
+  "name": "card-2",
+  "title": "Tarjeta 2",
+  "description": "Tarjeta de Mamba UI (componente card2), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Card2",
+  "files": [
+    "card-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Donec lectus leo"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Curabitur luctus erat nunc, sed ullamcorper erat vestibulum eget."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Read more"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/card",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

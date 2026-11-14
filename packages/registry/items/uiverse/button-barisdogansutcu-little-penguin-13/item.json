@@ -1,0 +1,49 @@
+{
+  "name": "button-barisdogansutcu-little-penguin-13",
+  "title": "Botón Little Penguin",
+  "description": "Botón de Uiverse.io creado por barisdogansutcu. Etiquetas: icon, button, download.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "button",
+    "download"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonBarisdogansutcuLittlePenguin13",
+  "files": [
+    "button-barisdogansutcu-little-penguin-13.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Docs"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/barisdogansutcu/little-penguin-13",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "barisdogansutcu",
+    "attribution": "From Uiverse.io by barisdogansutcu"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

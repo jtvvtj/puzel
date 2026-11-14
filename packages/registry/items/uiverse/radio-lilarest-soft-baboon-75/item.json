@@ -1,0 +1,55 @@
+{
+  "name": "radio-lilarest-soft-baboon-75",
+  "title": "Radio Soft Baboon",
+  "description": "Radio de Uiverse.io creado por LilaRest. Etiquetas: neumorphism, skeuomorphism, glassmorphism, animation, minimalist, ball, radio, futuristic.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "skeuomorphism",
+    "glassmorphism",
+    "animation",
+    "minimalist",
+    "ball",
+    "radio",
+    "futuristic"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioLilarestSoftBaboon75",
+  "files": [
+    "radio-lilarest-soft-baboon-75.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "1"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/LilaRest/soft-baboon-75",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LilaRest",
+    "attribution": "From Uiverse.io by LilaRest"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

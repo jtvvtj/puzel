@@ -1,0 +1,43 @@
+{
+  "name": "loader-abrahamcalsin-serious-turkey-52",
+  "title": "Loader Serious Turkey",
+  "description": "Loader de Uiverse.io creado por abrahamcalsin. Etiquetas: loader, spinner, dots.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "spinner",
+    "dots"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAbrahamcalsinSeriousTurkey52",
+  "files": [
+    "loader-abrahamcalsin-serious-turkey-52.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/abrahamcalsin/serious-turkey-52",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "abrahamcalsin",
+    "attribution": "From Uiverse.io by abrahamcalsin"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "switch-jubayer-10-lovely-treefrog-86",
+  "title": "Interruptor Lovely Treefrog",
+  "description": "Interruptor de Uiverse.io creado por jubayer-10.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchJubayer10LovelyTreefrog86",
+  "files": [
+    "switch-jubayer-10-lovely-treefrog-86.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/jubayer-10/lovely-treefrog-86",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "jubayer-10",
+    "attribution": "From Uiverse.io by jubayer-10"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

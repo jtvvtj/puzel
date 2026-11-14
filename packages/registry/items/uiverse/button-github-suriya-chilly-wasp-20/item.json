@@ -1,0 +1,51 @@
+{
+  "name": "button-github-suriya-chilly-wasp-20",
+  "title": "Botón Chilly Wasp",
+  "description": "Botón de Uiverse.io creado por Github-Suriya. Etiquetas: material design, white, button, smooth, message.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "white",
+    "button",
+    "smooth",
+    "message"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonGithubSuriyaChillyWasp20",
+  "files": [
+    "button-github-suriya-chilly-wasp-20.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Github-Suriya/chilly-wasp-20",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Github-Suriya",
+    "attribution": "From Uiverse.io by Github-Suriya"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,54 @@
+{
+  "name": "card-sourcesketch-giant-owl-78",
+  "title": "Tarjeta Giant Owl",
+  "description": "Tarjeta de Uiverse.io creado por Sourcesketch. Etiquetas: neumorphism, animation, card, shadow, futuristic, blur filter, card hover, 3d card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "animation",
+    "card",
+    "shadow",
+    "futuristic",
+    "blur filter",
+    "card hover",
+    "3d card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSourcesketchGiantOwl78",
+  "files": [
+    "card-sourcesketch-giant-owl-78.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Learn more"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Sourcesketch/giant-owl-78",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Sourcesketch",
+    "attribution": "From Uiverse.io by Sourcesketch"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

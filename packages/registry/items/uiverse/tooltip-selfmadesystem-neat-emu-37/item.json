@@ -1,0 +1,43 @@
+{
+  "name": "tooltip-selfmadesystem-neat-emu-37",
+  "title": "Tooltip Neat Emu",
+  "description": "Tooltip de Uiverse.io creado por SelfMadeSystem. Etiquetas: tooltip, 3d, border.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "3d",
+    "border"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipSelfmadesystemNeatEmu37",
+  "files": [
+    "tooltip-selfmadesystem-neat-emu-37.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SelfMadeSystem/neat-emu-37",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SelfMadeSystem",
+    "attribution": "From Uiverse.io by SelfMadeSystem"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

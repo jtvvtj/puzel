@@ -1,0 +1,51 @@
+{
+  "name": "button-zstarpanda0210-rare-chicken-24",
+  "title": "Botón Rare Chicken",
+  "description": "Botón de Uiverse.io creado por ZstarPanda0210. Etiquetas: social, notification, button, hover, message.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "social",
+    "notification",
+    "button",
+    "hover",
+    "message"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonZstarpanda0210RareChicken24",
+  "files": [
+    "button-zstarpanda0210-rare-chicken-24.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Jessica Sanders"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ZstarPanda0210/rare-chicken-24",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ZstarPanda0210",
+    "attribution": "From Uiverse.io by ZstarPanda0210"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,46 @@
+{
+  "name": "card-mrez321-tame-rat-4",
+  "title": "Tarjeta Tame Rat",
+  "description": "Tarjeta de Uiverse.io creado por MRez321.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardMrez321TameRat4",
+  "files": [
+    "card-mrez321-tame-rat-4.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MRez321/tame-rat-4",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MRez321",
+    "attribution": "From Uiverse.io by MRez321"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

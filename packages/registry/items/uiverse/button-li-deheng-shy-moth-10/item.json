@@ -1,0 +1,51 @@
+{
+  "name": "button-li-deheng-shy-moth-10",
+  "title": "Botón Shy Moth",
+  "description": "Botón de Uiverse.io creado por Li-Deheng. Etiquetas: animation, button, hover, arrow, next.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "button",
+    "hover",
+    "arrow",
+    "next"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonLiDehengShyMoth10",
+  "files": [
+    "button-li-deheng-shy-moth-10.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "NEXT"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Li-Deheng/shy-moth-10",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Li-Deheng",
+    "attribution": "From Uiverse.io by Li-Deheng"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "card-mohamedkhire-dull-octopus-41",
+  "title": "Tarjeta Dull Octopus",
+  "description": "Tarjeta de Uiverse.io creado por mohamedkhire. Etiquetas: glassmorphism, card, box, transition, card template, cool card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "card",
+    "box",
+    "transition",
+    "card template",
+    "cool card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardMohamedkhireDullOctopus41",
+  "files": [
+    "card-mohamedkhire-dull-octopus-41.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mohamedkhire/dull-octopus-41",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mohamedkhire",
+    "attribution": "From Uiverse.io by mohamedkhire"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

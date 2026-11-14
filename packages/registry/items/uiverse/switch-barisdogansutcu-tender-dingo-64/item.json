@@ -1,0 +1,43 @@
+{
+  "name": "switch-barisdogansutcu-tender-dingo-64",
+  "title": "Interruptor Tender Dingo",
+  "description": "Interruptor de Uiverse.io creado por barisdogansutcu. Etiquetas: complex, switch, heart.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "complex",
+    "switch",
+    "heart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchBarisdogansutcuTenderDingo64",
+  "files": [
+    "switch-barisdogansutcu-tender-dingo-64.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/barisdogansutcu/tender-dingo-64",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "barisdogansutcu",
+    "attribution": "From Uiverse.io by barisdogansutcu"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

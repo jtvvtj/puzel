@@ -1,0 +1,41 @@
+{
+  "name": "loader-leoodaviid-lazy-mole-28",
+  "title": "Loader Lazy Mole",
+  "description": "Loader de Uiverse.io creado por Leoodaviid. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderLeoodaviidLazyMole28",
+  "files": [
+    "loader-leoodaviid-lazy-mole-28.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Leoodaviid/lazy-mole-28",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Leoodaviid",
+    "attribution": "From Uiverse.io by Leoodaviid"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

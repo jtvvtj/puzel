@@ -1,0 +1,48 @@
+{
+  "name": "card-mrhyddenn-tame-mouse-76",
+  "title": "Tarjeta Tame Mouse",
+  "description": "Tarjeta de Uiverse.io creado por mrhyddenn. Etiquetas: card, shell.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "shell"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardMrhyddennTameMouse76",
+  "files": [
+    "card-mrhyddenn-tame-mouse-76.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "johndoe@admin: ~"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mrhyddenn/tame-mouse-76",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mrhyddenn",
+    "attribution": "From Uiverse.io by mrhyddenn"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

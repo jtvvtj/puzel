@@ -1,0 +1,46 @@
+{
+  "name": "card-joboya-chilly-sheep-21",
+  "title": "Tarjeta Chilly Sheep",
+  "description": "Tarjeta de Uiverse.io creado por JOBOYA.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardJoboyaChillySheep21",
+  "files": [
+    "card-joboya-chilly-sheep-21.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JOBOYA/chilly-sheep-21",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JOBOYA",
+    "attribution": "From Uiverse.io by JOBOYA"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

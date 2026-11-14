@@ -1,0 +1,46 @@
+{
+  "name": "loader-subaashbala-ugly-lizard-47",
+  "title": "Loader Ugly Lizard",
+  "description": "Loader de Uiverse.io creado por Subaashbala. Etiquetas: glassmorphism, animation, loader, circle loader, box-shadow, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "animation",
+    "loader",
+    "circle loader",
+    "box-shadow",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSubaashbalaUglyLizard47",
+  "files": [
+    "loader-subaashbala-ugly-lizard-47.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Subaashbala/ugly-lizard-47",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Subaashbala",
+    "attribution": "From Uiverse.io by Subaashbala"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

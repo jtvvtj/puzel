@@ -1,0 +1,59 @@
+{
+  "name": "contact-c-dark",
+  "title": "Contacto C (oscuro)",
+  "description": "Bloque «Contacto» C de Tailblocks, versión oscura, portado a Tailwind v4.",
+  "library": "tailblocks",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "tailblocks",
+    "tailwind",
+    "contact",
+    "oscuro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContactCDark",
+  "files": [
+    "contact-c-dark.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Contact Us"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Whatever cardigan tote bag tumblr hexagon brooklyn asymmetrical gentrify."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 600,
+    "layout": "fill",
+    "theme": "dark",
+    "background": "#111827"
+  },
+  "source": {
+    "url": "https://tailblocks.cc",
+    "repo": "https://github.com/mertJF/tailblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mert Cukuren"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

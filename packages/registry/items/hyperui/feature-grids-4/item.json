@@ -1,0 +1,53 @@
+{
+  "name": "feature-grids-4",
+  "title": "Grid de características: Grid with list items",
+  "description": "Grid de características de HyperUI (Feature Grids). Grid with list items",
+  "library": "hyperui",
+  "categories": [
+    "feature"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "feature-grids"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FeatureGrids4",
+  "files": [
+    "feature-grids-4.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "High performance"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut accusamus consectetur eius quo ea ipsa illum eos amet velit assumenda."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/feature-grids",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

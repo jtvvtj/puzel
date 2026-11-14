@@ -1,0 +1,47 @@
+{
+  "name": "pagination-3",
+  "title": "Paginación 3",
+  "description": "Paginación de Mamba UI (componente pagination3), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "pagination"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Pagination3",
+  "files": [
+    "pagination-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Previous"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/pagination",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "card-aadium-mighty-dog-12",
+  "title": "Tarjeta Mighty Dog",
+  "description": "Tarjeta de Uiverse.io creado por aadium. Etiquetas: card, code, syntax.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "code",
+    "syntax"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAadiumMightyDog12",
+  "files": [
+    "card-aadium-mighty-dog-12.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/aadium/mighty-dog-12",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "aadium",
+    "attribution": "From Uiverse.io by aadium"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

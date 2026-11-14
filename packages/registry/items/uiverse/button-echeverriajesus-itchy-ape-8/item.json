@@ -1,0 +1,51 @@
+{
+  "name": "button-echeverriajesus-itchy-ape-8",
+  "title": "Botón Itchy Ape",
+  "description": "Botón de Uiverse.io creado por EcheverriaJesus. Etiquetas: material design, button, hover, send, tailwind, tailwindbutton.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "button",
+    "hover",
+    "send",
+    "tailwind",
+    "tailwindbutton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonEcheverriajesusItchyApe8",
+  "files": [
+    "button-echeverriajesus-itchy-ape-8.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/EcheverriaJesus/itchy-ape-8",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "EcheverriaJesus",
+    "attribution": "From Uiverse.io by EcheverriaJesus"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

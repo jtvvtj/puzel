@@ -1,0 +1,51 @@
+{
+  "name": "form-codebykay101-warm-pig-33",
+  "title": "Formulario Warm Pig",
+  "description": "Formulario de Uiverse.io creado por codebykay101. Etiquetas: animation, form, contact, hover effect, css effect.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "form",
+    "contact",
+    "hover effect",
+    "css effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormCodebykay101WarmPig33",
+  "files": [
+    "form-codebykay101-warm-pig-33.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send message →"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/codebykay101/warm-pig-33",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "codebykay101",
+    "attribution": "From Uiverse.io by codebykay101"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

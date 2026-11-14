@@ -1,0 +1,48 @@
+{
+  "name": "card-echeverriajesus-stale-yak-33",
+  "title": "Tarjeta Stale Yak",
+  "description": "Tarjeta de Uiverse.io creado por EcheverriaJesus. Etiquetas: card, product, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "product",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardEcheverriajesusStaleYak33",
+  "files": [
+    "card-echeverriajesus-stale-yak-33.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Delete"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/EcheverriaJesus/stale-yak-33",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "EcheverriaJesus",
+    "attribution": "From Uiverse.io by EcheverriaJesus"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

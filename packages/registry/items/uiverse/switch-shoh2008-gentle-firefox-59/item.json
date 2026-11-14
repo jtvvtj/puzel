@@ -1,0 +1,47 @@
+{
+  "name": "switch-shoh2008-gentle-firefox-59",
+  "title": "Interruptor Gentle Firefox",
+  "description": "Interruptor de Uiverse.io creado por Shoh2008. Etiquetas: switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchShoh2008GentleFirefox59",
+  "files": [
+    "switch-shoh2008-gentle-firefox-59.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "To-do"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Shoh2008/gentle-firefox-59",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Shoh2008",
+    "attribution": "From Uiverse.io by Shoh2008"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

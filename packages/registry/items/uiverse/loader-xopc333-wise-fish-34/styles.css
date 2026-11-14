@@ -1,0 +1,76 @@
+.tgh-uiverse-loader-xopc333-wise-fish-34 .loader {
+  width: 500px;
+  height: 250px;
+}
+
+.tgh-uiverse-loader-xopc333-wise-fish-34 .circle {
+  fill: #F25A33;
+}
+
+.tgh-uiverse-loader-xopc333-wise-fish-34 .circle-one {
+  opacity: 0;
+}
+
+.tgh-uiverse-loader-xopc333-wise-fish-34 .svg-stroke {
+  fill: transparent;
+  stroke-dasharray: 46.82, 93.64;
+  stroke-dashoffset: 46.82;
+  stroke: #F25A33;
+  opacity: 1;
+}
+
+.tgh-uiverse-loader-xopc333-wise-fish-34 .svg-wrap .svg-stroke {
+  animation: stroke-start-tgh-uiverse-loader-xopc333-wise-fish-34 1.6s linear, stroke-end-tgh-uiverse-loader-xopc333-wise-fish-34 1.6s 0.8s linear infinite;
+}
+
+.tgh-uiverse-loader-xopc333-wise-fish-34 .svg-wrap .circle-one {
+  animation: dot-one-tgh-uiverse-loader-xopc333-wise-fish-34 0s 0.8s, move-dot-tgh-uiverse-loader-xopc333-wise-fish-34 1.6s 0.8s linear infinite;
+}
+
+.tgh-uiverse-loader-xopc333-wise-fish-34 .svg-wrap .circle-two, .tgh-uiverse-loader-xopc333-wise-fish-34 .svg-wrap .circle-three {
+  animation: move-dot-tgh-uiverse-loader-xopc333-wise-fish-34 1.6s 0.8s linear infinite;
+}
+
+@keyframes dot-one-tgh-uiverse-loader-xopc333-wise-fish-34 {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes stroke-start-tgh-uiverse-loader-xopc333-wise-fish-34 {
+  50% {
+    stroke-dashoffset: 46.82;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes stroke-end-tgh-uiverse-loader-xopc333-wise-fish-34 {
+  50% {
+    stroke-dasharray: 46.82, 93.64;
+    stroke-dashoffset: 0;
+    transform: translateX(0);
+  }
+
+  100% {
+    stroke-dasharray: 0, 93.64;
+    stroke-dashoffset: -46.82;
+    transform: translateX(10px);
+  }
+}
+
+@keyframes move-dot-tgh-uiverse-loader-xopc333-wise-fish-34 {
+  50% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(10px);
+  }
+}

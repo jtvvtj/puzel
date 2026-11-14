@@ -1,0 +1,47 @@
+{
+  "name": "loader-abuayaan01-quiet-gecko-53",
+  "title": "Loader Quiet Gecko",
+  "description": "Loader de Uiverse.io creado por abuayaan01. Etiquetas: gradient, loading, loader, spinner, colorful, circle loader, spin, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "loading",
+    "loader",
+    "spinner",
+    "colorful",
+    "circle loader",
+    "spin",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderAbuayaan01QuietGecko53",
+  "files": [
+    "loader-abuayaan01-quiet-gecko-53.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/abuayaan01/quiet-gecko-53",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "abuayaan01",
+    "attribution": "From Uiverse.io by abuayaan01"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

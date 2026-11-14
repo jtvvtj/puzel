@@ -1,0 +1,54 @@
+{
+  "name": "card-zanina-yassine-dangerous-pug-69",
+  "title": "Tarjeta Dangerous Pug",
+  "description": "Tarjeta de Uiverse.io creado por zanina-yassine. Etiquetas: blue, minimalist, loading, card, loader, gradients, multicolor, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "blue",
+    "minimalist",
+    "loading",
+    "card",
+    "loader",
+    "gradients",
+    "multicolor",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardZaninaYassineDangerousPug69",
+  "files": [
+    "card-zanina-yassine-dangerous-pug-69.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Load more"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/zanina-yassine/dangerous-pug-69",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "zanina-yassine",
+    "attribution": "From Uiverse.io by zanina-yassine"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

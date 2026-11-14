@@ -1,0 +1,39 @@
+{
+  "name": "loader-arnavk-09-shy-panther-83",
+  "title": "Loader Shy Panther",
+  "description": "Loader de Uiverse.io creado por ArnavK-09.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderArnavk09ShyPanther83",
+  "files": [
+    "loader-arnavk-09-shy-panther-83.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ArnavK-09/shy-panther-83",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ArnavK-09",
+    "attribution": "From Uiverse.io by ArnavK-09"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

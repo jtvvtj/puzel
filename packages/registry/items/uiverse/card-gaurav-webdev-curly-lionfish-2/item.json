@@ -1,0 +1,49 @@
+{
+  "name": "card-gaurav-webdev-curly-lionfish-2",
+  "title": "Tarjeta Curly Lionfish",
+  "description": "Tarjeta de Uiverse.io creado por Gaurav-WebDev. Etiquetas: card, hover effect, cool card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover effect",
+    "cool card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardGauravWebdevCurlyLionfish2",
+  "files": [
+    "card-gaurav-webdev-curly-lionfish-2.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Gaurav-WebDev/curly-lionfish-2",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gaurav-WebDev",
+    "attribution": "From Uiverse.io by Gaurav-WebDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,54 @@
+{
+  "name": "checkbox-milegelu-grumpy-wombat-18",
+  "title": "Checkbox Grumpy Wombat",
+  "description": "Checkbox de Uiverse.io creado por milegelu. Etiquetas: blue, black, button, active, checkbox, modern, click animation.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "blue",
+    "black",
+    "button",
+    "active",
+    "checkbox",
+    "modern",
+    "click animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxMilegeluGrumpyWombat18",
+  "files": [
+    "checkbox-milegelu-grumpy-wombat-18.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "ball"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/milegelu/grumpy-wombat-18",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "milegelu",
+    "attribution": "From Uiverse.io by milegelu"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

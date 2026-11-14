@@ -1,0 +1,44 @@
+{
+  "name": "loader-mobinkakei-tricky-duck-12",
+  "title": "Loader Tricky Duck",
+  "description": "Loader de Uiverse.io creado por mobinkakei. Etiquetas: loader, creative, eye, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "creative",
+    "eye",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderMobinkakeiTrickyDuck12",
+  "files": [
+    "loader-mobinkakei-tricky-duck-12.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mobinkakei/tricky-duck-12",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mobinkakei",
+    "attribution": "From Uiverse.io by mobinkakei"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

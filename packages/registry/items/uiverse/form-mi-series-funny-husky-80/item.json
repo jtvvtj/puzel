@@ -1,0 +1,54 @@
+{
+  "name": "form-mi-series-funny-husky-80",
+  "title": "Formulario Funny Husky",
+  "description": "Formulario de Uiverse.io creado por mi-series. Etiquetas: material design, minimalist, form, checkbox, password, minimal, #button, password generator.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "minimalist",
+    "form",
+    "checkbox",
+    "password",
+    "minimal",
+    "#button",
+    "password generator"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormMiSeriesFunnyHusky80",
+  "files": [
+    "form-mi-series-funny-husky-80.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Generate Password"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mi-series/funny-husky-80",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mi-series",
+    "attribution": "From Uiverse.io by mi-series"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

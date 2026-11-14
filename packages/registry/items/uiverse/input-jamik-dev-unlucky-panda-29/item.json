@@ -1,0 +1,45 @@
+{
+  "name": "input-jamik-dev-unlucky-panda-29",
+  "title": "Campo Unlucky Panda",
+  "description": "Campo de Uiverse.io creado por jamik-dev.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputJamikDevUnluckyPanda29",
+  "files": [
+    "input-jamik-dev-unlucky-panda-29.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Search"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/jamik-dev/unlucky-panda-29",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "jamik-dev",
+    "attribution": "From Uiverse.io by jamik-dev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

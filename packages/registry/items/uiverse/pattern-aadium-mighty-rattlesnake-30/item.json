@@ -1,0 +1,43 @@
+{
+  "name": "pattern-aadium-mighty-rattlesnake-30",
+  "title": "Patrón Mighty Rattlesnake",
+  "description": "Patrón de Uiverse.io creado por aadium. Etiquetas: soft, gradients, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "soft",
+    "gradients",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternAadiumMightyRattlesnake30",
+  "files": [
+    "pattern-aadium-mighty-rattlesnake-30.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/aadium/mighty-rattlesnake-30",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "aadium",
+    "attribution": "From Uiverse.io by aadium"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

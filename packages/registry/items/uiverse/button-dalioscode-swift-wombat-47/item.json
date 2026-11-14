@@ -1,0 +1,50 @@
+{
+  "name": "button-dalioscode-swift-wombat-47",
+  "title": "Botón Swift Wombat",
+  "description": "Botón de Uiverse.io creado por dalioscode. Etiquetas: flashy, button, dark, modern, gradients.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "flashy",
+    "button",
+    "dark",
+    "modern",
+    "gradients"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonDalioscodeSwiftWombat47",
+  "files": [
+    "button-dalioscode-swift-wombat-47.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Explore discoveries"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/dalioscode/swift-wombat-47",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "dalioscode",
+    "attribution": "From Uiverse.io by dalioscode"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

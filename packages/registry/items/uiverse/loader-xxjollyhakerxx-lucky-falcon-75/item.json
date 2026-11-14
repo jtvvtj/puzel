@@ -1,0 +1,41 @@
+{
+  "name": "loader-xxjollyhakerxx-lucky-falcon-75",
+  "title": "Loader Lucky Falcon",
+  "description": "Loader de Uiverse.io creado por xXJollyHAKERXx. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderXxjollyhakerxxLuckyFalcon75",
+  "files": [
+    "loader-xxjollyhakerxx-lucky-falcon-75.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/xXJollyHAKERXx/lucky-falcon-75",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "xXJollyHAKERXx",
+    "attribution": "From Uiverse.io by xXJollyHAKERXx"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "card-joe-herbert-new-goose-94",
+  "title": "Tarjeta New Goose",
+  "description": "Tarjeta de Uiverse.io creado por joe-herbert. Etiquetas: minimalist, card, hover, animated, curtains.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "minimalist",
+    "card",
+    "hover",
+    "animated",
+    "curtains"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardJoeHerbertNewGoose94",
+  "files": [
+    "card-joe-herbert-new-goose-94.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "1"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/joe-herbert/new-goose-94",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "joe-herbert",
+    "attribution": "From Uiverse.io by joe-herbert"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

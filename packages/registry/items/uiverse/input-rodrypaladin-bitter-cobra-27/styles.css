@@ -1,0 +1,52 @@
+.tgh-uiverse-input-rodrypaladin-bitter-cobra-27 .box-input {
+  position: relative;
+}
+
+.tgh-uiverse-input-rodrypaladin-bitter-cobra-27 .border {
+  background-image: linear-gradient(to right bottom, #e300ff, #ff00aa, #ff5956, #ffb900, #fffe00);
+  box-shadow: -25px -10px 30px -5px rgba(225, 0, 255, 0.5),
+    25px -10px 30px -5px rgba(255, 0, 212, 0.5),
+    25px 10px 30px -5px rgba(255, 174, 0, 0.5),
+    -25px 10px 30px -5px rgba(255, 230, 0, 0.5);
+  padding: 4px;
+}
+
+.tgh-uiverse-input-rodrypaladin-bitter-cobra-27 .input {
+  background-color: #212121;
+  max-width: 250px;
+  height: 40px;
+  padding: 0 19px 0 10px;
+  font-size: 1.1em;
+  position: relative;
+  border: none;
+  color: white;
+  outline: 0;
+  overflow: hidden;
+}
+
+.tgh-uiverse-input-rodrypaladin-bitter-cobra-27 .box-input::after, .tgh-uiverse-input-rodrypaladin-bitter-cobra-27 .box-input::before {
+  content: "";
+  width: 130px;
+  height: 30px;
+  position: absolute;
+  z-index: -1;
+}
+
+.tgh-uiverse-input-rodrypaladin-bitter-cobra-27 .box-input::after {
+  bottom: 0;
+  right: 0;
+}
+
+.tgh-uiverse-input-rodrypaladin-bitter-cobra-27 .box-input::before {
+  top: 0;
+  left: 0;
+}
+
+.tgh-uiverse-input-rodrypaladin-bitter-cobra-27 .input::placeholder {
+  transition: all 0.5s ease-in, transform 0.2s ease-in 0.6s;
+}
+
+.tgh-uiverse-input-rodrypaladin-bitter-cobra-27 .input:focus::placeholder {
+  padding-left: 165px;
+  transform: translateY(-50px);
+}

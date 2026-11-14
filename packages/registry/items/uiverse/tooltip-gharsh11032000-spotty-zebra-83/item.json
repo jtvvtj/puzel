@@ -1,0 +1,50 @@
+{
+  "name": "tooltip-gharsh11032000-spotty-zebra-83",
+  "title": "Tooltip Spotty Zebra",
+  "description": "Tooltip de Uiverse.io creado por gharsh11032000. Etiquetas: tooltip, animation, hover, bounce.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "animation",
+    "hover",
+    "bounce"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipGharsh11032000SpottyZebra83",
+  "files": [
+    "tooltip-gharsh11032000-spotty-zebra-83.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Uiverse.io"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gharsh11032000/spotty-zebra-83",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gharsh11032000",
+    "attribution": "From Uiverse.io by gharsh11032000"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

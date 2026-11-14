@@ -1,0 +1,47 @@
+{
+  "name": "button-niat786-perfect-warthog-57",
+  "title": "Botón Perfect Warthog",
+  "description": "Botón de Uiverse.io creado por niat786. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonNiat786PerfectWarthog57",
+  "files": [
+    "button-niat786-perfect-warthog-57.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/niat786/perfect-warthog-57",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "niat786",
+    "attribution": "From Uiverse.io by niat786"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

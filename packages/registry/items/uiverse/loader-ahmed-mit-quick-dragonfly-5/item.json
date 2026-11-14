@@ -1,0 +1,43 @@
+{
+  "name": "loader-ahmed-mit-quick-dragonfly-5",
+  "title": "Loader Quick Dragonfly",
+  "description": "Loader de Uiverse.io creado por AHMED-MIT. Etiquetas: about me, css, 2fa.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "about me",
+    "css",
+    "2fa"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAhmedMitQuickDragonfly5",
+  "files": [
+    "loader-ahmed-mit-quick-dragonfly-5.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AHMED-MIT/quick-dragonfly-5",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AHMED-MIT",
+    "attribution": "From Uiverse.io by AHMED-MIT"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

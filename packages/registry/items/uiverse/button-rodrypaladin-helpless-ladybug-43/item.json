@@ -1,0 +1,54 @@
+{
+  "name": "button-rodrypaladin-helpless-ladybug-43",
+  "title": "Botón Helpless Ladybug",
+  "description": "Botón de Uiverse.io creado por Rodrypaladin. Etiquetas: animation, pink, button, dark, shadow, border, color, box-shadow.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "pink",
+    "button",
+    "dark",
+    "shadow",
+    "border",
+    "color",
+    "box-shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonRodrypaladinHelplessLadybug43",
+  "files": [
+    "button-rodrypaladin-helpless-ladybug-43.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Rodrypaladin/helpless-ladybug-43",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Rodrypaladin",
+    "attribution": "From Uiverse.io by Rodrypaladin"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

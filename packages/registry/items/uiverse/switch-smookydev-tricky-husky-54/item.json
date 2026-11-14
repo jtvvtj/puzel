@@ -1,0 +1,47 @@
+{
+  "name": "switch-smookydev-tricky-husky-54",
+  "title": "Interruptor Tricky Husky",
+  "description": "Interruptor de Uiverse.io creado por SmookyDev. Etiquetas: glassmorphism, 3d, switch, smooth, radio, light&dark, click effect, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "3d",
+    "switch",
+    "smooth",
+    "radio",
+    "light&dark",
+    "click effect",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchSmookydevTrickyHusky54",
+  "files": [
+    "switch-smookydev-tricky-husky-54.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SmookyDev/tricky-husky-54",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SmookyDev",
+    "attribution": "From Uiverse.io by SmookyDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

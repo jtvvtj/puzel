@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-neerajbaniwal-rotten-dingo-46",
+  "title": "Checkbox Rotten Dingo",
+  "description": "Checkbox de Uiverse.io creado por neerajbaniwal. Etiquetas: checkbox, click, animated.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "click",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxNeerajbaniwalRottenDingo46",
+  "files": [
+    "checkbox-neerajbaniwal-rotten-dingo-46.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/neerajbaniwal/rotten-dingo-46",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "neerajbaniwal",
+    "attribution": "From Uiverse.io by neerajbaniwal"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "tooltip-seyed-mohsen-mousavi-red-panda-0",
+  "title": "Tooltip Red Panda",
+  "description": "Tooltip de Uiverse.io creado por seyed-mohsen-mousavi. Etiquetas: tooltip, hover, text animation.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "hover",
+    "text animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipSeyedMohsenMousaviRedPanda0",
+  "files": [
+    "tooltip-seyed-mohsen-mousavi-red-panda-0.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Uiverse.io :) Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/seyed-mohsen-mousavi/red-panda-0",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "seyed-mohsen-mousavi",
+    "attribution": "From Uiverse.io by seyed-mohsen-mousavi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

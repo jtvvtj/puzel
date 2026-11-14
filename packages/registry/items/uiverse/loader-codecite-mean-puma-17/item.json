@@ -1,0 +1,44 @@
+{
+  "name": "loader-codecite-mean-puma-17",
+  "title": "Loader Mean Puma",
+  "description": "Loader de Uiverse.io creado por Codecite. Etiquetas: animation, loading, loader, animated.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loading",
+    "loader",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderCodeciteMeanPuma17",
+  "files": [
+    "loader-codecite-mean-puma-17.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Codecite/mean-puma-17",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Codecite",
+    "attribution": "From Uiverse.io by Codecite"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

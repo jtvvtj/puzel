@@ -1,0 +1,54 @@
+{
+  "name": "button-z4drus-wonderful-termite-25",
+  "title": "Botón Wonderful Termite",
+  "description": "Botón de Uiverse.io creado por Z4drus. Etiquetas: simple, 3d, action, minimalist, white, black, button, smooth.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "3d",
+    "action",
+    "minimalist",
+    "white",
+    "black",
+    "button",
+    "smooth"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonZ4drusWonderfulTermite25",
+  "files": [
+    "button-z4drus-wonderful-termite-25.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Z4drus/wonderful-termite-25",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Z4drus",
+    "attribution": "From Uiverse.io by Z4drus"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

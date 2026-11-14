@@ -1,0 +1,46 @@
+{
+  "name": "input-lightandy1-spicy-gecko-96",
+  "title": "Campo Spicy Gecko",
+  "description": "Campo de Uiverse.io creado por LightAndy1. Etiquetas: simple, animation, login, email, input, dark.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "login",
+    "email",
+    "input",
+    "dark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputLightandy1SpicyGecko96",
+  "files": [
+    "input-lightandy1-spicy-gecko-96.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/LightAndy1/spicy-gecko-96",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LightAndy1",
+    "attribution": "From Uiverse.io by LightAndy1"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

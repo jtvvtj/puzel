@@ -1,0 +1,47 @@
+{
+  "name": "card-parassalunke-tasty-tiger-60",
+  "title": "Tarjeta Tasty Tiger",
+  "description": "Tarjeta de Uiverse.io creado por ParasSalunke. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardParassalunkeTastyTiger60",
+  "files": [
+    "card-parassalunke-tasty-tiger-60.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Music Singer"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ParasSalunke/tasty-tiger-60",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ParasSalunke",
+    "attribution": "From Uiverse.io by ParasSalunke"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

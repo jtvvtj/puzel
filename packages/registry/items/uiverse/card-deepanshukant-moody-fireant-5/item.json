@@ -1,0 +1,47 @@
+{
+  "name": "card-deepanshukant-moody-fireant-5",
+  "title": "Tarjeta Moody Fireant",
+  "description": "Tarjeta de Uiverse.io creado por DeepanshuKant. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardDeepanshukantMoodyFireant5",
+  "files": [
+    "card-deepanshukant-moody-fireant-5.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/DeepanshuKant/moody-fireant-5",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "DeepanshuKant",
+    "attribution": "From Uiverse.io by DeepanshuKant"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

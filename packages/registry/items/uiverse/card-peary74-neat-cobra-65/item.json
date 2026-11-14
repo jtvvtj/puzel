@@ -1,0 +1,47 @@
+{
+  "name": "card-peary74-neat-cobra-65",
+  "title": "Tarjeta Neat Cobra",
+  "description": "Tarjeta de Uiverse.io creado por Peary74. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardPeary74NeatCobra65",
+  "files": [
+    "card-peary74-neat-cobra-65.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Peary74/neat-cobra-65",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Peary74",
+    "attribution": "From Uiverse.io by Peary74"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

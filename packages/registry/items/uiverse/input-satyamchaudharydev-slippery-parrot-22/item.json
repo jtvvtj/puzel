@@ -1,0 +1,42 @@
+{
+  "name": "input-satyamchaudharydev-slippery-parrot-22",
+  "title": "Campo Slippery Parrot",
+  "description": "Campo de Uiverse.io creado por satyamchaudharydev. Etiquetas: input, search.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "search"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputSatyamchaudharydevSlipperyParrot22",
+  "files": [
+    "input-satyamchaudharydev-slippery-parrot-22.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/satyamchaudharydev/slippery-parrot-22",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "satyamchaudharydev",
+    "attribution": "From Uiverse.io by satyamchaudharydev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

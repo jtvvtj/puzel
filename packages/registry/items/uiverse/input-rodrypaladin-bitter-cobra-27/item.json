@@ -1,0 +1,45 @@
+{
+  "name": "input-rodrypaladin-bitter-cobra-27",
+  "title": "Campo Bitter Cobra",
+  "description": "Campo de Uiverse.io creado por Rodrypaladin. Etiquetas: animation, form, input, animated, colorful.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "form",
+    "input",
+    "animated",
+    "colorful"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputRodrypaladinBitterCobra27",
+  "files": [
+    "input-rodrypaladin-bitter-cobra-27.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Rodrypaladin/bitter-cobra-27",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Rodrypaladin",
+    "attribution": "From Uiverse.io by Rodrypaladin"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

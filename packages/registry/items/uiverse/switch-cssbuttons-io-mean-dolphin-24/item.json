@@ -1,0 +1,43 @@
+{
+  "name": "switch-cssbuttons-io-mean-dolphin-24",
+  "title": "Interruptor Mean Dolphin",
+  "description": "Interruptor de Uiverse.io creado por cssbuttons-io. Etiquetas: skeuomorphism, switch, realistic.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "skeuomorphism",
+    "switch",
+    "realistic"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchCssbuttonsIoMeanDolphin24",
+  "files": [
+    "switch-cssbuttons-io-mean-dolphin-24.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/cssbuttons-io/mean-dolphin-24",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "cssbuttons-io",
+    "attribution": "From Uiverse.io by cssbuttons-io"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

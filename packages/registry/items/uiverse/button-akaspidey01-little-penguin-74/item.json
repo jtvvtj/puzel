@@ -1,0 +1,48 @@
+{
+  "name": "button-akaspidey01-little-penguin-74",
+  "title": "Botón Little Penguin",
+  "description": "Botón de Uiverse.io creado por AKAspidey01. Etiquetas: simple, button, hover button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "button",
+    "hover button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonAkaspidey01LittlePenguin74",
+  "files": [
+    "button-akaspidey01-little-penguin-74.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Magic !"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AKAspidey01/little-penguin-74",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AKAspidey01",
+    "attribution": "From Uiverse.io by AKAspidey01"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

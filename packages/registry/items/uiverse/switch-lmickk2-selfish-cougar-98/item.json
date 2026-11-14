@@ -1,0 +1,43 @@
+{
+  "name": "switch-lmickk2-selfish-cougar-98",
+  "title": "Interruptor Selfish Cougar",
+  "description": "Interruptor de Uiverse.io creado por Lmickk2. Etiquetas: switch, light, toggle.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "light",
+    "toggle"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchLmickk2SelfishCougar98",
+  "files": [
+    "switch-lmickk2-selfish-cougar-98.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Lmickk2/selfish-cougar-98",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Lmickk2",
+    "attribution": "From Uiverse.io by Lmickk2"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

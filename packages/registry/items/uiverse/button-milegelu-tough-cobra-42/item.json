@@ -1,0 +1,50 @@
+{
+  "name": "button-milegelu-tough-cobra-42",
+  "title": "Botón Tough Cobra",
+  "description": "Botón de Uiverse.io creado por milegelu. Etiquetas: button, active, hover button, button hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "active",
+    "hover button",
+    "button hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonMilegeluToughCobra42",
+  "files": [
+    "button-milegelu-tough-cobra-42.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/milegelu/tough-cobra-42",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "milegelu",
+    "attribution": "From Uiverse.io by milegelu"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

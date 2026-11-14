@@ -1,0 +1,48 @@
+{
+  "name": "switch-cosnametv-polite-turtle-80",
+  "title": "Interruptor Polite Turtle",
+  "description": "Interruptor de Uiverse.io creado por cosnametv. Etiquetas: material design, notification, switch, checkbox, download, circle, light&dark, creative.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "notification",
+    "switch",
+    "checkbox",
+    "download",
+    "circle",
+    "light&dark",
+    "creative"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchCosnametvPoliteTurtle80",
+  "files": [
+    "switch-cosnametv-polite-turtle-80.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/cosnametv/polite-turtle-80",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "cosnametv",
+    "attribution": "From Uiverse.io by cosnametv"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

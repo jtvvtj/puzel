@@ -1,0 +1,43 @@
+{
+  "name": "pattern-aadium-hard-swan-77",
+  "title": "Patrón Hard Swan",
+  "description": "Patrón de Uiverse.io creado por aadium. Etiquetas: blue, pattern, duotone.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "blue",
+    "pattern",
+    "duotone"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternAadiumHardSwan77",
+  "files": [
+    "pattern-aadium-hard-swan-77.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/aadium/hard-swan-77",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "aadium",
+    "attribution": "From Uiverse.io by aadium"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

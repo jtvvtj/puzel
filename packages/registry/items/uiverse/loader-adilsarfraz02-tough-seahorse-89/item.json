@@ -1,0 +1,47 @@
+{
+  "name": "loader-adilsarfraz02-tough-seahorse-89",
+  "title": "Loader Tough Seahorse",
+  "description": "Loader de Uiverse.io creado por adilsarfraz02. Etiquetas: loader, spinner, smooth, custom, transition, effect loader, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "spinner",
+    "smooth",
+    "custom",
+    "transition",
+    "effect loader",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAdilsarfraz02ToughSeahorse89",
+  "files": [
+    "loader-adilsarfraz02-tough-seahorse-89.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/adilsarfraz02/tough-seahorse-89",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "adilsarfraz02",
+    "attribution": "From Uiverse.io by adilsarfraz02"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

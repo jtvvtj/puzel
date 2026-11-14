@@ -1,0 +1,45 @@
+{
+  "name": "switch-satyamchaudharydev-shy-earwig-18",
+  "title": "Interruptor Shy Earwig",
+  "description": "Interruptor de Uiverse.io creado por satyamchaudharydev. Etiquetas: switch, dark, theme, light, theme-switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "dark",
+    "theme",
+    "light",
+    "theme-switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchSatyamchaudharydevShyEarwig18",
+  "files": [
+    "switch-satyamchaudharydev-shy-earwig-18.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/satyamchaudharydev/shy-earwig-18",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "satyamchaudharydev",
+    "attribution": "From Uiverse.io by satyamchaudharydev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

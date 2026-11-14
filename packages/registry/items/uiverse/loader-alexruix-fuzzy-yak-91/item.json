@@ -1,0 +1,42 @@
+{
+  "name": "loader-alexruix-fuzzy-yak-91",
+  "title": "Loader Fuzzy Yak",
+  "description": "Loader de Uiverse.io creado por alexruix. Etiquetas: loader, circle.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "circle"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAlexruixFuzzyYak91",
+  "files": [
+    "loader-alexruix-fuzzy-yak-91.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/alexruix/fuzzy-yak-91",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "alexruix",
+    "attribution": "From Uiverse.io by alexruix"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

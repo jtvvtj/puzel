@@ -1,0 +1,41 @@
+{
+  "name": "avatar-2",
+  "title": "Avatar 2",
+  "description": "Avatar de Mamba UI (componente avatar2), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "avatar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Avatar2",
+  "files": [
+    "avatar-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/avatar",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

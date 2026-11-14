@@ -1,0 +1,60 @@
+.tgh-uiverse-button-amit-dasit-gentle-gecko-87 .box {
+  width: 45px;
+  height: 45px;
+  background: #5cda5c;
+  border-radius: 25px;
+  display: flex;
+  justify-items: center;
+  justify-content: center;
+  align-items: center;
+  transition: 0.3s;
+  cursor: pointer;
+  position: relative;
+}
+
+.tgh-uiverse-button-amit-dasit-gentle-gecko-87 .arrow {
+  border: solid black;
+  border-width: 0 3px 3px 0;
+  display: inline-block;
+  padding: 3px;
+}
+
+.tgh-uiverse-button-amit-dasit-gentle-gecko-87 .right {
+  transform: rotate(-45deg);
+}
+
+.tgh-uiverse-button-amit-dasit-gentle-gecko-87 .box:hover {
+  width: 160px;
+  background: linear-gradient(to right, #26d526, yellow);
+}
+
+.tgh-uiverse-button-amit-dasit-gentle-gecko-87 .box:hover .arrow {
+  display: none;
+}
+
+.tgh-uiverse-button-amit-dasit-gentle-gecko-87 .box .text {
+  display: none;
+}
+
+.tgh-uiverse-button-amit-dasit-gentle-gecko-87 .box:hover .text {
+  display: flex;
+  font-size: 16px;
+  font-weight: 550;
+  color: black;
+  letter-spacing: 0.6px;
+  animation: anima-tgh-uiverse-button-amit-dasit-gentle-gecko-87 0.6s ease;
+}
+
+@keyframes anima-tgh-uiverse-button-amit-dasit-gentle-gecko-87 {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.tgh-uiverse-button-amit-dasit-gentle-gecko-87 .box:active {
+  background: linear-gradient(to right, rgb(38, 213, 38, 0.8), rgba(255, 255, 0, 0.8));
+}

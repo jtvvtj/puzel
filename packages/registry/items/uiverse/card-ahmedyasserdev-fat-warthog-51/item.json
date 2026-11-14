@@ -1,0 +1,49 @@
+{
+  "name": "card-ahmedyasserdev-fat-warthog-51",
+  "title": "Tarjeta Fat Warthog",
+  "description": "Tarjeta de Uiverse.io creado por ahmedyasserdev. Etiquetas: card, cool card, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "cool card",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAhmedyasserdevFatWarthog51",
+  "files": [
+    "card-ahmedyasserdev-fat-warthog-51.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover over me for a distinct effect!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ahmedyasserdev/fat-warthog-51",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ahmedyasserdev",
+    "attribution": "From Uiverse.io by ahmedyasserdev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

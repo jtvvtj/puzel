@@ -1,0 +1,54 @@
+{
+  "name": "blog-d",
+  "title": "Blog D",
+  "description": "Bloque «Blog» D de Tailblocks, versión clara, portado a Tailwind v4.",
+  "library": "tailblocks",
+  "categories": [
+    "card",
+    "list"
+  ],
+  "tags": [
+    "tailblocks",
+    "tailwind",
+    "blog",
+    "claro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BlogD",
+  "files": [
+    "blog-d.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Bitters hashtag waistcoat fashion axe chia unicorn"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Glossier echo park pug, church-key sartorial biodiesel vexillologist pop-up snackwave ramps cornhole. Marfa 3 wolf moon party messenger bag selfies, poke vaporware kombucha lumbersexual pork belly polaroid hoodie portland craft beer."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 600,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailblocks.cc",
+    "repo": "https://github.com/mertJF/tailblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mert Cukuren"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "card-javierrocadev-splendid-pig-71",
+  "title": "Tarjeta Splendid Pig",
+  "description": "Tarjeta de Uiverse.io creado por Javierrocadev. Etiquetas: blue, card, shop, card template, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "blue",
+    "card",
+    "shop",
+    "card template",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardJavierrocadevSplendidPig71",
+  "files": [
+    "card-javierrocadev-splendid-pig-71.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Shop now"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Javierrocadev/splendid-pig-71",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Javierrocadev",
+    "attribution": "From Uiverse.io by Javierrocadev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

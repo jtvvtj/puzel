@@ -1,0 +1,53 @@
+{
+  "name": "card-smookydev-witty-otter-49",
+  "title": "Tarjeta Witty Otter",
+  "description": "Tarjeta de Uiverse.io creado por SmookyDev. Etiquetas: glassmorphism, icon, animation, 3d, card, hover, advanced, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "icon",
+    "animation",
+    "3d",
+    "card",
+    "hover",
+    "advanced",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardSmookydevWittyOtter49",
+  "files": [
+    "card-smookydev-witty-otter-49.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Design, Dimension"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SmookyDev/witty-otter-49",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SmookyDev",
+    "attribution": "From Uiverse.io by SmookyDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

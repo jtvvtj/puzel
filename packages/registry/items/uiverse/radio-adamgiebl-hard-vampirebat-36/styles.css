@@ -1,0 +1,146 @@
+.tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 .container {
+  display: flex;
+  position: relative;
+  gap: 4px;
+  color: white;
+}
+
+.tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 .container input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 .container input[type="radio"]:checked + .button {
+  opacity: 1;
+}
+
+.tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 .container input[type="radio"]:checked + .button .pop {
+  animation: fly-up-tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 0.5s ease-in-out;
+}
+
+.tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 .button {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  outline-offset: 4px;
+  transition: filter 250ms;
+  user-select: none;
+  touch-action: manipulation;
+  width: 50px;
+  border-radius: 30px;
+  height: 50px;
+  opacity: 0.4;
+  box-shadow: 0px 0px 40px -5px hsl(170deg 100% 40%);
+}
+
+.tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 .button .pop {
+  width: 22px;
+  height: 22px;
+  position: absolute;
+  display: block;
+  left: 50%;
+  z-index: -1;
+  transform: translate(-50%, 0);
+  top: 0;
+  opacity: 0.3;
+}
+
+@keyframes fly-up-tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 {
+  0% {
+    transform: translate(-50%, 0);
+  }
+
+  50% {
+    transform: translate(-50%, -40px);
+  }
+
+  100% {
+    transform: translate(-50%, 0);
+  }
+}
+
+.tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 .button .shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: hsl(0deg 0% 0% / 0.25);
+  will-change: transform;
+  transform: translateY(2px);
+  transition: all
+    600ms
+    cubic-bezier(.3, .7, .4, 1);
+}
+
+.tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 .button .edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(
+    to left,
+    hsl(170deg 100% 16%) 0%,
+    hsl(170deg 100% 32%) 8%,
+    hsl(170deg 100% 32%) 92%,
+    hsl(170deg 100% 16%) 100%
+  );
+}
+
+.tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 .button .front {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  color: white;
+  background: hsl(170deg 100% 50%);
+  will-change: transform;
+  transform: translateY(-4px);
+  box-shadow: inset 4px 4px 8px hsl(170deg 100% 30%), inset -4px -4px 8px hsl(170deg 100% 80%);
+  transition: all
+    600ms
+    cubic-bezier(.3, .7, .4, 1);
+}
+
+.tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 .button .front svg {
+  display: block;
+  color: hsl(170deg 100% 30%);
+  margin-right: 0;
+}
+
+.tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 .button:hover .front {
+  transform: translateY(-6px);
+  transition: transform
+  
+    250ms
+    cubic-bezier(.3, .7, .4, 1.5);
+}
+
+.tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 .button:active .front {
+  transform: translateY(-2px);
+  transition: transform 34ms;
+}
+
+.tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 .button:hover .shadow {
+  transform: translateY(4px);
+  transition: transform
+    250ms
+    cubic-bezier(.3, .7, .4, 1.5);
+}
+
+.tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 .button:active .shadow {
+  transform: translateY(1px);
+  transition: transform 34ms;
+}

@@ -1,0 +1,43 @@
+{
+  "name": "switch-priyanshugupta28-little-grasshopper-46",
+  "title": "Interruptor Little Grasshopper",
+  "description": "Interruptor de Uiverse.io creado por PriyanshuGupta28. Etiquetas: switch, toggle switch, cool switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "toggle switch",
+    "cool switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchPriyanshugupta28LittleGrasshopper46",
+  "files": [
+    "switch-priyanshugupta28-little-grasshopper-46.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/PriyanshuGupta28/little-grasshopper-46",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "PriyanshuGupta28",
+    "attribution": "From Uiverse.io by PriyanshuGupta28"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

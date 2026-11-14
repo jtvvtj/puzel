@@ -1,0 +1,76 @@
+.tgh-uiverse-button-z4drus-wonderful-termite-25 .button-container {
+  display: flex;
+  justify-content: center;
+  margin: 20px;
+}
+
+.tgh-uiverse-button-z4drus-wonderful-termite-25 .material-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tgh-uiverse-button-z4drus-wonderful-termite-25 .button-text {
+  margin-left: 6px;
+  font-weight: 600;
+  color: black;
+}
+
+.tgh-uiverse-button-z4drus-wonderful-termite-25 .button-3d {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  border-width: 0;
+  padding: 0 8px;
+  min-width: 4em;
+  min-height: 4em;
+  box-sizing: border-box;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  margin: 10px;
+  border-radius: 20px;
+}
+
+.tgh-uiverse-button-z4drus-wonderful-termite-25 .button-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  padding: 10px 10px;
+  transform: translateY(0);
+  background-image: linear-gradient(to bottom, #e7e7e775, #ffffff);
+  border-radius: 20px;
+  transition: transform 0.3s, border-radius 0.3s, background 10s;
+}
+
+.tgh-uiverse-button-z4drus-wonderful-termite-25 .button-3d:active .button-top {
+  border-radius: 10px 10px 8px 8px / 8px;
+  transform: translateY(2px);
+  background-image: linear-gradient(to bottom, #ffffff, #e7e7e7);
+}
+
+.tgh-uiverse-button-z4drus-wonderful-termite-25 .button-bottom {
+  position: absolute;
+  z-index: 1;
+  bottom: 4px;
+  left: 4px;
+  border-radius: 10px;
+  padding-top: 10px;
+  width: calc(100% - 8px);
+  height: calc(100% - 10px);
+  background-image: linear-gradient(to bottom, #ffffff, #e7e7e7);
+  box-shadow: 0px 2px 3px 0px rgba(0, 0, 0, 0.5);
+  transition: border-radius 0.2s, padding-top 0.2s;
+}
+
+.tgh-uiverse-button-z4drus-wonderful-termite-25 .button-3d:active .button-bottom {
+  border-radius: 10px 10px 8px 8px / 8px;
+  padding-top: 0;
+}
+
+.tgh-uiverse-button-z4drus-wonderful-termite-25 .button-3d:active .button-base {
+  border-radius: 10px 10px 8px 8px / 8px;
+}

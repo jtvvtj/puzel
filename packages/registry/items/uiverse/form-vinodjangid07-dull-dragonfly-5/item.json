@@ -1,0 +1,51 @@
+{
+  "name": "form-vinodjangid07-dull-dragonfly-5",
+  "title": "Formulario Dull Dragonfly",
+  "description": "Formulario de Uiverse.io creado por vinodjangid07. Etiquetas: form, image, file upload, file, browse.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "image",
+    "file upload",
+    "file",
+    "browse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormVinodjangid07DullDragonfly5",
+  "files": [
+    "form-vinodjangid07-dull-dragonfly-5.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Drag and Drop"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vinodjangid07/dull-dragonfly-5",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vinodjangid07",
+    "attribution": "From Uiverse.io by vinodjangid07"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "radio-roroland-unlucky-goose-22",
+  "title": "Radio Unlucky Goose",
+  "description": "Radio de Uiverse.io creado por roroland. Etiquetas: radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioRorolandUnluckyGoose22",
+  "files": [
+    "radio-roroland-unlucky-goose-22.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/roroland/unlucky-goose-22",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "roroland",
+    "attribution": "From Uiverse.io by roroland"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

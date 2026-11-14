@@ -1,0 +1,47 @@
+{
+  "name": "switch-omriluz-cuddly-yak-64",
+  "title": "Interruptor Cuddly Yak",
+  "description": "Interruptor de Uiverse.io creado por omriluz. Etiquetas: animation, red, green, gradient, switch, toggle, gradients, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "red",
+    "green",
+    "gradient",
+    "switch",
+    "toggle",
+    "gradients",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchOmriluzCuddlyYak64",
+  "files": [
+    "switch-omriluz-cuddly-yak-64.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/omriluz/cuddly-yak-64",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "omriluz",
+    "attribution": "From Uiverse.io by omriluz"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

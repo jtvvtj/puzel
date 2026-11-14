@@ -1,0 +1,51 @@
+{
+  "name": "switch-bodyhc-red-lionfish-43",
+  "title": "Interruptor Red Lionfish",
+  "description": "Interruptor de Uiverse.io creado por Bodyhc. Etiquetas: switch, switcher, light switch, vertical-switch, swith.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "switcher",
+    "light switch",
+    "vertical-switch",
+    "swith"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchBodyhcRedLionfish43",
+  "files": [
+    "switch-bodyhc-red-lionfish-43.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Unchecked:"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Bodyhc/red-lionfish-43",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Bodyhc",
+    "attribution": "From Uiverse.io by Bodyhc"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

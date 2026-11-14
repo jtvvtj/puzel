@@ -1,0 +1,51 @@
+{
+  "name": "tooltip-echeverriajesus-hot-fish-35",
+  "title": "Tooltip Hot Fish",
+  "description": "Tooltip de Uiverse.io creado por EcheverriaJesus. Etiquetas: tooltip, icon, animation, hover, github, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "icon",
+    "animation",
+    "hover",
+    "github",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TooltipEcheverriajesusHotFish35",
+  "files": [
+    "tooltip-echeverriajesus-hot-fish-35.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "GitHub"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/EcheverriaJesus/hot-fish-35",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "EcheverriaJesus",
+    "attribution": "From Uiverse.io by EcheverriaJesus"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

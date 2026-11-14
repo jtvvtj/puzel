@@ -1,0 +1,53 @@
+{
+  "name": "button-csozidev-spotty-lion-8",
+  "title": "Botón Spotty Lion",
+  "description": "Botón de Uiverse.io creado por csozidev. Etiquetas: simple, flat design, animation, button, hover, animated, colorful.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "flat design",
+    "animation",
+    "button",
+    "hover",
+    "animated",
+    "colorful"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonCsozidevSpottyLion8",
+  "files": [
+    "button-csozidev-spotty-lion-8.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Continue with Google"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/csozidev/spotty-lion-8",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "csozidev",
+    "attribution": "From Uiverse.io by csozidev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

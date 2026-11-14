@@ -1,0 +1,53 @@
+{
+  "name": "loader-pradipkaityuiux-mean-yak-69",
+  "title": "Loader Mean Yak",
+  "description": "Loader de Uiverse.io creado por pradipkaityuiux. Etiquetas: loading, loader, circle loader, click animation, line loader, loading animation, bounce animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "loader",
+    "circle loader",
+    "click animation",
+    "line loader",
+    "loading animation",
+    "bounce animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderPradipkaityuiuxMeanYak69",
+  "files": [
+    "loader-pradipkaityuiux-mean-yak-69.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Loading"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/pradipkaityuiux/mean-yak-69",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "pradipkaityuiux",
+    "attribution": "From Uiverse.io by pradipkaityuiux"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

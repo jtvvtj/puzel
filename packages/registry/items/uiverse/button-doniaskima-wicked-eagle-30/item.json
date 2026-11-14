@@ -1,0 +1,47 @@
+{
+  "name": "button-doniaskima-wicked-eagle-30",
+  "title": "Botón Wicked Eagle",
+  "description": "Botón de Uiverse.io creado por doniaskima. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonDoniaskimaWickedEagle30",
+  "files": [
+    "button-doniaskima-wicked-eagle-30.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/doniaskima/wicked-eagle-30",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "doniaskima",
+    "attribution": "From Uiverse.io by doniaskima"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

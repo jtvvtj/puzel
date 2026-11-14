@@ -1,0 +1,50 @@
+{
+  "name": "card-reshades-rude-dingo-96",
+  "title": "Tarjeta Rude Dingo",
+  "description": "Tarjeta de Uiverse.io creado por reshades. Etiquetas: card, editor, code, vscode.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "editor",
+    "code",
+    "vscode"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardReshadesRudeDingo96",
+  "files": [
+    "card-reshades-rude-dingo-96.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "\"title test script\""
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/reshades/rude-dingo-96",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "reshades",
+    "attribution": "From Uiverse.io by reshades"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

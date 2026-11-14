@@ -1,0 +1,50 @@
+{
+  "name": "form-rashadghzi-fat-husky-58",
+  "title": "Formulario Fat Husky",
+  "description": "Formulario de Uiverse.io creado por RashadGhzi. Etiquetas: simple, social, form, modern, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "social",
+    "form",
+    "modern",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FormRashadghziFatHusky58",
+  "files": [
+    "form-rashadghzi-fat-husky-58.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Post"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/RashadGhzi/fat-husky-58",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "RashadGhzi",
+    "attribution": "From Uiverse.io by RashadGhzi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

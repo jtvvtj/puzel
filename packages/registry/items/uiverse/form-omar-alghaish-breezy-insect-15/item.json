@@ -1,0 +1,49 @@
+{
+  "name": "form-omar-alghaish-breezy-insect-15",
+  "title": "Formulario Breezy Insect",
+  "description": "Formulario de Uiverse.io creado por omar-alghaish. Etiquetas: login, twitter, form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "login",
+    "twitter",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormOmarAlghaishBreezyInsect15",
+  "files": [
+    "form-omar-alghaish-breezy-insect-15.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "forget password?"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/omar-alghaish/breezy-insect-15",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "omar-alghaish",
+    "attribution": "From Uiverse.io by omar-alghaish"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

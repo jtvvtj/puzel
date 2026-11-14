@@ -1,0 +1,46 @@
+{
+  "name": "loader-blagadavid74257-warm-walrus-89",
+  "title": "Loader Warm Walrus",
+  "description": "Loader de Uiverse.io creado por BlagaDavid74257. Etiquetas: tooltip, icon, animation, loader, dark, theme.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "icon",
+    "animation",
+    "loader",
+    "dark",
+    "theme"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderBlagadavid74257WarmWalrus89",
+  "files": [
+    "loader-blagadavid74257-warm-walrus-89.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/BlagaDavid74257/warm-walrus-89",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BlagaDavid74257",
+    "attribution": "From Uiverse.io by BlagaDavid74257"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

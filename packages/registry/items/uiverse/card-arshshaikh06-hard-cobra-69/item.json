@@ -1,0 +1,50 @@
+{
+  "name": "card-arshshaikh06-hard-cobra-69",
+  "title": "Tarjeta Hard Cobra",
+  "description": "Tarjeta de Uiverse.io creado por arshshaikh06. Etiquetas: card, palette, ui, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "palette",
+    "ui",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardArshshaikh06HardCobra69",
+  "files": [
+    "card-arshshaikh06-hard-cobra-69.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "53421 saves"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/arshshaikh06/hard-cobra-69",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "arshshaikh06",
+    "attribution": "From Uiverse.io by arshshaikh06"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "card-satyamchaudharydev-tender-robin-90",
+  "title": "Tarjeta Tender Robin",
+  "description": "Tarjeta de Uiverse.io creado por satyamchaudharydev. Etiquetas: instagram, card, hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "instagram",
+    "card",
+    "hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSatyamchaudharydevTenderRobin90",
+  "files": [
+    "card-satyamchaudharydev-tender-robin-90.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Instagram"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/satyamchaudharydev/tender-robin-90",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "satyamchaudharydev",
+    "attribution": "From Uiverse.io by satyamchaudharydev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

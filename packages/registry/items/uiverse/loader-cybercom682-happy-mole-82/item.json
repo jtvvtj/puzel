@@ -1,0 +1,51 @@
+{
+  "name": "loader-cybercom682-happy-mole-82",
+  "title": "Loader Happy Mole",
+  "description": "Loader de Uiverse.io creado por Cybercom682. Etiquetas: loader, spinner, circle, clean, circle loader, spin.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "spinner",
+    "circle",
+    "clean",
+    "circle loader",
+    "spin"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderCybercom682HappyMole82",
+  "files": [
+    "loader-cybercom682-happy-mole-82.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Loading..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Cybercom682/happy-mole-82",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Cybercom682",
+    "attribution": "From Uiverse.io by Cybercom682"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

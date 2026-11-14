@@ -1,0 +1,47 @@
+{
+  "name": "notification-mazonthemoon-curvy-mole-83",
+  "title": "Notificación Curvy Mole",
+  "description": "Notificación de Uiverse.io creado por MazontheMoon. Etiquetas: notification.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "notification"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "NotificationMazonthemoonCurvyMole83",
+  "files": [
+    "notification-mazonthemoon-curvy-mole-83.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "New level"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MazontheMoon/curvy-mole-83",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MazontheMoon",
+    "attribution": "From Uiverse.io by MazontheMoon"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

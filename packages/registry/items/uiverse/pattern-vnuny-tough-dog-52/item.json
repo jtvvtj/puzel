@@ -1,0 +1,44 @@
+{
+  "name": "pattern-vnuny-tough-dog-52",
+  "title": "Patrón Tough Dog",
+  "description": "Patrón de Uiverse.io creado por vnuny. Etiquetas: simple, pink, circle, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "pink",
+    "circle",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternVnunyToughDog52",
+  "files": [
+    "pattern-vnuny-tough-dog-52.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vnuny/tough-dog-52",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vnuny",
+    "attribution": "From Uiverse.io by vnuny"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

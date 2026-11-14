@@ -1,0 +1,48 @@
+{
+  "name": "loader-vk-uiux-light-vampirebat-28",
+  "title": "Loader Light Vampirebat",
+  "description": "Loader de Uiverse.io creado por vk-uiux. Etiquetas: animation, loader, animated, circle loader, rainbow, html, css, css effect.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loader",
+    "animated",
+    "circle loader",
+    "rainbow",
+    "html",
+    "css",
+    "css effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderVkUiuxLightVampirebat28",
+  "files": [
+    "loader-vk-uiux-light-vampirebat-28.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vk-uiux/light-vampirebat-28",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vk-uiux",
+    "attribution": "From Uiverse.io by vk-uiux"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,54 @@
+{
+  "name": "button-siddhantengineer-calm-shrimp-74",
+  "title": "Botón Calm Shrimp",
+  "description": "Botón de Uiverse.io creado por SiddhantEngineer. Etiquetas: simple, button, rounded, smooth, creative, advanced, click effect, 3d button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "button",
+    "rounded",
+    "smooth",
+    "creative",
+    "advanced",
+    "click effect",
+    "3d button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonSiddhantengineerCalmShrimp74",
+  "files": [
+    "button-siddhantengineer-calm-shrimp-74.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SiddhantEngineer/calm-shrimp-74",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SiddhantEngineer",
+    "attribution": "From Uiverse.io by SiddhantEngineer"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

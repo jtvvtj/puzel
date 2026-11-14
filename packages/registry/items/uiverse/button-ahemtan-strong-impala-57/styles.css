@@ -1,0 +1,90 @@
+.tgh-uiverse-button-ahemtan-strong-impala-57 button {
+  position: relative;
+  background: #6a92ef;
+  color: white;
+  padding: .9rem 2.20rem;
+  border-radius: 2rem;
+  transition: .5s;
+  border: none;
+}
+
+.tgh-uiverse-button-ahemtan-strong-impala-57 button::after {
+  content: '';
+  width: 80%;
+  height: 40%;
+  background: linear-gradient(80deg, hsl(217, 77%, 71%) 10%, hsl(218, 76%, 84%) 48%);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  margin: 0 auto;
+  border-radius: 2rem;
+  filter: blur(8px);
+  z-index: -9;
+  opacity: 0;
+  transition: opacity .4s;
+}
+
+.tgh-uiverse-button-ahemtan-strong-impala-57 .text {
+  position: relative;
+  z-index: 10;
+}
+
+.tgh-uiverse-button-ahemtan-strong-impala-57 button svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  pointer-events: none;
+  transition: .6s;
+  opacity: 0;
+}
+
+.tgh-uiverse-button-ahemtan-strong-impala-57 svg.star {
+  width: 18px;
+  transform: translate(-25px, -6px) rotate(55deg);
+  filter: blur(.4px);
+  color: hsl(210, 40%, 47%);
+}
+
+.tgh-uiverse-button-ahemtan-strong-impala-57 svg.moon {
+  width: 18px;
+  transform: translate(7px, -14) rotate(80deg);
+  filter: blur(.5px);
+  color: hsl(210, 40%, 47%);
+}
+
+.tgh-uiverse-button-ahemtan-strong-impala-57 svg.meteor {
+  width: 16px;
+  transform: translate(34px, -4px) rotate(-45deg);
+  filter: blur(.4px);
+  color: hsl(210, 40%, 47%);
+}
+
+.tgh-uiverse-button-ahemtan-strong-impala-57 button:active {
+  color: #ffffff;
+  transform: scale(1.2);
+}
+
+.tgh-uiverse-button-ahemtan-strong-impala-57 button:hover::after {
+  opacity: 1;
+}
+
+.tgh-uiverse-button-ahemtan-strong-impala-57 button:hover {
+  transform: scale(1.3);
+}
+
+.tgh-uiverse-button-ahemtan-strong-impala-57 button:hover svg {
+  opacity: 1;
+}
+
+.tgh-uiverse-button-ahemtan-strong-impala-57 button:hover svg.star {
+  transform: translate(-55px, -20px) rotate(55deg) scale(1.8);
+}
+
+.tgh-uiverse-button-ahemtan-strong-impala-57 button:hover svg.moon {
+  transform: translate(50px, -32px) rotate(0deg) scale(1.4);
+}
+
+.tgh-uiverse-button-ahemtan-strong-impala-57 button:hover svg.meteor {
+  transform: translate(28px, 30px) rotate(260deg) scale(2);
+}

@@ -1,0 +1,49 @@
+{
+  "name": "card-alexruix-itchy-mole-56",
+  "title": "Tarjeta Itchy Mole",
+  "description": "Tarjeta de Uiverse.io creado por alexruix. Etiquetas: profile, gradient, card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "profile",
+    "gradient",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAlexruixItchyMole56",
+  "files": [
+    "card-alexruix-itchy-mole-56.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "John Doe"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/alexruix/itchy-mole-56",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "alexruix",
+    "attribution": "From Uiverse.io by alexruix"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "card-praashoo7-horrible-penguin-32",
+  "title": "Tarjeta Horrible Penguin",
+  "description": "Tarjeta de Uiverse.io creado por Praashoo7. Etiquetas: flat design, black, card, about me.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "flat design",
+    "black",
+    "card",
+    "about me"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardPraashoo7HorriblePenguin32",
+  "files": [
+    "card-praashoo7-horrible-penguin-32.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Resume"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Praashoo7/horrible-penguin-32",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Praashoo7",
+    "attribution": "From Uiverse.io by Praashoo7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

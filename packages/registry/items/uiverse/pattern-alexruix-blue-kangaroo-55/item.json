@@ -1,0 +1,44 @@
+{
+  "name": "pattern-alexruix-blue-kangaroo-55",
+  "title": "Patrón Blue Kangaroo",
+  "description": "Patrón de Uiverse.io creado por alexruix. Etiquetas: simple, green, arrow, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "green",
+    "arrow",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternAlexruixBlueKangaroo55",
+  "files": [
+    "pattern-alexruix-blue-kangaroo-55.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/alexruix/blue-kangaroo-55",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "alexruix",
+    "attribution": "From Uiverse.io by alexruix"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

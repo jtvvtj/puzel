@@ -1,0 +1,53 @@
+{
+  "name": "radio-javierbarroso-average-quail-26",
+  "title": "Radio Average Quail",
+  "description": "Radio de Uiverse.io creado por javierBarroso. Etiquetas: animation, 3d, button, modern, radio, toggle.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "3d",
+    "button",
+    "modern",
+    "radio",
+    "toggle"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioJavierbarrosoAverageQuail26",
+  "files": [
+    "radio-javierbarroso-average-quail-26.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Normal"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/javierBarroso/average-quail-26",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "javierBarroso",
+    "attribution": "From Uiverse.io by javierBarroso"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

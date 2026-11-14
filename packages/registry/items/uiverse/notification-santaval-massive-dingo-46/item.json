@@ -1,0 +1,47 @@
+{
+  "name": "notification-santaval-massive-dingo-46",
+  "title": "Notificación Massive Dingo",
+  "description": "Notificación de Uiverse.io creado por Santaval. Etiquetas: notification.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "notification"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "NotificationSantavalMassiveDingo46",
+  "files": [
+    "notification-santaval-massive-dingo-46.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Next Level"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Santaval/massive-dingo-46",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Santaval",
+    "attribution": "From Uiverse.io by Santaval"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

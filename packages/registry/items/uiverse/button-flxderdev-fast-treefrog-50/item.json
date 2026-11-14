@@ -1,0 +1,50 @@
+{
+  "name": "button-flxderdev-fast-treefrog-50",
+  "title": "Botón Fast Treefrog",
+  "description": "Botón de Uiverse.io creado por flxderdev. Etiquetas: gradient, button, modern, futuristic.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "button",
+    "modern",
+    "futuristic"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonFlxderdevFastTreefrog50",
+  "files": [
+    "button-flxderdev-fast-treefrog-50.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "HOVER ME"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/flxderdev/fast-treefrog-50",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "flxderdev",
+    "attribution": "From Uiverse.io by flxderdev"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

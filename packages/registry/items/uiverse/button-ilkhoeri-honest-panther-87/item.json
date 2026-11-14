@@ -1,0 +1,45 @@
+{
+  "name": "button-ilkhoeri-honest-panther-87",
+  "title": "Botón Honest Panther",
+  "description": "Botón de Uiverse.io creado por ilkhoeri. Etiquetas: simple, success, button, like, click.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "success",
+    "button",
+    "like",
+    "click"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonIlkhoeriHonestPanther87",
+  "files": [
+    "button-ilkhoeri-honest-panther-87.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ilkhoeri/honest-panther-87",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ilkhoeri",
+    "attribution": "From Uiverse.io by ilkhoeri"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

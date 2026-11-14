@@ -1,0 +1,53 @@
+{
+  "name": "button-souravbandyopadhyay-wise-panda-94",
+  "title": "Botón Wise Panda",
+  "description": "Botón de Uiverse.io creado por SouravBandyopadhyay. Etiquetas: simple, material design, button, light, modern, clean, hoverme, hover button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "button",
+    "light",
+    "modern",
+    "clean",
+    "hoverme",
+    "hover button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonSouravbandyopadhyayWisePanda94",
+  "files": [
+    "button-souravbandyopadhyay-wise-panda-94.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SouravBandyopadhyay/wise-panda-94",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SouravBandyopadhyay",
+    "attribution": "From Uiverse.io by SouravBandyopadhyay"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

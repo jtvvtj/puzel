@@ -1,0 +1,44 @@
+{
+  "name": "input-rashadghzi-stupid-firefox-88",
+  "title": "Campo Stupid Firefox",
+  "description": "Campo de Uiverse.io creado por RashadGhzi. Etiquetas: simple, form, input, modern, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "form",
+    "input",
+    "modern",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputRashadghziStupidFirefox88",
+  "files": [
+    "input-rashadghzi-stupid-firefox-88.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/RashadGhzi/stupid-firefox-88",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "RashadGhzi",
+    "attribution": "From Uiverse.io by RashadGhzi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

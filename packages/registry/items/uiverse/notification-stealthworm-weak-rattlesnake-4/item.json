@@ -1,0 +1,47 @@
+{
+  "name": "notification-stealthworm-weak-rattlesnake-4",
+  "title": "Notificación Weak Rattlesnake",
+  "description": "Notificación de Uiverse.io creado por StealthWorm. Etiquetas: notification.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "notification"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "NotificationStealthwormWeakRattlesnake4",
+  "files": [
+    "notification-stealthworm-weak-rattlesnake-4.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "CONGRATULATIONS !!!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/StealthWorm/weak-rattlesnake-4",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "StealthWorm",
+    "attribution": "From Uiverse.io by StealthWorm"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

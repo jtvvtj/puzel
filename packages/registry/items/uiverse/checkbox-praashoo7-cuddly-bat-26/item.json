@@ -1,0 +1,46 @@
+{
+  "name": "checkbox-praashoo7-cuddly-bat-26",
+  "title": "Checkbox Cuddly Bat",
+  "description": "Checkbox de Uiverse.io creado por Praashoo7. Etiquetas: checkbox, moon, sun, light&dark, box-shadow.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "moon",
+    "sun",
+    "light&dark",
+    "box-shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxPraashoo7CuddlyBat26",
+  "files": [
+    "checkbox-praashoo7-cuddly-bat-26.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Praashoo7/cuddly-bat-26",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Praashoo7",
+    "attribution": "From Uiverse.io by Praashoo7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

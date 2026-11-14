@@ -1,0 +1,47 @@
+{
+  "name": "button-wasim-rana-lazy-fish-83",
+  "title": "Botón Lazy Fish",
+  "description": "Botón de Uiverse.io creado por Wasim-Rana. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonWasimRanaLazyFish83",
+  "files": [
+    "button-wasim-rana-lazy-fish-83.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "click me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Wasim-Rana/lazy-fish-83",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Wasim-Rana",
+    "attribution": "From Uiverse.io by Wasim-Rana"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

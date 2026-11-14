@@ -1,0 +1,53 @@
+{
+  "name": "form-khelvers-hot-panther-2",
+  "title": "Formulario Hot Panther",
+  "description": "Formulario de Uiverse.io creado por KhelVers. Etiquetas: form, login form, log in, 3d form, 3d login form, standard, luxary.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "login form",
+    "log in",
+    "3d form",
+    "3d login form",
+    "standard",
+    "luxary"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormKhelversHotPanther2",
+  "files": [
+    "form-khelvers-hot-panther-2.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Login"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/KhelVers/hot-panther-2",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "KhelVers",
+    "attribution": "From Uiverse.io by KhelVers"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "form-guilhermeyohan-fresh-newt-22",
+  "title": "Formulario Fresh Newt",
+  "description": "Formulario de Uiverse.io creado por guilhermeyohan. Etiquetas: subscription, form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "subscription",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormGuilhermeyohanFreshNewt22",
+  "files": [
+    "form-guilhermeyohan-fresh-newt-22.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "SUBSCRIBE"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/guilhermeyohan/fresh-newt-22",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "guilhermeyohan",
+    "attribution": "From Uiverse.io by guilhermeyohan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

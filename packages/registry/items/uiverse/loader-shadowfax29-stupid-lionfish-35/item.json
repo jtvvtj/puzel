@@ -1,0 +1,43 @@
+{
+  "name": "loader-shadowfax29-stupid-lionfish-35",
+  "title": "Loader Stupid Lionfish",
+  "description": "Loader de Uiverse.io creado por shadowfax29. Etiquetas: loader, infinitity, infinite spin.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "infinitity",
+    "infinite spin"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderShadowfax29StupidLionfish35",
+  "files": [
+    "loader-shadowfax29-stupid-lionfish-35.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/shadowfax29/stupid-lionfish-35",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadowfax29",
+    "attribution": "From Uiverse.io by shadowfax29"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

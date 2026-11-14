@@ -1,0 +1,45 @@
+{
+  "name": "loader-praashoo7-itchy-jellyfish-43",
+  "title": "Loader Itchy Jellyfish",
+  "description": "Loader de Uiverse.io creado por Praashoo7. Etiquetas: arrow, transition, cool checkbox, loader, arrow.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "arrow",
+    "transition",
+    "cool checkbox",
+    "loader",
+    "arrow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderPraashoo7ItchyJellyfish43",
+  "files": [
+    "loader-praashoo7-itchy-jellyfish-43.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Praashoo7/itchy-jellyfish-43",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Praashoo7",
+    "attribution": "From Uiverse.io by Praashoo7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

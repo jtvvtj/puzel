@@ -1,0 +1,43 @@
+{
+  "name": "pattern-vikas7754-grumpy-owl-55",
+  "title": "Patrón Grumpy Owl",
+  "description": "Patrón de Uiverse.io creado por vikas7754. Etiquetas: simple, clean, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "clean",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternVikas7754GrumpyOwl55",
+  "files": [
+    "pattern-vikas7754-grumpy-owl-55.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vikas7754/grumpy-owl-55",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vikas7754",
+    "attribution": "From Uiverse.io by vikas7754"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

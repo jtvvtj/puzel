@@ -1,0 +1,51 @@
+{
+  "name": "card-mikeandrewdesigner-fast-octopus-78",
+  "title": "Tarjeta Fast Octopus",
+  "description": "Tarjeta de Uiverse.io creado por MikeAndrewDesigner. Etiquetas: animation, card, colorful, wave, cool card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "card",
+    "colorful",
+    "wave",
+    "cool card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardMikeandrewdesignerFastOctopus78",
+  "files": [
+    "card-mikeandrewdesigner-fast-octopus-78.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "MikeAndrewDesigner"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MikeAndrewDesigner/fast-octopus-78",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MikeAndrewDesigner",
+    "attribution": "From Uiverse.io by MikeAndrewDesigner"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

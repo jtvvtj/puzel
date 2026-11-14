@@ -1,0 +1,53 @@
+{
+  "name": "input-pablofernz-yellow-fox-100",
+  "title": "Campo Yellow Fox",
+  "description": "Campo de Uiverse.io creado por pablofernz. Etiquetas: email, form, input, dark, darkmode, dark mode, example.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "email",
+    "form",
+    "input",
+    "dark",
+    "darkmode",
+    "dark mode",
+    "example"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputPablofernzYellowFox100",
+  "files": [
+    "input-pablofernz-yellow-fox-100.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Email"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/pablofernz/yellow-fox-100",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "pablofernz",
+    "attribution": "From Uiverse.io by pablofernz"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

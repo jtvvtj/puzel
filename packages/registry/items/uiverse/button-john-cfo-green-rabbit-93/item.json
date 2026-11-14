@@ -1,0 +1,49 @@
+{
+  "name": "button-john-cfo-green-rabbit-93",
+  "title": "Botón Green Rabbit",
+  "description": "Botón de Uiverse.io creado por John-CFO. Etiquetas: button, glow, reflection.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "glow",
+    "reflection"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonJohnCfoGreenRabbit93",
+  "files": [
+    "button-john-cfo-green-rabbit-93.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/John-CFO/green-rabbit-93",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "John-CFO",
+    "attribution": "From Uiverse.io by John-CFO"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

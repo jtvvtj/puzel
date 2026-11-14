@@ -1,0 +1,48 @@
+{
+  "name": "input-mrcool7-white-wombat-51",
+  "title": "Campo White Wombat",
+  "description": "Campo de Uiverse.io creado por mRcOol7. Etiquetas: flashy, minimalist, gradient, input, search, glow, border, hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "flashy",
+    "minimalist",
+    "gradient",
+    "input",
+    "search",
+    "glow",
+    "border",
+    "hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputMrcool7WhiteWombat51",
+  "files": [
+    "input-mrcool7-white-wombat-51.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mRcOol7/white-wombat-51",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mRcOol7",
+    "attribution": "From Uiverse.io by mRcOol7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

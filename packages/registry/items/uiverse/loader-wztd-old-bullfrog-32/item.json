@@ -1,0 +1,41 @@
+{
+  "name": "loader-wztd-old-bullfrog-32",
+  "title": "Loader Old Bullfrog",
+  "description": "Loader de Uiverse.io creado por wztd. Etiquetas: effect loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "effect loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderWztdOldBullfrog32",
+  "files": [
+    "loader-wztd-old-bullfrog-32.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/wztd/old-bullfrog-32",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "wztd",
+    "attribution": "From Uiverse.io by wztd"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

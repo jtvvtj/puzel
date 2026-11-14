@@ -1,0 +1,53 @@
+{
+  "name": "button-estefaniarizzo-dull-donkey-18",
+  "title": "Botón Dull Donkey",
+  "description": "Botón de Uiverse.io creado por estefaniarizzo. Etiquetas: button, click, animated, css effect, multicolor, hover button, 3d button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "click",
+    "animated",
+    "css effect",
+    "multicolor",
+    "hover button",
+    "3d button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonEstefaniarizzoDullDonkey18",
+  "files": [
+    "button-estefaniarizzo-dull-donkey-18.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Click Here"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/estefaniarizzo/dull-donkey-18",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "estefaniarizzo",
+    "attribution": "From Uiverse.io by estefaniarizzo"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

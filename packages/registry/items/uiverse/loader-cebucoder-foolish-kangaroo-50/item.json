@@ -1,0 +1,54 @@
+{
+  "name": "loader-cebucoder-foolish-kangaroo-50",
+  "title": "Loader Foolish Kangaroo",
+  "description": "Loader de Uiverse.io creado por Cebucoder. Etiquetas: white, loading, loader, shadow, modern, text animation, effect loader, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "white",
+    "loading",
+    "loader",
+    "shadow",
+    "modern",
+    "text animation",
+    "effect loader",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderCebucoderFoolishKangaroo50",
+  "files": [
+    "loader-cebucoder-foolish-kangaroo-50.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Redirecting..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Cebucoder/foolish-kangaroo-50",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Cebucoder",
+    "attribution": "From Uiverse.io by Cebucoder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

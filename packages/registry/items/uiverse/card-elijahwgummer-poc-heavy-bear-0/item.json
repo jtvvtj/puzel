@@ -1,0 +1,51 @@
+{
+  "name": "card-elijahwgummer-poc-heavy-bear-0",
+  "title": "Tarjeta Heavy Bear",
+  "description": "Tarjeta de Uiverse.io creado por elijahwgummer-poc. Etiquetas: card, animated, cool card, keyframes, pure css.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "animated",
+    "cool card",
+    "keyframes",
+    "pure css"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardElijahwgummerPocHeavyBear0",
+  "files": [
+    "card-elijahwgummer-poc-heavy-bear-0.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Click Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahwgummer-poc/heavy-bear-0",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahwgummer-poc",
+    "attribution": "From Uiverse.io by elijahwgummer-poc"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

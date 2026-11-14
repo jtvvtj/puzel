@@ -1,0 +1,46 @@
+{
+  "name": "pattern-themrsami-yellow-grasshopper-97",
+  "title": "Patrón Yellow Grasshopper",
+  "description": "Patrón de Uiverse.io creado por themrsami. Etiquetas: simple, material design, purple, themrsami, pattern, cream.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "purple",
+    "themrsami",
+    "pattern",
+    "cream"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternThemrsamiYellowGrasshopper97",
+  "files": [
+    "pattern-themrsami-yellow-grasshopper-97.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/themrsami/yellow-grasshopper-97",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "themrsami",
+    "attribution": "From Uiverse.io by themrsami"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

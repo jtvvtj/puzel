@@ -1,0 +1,47 @@
+{
+  "name": "card-codebykay101-ugly-lion-23",
+  "title": "Tarjeta Ugly Lion",
+  "description": "Tarjeta de Uiverse.io creado por codebykay101. Etiquetas: simple, card, hover, clean, card template, cool card, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "card",
+    "hover",
+    "clean",
+    "card template",
+    "cool card",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardCodebykay101UglyLion23",
+  "files": [
+    "card-codebykay101-ugly-lion-23.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/codebykay101/ugly-lion-23",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "codebykay101",
+    "attribution": "From Uiverse.io by codebykay101"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

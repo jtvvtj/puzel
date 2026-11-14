@@ -1,0 +1,43 @@
+{
+  "name": "card-laminelawal-white-wombat-4",
+  "title": "Tarjeta White Wombat",
+  "description": "Tarjeta de Uiverse.io creado por laminelawal. Etiquetas: card, iphone, widget.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "iphone",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardLaminelawalWhiteWombat4",
+  "files": [
+    "card-laminelawal-white-wombat-4.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/laminelawal/white-wombat-4",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "laminelawal",
+    "attribution": "From Uiverse.io by laminelawal"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "card-khaledmatalkah-slippery-stingray-30",
+  "title": "Tarjeta Slippery Stingray",
+  "description": "Tarjeta de Uiverse.io creado por KhaledMatalkah. Etiquetas: card, hover, animated.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardKhaledmatalkahSlipperyStingray30",
+  "files": [
+    "card-khaledmatalkah-slippery-stingray-30.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/KhaledMatalkah/slippery-stingray-30",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "KhaledMatalkah",
+    "attribution": "From Uiverse.io by KhaledMatalkah"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

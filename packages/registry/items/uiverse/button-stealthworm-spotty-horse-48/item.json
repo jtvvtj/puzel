@@ -1,0 +1,48 @@
+{
+  "name": "button-stealthworm-spotty-horse-48",
+  "title": "Botón Spotty Horse",
+  "description": "Botón de Uiverse.io creado por StealthWorm. Etiquetas: button, space.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "space"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonStealthwormSpottyHorse48",
+  "files": [
+    "button-stealthworm-spotty-horse-48.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "SPACE"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/StealthWorm/spotty-horse-48",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "StealthWorm",
+    "attribution": "From Uiverse.io by StealthWorm"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,54 @@
+{
+  "name": "card-anthonypreite-tiny-shrimp-10",
+  "title": "Tarjeta Tiny Shrimp",
+  "description": "Tarjeta de Uiverse.io creado por AnthonyPreite. Etiquetas: purple, gradient, card, colored, blue&pink, glowing, glowinghovercard, pricing.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "purple",
+    "gradient",
+    "card",
+    "colored",
+    "blue&pink",
+    "glowing",
+    "glowinghovercard",
+    "pricing"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAnthonypreiteTinyShrimp10",
+  "files": [
+    "card-anthonypreite-tiny-shrimp-10.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Get Started"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AnthonyPreite/tiny-shrimp-10",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AnthonyPreite",
+    "attribution": "From Uiverse.io by AnthonyPreite"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "pattern-ratinax-weak-yak-80",
+  "title": "Patrón Weak Yak",
+  "description": "Patrón de Uiverse.io creado por Ratinax. Etiquetas: simple, green, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "green",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternRatinaxWeakYak80",
+  "files": [
+    "pattern-ratinax-weak-yak-80.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Ratinax/weak-yak-80",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ratinax",
+    "attribution": "From Uiverse.io by Ratinax"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

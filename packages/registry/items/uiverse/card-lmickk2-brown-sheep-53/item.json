@@ -1,0 +1,44 @@
+{
+  "name": "card-lmickk2-brown-sheep-53",
+  "title": "Tarjeta Brown Sheep",
+  "description": "Tarjeta de Uiverse.io creado por Lmickk2. Etiquetas: card, hover, light&dark, one-div.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover",
+    "light&dark",
+    "one-div"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardLmickk2BrownSheep53",
+  "files": [
+    "card-lmickk2-brown-sheep-53.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Lmickk2/brown-sheep-53",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Lmickk2",
+    "attribution": "From Uiverse.io by Lmickk2"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

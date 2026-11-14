@@ -1,0 +1,49 @@
+{
+  "name": "form-somshri16-short-elephant-64",
+  "title": "Formulario Short Elephant",
+  "description": "Formulario de Uiverse.io creado por somshri16. Etiquetas: form, contact, box.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "contact",
+    "box"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormSomshri16ShortElephant64",
+  "files": [
+    "form-somshri16-short-elephant-64.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "submit"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/somshri16/short-elephant-64",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "somshri16",
+    "attribution": "From Uiverse.io by somshri16"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

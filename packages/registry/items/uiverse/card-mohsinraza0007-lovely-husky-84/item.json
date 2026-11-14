@@ -1,0 +1,52 @@
+{
+  "name": "card-mohsinraza0007-lovely-husky-84",
+  "title": "Tarjeta Lovely Husky",
+  "description": "Tarjeta de Uiverse.io creado por mohsinraza0007. Etiquetas: simple, icon, alert, red, green, card, share.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "icon",
+    "alert",
+    "red",
+    "green",
+    "card",
+    "share"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardMohsinraza0007LovelyHusky84",
+  "files": [
+    "card-mohsinraza0007-lovely-husky-84.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Today"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mohsinraza0007/lovely-husky-84",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mohsinraza0007",
+    "attribution": "From Uiverse.io by mohsinraza0007"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

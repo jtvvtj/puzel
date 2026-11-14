@@ -1,0 +1,52 @@
+{
+  "name": "input-0xnihilism-calm-baboon-55",
+  "title": "Campo Calm Baboon",
+  "description": "Campo de Uiverse.io creado por 0xnihilism. Etiquetas: simple, input, smooth, flip, hover button, brutalist.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "input",
+    "smooth",
+    "flip",
+    "hover button",
+    "brutalist"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "Input0xnihilismCalmBaboon55",
+  "files": [
+    "input-0xnihilism-calm-baboon-55.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "SMOOTH BRUTALIST"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/0xnihilism/calm-baboon-55",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "0xnihilism",
+    "attribution": "From Uiverse.io by 0xnihilism"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}
