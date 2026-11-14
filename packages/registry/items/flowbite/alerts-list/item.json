@@ -1,0 +1,45 @@
+{
+  "name": "alerts-list",
+  "title": "Alerta · Alerts with list",
+  "description": "Ejemplo «Alerts with list» del componente alerta de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "flowbite",
+    "alerts"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AlertsList",
+  "files": [
+    "alerts-list.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Ensure that these requirements are met:"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/alerts/#alerts-list",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

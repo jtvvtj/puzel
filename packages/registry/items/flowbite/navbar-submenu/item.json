@@ -1,0 +1,45 @@
+{
+  "name": "navbar-submenu",
+  "title": "Barra de navegación · Navbar with submenu",
+  "description": "Ejemplo «Navbar with submenu» del componente barra de navegación de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "flowbite",
+    "navbar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NavbarSubmenu",
+  "files": [
+    "navbar-submenu.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "(555) 412-1234"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/navbar/#navbar-submenu",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

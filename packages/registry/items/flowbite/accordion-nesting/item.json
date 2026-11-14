@@ -1,0 +1,49 @@
+{
+  "name": "accordion-nesting",
+  "title": "Acordeón · Nesting accordions",
+  "description": "Ejemplo «Nesting accordions» del componente acordeón de Flowbite (HTML + Tailwind), convertido a React; la interactividad la aporta FlowbiteScope.",
+  "library": "flowbite",
+  "categories": [
+    "faq",
+    "list"
+  ],
+  "tags": [
+    "flowbite",
+    "accordion",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AccordionNesting",
+  "files": [
+    "accordion-nesting.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "flowbite/flowbite-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Is there a Figma file available?"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/accordion/#accordion-nesting",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

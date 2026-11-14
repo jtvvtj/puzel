@@ -1,0 +1,45 @@
+{
+  "name": "text-decoration-style",
+  "title": "Texto · Text Decoration Style",
+  "description": "Ejemplo «Text Decoration Style» del componente texto de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "flowbite",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextDecorationStyle",
+  "files": [
+    "text-decoration-style.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "tools, so your IT support and operations teams have richer contextual information to rapidly respond to"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/typography/text/#text-decoration-style",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

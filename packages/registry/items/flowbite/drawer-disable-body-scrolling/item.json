@@ -1,0 +1,48 @@
+{
+  "name": "drawer-disable-body-scrolling",
+  "title": "Panel lateral · Disabled (default)",
+  "description": "Ejemplo «Disabled (default)» del componente panel lateral de Flowbite (HTML + Tailwind), convertido a React; la interactividad la aporta FlowbiteScope.",
+  "library": "flowbite",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "flowbite",
+    "drawer",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DrawerDisableBodyScrolling",
+  "files": [
+    "drawer-disable-body-scrolling.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "flowbite/flowbite-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Show body scrolling disabled"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/drawer/#drawer-disable-body-scrolling",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

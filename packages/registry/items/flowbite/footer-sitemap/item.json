@@ -1,0 +1,45 @@
+{
+  "name": "footer-sitemap",
+  "title": "Pie de página · Sitemap links",
+  "description": "Ejemplo «Sitemap links» del componente pie de página de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "flowbite",
+    "footer"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FooterSitemap",
+  "files": [
+    "footer-sitemap.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Terms & Conditions"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/footer/#footer-sitemap",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

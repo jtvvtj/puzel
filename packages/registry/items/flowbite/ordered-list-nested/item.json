@@ -1,0 +1,45 @@
+{
+  "name": "ordered-list-nested",
+  "title": "Lista · Nested",
+  "description": "Ejemplo «Nested» del componente lista de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "flowbite",
+    "lists"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "OrderedListNested",
+  "files": [
+    "ordered-list-nested.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Nested navigation in UIs is a bad idea too, keep things as flat as possible."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/typography/lists/#ordered-list-nested",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

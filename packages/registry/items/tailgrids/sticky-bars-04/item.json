@@ -1,0 +1,45 @@
+{
+  "name": "sticky-bars-04",
+  "title": "Barra fija 4",
+  "description": "Bloque «Barra fija» de TailGrids (HTML + Tailwind, versión libre), convertido a React.",
+  "library": "tailgrids",
+  "categories": [
+    "cta"
+  ],
+  "tags": [
+    "tailgrids",
+    "sticky-bars"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StickyBars04",
+  "files": [
+    "sticky-bars-04.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Get it now→"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/TailGrids/tailgrids/blob/legacy/core-components/sticky-bars/sticky-bar-04.html",
+    "repo": "https://github.com/TailGrids/tailgrids",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TailGrids"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

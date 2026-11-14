@@ -1,0 +1,49 @@
+{
+  "name": "sidebar-drawer-navigation",
+  "title": "Barra lateral · Off-canvas sidebar",
+  "description": "Ejemplo «Off-canvas sidebar» del componente barra lateral de Flowbite (HTML + Tailwind), convertido a React; la interactividad la aporta FlowbiteScope.",
+  "library": "flowbite",
+  "categories": [
+    "navigation",
+    "layout"
+  ],
+  "tags": [
+    "flowbite",
+    "sidebar",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SidebarDrawerNavigation",
+  "files": [
+    "sidebar-drawer-navigation.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "flowbite/flowbite-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Show navigation"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/sidebar/#drawer-navigation",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

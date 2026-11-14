@@ -1,0 +1,48 @@
+{
+  "name": "modal-sizes",
+  "title": "Modal · Sizes",
+  "description": "Ejemplo «Sizes» del componente modal de Flowbite (HTML + Tailwind), convertido a React; la interactividad la aporta FlowbiteScope.",
+  "library": "flowbite",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "flowbite",
+    "modal",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ModalSizes",
+  "files": [
+    "modal-sizes.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "flowbite/flowbite-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Extra large modal"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 900,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/modal/#modal-sizes",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

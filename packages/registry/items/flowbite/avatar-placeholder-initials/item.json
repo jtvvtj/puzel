@@ -1,0 +1,45 @@
+{
+  "name": "avatar-placeholder-initials",
+  "title": "Avatar · Placeholder initials",
+  "description": "Ejemplo «Placeholder initials» del componente avatar de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [
+    "flowbite",
+    "avatar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AvatarPlaceholderInitials",
+  "files": [
+    "avatar-placeholder-initials.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "JL"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/avatar/#avatar-placeholder-initials",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

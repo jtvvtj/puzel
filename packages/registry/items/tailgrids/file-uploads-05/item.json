@@ -1,0 +1,45 @@
+{
+  "name": "file-uploads-05",
+  "title": "Subida de archivos 5",
+  "description": "Bloque «Subida de archivos» de TailGrids (HTML + Tailwind, versión libre), convertido a React.",
+  "library": "tailgrids",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "tailgrids",
+    "file-uploads"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FileUploads05",
+  "files": [
+    "file-uploads-05.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Browse File"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/TailGrids/tailgrids/blob/legacy/core-components/file-uploads/file-upload-05.html",
+    "repo": "https://github.com/TailGrids/tailgrids",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TailGrids"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

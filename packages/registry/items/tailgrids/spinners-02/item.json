@@ -1,0 +1,39 @@
+{
+  "name": "spinners-02",
+  "title": "Spinner 2",
+  "description": "Bloque «Spinner» de TailGrids (HTML + Tailwind, versión libre), convertido a React.",
+  "library": "tailgrids",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "tailgrids",
+    "spinners"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Spinners02",
+  "files": [
+    "spinners-02.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/TailGrids/tailgrids/blob/legacy/core-components/spinners/spinner-02.html",
+    "repo": "https://github.com/TailGrids/tailgrids",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TailGrids"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

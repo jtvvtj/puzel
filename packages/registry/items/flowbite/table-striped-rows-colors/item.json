@@ -1,0 +1,45 @@
+{
+  "name": "table-striped-rows-colors",
+  "title": "Tabla · Striped rows color",
+  "description": "Ejemplo «Striped rows color» del componente tabla de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "table"
+  ],
+  "tags": [
+    "flowbite",
+    "tables"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TableStripedRowsColors",
+  "files": [
+    "table-striped-rows-colors.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Edit"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/tables/#table-striped-rows-colors",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}
