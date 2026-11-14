@@ -52,6 +52,7 @@
     "licenseKind": "permissive",
     "author": "BoldKit"
   },
-  "status": "untested",
-  "addedAt": "2026-11-14"
+  "status": "broken",
+  "addedAt": "2026-11-14",
+  "smokeError": "Error: <rect> attribute x: Expected length, \"NaN\"."
 }
