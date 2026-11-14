@@ -1,0 +1,88 @@
+# Licencias
+
+> Guía práctica, no asesoría legal. Ante la duda, manda el texto original de cada `items/<library>/LICENSE`.
+
+## Tipos (`licenseKind`)
+
+| Tipo | Licencias típicas | ¿Se vendoriza? | ¿Export público desde el canvas? |
+| --- | --- | --- | --- |
+| `permissive` | MIT, ISC, Apache-2.0, BSD | Sí, con su LICENSE | Sí; el proyecto exportado incluye `THIRD_PARTY_NOTICES.md` |
+| `attribution` | CC BY 4.0 y similares | Sí, con crédito | Sí, manteniendo el crédito visible |
+| `restricted` | MIT + Commons Clause, licencias propias («no redistribuir») | Solo en este repo **privado** | No: el canvas advierte y marca esos componentes como «uso privado» |
+
+Nunca se vendoriza contenido Pro/pago ni repos **sin licencia** (sin licencia = todos los derechos reservados). Esas
+fuentes aparecen solo como link en `/resources`, marcadas como excluidas.
+
+## Reglas del repo
+
+- Cada librería tiene `items/<library>/LICENSE` con el texto original (lo exige `validate`).
+- Cada `item.json` declara `source.license` y `source.licenseKind`; si difiere de la librería, se lista aparte en
+  `THIRD_PARTY_NOTICES.md`.
+- El Studio muestra un badge de licencia en cada tarjeta y en la ficha (`LicenseBadge`), y el filtro «Licencia» del libro.
+- **Este repo es privado y no debe publicarse** mientras incluya librerías `restricted`.
+
+## Avisos de terceros
+
+`THIRD_PARTY_NOTICES.md` (raíz) se genera con un script reproducible y determinista:
+
+```bash
+pnpm --filter @tgh/registry notices            # escribe THIRD_PARTY_NOTICES.md y la tabla de abajo
+pnpm --filter @tgh/registry notices -- --check # falla si no están al día (lo corre CI)
+```
+
+Fuente: `packages/registry/scripts/notices.ts`, que lee `items/*/library.json`, `items/*/LICENSE`, el `source` de cada
+`item.json` y las dependencias npm del registry.
+
+## Tabla por librería
+
+La tabla siguiente la regenera el script; no la edites a mano.
+
+<!-- tabla-licencias:inicio (generado por packages/registry/scripts/notices.ts) -->
+
+34 librerías · 4.772 componentes.
+
+| Librería | Carpeta | Componentes | Licencia | Tipo | ¿Export público? | Fuente |
+| --- | --- | ---: | --- | --- | --- | --- |
+| 8bitcn | `8bitcn` | 100 | MIT | Permisiva | Sí | <https://github.com/TheOrcDev/8bitcn-ui> |
+| Aceternity UI | `aceternity` | 117 | Aceternity UI License | Restringida (uso privado, no redistribuir) | No (uso privado) | <https://ui.aceternity.com> |
+| Animate UI | `animate-ui` | 132 | MIT + Commons Clause | Restringida (uso privado, no redistribuir) | No (uso privado) | <https://github.com/imskyleen/animate-ui> |
+| Blocks.so | `blocks-so` | 58 | MIT | Permisiva | Sí | <https://github.com/ephraimduncan/blocks> |
+| BoldKit | `boldkit` | 90 | MIT | Permisiva | Sí | <https://github.com/ANIBIT14/boldkit> |
+| coss ui | `coss` | 586 | MIT | Permisiva | Sí | <https://github.com/cosscom/ui> |
+| Cult UI | `cult-ui` | 114 | MIT | Permisiva | Sí | <https://github.com/nolly-studio/cult-ui> |
+| Dashboard Blocks | `dashboardblocks` | 212 | MIT | Permisiva | Sí | <https://github.com/LGLabGreg/dashboardblocks> |
+| Dice UI | `diceui` | 139 | MIT | Permisiva | Sí | <https://github.com/sadmann7/diceui> |
+| Eldora UI | `eldora-ui` | 51 | MIT | Permisiva | Sí | <https://github.com/karthikmudunuri/eldoraui> |
+| EvilCharts | `evilcharts` | 141 | MIT | Permisiva | Sí | <https://github.com/legions-developer/evilcharts> |
+| Fancy Components | `fancy` | 39 | MIT | Permisiva | Sí | <https://github.com/danielpetho/fancy> |
+| gluestack-ui | `gluestack` | 35 | MIT | Permisiva | Sí | <https://github.com/gluestack/gluestack-ui> |
+| HextaUI | `hextaui` | 26 | MIT | Permisiva | Sí | <https://github.com/preetsuthar17/hextaui> |
+| Kibo UI | `kibo-ui` | 87 | MIT | Permisiva | Sí | <https://github.com/shadcnblocks/kibo> |
+| Kokonut UI | `kokonut-ui` | 116 | MIT | Permisiva | Sí | <https://github.com/kokonut-labs/kokonutui> |
+| Lucide Animated | `lucide-animated` | 468 | MIT | Permisiva | Sí | <https://github.com/pqoqubbw/icons> |
+| Magic UI | `magicui` | 172 | MIT | Permisiva | Sí | <https://github.com/magicuidesign/magicui> |
+| Motion Primitives | `motion-primitives` | 33 | MIT | Permisiva | Sí | <https://github.com/ibelick/motion-primitives> |
+| React Bits | `reactbits` | 216 | MIT+Commons-Clause | Restringida (uso privado, no redistribuir) | No (uso privado) | <https://github.com/DavidHDev/react-bits> |
+| RetroUI | `retroui` | 53 | MIT | Permisiva | Sí | <https://github.com/Logging-Studio/RetroUI> |
+| ReUI | `reui` | 23 | MIT | Permisiva | Sí | <https://github.com/keenthemes/reui> |
+| React Native Reusables | `rn-reusables` | 22 | MIT | Permisiva | Sí | <https://github.com/founded-labs/react-native-reusables> |
+| shadcn/ui | `shadcn` | 193 | MIT | Permisiva | Sí | <https://github.com/shadcn-ui/ui> |
+| SmoothUI | `smoothui` | 261 | MIT | Permisiva | Sí | <https://github.com/educlopez/smoothui> |
+| Spectrum UI | `spectrumui` | 269 | Apache-2.0 | Permisiva | Sí | <https://github.com/arihantcodes/spectrum-ui> |
+| Systaliko UI | `systaliko-ui` | 101 | MIT | Permisiva | Sí | <https://github.com/YoucefBnm/Systaliko-UI> |
+| Tailark | `tailark` | 189 | MIT | Permisiva | Sí | <https://github.com/tailark/blocks> |
+| Tremor | `tremor` | 37 | Apache-2.0 | Permisiva | Sí | <https://github.com/tremorlabs/tremor> |
+| UI Layouts | `ui-layouts` | 267 | MIT | Permisiva | Sí | <https://github.com/ui-layouts/uilayouts> |
+| Uiable | `uiable` | 127 | MIT | Permisiva | Sí | <https://github.com/codedthemes/uiable> |
+| UI TripleD | `uitripled` | 152 | MIT | Permisiva | Sí | <https://github.com/moumen-soliman/uitripled> |
+| Uiverse | `uiverse` | 60 | MIT | Permisiva | Sí | <https://github.com/uiverse-io/galaxy> |
+| Wigggle UI | `wigggle-ui` | 86 | MIT | Permisiva | Sí | <https://github.com/wigggle-ui/ui> |
+
+<!-- tabla-licencias:fin -->
+
+## Recursos externos (`/resources`)
+
+Los íconos, ilustraciones, fuentes y kits de `/resources` son **solo enlaces**. Para la Actividad 3: los archivos
+gratuitos de Figma Community son CC BY 4.0 (crédito obligatorio), y en Iconify cada set tiene su propia licencia
+(los CC BY exigen atribución; los GPL pueden obligar a liberar tu proyecto). El export del canvas solo usa sets de
+íconos permisivos.
