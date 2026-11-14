@@ -43,6 +43,7 @@
     "licenseKind": "permissive",
     "author": "Gurbinder"
   },
-  "status": "untested",
-  "addedAt": "2026-11-14"
+  "status": "broken",
+  "addedAt": "2026-11-14",
+  "smokeError": "TypeError: Cannot convert undefined or null to object\n\nThe above error occurred in the <ChartContainer> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot convert undefined or null to object\n    at Object.entrie"
 }
