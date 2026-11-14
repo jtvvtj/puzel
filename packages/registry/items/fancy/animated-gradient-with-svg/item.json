@@ -66,8 +66,7 @@
     "licenseKind": "permissive",
     "author": "Daniel Petho"
   },
-  "status": "broken",
+  "status": "ok",
   "addedAt": "2026-11-13",
-  "smokeError": "%o\n\n%s\n\n%s\n TypeError: Cannot read properties of undefined (reading 'map')\n    at AnimatedGradient (http://localhost:5743/@fs/ruta/al/proyecto/packages/registry/items/fancy/animated-gradient-with-svg/animated-gradient-with-svg.tsx:22:21)\n    at Object.react_stack_bottom_frame (http://localhost:5743/n",
   "demo": "demo.tsx"
 }

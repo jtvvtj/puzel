@@ -76,6 +76,6 @@
     "author": "gluestack-ui",
     "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
   },
-  "status": "untested",
+  "status": "ok",
   "addedAt": "2026-11-13"
 }

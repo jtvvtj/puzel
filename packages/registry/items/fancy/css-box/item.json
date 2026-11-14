@@ -39,7 +39,6 @@
     "licenseKind": "permissive",
     "author": "Daniel Petho"
   },
-  "status": "broken",
-  "addedAt": "2026-11-13",
-  "smokeError": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  "status": "ok",
+  "addedAt": "2026-11-13"
 }
