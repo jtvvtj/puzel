@@ -1,0 +1,46 @@
+{
+  "name": "dusk-features-1",
+  "title": "Características 1 (Dusk)",
+  "description": "Bloque \"Features 1\" del kit Dusk de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "feature"
+  ],
+  "tags": [
+    "tailark",
+    "dusk",
+    "block",
+    "features"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Features",
+  "files": [
+    "one.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "tailark/dusk-card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "dark"
+  },
+  "source": {
+    "url": "https://tailark.com/dusk/features",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

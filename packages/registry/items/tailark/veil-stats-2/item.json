@@ -1,0 +1,42 @@
+{
+  "name": "veil-stats-2",
+  "title": "Estadísticas 2 (Veil)",
+  "description": "Bloque \"Stats 2\" del kit Veil de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "feature"
+  ],
+  "tags": [
+    "tailark",
+    "veil",
+    "block",
+    "stats"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Stats",
+  "files": [
+    "two.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tailark.com/veil/stats",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -3,7 +3,7 @@
 <!-- Archivo generado por packages/registry/scripts/notices.ts — no editar a mano. -->
 <!-- Regenerar: pnpm --filter @tgh/registry notices -->
 
-Este repositorio incluye código de **24 librerías de terceros** (3.678 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
+Este repositorio incluye código de **26 librerías de terceros** (3.902 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
 
 > [!WARNING]
 > **Aceternity UI**, **Animate UI**, **React Bits** tienen licencias **restringidas**: se pueden usar dentro de aplicaciones, pero no redistribuir ni vender los componentes en sí. Por eso el Studio los marca como «Uso privado» y el exportador los excluye de cualquier export público.
@@ -23,6 +23,7 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | [Dice UI](#dice-ui) | 139 | MIT | Permisiva | <https://github.com/sadmann7/diceui> |
 | [Eldora UI](#eldora-ui) | 51 | MIT | Permisiva | <https://github.com/karthikmudunuri/eldoraui> |
 | [Fancy Components](#fancy-components) | 39 | MIT | Permisiva | <https://github.com/danielpetho/fancy> |
+| [gluestack-ui](#gluestack-ui) | 35 | MIT | Permisiva | <https://github.com/gluestack/gluestack-ui> |
 | [HextaUI](#hextaui) | 26 | MIT | Permisiva | <https://github.com/preetsuthar17/hextaui> |
 | [Kibo UI](#kibo-ui) | 87 | MIT | Permisiva | <https://github.com/shadcnblocks/kibo> |
 | [Kokonut UI](#kokonut-ui) | 116 | MIT | Permisiva | <https://github.com/kokonut-labs/kokonutui> |
@@ -35,6 +36,7 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | [shadcn/ui](#shadcnui) | 193 | MIT | Permisiva | <https://github.com/shadcn-ui/ui> |
 | [SmoothUI](#smoothui) | 261 | MIT | Permisiva | <https://github.com/educlopez/smoothui> |
 | [Spectrum UI](#spectrum-ui) | 269 | Apache-2.0 | Permisiva | <https://github.com/arihantcodes/spectrum-ui> |
+| [Tailark](#tailark) | 189 | MIT | Permisiva | <https://github.com/tailark/blocks> |
 | [Tremor](#tremor) | 37 | Apache-2.0 | Permisiva | <https://github.com/tremorlabs/tremor> |
 | [UI Layouts](#ui-layouts) | 267 | MIT | Permisiva | <https://github.com/ui-layouts/uilayouts> |
 | [UI TripleD](#ui-tripled) | 152 | MIT | Permisiva | <https://github.com/moumen-soliman/uitripled> |
@@ -362,6 +364,45 @@ SOFTWARE.
 MIT License
 
 Copyright (c) 2024 Daniel Petho
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
+### gluestack-ui
+
+- **Carpeta:** `packages/registry/items/gluestack/` (35 componentes)
+- **Sitio:** <https://gluestack.io>
+- **Repositorio:** <https://github.com/gluestack/gluestack-ui>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Componentes universales (React Native + web) de gluestack-ui. Portados a StyleSheet (sin NativeWind ni @gluestack-ui/core) para correr bajo react-native-web.
+- **Autores:** gluestack-ui
+- **Atribución:** Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT.
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2023 mayank-96
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -996,6 +1037,44 @@ Apache License
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+```
+
+</details>
+
+### Tailark
+
+- **Carpeta:** `packages/registry/items/tailark/` (189 componentes)
+- **Sitio:** <https://tailark.com>
+- **Repositorio:** <https://github.com/tailark/blocks>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Bloques de marketing open source para shadcn/ui (Méschac Irung). Kits Dusk (oscuro), Mist (claro índigo) y Veil (cálido), base Radix. Solo el registry público MIT; Tailark Pro no se incluye.
+- **Autores:** Méschac Irung (Tailark)
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2025 Irung
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```
 
 </details>

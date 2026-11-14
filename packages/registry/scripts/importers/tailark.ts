@@ -29,6 +29,7 @@ import { dirname, join, posix } from 'node:path'
 import type { Category, ItemInput } from '../../src/schema'
 import { ITEMS_DIR } from './shadcn-registry'
 import { finalizeLibrary, postProcessItem } from './more-libs-common'
+import { uiExtras } from './tailark-ui-demos'
 
 const LIB = 'tailark'
 const REPO = 'tailark/blocks'
@@ -284,6 +285,9 @@ async function writeSpec(s: Spec) {
     }
   }
   if (s.kit) writeFileSync(join(dir, 'styles.css'), themeCss(s.kit))
+  // UI del kit: export principal + props + demo propios (los archivos solo tienen exports nombrados)
+  const ui = s.kit && s.tags.includes('ui') ? uiExtras(s.kit, s.name.slice(s.kit.length + 1)) : null
+  if (ui) writeFileSync(join(dir, 'demo.tsx'), ui.demo)
   const item: ItemInput = {
     name: s.name,
     title: s.title,
@@ -293,12 +297,13 @@ async function writeSpec(s: Spec) {
     tags: s.tags,
     platforms: ['web'],
     runtime: 'react',
-    exportName: 'default',
+    exportName: ui?.exportName ?? 'default',
     files: [mainFname],
+    ...(ui ? { demo: 'demo.tsx' } : {}),
     ...(s.kit ? { css: 'styles.css' } : {}),
     dependencies: [],
     registryDependencies: [],
-    props: {},
+    props: ui?.props ?? {},
     defaultProps: {},
     preview: { height: s.height, layout: s.layout, theme: s.kit ? THEMES[s.kit].theme : 'both' },
     source: {

@@ -27,7 +27,7 @@ import { FiltersPanel, facetLabel, type FacetKey, type FacetOption } from './Fil
 import { VirtualGrid } from './VirtualGrid'
 import { CollectionHeader, LibraryHeader } from './Headers'
 
-const FACETS: FacetKey[] = ['cat', 'lib', 'lic', 'platform']
+const FACETS: FacetKey[] = ['cat', 'lib', 'lic', 'platform', 'status']
 const parseList = (v?: string) => (v ? v.split(',').filter(Boolean) : [])
 const toParam = (a: string[]) => (a.length ? a.join(',') : undefined)
 
@@ -42,10 +42,12 @@ const matchFacet = (i: ManifestEntry, key: FacetKey, values: string[]) => {
       return values.includes(i.source.licenseKind)
     case 'platform':
       return i.platforms.some((p) => values.includes(p))
+    case 'status':
+      return values.includes(i.status)
   }
 }
 const facetValues = (i: ManifestEntry, key: FacetKey): string[] =>
-  key === 'cat' ? i.categories : key === 'lib' ? [i.library] : key === 'lic' ? [i.source.licenseKind] : i.platforms
+  key === 'cat' ? i.categories : key === 'lib' ? [i.library] : key === 'lic' ? [i.source.licenseKind] : key === 'status' ? [i.status] : i.platforms
 
 export function BookPage() {
   const s = useSearch({ from: '/book' })
@@ -78,17 +80,25 @@ export function BookPage() {
     document.title = 'Libro de componentes · tgh'
   }, [])
 
+  // el estado (verificado / sin probar) vive en una preferencia local: no forma parte del schema de la URL
+  const [statusSel, setStatusSelState] = useState<string[]>(() => readPref<string[]>('tgh-book-status', []))
+  const setStatusSel = (v: string[]) => (setStatusSelState(v), writePref('tgh-book-status', v))
   const selected = useMemo(
-    () => ({ cat: parseList(s.cat), lib: parseList(s.lib), lic: parseList(s.lic), platform: parseList(s.platform) }) as Record<FacetKey, string[]>,
-    [s.cat, s.lib, s.lic, s.platform],
+    () =>
+      ({ cat: parseList(s.cat), lib: parseList(s.lib), lic: parseList(s.lic), platform: parseList(s.platform), status: statusSel }) as Record<FacetKey, string[]>,
+    [s.cat, s.lib, s.lic, s.platform, statusSel],
   )
   const activeCount = FACETS.reduce((n, k) => n + selected[k].length, 0)
   const toggle = (key: FacetKey, value: string) => {
     const cur = selected[key]
     const next = cur.includes(value) ? cur.filter((v) => v !== value) : [...cur, value]
+    if (key === 'status') return setStatusSel(next)
     void navigate({ search: (prev) => ({ ...prev, [key]: toParam(next) }), replace: true })
   }
-  const clearFilters = () => navigate({ search: (prev) => ({ q: prev.q }), replace: true })
+  const clearFilters = () => {
+    setStatusSel([])
+    void navigate({ search: (prev) => ({ q: prev.q }), replace: true })
+  }
 
   // colección/favoritos activos (si la colección ya no existe, volver a "todos")
   const activeCollection = view.kind === 'collection' ? collections.find((c) => c.id === view.id) : undefined
@@ -127,11 +137,12 @@ export function BookPage() {
       if (key === 'lib') values = manifest.libraries.map((l) => l.library)
       else if (key === 'lic') values = ['permissive', 'attribution', 'restricted']
       else if (key === 'platform') values = ['web', 'mobile']
+      else if (key === 'status') values = ['ok', 'untested']
       else values = [...new Set(bookItems.flatMap((i) => i.categories))]
       const opts = values
         .map((v) => ({ value: v, label: facetLabel(key, v), count: counts.get(v) ?? 0 }))
         // ocultar opciones que no existen en todo el catálogo (p. ej. "mobile" si no hay ninguno)
-        .filter((o) => o.count > 0 || selected[key].includes(o.value) || (key !== 'platform' && key !== 'lic' && bookItems.some((i) => facetValues(i, key).includes(o.value))))
+        .filter((o) => o.count > 0 || selected[key].includes(o.value) || (key !== 'platform' && key !== 'lic' && key !== 'status' && bookItems.some((i) => facetValues(i, key).includes(o.value))))
       if (key === 'cat' || key === 'lib') opts.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'es'))
       out[key] = opts
     }

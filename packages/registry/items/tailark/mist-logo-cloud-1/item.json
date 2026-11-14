@@ -1,0 +1,44 @@
+{
+  "name": "mist-logo-cloud-1",
+  "title": "Nube de logos 1 (Mist)",
+  "description": "Bloque \"Logo Cloud 1\" del kit Mist de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "tailark",
+    "mist",
+    "block",
+    "logo-cloud"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LogoCloud",
+  "files": [
+    "one.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "tailark/brand-logos"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailark.com/mist/logo-cloud",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

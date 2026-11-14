@@ -1,0 +1,47 @@
+{
+  "name": "dusk-pricing-2",
+  "title": "Precios 2 (Dusk)",
+  "description": "Bloque \"Pricing 2\" del kit Dusk de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "pricing"
+  ],
+  "tags": [
+    "tailark",
+    "dusk",
+    "block",
+    "pricing"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Pricing",
+  "files": [
+    "two.tsx",
+    "next-link.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "tailark/dusk-button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "dark"
+  },
+  "source": {
+    "url": "https://tailark.com/dusk/pricing",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

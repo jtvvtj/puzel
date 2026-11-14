@@ -1,0 +1,52 @@
+{
+  "name": "veil-hero-section-4",
+  "title": "Hero 4 (Veil)",
+  "description": "Bloque \"Hero Section 4\" del kit Veil de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "hero"
+  ],
+  "tags": [
+    "tailark",
+    "veil",
+    "block",
+    "hero-section"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HeroSection",
+  "files": [
+    "hero-section.tsx",
+    "header.tsx",
+    "next-image.tsx",
+    "next-link.tsx",
+    "use-media.ts"
+  ],
+  "css": "styles.css",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "tailark/veil-button",
+    "tailark/veil-logo"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 760,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tailark.com/veil/hero-section",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

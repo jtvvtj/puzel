@@ -10,7 +10,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 import { describe, expect, it } from 'vitest'
-import { convertHtml, type HtmlToJsxOptions } from '../src/index'
+import { buildHtmlItem, convertHtml, type HtmlToJsxOptions } from '../src/index'
 import {
   complexSvg,
   flowbiteForm,
@@ -102,6 +102,18 @@ describe.skipIf(!reactTypesDir)('el TSX generado compila con TypeScript estricto
     for (const [name, html, opts] of CASES) {
       const r = convertHtml(html, { componentName: name, ...opts })
       files.set(`/virtual/${name}.tsx`, r.code)
+    }
+    // Componentes generados por el helper de importers (scope + className + text + demo).
+    const src = { url: 'https://example.com', license: 'MIT', licenseKind: 'permissive' as const }
+    for (const [name, html, css] of [
+      ['imp-uiverse', uiverseButton.html, uiverseButton.css],
+      ['imp-loader', uiverseLoader.html, uiverseLoader.css],
+      ['imp-hyper', hyperUiCard, ''],
+    ] as const) {
+      const b = buildHtmlItem({ library: 'x', name, title: name, categories: ['misc'], html, css, source: src, demo: true, fileName: `${name}.tsx` })
+      files.set(`/virtual/${name}.tsx`, b.files[`${name}.tsx`]!)
+      files.set(`/virtual/${name}-demo.tsx`, b.files['demo.tsx']!)
+      files.set(`/virtual/${name}-uso.tsx`, `import { ${b.item.exportName} } from "./${name}"\nexport const u = <${b.item.exportName} ${b.props.map((p) => `${p.name}="v"`).join(' ')} />\n`)
     }
     // Un consumidor que usa los componentes con y sin props.
     files.set(

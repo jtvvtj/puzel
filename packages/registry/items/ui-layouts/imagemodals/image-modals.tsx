@@ -1,9 +1,13 @@
 'use client';
-import { transition } from '@reg/lib/utils';
 import { XIcon } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+
+const transition = {
+  type: 'spring',
+  duration: 0.4,
+} as const;
 
 export default function Dialog() {
   const [index, setIndex] = useState(5);

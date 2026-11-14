@@ -168,6 +168,11 @@ function ItemView({ item }: { item: ManifestEntry }) {
               {item.platforms.includes('mobile') && <span className="rounded-full border bg-card px-2.5 py-0.5">Mobile</span>}
               {item.runtime !== 'react' && <span className="rounded-full border bg-card px-2.5 py-0.5 font-mono">{item.runtime}</span>}
               <LicenseBadge kind={item.source.licenseKind} />
+              {item.status === 'untested' && (
+                <span title="Aún no pasa por el smoke test de render" className="rounded-full border border-dashed bg-card px-2.5 py-0.5 text-muted-foreground">
+                  Sin probar
+                </span>
+              )}
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">

@@ -27,7 +27,7 @@ import {
   setQueryRuleOperator,
   setQueryRuleValues,
   updateQueryNode,
-} from "./query-builder";
+} from "./query-builder-lib";
 import { Button } from "@reg/shadcn/button/button";
 import {
   Faceted,

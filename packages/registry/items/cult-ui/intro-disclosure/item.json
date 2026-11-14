@@ -28,14 +28,7 @@
     "shadcn/drawer",
     "shadcn/progress"
   ],
-  "props": {
-    "isActive": {
-      "type": "boolean"
-    },
-    "isCompleted": {
-      "type": "boolean"
-    }
-  },
+  "props": {},
   "defaultProps": {},
   "preview": {
     "height": 360,
@@ -49,7 +42,7 @@
     "licenseKind": "permissive",
     "author": "Nolly Studio"
   },
-  "status": "broken",
+  "status": "untested",
   "addedAt": "2026-11-13",
-  "smokeError": "TypeError: setOpen is not a function\n\nThe above error occurred in the <IntroDisclosure> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: setOpen is not a function\n    at http://localhost:5459/@fs/ruta/al/proyecto/pack"
+  "demo": "demo.tsx"
 }

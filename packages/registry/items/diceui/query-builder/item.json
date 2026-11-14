@@ -14,7 +14,7 @@
   "exportName": "QueryBuilder",
   "files": [
     "query-builder.tsx",
-    "query-builder.ts"
+    "query-builder-lib.ts"
   ],
   "demo": "demo.tsx",
   "dependencies": [

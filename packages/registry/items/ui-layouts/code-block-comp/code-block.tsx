@@ -1,66 +1,52 @@
 'use client';
-import { CodeBlock } from './code-block';
-import React from 'react';
 
-const typescriptCode = `import React from 'react';
+// Adaptado de ui-layouts (MIT). El original resalta con `shiki` (no instalado en el registry):
+// esta versión muestra el código en <pre> monoespaciado, conservando el botón de copiar.
+import { cn } from '@reg/lib/utils';
+import { Check, Copy } from 'lucide-react';
+import { useState } from 'react';
 
-function MyComponent() {
-  const [count, setCount] = React.useState(0);
-  
+function CopyButton({ code, className }: { code: string; className?: string }) {
+  const [copied, setCopied] = useState(false);
   return (
-    <div>
-      <h1>Hello World!</h1>
-      <p>Count: {count}</p>
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+    <button
+      type='button'
+      aria-label='Copiar código'
+      onClick={() => {
+        navigator.clipboard?.writeText(code).catch(() => {});
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1500);
+      }}
+      className={cn(
+        'absolute z-10 grid size-8 place-content-center rounded-md border bg-card text-muted-foreground hover:text-foreground',
+        className
+      )}
+    >
+      {copied ? <Check className='size-4' /> : <Copy className='size-4' />}
+    </button>
+  );
+}
+
+export function CodeBlock({
+  code = "const saludo = 'Hola, mundo';\nconsole.log(saludo);",
+  lang = 'tsx',
+  className,
+}: {
+  code?: string;
+  lang?: string;
+  className?: string;
+}) {
+  return (
+    <div className={cn('relative', className)}>
+      <CopyButton code={code} className='right-2 top-2' />
+      <pre
+        data-lang={lang}
+        className='not-prose max-h-[550px] overflow-auto rounded-md border bg-muted/40 p-4 pr-12 font-mono text-sm leading-relaxed'
+      >
+        <code>{code}</code>
+      </pre>
     </div>
   );
 }
 
-export default MyComponent;`;
-
-const cssCode = `.card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-}`;
-
-const pythonCode = `def fibonacci(n):
-    """Calculate the nth Fibonacci number."""
-    if n <= 1:
-        return n
-    return fibonacci(n - 1) + fibonacci(n - 2)
-
-# Example usage
-for i in range(10):
-    print(f"F({i}) = {fibonacci(i)}")`;
-
-export default function CodeBlockDemo() {
-  return (
-    <div className='p-6 w-full dark:bg-black bg-white rounded-xl mx-auto space-y-8'>
-      <div>
-        <h3 className='text-lg font-semibold mb-3'>TypeScript Example</h3>
-        <CodeBlock code={typescriptCode} lang='tsx' className='mb-6' />
-      </div>
-
-      <div>
-        <h3 className='text-lg font-semibold mb-3'>CSS Example</h3>
-        <CodeBlock code={cssCode} lang='css' className='mb-6' />
-      </div>
-
-      <div>
-        <h3 className='text-lg font-semibold mb-3'>Python Example</h3>
-        <CodeBlock code={pythonCode} lang='python' className='mb-6' />
-      </div>
-    </div>
-  );
-}
-
-export { CodeBlockDemo }
+export { CopyButton };

@@ -11,6 +11,7 @@ import {
   GraduationCap,
   Image,
   Info,
+  LayoutTemplate,
   ListTree,
   Palette,
   Scale,
@@ -40,6 +41,7 @@ const CATEGORY_ICON: Record<ResourceCategoryId, IconType> = {
   fuentes: Type,
   figma: Frame,
   componentes: Boxes,
+  plantillas: LayoutTemplate,
   'meta-listas': ListTree,
   diseno: Palette,
   estudiantes: GraduationCap,
@@ -52,6 +54,7 @@ const CATEGORY_TINT: Record<ResourceCategoryId, string> = {
   fuentes: 'bg-stone-500/15 text-stone-700 dark:text-stone-300',
   figma: 'bg-orange-500/10 text-orange-700 dark:text-orange-300',
   componentes: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300',
+  plantillas: 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
   'meta-listas': 'bg-teal-500/10 text-teal-700 dark:text-teal-300',
   diseno: 'bg-fuchsia-500/10 text-fuchsia-700 dark:text-fuchsia-300',
   estudiantes: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
@@ -80,6 +83,12 @@ const CATEGORY_CALLOUT: Partial<Record<ResourceCategoryId, ReactNode>> = {
     <>
       Las librerías <strong className="font-semibold">restringidas</strong> (React Bits, Animate UI, Aceternity, Float UI, Preline) se pueden usar dentro de tus apps, pero no redistribuir como componentes
       sueltos: en el libro llevan el badge «Uso privado» y quedan fuera de cualquier export público. Las de pago y las sin licencia no se vendorizan.
+    </>
+  ),
+  plantillas: (
+    <>
+      Estas plantillas y galerías <strong className="font-semibold">no se vendorizan</strong> en el libro: son solo enlaces. Las MIT se pueden copiar conservando el aviso; las CC BY exigen crédito visible y las de
+      licencia propia (Cruip, Codrops) prohíben republicarlas tal cual. Para apps completas con puntaje de calidad, revisa el <Link to="/apps" className="underline underline-offset-2">catálogo de apps</Link>.
     </>
   ),
   figma: (

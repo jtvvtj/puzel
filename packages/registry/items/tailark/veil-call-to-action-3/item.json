@@ -1,0 +1,47 @@
+{
+  "name": "veil-call-to-action-3",
+  "title": "Llamada a la acción 3 (Veil)",
+  "description": "Bloque \"Call To Action 3\" del kit Veil de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "cta"
+  ],
+  "tags": [
+    "tailark",
+    "veil",
+    "block",
+    "call-to-action"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CallToAction",
+  "files": [
+    "three.tsx",
+    "next-link.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "tailark/veil-button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tailark.com/veil/call-to-action",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

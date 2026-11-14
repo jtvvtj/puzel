@@ -1,0 +1,45 @@
+{
+  "name": "dusk-call-to-action-2",
+  "title": "Llamada a la acción 2 (Dusk)",
+  "description": "Bloque \"Call To Action 2\" del kit Dusk de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "cta"
+  ],
+  "tags": [
+    "tailark",
+    "dusk",
+    "block",
+    "call-to-action"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CallToAction",
+  "files": [
+    "two.tsx",
+    "next-link.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "tailark/dusk-button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "dark"
+  },
+  "source": {
+    "url": "https://tailark.com/dusk/call-to-action",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

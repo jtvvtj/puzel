@@ -12,18 +12,55 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "ShimmerLoaderDemo",
+  "exportName": "ShimmerLoader",
   "files": [
     "shimmer-loader.tsx"
   ],
   "dependencies": [],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "duration": {
+      "type": "number",
+      "label": "Duración (ms)",
+      "default": 3000,
+      "min": 500,
+      "max": 20000,
+      "step": 100
+    },
+    "tokenTarget": {
+      "type": "number",
+      "label": "Tokens objetivo (k)",
+      "default": 0.5,
+      "min": 0,
+      "max": 10,
+      "step": 0.1
+    },
+    "showPercent": {
+      "type": "boolean",
+      "label": "Mostrar porcentaje",
+      "default": true
+    },
+    "fontSize": {
+      "type": "number",
+      "label": "Tamaño de fuente",
+      "default": 14,
+      "min": 8,
+      "max": 40
+    },
+    "cellPadding": {
+      "type": "number",
+      "label": "Relleno de celdas",
+      "default": 2,
+      "min": 0,
+      "max": 10
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 380,
     "layout": "centered",
-    "theme": "both"
+    "theme": "both",
+    "background": "#000"
   },
   "source": {
     "url": "https://www.ui-layouts.com/components/shimmer-loader",
@@ -33,5 +70,6 @@
     "author": "UI Layouts (naymurdev)"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

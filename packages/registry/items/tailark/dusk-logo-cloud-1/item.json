@@ -1,0 +1,47 @@
+{
+  "name": "dusk-logo-cloud-1",
+  "title": "Nube de logos 1 (Dusk)",
+  "description": "Bloque \"Logo Cloud 1\" del kit Dusk de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "tailark",
+    "dusk",
+    "block",
+    "logo-cloud"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LogoCloud",
+  "files": [
+    "one.tsx",
+    "next-link.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "tailark/brand-logos"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "fill",
+    "theme": "dark"
+  },
+  "source": {
+    "url": "https://tailark.com/dusk/logo-cloud",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

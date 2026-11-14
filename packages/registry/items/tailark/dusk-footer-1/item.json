@@ -1,0 +1,48 @@
+{
+  "name": "dusk-footer-1",
+  "title": "Pie de página 1 (Dusk)",
+  "description": "Bloque \"Footer 1\" del kit Dusk de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "tailark",
+    "dusk",
+    "block",
+    "footer"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer",
+  "files": [
+    "one.tsx",
+    "next-link.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "tailark/dusk-button",
+    "tailark/dusk-input",
+    "tailark/dusk-label",
+    "tailark/dusk-logo"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "dark"
+  },
+  "source": {
+    "url": "https://tailark.com/dusk/footer",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

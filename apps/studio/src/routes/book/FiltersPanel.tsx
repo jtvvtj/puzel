@@ -15,7 +15,7 @@ import { LicenseBadge } from '@/components/LicenseBadge'
 import { toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
 
-export type FacetKey = 'cat' | 'lib' | 'lic' | 'platform'
+export type FacetKey = 'cat' | 'lib' | 'lic' | 'platform' | 'status'
 export type FacetOption = { value: string; label: string; count: number }
 
 type Props = {
@@ -110,6 +110,7 @@ export function FiltersPanel({ view, onView, totalCount, favoritesCount, collect
         render={(o) => <LicenseBadge kind={o.value as 'permissive'} />}
       />
       <Facet title="Plataforma" options={facets.platform} selected={selected.platform} onToggle={(v) => onToggle('platform', v)} />
+      <Facet title="Estado" options={facets.status} selected={selected.status} onToggle={(v) => onToggle('status', v)} />
     </nav>
   )
 }
@@ -233,5 +234,8 @@ function Facet({
   )
 }
 
+/** Estados visibles en el libro (los `broken` se ocultan antes). */
+export const STATUS_LABELS: Record<string, string> = { ok: 'Verificado', untested: 'Sin probar' }
+
 export const facetLabel = (key: FacetKey, value: string) =>
-  key === 'cat' ? catLabel(value) : key === 'lic' ? ({ permissive: 'Libre', attribution: 'Atribución', restricted: 'Uso privado' } as Record<string, string>)[value] ?? value : key === 'platform' ? (value === 'web' ? 'Web' : 'Mobile') : libTitle(value)
+  key === 'cat' ? catLabel(value) : key === 'lic' ? ({ permissive: 'Libre', attribution: 'Atribución', restricted: 'Uso privado' } as Record<string, string>)[value] ?? value : key === 'platform' ? (value === 'web' ? 'Web' : 'Mobile') : key === 'status' ? (STATUS_LABELS[value] ?? value) : libTitle(value)

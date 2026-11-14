@@ -1,0 +1,49 @@
+{
+  "name": "mist-login-1",
+  "title": "Inicio de sesión 1 (Mist)",
+  "description": "Bloque \"Login 1\" del kit Mist de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "auth",
+    "form"
+  ],
+  "tags": [
+    "tailark",
+    "mist",
+    "block",
+    "login"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoginPage",
+  "files": [
+    "one.tsx",
+    "next-link.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "tailark/mist-button",
+    "tailark/mist-field",
+    "tailark/mist-input",
+    "tailark/mist-logo"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailark.com/mist/login",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

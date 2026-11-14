@@ -8,7 +8,7 @@ import {
   type QueryField,
   type QueryGroup,
   type SqlDialect,
-} from "@reg/diceui/query-builder/query-builder";
+} from "@reg/diceui/query-builder/query-builder-lib";
 import { ButtonGroup } from "@reg/shadcn/button-group/button-group";
 import {
   QueryBuilder,

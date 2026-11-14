@@ -12,7 +12,7 @@ import * as React from "react";
 import type {
   QueryField,
   QueryGroup,
-} from "./query-builder";
+} from "./query-builder-lib";
 
 import { ButtonGroup } from "@reg/shadcn/button-group/button-group";
 import {

@@ -51,16 +51,25 @@ function useFeatureVisibility(
   const [isVisible, setIsVisible] = React.useState<boolean | null>(null)
 
   React.useEffect(() => {
-    const storedValue = localStorage.getItem(storageKey)
+    let storedValue: string | null = null
+    try {
+      storedValue = localStorage.getItem(storageKey)
+    } catch {}
     setIsVisible(storedValue ? JSON.parse(storedValue) : true)
   }, [storageKey])
 
   const hideFeature = () => {
-    localStorage.setItem(storageKey, JSON.stringify(false))
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(false))
+    } catch {}
     setIsVisible(false)
   }
 
-  return { isVisible: isVisible === null ? false : isVisible, hideFeature }
+  return {
+    isVisible: isVisible === null ? false : isVisible,
+    isReady: isVisible !== null,
+    hideFeature,
+  }
 }
 
 function useSwipe(onSwipe: (direction: "left" | "right") => void) {
@@ -415,15 +424,18 @@ export function IntroDisclosure({
   const isDesktopQuery = useMediaQuery("(min-width: 768px)")
   const isDesktop = forceVariant ? forceVariant === "desktop" : isDesktopQuery
   const variant = isDesktop ? "desktop" : "mobile"
-  const { isVisible, hideFeature } = useFeatureVisibility(featureId, variant)
+  const { isVisible, isReady, hideFeature } = useFeatureVisibility(
+    featureId,
+    variant
+  )
   const stepRef = React.useRef<HTMLButtonElement>(null)
 
   // Close the dialog if feature is hidden
   React.useEffect(() => {
-    if (!isVisible) {
+    if (isReady && !isVisible) {
       setOpen(false)
     }
-  }, [isVisible, setOpen])
+  }, [isReady, isVisible, setOpen])
 
   // Focus management
   React.useEffect(() => {

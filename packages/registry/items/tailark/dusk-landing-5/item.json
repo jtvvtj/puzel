@@ -1,0 +1,56 @@
+{
+  "name": "dusk-landing-5",
+  "title": "Landing page 5 (Dusk)",
+  "description": "Landing page completa 5 del kit Dusk de Tailark (cabecera, hero, secciones y pie).",
+  "library": "tailark",
+  "categories": [
+    "layout",
+    "hero"
+  ],
+  "tags": [
+    "tailark",
+    "dusk",
+    "page",
+    "landing"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HeroSection",
+  "files": [
+    "hero-section.tsx",
+    "header.tsx",
+    "hero-video.tsx",
+    "logo-cloud.tsx",
+    "next-link.tsx",
+    "use-media.ts"
+  ],
+  "css": "styles.css",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "motion-primitives/infinite-slider",
+    "tailark/brand-logos",
+    "tailark/dusk-button",
+    "tailark/dusk-logo"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 900,
+    "layout": "fill",
+    "theme": "dark"
+  },
+  "source": {
+    "url": "https://tailark.com",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -21,7 +21,7 @@ import {
   type QueryField,
   type QueryGroup,
   setQuerySelection,
-} from "@reg/diceui/query-builder/query-builder";
+} from "@reg/diceui/query-builder/query-builder-lib";
 import { Button } from "@reg/shadcn/button/button";
 import { ButtonGroup } from "@reg/shadcn/button-group/button-group";
 import {
