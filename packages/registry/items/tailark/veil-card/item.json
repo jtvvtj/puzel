@@ -1,0 +1,77 @@
+{
+  "name": "veil-card",
+  "title": "Card (Veil)",
+  "description": "Componente base \"card\" con el estilo del kit Veil de Tailark; lo usan sus bloques.",
+  "library": "tailark",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "tailark",
+    "veil",
+    "ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Card",
+  "files": [
+    "card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "default": "default",
+      "options": [
+        {
+          "label": "default",
+          "value": "default"
+        },
+        {
+          "label": "soft",
+          "value": "soft"
+        },
+        {
+          "label": "mixed",
+          "value": "mixed"
+        },
+        {
+          "label": "outline",
+          "value": "outline"
+        }
+      ]
+    },
+    "className": {
+      "type": "text",
+      "label": "Clases",
+      "default": "w-80 p-6"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 240,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tailark.com",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

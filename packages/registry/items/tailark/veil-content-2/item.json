@@ -1,0 +1,43 @@
+{
+  "name": "veil-content-2",
+  "title": "Contenido 2 (Veil)",
+  "description": "Bloque \"Content 2\" del kit Veil de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "feature",
+    "layout"
+  ],
+  "tags": [
+    "tailark",
+    "veil",
+    "block",
+    "content"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Content",
+  "files": [
+    "two.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tailark.com/veil/content",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

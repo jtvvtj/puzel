@@ -25,3 +25,4 @@ export default function Image({ src, fill, priority, quality, placeholder, blurD
     />
   )
 }
+export type StaticImageData = { src: string; height?: number; width?: number; blurDataURL?: string }

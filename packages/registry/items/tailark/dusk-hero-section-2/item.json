@@ -1,0 +1,54 @@
+{
+  "name": "dusk-hero-section-2",
+  "title": "Hero 2 (Dusk)",
+  "description": "Bloque \"Hero Section 2\" del kit Dusk de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "hero"
+  ],
+  "tags": [
+    "tailark",
+    "dusk",
+    "block",
+    "hero-section"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HeroSection",
+  "files": [
+    "hero-section.tsx",
+    "header.tsx",
+    "logo-cloud.tsx",
+    "next-image.tsx",
+    "next-link.tsx",
+    "use-media.ts"
+  ],
+  "css": "styles.css",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "motion-primitives/infinite-slider",
+    "tailark/brand-logos",
+    "tailark/dusk-button",
+    "tailark/dusk-logo"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 760,
+    "layout": "fill",
+    "theme": "dark"
+  },
+  "source": {
+    "url": "https://tailark.com/dusk/hero-section",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

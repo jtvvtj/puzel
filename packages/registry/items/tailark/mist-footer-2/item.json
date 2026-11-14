@@ -1,0 +1,45 @@
+{
+  "name": "mist-footer-2",
+  "title": "Pie de página 2 (Mist)",
+  "description": "Bloque \"Footer 2\" del kit Mist de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "tailark",
+    "mist",
+    "block",
+    "footer"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer",
+  "files": [
+    "two.tsx",
+    "next-link.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "tailark/mist-logo"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailark.com/mist/footer",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

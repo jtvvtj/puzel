@@ -1,0 +1,82 @@
+{
+  "name": "brand-logos",
+  "title": "Logos de marcas",
+  "description": "Colección de logos SVG de marcas (Vercel, Supabase, Spotify, OpenAI, Claude…) que usan los bloques de Tailark; cada uno es un componente React importable por separado.",
+  "library": "tailark",
+  "categories": [
+    "icon",
+    "media"
+  ],
+  "tags": [
+    "tailark",
+    "svg",
+    "logos"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BrandLogos",
+  "files": [
+    "brand-logos.tsx",
+    "beacon.tsx",
+    "bolt.tsx",
+    "cisco.tsx",
+    "claude-ai.tsx",
+    "claude.tsx",
+    "clerk.tsx",
+    "figma.tsx",
+    "firebase.tsx",
+    "g2.tsx",
+    "gemini.tsx",
+    "google-palm.tsx",
+    "google.tsx",
+    "hulu.tsx",
+    "linear.tsx",
+    "magic-ui.tsx",
+    "media-wiki.tsx",
+    "neon.tsx",
+    "openai.tsx",
+    "perplexity.tsx",
+    "replit.tsx",
+    "slack.tsx",
+    "spotify.tsx",
+    "supabase.tsx",
+    "trustpilot.tsx",
+    "twilio.tsx",
+    "vercel.tsx",
+    "vs-codium.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "number",
+      "label": "Tamaño",
+      "default": 28,
+      "min": 12,
+      "max": 64,
+      "step": 2
+    },
+    "showNames": {
+      "type": "boolean",
+      "label": "Mostrar nombres",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tailark.com",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

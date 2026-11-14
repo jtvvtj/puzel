@@ -17,12 +17,7 @@
   ],
   "dependencies": [],
   "registryDependencies": [],
-  "props": {
-    "children": {
-      "type": "slot",
-      "label": "Contenido"
-    }
-  },
+  "props": {},
   "defaultProps": {},
   "preview": {
     "height": 340,
@@ -36,7 +31,7 @@
     "licenseKind": "permissive",
     "author": "Keenthemes"
   },
-  "status": "broken",
+  "status": "untested",
   "addedAt": "2026-11-13",
-  "smokeError": "Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.\n\nCheck the render method of `Preview`.\n\nThe above error occurred in the <div> component.\n\nReact will try to recreate this component tree from scratch using the "
+  "demo": "demo.tsx"
 }

@@ -1,0 +1,49 @@
+{
+  "name": "veil-login-2",
+  "title": "Inicio de sesión 2 (Veil)",
+  "description": "Bloque \"Login 2\" del kit Veil de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "auth",
+    "form"
+  ],
+  "tags": [
+    "tailark",
+    "veil",
+    "block",
+    "login"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Login",
+  "files": [
+    "two.tsx",
+    "next-link.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "tailark/veil-button",
+    "tailark/veil-input",
+    "tailark/veil-label",
+    "tailark/veil-logo"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tailark.com/veil/login",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

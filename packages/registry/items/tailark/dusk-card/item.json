@@ -1,0 +1,52 @@
+{
+  "name": "dusk-card",
+  "title": "Card (Dusk)",
+  "description": "Componente base \"card\" con el estilo del kit Dusk de Tailark; lo usan sus bloques.",
+  "library": "tailark",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "tailark",
+    "dusk",
+    "ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Card",
+  "files": [
+    "card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "className": {
+      "type": "text",
+      "label": "Clases",
+      "default": "w-80 p-6"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 240,
+    "layout": "centered",
+    "theme": "dark"
+  },
+  "source": {
+    "url": "https://tailark.com",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

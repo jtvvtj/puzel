@@ -17,11 +17,17 @@ export const VerifyResult = z.object({
   installOk: z.boolean().nullable(),
   buildOk: z.boolean().nullable(),
   composeOk: z.boolean().nullable(),
+  /** `npm test` (o equivalente) si existe un script real; informativo, no bloquea T2. */
+  testOk: z.boolean().nullable().optional(),
+  /** `docker compose up --wait` + health check (solo con --compose-up). */
+  composeHealthy: z.boolean().nullable().optional(),
   durationSec: z.number(),
   /** Escáneres: null = herramienta no disponible en PATH. */
   scans: z.object({
     osv: z.object({ ran: z.boolean(), vulns: z.number().nullable(), note: z.string().optional() }),
     gitleaks: z.object({ ran: z.boolean(), leaks: z.number().nullable(), note: z.string().optional() }),
+    /** Semgrep (reglas p/default, sin métricas): hallazgos de severidad ERROR fuera de tests/ejemplos. */
+    semgrep: z.object({ ran: z.boolean(), findings: z.number().nullable(), note: z.string().optional() }).optional(),
   }),
   /** T2 solo si compila (o compose válido) y ningún escáner encontró problemas. */
   tier: z.enum(['T1', 'T2']).nullable(),

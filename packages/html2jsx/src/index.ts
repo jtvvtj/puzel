@@ -28,3 +28,12 @@ export {
 export { cssPropertyToCamel, parseStyleAttribute, styleStringToObject, type StyleEntry } from './style'
 export { toComponentName } from './utils'
 export { toRegistryProps, type RegistryTextProp } from './registry'
+export {
+  buildHtmlItem,
+  cssTargetsRoot,
+  type HtmlItemBuild,
+  type HtmlItemInput,
+  type HtmlItemSource,
+  type HtmlRegistryItemJson,
+  type LicenseKind,
+} from './importer'

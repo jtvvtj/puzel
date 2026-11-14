@@ -1,0 +1,53 @@
+{
+  "name": "mist-logo",
+  "title": "Logo (Mist)",
+  "description": "Componente base \"logo\" con el estilo del kit Mist de Tailark; lo usan sus bloques.",
+  "library": "tailark",
+  "categories": [
+    "icon"
+  ],
+  "tags": [
+    "tailark",
+    "mist",
+    "ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Logo",
+  "files": [
+    "logo.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "uniColor": {
+      "type": "boolean",
+      "label": "Un solo color",
+      "default": false
+    },
+    "className": {
+      "type": "text",
+      "label": "Clases",
+      "default": "h-8 w-auto"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 240,
+    "layout": "centered",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailark.com",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

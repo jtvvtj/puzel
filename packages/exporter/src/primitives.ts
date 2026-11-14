@@ -10,6 +10,8 @@
  * como en el proyecto exportado.
  */
 
+import { DEFAULT_ICON, safeIconName } from './icons'
+
 /* ───────────────────────────── tipos ───────────────────────────── */
 
 export type Option = { label: string; value: string | number | boolean }
@@ -64,6 +66,23 @@ const str = (v: unknown, d = '') => (typeof v === 'string' ? v : v == null ? d :
 const pick = <T extends Record<string, string>>(map: T, v: unknown, d: keyof T): string => map[str(v) as keyof T] ?? map[d]!
 const opts = (map: Record<string, string>, labels: Record<string, string>): Option[] =>
   Object.keys(map).map((k) => ({ value: k, label: labels[k] ?? k }))
+
+/**
+ * URL segura para href/src: http(s), mailto, tel, anclas (#), rutas relativas y data:image.
+ * Cualquier otro esquema (javascript:, vbscript:, data:text/html…) se descarta.
+ */
+export function safeUrl(v: unknown, kind: 'href' | 'src' = 'href'): string {
+  const s = str(v).trim()
+  if (!s) return ''
+  // quitar caracteres de control/espacios que los navegadores ignoran dentro del esquema
+  const probe = s.replace(/[\u0000-\u001f\u007f\s]+/g, '').toLowerCase()
+  const scheme = /^([a-z][a-z0-9+.-]*):/.exec(probe)?.[1]
+  if (!scheme) return s
+  if (scheme === 'http' || scheme === 'https') return s
+  if (kind === 'href' && (scheme === 'mailto' || scheme === 'tel')) return s
+  if (kind === 'src' && /^data:image\/(png|jpe?g|gif|webp|avif|svg\+xml)[;,]/.test(probe)) return s
+  return ''
+}
 
 const BOOL: Option[] = [
   { label: 'Sí', value: true },
@@ -399,7 +418,7 @@ export const PRIMITIVES: PrimitiveDef[] = [
     defaultProps: { src: PLACEHOLDER_IMAGE, alt: 'Persona programando en una laptop', aspect: 'video', fit: 'cover', width: 'full', rounded: 'xl', shadow: false },
     spec: (p) => ({
       tag: 'img',
-      attrs: { src: str(p.src) || PLACEHOLDER_IMAGE, alt: str(p.alt), loading: 'lazy' },
+      attrs: { src: safeUrl(p.src, 'src') || PLACEHOLDER_IMAGE, alt: str(p.alt), loading: 'lazy' },
       className: cx('block h-auto', pick(IMG_W, p.width, 'full'), pick(ASPECT, p.aspect, 'auto'), pick(FIT, p.fit, 'cover'), pick(ROUNDED, p.rounded, 'none'), p.shadow === true && 'shadow-lg'),
     }),
   },
@@ -419,8 +438,8 @@ export const PRIMITIVES: PrimitiveDef[] = [
     },
     defaultProps: { label: 'Comenzar', href: '', variant: 'default', size: 'md', icon: '', fullWidth: false },
     spec: (p) => {
-      const href = str(p.href)
-      const icon = str(p.icon)
+      const href = safeUrl(p.href)
+      const icon = safeIconName(p.icon, '')
       const children: SpecChild[] = []
       if (icon) children.push({ iconify: { icon, width: 16, height: 16 } })
       children.push(str(p.label))
@@ -435,7 +454,7 @@ export const PRIMITIVES: PrimitiveDef[] = [
   {
     name: 'Icon',
     label: 'Ícono',
-    description: 'Cualquier ícono de Iconify (200 000+ íconos de sets abiertos).',
+    description: 'Ícono de Iconify: más de 150 000 íconos de sets con licencia permisiva (MIT, ISC, Apache, CC0).',
     category: 'content',
     icon: 'smile',
     fields: {
@@ -446,7 +465,7 @@ export const PRIMITIVES: PrimitiveDef[] = [
     defaultProps: { icon: 'lucide:sparkles', size: 32, color: '' },
     spec: (p) => {
       const size = typeof p.size === 'number' && p.size > 0 ? p.size : 32
-      return { iconify: { icon: str(p.icon) || 'lucide:sparkles', width: size, height: size, color: str(p.color) || undefined } }
+      return { iconify: { icon: safeIconName(p.icon, DEFAULT_ICON), width: size, height: size, color: str(p.color) || undefined } }
     },
   },
   {

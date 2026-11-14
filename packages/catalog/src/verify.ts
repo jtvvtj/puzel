@@ -1,0 +1,423 @@
+/**
+ * Lógica de VERIFY (T2), separada del script e inyectable para testear con mocks.
+ * Nada aquí ejecuta procesos por sí solo: todo pasa por `VerifyEnv.exec`.
+ *
+ * T2 = "verificado": clon --depth 1 en SHA fijo + (install && build) en sandbox, o `docker compose up --wait`
+ * con health check, Y osv-scanner + gitleaks corrieron sin hallazgos bloqueantes (Semgrep si está disponible).
+ * Ninguna herramienta automática garantiza "100 % seguro": T2 significa "compila y pasó los escáneres".
+ */
+import { join } from 'node:path'
+import type { CloneTarget } from './clone'
+import { detectPackageManager } from './pm'
+import type { VerifyResult } from './schema'
+
+export type PM = VerifyResult['packageManager']
+type Scans = VerifyResult['scans']
+
+export const NODE_IMAGE = 'node:24-bookworm-slim'
+export const OSV_IMAGE = 'ghcr.io/google/osv-scanner:v2.2.4'
+export const GITLEAKS_IMAGE = 'zricethezav/gitleaks:v8.28.0'
+export const SEMGREP_IMAGE = 'semgrep/semgrep:1.90.0'
+
+export interface ExecOpts {
+  cwd?: string
+  timeoutSec?: number
+  /** Si se pasa, reemplaza TODO el entorno (no se heredan variables del host). */
+  env?: Record<string, string>
+}
+export interface ExecResult {
+  status: number | null
+  out: string
+  timedOut: boolean
+}
+export type ExecFn = (cmd: string, args: string[], opts?: ExecOpts) => ExecResult
+
+export interface VerifyEnv {
+  exec: ExecFn
+  which: (bin: string) => boolean
+  listDir: (dir: string) => string[]
+  readText: (path: string) => string | null
+  exists: (path: string) => boolean
+  copyFile: (from: string, to: string) => void
+  clone: (t: CloneTarget) => string
+  uidGid: () => string
+  now: () => number
+  log: (m: string) => void
+  /** Entorno mínimo del host (PATH, HOME, DOCKER_HOST…) para lanzar docker/escáneres sin filtrar secretos. */
+  hostEnv: Record<string, string>
+}
+
+export interface VerifyOpts {
+  /** Timeout de install+build+test (segundos). */
+  timeout: number
+  /** Correr en el host (sin docker) con entorno vacío e --ignore-scripts. */
+  host: boolean
+  /** Usar imágenes docker oficiales de los escáneres si no están en PATH. */
+  scannersDocker: boolean
+  /** Levantar `docker compose up --wait` (descarga imágenes: pesado). */
+  composeUp: boolean
+  /** Correr `test` si existe un script real (informativo). */
+  runTests: boolean
+}
+
+export const DEFAULT_VERIFY_OPTS: VerifyOpts = { timeout: 900, host: false, scannersDocker: false, composeUp: false, runTests: true }
+
+// ───────────────────────── comandos ─────────────────────────
+export function installCmd(pm: PM, frozen: boolean): string {
+  switch (pm) {
+    case 'pnpm':
+      return `corepack pnpm install ${frozen ? '--frozen-lockfile' : '--no-frozen-lockfile'}`
+    case 'yarn':
+      return frozen ? 'corepack yarn install --immutable 2>/dev/null || corepack yarn install --frozen-lockfile' : 'corepack yarn install'
+    case 'bun':
+      return `npx -y bun@1.2.23 install${frozen ? ' --frozen-lockfile' : ''}`
+    default:
+      return frozen ? 'npm ci --no-audit --no-fund' : 'npm install --no-audit --no-fund'
+  }
+}
+
+export function runScript(pm: PM, script: string): string {
+  if (pm === 'pnpm') return `corepack pnpm run ${script}`
+  if (pm === 'yarn') return `corepack yarn run ${script}`
+  if (pm === 'bun') return `npx -y bun@1.2.23 run ${script}`
+  return `npm run ${script}`
+}
+
+/** `test` real (no el placeholder de `npm init`, ni watchers interactivos). */
+export function hasRealTest(scripts: Record<string, string> | undefined): boolean {
+  const t = scripts?.test?.trim()
+  if (!t) return false
+  if (/no test specified/i.test(t)) return false
+  if (/--watch(?!All=false)|\bwatch\b/.test(t) && !/--run|\brun\b|CI=/.test(t)) return false
+  return true
+}
+
+/** Script bash que corre dentro del sandbox. Marca cada etapa con `::<etapa>-ok|fail` para parsear. */
+export function buildScript(pm: PM, o: { hasBuild: boolean; runTests: boolean; testTimeoutSec?: number }): string {
+  const lines = [
+    'set -e',
+    'mkdir -p "$HOME"',
+    `(${installCmd(pm, true)}) || (echo "::frozen-lockfile falló, reintentando sin congelar" && ${installCmd(pm, false)})`,
+    'echo "::install-ok"',
+    o.hasBuild ? `if ${runScript(pm, 'build')}; then echo "::build-ok"; else echo "::build-fail"; exit 1; fi` : 'echo "::no-build-script"',
+  ]
+  if (o.runTests) lines.push(`if timeout ${o.testTimeoutSec ?? 600} ${runScript(pm, 'test')} </dev/null; then echo "::test-ok"; else echo "::test-fail"; fi`)
+  return lines.join('\n')
+}
+
+/** Versión para --host: nunca ejecuta scripts de instalación (postinstall arbitrarios). */
+export function hostifyScript(script: string): string {
+  return script
+    .replace(/pnpm install /g, 'pnpm install --ignore-scripts ')
+    .replace(/yarn install( |$)/gm, 'yarn install --ignore-scripts$1')
+    .replace(/bun@([\d.]+) install/g, 'bun@$1 install --ignore-scripts')
+    .replace(/npm ci /g, 'npm ci --ignore-scripts ')
+    .replace(/npm install /g, 'npm install --ignore-scripts ')
+}
+
+export const SANDBOX_ENV: Record<string, string> = {
+  CI: 'true',
+  NEXT_TELEMETRY_DISABLED: '1',
+  SKIP_ENV_VALIDATION: '1',
+  HUSKY: '0',
+  NODE_OPTIONS: '--max-old-space-size=6144',
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: '0',
+  HOME: '/tmp/home',
+  COREPACK_HOME: '/tmp/corepack',
+  npm_config_cache: '/tmp/npm-cache',
+}
+
+/** Argumentos de `docker run` del sandbox: usuario sin privilegios, sin capacidades, límites de recursos. */
+export function dockerRunArgs(name: string, dir: string, uidGid: string, script: string): string[] {
+  return [
+    'run', '--rm', '--name', name,
+    '--user', uidGid,
+    '--memory', '8g', '--cpus', '4', '--pids-limit', '4096',
+    '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
+    ...Object.entries(SANDBOX_ENV).flatMap(([k, v]) => ['-e', `${k}=${v}`]),
+    '-v', `${dir}:/app`, '-w', '/app',
+    NODE_IMAGE, 'bash', '-c', script,
+  ]
+}
+
+export function parseStages(out: string, hasBuild: boolean, runTests: boolean) {
+  const installOk = out.includes('::install-ok')
+  const buildOk: boolean | null = out.includes('::build-ok') ? true : out.includes('::build-fail') ? false : !hasBuild ? null : installOk ? false : null
+  const testOk: boolean | null = !runTests ? null : out.includes('::test-ok') ? true : out.includes('::test-fail') ? false : null
+  return { installOk, buildOk, testOk }
+}
+
+// ───────────────────────── escáneres (parsers puros) ─────────────────────────
+const NOISE_PATH = /(^|\/)(test|tests|__tests__|spec|fixtures?|examples?|docs?|e2e|mocks?|\.env\.example|testdata)(\/|$)/i
+
+export function parseOsv(out: string): { vulns: number; critical: number } | null {
+  const i = out.indexOf('{')
+  if (i < 0) return null
+  try {
+    const j = JSON.parse(out.slice(i)) as { results?: { packages?: { vulnerabilities?: unknown[]; groups?: { max_severity?: string }[] }[] }[] }
+    let vulns = 0
+    let critical = 0
+    for (const r of j.results ?? [])
+      for (const p of r.packages ?? []) {
+        vulns += p.vulnerabilities?.length ?? 0
+        for (const g of p.groups ?? []) if (Number(g.max_severity) >= 9) critical++
+      }
+    return { vulns, critical }
+  } catch {
+    return null
+  }
+}
+
+export function parseGitleaks(out: string): { total: number; real: number } | null {
+  const start = out.indexOf('[')
+  const end = out.lastIndexOf(']')
+  if (start < 0 || end < start) return null
+  try {
+    const arr = JSON.parse(out.slice(start, end + 1)) as { File?: string }[]
+    // Hallazgos en fixtures/tests/ejemplos suelen ser falsos positivos: se cuentan aparte.
+    const real = arr.filter((f) => !NOISE_PATH.test(f.File ?? ''))
+    return { total: arr.length, real: real.length }
+  } catch {
+    return null
+  }
+}
+
+export function parseSemgrep(out: string): { total: number; errors: number } | null {
+  const i = out.indexOf('{')
+  if (i < 0) return null
+  try {
+    const j = JSON.parse(out.slice(i)) as { results?: { path?: string; extra?: { severity?: string } }[] }
+    const res = j.results ?? []
+    const errors = res.filter((r) => r.extra?.severity === 'ERROR' && !NOISE_PATH.test(r.path ?? '')).length
+    return { total: res.length, errors }
+  } catch {
+    return null
+  }
+}
+
+// ───────────────────────── docker compose ─────────────────────────
+export const COMPOSE_FILES = ['compose.yaml', 'compose.yml', 'docker-compose.yaml', 'docker-compose.yml']
+
+/** Configuraciones peligrosas para levantar en la máquina local: si aparecen, no se hace `up`. */
+export function composeRisks(configJson: string): string[] {
+  let cfg: { services?: Record<string, { privileged?: boolean; network_mode?: string; pid?: string; volumes?: ({ source?: string; type?: string } | string)[]; cap_add?: string[] }> }
+  try {
+    cfg = JSON.parse(configJson.slice(Math.max(0, configJson.indexOf('{'))))
+  } catch {
+    return ['config ilegible']
+  }
+  const risks: string[] = []
+  for (const [name, s] of Object.entries(cfg.services ?? {})) {
+    if (s.privileged) risks.push(`${name}: privileged`)
+    if (s.network_mode === 'host') risks.push(`${name}: network_mode host`)
+    if (s.pid === 'host') risks.push(`${name}: pid host`)
+    if (s.cap_add?.some((c) => /SYS_ADMIN|ALL|NET_ADMIN|SYS_PTRACE/.test(c))) risks.push(`${name}: cap_add ${s.cap_add.join(',')}`)
+    for (const v of s.volumes ?? []) {
+      const src = typeof v === 'string' ? v.split(':')[0]! : v.type === 'bind' ? (v.source ?? '') : ''
+      if (/docker\.sock/.test(src)) risks.push(`${name}: monta docker.sock`)
+      else if (src === '/' || /^\/(etc|root|home|proc|sys|dev|var\/lib)(\/|$)/.test(src)) risks.push(`${name}: monta ${src} del host`)
+    }
+  }
+  return risks
+}
+
+/** `docker compose ps --format json` → todos corriendo y (si tienen healthcheck) healthy. */
+export function composeAllHealthy(psOut: string): { healthy: boolean; detail: string } {
+  const rows: { Service?: string; State?: string; Health?: string }[] = []
+  const t = psOut.trim()
+  if (!t) return { healthy: false, detail: 'sin contenedores' }
+  try {
+    if (t.startsWith('[')) rows.push(...(JSON.parse(t) as typeof rows))
+    else for (const line of t.split('\n')) if (line.trim()) rows.push(JSON.parse(line) as (typeof rows)[number])
+  } catch {
+    return { healthy: false, detail: 'salida de ps ilegible' }
+  }
+  if (!rows.length) return { healthy: false, detail: 'sin contenedores' }
+  const bad = rows.filter((r) => r.State !== 'running' || (r.Health && r.Health !== 'healthy'))
+  return { healthy: bad.length === 0, detail: bad.length ? bad.map((r) => `${r.Service}=${r.State}${r.Health ? `/${r.Health}` : ''}`).join(', ') : `${rows.length} servicios ok` }
+}
+
+// ───────────────────────── decisión de tier ─────────────────────────
+export interface TierDecisionInput {
+  strategy: VerifyResult['strategy']
+  buildOk: boolean | null
+  composeHealthy: boolean | null
+  osv: { ran: boolean; critical: number }
+  gitleaks: { ran: boolean; leaks: number | null }
+  semgrep: { ran: boolean; findings: number | null }
+}
+
+/**
+ * T2 exige: compila (o compose healthy) Y osv-scanner + gitleaks corrieron (sin escáneres no hay "verificado")
+ * sin vulnerabilidades críticas ni secretos fuera de tests/ejemplos, y Semgrep (si corrió) sin hallazgos ERROR.
+ */
+export function decideTier(i: TierDecisionInput): { tier: 'T1' | 'T2'; reasons: string[] } {
+  const reasons: string[] = []
+  const built = i.buildOk === true || (i.strategy === 'docker-compose' && i.composeHealthy === true)
+  if (!built) reasons.push(i.strategy === 'docker-compose' ? 'compose no quedó healthy (o no se levantó: usa --compose-up)' : i.strategy === 'none' ? 'sin estrategia de build' : 'no compila')
+  if (!i.osv.ran) reasons.push('osv-scanner no corrió')
+  else if (i.osv.critical > 0) reasons.push(`${i.osv.critical} vulnerabilidades críticas`)
+  if (!i.gitleaks.ran) reasons.push('gitleaks no corrió')
+  else if ((i.gitleaks.leaks ?? 0) > 0) reasons.push(`${i.gitleaks.leaks} posibles secretos`)
+  if (i.semgrep.ran && (i.semgrep.findings ?? 0) > 0) reasons.push(`${i.semgrep.findings} hallazgos Semgrep (ERROR)`)
+  return { tier: reasons.length ? 'T1' : 'T2', reasons }
+}
+
+// ───────────────────────── orquestación ─────────────────────────
+function dockerAvailable(env: VerifyEnv): boolean {
+  if (!env.which('docker')) return false
+  return env.exec('docker', ['info', '--format', '{{.ServerVersion}}'], { timeoutSec: 20, env: hostEnv(env) }).status === 0
+}
+
+const hostEnv = (env: VerifyEnv) => env.hostEnv
+
+function scanOsv(env: VerifyEnv, dir: string, docker: boolean): Scans['osv'] & { critical: number } {
+  let out: string
+  let via = ''
+  if (env.which('osv-scanner')) out = env.exec('osv-scanner', ['scan', 'source', '-r', '--format', 'json', dir], { timeoutSec: 600, env: hostEnv(env) }).out
+  else if (docker) {
+    out = env.exec('docker', ['run', '--rm', '-v', `${dir}:/src:ro`, OSV_IMAGE, 'scan', 'source', '-r', '--format', 'json', '/src'], { timeoutSec: 600, env: hostEnv(env) }).out
+    via = ' · vía docker'
+  } else return { ran: false, vulns: null, critical: 0, note: 'osv-scanner no instalado en PATH' }
+  const p = parseOsv(out)
+  if (!p) return { ran: true, vulns: 0, critical: 0, note: `sin manifiestos/lockfiles reconocidos${via}` }
+  return { ran: true, vulns: p.vulns, critical: p.critical, note: `${p.critical} críticas (CVSS ≥ 9)${via}` }
+}
+
+function scanGitleaks(env: VerifyEnv, dir: string, docker: boolean): Scans['gitleaks'] {
+  const args = ['--no-banner', '--report-format', 'json', '--report-path', '/dev/stdout', '--exit-code', '0']
+  let out: string
+  let via = ''
+  if (env.which('gitleaks')) out = env.exec('gitleaks', ['dir', dir, ...args], { timeoutSec: 600, env: hostEnv(env) }).out
+  else if (docker) {
+    out = env.exec('docker', ['run', '--rm', '-v', `${dir}:/src:ro`, GITLEAKS_IMAGE, 'dir', '/src', ...args], { timeoutSec: 600, env: hostEnv(env) }).out
+    via = ' · vía docker'
+  } else return { ran: false, leaks: null, note: 'gitleaks no instalado en PATH' }
+  const p = parseGitleaks(out)
+  if (!p) return { ran: true, leaks: 0, note: `sin hallazgos${via}` }
+  return { ran: true, leaks: p.real, note: `${p.total} hallazgos totales, ${p.total - p.real} en tests/ejemplos/docs${via}` }
+}
+
+function scanSemgrep(env: VerifyEnv, dir: string, docker: boolean): NonNullable<Scans['semgrep']> {
+  const args = ['scan', '--config', 'p/default', '--metrics', 'off', '--json', '--quiet', '--timeout', '30', '--max-target-bytes', '1000000']
+  let out: string
+  let via = ''
+  if (env.which('semgrep')) out = env.exec('semgrep', [...args, dir], { timeoutSec: 900, env: { ...hostEnv(env), SEMGREP_SEND_METRICS: 'off' } }).out
+  else if (docker) {
+    out = env.exec('docker', ['run', '--rm', '-v', `${dir}:/src:ro`, SEMGREP_IMAGE, 'semgrep', ...args, '/src'], { timeoutSec: 900, env: hostEnv(env) }).out
+    via = ' · vía docker'
+  } else return { ran: false, findings: null, note: 'semgrep no instalado en PATH' }
+  const p = parseSemgrep(out)
+  if (!p) return { ran: false, findings: null, note: `salida de semgrep ilegible${via}` }
+  return { ran: true, findings: p.errors, note: `${p.total} hallazgos totales, ${p.errors} ERROR fuera de tests${via}` }
+}
+
+/** Ejecuta T2 sobre un target ya resuelto. No escribe YAML (eso lo hace el script). */
+export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): VerifyResult {
+  const t0 = env.now()
+  const dir = env.clone(t)
+  const files = env.listDir(dir)
+  const pkgText = files.includes('package.json') ? env.readText(join(dir, 'package.json')) : null
+  let pkg: { packageManager?: string; scripts?: Record<string, string> } | null = null
+  try {
+    pkg = pkgText ? JSON.parse(pkgText) : null
+  } catch {
+    pkg = null
+  }
+  const pm = detectPackageManager(files, pkg)
+  const compose = COMPOSE_FILES.find((f) => files.includes(f))
+  const useDocker = !opts.host && dockerAvailable(env)
+  const name = `tgh-verify-${t.id.replace(/[^a-z0-9]/g, '-').slice(0, 40)}-${t0 % 100000}`
+  const logLines: string[] = []
+  const note = (m: string) => {
+    logLines.push(m)
+    env.log(`    ${m}`)
+  }
+
+  env.log(`  🔎 escaneando ${t.id}`)
+  const scannersDocker = opts.scannersDocker && useDocker
+  const osv = scanOsv(env, dir, scannersDocker)
+  const gitleaks = scanGitleaks(env, dir, scannersDocker)
+  const semgrep = scanSemgrep(env, dir, scannersDocker)
+  note(`osv: ${osv.ran ? `${osv.vulns} vulnerabilidades (${osv.note ?? ''})` : osv.note}`)
+  note(`gitleaks: ${gitleaks.ran ? `${gitleaks.leaks} posibles secretos (${gitleaks.note ?? ''})` : gitleaks.note}`)
+  note(`semgrep: ${semgrep.note}`)
+
+  let strategy: VerifyResult['strategy'] = 'none'
+  let installOk: boolean | null = null
+  let buildOk: boolean | null = null
+  let testOk: boolean | null = null
+  let composeOk: boolean | null = null
+  let composeHealthy: boolean | null = null
+
+  if (pkg && pm !== 'none') {
+    strategy = 'node'
+    // Variables de ejemplo (placeholders, no secretos) si el proyecto las trae.
+    for (const ex of ['.env.example', '.env.sample', '.env.template']) {
+      if (files.includes(ex) && !files.includes('.env')) {
+        env.copyFile(join(dir, ex), join(dir, '.env'))
+        note(`copiado ${ex} → .env (valores de ejemplo)`)
+        break
+      }
+    }
+    const hasBuild = !!pkg.scripts?.build
+    const runTests = opts.runTests && hasRealTest(pkg.scripts)
+    const script = buildScript(pm, { hasBuild, runTests })
+    let res: ExecResult
+    if (useDocker) {
+      note(`sandbox docker (${NODE_IMAGE}), gestor ${pm}, timeout ${opts.timeout}s`)
+      res = env.exec('docker', dockerRunArgs(name, dir, env.uidGid(), script), { timeoutSec: opts.timeout, env: hostEnv(env) })
+      if (res.timedOut) env.exec('docker', ['rm', '-f', name], { timeoutSec: 60, env: hostEnv(env) })
+    } else {
+      note(`sandbox host (env vacío, --ignore-scripts), gestor ${pm}`)
+      res = env.exec('bash', ['-c', hostifyScript(script)], { cwd: dir, timeoutSec: opts.timeout, env: { PATH: env.hostEnv.PATH ?? '/usr/bin:/bin', ...SANDBOX_ENV, HOME: join(dir, '.home') } })
+    }
+    ;({ installOk, buildOk, testOk } = parseStages(res.out, hasBuild, runTests))
+    if (res.timedOut) note(`⏱ timeout tras ${opts.timeout}s`)
+    note(`install: ${installOk ? 'ok' : 'falló'} · build: ${buildOk === null ? (hasBuild ? 'no ejecutado' : 'sin script build') : buildOk ? 'ok' : 'falló'} · test: ${testOk === null ? 'no ejecutado' : testOk ? 'ok' : 'falló (informativo)'}`)
+    if (res.status !== 0) logLines.push('--- últimas líneas ---', ...res.out.trim().split('\n').slice(-25))
+  } else if (compose) {
+    strategy = 'docker-compose'
+    const f = join(dir, compose)
+    const proj = name.replace(/[^a-z0-9-]/g, '')
+    const cfg = env.exec('docker', ['compose', '-p', proj, '-f', f, 'config', '--format', 'json'], { cwd: dir, timeoutSec: 120, env: hostEnv(env) })
+    composeOk = cfg.status === 0
+    note(`docker compose config (${compose}): ${composeOk ? 'válido' : 'inválido'}`)
+    if (!composeOk) logLines.push(...cfg.out.trim().split('\n').slice(-10))
+    if (composeOk && opts.composeUp) {
+      const risks = composeRisks(cfg.out)
+      if (risks.length) {
+        composeHealthy = false
+        note(`no se levanta: configuración riesgosa (${risks.join('; ')})`)
+      } else {
+        const up = env.exec('docker', ['compose', '-p', proj, '-f', f, 'up', '-d', '--quiet-pull', '--wait', '--wait-timeout', String(Math.min(opts.timeout, 600))], { cwd: dir, timeoutSec: opts.timeout + 60, env: hostEnv(env) })
+        const ps = env.exec('docker', ['compose', '-p', proj, '-f', f, 'ps', '--all', '--format', 'json'], { cwd: dir, timeoutSec: 60, env: hostEnv(env) })
+        const h = composeAllHealthy(ps.out)
+        composeHealthy = up.status === 0 && h.healthy
+        note(`docker compose up --wait: ${composeHealthy ? 'healthy' : 'falló'} (${h.detail})`)
+        if (!composeHealthy) logLines.push(...up.out.trim().split('\n').slice(-15))
+        env.exec('docker', ['compose', '-p', proj, '-f', f, 'down', '-v', '--remove-orphans', '--rmi', 'local'], { cwd: dir, timeoutSec: 300, env: hostEnv(env) })
+      }
+    } else if (composeOk) note('compose válido; usa --compose-up para levantarlo con health check (necesario para T2)')
+  } else note('sin package.json ni compose en la raíz: no hay estrategia automática')
+
+  const decision = decideTier({ strategy, buildOk, composeHealthy, osv, gitleaks, semgrep })
+  if (decision.tier === 'T1') note(`no sube a T2: ${decision.reasons.join('; ')}`)
+  const { critical: _c, ...osvOut } = osv
+  return {
+    at: new Date(env.now()).toISOString(),
+    sha: t.sha,
+    packageManager: pm,
+    strategy,
+    sandbox: useDocker ? 'docker' : 'host',
+    installOk,
+    buildOk,
+    composeOk,
+    testOk,
+    composeHealthy,
+    durationSec: Math.round((env.now() - t0) / 1000),
+    scans: { osv: osvOut, gitleaks, semgrep },
+    tier: decision.tier,
+    log: logLines.join('\n').slice(-4000),
+  }
+}

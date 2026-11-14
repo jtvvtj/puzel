@@ -1,0 +1,49 @@
+{
+  "name": "mist-forgot-password-1",
+  "title": "Recuperar contraseña 1 (Mist)",
+  "description": "Bloque \"Forgot Password 1\" del kit Mist de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "auth",
+    "form"
+  ],
+  "tags": [
+    "tailark",
+    "mist",
+    "block",
+    "forgot-password"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ForgotPassword",
+  "files": [
+    "one.tsx",
+    "next-link.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "tailark/mist-button",
+    "tailark/mist-input",
+    "tailark/mist-label",
+    "tailark/mist-logo"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailark.com/mist/forgot-password",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

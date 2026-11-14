@@ -6,6 +6,7 @@
  *   pnpm --filter @tgh/registry notices -- --check → exit 1 si el archivo no está al día (para CI)
  *   ... -- --out <ruta>                           → escribe en otra ruta
  *
+ * También regenera la tabla de docs/licencias.md (entre marcadores) y `--check` la verifica.
  * La salida es determinista (sin fechas ni rutas absolutas) para que `--check` sea estable.
  * Fuentes de verdad: items/<lib>/library.json, items/<lib>/LICENSE y el campo `source` de cada item.json.
  */
@@ -259,18 +260,59 @@ function anchor(title: string) {
 
 const output = lines.join('\n')
 
+// ───────────────────────── Tabla de docs/licencias.md ─────────────────────────
+// Se reemplaza solo el bloque entre los marcadores; el resto del documento se edita a mano.
+const DOC_START = '<!-- tabla-licencias:inicio (generado por packages/registry/scripts/notices.ts) -->'
+const DOC_END = '<!-- tabla-licencias:fin -->'
+const docPath = join(repoRoot, 'docs', 'licencias.md')
+const EXPORT_LABEL: Record<LicenseKind, string> = { permissive: 'Sí', attribution: 'Sí, con crédito', restricted: 'No (uso privado)' }
+const docTable = [
+  DOC_START,
+  '',
+  `${libraries.length} librerías · ${totalItems.toLocaleString('es-CL')} componentes.`,
+  '',
+  '| Librería | Carpeta | Componentes | Licencia | Tipo | ¿Export público? | Fuente |',
+  '| --- | --- | ---: | --- | --- | --- | --- |',
+  ...libraries.map((l) => {
+    const div = l.divergent.size ? ` (+${[...l.divergent.values()].reduce((n, x) => n + x.length, 0)} con otra licencia)` : ''
+    return `| ${esc(l.info.title)} | \`${l.info.library}\` | ${l.itemCount}${div} | ${esc(l.info.license)} | ${KIND_LABEL[l.info.licenseKind]} | ${EXPORT_LABEL[l.info.licenseKind]} | <${l.info.repo ?? l.info.url}> |`
+  }),
+  '',
+  DOC_END,
+].join('\n')
+let docCurrent: string | null = null
+let docNext: string | null = null
+if (outIdx < 0 && existsSync(docPath)) {
+  docCurrent = readFileSync(docPath, 'utf8')
+  const a = docCurrent.indexOf(DOC_START)
+  const b = docCurrent.indexOf(DOC_END)
+  if (a >= 0 && b > a) docNext = docCurrent.slice(0, a) + docTable + docCurrent.slice(b + DOC_END.length)
+  else warnings.push('docs/licencias.md sin marcadores de tabla (no se actualizó)')
+}
+
 for (const w of warnings) console.warn(`⚠ ${w}`)
 
 if (check) {
   const current = existsSync(outPath) ? readFileSync(outPath, 'utf8') : ''
+  let ok = true
   if (current !== output) {
     console.error(`✗ ${outPath} no está al día. Corre: pnpm --filter @tgh/registry notices`)
-    process.exit(1)
+    ok = false
   }
+  if (docNext !== null && docNext !== docCurrent) {
+    console.error('✗ docs/licencias.md (tabla) no está al día. Corre: pnpm --filter @tgh/registry notices')
+    ok = false
+  }
+  if (!ok) process.exit(1)
   console.log(`✓ THIRD_PARTY_NOTICES al día (${libraries.length} librerías, ${totalItems} componentes, ${npmDeps.length} paquetes npm)`)
 } else {
-  const tmp = `${outPath}.${process.pid}.tmp`
-  writeFileSync(tmp, output)
-  renameSync(tmp, outPath)
+  const write = (path: string, text: string) => {
+    const tmp = `${path}.${process.pid}.tmp`
+    writeFileSync(tmp, text)
+    renameSync(tmp, path)
+  }
+  write(outPath, output)
+  if (docNext !== null && docNext !== docCurrent) write(docPath, docNext)
   console.log(`✓ ${outPath} (${libraries.length} librerías, ${totalItems} componentes, ${npmDeps.length} paquetes npm)`)
+  if (docNext !== null) console.log('✓ docs/licencias.md (tabla)')
 }
