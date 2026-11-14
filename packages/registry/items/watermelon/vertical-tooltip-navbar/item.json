@@ -1,0 +1,46 @@
+{
+  "name": "vertical-tooltip-navbar",
+  "title": "Vertical Tooltip Navbar",
+  "description": "A vertical tooltip menu with smooth clip-path animations that reveal tooltips on hover",
+  "library": "watermelon",
+  "categories": [
+    "menu",
+    "navigation",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TooltipVerticalNavbar",
+  "files": [
+    "vertical-tooltip-navbar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "tooltipDelay": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

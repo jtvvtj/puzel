@@ -1,0 +1,48 @@
+{
+  "name": "recharts-radial-chart",
+  "title": "Recharts Radial Chart",
+  "description": "Radial bar chart component with full and semi-circle variants",
+  "library": "evilcharts",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilRadialChart",
+  "files": [
+    "recharts-radial-chart.tsx"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "evilcharts/recharts-background",
+    "evilcharts/recharts-chart",
+    "evilcharts/recharts-legend",
+    "evilcharts/recharts-tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

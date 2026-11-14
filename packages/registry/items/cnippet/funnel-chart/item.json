@@ -1,0 +1,42 @@
+{
+  "name": "funnel-chart",
+  "title": "Funnel Chart",
+  "description": "Steps of a process with the share reaching each step and the drop-off between them",
+  "library": "cnippet",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "funnel chart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FunnelChart",
+  "files": [
+    "funnel-chart.tsx",
+    "chart-utils.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "cnippet/chart",
+    "cnippet/chart-empty"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/funnel-chart",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

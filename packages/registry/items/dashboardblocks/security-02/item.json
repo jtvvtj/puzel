@@ -1,0 +1,54 @@
+{
+  "name": "security-02",
+  "title": "Security 02",
+  "description": "Changes to access, keys and settings, newest first, with a switch to show warnings only.",
+  "library": "dashboardblocks",
+  "categories": [
+    "toggle",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Security2",
+  "files": [
+    "security-02.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/activity-feed",
+    "dashboardblocks/block-state",
+    "dashboardblocks/details",
+    "dashboardblocks/security",
+    "shadcn/button"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "timeZone": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

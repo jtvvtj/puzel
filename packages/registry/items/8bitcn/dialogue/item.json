@@ -23,7 +23,9 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/alert"
+  ],
   "props": {
     "avatarSrc": {
       "type": "text"
@@ -38,7 +40,8 @@
       "type": "text"
     },
     "player": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},

@@ -21,10 +21,12 @@
   "registryDependencies": [],
   "props": {
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Proposed plan"
     },
     "runLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Run plan"
     }
   },
   "defaultProps": {},
@@ -41,5 +43,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

@@ -1,0 +1,42 @@
+{
+  "name": "multi-step-form",
+  "title": "Multi Step Form",
+  "description": "Dependency-free multi-step form state layer with per-step validation, designed to compose with Stepper",
+  "library": "boldkit",
+  "categories": [
+    "form",
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MultiStepForm",
+  "files": [
+    "multi-step-form.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/multi-step-form",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

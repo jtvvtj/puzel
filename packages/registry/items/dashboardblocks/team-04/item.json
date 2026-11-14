@@ -1,0 +1,56 @@
+{
+  "name": "team-04",
+  "title": "Team 04",
+  "description": "Who is on call now and until when, who is next, and the rest of the rota.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Team4",
+  "files": [
+    "team-04.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/progress-bar",
+    "dashboardblocks/team",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "timeZone": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

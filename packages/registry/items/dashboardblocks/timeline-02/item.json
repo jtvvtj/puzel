@@ -1,0 +1,52 @@
+{
+  "name": "timeline-02",
+  "title": "Timeline 02",
+  "description": "A launch plan as a list on a rail, with the next milestone highlighted and how soon or how late each one is.",
+  "library": "dashboardblocks",
+  "categories": [
+    "pricing",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Timeline2",
+  "files": [
+    "timeline-02.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/kpi",
+    "dashboardblocks/status-label",
+    "dashboardblocks/timeline",
+    "shadcn/card"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

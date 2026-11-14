@@ -1,0 +1,63 @@
+{
+  "name": "retention-02",
+  "title": "Retention 02",
+  "description": "Every cohort's retention curve, with one highlighted against the average and where the average levels off.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Retention2",
+  "files": [
+    "retention-02.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/chart",
+    "dashboardblocks/chart-panel",
+    "dashboardblocks/kpi",
+    "dashboardblocks/link",
+    "dashboardblocks/retention",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "highlight": {
+      "type": "number"
+    },
+    "periodName": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

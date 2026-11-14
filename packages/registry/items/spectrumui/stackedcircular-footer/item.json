@@ -13,7 +13,8 @@
   "runtime": "react",
   "exportName": "StackedCircularFooter",
   "files": [
-    "stackedcircular-footer.tsx"
+    "stackedcircular-footer.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react"

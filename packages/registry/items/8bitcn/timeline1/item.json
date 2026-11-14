@@ -21,13 +21,17 @@
   "dependencies": [
     "class-variance-authority"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge"
+  ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "From zero to retro in four steps"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "How It Works"
     }
   },
   "defaultProps": {},

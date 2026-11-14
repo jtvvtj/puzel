@@ -1,0 +1,36 @@
+{
+  "name": "label",
+  "title": "Label",
+  "description": "Componente Label de RetroUI.",
+  "library": "retroui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Label",
+  "files": [
+    "label.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://retroui.dev/docs/components/label",
+    "repo": "https://github.com/Logging-Studio/RetroUI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Arif Hossain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

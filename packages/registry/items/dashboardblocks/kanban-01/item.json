@@ -1,0 +1,54 @@
+{
+  "name": "kanban-01",
+  "title": "Kanban 01",
+  "description": "A sprint board of issues in columns with labels, assignees, due dates and priorities, and warnings when a column passes its limit.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Kanban1",
+  "files": [
+    "kanban-01.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/kanban",
+    "dashboardblocks/schedule"
+  ],
+  "props": {
+    "doneColumn": {
+      "type": "text"
+    },
+    "period": {
+      "type": "text"
+    },
+    "project": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

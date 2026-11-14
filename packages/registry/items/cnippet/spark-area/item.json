@@ -1,0 +1,44 @@
+{
+  "name": "spark-area",
+  "title": "Spark Area",
+  "description": "Tiny area trend with no axes, optionally coloured by trend",
+  "library": "cnippet",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "spark area"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SparkArea",
+  "files": [
+    "spark-area.tsx",
+    "chart-utils.ts",
+    "use-media-query.ts"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "cnippet/chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/spark-area",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

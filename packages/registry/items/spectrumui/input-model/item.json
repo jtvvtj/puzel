@@ -13,7 +13,8 @@
   "runtime": "react",
   "exportName": "InputModel",
   "files": [
-    "input-model.tsx"
+    "input-model.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react"

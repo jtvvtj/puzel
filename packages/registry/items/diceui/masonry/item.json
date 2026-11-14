@@ -28,7 +28,8 @@
       "label": "Contenido"
     },
     "columnWidth": {
-      "type": "number"
+      "type": "number",
+      "default": 200
     },
     "columnCount": {
       "type": "number"
@@ -37,7 +38,8 @@
       "type": "number"
     },
     "itemHeight": {
-      "type": "number"
+      "type": "number",
+      "default": 300
     },
     "defaultWidth": {
       "type": "number"
@@ -46,13 +48,16 @@
       "type": "number"
     },
     "overscan": {
-      "type": "number"
+      "type": "number",
+      "default": 2
     },
     "scrollFps": {
-      "type": "number"
+      "type": "number",
+      "default": 12
     },
     "linear": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "asChild": {
       "type": "boolean"

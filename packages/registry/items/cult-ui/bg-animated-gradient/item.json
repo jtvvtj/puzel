@@ -21,7 +21,11 @@
   "registryDependencies": [],
   "props": {
     "animationDuration": {
-      "type": "number"
+      "type": "number",
+      "label": "Duración (s)",
+      "default": 8,
+      "min": 1,
+      "max": 30
     }
   },
   "defaultProps": {},
@@ -37,7 +41,6 @@
     "licenseKind": "permissive",
     "author": "Nolly Studio"
   },
-  "status": "broken",
-  "addedAt": "2026-11-13",
-  "smokeError": "%o\n\n%s\n\n%s\n TypeError: Cannot read properties of undefined (reading 'map')\n    at http://localhost:5428/@fs/ruta/al/proyecto/packages/registry/items/cult-ui/bg-animated-gradient/bg-animated-gradient.tsx:12:26\n    at Object.react_stack_bottom_frame (http://localhost:5428/node_modules/.vite/deps/client"
+  "status": "untested",
+  "addedAt": "2026-11-13"
 }

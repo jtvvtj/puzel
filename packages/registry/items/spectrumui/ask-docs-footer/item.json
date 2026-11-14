@@ -25,16 +25,19 @@
       "type": "text"
     },
     "headline": {
-      "type": "text"
+      "type": "text",
+      "default": "Ask the docs anything."
     },
     "placeholder": {
-      "type": "text"
+      "type": "text",
+      "default": "How do I stream a completion?"
     },
     "answer": {
       "type": "text"
     },
     "chunk": {
-      "type": "number"
+      "type": "number",
+      "default": 3
     },
     "copyright": {
       "type": "text"
@@ -54,5 +57,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

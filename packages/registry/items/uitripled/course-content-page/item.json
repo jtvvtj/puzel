@@ -27,8 +27,8 @@
   "props": {},
   "defaultProps": {},
   "preview": {
-    "height": 340,
-    "layout": "centered",
+    "height": 520,
+    "layout": "fill",
     "theme": "both"
   },
   "source": {

@@ -1,0 +1,52 @@
+{
+  "name": "data-table",
+  "title": "Data Table",
+  "description": "Componente Data Table de Cnippet UI.",
+  "library": "cnippet",
+  "categories": [
+    "table"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DataTable",
+  "files": [
+    "data-table.tsx"
+  ],
+  "dependencies": [
+    "@tanstack/react-table",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "cnippet/badge",
+    "cnippet/button",
+    "cnippet/checkbox",
+    "cnippet/input-group",
+    "cnippet/menu",
+    "cnippet/select",
+    "cnippet/table"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/data-table",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

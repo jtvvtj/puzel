@@ -1,0 +1,43 @@
+{
+  "name": "chart-empty",
+  "title": "Chart Empty",
+  "description": "Empty state sized for a chart, with icon, message and action",
+  "library": "cnippet",
+  "categories": [
+    "chart",
+    "icon"
+  ],
+  "tags": [
+    "chart empty"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartEmpty",
+  "files": [
+    "chart-empty.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "cnippet/empty"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/chart-empty",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

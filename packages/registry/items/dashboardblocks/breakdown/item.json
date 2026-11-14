@@ -1,0 +1,45 @@
+{
+  "name": "breakdown",
+  "title": "Breakdown",
+  "description": "Primitives for part-to-whole breakdowns: a segmented 100% bar, legend keys and share formatting.",
+  "library": "dashboardblocks",
+  "categories": [
+    "tabs",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BREAKDOWN_OTHER_COLOR",
+  "files": [
+    "breakdown.tsx",
+    "format.ts",
+    "use-in-view.tsx",
+    "use-reveal.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/chart-panel",
+    "dashboardblocks/table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

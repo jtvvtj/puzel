@@ -1,0 +1,44 @@
+{
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "Componente Accordion de Cnippet UI.",
+  "library": "cnippet",
+  "categories": [
+    "faq"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Accordion",
+  "files": [
+    "accordion.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/accordion",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,57 @@
+{
+  "name": "spend-02",
+  "title": "Spend 02",
+  "description": "The total spent and where it is heading, then one budget bar per service, naming the ones over budget.",
+  "library": "dashboardblocks",
+  "categories": [
+    "text-animation",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Spend2",
+  "files": [
+    "spend-02.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/kpi",
+    "dashboardblocks/spend",
+    "shadcn/card"
+  ],
+  "props": {
+    "currency": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "elapsed": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

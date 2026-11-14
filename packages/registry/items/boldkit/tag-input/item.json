@@ -1,0 +1,46 @@
+{
+  "name": "tag-input",
+  "title": "Tag Input",
+  "description": "Multi-tag input with suggestions, validation, and keyboard support",
+  "library": "boldkit",
+  "categories": [
+    "input",
+    "badge"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TagInput",
+  "files": [
+    "tag-input.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "maxTags": {
+      "type": "number"
+    },
+    "allowDuplicates": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/tag-input",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

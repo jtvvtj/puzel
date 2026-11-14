@@ -1,0 +1,44 @@
+{
+  "name": "content-11",
+  "title": "Content 11",
+  "description": "Content 11 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "content"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Content11",
+  "files": [
+    "content-11.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/avatar",
+    "shadcn/button",
+    "shadcn/carousel",
+    "shadcn/dialog",
+    "shadcn/tabs"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -15,7 +15,8 @@
   "runtime": "react",
   "exportName": "ProjectCard",
   "files": [
-    "project-card.tsx"
+    "project-card.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",

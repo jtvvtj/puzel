@@ -1,0 +1,66 @@
+{
+  "name": "comparison-04",
+  "title": "Comparison 04",
+  "description": "Two values per row on a shared scale, a hollow dot for before and a filled one for after, with the rows that got worse in grey.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Comparison4",
+  "files": [
+    "comparison-04.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/comparison",
+    "dashboardblocks/kpi",
+    "shadcn/card"
+  ],
+  "props": {
+    "afterLabel": {
+      "type": "text"
+    },
+    "beforeLabel": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "goodDirection": {
+      "type": "select",
+      "options": [
+        "up",
+        "down"
+      ]
+    },
+    "title": {
+      "type": "text"
+    },
+    "unitLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "usage-meter-04",
+  "title": "Usage Meter 04",
+  "description": "A credit balance with the days left, the date it runs out and recent daily use against the average.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "UsageMeter4",
+  "files": [
+    "usage-meter-04.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/animated-number",
+    "dashboardblocks/block-state",
+    "dashboardblocks/chart",
+    "dashboardblocks/kpi",
+    "dashboardblocks/usage-meter",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "balance": {
+      "type": "number"
+    },
+    "purchased": {
+      "type": "number"
+    },
+    "timeZone": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

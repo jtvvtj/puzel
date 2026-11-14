@@ -1,0 +1,65 @@
+{
+  "name": "slider",
+  "title": "Slider",
+  "description": "A jelly slider with spring physics and bouncy animations",
+  "library": "boldkit",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Slider",
+  "files": [
+    "slider.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "min": {
+      "type": "number"
+    },
+    "max": {
+      "type": "number"
+    },
+    "step": {
+      "type": "number"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "orientation": {
+      "type": "select",
+      "options": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "stiffness": {
+      "type": "number"
+    },
+    "damping": {
+      "type": "number"
+    },
+    "mass": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/slider",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

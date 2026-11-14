@@ -1,0 +1,41 @@
+{
+  "name": "otp-field",
+  "title": "Otp Field",
+  "description": "Componente Otp Field de Cnippet UI.",
+  "library": "cnippet",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "OTPField",
+  "files": [
+    "otp-field.tsx"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "cnippet/separator"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/otp-field",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

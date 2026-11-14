@@ -31,7 +31,8 @@
       "options": [
         "horizontal",
         "vertical"
-      ]
+      ],
+      "default": "horizontal"
     }
   },
   "defaultProps": {},

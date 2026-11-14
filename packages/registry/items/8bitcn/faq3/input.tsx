@@ -2,7 +2,7 @@ import { type VariantProps, cva } from "class-variance-authority";
 
 import { cn } from "@reg/lib/utils";
 
-import { Input as ShadcnInput } from "./input";
+import { Input as ShadcnInput } from "@reg/shadcn/input/input";
 
 import "./retro.css";
 

@@ -13,7 +13,8 @@
   "runtime": "react",
   "exportName": "GlassmorphismPortfolioBlock",
   "files": [
-    "glassmorphism-portfolio-block.tsx"
+    "glassmorphism-portfolio-block.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",
@@ -26,8 +27,8 @@
   "props": {},
   "defaultProps": {},
   "preview": {
-    "height": 340,
-    "layout": "centered",
+    "height": 520,
+    "layout": "fill",
     "theme": "both"
   },
   "source": {

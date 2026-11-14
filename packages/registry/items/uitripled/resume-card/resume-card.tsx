@@ -5,16 +5,8 @@ import { Badge } from "@reg/shadcn/badge/badge";
 import { Button } from "@reg/shadcn/button/button";
 import { Separator } from "@reg/shadcn/separator/separator";
 import { motion } from "motion/react";
-import {
-  Download,
-  Github,
-  Globe,
-  Linkedin,
-  Mail,
-  MapPin,
-  Phone,
-  Star,
-} from "lucide-react";
+import { Download, Globe, Mail, MapPin, Phone, Star } from "lucide-react";
+import { Github, Linkedin } from "./brand-icons";
 
 const RESUME_DATA = {
   personalInfo: {

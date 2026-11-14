@@ -17,7 +17,8 @@
   "exportName": "MinimalFooter",
   "files": [
     "footer-minimal.tsx",
-    "timeline-animation.tsx"
+    "timeline-animation.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",

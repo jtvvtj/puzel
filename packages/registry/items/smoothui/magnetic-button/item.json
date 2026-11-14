@@ -29,16 +29,20 @@
       "label": "Contenido"
     },
     "strength": {
-      "type": "number"
+      "type": "number",
+      "default": 0.3
     },
     "radius": {
-      "type": "number"
+      "type": "number",
+      "default": 150
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "asChild": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

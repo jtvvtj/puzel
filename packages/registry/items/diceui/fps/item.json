@@ -25,16 +25,20 @@
       "type": "text"
     },
     "updateInterval": {
-      "type": "number"
+      "type": "number",
+      "default": 500
     },
     "warningThreshold": {
-      "type": "number"
+      "type": "number",
+      "default": 30
     },
     "errorThreshold": {
-      "type": "number"
+      "type": "number",
+      "default": 20
     },
     "enabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},

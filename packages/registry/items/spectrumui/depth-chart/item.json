@@ -21,13 +21,16 @@
   "registryDependencies": [],
   "props": {
     "symbol": {
-      "type": "text"
+      "type": "text",
+      "default": "SOL"
     },
     "name": {
-      "type": "text"
+      "type": "text",
+      "default": "Solana · USDC"
     },
     "height": {
-      "type": "number"
+      "type": "number",
+      "default": 320
     }
   },
   "defaultProps": {},

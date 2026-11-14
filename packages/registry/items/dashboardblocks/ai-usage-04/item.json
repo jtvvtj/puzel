@@ -1,0 +1,56 @@
+{
+  "name": "ai-usage-04",
+  "title": "Ai Usage 04",
+  "description": "The share of input tokens served from the cache, what it saved and what the tokens would have cost without it.",
+  "library": "dashboardblocks",
+  "categories": [
+    "input",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AiUsage4",
+  "files": [
+    "ai-usage-04.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/ai-usage",
+    "dashboardblocks/block-state",
+    "dashboardblocks/kpi",
+    "shadcn/card"
+  ],
+  "props": {
+    "comparison": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "previousHitRate": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

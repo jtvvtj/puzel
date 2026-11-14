@@ -152,6 +152,8 @@ const shadcnTried = new Map<string, boolean>()
 export async function ensureShadcn(name: string): Promise<boolean> {
   if (existsSync(join(ITEMS_DIR, 'shadcn', name, 'item.json'))) return true
   if (shadcnTried.has(name)) return shadcnTried.get(name)!
+  // TGH_NO_SHADCN_WRITE=1: no importar bases nuevas en items/shadcn (agentes en paralelo que no son dueños de esa carpeta)
+  if (process.env.TGH_NO_SHADCN_WRITE) return false
   shadcnTried.set(name, false)
   try {
     const url = `https://ui.shadcn.com/r/styles/new-york-v4/${name}.json`

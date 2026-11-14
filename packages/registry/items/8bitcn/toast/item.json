@@ -18,10 +18,14 @@
   "dependencies": [
     "sonner"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "8bitcn/button"
+  ],
   "props": {
     "title": {
-      "type": "text"
+      "type": "text",
+      "label": "Título",
+      "default": "¡Partida guardada!"
     }
   },
   "defaultProps": {},
@@ -38,5 +42,6 @@
     "author": "TheOrcDev"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

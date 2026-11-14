@@ -26,22 +26,27 @@
       "label": "Contenido"
     },
     "min": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "max": {
       "type": "number"
     },
     "size": {
-      "type": "number"
+      "type": "number",
+      "default": 120
     },
     "thickness": {
-      "type": "number"
+      "type": "number",
+      "default": 8
     },
     "startAngle": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "endAngle": {
-      "type": "number"
+      "type": "number",
+      "default": 360
     }
   },
   "defaultProps": {},

@@ -1,0 +1,41 @@
+{
+  "name": "dialog-23",
+  "title": "Dialog 23",
+  "description": "Dialog 23. A dialog component for displaying important information or prompts.",
+  "library": "watermelon",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dialog23",
+  "files": [
+    "dialog-23.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/dialog",
+    "watermelon/input",
+    "watermelon/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

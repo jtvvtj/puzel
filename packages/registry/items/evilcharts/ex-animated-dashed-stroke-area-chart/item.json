@@ -1,0 +1,39 @@
+{
+  "name": "ex-animated-dashed-stroke-area-chart",
+  "title": "Ex Animated Dashed Stroke Area Chart",
+  "description": "Componente Ex Animated Dashed Stroke Area Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilExampleAreaChart",
+  "files": [
+    "ex-animated-dashed-stroke-area-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/recharts-area-chart",
+    "evilcharts/recharts-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

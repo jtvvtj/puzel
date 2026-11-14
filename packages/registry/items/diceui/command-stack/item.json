@@ -35,7 +35,8 @@
       "type": "text"
     },
     "defaultSearch": {
-      "type": "text"
+      "type": "text",
+      "default": ""
     }
   },
   "defaultProps": {},

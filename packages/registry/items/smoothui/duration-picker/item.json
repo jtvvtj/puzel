@@ -25,22 +25,28 @@
       "type": "number"
     },
     "defaultValue": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "min": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "max": {
-      "type": "number"
+      "type": "number",
+      "default": 359999
     },
     "step": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "scrub": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "label": {
       "type": "text"

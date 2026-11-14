@@ -1,0 +1,74 @@
+{
+  "name": "invoice-02",
+  "title": "Invoice 02",
+  "description": "A paid receipt with the payment method, a partial refund and the net amount paid.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Invoice2",
+  "files": [
+    "invoice-02.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/billing",
+    "dashboardblocks/block-state",
+    "dashboardblocks/details",
+    "dashboardblocks/invoice",
+    "dashboardblocks/status-label",
+    "shadcn/button"
+  ],
+  "props": {
+    "currency": {
+      "type": "text"
+    },
+    "email": {
+      "type": "text"
+    },
+    "number": {
+      "type": "text"
+    },
+    "orderNumber": {
+      "type": "text"
+    },
+    "paymentMethod": {
+      "type": "text"
+    },
+    "shipping": {
+      "type": "number"
+    },
+    "shippingMethod": {
+      "type": "text"
+    },
+    "supportEmail": {
+      "type": "text"
+    },
+    "taxRate": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

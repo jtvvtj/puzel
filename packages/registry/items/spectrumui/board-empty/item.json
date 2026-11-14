@@ -25,19 +25,24 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Sprint 14"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Nothing in progress"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Drag a card in from the backlog, or write one straight into the column."
     },
     "emptyColumnId": {
-      "type": "text"
+      "type": "text",
+      "default": "doing"
     },
     "addLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Add card"
     }
   },
   "defaultProps": {},

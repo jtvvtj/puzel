@@ -32,7 +32,8 @@
       "label": "Contenido"
     },
     "alt": {
-      "type": "text"
+      "type": "text",
+      "default": ""
     },
     "src": {
       "type": "text"

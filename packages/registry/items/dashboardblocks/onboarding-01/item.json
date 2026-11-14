@@ -1,0 +1,62 @@
+{
+  "name": "onboarding-01",
+  "title": "Onboarding 01",
+  "description": "A setup wizard that names the workspace, sets its URL, asks what it is for and invites the team, checking each step before moving on.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Onboarding1",
+  "files": [
+    "onboarding-01.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/checklist",
+    "dashboardblocks/choice-cards",
+    "dashboardblocks/forms",
+    "dashboardblocks/link",
+    "dashboardblocks/onboarding",
+    "shadcn/button",
+    "shadcn/field",
+    "shadcn/input",
+    "shadcn/input-group"
+  ],
+  "props": {
+    "defaultRole": {
+      "type": "text"
+    },
+    "domain": {
+      "type": "text"
+    },
+    "product": {
+      "type": "text"
+    },
+    "userEmail": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

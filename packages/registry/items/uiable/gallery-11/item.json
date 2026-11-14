@@ -1,0 +1,47 @@
+{
+  "name": "gallery-11",
+  "title": "Gallery 11",
+  "description": "Gallery 11 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "gallery"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Gallery11",
+  "files": [
+    "gallery-11.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

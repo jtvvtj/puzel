@@ -1,0 +1,9 @@
+{
+  "library": "boldkit",
+  "title": "BoldKit",
+  "url": "https://boldkit.dev",
+  "repo": "https://github.com/ANIBIT14/boldkit",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Librería neubrutalista (bordes gruesos, sombras duras)."
+}

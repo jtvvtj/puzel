@@ -29,10 +29,14 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/card"
+  ],
   "props": {
     "playerName": {
-      "type": "text"
+      "type": "text",
+      "default": "PixelKnight"
     },
     "avatarSrc": {
       "type": "text"
@@ -41,22 +45,27 @@
       "type": "text"
     },
     "level": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "playerClass": {
       "type": "text"
     },
     "showLevel": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "showHealth": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "showMana": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "showExperience": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "label": {
       "type": "text"

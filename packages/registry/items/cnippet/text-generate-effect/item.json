@@ -1,0 +1,58 @@
+{
+  "name": "text-generate-effect",
+  "title": "Text Generate Effect",
+  "description": "Words fade in sequentially as if being AI-generated",
+  "library": "cnippet",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "text animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextGenerateEffect",
+  "files": [
+    "text-generate-effect.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "wordClassName": {
+      "type": "text"
+    },
+    "trigger": {
+      "type": "boolean"
+    },
+    "staggerDuration": {
+      "type": "number"
+    },
+    "filter": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/text-generate-effect",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

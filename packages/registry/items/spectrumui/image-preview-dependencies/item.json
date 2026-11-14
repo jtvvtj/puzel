@@ -24,16 +24,20 @@
   "registryDependencies": [],
   "props": {
     "src": {
-      "type": "text"
+      "type": "text",
+      "default": "https://images.pexels.com/photos/1054218/pexels-photo-1054218.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
     },
     "alt": {
-      "type": "text"
+      "type": "text",
+      "default": "Preview image"
     },
     "width": {
-      "type": "number"
+      "type": "number",
+      "default": 400
     },
     "height": {
-      "type": "number"
+      "type": "number",
+      "default": 400
     }
   },
   "defaultProps": {},

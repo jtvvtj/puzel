@@ -23,14 +23,16 @@
   "registryDependencies": [],
   "props": {
     "addable": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "size": {
       "type": "select",
       "options": [
         "sm",
         "md"
-      ]
+      ],
+      "default": "md"
     }
   },
   "defaultProps": {},

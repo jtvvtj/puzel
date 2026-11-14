@@ -24,10 +24,12 @@
   "registryDependencies": [],
   "props": {
     "subtitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Join thousands of developers shipping retro UIs"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Trusted by Builders"
     }
   },
   "defaultProps": {},

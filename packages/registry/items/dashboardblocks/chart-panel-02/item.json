@@ -1,0 +1,61 @@
+{
+  "name": "chart-panel-02",
+  "title": "Chart Panel 02",
+  "description": "Tabs for related metrics, each showing its total and change, over a chart of the chosen one with its average.",
+  "library": "dashboardblocks",
+  "categories": [
+    "tabs",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartPanel2",
+  "files": [
+    "chart-panel-02.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/chart",
+    "dashboardblocks/chart-panel",
+    "dashboardblocks/stat-group",
+    "shadcn/card",
+    "shadcn/tabs"
+  ],
+  "props": {
+    "comparison": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "placeholders": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

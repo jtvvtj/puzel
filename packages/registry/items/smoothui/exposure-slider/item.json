@@ -26,19 +26,24 @@
       "type": "color"
     },
     "defaultValue": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "max": {
-      "type": "number"
+      "type": "number",
+      "default": 20
     },
     "min": {
-      "type": "number"
+      "type": "number",
+      "default": -20
     },
     "showIndicator": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "step": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     }
   },
   "defaultProps": {},

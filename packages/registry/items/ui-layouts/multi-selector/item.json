@@ -34,25 +34,31 @@
       "type": "boolean"
     },
     "placeholder": {
-      "type": "text"
+      "type": "text",
+      "default": "Select options"
     },
     "animation": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "maxCount": {
-      "type": "number"
+      "type": "number",
+      "default": 3
     },
     "modalPopover": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "asChild": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "popoverClass": {
       "type": "text"
     },
     "showall": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

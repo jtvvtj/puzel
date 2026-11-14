@@ -1,0 +1,50 @@
+{
+  "name": "collapsible-5",
+  "title": "Collapsible 5",
+  "description": "Collapsible 5. A collapsible is a component that allows users to show or hide content.",
+  "library": "watermelon",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Collapsible5",
+  "files": [
+    "collapsible-5.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/checkbox",
+    "watermelon/collapsible",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/separator"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

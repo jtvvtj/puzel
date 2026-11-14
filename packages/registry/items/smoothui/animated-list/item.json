@@ -27,19 +27,24 @@
   ],
   "props": {
     "feed": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "feedInterval": {
-      "type": "number"
+      "type": "number",
+      "default": 2000
     },
     "maxVisible": {
-      "type": "number"
+      "type": "number",
+      "default": 5
     },
     "pauseOnHover": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "stagger": {
-      "type": "number"
+      "type": "number",
+      "default": 0.05
     }
   },
   "defaultProps": {},

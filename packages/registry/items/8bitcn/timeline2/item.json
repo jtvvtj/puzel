@@ -22,10 +22,12 @@
   "registryDependencies": [],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Your path from idea to launch"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "The Quest Line"
     }
   },
   "defaultProps": {},

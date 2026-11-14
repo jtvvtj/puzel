@@ -27,22 +27,27 @@
       "label": "Contenido"
     },
     "itemCount": {
-      "type": "number"
+      "type": "number",
+      "default": 3
     },
     "expandedItemCount": {
       "type": "number"
     },
     "gap": {
-      "type": "number"
+      "type": "number",
+      "default": 8
     },
     "scale": {
-      "type": "number"
+      "type": "number",
+      "default": 0.05
     },
     "offset": {
-      "type": "number"
+      "type": "number",
+      "default": 10
     },
     "expandOnHover": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "asChild": {
       "type": "boolean"

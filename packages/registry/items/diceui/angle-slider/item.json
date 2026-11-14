@@ -29,28 +29,36 @@
       "label": "Contenido"
     },
     "min": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "max": {
-      "type": "number"
+      "type": "number",
+      "default": 100
     },
     "step": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "minStepsBetweenThumbs": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "size": {
-      "type": "number"
+      "type": "number",
+      "default": 60
     },
     "thickness": {
-      "type": "number"
+      "type": "number",
+      "default": 8
     },
     "startAngle": {
-      "type": "number"
+      "type": "number",
+      "default": -90
     },
     "endAngle": {
-      "type": "number"
+      "type": "number",
+      "default": 270
     },
     "form": {
       "type": "text"
@@ -59,10 +67,12 @@
       "type": "text"
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "inverted": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

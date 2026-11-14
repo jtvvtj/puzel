@@ -30,10 +30,12 @@
       "type": "text"
     },
     "merchant": {
-      "type": "text"
+      "type": "text",
+      "default": "PORTSIDE FREIGHT CO."
     },
     "merchantLine": {
-      "type": "text"
+      "type": "text",
+      "default": "TERMINAL 4 · DOCK 12 · ROTTERDAM"
     }
   },
   "defaultProps": {},
@@ -50,5 +52,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

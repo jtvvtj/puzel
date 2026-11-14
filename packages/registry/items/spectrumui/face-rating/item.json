@@ -24,10 +24,12 @@
       "type": "number"
     },
     "defaultValue": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "showLabel": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "size": {
       "type": "select",
@@ -35,10 +37,12 @@
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "How was your experience?"
     }
   },
   "defaultProps": {},

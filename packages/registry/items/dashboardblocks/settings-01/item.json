@@ -1,0 +1,62 @@
+{
+  "name": "settings-01",
+  "title": "Settings 01",
+  "description": "Invite people by email with a role, change roles, remove members and resend or revoke pending invites, counted against the plan's seats.",
+  "library": "dashboardblocks",
+  "categories": [
+    "pricing",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Settings1",
+  "files": [
+    "settings-01.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/details",
+    "dashboardblocks/settings",
+    "dashboardblocks/status-label",
+    "dashboardblocks/team",
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "currentMemberId": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "seats": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

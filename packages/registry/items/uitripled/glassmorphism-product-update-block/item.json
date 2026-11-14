@@ -15,7 +15,8 @@
   "runtime": "react",
   "exportName": "GlassmorphismProductUpdateBlock",
   "files": [
-    "glassmorphism-product-update-block.tsx"
+    "glassmorphism-product-update-block.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",

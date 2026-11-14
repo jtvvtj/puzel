@@ -1,0 +1,41 @@
+{
+  "name": "avatar-11",
+  "title": "Avatar 11",
+  "description": "Avatar 11. Displays images, icons, or text in a circular or rounded shape.",
+  "library": "watermelon",
+  "categories": [
+    "text-animation",
+    "avatar",
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Avatar11",
+  "files": [
+    "avatar-11.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/avatar",
+    "watermelon/badge"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

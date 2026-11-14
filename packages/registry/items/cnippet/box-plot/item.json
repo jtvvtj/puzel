@@ -1,0 +1,53 @@
+{
+  "name": "box-plot",
+  "title": "Box Plot",
+  "description": "Quartiles and range per group, from raw values or precomputed stats",
+  "library": "cnippet",
+  "categories": [
+    "input",
+    "dashboard"
+  ],
+  "tags": [
+    "box plot"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BoxPlot",
+  "files": [
+    "box-plot.tsx",
+    "chart-utils.ts",
+    "use-media-query.ts"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "cnippet/chart",
+    "cnippet/chart-empty",
+    "cnippet/chart-skeleton",
+    "cnippet/chart-tooltip-presets"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/box-plot",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

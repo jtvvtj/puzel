@@ -1,6 +1,10 @@
-import { Button, ButtonProps } from "@reg/shadcn/button/button";
+import type * as React from "react";
+import { Button } from "@reg/shadcn/button/button";
+
+type ButtonProps = React.ComponentProps<typeof Button>;
 import { cn } from "@reg/lib/utils";
-import { Chrome, Github, Linkedin, Triangle, Twitter } from "lucide-react";
+import { Triangle } from "lucide-react";
+import { Chrome, Github, Linkedin, Twitter } from "./brand-icons";
 import { ReactNode } from "react";
 
 export type SocialProvider = "github" | "google" | "x" | "vercel" | "linkedin";

@@ -1,0 +1,40 @@
+{
+  "name": "select-20",
+  "title": "Select 20",
+  "description": "Select 20. A versatile selection component that provides a sleek, accessible way to choose options from a list.",
+  "library": "watermelon",
+  "categories": [
+    "input",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Select20",
+  "files": [
+    "select-20.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/label",
+    "watermelon/select"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

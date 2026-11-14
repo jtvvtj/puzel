@@ -1,0 +1,42 @@
+{
+  "name": "floating-elements",
+  "title": "Floating Elements",
+  "description": "Collection of floating elements that animate infinitely and react to mouse movement.",
+  "library": "systaliko-ui",
+  "categories": [
+    "cursor"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FloatingElements",
+  "files": [
+    "floating-elements.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "systaliko-ui/label",
+    "systaliko-ui/slider"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -12,7 +12,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "MONTHLY_TRAFFIC",
+  "exportName": "ChartFrame",
   "files": [
     "chart-kit.tsx"
   ],
@@ -41,5 +41,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

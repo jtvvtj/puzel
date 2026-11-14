@@ -1,0 +1,41 @@
+{
+  "name": "sports-sm-05",
+  "title": "Sports Sm 05",
+  "description": "Componente Sports Sm 05 de Wigggle UI.",
+  "library": "wigggle-ui",
+  "categories": [
+    "dashboard",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WidgetDemo",
+  "files": [
+    "sports-sm-05.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/label",
+    "wigggle-ui/widget"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://wigggle-ui.vercel.app",
+    "repo": "https://github.com/wigggle-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "wigggle-ui"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

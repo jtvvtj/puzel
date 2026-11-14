@@ -2,7 +2,8 @@
 
 import { Button } from "@reg/shadcn/button/button";
 import { motion } from "motion/react";
-import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDown, Mail } from "lucide-react";
+import { Github, Linkedin } from "./brand-icons";
 
 export function HeroBlock() {
   return (

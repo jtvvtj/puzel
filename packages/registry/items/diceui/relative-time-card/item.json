@@ -31,7 +31,8 @@
       "label": "Contenido"
     },
     "updateInterval": {
-      "type": "number"
+      "type": "number",
+      "default": 1000
     }
   },
   "defaultProps": {},

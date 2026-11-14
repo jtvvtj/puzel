@@ -1,0 +1,90 @@
+{
+  "name": "number-field",
+  "title": "Number Field",
+  "description": "A number with its unit or currency, formatted when the field loses focus, kept between its minimum and maximum, with arrow keys and optional minus and plus buttons.",
+  "library": "dashboardblocks",
+  "categories": [
+    "button",
+    "text-animation",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NumberField",
+  "files": [
+    "number-field.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/input-group"
+  ],
+  "props": {
+    "currency": {
+      "type": "text"
+    },
+    "decrementLabel": {
+      "type": "text"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "form": {
+      "type": "text"
+    },
+    "id": {
+      "type": "text"
+    },
+    "incrementLabel": {
+      "type": "text"
+    },
+    "max": {
+      "type": "number"
+    },
+    "min": {
+      "type": "number"
+    },
+    "name": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "precision": {
+      "type": "select",
+      "options": [
+        "exact",
+        "whole"
+      ]
+    },
+    "readOnly": {
+      "type": "boolean"
+    },
+    "step": {
+      "type": "number"
+    },
+    "stepper": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

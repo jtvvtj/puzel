@@ -1,0 +1,55 @@
+{
+  "name": "newsletter-1",
+  "title": "Newsletter 1",
+  "description": "Componente Newsletter 1 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "cta"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Newsletter1",
+  "files": [
+    "newsletter-1.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/input"
+  ],
+  "props": {
+    "heading": {
+      "type": "text"
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "buttonText": {
+      "type": "text"
+    },
+    "disclaimer": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

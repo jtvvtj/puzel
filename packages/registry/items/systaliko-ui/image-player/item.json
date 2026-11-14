@@ -1,0 +1,45 @@
+{
+  "name": "image-player",
+  "title": "Image Player",
+  "description": "Create your own image player GIF/video, with image player component.",
+  "library": "systaliko-ui",
+  "categories": [
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ImagePlayer",
+  "files": [
+    "image-player.tsx",
+    "next-image.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "interval": {
+      "type": "number"
+    },
+    "loop": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

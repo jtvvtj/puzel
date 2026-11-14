@@ -28,16 +28,19 @@
   ],
   "props": {
     "closeDelay": {
-      "type": "number"
+      "type": "number",
+      "default": 150
     },
     "following": {
       "type": "boolean"
     },
     "loading": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "openDelay": {
-      "type": "number"
+      "type": "number",
+      "default": 350
     }
   },
   "defaultProps": {},

@@ -13,7 +13,7 @@ export default function HoverVideoPlayerDemo() {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-12 py-12">
       <div className="text-center">
-        <GradientHeading>Hover video player</GradientHeading>
+        <GradientHeading>Pasa el cursor para reproducir</GradientHeading>
       </div>
       <motion.div
         animate={shouldReduceMotion ? "expanded" : "collapsed"}
@@ -38,8 +38,7 @@ export default function HoverVideoPlayerDemo() {
           )}
         >
           <HoverVideoPlayer
-            videoSrc="https://player.vimeo.com/video/1037289858"
-            thumbnailSrc="/placeholders/newcopy-thumbnail.png"
+            videoSrc="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
             enableControls
             style={{
               width: "100%",
@@ -50,9 +49,6 @@ export default function HoverVideoPlayerDemo() {
         </motion.div>
       </motion.div>
 
-      <a href="https://www.newcult.co" target="_blank" rel="noreferrer">
-        newcopy.ai
-      </a>
     </div>
   )
 }

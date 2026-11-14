@@ -1,0 +1,39 @@
+{
+  "name": "checkbox-8",
+  "title": "Checkbox 8",
+  "description": "Checkbox 8. A checkbox component for selecting options.",
+  "library": "watermelon",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Checkbox8",
+  "files": [
+    "checkbox-8.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/checkbox",
+    "watermelon/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

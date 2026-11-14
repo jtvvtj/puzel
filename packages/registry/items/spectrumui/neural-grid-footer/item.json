@@ -25,13 +25,15 @@
       "type": "text"
     },
     "headline": {
-      "type": "text"
+      "type": "text",
+      "default": "Every request routed, every token accounted for."
     },
     "copyright": {
       "type": "text"
     },
     "radius": {
-      "type": "number"
+      "type": "number",
+      "default": 190
     }
   },
   "defaultProps": {},
@@ -48,5 +50,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

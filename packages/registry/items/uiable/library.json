@@ -1,0 +1,9 @@
+{
+  "library": "uiable",
+  "title": "Uiable",
+  "url": "https://uiable.com",
+  "repo": "https://github.com/codedthemes/uiable",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Solo los bloques (secciones de página); las ~800 variantes de UI se omiten para no duplicar shadcn."
+}

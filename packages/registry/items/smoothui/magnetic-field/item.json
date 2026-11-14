@@ -28,22 +28,28 @@
       "label": "Contenido"
     },
     "damping": {
-      "type": "number"
+      "type": "number",
+      "default": 18
     },
     "paused": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "radius": {
-      "type": "number"
+      "type": "number",
+      "default": 160
     },
     "rotate": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "stiffness": {
-      "type": "number"
+      "type": "number",
+      "default": 180
     },
     "strength": {
-      "type": "number"
+      "type": "number",
+      "default": 0.35
     }
   },
   "defaultProps": {},

@@ -1,0 +1,64 @@
+{
+  "name": "animated-number",
+  "title": "Animated Number",
+  "description": "An animated number component.",
+  "library": "dashboardblocks",
+  "categories": [
+    "text-animation",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedNumber",
+  "files": [
+    "animated-number.tsx",
+    "format.ts",
+    "use-animated-number.tsx",
+    "use-in-view.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "value": {
+      "type": "number"
+    },
+    "duration": {
+      "type": "number"
+    },
+    "easing": {
+      "type": "select",
+      "options": [
+        "linear",
+        "easeOut",
+        "easeIn",
+        "easeInOut",
+        "spring"
+      ]
+    },
+    "from": {
+      "type": "number"
+    },
+    "delay": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

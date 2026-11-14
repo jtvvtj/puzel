@@ -1,0 +1,51 @@
+{
+  "name": "radial-carousel",
+  "title": "Radial Carousel",
+  "description": "A stunning radial carousel component with spring animations, drag-to-rotate interaction, and adaptive layout.",
+  "library": "watermelon",
+  "categories": [
+    "carousel",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadialCarousel",
+  "files": [
+    "radial-carousel.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "radius": {
+      "type": "number"
+    },
+    "thumbnailSize": {
+      "type": "number"
+    },
+    "centerSize": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

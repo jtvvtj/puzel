@@ -25,16 +25,20 @@
   "registryDependencies": [],
   "props": {
     "query": {
-      "type": "text"
+      "type": "text",
+      "default": "anim"
     },
     "autoType": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "placeholder": {
-      "type": "text"
+      "type": "text",
+      "default": "Search…"
     },
     "height": {
-      "type": "number"
+      "type": "number",
+      "default": 408
     }
   },
   "defaultProps": {},

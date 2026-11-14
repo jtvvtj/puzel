@@ -26,7 +26,8 @@
   ],
   "props": {
     "autoPlayOnOpen": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "open": {
       "type": "boolean"
@@ -35,13 +36,15 @@
       "type": "text"
     },
     "showCustomControls": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "src": {
       "type": "text"
     },
     "thumbnailAspect": {
-      "type": "text"
+      "type": "text",
+      "default": "16/9"
     },
     "title": {
       "type": "text"

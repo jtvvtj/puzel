@@ -1,0 +1,74 @@
+{
+  "name": "stat-card",
+  "title": "Stat Card",
+  "description": "Statistics card with trend indicators, icons, and optional progress bars",
+  "library": "boldkit",
+  "categories": [
+    "dashboard",
+    "feedback",
+    "icon"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StatCard",
+  "files": [
+    "stat-card.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "boldkit/card",
+    "boldkit/progress"
+  ],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "change": {
+      "type": "text"
+    },
+    "trend": {
+      "type": "select",
+      "options": [
+        "up",
+        "down",
+        "neutral"
+      ]
+    },
+    "comparison": {
+      "type": "text"
+    },
+    "color": {
+      "type": "select",
+      "options": [
+        "primary",
+        "secondary",
+        "accent",
+        "success",
+        "warning",
+        "info",
+        "destructive"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/stat-card",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

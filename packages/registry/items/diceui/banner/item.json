@@ -35,7 +35,8 @@
       "type": "boolean"
     },
     "defaultOpen": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "priority": {
       "type": "number"
@@ -44,7 +45,8 @@
       "type": "number"
     },
     "dismissible": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},

@@ -1,0 +1,68 @@
+{
+  "name": "scroll-image-reveal",
+  "title": "Scroll Image Reveal",
+  "description": "An image is revealed with a clip-path wipe or circle as it scrolls into view",
+  "library": "cnippet",
+  "categories": [
+    "media",
+    "scroll",
+    "effect"
+  ],
+  "tags": [
+    "scroll animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollImageReveal",
+  "files": [
+    "scroll-image-reveal.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "src": {
+      "type": "text"
+    },
+    "alt": {
+      "type": "text"
+    },
+    "direction": {
+      "type": "select",
+      "options": [
+        "up",
+        "down",
+        "left",
+        "right"
+      ]
+    },
+    "shape": {
+      "type": "select",
+      "options": [
+        "inset",
+        "circle"
+      ]
+    },
+    "imageClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/scroll-image-reveal",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

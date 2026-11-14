@@ -27,13 +27,19 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card"
+  ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Monthly or yearly — your call, adventurer"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Level Up Your Plan"
     }
   },
   "defaultProps": {},

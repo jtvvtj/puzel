@@ -29,34 +29,43 @@
       "label": "Contenido"
     },
     "cellSize": {
-      "type": "number"
+      "type": "number",
+      "default": 8
     },
     "gap": {
-      "type": "number"
+      "type": "number",
+      "default": 3
     },
     "paused": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "pointerRadius": {
-      "type": "number"
+      "type": "number",
+      "default": 130
     },
     "pointerStrength": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "scatter": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "speed": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "src": {
       "type": "text"
     },
     "text": {
-      "type": "text"
+      "type": "text",
+      "default": "smooth"
     },
     "weight": {
-      "type": "number"
+      "type": "number",
+      "default": 800
     }
   },
   "defaultProps": {},

@@ -1,0 +1,39 @@
+{
+  "name": "ex-solid-stroke-line-chart",
+  "title": "Ex Solid Stroke Line Chart",
+  "description": "Componente Ex Solid Stroke Line Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilExampleLineChart",
+  "files": [
+    "ex-solid-stroke-line-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/recharts-chart",
+    "evilcharts/recharts-line-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

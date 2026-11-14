@@ -24,13 +24,15 @@
       "type": "boolean"
     },
     "defaultLiked": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "count": {
       "type": "number"
     },
     "showCount": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "size": {
       "type": "select",
@@ -38,13 +40,16 @@
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Like"
     }
   },
   "defaultProps": {},

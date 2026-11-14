@@ -29,10 +29,14 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/card"
+  ],
   "props": {
     "characterName": {
-      "type": "text"
+      "type": "text",
+      "default": "Arwen la Valiente"
     },
     "characterClass": {
       "type": "text"
@@ -41,7 +45,8 @@
       "type": "text"
     },
     "characterLevel": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "avatarSrc": {
       "type": "text"
@@ -50,28 +55,36 @@
       "type": "text"
     },
     "showAvatar": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "showLevel": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "showHealth": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "showMana": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "showExperience": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "showAttributes": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "showSecondaryStats": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "showEquipment": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},

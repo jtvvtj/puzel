@@ -36,7 +36,8 @@
         "pulse",
         "sequence",
         "stagger"
-      ]
+      ],
+      "default": "pulse"
     },
     "rounded": {
       "type": "boolean"
@@ -47,7 +48,8 @@
         "slow",
         "normal",
         "fast"
-      ]
+      ],
+      "default": "normal"
     },
     "static": {
       "type": "boolean"

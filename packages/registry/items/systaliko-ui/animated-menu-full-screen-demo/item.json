@@ -1,0 +1,42 @@
+{
+  "name": "animated-menu-full-screen-demo",
+  "title": "Animated Menu Demo",
+  "description": "another demo showing animated menu component in full screen mode.",
+  "library": "systaliko-ui",
+  "categories": [
+    "menu"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedMenuFullScreenDemo",
+  "files": [
+    "animated-menu-full-screen-demo.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "systaliko-ui/animated-menu",
+    "systaliko-ui/badge"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

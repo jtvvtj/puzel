@@ -1,0 +1,42 @@
+{
+  "name": "input-group",
+  "title": "Input Group",
+  "description": "Componente Input Group de RetroUI.",
+  "library": "retroui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputGroup",
+  "files": [
+    "input-group.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "retroui/button",
+    "retroui/input",
+    "retroui/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://retroui.dev/docs/components/input-group",
+    "repo": "https://github.com/Logging-Studio/RetroUI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Arif Hossain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

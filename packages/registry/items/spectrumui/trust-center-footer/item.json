@@ -26,13 +26,16 @@
       "type": "text"
     },
     "headline": {
-      "type": "text"
+      "type": "text",
+      "default": "Audited, documented, and available for review."
     },
     "customersLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Deployed inside"
     },
     "requestLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Request full report"
     },
     "copyright": {
       "type": "text"
@@ -52,5 +55,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

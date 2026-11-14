@@ -24,25 +24,32 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Usage"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "This did not load"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "The request came back with a 503 from the metrics service. It is not something you did, and retrying is usually enough."
     },
     "errorId": {
-      "type": "text"
+      "type": "text",
+      "default": "req_8c21fa04e7"
     },
     "detail": {
-      "type": "text"
+      "type": "text",
+      "default": "UpstreamTimeout: metrics.read exceeded 10s budget (attempt 3 of 3)"
     },
     "retryLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Try again"
     },
     "reportLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Report this"
     }
   },
   "defaultProps": {},

@@ -1,0 +1,54 @@
+{
+  "name": "checklist-03",
+  "title": "Checklist 03",
+  "description": "A small block with how many setup steps are done and the next one, to bring people back to finish.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Checklist3",
+  "files": [
+    "checklist-03.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/checklist",
+    "dashboardblocks/kpi",
+    "dashboardblocks/progress-bar",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "continueLabel": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "auth-02",
+  "title": "Auth 02",
+  "description": "A list of the workspaces you belong to with your role in each, pending invites to join and a search once there are many.",
+  "library": "dashboardblocks",
+  "categories": [
+    "auth",
+    "input",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Auth2",
+  "files": [
+    "auth-02.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/auth",
+    "dashboardblocks/block-state",
+    "dashboardblocks/details",
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "createHref": {
+      "type": "text"
+    },
+    "email": {
+      "type": "text"
+    },
+    "signOutHref": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

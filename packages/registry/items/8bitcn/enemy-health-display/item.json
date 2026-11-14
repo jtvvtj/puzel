@@ -24,35 +24,43 @@
   "registryDependencies": [],
   "props": {
     "enemyName": {
-      "type": "text"
+      "type": "text",
+      "default": "Dragón de Obsidiana"
     },
     "level": {
       "type": "number"
     },
     "currentHealth": {
-      "type": "number"
+      "type": "number",
+      "default": 650
     },
     "maxHealth": {
-      "type": "number"
+      "type": "number",
+      "default": 1000
     },
     "showLevel": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "showHealthText": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "healthBarVariant": {
       "type": "select",
       "options": [
         "retro",
         "default"
-      ]
+      ],
+      "default": "retro"
     },
     "healthBarColor": {
-      "type": "color"
+      "type": "text",
+      "default": "bg-red-500"
     },
     "enemyNameColor": {
-      "type": "color"
+      "type": "text",
+      "default": "text-foreground"
     }
   },
   "defaultProps": {},

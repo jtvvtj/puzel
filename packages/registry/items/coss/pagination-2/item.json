@@ -24,7 +24,22 @@
     "coss/button",
     "coss/pagination"
   ],
-  "props": {},
+  "props": {
+    "currentPage": {
+      "type": "number",
+      "label": "Página actual",
+      "default": 1,
+      "min": 1,
+      "step": 1
+    },
+    "totalPages": {
+      "type": "number",
+      "label": "Total de páginas",
+      "default": 10,
+      "min": 1,
+      "step": 1
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,

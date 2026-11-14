@@ -1,0 +1,38 @@
+{
+  "name": "faq-5",
+  "title": "Faq 5",
+  "description": "Componente Faq 5 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "faq"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Faq5",
+  "files": [
+    "faq-5.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/accordion"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

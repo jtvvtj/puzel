@@ -27,7 +27,8 @@
       "label": "Contenido"
     },
     "duration": {
-      "type": "number"
+      "type": "number",
+      "default": 1240
     }
   },
   "defaultProps": {},

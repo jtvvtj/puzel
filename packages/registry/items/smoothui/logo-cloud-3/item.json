@@ -32,20 +32,23 @@
   ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Join thousands of companies already using our platform"
     },
     "direction": {
       "type": "select",
       "options": [
         "left",
         "right"
-      ]
+      ],
+      "default": "left"
     },
     "name": {
       "type": "text"
     },
     "pauseOnHover": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "speed": {
       "type": "select",
@@ -53,10 +56,12 @@
         "slow",
         "normal",
         "fast"
-      ]
+      ],
+      "default": "normal"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Trusted by industry leaders"
     }
   },
   "defaultProps": {},

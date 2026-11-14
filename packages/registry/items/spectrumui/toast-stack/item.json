@@ -32,13 +32,15 @@
       ]
     },
     "fixed": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "portal": {
       "type": "boolean"
     },
     "maxVisible": {
-      "type": "number"
+      "type": "number",
+      "default": 4
     }
   },
   "defaultProps": {},
@@ -55,5 +57,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

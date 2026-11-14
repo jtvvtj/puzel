@@ -15,7 +15,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "PulsatingButtonDemo2",
+  "exportName": "default",
   "files": [
     "pulsating-button-2.tsx"
   ],
@@ -37,7 +37,6 @@
     "repo": "https://github.com/magicuidesign/magicui",
     "author": "Magic UI"
   },
-  "status": "broken",
-  "addedAt": "2026-11-13",
-  "smokeError": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  "status": "untested",
+  "addedAt": "2026-11-13"
 }

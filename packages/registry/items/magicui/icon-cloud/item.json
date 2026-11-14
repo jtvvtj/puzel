@@ -43,7 +43,6 @@
     "licenseKind": "permissive",
     "author": "Magic UI"
   },
-  "status": "broken",
-  "addedAt": "2026-11-13",
-  "smokeError": "Failed to load resource: the server responded with a status of 404 ()"
+  "status": "untested",
+  "addedAt": "2026-11-13"
 }

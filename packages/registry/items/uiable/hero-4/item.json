@@ -1,0 +1,42 @@
+{
+  "name": "hero-4",
+  "title": "Hero 4",
+  "description": "Hero 4 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "hero"
+  ],
+  "tags": [
+    "hero"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero4",
+  "files": [
+    "hero-4.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

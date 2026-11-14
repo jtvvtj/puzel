@@ -1,0 +1,46 @@
+{
+  "name": "contact",
+  "title": "Contact",
+  "description": "Contact variant for block.",
+  "library": "uiable",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "landing"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Contact",
+  "files": [
+    "contact.tsx",
+    "contact-left-grid.tsx",
+    "contact-right-grid.tsx",
+    "light-fav.tsx"
+  ],
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

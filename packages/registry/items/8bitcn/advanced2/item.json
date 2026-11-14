@@ -25,13 +25,18 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/card"
+  ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Real-time metrics from the battlefield"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Stats Dashboard"
     }
   },
   "defaultProps": {},

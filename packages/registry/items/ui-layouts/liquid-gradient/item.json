@@ -13,7 +13,8 @@
   "runtime": "react",
   "exportName": "Liquid",
   "files": [
-    "liquid-gradient.tsx"
+    "liquid-gradient.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "motion"

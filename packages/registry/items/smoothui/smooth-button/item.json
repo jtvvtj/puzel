@@ -28,13 +28,16 @@
       "label": "Contenido"
     },
     "asChild": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "loading": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "forcePress": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

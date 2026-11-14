@@ -22,22 +22,28 @@
   "registryDependencies": [],
   "props": {
     "speed": {
-      "type": "number"
+      "type": "number",
+      "default": 10
     },
     "gap": {
-      "type": "number"
+      "type": "number",
+      "default": 2
     },
     "isVertical": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "reverse": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "pauseOnHover": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "pauseOnTouch": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},
@@ -54,5 +60,6 @@
     "author": "Moumen Soliman"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

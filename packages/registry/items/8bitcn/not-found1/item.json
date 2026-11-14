@@ -24,13 +24,17 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
   "props": {
     "cta": {
-      "type": "text"
+      "type": "text",
+      "default": "Return to Home Page"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "This room doesn't exist. Turn back before it's too late."
     },
     "headingAs": {
       "type": "select",
@@ -38,16 +42,20 @@
         "h1",
         "h2",
         "h3"
-      ]
+      ],
+      "default": "h1"
     },
     "href": {
-      "type": "text"
+      "type": "text",
+      "default": "/"
     },
     "imageSrc": {
-      "type": "text"
+      "type": "text",
+      "default": "/images/8bit-ogre.png"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "You made the Ogre angry!"
     }
   },
   "defaultProps": {},

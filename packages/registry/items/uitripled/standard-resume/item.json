@@ -14,7 +14,8 @@
   "runtime": "react",
   "exportName": "StandardResume",
   "files": [
-    "standard-resume.tsx"
+    "standard-resume.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",

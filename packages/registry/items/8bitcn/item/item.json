@@ -20,6 +20,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
+    "8bitcn/button",
     "8bitcn/button-group"
   ],
   "props": {},
@@ -37,5 +38,6 @@
     "author": "TheOrcDev"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

@@ -1,0 +1,44 @@
+{
+  "name": "accordion-15",
+  "title": "Accordion 15",
+  "description": "Accordion 15. A vertically stacked set of interactive headings that each reveal a section of content.",
+  "library": "watermelon",
+  "categories": [
+    "faq",
+    "effect",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Accordion15",
+  "files": [
+    "accordion-15.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "watermelon/accordion",
+    "watermelon/collapsible"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

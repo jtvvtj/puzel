@@ -1,0 +1,52 @@
+{
+  "name": "comments-02",
+  "title": "Comments 02",
+  "description": "A composer that previews how mentions will look and who will be notified, above the latest updates.",
+  "library": "dashboardblocks",
+  "categories": [
+    "testimonial",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Comments2",
+  "files": [
+    "comments-02.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/comments",
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/tabs"
+  ],
+  "props": {
+    "project": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

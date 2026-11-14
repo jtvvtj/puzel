@@ -1,0 +1,40 @@
+{
+  "name": "avatar-7",
+  "title": "Avatar 7",
+  "description": "Avatar 7. Displays images, icons, or text in a circular or rounded shape.",
+  "library": "watermelon",
+  "categories": [
+    "text-animation",
+    "avatar",
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Avatar7",
+  "files": [
+    "avatar-7.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/avatar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

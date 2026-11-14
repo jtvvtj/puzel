@@ -194,7 +194,7 @@ export function commonRewrite(code: string): string {
   return code
 }
 
-class LibImporter {
+export class LibImporter {
   byName = new Map<string, RItem>()
   full = new Map<string, RItem | null>()
   hookLib = new Set<string>()

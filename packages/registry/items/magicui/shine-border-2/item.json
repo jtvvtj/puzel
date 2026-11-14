@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "ShineBorderDemo2",
+  "exportName": "default",
   "files": [
     "shine-border-2.tsx"
   ],
@@ -42,7 +42,6 @@
     "repo": "https://github.com/magicuidesign/magicui",
     "author": "Magic UI"
   },
-  "status": "broken",
-  "addedAt": "2026-11-13",
-  "smokeError": "page.goto: Timeout 45000ms exceeded."
+  "status": "untested",
+  "addedAt": "2026-11-13"
 }

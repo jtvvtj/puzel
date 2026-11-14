@@ -1,0 +1,59 @@
+{
+  "name": "settings-06",
+  "title": "Settings 06",
+  "description": "Transferring, archiving and deleting a workspace, with the new owner picked from the admins and deletion confirmed by typing the workspace name.",
+  "library": "dashboardblocks",
+  "categories": [
+    "text-animation",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Settings6",
+  "files": [
+    "settings-06.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/locked-note",
+    "dashboardblocks/option-select",
+    "dashboardblocks/settings",
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "lockedMessage": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "workspace": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

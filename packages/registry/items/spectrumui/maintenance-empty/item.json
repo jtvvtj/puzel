@@ -25,19 +25,24 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Reports"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Down for scheduled maintenance"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "We are moving the primary database. Reads are paused, writes are queued, and nothing you submitted has been dropped."
     },
     "etaMinutes": {
-      "type": "number"
+      "type": "number",
+      "default": 24
     },
     "statusLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Live status page"
     }
   },
   "defaultProps": {},

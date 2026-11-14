@@ -1,0 +1,64 @@
+{
+  "name": "footer-2",
+  "title": "Footer 2",
+  "description": "Componente Footer 2 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "footer"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer2",
+  "files": [
+    "footer-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/input"
+  ],
+  "props": {
+    "brandName": {
+      "type": "text"
+    },
+    "tagline": {
+      "type": "text"
+    },
+    "socialText": {
+      "type": "text"
+    },
+    "newsletterTitle": {
+      "type": "text"
+    },
+    "newsletterSubtitle": {
+      "type": "text"
+    },
+    "newsletterPlaceholder": {
+      "type": "text"
+    },
+    "newsletterButtonText": {
+      "type": "text"
+    },
+    "copyright": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

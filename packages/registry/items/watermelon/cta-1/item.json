@@ -1,0 +1,38 @@
+{
+  "name": "cta-1",
+  "title": "Cta 1",
+  "description": "Componente Cta 1 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "cta"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Cta1",
+  "files": [
+    "cta-1.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

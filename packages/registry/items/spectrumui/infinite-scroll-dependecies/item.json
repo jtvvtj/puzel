@@ -29,10 +29,12 @@
       "type": "boolean"
     },
     "threshold": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "rootMargin": {
-      "type": "text"
+      "type": "text",
+      "default": "0px"
     },
     "reverse": {
       "type": "boolean"

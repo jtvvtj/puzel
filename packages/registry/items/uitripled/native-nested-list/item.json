@@ -34,16 +34,20 @@
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     },
     "showExpandIcon": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "defaultExpanded": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "indentSize": {
-      "type": "number"
+      "type": "number",
+      "default": 16
     }
   },
   "defaultProps": {},
@@ -60,5 +64,6 @@
     "author": "Moumen Soliman"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

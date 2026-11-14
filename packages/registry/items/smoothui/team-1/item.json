@@ -30,10 +30,12 @@
   "registryDependencies": [],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "We're a dynamic group of individuals who are passionate about what we do and dedicated to delivering the best results for our clients."
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Our team"
     }
   },
   "defaultProps": {},

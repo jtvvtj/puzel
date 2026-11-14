@@ -1,0 +1,64 @@
+{
+  "name": "vertical-cut-reveal",
+  "title": "Vertical Cut Reveal",
+  "description": "Text reveals with a vertical clip-path wipe per character, word, or line",
+  "library": "cnippet",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "text animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VerticalCutReveal",
+  "files": [
+    "vertical-cut-reveal.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "reverse": {
+      "type": "boolean"
+    },
+    "staggerDuration": {
+      "type": "number"
+    },
+    "containerClassName": {
+      "type": "text"
+    },
+    "wordLevelClassName": {
+      "type": "text"
+    },
+    "elementLevelClassName": {
+      "type": "text"
+    },
+    "autoStart": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/vertical-cut-reveal",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -26,29 +26,36 @@
   "registryDependencies": [],
   "props": {
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "LOADING"
     },
     "progress": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "showPercentage": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "tipInterval": {
-      "type": "number"
+      "type": "number",
+      "default": 3000
     },
     "variant": {
       "type": "select",
       "options": [
         "default",
         "fullscreen"
-      ]
+      ],
+      "default": "default"
     },
     "autoProgress": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "autoProgressDuration": {
-      "type": "number"
+      "type": "number",
+      "default": 5000
     }
   },
   "defaultProps": {},

@@ -24,19 +24,24 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Weekly active users"
     },
     "meta": {
-      "type": "text"
+      "type": "text",
+      "default": "Last 7 days · no events"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "No data for this range"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Wired up and waiting. Drop in a sample week to see the shape it takes."
     },
     "loadLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Load sample data"
     }
   },
   "defaultProps": {},

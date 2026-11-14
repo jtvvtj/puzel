@@ -2,7 +2,7 @@ import { type VariantProps, cva } from "class-variance-authority";
 
 import { cn } from "@reg/lib/utils";
 
-import { Badge as ShadcnBadge } from "./badge";
+import { Badge as ShadcnBadge } from "@reg/shadcn/badge/badge";
 
 export const badgeVariants = cva("", {
   variants: {

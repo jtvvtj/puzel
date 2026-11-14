@@ -1,0 +1,71 @@
+{
+  "name": "flow",
+  "title": "Flow",
+  "description": "Primitives for flows: a recharts Sankey chart that keeps each flow's colour downstream, draws drop-offs muted and highlights what a hovered node or band connects, with a tooltip, plus path steps joined by arrows.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FlowChart",
+  "files": [
+    "flow.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/chart"
+  ],
+  "props": {
+    "colorBy": {
+      "type": "select",
+      "options": [
+        "source",
+        "target"
+      ]
+    },
+    "emphasis": {
+      "type": "text"
+    },
+    "height": {
+      "type": "number"
+    },
+    "label": {
+      "type": "text"
+    },
+    "lastLabels": {
+      "type": "select",
+      "options": [
+        "inside",
+        "outside"
+      ]
+    },
+    "minWidth": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

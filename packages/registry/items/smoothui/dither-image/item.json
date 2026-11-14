@@ -28,22 +28,27 @@
       "type": "text"
     },
     "height": {
-      "type": "number"
+      "type": "number",
+      "default": 320
     },
     "levels": {
-      "type": "number"
+      "type": "number",
+      "default": 2
     },
     "pixelSize": {
-      "type": "number"
+      "type": "number",
+      "default": 4
     },
     "progressive": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "src": {
       "type": "text"
     },
     "width": {
-      "type": "number"
+      "type": "number",
+      "default": 480
     }
   },
   "defaultProps": {},

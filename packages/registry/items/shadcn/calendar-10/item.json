@@ -40,7 +40,6 @@
     "licenseKind": "permissive",
     "author": "shadcn"
   },
-  "status": "broken",
-  "addedAt": "2026-11-13",
-  "smokeError": "page.goto: Timeout 45000ms exceeded."
+  "status": "untested",
+  "addedAt": "2026-11-13"
 }

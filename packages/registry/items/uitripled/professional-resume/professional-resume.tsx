@@ -3,7 +3,8 @@
 import { Button } from "@reg/shadcn/button/button";
 import { Separator } from "@reg/shadcn/separator/separator";
 import { motion, Variants } from "motion/react";
-import { Download, Globe, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Download, Globe, Mail, MapPin, Phone } from "lucide-react";
+import { Linkedin } from "./brand-icons";
 
 const RESUME_DATA = {
   personalInfo: {

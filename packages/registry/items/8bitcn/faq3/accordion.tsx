@@ -11,7 +11,7 @@ import {
   AccordionContent as ShadcnAccordionContent,
   AccordionItem as ShadcnAccordionItem,
   AccordionTrigger as ShadcnAccordionTrigger,
-} from "./accordion";
+} from "@reg/shadcn/accordion/accordion";
 
 import "./retro.css";
 

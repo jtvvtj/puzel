@@ -27,22 +27,28 @@
       "label": "Contenido"
     },
     "distance": {
-      "type": "number"
+      "type": "number",
+      "default": 90
     },
     "imageSize": {
-      "type": "number"
+      "type": "number",
+      "default": 96
     },
     "lifetime": {
-      "type": "number"
+      "type": "number",
+      "default": 700
     },
     "poolSize": {
-      "type": "number"
+      "type": "number",
+      "default": 12
     },
     "rotate": {
-      "type": "number"
+      "type": "number",
+      "default": 12
     },
     "velocityScale": {
-      "type": "number"
+      "type": "number",
+      "default": 0.5
     }
   },
   "defaultProps": {},

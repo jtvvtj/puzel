@@ -22,19 +22,23 @@
   "registryDependencies": [],
   "props": {
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Folder"
     },
     "open": {
       "type": "boolean"
     },
     "rotation": {
-      "type": "number"
+      "type": "number",
+      "default": 7
     },
     "size": {
-      "type": "number"
+      "type": "number",
+      "default": 260
     },
     "spread": {
-      "type": "number"
+      "type": "number",
+      "default": 62
     }
   },
   "defaultProps": {},

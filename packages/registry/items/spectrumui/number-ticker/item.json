@@ -29,13 +29,16 @@
       "type": "number"
     },
     "duration": {
-      "type": "number"
+      "type": "number",
+      "default": 0.9
     },
     "stagger": {
-      "type": "number"
+      "type": "number",
+      "default": 0.04
     },
     "startOnView": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "prefix": {
       "type": "text"
@@ -44,7 +47,8 @@
       "type": "text"
     },
     "blur": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "digitClassName": {
       "type": "text"
@@ -67,5 +71,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

@@ -1,0 +1,40 @@
+{
+  "name": "ex-gradient-colors-radial-chart",
+  "title": "Ex Gradient Colors Radial Chart",
+  "description": "Componente Ex Gradient Colors Radial Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "background",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilExampleRadialChart",
+  "files": [
+    "ex-gradient-colors-radial-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/recharts-chart",
+    "evilcharts/recharts-radial-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

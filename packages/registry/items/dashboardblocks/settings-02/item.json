@@ -1,0 +1,58 @@
+{
+  "name": "settings-02",
+  "title": "Settings 02",
+  "description": "API keys with their access, last use and creator, with unused keys flagged and a new key shown once with a copy button.",
+  "library": "dashboardblocks",
+  "categories": [
+    "button",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Settings2",
+  "files": [
+    "settings-02.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/details",
+    "dashboardblocks/settings",
+    "dashboardblocks/status-label",
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "staleAfterDays": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

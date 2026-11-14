@@ -5,7 +5,7 @@ import {
   AccordionItem,
   AccordionStreamingContent,
   AccordionTrigger,
-} from "@reg/shadcn/accordion/accordion";
+} from "@reg/spectrumui/accordion-dependencies/accordion-dependencies";
 
 const answers = [
   {

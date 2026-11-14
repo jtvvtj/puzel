@@ -1,7 +1,19 @@
 'use client';
 
 import { useEffect, useId, useState } from 'react';
-import Particles, { initParticlesEngine } from '@tsparticles/react';
+import ParticlesBase, { ParticlesProvider, type IParticlesProps } from '@tsparticles/react';
+import type { Engine } from '@tsparticles/engine';
+
+// @tsparticles/react v4 quitó initParticlesEngine: el motor se inicializa con <ParticlesProvider>.
+const initEngine = async (engine: Engine) => {
+  await loadSlim(engine);
+};
+const Particles = (props: IParticlesProps) => (
+  <ParticlesProvider init={initEngine}>
+    <ParticlesBase {...props} />
+  </ParticlesProvider>
+);
+const initParticlesEngine = async (_init: (engine: Engine) => Promise<void>) => {};
 import { loadSlim } from '@tsparticles/slim';
 
 interface SparklesProps {

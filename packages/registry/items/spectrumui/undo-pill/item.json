@@ -25,16 +25,20 @@
       "type": "boolean"
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Deleted"
     },
     "duration": {
-      "type": "number"
+      "type": "number",
+      "default": 5
     },
     "pauseOnHover": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "undoLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Undo"
     }
   },
   "defaultProps": {},
@@ -51,5 +55,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

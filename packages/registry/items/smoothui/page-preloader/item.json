@@ -25,19 +25,24 @@
       "type": "boolean"
     },
     "background": {
-      "type": "color"
+      "type": "text",
+      "default": "bg-background"
     },
     "columns": {
-      "type": "number"
+      "type": "number",
+      "default": 6
     },
     "container": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "defaultActive": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "duration": {
-      "type": "number"
+      "type": "number",
+      "default": 1400
     }
   },
   "defaultProps": {},

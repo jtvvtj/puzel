@@ -1,0 +1,58 @@
+{
+  "name": "dropzone",
+  "title": "Dropzone",
+  "description": "Drag-and-drop file upload with validation, progress tracking, and file list",
+  "library": "boldkit",
+  "categories": [
+    "input",
+    "feedback",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dropzone",
+  "files": [
+    "dropzone.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "boldkit/progress",
+    "boldkit/spinner"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "maxSize": {
+      "type": "number"
+    },
+    "maxFiles": {
+      "type": "number"
+    },
+    "disabled": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/dropzone",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

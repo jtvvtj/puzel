@@ -23,13 +23,17 @@
   "dependencies": [
     "class-variance-authority"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "No scrolling through walls of text"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Quick Answers"
     }
   },
   "defaultProps": {},

@@ -3,16 +3,8 @@
 import type { PinnedListItem } from "./pinned-list";
 import PinnedList from "./pinned-list";
 import SmoothButton from "@reg/smoothui/smooth-button/smooth-button";
-import {
-  Figma,
-  FileText,
-  GitPullRequest,
-  Megaphone,
-  MessageCircle,
-  Rocket,
-  Star,
-  Users,
-} from "lucide-react";
+import { FileText, GitPullRequest, Megaphone, MessageCircle, Rocket, Star, Users } from "lucide-react";
+import { Figma } from "./brand-icons";
 import { useState } from "react";
 
 const MAX_PINNED = 4;

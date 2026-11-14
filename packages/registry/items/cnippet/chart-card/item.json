@@ -1,0 +1,56 @@
+{
+  "name": "chart-card",
+  "title": "Chart Card",
+  "description": "Card frame for a chart with title, headline value, delta badge, actions and footer",
+  "library": "cnippet",
+  "categories": [
+    "footer",
+    "text-animation",
+    "chart"
+  ],
+  "tags": [
+    "chart card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartCard",
+  "files": [
+    "chart-card.tsx",
+    "chart-utils.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "cnippet/badge",
+    "cnippet/card",
+    "cnippet/chart"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "delta": {
+      "type": "number"
+    },
+    "invertDelta": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/chart-card",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "dashboard-05",
+  "title": "DevOps dashboard",
+  "description": "A DevOps dashboard: live throughput, delivery performance, response time percentiles, open alerts, uptime, build health and recent deployments, filtered by service.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dashboard5",
+  "files": [
+    "dashboard-05.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/alerts-01",
+    "dashboardblocks/block-state",
+    "dashboardblocks/chart-panel-06",
+    "dashboardblocks/dashboard-header",
+    "dashboardblocks/deployments",
+    "dashboardblocks/deployments-01",
+    "dashboardblocks/deployments-03",
+    "dashboardblocks/deployments-04",
+    "dashboardblocks/realtime-02",
+    "dashboardblocks/status",
+    "dashboardblocks/status-02"
+  ],
+  "props": {
+    "empty": {
+      "type": "boolean"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

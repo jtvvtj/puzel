@@ -30,7 +30,8 @@
       "label": "Contenido"
     },
     "avatarSize": {
-      "type": "number"
+      "type": "number",
+      "default": 22
     },
     "text": {
       "type": "text"

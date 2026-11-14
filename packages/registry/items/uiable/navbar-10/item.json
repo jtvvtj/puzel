@@ -1,0 +1,44 @@
+{
+  "name": "navbar-10",
+  "title": "Navbar 10",
+  "description": "Navbar 10 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "navbar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Navbar10",
+  "files": [
+    "navbar-10.tsx",
+    "LightLogo.tsx",
+    "next-link.tsx",
+    "next-navigation.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

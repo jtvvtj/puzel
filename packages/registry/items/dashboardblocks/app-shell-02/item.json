@@ -1,0 +1,56 @@
+{
+  "name": "app-shell-02",
+  "title": "App Shell 02",
+  "description": "An app shell whose sidebar collapses to icons with tooltips, with nested links and help and settings pinned to the bottom.",
+  "library": "dashboardblocks",
+  "categories": [
+    "navigation",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AppShell2",
+  "files": [
+    "app-shell-02.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/app-shell",
+    "shadcn/button",
+    "shadcn/separator",
+    "shadcn/sidebar"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "defaultCollapsed": {
+      "type": "boolean"
+    },
+    "pathname": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

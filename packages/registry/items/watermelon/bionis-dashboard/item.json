@@ -1,0 +1,59 @@
+{
+  "name": "bionis-dashboard",
+  "title": "Bionis Dashboard",
+  "description": "Componente Bionis Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DashboardContent",
+  "files": [
+    "bionis-dashboard.tsx",
+    "dashboard-layout.tsx",
+    "data.ts",
+    "demo.tsx",
+    "icons.tsx",
+    "logo.tsx",
+    "navigation.tsx",
+    "shared.tsx",
+    "sidebar.tsx",
+    "theme-provider.tsx",
+    "topbar.tsx",
+    "trends-content.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "shadcn/input-group",
+    "watermelon/button",
+    "watermelon/dropdown-menu"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

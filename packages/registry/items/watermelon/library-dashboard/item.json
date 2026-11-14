@@ -1,0 +1,57 @@
+{
+  "name": "library-dashboard",
+  "title": "Library Dashboard",
+  "description": "Componente Library Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CirculationChart",
+  "files": [
+    "library-dashboard.tsx",
+    "collection-donut-chart.tsx",
+    "dashboard-content.tsx",
+    "dashboard-layout.tsx",
+    "data.ts",
+    "demo.tsx",
+    "icons.tsx",
+    "logo.tsx",
+    "sidebar.tsx",
+    "theme-provider.tsx",
+    "topbar.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "shadcn/input-group",
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/chart",
+    "watermelon/dropdown-menu",
+    "watermelon/sheet",
+    "watermelon/tooltip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

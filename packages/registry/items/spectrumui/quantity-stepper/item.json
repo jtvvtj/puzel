@@ -26,16 +26,20 @@
       "type": "number"
     },
     "defaultValue": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "min": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "max": {
-      "type": "number"
+      "type": "number",
+      "default": 99
     },
     "step": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "size": {
       "type": "select",
@@ -43,10 +47,12 @@
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

@@ -23,34 +23,44 @@
   "registryDependencies": [],
   "props": {
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Transfer Funds"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Move money between your connected accounts."
     },
     "amountLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Amount to Transfer"
     },
     "currencySymbol": {
-      "type": "text"
+      "type": "text",
+      "default": "$"
     },
     "amount": {
-      "type": "text"
+      "type": "text",
+      "default": "1,200.00"
     },
     "fromLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "From Account"
     },
     "fromAccount": {
-      "type": "text"
+      "type": "text",
+      "default": "Main Checking (··8402) — $12,450.00"
     },
     "toLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "To Account"
     },
     "toAccount": {
-      "type": "text"
+      "type": "text",
+      "default": "High Yield Savings (··1192) — $42,100.00"
     },
     "buttonLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Confirm Transfer"
     }
   },
   "defaultProps": {},

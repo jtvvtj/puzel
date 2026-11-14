@@ -1,0 +1,52 @@
+{
+  "name": "onboarding-03",
+  "title": "Onboarding 03",
+  "description": "A searchable, filterable list of data sources to pick from, then follow through connecting to connected, with an error state.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Onboarding3",
+  "files": [
+    "onboarding-03.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/choice-cards",
+    "dashboardblocks/link",
+    "dashboardblocks/option-select",
+    "shadcn/button",
+    "shadcn/field",
+    "shadcn/input-group"
+  ],
+  "props": {
+    "requestHref": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

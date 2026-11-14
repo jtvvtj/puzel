@@ -1,0 +1,42 @@
+{
+  "name": "card-hover-reveal-full-demo",
+  "title": "Card Hover Reveal Full Demo",
+  "description": "Demo showing another usecase of Card Hover Reveal Component.",
+  "library": "systaliko-ui",
+  "categories": [
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardHoverRevealFullDemo",
+  "files": [
+    "card-hover-reveal-full-demo.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "systaliko-ui/badge",
+    "systaliko-ui/card-hover-reveal"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

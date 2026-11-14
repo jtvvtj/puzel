@@ -1,0 +1,40 @@
+{
+  "name": "small-hero-5",
+  "title": "Small Hero 5",
+  "description": "Small Hero 5 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "hero"
+  ],
+  "tags": [
+    "small-hero"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SmallHero5",
+  "files": [
+    "small-hero-5.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -23,16 +23,20 @@
   "registryDependencies": [],
   "props": {
     "count": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "max": {
-      "type": "number"
+      "type": "number",
+      "default": 99
     },
     "dot": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "ringOnMount": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "size": {
       "type": "select",
@@ -40,7 +44,8 @@
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     }
   },
   "defaultProps": {},

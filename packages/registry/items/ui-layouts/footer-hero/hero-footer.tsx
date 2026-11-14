@@ -1,14 +1,7 @@
 import React from 'react'
 import { cn } from '@reg/lib/utils'
-import {
-  Github,
-  Twitter,
-  Linkedin,
-  Dribbble,
-  Mail,
-  ArrowRight,
-  ArrowUp,
-} from 'lucide-react'
+import { Mail, ArrowRight, ArrowUp } from 'lucide-react'
+import { Github, Twitter, Linkedin, Dribbble } from './brand-icons'
 import { Button } from '@reg/shadcn/button/button'
 
 export const HeroFooter = () => {

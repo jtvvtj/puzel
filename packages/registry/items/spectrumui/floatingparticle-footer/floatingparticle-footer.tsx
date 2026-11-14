@@ -4,7 +4,7 @@ import React from "react";
 import { Button } from "@reg/shadcn/button/button";
 import { Input } from "@reg/shadcn/input/input";
 import { Label } from "@reg/shadcn/label/label";
-import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Twitter } from "./brand-icons";
 
 export default function GradientFooter() {
   return (

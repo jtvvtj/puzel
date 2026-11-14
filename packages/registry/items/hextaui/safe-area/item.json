@@ -31,7 +31,7 @@
     "licenseKind": "permissive",
     "author": "Preet Suthar"
   },
-  "status": "broken",
+  "status": "untested",
   "addedAt": "2026-11-13",
-  "smokeError": "getElementsRef.current is not a function"
+  "demo": "demo.tsx"
 }

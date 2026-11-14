@@ -1,0 +1,57 @@
+{
+  "name": "treemap-chart",
+  "title": "Treemap Chart",
+  "description": "Treemap for hierarchical data visualization with proportional rectangles",
+  "library": "boldkit",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TreemapChart",
+  "files": [
+    "treemap-chart.tsx"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "boldkit/chart"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "showTooltip": {
+      "type": "boolean"
+    },
+    "animated": {
+      "type": "boolean"
+    },
+    "height": {
+      "type": "number"
+    },
+    "ariaLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/treemap-chart",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

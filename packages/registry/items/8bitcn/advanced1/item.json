@@ -21,10 +21,13 @@
   "dependencies": [
     "class-variance-authority"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
   "props": {
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Terminal"
     }
   },
   "defaultProps": {},

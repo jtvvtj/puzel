@@ -26,16 +26,20 @@
       "label": "Contenido"
     },
     "blur": {
-      "type": "number"
+      "type": "number",
+      "default": 24
     },
     "fadeIn": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "intensity": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "layers": {
-      "type": "number"
+      "type": "number",
+      "default": 6
     }
   },
   "defaultProps": {},

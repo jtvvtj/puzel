@@ -23,22 +23,26 @@
   "registryDependencies": [],
   "props": {
     "animate": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "caption": {
       "type": "text"
     },
     "height": {
-      "type": "number"
+      "type": "number",
+      "default": 180
     },
     "label": {
       "type": "text"
     },
     "pixelSize": {
-      "type": "number"
+      "type": "number",
+      "default": 3
     },
     "width": {
-      "type": "number"
+      "type": "number",
+      "default": 320
     }
   },
   "defaultProps": {},

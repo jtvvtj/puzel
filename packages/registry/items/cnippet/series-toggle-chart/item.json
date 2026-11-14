@@ -1,0 +1,46 @@
+{
+  "name": "series-toggle-chart",
+  "title": "Series Toggle Chart",
+  "description": "Metric tabs with totals above a chart; each tab switches the series shown",
+  "library": "cnippet",
+  "categories": [
+    "toggle",
+    "tabs",
+    "chart"
+  ],
+  "tags": [
+    "series toggle chart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SeriesToggleChart",
+  "files": [
+    "series-toggle-chart.tsx",
+    "chart-utils.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "cnippet/area-chart",
+    "cnippet/bar-chart",
+    "cnippet/chart",
+    "cnippet/line-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/series-toggle-chart",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

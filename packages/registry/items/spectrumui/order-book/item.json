@@ -11,7 +11,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "SOL_LADDER",
+  "exportName": "DefaultOrderBook",
   "files": [
     "order-book.tsx",
     "chart-engine.tsx"

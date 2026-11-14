@@ -1,0 +1,58 @@
+{
+  "name": "family-receive-button",
+  "title": "Family Receive Button",
+  "description": "Features a toggle button that transforms into a full confirmation modal with backdrop blur and elegant motion design.",
+  "library": "watermelon",
+  "categories": [
+    "feature",
+    "button",
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FamilyReceiveComponent",
+  "files": [
+    "family-receive-button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "triggerLabel": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "confirmLabel": {
+      "type": "text"
+    },
+    "cancelLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

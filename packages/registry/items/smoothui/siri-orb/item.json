@@ -24,7 +24,8 @@
   ],
   "props": {
     "animationDuration": {
-      "type": "number"
+      "type": "number",
+      "default": 20
     },
     "bg": {
       "type": "color"
@@ -42,7 +43,8 @@
       "type": "text"
     },
     "size": {
-      "type": "text"
+      "type": "text",
+      "default": "192px"
     }
   },
   "defaultProps": {},

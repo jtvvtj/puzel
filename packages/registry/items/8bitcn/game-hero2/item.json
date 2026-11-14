@@ -26,7 +26,10 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button"
+  ],
   "props": {
     "href": {
       "type": "text"
@@ -45,7 +48,8 @@
       ]
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Every line of code levels you up. Keep shipping to unlock the next milestone."
     },
     "headingAs": {
       "type": "select",
@@ -53,16 +57,20 @@
         "h1",
         "h2",
         "h3"
-      ]
+      ],
+      "default": "h1"
     },
     "level": {
-      "type": "number"
+      "type": "number",
+      "default": 25
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "YOUR JOURNEY SO FAR"
     },
     "xpValue": {
-      "type": "number"
+      "type": "number",
+      "default": 62
     }
   },
   "defaultProps": {},

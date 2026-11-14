@@ -12,7 +12,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "DEFAULT_RULES",
+  "exportName": "PasswordStrengthInput",
   "files": [
     "password-strength.tsx"
   ],

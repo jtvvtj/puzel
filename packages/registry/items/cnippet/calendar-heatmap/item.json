@@ -1,0 +1,62 @@
+{
+  "name": "calendar-heatmap",
+  "title": "Calendar Heatmap",
+  "description": "Days laid out in week columns and shaded by value, like a contribution graph",
+  "library": "cnippet",
+  "categories": [
+    "input",
+    "chart"
+  ],
+  "tags": [
+    "calendar heatmap"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CalendarHeatmap",
+  "files": [
+    "calendar-heatmap.tsx",
+    "chart-utils.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "cnippet/chart",
+    "cnippet/heatmap"
+  ],
+  "props": {
+    "startDate": {
+      "type": "text"
+    },
+    "endDate": {
+      "type": "text"
+    },
+    "color": {
+      "type": "color"
+    },
+    "showLegend": {
+      "type": "boolean"
+    },
+    "minCellSize": {
+      "type": "number"
+    },
+    "loading": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/calendar-heatmap",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

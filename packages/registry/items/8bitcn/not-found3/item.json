@@ -26,16 +26,20 @@
   ],
   "props": {
     "badge": {
-      "type": "text"
+      "type": "text",
+      "default": "CURSED ROUTE"
     },
     "cta": {
-      "type": "text"
+      "type": "text",
+      "default": "Return Home"
     },
     "ctaSecondary": {
-      "type": "text"
+      "type": "text",
+      "default": "Browse Blocks"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Looks like this route crawled out of the crypt and disappeared again."
     },
     "headingAs": {
       "type": "select",
@@ -43,19 +47,24 @@
         "h1",
         "h2",
         "h3"
-      ]
+      ],
+      "default": "h1"
     },
     "href": {
-      "type": "text"
+      "type": "text",
+      "default": "/"
     },
     "hrefSecondary": {
-      "type": "text"
+      "type": "text",
+      "default": "/docs/blocks"
     },
     "imageSrc": {
-      "type": "text"
+      "type": "text",
+      "default": "/images/8bit-undead.png"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "This page should have stayed buried"
     }
   },
   "defaultProps": {},

@@ -28,19 +28,24 @@
       "label": "Contenido"
     },
     "bands": {
-      "type": "number"
+      "type": "number",
+      "default": 4
     },
     "blur": {
-      "type": "number"
+      "type": "number",
+      "default": 0.5
     },
     "intensity": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "paused": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "speed": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     }
   },
   "defaultProps": {},

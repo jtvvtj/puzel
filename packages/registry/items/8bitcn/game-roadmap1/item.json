@@ -22,13 +22,18 @@
   "dependencies": [
     "class-variance-authority"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/card"
+  ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Your journey through the 8bitcn universe"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Quest Log"
     }
   },
   "defaultProps": {},

@@ -1,0 +1,48 @@
+{
+  "name": "combobox",
+  "title": "Combobox",
+  "description": "Searchable dropdown built by composing Popover and Command with neubrutalism styling",
+  "library": "boldkit",
+  "categories": [
+    "input",
+    "dialog",
+    "menu"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Combobox",
+  "files": [
+    "combobox.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "boldkit/command",
+    "boldkit/popover"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/combobox",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

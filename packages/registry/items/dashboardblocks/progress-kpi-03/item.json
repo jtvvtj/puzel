@@ -1,0 +1,61 @@
+{
+  "name": "progress-kpi-03",
+  "title": "Progress Kpi 03",
+  "description": "A count against a goal as a ring, with how many are left and how many a day that takes.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ProgressKPI3",
+  "files": [
+    "progress-kpi-03.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/animated-number",
+    "dashboardblocks/block-state",
+    "dashboardblocks/kpi",
+    "dashboardblocks/ring",
+    "shadcn/card"
+  ],
+  "props": {
+    "current": {
+      "type": "number"
+    },
+    "daysLeft": {
+      "type": "number"
+    },
+    "goal": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    },
+    "unit": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

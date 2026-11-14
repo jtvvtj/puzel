@@ -24,13 +24,17 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
   "props": {
     "cta": {
-      "type": "text"
+      "type": "text",
+      "default": "Retreat to Safety"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "This tunnel has collapsed. The path you seek no longer exists."
     },
     "headingAs": {
       "type": "select",
@@ -38,16 +42,20 @@
         "h1",
         "h2",
         "h3"
-      ]
+      ],
+      "default": "h1"
     },
     "href": {
-      "type": "text"
+      "type": "text",
+      "default": "/"
     },
     "imageSrc": {
-      "type": "text"
+      "type": "text",
+      "default": "/images/8bit-dwarf.png"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "The Dwarf says NO!"
     }
   },
   "defaultProps": {},

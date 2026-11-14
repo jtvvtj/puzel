@@ -34,7 +34,8 @@
       "type": "text"
     },
     "maxLength": {
-      "type": "number"
+      "type": "number",
+      "default": 6
     },
     "value": {
       "type": "text"

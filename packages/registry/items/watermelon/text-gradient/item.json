@@ -1,0 +1,54 @@
+{
+  "name": "text-gradient",
+  "title": "Text Gradient",
+  "description": "Componente Text Gradient de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "text-animation",
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextGradient",
+  "files": [
+    "text-gradient.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "spread": {
+      "type": "number"
+    },
+    "highlightColor": {
+      "type": "color"
+    },
+    "baseColor": {
+      "type": "color"
+    },
+    "duration": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

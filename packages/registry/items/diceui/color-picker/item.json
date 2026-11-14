@@ -39,7 +39,8 @@
       "type": "text"
     },
     "defaultValue": {
-      "type": "text"
+      "type": "text",
+      "default": "#000000"
     },
     "name": {
       "type": "text"

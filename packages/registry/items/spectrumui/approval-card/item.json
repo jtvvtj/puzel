@@ -21,19 +21,24 @@
   "registryDependencies": [],
   "props": {
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Send carrier notice?"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "A formal SLA-breach notice to Meridian Lines for the Rotterdam–Felixstowe lane, citing 2.3 days over contracted transit."
     },
     "meta": {
-      "type": "text"
+      "type": "text",
+      "default": "drafted by agent · draft_carrier_notice"
     },
     "approveLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Approve & send"
     },
     "rejectLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Dismiss"
     }
   },
   "defaultProps": {},

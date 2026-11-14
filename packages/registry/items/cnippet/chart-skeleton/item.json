@@ -1,0 +1,51 @@
+{
+  "name": "chart-skeleton",
+  "title": "Chart Skeleton",
+  "description": "Loading placeholder shaped like a bar, line, area or donut chart",
+  "library": "cnippet",
+  "categories": [
+    "loader",
+    "chart"
+  ],
+  "tags": [
+    "chart skeleton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartSkeleton",
+  "files": [
+    "chart-skeleton.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "cnippet/skeleton"
+  ],
+  "props": {
+    "variant": {
+      "type": "select",
+      "options": [
+        "bar",
+        "line",
+        "area",
+        "donut"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/chart-skeleton",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -24,19 +24,24 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Search"
     },
     "query": {
-      "type": "text"
+      "type": "text",
+      "default": "invocies"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "No results"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Try one of the terms below, or widen the search to every project you belong to."
     },
     "scopeLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Search all projects"
     }
   },
   "defaultProps": {},

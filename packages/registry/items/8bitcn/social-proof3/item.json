@@ -26,14 +26,18 @@
     "embla-carousel-react"
   ],
   "registryDependencies": [
-    "8bitcn/button"
+    "8bitcn/button",
+    "shadcn/badge",
+    "shadcn/card"
   ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Real feedback from the community"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Player Reviews"
     }
   },
   "defaultProps": {},

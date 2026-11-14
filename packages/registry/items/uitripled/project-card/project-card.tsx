@@ -4,7 +4,8 @@ import { Badge } from "@reg/shadcn/badge/badge";
 import { Card } from "@reg/shadcn/card/card";
 import { cn } from "@reg/lib/utils";
 import { motion } from "motion/react";
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { Github } from "./brand-icons";
 
 interface ProjectCardProps {
   title?: string;

@@ -1,0 +1,46 @@
+{
+  "name": "category-bar",
+  "title": "Category Bar",
+  "description": "One bar split into coloured ranges, with boundary labels and an optional marker",
+  "library": "cnippet",
+  "categories": [
+    "chart",
+    "layout"
+  ],
+  "tags": [
+    "category bar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CategoryBar",
+  "files": [
+    "category-bar.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "marker": {
+      "type": "number"
+    },
+    "showLabels": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/category-bar",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

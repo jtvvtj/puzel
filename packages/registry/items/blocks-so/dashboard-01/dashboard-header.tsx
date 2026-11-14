@@ -107,8 +107,8 @@ export function DashboardHeader({
           <ToggleGroup
             aria-label="Chart period"
             className="rounded-[9px] border bg-muted/50 p-0.75"
-            onValueChange={(values) => {
-              const next = periods.find((item) => item.value === values[0]);
+            onValueChange={(value) => {
+              const next = periods.find((item) => item.value === value);
               if (!next) {
                 return;
               }
@@ -117,7 +117,8 @@ export function DashboardHeader({
             }}
             size="sm"
             spacing={0.5}
-            value={[period]}
+            type="single"
+            value={period}
           >
             {periods.map((item) => (
               <ToggleGroupItem
@@ -130,19 +131,10 @@ export function DashboardHeader({
             ))}
           </ToggleGroup>
           <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <Button
-                  aria-label={`Date range: ${rangeLabel}`}
-                  className={press}
-                  size="lg"
-                  variant="outline"
-                />
-              }
-            >
+            <DropdownMenuTrigger asChild><Button aria-label={`Date range: ${rangeLabel}`} className={press} size="lg" variant="outline">
               <CalendarDays data-icon="inline-start" />
               {rangeLabel}
-            </DropdownMenuTrigger>
+            </Button></DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
               className="w-50 rounded-[10px] p-1.5"
@@ -196,23 +188,14 @@ export function DashboardHeader({
             <Moon className="absolute scale-50 opacity-0 transition-[opacity,scale] duration-150 ease-out dark:scale-100 dark:opacity-100" />
           </Button>
           <Popover onOpenChange={setNotificationsOpen} open={notificationsOpen}>
-            <PopoverTrigger
-              render={
-                <Button
-                  aria-label={
+            <PopoverTrigger asChild><Button aria-label={
                     unread ? 'Notifications, unread updates' : 'Notifications'
-                  }
-                  className={cn(press, 'relative')}
-                  size="icon-lg"
-                  variant="ghost"
-                />
-              }
-            >
+                  } className={cn(press, 'relative')} size="icon-lg" variant="ghost">
               <Bell />
               {unread && (
                 <span className="absolute top-2 right-2 size-1.5 rounded-full bg-blue-500 ring-2 ring-background" />
               )}
-            </PopoverTrigger>
+            </Button></PopoverTrigger>
             <PopoverContent
               align="end"
               className="w-90 max-w-[calc(100vw-2rem)] gap-0 overflow-hidden rounded-xl p-0"
@@ -227,11 +210,7 @@ export function DashboardHeader({
                   Recent workspace activity.
                 </PopoverDescription>
               </div>
-              <Button
-                className="h-auto w-full items-start justify-start gap-3 whitespace-normal rounded-none p-4 text-left font-normal"
-                onClick={() => setNotificationsOpen(false)}
-                render={
-                  <a href="#revenue">
+              <Button asChild className="h-auto w-full items-start justify-start gap-3 whitespace-normal rounded-none p-4 text-left font-normal" onClick={() => setNotificationsOpen(false)} variant="ghost"><a href="#revenue">
                     <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background">
                       <ChartNoAxesCombined
                         aria-hidden="true"
@@ -260,16 +239,9 @@ export function DashboardHeader({
                           : 'mt-1.5 size-1.5 shrink-0'
                       }
                     />
-                  </a>
-                }
-                variant="ghost"
-              />
+                  </a></Button>
               <Separator />
-              <Button
-                className="h-auto w-full items-start justify-start gap-3 whitespace-normal rounded-none p-4 text-left font-normal"
-                onClick={() => setNotificationsOpen(false)}
-                render={
-                  <a href="#customers">
+              <Button asChild className="h-auto w-full items-start justify-start gap-3 whitespace-normal rounded-none p-4 text-left font-normal" onClick={() => setNotificationsOpen(false)} variant="ghost"><a href="#customers">
                     <Avatar className="size-9 rounded-lg after:rounded-lg">
                       <AvatarImage
                         alt=""
@@ -299,10 +271,7 @@ export function DashboardHeader({
                           : 'mt-1.5 size-1.5 shrink-0'
                       }
                     />
-                  </a>
-                }
-                variant="ghost"
-              />
+                  </a></Button>
               <div className="flex items-center justify-end border-t px-3 py-2">
                 <Button
                   disabled={!unread}
@@ -317,23 +286,14 @@ export function DashboardHeader({
             </PopoverContent>
           </Popover>
           <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <Button
-                  aria-label="Account menu"
-                  className={cn(press, 'gap-2 rounded-full pr-2.5 pl-1')}
-                  size="lg"
-                  variant="outline"
-                />
-              }
-            >
+            <DropdownMenuTrigger asChild><Button aria-label="Account menu" className={cn(press, 'gap-2 rounded-full pr-2.5 pl-1')} size="lg" variant="outline">
               <Avatar className="size-7">
                 <AvatarFallback className="bg-muted font-semibold text-[0.6875rem] text-foreground">
                   EB
                 </AvatarFallback>
               </Avatar>
               <ChevronDown data-icon="inline-end" />
-            </DropdownMenuTrigger>
+            </Button></DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
               className="w-60 rounded-[10px] p-1.5"
@@ -350,49 +310,28 @@ export function DashboardHeader({
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
-                <DropdownMenuItem
-                  className="min-h-8.5 gap-2.5 px-2.5"
-                  render={
-                    <a aria-label="Profile" href="/settings/profile">
+                <DropdownMenuItem asChild className="min-h-8.5 gap-2.5 px-2.5"><a aria-label="Profile" href="/settings/profile">
                       <UserRound />
                       Profile
-                    </a>
-                  }
-                />
-                <DropdownMenuItem
-                  className="min-h-8.5 gap-2.5 px-2.5"
-                  render={
-                    <a
+                    </a></DropdownMenuItem>
+                <DropdownMenuItem asChild className="min-h-8.5 gap-2.5 px-2.5"><a
                       aria-label="Notifications"
                       href="/settings/notifications"
                     >
                       <Bell />
                       Notifications
-                    </a>
-                  }
-                />
-                <DropdownMenuItem
-                  className="min-h-8.5 gap-2.5 px-2.5"
-                  render={
-                    <a aria-label="Security" href="/settings/security">
+                    </a></DropdownMenuItem>
+                <DropdownMenuItem asChild className="min-h-8.5 gap-2.5 px-2.5"><a aria-label="Security" href="/settings/security">
                       <LockKeyhole />
                       Security
-                    </a>
-                  }
-                />
+                    </a></DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
-                <DropdownMenuItem
-                  className="min-h-8.5 gap-2.5 px-2.5"
-                  render={
-                    <a aria-label="Log out" href="/login">
+                <DropdownMenuItem asChild className="min-h-8.5 gap-2.5 px-2.5" variant="destructive"><a aria-label="Log out" href="/login">
                       <LogOut />
                       Log out
-                    </a>
-                  }
-                  variant="destructive"
-                />
+                    </a></DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>

@@ -21,7 +21,8 @@
     "animated-text.tsx",
     "hero-header.tsx",
     "logos.tsx",
-    "newsletter-form.tsx"
+    "newsletter-form.tsx",
+    "brand-icons.tsx"
   ],
   "demo": "demo.tsx",
   "dependencies": [
@@ -38,10 +39,12 @@
       "type": "text"
     },
     "copyright": {
-      "type": "text"
+      "type": "text",
+      "default": "© 2024 SmoothUI. All rights reserved."
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Beautiful animated React components for building modern user interfaces with smooth animations and delightful interactions."
     },
     "placeholder": {
       "type": "text"

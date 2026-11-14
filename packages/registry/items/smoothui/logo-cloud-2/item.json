@@ -34,7 +34,8 @@
   ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Join thousands of developers and designers who are already building with SmoothUI"
     },
     "name": {
       "type": "text"
@@ -43,7 +44,8 @@
       "type": "text"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Trusted by the world's most innovative teams"
     }
   },
   "defaultProps": {},

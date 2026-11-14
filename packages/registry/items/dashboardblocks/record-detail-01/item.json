@@ -1,0 +1,80 @@
+{
+  "name": "record-detail-01",
+  "title": "Record Detail 01",
+  "description": "A customer page with headline numbers, recent orders, contact details and notes.",
+  "library": "dashboardblocks",
+  "categories": [
+    "text-animation",
+    "form",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RecordDetail1",
+  "files": [
+    "record-detail-01.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/page-header",
+    "dashboardblocks/record-detail",
+    "dashboardblocks/status-label",
+    "dashboardblocks/table",
+    "dashboardblocks/tag",
+    "dashboardblocks/team",
+    "shadcn/button"
+  ],
+  "props": {
+    "avatar": {
+      "type": "text"
+    },
+    "email": {
+      "type": "text"
+    },
+    "location": {
+      "type": "text"
+    },
+    "name": {
+      "type": "text"
+    },
+    "notes": {
+      "type": "text"
+    },
+    "phone": {
+      "type": "text"
+    },
+    "since": {
+      "type": "text"
+    },
+    "status": {
+      "type": "select",
+      "options": [
+        "Active",
+        "At risk",
+        "Churned"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

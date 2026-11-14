@@ -1,0 +1,38 @@
+{
+  "name": "switch-3",
+  "title": "Switch 3",
+  "description": "Switch 3. A toggle control that allows users to switch between two states, typically on or off.",
+  "library": "watermelon",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Switch3",
+  "files": [
+    "switch-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/switch"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

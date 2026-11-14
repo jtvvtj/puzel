@@ -1,0 +1,49 @@
+{
+  "name": "sidebar",
+  "title": "Sidebar",
+  "description": "Collapsible sidebar with mobile drawer, tooltips, and keyboard shortcut",
+  "library": "boldkit",
+  "categories": [
+    "dialog",
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sidebar",
+  "files": [
+    "sidebar.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "boldkit/button",
+    "boldkit/sheet",
+    "boldkit/tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/sidebar",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

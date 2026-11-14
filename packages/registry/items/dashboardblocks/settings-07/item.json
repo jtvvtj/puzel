@@ -1,0 +1,56 @@
+{
+  "name": "settings-07",
+  "title": "Settings 07",
+  "description": "A profile form with your photo, name, email, time zone and theme, a save bar that shows once something changes, and a new email confirmed before it takes effect.",
+  "library": "dashboardblocks",
+  "categories": [
+    "form",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Settings7",
+  "files": [
+    "settings-07.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/announcements",
+    "dashboardblocks/block-state",
+    "dashboardblocks/forms",
+    "dashboardblocks/option-select",
+    "dashboardblocks/team",
+    "shadcn/button",
+    "shadcn/field",
+    "shadcn/input"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

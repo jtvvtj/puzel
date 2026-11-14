@@ -35,16 +35,19 @@
       "type": "text"
     },
     "count": {
-      "type": "number"
+      "type": "number",
+      "default": 4
     },
     "error": {
       "type": "text"
     },
     "model": {
-      "type": "text"
+      "type": "text",
+      "default": "smoothui-diffusion v2"
     },
     "progress": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "prompt": {
       "type": "text"
@@ -53,7 +56,8 @@
       "type": "text"
     },
     "typing": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

@@ -22,25 +22,32 @@
   "registryDependencies": [],
   "props": {
     "decimals": {
-      "type": "number"
+      "type": "number",
+      "default": 2
     },
     "defaultValue": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Value"
     },
     "max": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "min": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "step": {
-      "type": "number"
+      "type": "number",
+      "default": 0.01
     },
     "ticks": {
-      "type": "number"
+      "type": "number",
+      "default": 9
     },
     "value": {
       "type": "number"

@@ -13,7 +13,8 @@
   "runtime": "react",
   "exportName": "ProfessionalResume",
   "files": [
-    "professional-resume.tsx"
+    "professional-resume.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",

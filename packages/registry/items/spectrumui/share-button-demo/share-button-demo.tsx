@@ -1,7 +1,8 @@
 "use client"
 
 import React from "react"
-import { Mail, MessageCircle, Twitter } from "lucide-react"
+import { Mail, MessageCircle } from "lucide-react"
+import { Twitter } from "./brand-icons"
 import {
   ShareButton,
   type ShareAction,

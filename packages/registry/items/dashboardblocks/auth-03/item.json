@@ -1,0 +1,63 @@
+{
+  "name": "auth-03",
+  "title": "Auth 03",
+  "description": "A six-digit authenticator code form with a recovery code option, the tries left and a choice to trust the device.",
+  "library": "dashboardblocks",
+  "categories": [
+    "auth",
+    "form",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Auth3",
+  "files": [
+    "auth-03.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/announcements",
+    "dashboardblocks/auth",
+    "dashboardblocks/rolling-text",
+    "shadcn/button",
+    "shadcn/input",
+    "shadcn/switch"
+  ],
+  "props": {
+    "email": {
+      "type": "text"
+    },
+    "focusOnMount": {
+      "type": "boolean"
+    },
+    "code": {
+      "type": "text"
+    },
+    "signOutHref": {
+      "type": "text"
+    },
+    "trustDays": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

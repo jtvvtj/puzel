@@ -1,0 +1,135 @@
+{
+  "name": "empty-state",
+  "title": "Empty State",
+  "description": "Empty state component with icon, title, description, and optional actions",
+  "library": "boldkit",
+  "categories": [
+    "text-animation",
+    "icon"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EmptyState",
+  "files": [
+    "empty-state.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "xs": {
+      "type": "select",
+      "options": [
+        "h-5 w-5"
+      ]
+    },
+    "sm": {
+      "type": "select",
+      "options": [
+        "h-6 w-6"
+      ]
+    },
+    "md": {
+      "type": "select",
+      "options": [
+        "h-8 w-8"
+      ]
+    },
+    "lg": {
+      "type": "select",
+      "options": [
+        "h-10 w-10"
+      ]
+    },
+    "xl": {
+      "type": "select",
+      "options": [
+        "h-12 w-12"
+      ]
+    },
+    "default": {
+      "type": "select",
+      "options": [
+        "bg-muted text-foreground"
+      ]
+    },
+    "primary": {
+      "type": "select",
+      "options": [
+        "bg-primary text-primary-foreground"
+      ]
+    },
+    "secondary": {
+      "type": "select",
+      "options": [
+        "bg-secondary text-secondary-foreground"
+      ]
+    },
+    "accent": {
+      "type": "select",
+      "options": [
+        "bg-accent text-accent-foreground"
+      ]
+    },
+    "muted": {
+      "type": "select",
+      "options": [
+        "bg-muted text-muted-foreground"
+      ]
+    },
+    "destructive": {
+      "type": "select",
+      "options": [
+        "bg-destructive text-destructive-foreground"
+      ]
+    },
+    "warning": {
+      "type": "select",
+      "options": [
+        "bg-warning text-warning-foreground"
+      ]
+    },
+    "success": {
+      "type": "select",
+      "options": [
+        "bg-success text-success-foreground"
+      ]
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "md"
+      ]
+    },
+    "iconColor": {
+      "type": "select",
+      "options": [
+        "default"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/empty-state",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

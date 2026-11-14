@@ -1,0 +1,64 @@
+{
+  "name": "files-03",
+  "title": "Files 03",
+  "description": "Storage used against the plan, split by kind of file, with the largest files and the space deleting them would free.",
+  "library": "dashboardblocks",
+  "categories": [
+    "pricing",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Files3",
+  "files": [
+    "files-03.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/files",
+    "dashboardblocks/progress-bar",
+    "dashboardblocks/usage-meter",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "limit": {
+      "type": "number"
+    },
+    "plan": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "upgradeHint": {
+      "type": "text"
+    },
+    "upgradeHref": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

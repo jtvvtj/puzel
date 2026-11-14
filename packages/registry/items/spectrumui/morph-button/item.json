@@ -29,13 +29,16 @@
       "type": "text"
     },
     "successLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Done"
     },
     "errorLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Failed"
     },
     "resetDelay": {
-      "type": "number"
+      "type": "number",
+      "default": 1800
     },
     "size": {
       "type": "select",
@@ -43,10 +46,12 @@
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

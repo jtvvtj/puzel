@@ -1,0 +1,42 @@
+{
+  "name": "scroll-progress",
+  "title": "Scroll Progress",
+  "description": "A spring-animated progress bar that tracks page or container scroll position",
+  "library": "cnippet",
+  "categories": [
+    "feedback",
+    "scroll",
+    "layout"
+  ],
+  "tags": [
+    "scroll animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollProgress",
+  "files": [
+    "scroll-progress.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/scroll-progress",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

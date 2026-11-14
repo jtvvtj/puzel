@@ -23,16 +23,21 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/card"
+  ],
   "props": {
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Select Difficulty"
     },
     "description": {
       "type": "text"
     },
     "vertical": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},

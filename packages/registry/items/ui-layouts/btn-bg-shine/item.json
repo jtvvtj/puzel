@@ -38,7 +38,6 @@
     "repo": "https://github.com/ui-layouts/uilayouts",
     "author": "UI Layouts (naymurdev)"
   },
-  "status": "broken",
-  "addedAt": "2026-11-13",
-  "smokeError": "page.goto: Timeout 45000ms exceeded."
+  "status": "untested",
+  "addedAt": "2026-11-13"
 }

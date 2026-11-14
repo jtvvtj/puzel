@@ -1,0 +1,62 @@
+{
+  "name": "files-01",
+  "title": "Files 01",
+  "description": "A dropzone showing the accepted types and size limit, with each upload's progress and cancel, retry and remove actions.",
+  "library": "dashboardblocks",
+  "categories": [
+    "input",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Files1",
+  "files": [
+    "files-01.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/files",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "accept": {
+      "type": "text"
+    },
+    "acceptHint": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "maxFiles": {
+      "type": "number"
+    },
+    "maxSize": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

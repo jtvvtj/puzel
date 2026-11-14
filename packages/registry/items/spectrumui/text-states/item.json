@@ -24,13 +24,16 @@
       "type": "text"
     },
     "duration": {
-      "type": "number"
+      "type": "number",
+      "default": 150
     },
     "translateY": {
-      "type": "number"
+      "type": "number",
+      "default": 4
     },
     "blur": {
-      "type": "number"
+      "type": "number",
+      "default": 2
     }
   },
   "defaultProps": {},
@@ -47,5 +50,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

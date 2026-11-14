@@ -14,7 +14,8 @@
   "runtime": "react",
   "exportName": "SocialLoginButton",
   "files": [
-    "social-login-button.tsx"
+    "social-login-button.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react"

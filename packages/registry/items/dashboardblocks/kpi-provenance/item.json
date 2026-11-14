@@ -1,0 +1,50 @@
+{
+  "name": "kpi-provenance",
+  "title": "KPI Provenance",
+  "description": "A button beside a number that shows how it was computed: what’s counted, the date range, the filters, the query’s name and a link to the rows.",
+  "library": "dashboardblocks",
+  "categories": [
+    "button",
+    "text-animation",
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "KPIProvenance",
+  "files": [
+    "kpi-provenance.tsx",
+    "format.ts",
+    "kpi-provenance-format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/link",
+    "shadcn/button",
+    "shadcn/popover"
+  ],
+  "props": {
+    "label": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

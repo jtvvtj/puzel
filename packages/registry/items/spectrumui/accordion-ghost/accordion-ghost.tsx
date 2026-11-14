@@ -3,7 +3,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@reg/shadcn/accordion/accordion";
+} from "@reg/spectrumui/accordion-dependencies/accordion-dependencies";
 
 const sections = [
   {

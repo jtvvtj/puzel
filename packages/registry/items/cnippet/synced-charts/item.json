@@ -1,0 +1,45 @@
+{
+  "name": "synced-charts",
+  "title": "Synced Charts",
+  "description": "Stacked chart panels on one x-axis that share a cursor and tooltip",
+  "library": "cnippet",
+  "categories": [
+    "chart",
+    "feedback",
+    "cursor"
+  ],
+  "tags": [
+    "synced charts"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SyncedCharts",
+  "files": [
+    "synced-charts.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "cnippet/area-chart",
+    "cnippet/bar-chart",
+    "cnippet/chart",
+    "cnippet/line-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/synced-charts",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

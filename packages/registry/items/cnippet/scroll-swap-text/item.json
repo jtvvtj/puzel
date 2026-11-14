@@ -1,0 +1,47 @@
+{
+  "name": "scroll-swap-text",
+  "title": "Scroll Swap Text",
+  "description": "Text content swaps and transforms tied to scroll position",
+  "library": "cnippet",
+  "categories": [
+    "text-animation",
+    "scroll"
+  ],
+  "tags": [
+    "text animation",
+    "scroll animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollSwapText",
+  "files": [
+    "scroll-swap-text.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/scroll-swap-text",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

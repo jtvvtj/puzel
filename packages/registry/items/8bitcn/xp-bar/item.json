@@ -33,7 +33,8 @@
       "type": "number"
     },
     "levelUpMessage": {
-      "type": "text"
+      "type": "text",
+      "default": "LEVEL UP!"
     }
   },
   "defaultProps": {},

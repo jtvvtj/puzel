@@ -27,7 +27,8 @@
       "label": "Contenido"
     },
     "collapseWhenDone": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "defaultOpen": {
       "type": "boolean"
@@ -36,7 +37,8 @@
       "type": "number"
     },
     "isStreaming": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

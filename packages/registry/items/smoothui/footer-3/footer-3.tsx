@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Linkedin, Twitter, Youtube } from "lucide-react";
+import { Github, Linkedin, Twitter, Youtube } from "./brand-icons";
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 import { NewsletterForm } from "./shared";

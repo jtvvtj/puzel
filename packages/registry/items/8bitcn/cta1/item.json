@@ -22,19 +22,25 @@
   "dependencies": [
     "class-variance-authority"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Side-by-side. No fluff."
     },
     "theirsLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Others"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Why Us?"
     },
     "yoursLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "8bitcn"
     }
   },
   "defaultProps": {},

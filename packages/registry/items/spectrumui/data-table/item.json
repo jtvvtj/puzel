@@ -29,40 +29,51 @@
       "type": "text"
     },
     "searchable": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "searchPlaceholder": {
-      "type": "text"
+      "type": "text",
+      "default": "Search"
     },
     "selectable": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "pageSize": {
       "type": "number"
     },
     "loading": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "skeletonRows": {
-      "type": "number"
+      "type": "number",
+      "default": 5
     },
     "keyboardNavigation": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "clipboard": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "resizableColumns": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "pinFirstColumn": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "stickyHeader": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "animate": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},
@@ -79,5 +90,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

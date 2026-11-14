@@ -13,7 +13,8 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from "react"
 import { useRouter } from "./next-navigation"
 import { useTheme } from "next-themes"
 import { motion, AnimatePresence, useReducedMotion } from "motion/react"
-import { Search, Home, Code, HelpCircle, Laptop, Sun, Moon, Copy, Github, CornerDownLeft } from "lucide-react"
+import { Search, Home, Code, HelpCircle, Laptop, Sun, Moon, Copy, CornerDownLeft } from "lucide-react"
+import { Github } from "./brand-icons"
 import { cn } from "@reg/lib/utils"
 
 // ─── Types ───────────────────────────────────────────────────────────────────

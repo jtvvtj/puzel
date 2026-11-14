@@ -15,7 +15,8 @@
   "runtime": "react",
   "exportName": "ProjectsBlock",
   "files": [
-    "projects-block.tsx"
+    "projects-block.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",

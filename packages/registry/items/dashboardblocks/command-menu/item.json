@@ -1,0 +1,63 @@
+{
+  "name": "command-menu",
+  "title": "Command Menu",
+  "description": "Primitives for a command menu: a search dialog of pages, actions and records that filters as you type or shows results you fetch, with descriptions, shortcuts and a searching state, a search button with ⌘K, and a shortcut hook.",
+  "library": "dashboardblocks",
+  "categories": [
+    "button",
+    "input",
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CommandMenu",
+  "files": [
+    "command-menu.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/command",
+    "shadcn/kbd"
+  ],
+  "props": {
+    "emptyMessage": {
+      "type": "text"
+    },
+    "loading": {
+      "type": "boolean"
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "query": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

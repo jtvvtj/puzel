@@ -1,0 +1,46 @@
+{
+  "name": "date-picker-13",
+  "title": "DatePicker 13",
+  "description": "DatePicker 13. A date picker component for selecting dates.",
+  "library": "watermelon",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DatePicker13",
+  "files": [
+    "date-picker-13.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "react-day-picker",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/calendar",
+    "watermelon/card",
+    "watermelon/chart",
+    "watermelon/popover"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

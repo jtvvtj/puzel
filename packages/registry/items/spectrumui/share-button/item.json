@@ -33,7 +33,8 @@
       "options": [
         "left",
         "right"
-      ]
+      ],
+      "default": "right"
     },
     "size": {
       "type": "select",
@@ -41,13 +42,16 @@
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Share"
     },
     "closeOnSelect": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},

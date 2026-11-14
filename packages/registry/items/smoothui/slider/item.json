@@ -26,19 +26,23 @@
   "registryDependencies": [],
   "props": {
     "defaultValue": {
-      "type": "number"
+      "type": "number",
+      "default": 50
     },
     "disabled": {
       "type": "boolean"
     },
     "max": {
-      "type": "number"
+      "type": "number",
+      "default": 100
     },
     "min": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "step": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "value": {
       "type": "number"

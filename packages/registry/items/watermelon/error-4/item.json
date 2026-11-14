@@ -1,0 +1,57 @@
+{
+  "name": "error-4",
+  "title": "Error 4",
+  "description": "Componente Error 4 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NotFoundPage",
+  "files": [
+    "error-4.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/button"
+  ],
+  "props": {
+    "heading": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "primaryActionLabel": {
+      "type": "text"
+    },
+    "secondaryActionLabel": {
+      "type": "text"
+    },
+    "errorCode": {
+      "type": "text"
+    },
+    "errorLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

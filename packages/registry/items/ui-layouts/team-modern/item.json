@@ -18,7 +18,8 @@
   "exportName": "TeamModern",
   "files": [
     "team-modern.tsx",
-    "timeline-animation.tsx"
+    "timeline-animation.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",

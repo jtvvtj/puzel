@@ -1,0 +1,63 @@
+{
+  "name": "auth-01",
+  "title": "Auth 01",
+  "description": "An invite page showing the workspace, who invited you, your role and the people already there, with a prompt to switch account when the address differs.",
+  "library": "dashboardblocks",
+  "categories": [
+    "auth",
+    "toggle",
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Auth1",
+  "files": [
+    "auth-01.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/auth",
+    "dashboardblocks/team",
+    "shadcn/button"
+  ],
+  "props": {
+    "email": {
+      "type": "text"
+    },
+    "expired": {
+      "type": "boolean"
+    },
+    "role": {
+      "type": "text"
+    },
+    "roleDescription": {
+      "type": "text"
+    },
+    "signedInAs": {
+      "type": "text"
+    },
+    "switchAccountHref": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

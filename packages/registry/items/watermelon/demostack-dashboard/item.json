@@ -1,0 +1,55 @@
+{
+  "name": "demostack-dashboard",
+  "title": "Demostack Dashboard",
+  "description": "Componente Demostack Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DashboardContent",
+  "files": [
+    "demostack-dashboard.tsx",
+    "dashboard-layout.tsx",
+    "data.ts",
+    "demo.tsx",
+    "demostacks-content.tsx",
+    "icons.tsx",
+    "logo.tsx",
+    "navigation.tsx",
+    "sidebar.tsx",
+    "theme-provider.tsx",
+    "topbar.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/input-group",
+    "watermelon/avatar",
+    "watermelon/button",
+    "watermelon/dropdown-menu",
+    "watermelon/tabs",
+    "watermelon/tooltip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -33,25 +33,31 @@
       "type": "number"
     },
     "defaultValue": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "max": {
-      "type": "number"
+      "type": "number",
+      "default": 5
     },
     "asChild": {
       "type": "boolean"
     },
     "clearable": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "readOnly": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "required": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "name": {
       "type": "text"

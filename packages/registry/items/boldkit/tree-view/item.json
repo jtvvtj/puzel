@@ -1,0 +1,59 @@
+{
+  "name": "tree-view",
+  "title": "Tree View",
+  "description": "Hierarchical tree view with expand/collapse, selection, and checkboxes",
+  "library": "boldkit",
+  "categories": [
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TreeView",
+  "files": [
+    "tree-view.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "boldkit/collapsible"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "selectionMode": {
+      "type": "select",
+      "options": [
+        "none",
+        "single",
+        "multiple"
+      ]
+    },
+    "showCheckboxes": {
+      "type": "boolean"
+    },
+    "showIcons": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/tree-view",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

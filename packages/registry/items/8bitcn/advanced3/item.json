@@ -27,22 +27,32 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/input"
+  ],
   "props": {
     "badge": {
-      "type": "text"
+      "type": "text",
+      "default": "FREE"
     },
     "cta": {
-      "type": "text"
+      "type": "text",
+      "default": "SUBSCRIBE"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Get notified when new components and blocks drop. No spam, just pixels."
     },
     "placeholder": {
-      "type": "text"
+      "type": "text",
+      "default": "warrior@email.com"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Join the Guild"
     }
   },
   "defaultProps": {},

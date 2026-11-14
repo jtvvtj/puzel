@@ -15,14 +15,44 @@ interface GradientType {
 }
 
 interface GradientAnimationProps {
-  gradients: GradientType[]
-  animationDuration: number
+  gradients?: GradientType[]
+  animationDuration?: number
   className?: string
 }
 
+const DEFAULT_GRADIENTS: GradientType[] = [
+  {
+    stops: [
+      { color: "#7c3aed", position: 0 },
+      { color: "#2563eb", position: 50 },
+      { color: "#0f172a", position: 100 },
+    ],
+    centerX: 20,
+    centerY: 30,
+  },
+  {
+    stops: [
+      { color: "#db2777", position: 0 },
+      { color: "#7c3aed", position: 45 },
+      { color: "#0f172a", position: 100 },
+    ],
+    centerX: 80,
+    centerY: 60,
+  },
+  {
+    stops: [
+      { color: "#0891b2", position: 0 },
+      { color: "#4f46e5", position: 55 },
+      { color: "#0f172a", position: 100 },
+    ],
+    centerX: 50,
+    centerY: 90,
+  },
+]
+
 export const GradientAnimation: React.FC<GradientAnimationProps> = ({
-  gradients,
-  animationDuration,
+  gradients = DEFAULT_GRADIENTS,
+  animationDuration = 8,
   className = "",
 }) => {
   const controls = useAnimation()

@@ -29,7 +29,8 @@
       "label": "Contenido"
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

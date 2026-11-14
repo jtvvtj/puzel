@@ -32,7 +32,8 @@
       "type": "number"
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "id": {
       "type": "text"

@@ -160,7 +160,7 @@ function SafeAreaOverlay({
       const polygon = polygonRef.current
       const trough = troughRef.current
       const dot = dotRef.current
-      const elements = getElementsRef.current()
+      const elements = getElementsRef.current?.() ?? null
       if (!svg || !polygon || !trough || !dot || !point || !elements) {
         exit = null
         svg?.removeAttribute("data-visible")
@@ -191,7 +191,7 @@ function SafeAreaOverlay({
         return
       }
       point = { x: event.clientX, y: event.clientY }
-      const elements = getElementsRef.current()
+      const elements = getElementsRef.current?.() ?? null
       if (
         elements &&
         (exit?.reference !== elements.reference ||

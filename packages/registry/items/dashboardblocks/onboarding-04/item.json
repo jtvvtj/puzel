@@ -1,0 +1,50 @@
+{
+  "name": "onboarding-04",
+  "title": "Onboarding 04",
+  "description": "A short form asking for a role, a team size and up to three goals, then listing the dashboards set up for them.",
+  "library": "dashboardblocks",
+  "categories": [
+    "form",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Onboarding4",
+  "files": [
+    "onboarding-04.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/choice-cards",
+    "dashboardblocks/onboarding",
+    "dashboardblocks/option-select",
+    "shadcn/button",
+    "shadcn/field"
+  ],
+  "props": {
+    "maxGoals": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

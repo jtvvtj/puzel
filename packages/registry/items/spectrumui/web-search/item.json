@@ -24,7 +24,8 @@
       "type": "text"
     },
     "moreCount": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     }
   },
   "defaultProps": {},
@@ -41,5 +42,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

@@ -24,22 +24,28 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Production metrics"
     },
     "resource": {
-      "type": "text"
+      "type": "text",
+      "default": "metrics / production"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "You do not have access to this"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Production metrics are restricted to the platform group. Asking takes one click and tells the admin exactly what you tried to open."
     },
     "requestLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Request access"
     },
     "switchLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Switch account"
     }
   },
   "defaultProps": {},

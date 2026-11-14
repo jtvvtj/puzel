@@ -1,0 +1,41 @@
+{
+  "name": "video-section-demo",
+  "title": "Video section demo",
+  "description": "Demo showing animated video that expands on scroll.",
+  "library": "systaliko-ui",
+  "categories": [
+    "media",
+    "scroll",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VideoSectionDemo",
+  "files": [
+    "video-section-demo.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "systaliko-ui/badge",
+    "systaliko-ui/scroll-animation"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

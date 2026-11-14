@@ -18,7 +18,7 @@
   ],
   "dependencies": [],
   "registryDependencies": [
-    "shadcn/accordion"
+    "spectrumui/accordion-dependencies"
   ],
   "props": {},
   "defaultProps": {},

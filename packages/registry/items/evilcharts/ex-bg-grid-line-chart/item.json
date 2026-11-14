@@ -1,0 +1,42 @@
+{
+  "name": "ex-bg-grid-line-chart",
+  "title": "Ex Bg Grid Line Chart",
+  "description": "Componente Ex Bg Grid Line Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "background",
+    "chart",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilExampleLineChart",
+  "files": [
+    "ex-bg-grid-line-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/recharts-background",
+    "evilcharts/recharts-chart",
+    "evilcharts/recharts-line-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

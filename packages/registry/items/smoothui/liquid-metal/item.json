@@ -26,19 +26,24 @@
       "label": "Contenido"
     },
     "distortion": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "maskText": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "paused": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "pointerInfluence": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "speed": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     }
   },
   "defaultProps": {},

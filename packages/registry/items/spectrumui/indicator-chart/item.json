@@ -22,16 +22,20 @@
   "registryDependencies": [],
   "props": {
     "symbol": {
-      "type": "text"
+      "type": "text",
+      "default": "SOL"
     },
     "name": {
-      "type": "text"
+      "type": "text",
+      "default": "Solana"
     },
     "defaultRange": {
-      "type": "text"
+      "type": "text",
+      "default": "3M"
     },
     "height": {
-      "type": "number"
+      "type": "number",
+      "default": 460
     }
   },
   "defaultProps": {},

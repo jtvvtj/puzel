@@ -19,7 +19,11 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "8bitcn/button",
+    "8bitcn/input",
+    "shadcn/label"
+  ],
   "props": {
     "children": {
       "type": "slot",
@@ -40,5 +44,6 @@
     "author": "TheOrcDev"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

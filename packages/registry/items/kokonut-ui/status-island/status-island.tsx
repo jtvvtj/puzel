@@ -44,7 +44,7 @@ export interface IslandTask {
 
 export interface StatusIslandProps {
   /** Oldest first; the newest task is the one the island shows. */
-  tasks: IslandTask[];
+  tasks?: IslandTask[];
   /** Called when a finished task has been on screen for `dismissAfter`. */
   onDismiss?: (id: string) => void;
   /** Milliseconds a done task stays. Paused while the island is open. */
@@ -217,8 +217,10 @@ function describe(task: IslandTask) {
  * A pill that reports background work. It reshapes itself as tasks change
  * and opens into a list of everything in flight on hover, focus or tap.
  */
+const NO_TASKS: IslandTask[] = [];
+
 export function StatusIsland({
-  tasks,
+  tasks = NO_TASKS,
   onDismiss,
   dismissAfter = 4000,
   className,

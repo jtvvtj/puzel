@@ -1,6 +1,6 @@
 "use client"
 
-import { ReactNode, useMemo, useState } from "react"
+import { type ReactNode, useMemo, useState } from "react"
 import { AnimatePresence, motion, MotionConfig } from "motion/react"
 import useMeasure from "./use-measure"
 

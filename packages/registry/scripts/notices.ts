@@ -191,7 +191,7 @@ if (restricted.length) {
   lines.push('> [!WARNING]')
   lines.push(
     `> ${restricted.map((l) => `**${l.info.title}**`).join(', ')} ${restricted.length === 1 ? 'tiene' : 'tienen'} licencias **restringidas**: se pueden usar dentro de aplicaciones, ` +
-      'pero no redistribuir ni vender los componentes en sí. Por eso el Studio los marca como «Uso privado» y el exportador los excluye de cualquier export público.',
+      'pero no redistribuir ni vender los componentes en sí. Por eso el Studio los marca como «Uso privado» y el exportador del canvas advierte y los señala en el README y THIRD_PARTY_NOTICES del proyecto exportado.',
   )
   lines.push('')
 }

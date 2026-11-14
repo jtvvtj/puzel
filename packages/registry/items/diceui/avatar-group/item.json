@@ -29,7 +29,8 @@
       "label": "Contenido"
     },
     "size": {
-      "type": "number"
+      "type": "number",
+      "default": 40
     },
     "max": {
       "type": "number"
@@ -38,7 +39,8 @@
       "type": "boolean"
     },
     "reverse": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

@@ -5,7 +5,8 @@ import { motion } from "motion/react";
 import { Badge } from "@reg/shadcn/badge/badge";
 import { Button } from "@reg/shadcn/button/button";
 import { Card } from "@reg/shadcn/card/card";
-import { Check, Github, Zap } from "lucide-react";
+import { Check, Zap } from "lucide-react";
+import { Github } from "./brand-icons";
 
 const updates = [
   {

@@ -24,16 +24,20 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Activity"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Nothing has happened yet"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Deploys, key rotations, role changes and destructive actions all land here with who did them. Retention is 90 days on your plan."
     },
     "auditLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Open the audit log"
     }
   },
   "defaultProps": {},

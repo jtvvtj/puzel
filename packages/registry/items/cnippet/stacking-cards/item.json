@@ -1,0 +1,53 @@
+{
+  "name": "stacking-cards",
+  "title": "Stacking Cards",
+  "description": "Cards stack and scale on scroll — each pins to the top while the next slides underneath",
+  "library": "cnippet",
+  "categories": [
+    "carousel",
+    "scroll",
+    "card"
+  ],
+  "tags": [
+    "scroll animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StackingCards",
+  "files": [
+    "stacking-cards.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "scaleMultiplier": {
+      "type": "number"
+    },
+    "totalCards": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/stacking-cards",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

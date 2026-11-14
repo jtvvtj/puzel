@@ -13,7 +13,8 @@
   "runtime": "react",
   "exportName": "ResumeCard",
   "files": [
-    "resume-card.tsx"
+    "resume-card.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",

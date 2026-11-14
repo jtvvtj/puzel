@@ -1,0 +1,65 @@
+{
+  "name": "invoice-04",
+  "title": "Invoice 04",
+  "description": "A packing slip listing items with SKU and bin, a pick checkbox for each and a barcode of the order number, with no prices.",
+  "library": "dashboardblocks",
+  "categories": [
+    "text-animation",
+    "toggle",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Invoice4",
+  "files": [
+    "invoice-04.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/billing",
+    "dashboardblocks/block-state",
+    "dashboardblocks/invoice",
+    "dashboardblocks/status-label",
+    "shadcn/button"
+  ],
+  "props": {
+    "giftMessage": {
+      "type": "text"
+    },
+    "orderNumber": {
+      "type": "text"
+    },
+    "packages": {
+      "type": "text"
+    },
+    "returnsUrl": {
+      "type": "text"
+    },
+    "shipping": {
+      "type": "text"
+    },
+    "weight": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

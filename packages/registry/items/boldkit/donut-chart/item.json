@@ -1,0 +1,63 @@
+{
+  "name": "donut-chart",
+  "title": "Donut Chart",
+  "description": "Pie chart with center hole for KPI display, supports center content slot",
+  "library": "boldkit",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DonutChart",
+  "files": [
+    "donut-chart.tsx"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "boldkit/chart"
+  ],
+  "props": {
+    "showLabels": {
+      "type": "select",
+      "options": [
+        "none",
+        "inside",
+        "outside"
+      ]
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "separated"
+      ]
+    },
+    "showTooltip": {
+      "type": "boolean"
+    },
+    "animated": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/donut-chart",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

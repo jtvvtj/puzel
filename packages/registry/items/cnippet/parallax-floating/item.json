@@ -1,0 +1,54 @@
+{
+  "name": "parallax-floating",
+  "title": "Parallax Floating",
+  "description": "Elements float at different speeds based on cursor position for a parallax depth effect",
+  "library": "cnippet",
+  "categories": [
+    "cursor",
+    "scroll",
+    "effect"
+  ],
+  "tags": [
+    "scroll animation",
+    "hover animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ParallaxFloating",
+  "files": [
+    "parallax-floating.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "sensitivity": {
+      "type": "number"
+    },
+    "easingFactor": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/parallax-floating",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

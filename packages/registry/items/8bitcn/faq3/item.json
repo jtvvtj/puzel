@@ -23,13 +23,18 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/accordion",
+    "shadcn/input"
+  ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Search or browse common questions"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Help Center"
     }
   },
   "defaultProps": {},

@@ -24,7 +24,7 @@
  */
 import React, {
   createContext,
-  ReactNode,
+  type ReactNode,
   useCallback,
   useContext,
   useEffect,
@@ -161,7 +161,7 @@ function debounce<T extends (...args: any[]) => any>(
   (...args: Parameters<T>): void
   cancel: () => void
 } {
-  let timeoutId: NodeJS.Timeout | null = null
+  let timeoutId: ReturnType<typeof setTimeout> | null = null
 
   const debouncedFn = (...args: Parameters<T>) => {
     if (timeoutId) clearTimeout(timeoutId)
@@ -229,7 +229,7 @@ const HoverVideoPlayer: React.FC<HoverVideoPlayerProps> = ({
   // Refs for DOM elements and timing
   const containerRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const playbackTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const playbackTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const lastPlayAttemptRef = useRef<number>(0)
   const seekProgressHandlerRef = useRef<
     ((value: number) => void | Promise<void>) | null
@@ -512,7 +512,7 @@ const HoverVideoPlayer: React.FC<HoverVideoPlayerProps> = ({
       return
     }
 
-    let playbackTimeout: NodeJS.Timeout | undefined
+    let playbackTimeout: ReturnType<typeof setTimeout> | undefined
 
     if (state.isMobile) {
       if (state.controlsVisible) {

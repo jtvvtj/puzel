@@ -23,22 +23,28 @@
   "registryDependencies": [],
   "props": {
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "New Chat"
     },
     "subtitle": {
-      "type": "text"
+      "type": "text",
+      "default": "How can I help you today?"
     },
     "greeting": {
-      "type": "text"
+      "type": "text",
+      "default": "Morning, Arihant!"
     },
     "prompt": {
-      "type": "text"
+      "type": "text",
+      "default": "What are we working on today? Press send to start a new conversation"
     },
     "autoType": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "placeholder": {
-      "type": "text"
+      "type": "text",
+      "default": "Ask anything…"
     }
   },
   "defaultProps": {},

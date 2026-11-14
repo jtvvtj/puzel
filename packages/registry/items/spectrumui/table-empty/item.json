@@ -25,19 +25,24 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Accounts"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "No accounts yet"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "The table keeps its columns so you can see the shape of what goes here. Add a row by hand or import the ones you already have."
     },
     "addLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Add row"
     },
     "importLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Import CSV"
     }
   },
   "defaultProps": {},

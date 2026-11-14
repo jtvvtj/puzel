@@ -12,7 +12,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "SliderModal",
+  "exportName": "default",
   "files": [
     "modal-slider.tsx",
     "constant.tsx",

@@ -22,7 +22,9 @@
   "dependencies": [
     "@base-ui/react"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "coss/radio-group"
+  ],
   "props": {
     "children": {
       "type": "slot",
@@ -43,5 +45,6 @@
     "author": "coss.com y Origin UI"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

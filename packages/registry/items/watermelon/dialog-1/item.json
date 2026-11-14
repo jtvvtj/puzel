@@ -1,0 +1,39 @@
+{
+  "name": "dialog-1",
+  "title": "Dialog 1",
+  "description": "Dialog 1. A dialog component for displaying important information or prompts.",
+  "library": "watermelon",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dialog1",
+  "files": [
+    "dialog-1.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/alert-dialog",
+    "watermelon/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

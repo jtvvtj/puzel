@@ -29,34 +29,44 @@
       "label": "Contenido"
     },
     "active": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "beams": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "borderWidth": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "colorFrom": {
-      "type": "color"
+      "type": "color",
+      "default": "var(--color-brand)"
     },
     "colorTo": {
-      "type": "color"
+      "type": "color",
+      "default": "var(--color-brand-light)"
     },
     "delay": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "duration": {
-      "type": "number"
+      "type": "number",
+      "default": 6
     },
     "pauseOnHover": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "reverse": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "size": {
-      "type": "number"
+      "type": "number",
+      "default": 72
     }
   },
   "defaultProps": {},

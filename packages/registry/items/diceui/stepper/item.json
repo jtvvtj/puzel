@@ -35,13 +35,16 @@
       "type": "text"
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "loop": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "nonInteractive": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

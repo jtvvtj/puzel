@@ -1,0 +1,48 @@
+{
+  "name": "rolling-text",
+  "title": "Rolling Text",
+  "description": "Text that rolls up to its next value: the old text slides out the top as the new one slides in, and it swaps in place under reduced motion.",
+  "library": "dashboardblocks",
+  "categories": [
+    "text-animation",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RollingText",
+  "files": [
+    "rolling-text.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "roll": {
+      "type": "boolean"
+    },
+    "text": {
+      "type": "text"
+    },
+    "wrap": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

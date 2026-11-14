@@ -1,0 +1,59 @@
+{
+  "name": "chart-toolbar",
+  "title": "Chart Toolbar",
+  "description": "Brutalist chart toolbar overlay — export the wrapped chart as PNG or SVG, download its data as CSV, and toggle fullscreen.",
+  "library": "boldkit",
+  "categories": [
+    "toggle",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartToolbar",
+  "files": [
+    "chart-toolbar.tsx",
+    "chart-export.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "boldkit/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "filename": {
+      "type": "text"
+    },
+    "png": {
+      "type": "boolean"
+    },
+    "svg": {
+      "type": "boolean"
+    },
+    "fullscreen": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/chart-toolbar",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

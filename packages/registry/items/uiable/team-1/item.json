@@ -1,0 +1,57 @@
+{
+  "name": "team-1",
+  "title": "Team 1",
+  "description": "Team 1 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "team"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Team1",
+  "files": [
+    "team-1.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/avatar"
+  ],
+  "props": {
+    "cardStyle": {
+      "type": "select",
+      "options": [
+        "accent-bar",
+        "avatar-ring"
+      ]
+    },
+    "showDescription": {
+      "type": "boolean"
+    },
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

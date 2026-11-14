@@ -11,11 +11,11 @@ export function toast(toast: string) {
 }
 
 interface ToastProps {
-  id: string | number;
+  id?: string | number;
   title: string;
 }
 
-function Toast(props: ToastProps) {
+export function Toast(props: ToastProps) {
   const { title } = props;
 
   return (

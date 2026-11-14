@@ -1,0 +1,62 @@
+{
+  "name": "team-06",
+  "title": "Team 06",
+  "description": "A share panel for inviting people with view or edit access, changing or removing it, and choosing who the link works for.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Team6",
+  "files": [
+    "team-06.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/option-select",
+    "dashboardblocks/settings",
+    "dashboardblocks/team",
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "currentPersonId": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "url": {
+      "type": "text"
+    },
+    "workspace": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

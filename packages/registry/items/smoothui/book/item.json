@@ -22,7 +22,8 @@
   "registryDependencies": [],
   "props": {
     "color": {
-      "type": "color"
+      "type": "color",
+      "default": "#e5a00d"
     },
     "textColor": {
       "type": "color"
@@ -31,7 +32,8 @@
       "type": "text"
     },
     "width": {
-      "type": "number"
+      "type": "number",
+      "default": 196
     }
   },
   "defaultProps": {},

@@ -24,7 +24,8 @@
   "registryDependencies": [],
   "props": {
     "isStreaming": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "text": {
       "type": "text"

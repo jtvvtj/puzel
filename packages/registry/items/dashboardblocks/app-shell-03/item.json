@@ -1,0 +1,55 @@
+{
+  "name": "app-shell-03",
+  "title": "App Shell 03",
+  "description": "An app shell with the page set in a card beside the sidebar, and plan usage with an upgrade link above the user menu.",
+  "library": "dashboardblocks",
+  "categories": [
+    "pricing",
+    "menu",
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AppShell3",
+  "files": [
+    "app-shell-03.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/app-shell",
+    "shadcn/separator",
+    "shadcn/sidebar"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "notificationCount": {
+      "type": "number"
+    },
+    "pathname": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

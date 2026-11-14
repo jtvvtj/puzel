@@ -22,13 +22,16 @@
   "registryDependencies": [],
   "props": {
     "cell": {
-      "type": "number"
+      "type": "number",
+      "default": 13
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "contributions"
     },
     "hue": {
-      "type": "text"
+      "type": "text",
+      "default": "var(--spectrum-series-3)"
     }
   },
   "defaultProps": {},

@@ -22,16 +22,19 @@
   "registryDependencies": [],
   "props": {
     "placeholder": {
-      "type": "text"
+      "type": "text",
+      "default": "Ask anything…"
     },
     "defaultModelId": {
       "type": "text"
     },
     "isGenerating": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "maxLength": {
-      "type": "number"
+      "type": "number",
+      "default": 2000
     }
   },
   "defaultProps": {},
