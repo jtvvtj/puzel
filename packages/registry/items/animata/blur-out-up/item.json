@@ -1,0 +1,63 @@
+{
+  "name": "blur-out-up",
+  "title": "Blur Out Up",
+  "description": "Words arrive clean and depart upward with increasing blur for airy exits.",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BlurOutUp",
+  "files": [
+    "blur-out-up.tsx",
+    "text-animator-demo.ts",
+    "text-animator-preset-stories-shared.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "animata/text-animator"
+  ],
+  "props": {
+    "speed": {
+      "type": "number",
+      "label": "Velocidad"
+    },
+    "holdMs": {
+      "type": "number",
+      "label": "Pausa (ms)"
+    },
+    "gapMs": {
+      "type": "number",
+      "label": "Intervalo (ms)"
+    },
+    "yTravel": {
+      "type": "number",
+      "label": "Recorrido vertical"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/blur-out-up",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (pixelpoint)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

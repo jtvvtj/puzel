@@ -1,0 +1,46 @@
+{
+  "name": "gooey-tabs",
+  "title": "Gooey Tabs",
+  "description": "Icon tabs that merge with an SVG goo filter when one label expands to show its title.",
+  "library": "animata",
+  "categories": [
+    "tabs",
+    "text-animation",
+    "icon"
+  ],
+  "tags": [
+    "animata",
+    "tabs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GooeyTabs",
+  "files": [
+    "gooey-tabs.tsx",
+    "shared.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/tabs/gooey-tabs",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

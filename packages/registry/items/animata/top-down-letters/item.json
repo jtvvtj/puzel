@@ -1,0 +1,63 @@
+{
+  "name": "top-down-letters",
+  "title": "Top-Down Letters",
+  "description": "Letters descend from above in a pronounced staircase, one symbol at a time, with zero blur.",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TopDownLetters",
+  "files": [
+    "top-down-letters.tsx",
+    "text-animator-demo.ts",
+    "text-animator-preset-stories-shared.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "animata/text-animator"
+  ],
+  "props": {
+    "speed": {
+      "type": "number",
+      "label": "Velocidad"
+    },
+    "holdMs": {
+      "type": "number",
+      "label": "Pausa (ms)"
+    },
+    "gapMs": {
+      "type": "number",
+      "label": "Intervalo (ms)"
+    },
+    "yTravel": {
+      "type": "number",
+      "label": "Recorrido vertical"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/top-down-letters",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (pixelpoint)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

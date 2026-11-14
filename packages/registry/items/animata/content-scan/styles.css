@@ -1,0 +1,17 @@
+/* animata/feature-cards/content-scan.css (Animata, MIT) */
+@layer components {
+  .highlight {
+    transition: background-color 0.3s ease;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .highlight.active {
+    background-color: #ffcc00;
+    color: var(--foreground);
+  }
+
+  .scanned-text {
+    color: var(--foreground);
+  }
+}

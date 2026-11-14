@@ -1,0 +1,52 @@
+{
+  "name": "webhooks-card",
+  "title": "Web Hooks",
+  "description": "A card component with animated boxes, lines, and a ball. The component changes style on hover.",
+  "library": "animata",
+  "categories": [
+    "card",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "webhooks-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "leftBoxElem": {
+      "type": "text",
+      "label": "Left Box Elem",
+      "default": "Button Down "
+    },
+    "rightBoxElem": {
+      "type": "text",
+      "label": "Right Box Elem",
+      "default": "Your app"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/webhooks-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (Pavan kumar)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

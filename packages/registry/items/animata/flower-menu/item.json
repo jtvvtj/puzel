@@ -1,0 +1,81 @@
+{
+  "name": "flower-menu",
+  "title": "Flower Menu",
+  "description": "Circular FAB that fans links out from a center toggle. CSS stagger, keyboard nav.",
+  "library": "animata",
+  "categories": [
+    "button",
+    "menu",
+    "toggle"
+  ],
+  "tags": [
+    "animata",
+    "fabs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FlowerMenu",
+  "files": [
+    "flower-menu.tsx",
+    "brand-icons.tsx",
+    "next-link.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "iconColor": {
+      "type": "color",
+      "label": "Color del ícono",
+      "default": "#ffffff"
+    },
+    "backgroundColor": {
+      "type": "color",
+      "label": "Color de fondo",
+      "default": "rgba(0, 0, 0, 0.92)"
+    },
+    "animationDuration": {
+      "type": "number",
+      "label": "Duración de la animación",
+      "default": 220
+    },
+    "togglerSize": {
+      "type": "number",
+      "label": "Toggler Size",
+      "default": 44
+    },
+    "triggerLabel": {
+      "type": "text",
+      "label": "Etiqueta del disparador",
+      "default": "Redes sociales"
+    },
+    "petalGap": {
+      "type": "number",
+      "label": "Petal Gap",
+      "default": 28
+    },
+    "menuLabel": {
+      "type": "text",
+      "label": "Etiqueta del menú",
+      "default": "Menu"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/fabs/flower-menu",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (arjuncodess)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

@@ -1,0 +1,68 @@
+{
+  "name": "confirmation-message",
+  "title": "Confirmation Message",
+  "description": "An animated component which shows success message with custom name and description.",
+  "library": "animata",
+  "categories": [
+    "feature",
+    "card",
+    "misc"
+  ],
+  "tags": [
+    "animata",
+    "feature-cards"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ConfirmationMessage",
+  "files": [
+    "confirmation-message.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "successMessage": {
+      "type": "text",
+      "label": "Mensaje de éxito",
+      "default": "Proceso completado"
+    },
+    "labelName": {
+      "type": "text",
+      "label": "Label Name",
+      "default": "Animata"
+    },
+    "labelMessage": {
+      "type": "textarea",
+      "label": "Label Message",
+      "default": "The Confirmation Message component is a sleek, animated UI element that displays a checkmark with a success message.\n      It expands to reveal a personalized detailed description of the process."
+    },
+    "backgroundClassName": {
+      "type": "text",
+      "label": "Background Class Name"
+    },
+    "containerClassName": {
+      "type": "text",
+      "label": "Container Class Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/feature-cards/confirmation-message",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (i_v1shal_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

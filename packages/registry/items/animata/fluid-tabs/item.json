@@ -1,0 +1,45 @@
+{
+  "name": "fluid-tabs",
+  "title": "Fluid Tabs",
+  "description": "Composable tabs with a sliding pill indicator and manual keyboard selection.",
+  "library": "animata",
+  "categories": [
+    "tabs",
+    "badge"
+  ],
+  "tags": [
+    "animata",
+    "tabs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FluidTabs",
+  "files": [
+    "fluid-tabs.tsx",
+    "shared.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/tabs/fluid-tabs",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (RudraSankha)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

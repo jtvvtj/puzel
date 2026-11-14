@@ -1,0 +1,64 @@
+{
+  "name": "water-tracker",
+  "title": "Water Tracker",
+  "description": "Track daily water intake with a glanceable fill bar and one-tap top-ups.",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "chart"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WaterTracker",
+  "files": [
+    "water-tracker.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "dailyGoal": {
+      "type": "number",
+      "label": "Meta diaria",
+      "default": 2000
+    },
+    "defaultIntake": {
+      "type": "number",
+      "label": "Default Intake",
+      "default": 500
+    },
+    "sipMl": {
+      "type": "number",
+      "label": "Sip Ml",
+      "default": 250
+    },
+    "intake": {
+      "type": "number",
+      "label": "Intake"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/water-tracker",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (Sumingurung9)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

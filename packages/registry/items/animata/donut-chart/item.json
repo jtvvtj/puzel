@@ -1,0 +1,82 @@
+{
+  "name": "donut-chart",
+  "title": "Donut Chart",
+  "description": "A simple donut chart for showing progress. Useful for widget and bento grids.",
+  "library": "animata",
+  "categories": [
+    "chart",
+    "feature",
+    "dashboard"
+  ],
+  "tags": [
+    "animata",
+    "graphs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DonutChart",
+  "files": [
+    "donut-chart.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "number",
+      "label": "Tamaño",
+      "default": 200
+    },
+    "progress": {
+      "type": "number",
+      "label": "Progreso",
+      "default": 30
+    },
+    "circleWidth": {
+      "type": "number",
+      "label": "Circle Width",
+      "default": 16
+    },
+    "progressWidth": {
+      "type": "number",
+      "label": "Progress Width",
+      "default": 16
+    },
+    "rounded": {
+      "type": "boolean",
+      "label": "Redondeado",
+      "default": true
+    },
+    "progressClassName": {
+      "type": "text",
+      "label": "Progress Class Name",
+      "default": "text-green-500"
+    },
+    "trackClassName": {
+      "type": "text",
+      "label": "Track Class Name",
+      "default": "text-black/10 dark:text-white/10"
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/graphs/donut-chart",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

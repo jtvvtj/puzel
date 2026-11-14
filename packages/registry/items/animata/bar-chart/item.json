@@ -1,0 +1,45 @@
+{
+  "name": "bar-chart",
+  "title": "Bar Chart",
+  "description": "A sample bar chart for widgets/presentation",
+  "library": "animata",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "animata",
+    "graphs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BarChart",
+  "files": [
+    "bar-chart.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "height": {
+      "type": "number",
+      "label": "Alto"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/graphs/bar-chart",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

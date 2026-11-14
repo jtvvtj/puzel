@@ -30,23 +30,32 @@
       "label": "Contenido"
     },
     "gap": {
-      "type": "number"
+      "type": "number",
+      "label": "Separación",
+      "default": 16
     },
     "speed": {
-      "type": "number"
+      "type": "number",
+      "label": "Velocidad",
+      "default": 100
     },
     "speedOnHover": {
-      "type": "number"
+      "type": "number",
+      "label": "Velocidad al pasar el cursor"
     },
     "direction": {
       "type": "select",
       "options": [
         "horizontal",
         "vertical"
-      ]
+      ],
+      "label": "Dirección",
+      "default": "horizontal"
     },
     "reverse": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Invertir",
+      "default": false
     }
   },
   "defaultProps": {},
@@ -62,6 +71,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

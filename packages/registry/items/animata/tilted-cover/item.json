@@ -1,0 +1,61 @@
+{
+  "name": "tilted-cover",
+  "title": "Tilted Cover",
+  "description": "A titled image component with a background element",
+  "library": "animata",
+  "categories": [
+    "media",
+    "background"
+  ],
+  "tags": [
+    "animata",
+    "image"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TiltedCover",
+  "files": [
+    "tilted-cover.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "direction": {
+      "type": "select",
+      "label": "Dirección",
+      "options": [
+        "left",
+        "right"
+      ],
+      "default": "left"
+    },
+    "tiltCover": {
+      "type": "boolean",
+      "label": "Tilt Cover",
+      "default": true
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/image/tilted-cover",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

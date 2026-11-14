@@ -28,7 +28,7 @@ const ITEMS = [
           className='relative h-8 w-full scale-100 select-none appearance-none items-center justify-center rounded-lg border border-zinc-950/10 px-2 text-sm text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 focus-visible:ring-2 active:scale-[0.98]'
           type='button'
         >
-          Edit Profile
+          Editar perfil
         </button>
       </div>
     ),
@@ -39,12 +39,12 @@ const ITEMS = [
     title: <MessageCircle className='h-5 w-5' />,
     content: (
       <div className='flex flex-col space-y-4'>
-        <div className='text-zinc-700'>You have 3 new messages.</div>
+        <div className='text-zinc-700'>Tienes 3 mensajes nuevos.</div>
         <button
           className='relative h-8 w-full scale-100 select-none appearance-none items-center justify-center rounded-lg border border-zinc-950/10 px-2 text-sm text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 focus-visible:ring-2 active:scale-[0.98]'
           type='button'
         >
-          View more
+          Ver más
         </button>
       </div>
     ),
@@ -66,7 +66,7 @@ const ITEMS = [
           className='relative h-8 w-full scale-100 select-none appearance-none items-center justify-center rounded-lg border border-zinc-950/10 px-2 text-sm text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 focus-visible:ring-2 active:scale-[0.98]'
           type='button'
         >
-          Manage documents
+          Gestionar documentos
         </button>
       </div>
     ),
@@ -78,14 +78,14 @@ const ITEMS = [
     content: (
       <div className='flex flex-col space-y-4'>
         <div className='flex flex-col text-zinc-700'>
-          <span>Current Balance</span>
+          <span>Saldo actual</span>
           <span>$1,250.32</span>
         </div>
         <button
           className='relative h-8 w-full scale-100 select-none appearance-none items-center justify-center rounded-lg border border-zinc-950/10 px-2 text-sm text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 focus-visible:ring-2 active:scale-[0.98]'
           type='button'
         >
-          View Transactions
+          Ver movimientos
         </button>
       </div>
     ),

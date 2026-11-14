@@ -1,0 +1,78 @@
+{
+  "name": "trailing-image",
+  "title": "Trailing Image",
+  "description": "A trailing effect where the images move with the mouse.",
+  "library": "animata",
+  "categories": [
+    "media",
+    "cursor",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "image"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TrailingImage",
+  "files": [
+    "trailing-image.tsx",
+    "use-mouse-position.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "threshold": {
+      "type": "number",
+      "label": "Umbral",
+      "default": 50
+    },
+    "edgeToEdge": {
+      "type": "boolean",
+      "label": "Edge To Edge",
+      "default": false
+    },
+    "layerOnly": {
+      "type": "boolean",
+      "label": "Layer Only",
+      "default": false
+    },
+    "contained": {
+      "type": "boolean",
+      "label": "Contained",
+      "default": false
+    },
+    "contentClassName": {
+      "type": "text",
+      "label": "Content Class Name"
+    },
+    "maxTrailZIndex": {
+      "type": "number",
+      "label": "Max Trail ZIndex"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/image/trailing-image",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

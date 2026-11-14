@@ -1,0 +1,73 @@
+{
+  "name": "orbiting-items-3-d",
+  "title": "Orbiting Items 3D",
+  "description": "List component with orbiting items. The items orbit around the center of an element in 3D Ellipse.",
+  "library": "animata",
+  "categories": [
+    "list",
+    "3d"
+  ],
+  "tags": [
+    "animata",
+    "list"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "OrbitingItems3D",
+  "files": [
+    "orbiting-items-3-d.tsx",
+    "icons.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "radiusX": {
+      "type": "number",
+      "label": "Radius X",
+      "default": 120
+    },
+    "radiusY": {
+      "type": "number",
+      "label": "Radius Y",
+      "default": 30
+    },
+    "duration": {
+      "type": "number",
+      "label": "Duración",
+      "default": 25
+    },
+    "tiltAngle": {
+      "type": "number",
+      "label": "Tilt Angle"
+    },
+    "backgroundClassName": {
+      "type": "text",
+      "label": "Background Class Name"
+    },
+    "containerClassName": {
+      "type": "text",
+      "label": "Container Class Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/list/orbiting-items-3-d",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (Pikachu-345)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -28,16 +28,23 @@
       "label": "Contenido"
     },
     "duration": {
-      "type": "number"
+      "type": "number",
+      "label": "Duración (s)",
+      "default": 0.8
     },
     "speed": {
-      "type": "number"
+      "type": "number",
+      "label": "Velocidad",
+      "default": 0.04
     },
     "characterSet": {
-      "type": "text"
+      "type": "text",
+      "label": "Caracteres"
     },
     "trigger": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Activar",
+      "default": true
     }
   },
   "defaultProps": {},
@@ -53,6 +60,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

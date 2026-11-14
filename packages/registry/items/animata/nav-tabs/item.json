@@ -1,0 +1,44 @@
+{
+  "name": "nav-tabs",
+  "title": "Nav Tabs",
+  "description": "A smooth animation tabs while clicking and hover",
+  "library": "animata",
+  "categories": [
+    "layout",
+    "navigation",
+    "tabs"
+  ],
+  "tags": [
+    "animata",
+    "container"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NavTabs",
+  "files": [
+    "nav-tabs.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/container/nav-tabs",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (morphhyy)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "metis-text",
+  "title": "Metis text",
+  "description": "Hover draws an underline in from the left; on exit it retracts back out to the right.",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MetisText",
+  "files": [
+    "metis-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "as": {
+      "type": "select",
+      "label": "As",
+      "options": [
+        "span",
+        "a",
+        "p"
+      ],
+      "default": "span"
+    },
+    "groupHover": {
+      "type": "boolean",
+      "label": "Group Hover",
+      "default": false
+    },
+    "labelClassName": {
+      "type": "text",
+      "label": "Label Class Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/metis-text",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (sudhashrestha)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

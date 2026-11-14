@@ -24,7 +24,8 @@
   "registryDependencies": [],
   "props": {
     "value": {
-      "type": "number"
+      "type": "number",
+      "label": "Valor"
     }
   },
   "defaultProps": {},
@@ -40,6 +41,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

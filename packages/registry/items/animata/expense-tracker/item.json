@@ -1,0 +1,42 @@
+{
+  "name": "expense-tracker",
+  "title": "Expense Tracker",
+  "description": "Tracks your weekly spending or expenses",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "chart"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ExpenseTracker",
+  "files": [
+    "expense-tracker.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/expense-tracker",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (Sumingurung9)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

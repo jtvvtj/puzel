@@ -1,0 +1,53 @@
+{
+  "name": "avatar-list",
+  "title": "Avatar List",
+  "description": "A component that displays list of user's avatar",
+  "library": "animata",
+  "categories": [
+    "list",
+    "avatar"
+  ],
+  "tags": [
+    "animata",
+    "list"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AvatarList",
+  "files": [
+    "avatar-list.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/list/avatar-list",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (sudha_shrestha)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

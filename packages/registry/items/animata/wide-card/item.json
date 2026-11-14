@@ -1,0 +1,42 @@
+{
+  "name": "wide-card",
+  "title": "Wide Card",
+  "description": "Horizontal card skeleton with thumbnail, text lines, and a compact CTA block.",
+  "library": "animata",
+  "categories": [
+    "loader",
+    "cta",
+    "text-animation"
+  ],
+  "tags": [
+    "animata",
+    "skeleton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WideCard",
+  "files": [
+    "wide-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/skeleton/wide-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

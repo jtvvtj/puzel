@@ -1,0 +1,56 @@
+{
+  "name": "mask-text",
+  "title": "Mask Text",
+  "description": "A cursor with a mask hover effect revealing the text",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "cursor",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MaskText",
+  "files": [
+    "mask-text.tsx",
+    "use-mouse-position.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "revealText": {
+      "type": "text",
+      "label": "Texto revelado",
+      "default": "Me hace feliz PHP."
+    },
+    "originalText": {
+      "type": "text",
+      "label": "Texto original",
+      "default": "¡Adiós, mundo!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/mask-text",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (morphhyy)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,62 @@
+{
+  "name": "image-box-shadow",
+  "title": "Image Box Shadow",
+  "description": "Brings box shadow on hover",
+  "library": "animata",
+  "categories": [
+    "media",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "image"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ShadowImage",
+  "files": [
+    "image-box-shadow.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "src": {
+      "type": "textarea",
+      "label": "Imagen (URL)",
+      "default": "https://plus.unsplash.com/premium_vector-1689096672037-98309fdc7f44?bg=FFFFFF&q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    },
+    "alt": {
+      "type": "text",
+      "label": "Texto alternativo",
+      "default": "Random"
+    },
+    "shadowSize": {
+      "type": "text",
+      "label": "Shadow Size",
+      "default": "hover:shadow-lg"
+    },
+    "shadowColor": {
+      "type": "text",
+      "label": "Color de la sombra",
+      "default": "hover:shadow-green-400"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/image/image-box-shadow",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (Sumin Gurung)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

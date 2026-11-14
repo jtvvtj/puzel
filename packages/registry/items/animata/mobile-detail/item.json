@@ -1,0 +1,43 @@
+{
+  "name": "mobile-detail",
+  "title": "Mobile Detail",
+  "description": "Mobile widget",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MobileDetail",
+  "files": [
+    "mobile-detail.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/mobile-detail",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (Sumin Gurung)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

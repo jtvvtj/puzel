@@ -1,0 +1,75 @@
+{
+  "name": "pricing",
+  "title": "Pricing",
+  "description": "Pricing component that displays the pricing options of various plans in a sleek and interactive way",
+  "library": "animata",
+  "categories": [
+    "layout",
+    "pricing"
+  ],
+  "tags": [
+    "animata",
+    "section"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Pricing",
+  "files": [
+    "pricing.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "width": {
+      "type": "select",
+      "label": "Ancho",
+      "options": [
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "default": "md"
+    },
+    "outerRadius": {
+      "type": "select",
+      "label": "Outer Radius",
+      "options": [
+        "normal",
+        "rounded",
+        "moreRounded"
+      ],
+      "default": "rounded"
+    },
+    "padding": {
+      "type": "select",
+      "label": "Relleno",
+      "options": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "default": "medium"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/section/pricing",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (SatyamVyas04)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

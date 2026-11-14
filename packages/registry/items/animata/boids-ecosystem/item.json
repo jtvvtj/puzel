@@ -1,0 +1,70 @@
+{
+  "name": "boids-ecosystem",
+  "title": "Boids Ecosystem",
+  "description": "A canvas flocking simulation — separation, alignment, cohesion — that parts around your cursor like a school of fish.",
+  "library": "animata",
+  "categories": [
+    "background",
+    "cursor"
+  ],
+  "tags": [
+    "animata",
+    "background"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BoidsEcosystem",
+  "files": [
+    "boids-ecosystem.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "count": {
+      "type": "number",
+      "label": "Cantidad",
+      "default": 140
+    },
+    "cursorRadius": {
+      "type": "number",
+      "label": "Cursor Radius",
+      "default": 110
+    },
+    "background": {
+      "type": "color",
+      "label": "Background",
+      "default": "#0b0b12"
+    },
+    "agentShape": {
+      "type": "select",
+      "label": "Agent Shape",
+      "options": [
+        "triangle",
+        "dot"
+      ],
+      "default": "triangle"
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/background/boids-ecosystem",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (hari)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

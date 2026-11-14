@@ -1,0 +1,6 @@
+/* Tokens de styles/globals.css de Animata (MIT) que usa este item; animaciones con prefijo anm- */
+@theme {
+  --background-image-custom-gradient: linear-gradient( to left, rgba(136, 127, 242, 0.7) 0%, transparent 100% );
+
+}
+

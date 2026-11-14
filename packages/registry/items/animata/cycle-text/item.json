@@ -1,0 +1,42 @@
+{
+  "name": "cycle-text",
+  "title": "Cycle Text",
+  "description": "A component that cycles text over certain interval.",
+  "library": "animata",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CycleText",
+  "files": [
+    "cycle-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/cycle-text",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (ll4xmii)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

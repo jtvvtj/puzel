@@ -1,0 +1,50 @@
+{
+  "name": "scroll-reveal",
+  "title": "Scroll Reveal",
+  "description": "A component that reveals text based on the scroll position. Make sure to scroll inside the preview to see the effect.",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "testimonial",
+    "scroll"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollReveal",
+  "files": [
+    "scroll-reveal.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/scroll-reveal",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

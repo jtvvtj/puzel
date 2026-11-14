@@ -28,10 +28,14 @@
       "label": "Contenido"
     },
     "interval": {
-      "type": "number"
+      "type": "number",
+      "label": "Intervalo (s)",
+      "default": 2
     },
     "trigger": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Activar",
+      "default": true
     }
   },
   "defaultProps": {},
@@ -47,6 +51,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

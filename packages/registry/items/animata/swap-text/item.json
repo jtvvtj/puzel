@@ -1,0 +1,75 @@
+{
+  "name": "swap-text",
+  "title": "Swap Text",
+  "description": "A component that swaps text on click or hover.",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwapText",
+  "files": [
+    "swap-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "initialText": {
+      "type": "text",
+      "label": "Texto inicial",
+      "default": "Open"
+    },
+    "finalText": {
+      "type": "text",
+      "label": "Texto final",
+      "default": "Close"
+    },
+    "supportsHover": {
+      "type": "boolean",
+      "label": "Supports Hover",
+      "default": true
+    },
+    "disableClick": {
+      "type": "boolean",
+      "label": "Disable Click",
+      "default": false
+    },
+    "textClassName": {
+      "type": "text",
+      "label": "Text Class Name"
+    },
+    "initialTextClassName": {
+      "type": "text",
+      "label": "Initial Text Class Name"
+    },
+    "finalTextClassName": {
+      "type": "text",
+      "label": "Final Text Class Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/swap-text",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

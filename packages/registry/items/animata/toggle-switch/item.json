@@ -1,0 +1,47 @@
+{
+  "name": "toggle-switch",
+  "title": "Toggle Switch",
+  "description": "Animated toggle switch for on/off settings with smooth thumb transition.",
+  "library": "animata",
+  "categories": [
+    "button",
+    "toggle"
+  ],
+  "tags": [
+    "animata",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ToggleSwitch",
+  "files": [
+    "toggle-switch.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "defaultChecked": {
+      "type": "boolean",
+      "label": "Marcado por defecto",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/button/toggle-switch",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (Aadarsh Baral)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

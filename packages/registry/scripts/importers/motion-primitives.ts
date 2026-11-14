@@ -23,6 +23,7 @@ import {
   type SourceFile,
 } from './motion-libs/common'
 import { OVERRIDES } from './motion-libs/overrides-motion-primitives'
+import { polishMotionPrimitives } from './motion-primitives.polish'
 
 const LIB = 'motion-primitives'
 const REPO = 'ibelick/motion-primitives'
@@ -95,3 +96,7 @@ const jobs = index.items
   })
 
 await runAll(LIB, jobs)
+
+// etiquetas/defaults en español y demos traducidas (ver motion-primitives.polish.ts)
+const polished = polishMotionPrimitives()
+console.log(`motion-primitives (pulido): ${polished.props} props, ${polished.demos} demos`)

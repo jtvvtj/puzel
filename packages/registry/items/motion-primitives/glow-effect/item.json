@@ -24,10 +24,14 @@
   "registryDependencies": [],
   "props": {
     "scale": {
-      "type": "number"
+      "type": "number",
+      "label": "Escala",
+      "default": 1
     },
     "duration": {
-      "type": "number"
+      "type": "number",
+      "label": "Duración (s)",
+      "default": 5
     }
   },
   "defaultProps": {},
@@ -43,6 +47,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

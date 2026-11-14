@@ -3,10 +3,10 @@ import { TextLoop } from './text-loop';
 export function TextLoopBasic() {
   return (
     <TextLoop className='font-mono text-sm'>
-      <span>How can I assist you today?</span>
-      <span>Generate a logo</span>
-      <span>Create a component</span>
-      <span>Draw a diagram</span>
+      <span>¿En qué te ayudo hoy?</span>
+      <span>Genera un logo</span>
+      <span>Crea un componente</span>
+      <span>Dibuja un diagrama</span>
     </TextLoop>
   );
 }

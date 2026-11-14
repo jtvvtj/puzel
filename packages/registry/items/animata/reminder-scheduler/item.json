@@ -1,0 +1,52 @@
+{
+  "name": "reminder-scheduler",
+  "title": "Reminder Scheduler",
+  "description": "Componente \"Reminder Scheduler\" de Animata (card).",
+  "library": "animata",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ReminderScheduler",
+  "files": [
+    "reminder-scheduler.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "isRepeating": {
+      "type": "boolean",
+      "label": "Is Repeating",
+      "default": true
+    },
+    "repeatInterval": {
+      "type": "text",
+      "label": "Repeat Interval",
+      "default": "Weekly"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/reminder-scheduler",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

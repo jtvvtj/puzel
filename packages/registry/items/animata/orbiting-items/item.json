@@ -1,0 +1,63 @@
+{
+  "name": "orbiting-items",
+  "title": "Orbiting Items",
+  "description": "List component with orbiting items. The items orbit around the center of the list.",
+  "library": "animata",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "animata",
+    "list"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "OrbitingItems",
+  "files": [
+    "orbiting-items.tsx",
+    "icons.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "radius": {
+      "type": "number",
+      "label": "Radio",
+      "default": 50
+    },
+    "pauseOnHover": {
+      "type": "boolean",
+      "label": "Pausar al pasar el cursor",
+      "default": false
+    },
+    "backgroundClassName": {
+      "type": "text",
+      "label": "Background Class Name"
+    },
+    "containerClassName": {
+      "type": "text",
+      "label": "Container Class Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/list/orbiting-items",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

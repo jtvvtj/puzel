@@ -28,10 +28,14 @@
       "label": "Contenido"
     },
     "intensity": {
-      "type": "number"
+      "type": "number",
+      "label": "Intensidad",
+      "default": 0.6
     },
     "range": {
-      "type": "number"
+      "type": "number",
+      "label": "Alcance",
+      "default": 100
     },
     "actionArea": {
       "type": "select",
@@ -39,7 +43,9 @@
         "self",
         "parent",
         "global"
-      ]
+      ],
+      "label": "Área de acción",
+      "default": "self"
     }
   },
   "defaultProps": {},
@@ -55,6 +61,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }

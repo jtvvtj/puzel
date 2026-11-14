@@ -1,0 +1,42 @@
+{
+  "name": "four",
+  "title": "Four",
+  "description": "Bento grid with four items",
+  "library": "animata",
+  "categories": [
+    "layout",
+    "card",
+    "feature"
+  ],
+  "tags": [
+    "animata",
+    "bento-grid"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Four",
+  "files": [
+    "four.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/bento-grid/four",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

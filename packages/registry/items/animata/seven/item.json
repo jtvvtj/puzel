@@ -1,0 +1,42 @@
+{
+  "name": "seven",
+  "title": "Seven",
+  "description": "Bento grid with seven items",
+  "library": "animata",
+  "categories": [
+    "layout",
+    "card",
+    "feature"
+  ],
+  "tags": [
+    "animata",
+    "bento-grid"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Seven",
+  "files": [
+    "seven.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/bento-grid/seven",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

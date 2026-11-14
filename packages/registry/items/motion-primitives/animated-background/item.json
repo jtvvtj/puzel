@@ -28,10 +28,13 @@
       "label": "Contenido"
     },
     "defaultValue": {
-      "type": "text"
+      "type": "text",
+      "label": "Valor inicial"
     },
     "enableHover": {
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Activar al pasar el cursor",
+      "default": false
     }
   },
   "defaultProps": {},
@@ -47,6 +50,6 @@
     "licenseKind": "permissive",
     "author": "ibelick"
   },
-  "status": "ok",
+  "status": "untested",
   "addedAt": "2026-11-13"
 }
