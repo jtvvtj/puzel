@@ -1,0 +1,86 @@
+{
+  "name": "order-success",
+  "title": "Pedido confirmado",
+  "description": "Confirmación de compra con check, confeti, resumen del pedido y acciones.",
+  "library": "tgh-mobile",
+  "categories": [
+    "mobile-screen",
+    "feedback"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "éxito",
+    "confirmación",
+    "pedido",
+    "ecommerce"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "OrderSuccess",
+  "files": [
+    "order-success.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "tgh-mobile/kit"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "¡Pedido confirmado!"
+    },
+    "message": {
+      "type": "textarea",
+      "label": "Mensaje",
+      "default": "Gracias por tu compra, Camila. Te avisaremos cuando tu pedido salga a reparto."
+    },
+    "orderId": {
+      "type": "text",
+      "label": "N.º de pedido",
+      "default": "#TG-20481"
+    },
+    "total": {
+      "type": "text",
+      "label": "Total",
+      "default": "$146.952"
+    },
+    "eta": {
+      "type": "text",
+      "label": "Entrega estimada",
+      "default": "Martes 18 de noviembre"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#16a34a"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/tgh-mobile/order-success",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tgh"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

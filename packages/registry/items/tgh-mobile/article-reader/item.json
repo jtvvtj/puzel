@@ -1,0 +1,81 @@
+{
+  "name": "article-reader",
+  "title": "Lector de artículos",
+  "description": "Lectura con tamaño de letra ajustable, temas claro/sepia/oscuro y guardar.",
+  "library": "tgh-mobile",
+  "categories": [
+    "mobile-screen",
+    "media"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "noticias",
+    "artículo",
+    "lectura",
+    "blog"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "ArticleReader",
+  "files": [
+    "article-reader.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "tgh-mobile/kit"
+  ],
+  "props": {
+    "category": {
+      "type": "text",
+      "label": "Categoría",
+      "default": "Ciencia"
+    },
+    "title": {
+      "type": "textarea",
+      "label": "Título",
+      "default": "Lo que los glaciares de la Patagonia nos están diciendo"
+    },
+    "author": {
+      "type": "text",
+      "label": "Autor",
+      "default": "Daniela Briones"
+    },
+    "readTime": {
+      "type": "text",
+      "label": "Tiempo de lectura",
+      "default": "7 min de lectura"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#0369a1"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/tgh-mobile/article-reader",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tgh"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,124 @@
+{
+  "name": "image-background",
+  "title": "ImageBackground",
+  "description": "Imagen de fondo que cubre el contenedor con capa oscura opcional y contenido encima.",
+  "library": "gluestack",
+  "categories": [
+    "media",
+    "hero"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "ImageBackground",
+  "files": [
+    "image-background.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box",
+    "gluestack/button",
+    "gluestack/text"
+  ],
+  "props": {
+    "src": {
+      "type": "text",
+      "label": "URL de la imagen",
+      "default": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=70"
+    },
+    "overlay": {
+      "type": "number",
+      "label": "Capa oscura (0–1)",
+      "default": 0.35,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "height": {
+      "type": "number",
+      "label": "Alto",
+      "default": 240,
+      "min": 120,
+      "max": 600
+    },
+    "rounded": {
+      "type": "select",
+      "label": "Esquinas",
+      "default": "xl",
+      "options": [
+        {
+          "label": "none",
+          "value": "none"
+        },
+        {
+          "label": "md",
+          "value": "md"
+        },
+        {
+          "label": "lg",
+          "value": "lg"
+        },
+        {
+          "label": "xl",
+          "value": "xl"
+        },
+        {
+          "label": "2xl",
+          "value": "2xl"
+        }
+      ]
+    },
+    "resizeMode": {
+      "type": "select",
+      "label": "Ajuste",
+      "default": "cover",
+      "options": [
+        {
+          "label": "cover",
+          "value": "cover"
+        },
+        {
+          "label": "contain",
+          "value": "contain"
+        },
+        {
+          "label": "stretch",
+          "value": "stretch"
+        },
+        {
+          "label": "center",
+          "value": "center"
+        }
+      ]
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/image-background",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

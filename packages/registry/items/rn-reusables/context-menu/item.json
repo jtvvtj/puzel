@@ -1,0 +1,54 @@
+{
+  "name": "context-menu",
+  "title": "Context Menu",
+  "description": "Menú contextual que se abre con clic derecho o al mantener presionado, con atajos, casillas y radios.",
+  "library": "rn-reusables",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "ContextMenu",
+  "files": [
+    "context-menu.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "rn-reusables/text",
+    "rn-reusables/popover",
+    "rn-reusables/dropdown-menu"
+  ],
+  "props": {
+    "defaultOpen": {
+      "type": "boolean",
+      "label": "Abierto al inicio",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactnativereusables.com/docs/components/context-menu",
+    "repo": "https://github.com/founded-labs/react-native-reusables",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Founded Labs (React Native Reusables)",
+    "attribution": "Port a StyleSheet (sin NativeWind) de Founded Labs (React Native Reusables), licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

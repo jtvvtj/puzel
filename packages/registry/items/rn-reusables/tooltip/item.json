@@ -1,0 +1,54 @@
+{
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "Globo de ayuda al pasar el cursor (web) o mantener presionado (nativo), arriba o abajo.",
+  "library": "rn-reusables",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Tooltip",
+  "files": [
+    "tooltip.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "rn-reusables/text",
+    "rn-reusables/popover",
+    "rn-reusables/button"
+  ],
+  "props": {
+    "defaultOpen": {
+      "type": "boolean",
+      "label": "Abierto al inicio",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 220,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactnativereusables.com/docs/components/tooltip",
+    "repo": "https://github.com/founded-labs/react-native-reusables",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Founded Labs (React Native Reusables)",
+    "attribution": "Port a StyleSheet (sin NativeWind) de Founded Labs (React Native Reusables), licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

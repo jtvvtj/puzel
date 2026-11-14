@@ -1,0 +1,87 @@
+{
+  "name": "calendar",
+  "title": "Calendario",
+  "description": "Calendario mensual con puntos de eventos, selección de día y agenda.",
+  "library": "tgh-mobile",
+  "categories": [
+    "mobile-screen",
+    "dashboard",
+    "list"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "calendario",
+    "agenda",
+    "eventos"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Calendar",
+  "files": [
+    "calendar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "tgh-mobile/kit"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Agenda"
+    },
+    "month": {
+      "type": "text",
+      "label": "Mes",
+      "default": "Noviembre 2026"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#6366f1"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    },
+    "startOffset": {
+      "type": "number",
+      "label": "Día de inicio (0 = lunes)",
+      "default": 6,
+      "min": 0,
+      "max": 6,
+      "step": 1
+    },
+    "days": {
+      "type": "number",
+      "label": "Días del mes",
+      "default": 30,
+      "min": 28,
+      "max": 31,
+      "step": 1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/tgh-mobile/calendar",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tgh"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

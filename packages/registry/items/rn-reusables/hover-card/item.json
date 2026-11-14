@@ -1,0 +1,55 @@
+{
+  "name": "hover-card",
+  "title": "Hover Card",
+  "description": "Tarjeta de vista previa al pasar el cursor (web) o mantener presionado (nativo).",
+  "library": "rn-reusables",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "HoverCard",
+  "files": [
+    "hover-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "rn-reusables/popover",
+    "rn-reusables/avatar",
+    "rn-reusables/button",
+    "rn-reusables/text"
+  ],
+  "props": {
+    "defaultOpen": {
+      "type": "boolean",
+      "label": "Abierto al inicio",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactnativereusables.com/docs/components/hover-card",
+    "repo": "https://github.com/founded-labs/react-native-reusables",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Founded Labs (React Native Reusables)",
+    "attribution": "Port a StyleSheet (sin NativeWind) de Founded Labs (React Native Reusables), licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

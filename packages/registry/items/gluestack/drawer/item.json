@@ -1,0 +1,107 @@
+{
+  "name": "drawer",
+  "title": "Drawer",
+  "description": "Panel lateral (izquierda, derecha, arriba o abajo) con encabezado, cuerpo, pie y cierre.",
+  "library": "gluestack",
+  "categories": [
+    "dialog",
+    "navigation"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Drawer",
+  "files": [
+    "drawer.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box",
+    "gluestack/avatar",
+    "gluestack/button",
+    "gluestack/text"
+  ],
+  "props": {
+    "isOpen": {
+      "type": "boolean",
+      "label": "Abierto",
+      "default": true
+    },
+    "anchor": {
+      "type": "select",
+      "label": "Borde",
+      "default": "left",
+      "options": [
+        {
+          "label": "left",
+          "value": "left"
+        },
+        {
+          "label": "right",
+          "value": "right"
+        },
+        {
+          "label": "top",
+          "value": "top"
+        },
+        {
+          "label": "bottom",
+          "value": "bottom"
+        }
+      ]
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "default": "md",
+      "options": [
+        {
+          "label": "sm",
+          "value": "sm"
+        },
+        {
+          "label": "md",
+          "value": "md"
+        },
+        {
+          "label": "lg",
+          "value": "lg"
+        },
+        {
+          "label": "full",
+          "value": "full"
+        }
+      ]
+    },
+    "closeOnOverlayClick": {
+      "type": "boolean",
+      "label": "Cerrar al tocar el fondo",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 500,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/drawer",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}
