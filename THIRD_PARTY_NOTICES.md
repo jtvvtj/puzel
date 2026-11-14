@@ -3,10 +3,10 @@
 <!-- Archivo generado por packages/registry/scripts/notices.ts — no editar a mano. -->
 <!-- Regenerar: pnpm --filter @tgh/registry notices -->
 
-Este repositorio incluye código de **26 librerías de terceros** (3.902 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
+Este repositorio incluye código de **34 librerías de terceros** (4.772 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
 
 > [!WARNING]
-> **Aceternity UI**, **Animate UI**, **React Bits** tienen licencias **restringidas**: se pueden usar dentro de aplicaciones, pero no redistribuir ni vender los componentes en sí. Por eso el Studio los marca como «Uso privado» y el exportador los excluye de cualquier export público.
+> **Aceternity UI**, **Animate UI**, **React Bits** tienen licencias **restringidas**: se pueden usar dentro de aplicaciones, pero no redistribuir ni vender los componentes en sí. Por eso el Studio los marca como «Uso privado» y el exportador del canvas advierte y los señala en el README y THIRD_PARTY_NOTICES del proyecto exportado.
 
 Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.md).
 
@@ -18,10 +18,13 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | [Aceternity UI](#aceternity-ui) | 117 | Aceternity UI License | Restringida (uso privado, no redistribuir) | <https://ui.aceternity.com> |
 | [Animate UI](#animate-ui) | 132 | MIT + Commons Clause | Restringida (uso privado, no redistribuir) | <https://github.com/imskyleen/animate-ui> |
 | [Blocks.so](#blocksso) | 58 | MIT | Permisiva | <https://github.com/ephraimduncan/blocks> |
+| [BoldKit](#boldkit) | 90 | MIT | Permisiva | <https://github.com/ANIBIT14/boldkit> |
 | [coss ui](#coss-ui) | 586 | MIT | Permisiva | <https://github.com/cosscom/ui> |
 | [Cult UI](#cult-ui) | 114 | MIT | Permisiva | <https://github.com/nolly-studio/cult-ui> |
+| [Dashboard Blocks](#dashboard-blocks) | 212 | MIT | Permisiva | <https://github.com/LGLabGreg/dashboardblocks> |
 | [Dice UI](#dice-ui) | 139 | MIT | Permisiva | <https://github.com/sadmann7/diceui> |
 | [Eldora UI](#eldora-ui) | 51 | MIT | Permisiva | <https://github.com/karthikmudunuri/eldoraui> |
+| [EvilCharts](#evilcharts) | 141 | MIT | Permisiva | <https://github.com/legions-developer/evilcharts> |
 | [Fancy Components](#fancy-components) | 39 | MIT | Permisiva | <https://github.com/danielpetho/fancy> |
 | [gluestack-ui](#gluestack-ui) | 35 | MIT | Permisiva | <https://github.com/gluestack/gluestack-ui> |
 | [HextaUI](#hextaui) | 26 | MIT | Permisiva | <https://github.com/preetsuthar17/hextaui> |
@@ -31,15 +34,20 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | [Magic UI](#magic-ui) | 172 | MIT | Permisiva | <https://github.com/magicuidesign/magicui> |
 | [Motion Primitives](#motion-primitives) | 33 | MIT | Permisiva | <https://github.com/ibelick/motion-primitives> |
 | [React Bits](#react-bits) | 216 | MIT+Commons-Clause | Restringida (uso privado, no redistribuir) | <https://github.com/DavidHDev/react-bits> |
+| [RetroUI](#retroui) | 53 | MIT | Permisiva | <https://github.com/Logging-Studio/RetroUI> |
 | [ReUI](#reui) | 23 | MIT | Permisiva | <https://github.com/keenthemes/reui> |
 | [React Native Reusables](#react-native-reusables) | 22 | MIT | Permisiva | <https://github.com/founded-labs/react-native-reusables> |
 | [shadcn/ui](#shadcnui) | 193 | MIT | Permisiva | <https://github.com/shadcn-ui/ui> |
 | [SmoothUI](#smoothui) | 261 | MIT | Permisiva | <https://github.com/educlopez/smoothui> |
 | [Spectrum UI](#spectrum-ui) | 269 | Apache-2.0 | Permisiva | <https://github.com/arihantcodes/spectrum-ui> |
+| [Systaliko UI](#systaliko-ui) | 101 | MIT | Permisiva | <https://github.com/YoucefBnm/Systaliko-UI> |
 | [Tailark](#tailark) | 189 | MIT | Permisiva | <https://github.com/tailark/blocks> |
 | [Tremor](#tremor) | 37 | Apache-2.0 | Permisiva | <https://github.com/tremorlabs/tremor> |
 | [UI Layouts](#ui-layouts) | 267 | MIT | Permisiva | <https://github.com/ui-layouts/uilayouts> |
+| [Uiable](#uiable) | 127 | MIT | Permisiva | <https://github.com/codedthemes/uiable> |
 | [UI TripleD](#ui-tripled) | 152 | MIT | Permisiva | <https://github.com/moumen-soliman/uitripled> |
+| [Uiverse](#uiverse) | 60 | MIT | Permisiva | <https://github.com/uiverse-io/galaxy> |
+| [Wigggle UI](#wigggle-ui) | 86 | MIT | Permisiva | <https://github.com/wigggle-ui/ui> |
 
 ## Librerías vendorizadas
 
@@ -210,6 +218,44 @@ SOFTWARE.
 
 </details>
 
+### BoldKit
+
+- **Carpeta:** `packages/registry/items/boldkit/` (90 componentes)
+- **Sitio:** <https://boldkit.dev>
+- **Repositorio:** <https://github.com/ANIBIT14/boldkit>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Librería neubrutalista (bordes gruesos, sombras duras).
+- **Autores:** BoldKit
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2025 BoldKit
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
 ### coss ui
 
 - **Carpeta:** `packages/registry/items/coss/` (586 componentes)
@@ -274,6 +320,43 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 </details>
 
+### Dashboard Blocks
+
+- **Carpeta:** `packages/registry/items/dashboardblocks/` (212 componentes)
+- **Sitio:** <https://www.dashboardblocks.com>
+- **Repositorio:** <https://github.com/LGLabGreg/dashboardblocks>
+- **Licencia:** MIT — Permisiva
+- **Autores:** LGLabGreg
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2025 dashboardblocks
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
 ### Dice UI
 
 - **Carpeta:** `packages/registry/items/diceui/` (139 componentes)
@@ -327,6 +410,44 @@ SOFTWARE.
 MIT License
 
 Copyright (c) Mudunuri Bhaskara Karthikeya Varma
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
+### EvilCharts
+
+- **Carpeta:** `packages/registry/items/evilcharts/` (141 componentes)
+- **Sitio:** <https://evilcharts.com>
+- **Repositorio:** <https://github.com/legions-developer/evilcharts>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Solo los charts basados en recharts; los de echarts se omiten (paquete no instalado).
+- **Autores:** Gurbinder
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2026 Gurbinder
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -672,6 +793,44 @@ The same restriction covers the React Bits tools (Background Studio, Texture Lab
 What you make with the tools is yours to use. You can use exported code, images, videos, and audio files in any personal or commercial application, website, or product, including paid ones. **You may not sell or redistribute the exports on their own, either individually or as the product itself, such as a sound, texture, background, or template pack.**
 
 ## No Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
+### RetroUI
+
+- **Carpeta:** `packages/registry/items/retroui/` (53 componentes)
+- **Sitio:** <https://retroui.dev>
+- **Repositorio:** <https://github.com/Logging-Studio/RetroUI>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Componentes estilo neobrutalista sobre Base UI.
+- **Autores:** Arif Hossain
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2024 Arif Hossain
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
@@ -1041,6 +1200,43 @@ Apache License
 
 </details>
 
+### Systaliko UI
+
+- **Carpeta:** `packages/registry/items/systaliko-ui/` (101 componentes)
+- **Sitio:** <https://systaliko-ui.vercel.app>
+- **Repositorio:** <https://github.com/YoucefBnm/Systaliko-UI>
+- **Licencia:** MIT — Permisiva
+- **Autores:** Youcef Benmessabih
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2025 Youcef Benmessabih
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
 ### Tailark
 
 - **Carpeta:** `packages/registry/items/tailark/` (189 componentes)
@@ -1373,6 +1569,44 @@ SOFTWARE.
 
 </details>
 
+### Uiable
+
+- **Carpeta:** `packages/registry/items/uiable/` (127 componentes)
+- **Sitio:** <https://uiable.com>
+- **Repositorio:** <https://github.com/codedthemes/uiable>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Solo los bloques (secciones de página); las ~800 variantes de UI se omiten para no duplicar shadcn.
+- **Autores:** CodedThemes
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2026 CodedThemes
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
 ### UI TripleD
 
 - **Carpeta:** `packages/registry/items/uitripled/` (152 componentes)
@@ -1388,6 +1622,74 @@ SOFTWARE.
 MIT License
 
 Copyright (c) 2026 uitripled
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+</details>
+
+### Uiverse
+
+- **Carpeta:** `packages/registry/items/uiverse/` (60 componentes)
+- **Sitio:** <https://uiverse.io>
+- **Repositorio:** <https://github.com/uiverse-io/galaxy>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Elementos HTML/CSS de la comunidad de Uiverse.io (repo galaxy, MIT), convertidos a JSX con @tgh/html2jsx. Cada item acredita a su autor original.
+- **Autores:** 3bdel3ziz-T, AmIt-DasIT, Arqui9897, JaydipPrajapati1910, JkHuger, LilaRest, Na3ar-17, Navarog21, Praashoo7, Pradeepsaranbishnoi, Ratinax, Saiyed-Tanvir y 31 más
+- **Atribución:** From Uiverse.io by 3bdel3ziz-T
+- **Atribución:** From Uiverse.io by AmIt-DasIT
+- **Atribución:** From Uiverse.io by Arqui9897
+- **Atribución:** From Uiverse.io by JaydipPrajapati1910
+- **Atribución:** From Uiverse.io by JkHuger
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2023 Uiverse.io
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
+### Wigggle UI
+
+- **Carpeta:** `packages/registry/items/wigggle-ui/` (86 componentes)
+- **Sitio:** <https://wigggle-ui.vercel.app>
+- **Repositorio:** <https://github.com/wigggle-ui/ui>
+- **Licencia:** MIT — Permisiva
+- **Autores:** wigggle-ui
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2025 wigggle-ui
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
