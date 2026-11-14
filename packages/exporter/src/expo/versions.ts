@@ -15,6 +15,7 @@ export const EXPO_RUNTIME_VERSIONS = {
   // `expo start --web` (los componentes del libro ya se probaron con react-native-web)
   'react-dom': '19.3.0',
   'react-native-web': '~0.21.4',
+  '@expo/metro-runtime': '~58.0.17',
 } as const
 
 export const EXPO_DEV_VERSIONS = {
@@ -24,3 +25,18 @@ export const EXPO_DEV_VERSIONS = {
 
 /** Paquetes que nunca se agregan al package.json de Expo aunque un item los declare. */
 export const EXPO_IGNORED_DEPS = new Set(['react-native-web', 'react', 'react-dom', 'react-native'])
+
+/**
+ * Paquetes con módulo nativo: se recomiendan con `npx expo install` (elige la versión del SDK).
+ * Para el resto se usa la versión del registry.
+ */
+export const EXPO_NATIVE_HINTS = new Set([
+  'react-native-reanimated',
+  'react-native-gesture-handler',
+  'react-native-svg',
+  'react-native-screens',
+  'expo-linear-gradient',
+  'expo-blur',
+  'expo-haptics',
+  '@expo/vector-icons',
+])

@@ -14,6 +14,7 @@ import { FILL_HEIGHT_LABELS, HEIGHT_PROP, VIEW_PROP, isFillItem, defaultView } f
 import { items, initialProps } from '@/lib/registry'
 import { renderSpec } from './primitives-render'
 import { RegistryNode } from './registry-node'
+import { IconPickerField } from './IconPickerField'
 
 type AnyProps = Record<string, unknown>
 type PuckCtx = { dragRef?: ((el: Element | null) => void) | null; isEditing?: boolean }
@@ -67,7 +68,11 @@ function primitiveField(f: PrimitiveField): Field {
     case 'code':
       return { type: 'custom', label: f.label, render: ({ value, onChange }) => <CodeField value={value} onChange={onChange} label={f.label} /> }
     case 'icon':
-      return { type: 'text', label: `${f.label} (Iconify, ej. lucide:star)` }
+      return {
+        type: 'custom',
+        label: f.label,
+        render: ({ value, onChange }) => <IconPickerField value={value} onChange={onChange} label={f.label} optional={/opcional/i.test(f.label)} />,
+      }
   }
 }
 

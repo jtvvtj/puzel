@@ -1,0 +1,103 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Expo: App.tsx > genera App.tsx con react-native y omite lo solo-web (snapshot) 1`] = `
+"import { StatusBar } from "expo-status-bar"
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native"
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context"
+
+import { Button } from "@/components/mob/button/button"
+import CardDemo from "@/components/mob/card/demo"
+import { Hero } from "@/components/mob/hero/hero"
+
+/** Perfil móvil — pantalla generada con el Canvas de tgh (Expo / React Native). */
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.safeArea1}>
+        <ScrollView
+          contentContainerStyle={styles.content1}
+          contentInsetAdjustmentBehavior="automatic"
+        >
+          <View style={styles.section1}>
+            <View style={styles.stack1}>
+              <Text accessibilityRole="header" style={styles.heading1}>
+                Hola, Camila
+              </Text>
+              <Text style={styles.text1}>Tienes 3 pedidos en camino.</Text>
+              <Button variant="outline" disabled={false}>
+                Ver pedidos
+              </Button>
+              {/* Omitido: acme/button es un componente solo web (react) */}
+              <Pressable
+                accessibilityRole="button"
+                style={styles.button1}
+                onPress={() => Linking.openURL("https://example.com/ayuda")}
+              >
+                <Text style={styles.buttonLabel1}>Soporte</Text>
+              </Pressable>
+            </View>
+          </View>
+          <CardDemo />
+          <View style={styles.fill1}>
+            <Hero title="Bienvenida" />
+          </View>
+          {/* JSX personalizado omitido (solo web): MiBloque */}
+        </ScrollView>
+        <StatusBar style="dark" />
+      </SafeAreaView>
+    </SafeAreaProvider>
+  )
+}
+
+const styles = StyleSheet.create({
+  heading1: {
+    fontSize: 36,
+    lineHeight: 41,
+    fontWeight: "700",
+    letterSpacing: -0.5,
+    color: "#0a0a0a",
+  },
+  text1: { fontSize: 16, lineHeight: 24, color: "#737373" },
+  button1: {
+    height: 40,
+    paddingHorizontal: 16,
+    borderRadius: 6,
+    alignItems: "center",
+    justifyContent: "center",
+    alignSelf: "stretch",
+    backgroundColor: "#171717",
+  },
+  buttonLabel1: { color: "#fafafa", fontSize: 14, fontWeight: "500" },
+  stack1: { flexDirection: "column", gap: 16, alignItems: "stretch", justifyContent: "flex-start" },
+  section1: {
+    width: "100%",
+    backgroundColor: "#f5f5f5",
+    paddingVertical: 48,
+    paddingHorizontal: 16,
+  },
+  fill1: { width: "100%", height: 320, overflow: "hidden", position: "relative" },
+  safeArea1: { flex: 1, backgroundColor: "#ffffff" },
+  content1: { flexGrow: 1, gap: 16, paddingBottom: 32 },
+})
+"
+`;
+
+exports[`Expo: proyecto > árbol de archivos (snapshot) 1`] = `
+[
+  ".gitignore",
+  "app.json",
+  "App.tsx",
+  "babel.config.js",
+  "index.ts",
+  "package.json",
+  "README.md",
+  "src/components/mob/button/button.tsx",
+  "src/components/mob/card/card.tsx",
+  "src/components/mob/card/demo.tsx",
+  "src/components/mob/hero/hero.tsx",
+  "src/components/mob/text/text.tsx",
+  "src/components/mob/text/theme.ts",
+  "THIRD_PARTY_NOTICES.md",
+  "tsconfig.json",
+]
+`;

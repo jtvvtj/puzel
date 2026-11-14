@@ -210,6 +210,35 @@ const BTN_VARIANT_LABELS = { default: 'Primario', secondary: 'Secundario', outli
 const BTN_SIZE = { sm: 'h-8 px-3 text-sm', md: 'h-10 px-4 text-sm', lg: 'h-11 px-6 text-base' }
 const BTN_SIZE_LABELS = { sm: 'Pequeño', md: 'Mediano', lg: 'Grande' }
 
+const CARD_PAD = { none: '', sm: 'p-4', md: 'p-6', lg: 'p-8' }
+const CARD_VARIANT = {
+  default: 'border bg-card text-card-foreground shadow-sm',
+  muted: 'bg-muted/60',
+  outline: 'border border-dashed',
+  elevated: 'border bg-card text-card-foreground shadow-xl',
+  primary: 'bg-primary text-primary-foreground shadow-sm',
+}
+const CARD_VARIANT_LABELS = { default: 'Tarjeta', muted: 'Suave', outline: 'Contorno punteado', elevated: 'Elevada', primary: 'Primaria' }
+const CARD_ROUNDED = { md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl' }
+
+const BADGE_BASE = 'inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap'
+const BADGE_VARIANT = {
+  default: 'bg-primary text-primary-foreground',
+  secondary: 'bg-secondary text-secondary-foreground',
+  outline: 'border text-foreground',
+  success: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400',
+  warning: 'bg-amber-500/15 text-amber-700 dark:text-amber-400',
+  destructive: 'bg-destructive/15 text-destructive',
+}
+const BADGE_VARIANT_LABELS = { default: 'Primaria', secondary: 'Secundaria', outline: 'Contorno', success: 'Éxito', warning: 'Aviso', destructive: 'Peligro' }
+
+const DIVIDER_SPACING = { none: '', sm: 'my-2', md: 'my-6', lg: 'my-10' }
+
+const INPUT_BASE =
+  'w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+const INPUT_TYPES = { text: 'text', email: 'email', password: 'password', search: 'search', tel: 'tel', url: 'url', number: 'number', date: 'date', textarea: 'textarea' }
+const INPUT_TYPE_LABELS = { text: 'Texto', email: 'Email', password: 'Contraseña', search: 'Búsqueda', tel: 'Teléfono', url: 'URL', number: 'Número', date: 'Fecha', textarea: 'Área de texto' }
+
 /* ─────────────────────────── primitivas ─────────────────────────── */
 
 export const DEFAULT_CUSTOM_JSX = `export default function BloquePersonalizado() {
@@ -449,6 +478,87 @@ export const PRIMITIVES: PrimitiveDef[] = [
         className: cx(BTN_BASE, pick(BTN_VARIANT, p.variant, 'default'), pick(BTN_SIZE, p.size, 'md'), p.fullWidth === true && 'w-full'),
         children,
       }
+    },
+  },
+  {
+    name: 'Card',
+    label: 'Tarjeta',
+    description: 'Caja con borde y fondo de tarjeta (estilo shadcn) que contiene otros bloques.',
+    category: 'layout',
+    icon: 'square',
+    fields: {
+      children: { type: 'slot', label: 'Contenido' },
+      padding: { type: 'select', label: 'Relleno', options: opts(CARD_PAD, SIZE_LABELS) },
+      gap: { type: 'select', label: 'Separación interna', options: opts(GAP, GAP_LABELS) },
+      variant: { type: 'select', label: 'Estilo', options: opts(CARD_VARIANT, CARD_VARIANT_LABELS) },
+      rounded: { type: 'select', label: 'Bordes redondeados', options: opts(CARD_ROUNDED, { md: 'M', lg: 'L', xl: 'XL', '2xl': '2XL', '3xl': '3XL' }) },
+    },
+    defaultProps: { children: [], padding: 'md', gap: '4', variant: 'default', rounded: 'xl' },
+    spec: (p) => ({
+      tag: 'div',
+      className: cx('flex min-w-0 flex-col', pick(CARD_VARIANT, p.variant, 'default'), pick(CARD_PAD, p.padding, 'md'), pick(GAP, p.gap, '4'), pick(CARD_ROUNDED, p.rounded, 'xl')),
+      slot: 'children',
+    }),
+  },
+  {
+    name: 'Badge',
+    label: 'Insignia',
+    description: 'Etiqueta pequeña (estado, novedad, categoría).',
+    category: 'content',
+    icon: 'badge',
+    fields: {
+      text: { type: 'text', label: 'Texto' },
+      variant: { type: 'select', label: 'Variante', options: opts(BADGE_VARIANT, BADGE_VARIANT_LABELS) },
+      icon: { type: 'icon', label: 'Ícono (opcional)' },
+    },
+    defaultProps: { text: 'Nuevo', variant: 'secondary', icon: '' },
+    spec: (p) => {
+      const icon = safeIconName(p.icon, '')
+      const children: SpecChild[] = []
+      if (icon) children.push({ iconify: { icon, width: 12, height: 12 } })
+      children.push(str(p.text))
+      return { tag: 'span', className: cx(BADGE_BASE, pick(BADGE_VARIANT, p.variant, 'secondary')), children }
+    },
+  },
+  {
+    name: 'Divider',
+    label: 'Separador',
+    description: 'Línea horizontal para separar contenido.',
+    category: 'layout',
+    icon: 'minus',
+    fields: { spacing: { type: 'select', label: 'Margen vertical', options: opts(DIVIDER_SPACING, SIZE_LABELS) } },
+    defaultProps: { spacing: 'md' },
+    spec: (p) => ({ tag: 'hr', className: cx('w-full border-0 border-t border-border', pick(DIVIDER_SPACING, p.spacing, 'md')) }),
+  },
+  {
+    name: 'Input',
+    label: 'Campo de texto',
+    description: 'Campo de formulario con etiqueta (texto, email, contraseña, búsqueda…).',
+    category: 'content',
+    icon: 'text-cursor-input',
+    fields: {
+      label: { type: 'text', label: 'Etiqueta (vacío = sin etiqueta)' },
+      name: { type: 'text', label: 'Nombre (name)' },
+      inputType: { type: 'select', label: 'Tipo', options: opts(INPUT_TYPES, INPUT_TYPE_LABELS) },
+      placeholder: { type: 'text', label: 'Texto de ejemplo' },
+      hint: { type: 'text', label: 'Ayuda (opcional)' },
+      required: { type: 'radio', label: 'Obligatorio', options: BOOL },
+    },
+    defaultProps: { label: 'Correo electrónico', name: 'email', inputType: 'email', placeholder: 'tu@correo.com', hint: '', required: false },
+    spec: (p) => {
+      const type = Object.hasOwn(INPUT_TYPES, str(p.inputType)) ? str(p.inputType) : 'text'
+      const name = str(p.name).replace(/[^\w-]/g, '').slice(0, 60)
+      const label = str(p.label)
+      const hint = str(p.hint)
+      const input: ElementSpec =
+        type === 'textarea'
+          ? { tag: 'textarea', attrs: { name: name || undefined, placeholder: str(p.placeholder) || undefined, required: p.required === true || undefined, rows: 4 }, className: cx(INPUT_BASE, 'min-h-24 py-2') }
+          : { tag: 'input', attrs: { type, name: name || undefined, placeholder: str(p.placeholder) || undefined, required: p.required === true || undefined }, className: cx(INPUT_BASE, 'h-10') }
+      const children: SpecChild[] = []
+      if (label) children.push({ tag: 'span', className: 'text-sm font-medium', children: [label] })
+      children.push(input)
+      if (hint) children.push({ tag: 'span', className: 'text-xs text-muted-foreground', children: [hint] })
+      return { tag: 'label', className: 'flex w-full flex-col gap-1.5', children }
     },
   },
   {

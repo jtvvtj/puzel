@@ -8,7 +8,8 @@
     "./primitives": "./src/primitives.ts",
     "./registry-node": "./src/registry-node.ts",
     "./jsx": "./src/jsx.ts",
-    "./types": "./src/types.ts"
+    "./types": "./src/types.ts",
+    "./expo": "./src/expo/index.ts"
   },
   "scripts": {
     "test": "vitest run --passWithNoTests",
