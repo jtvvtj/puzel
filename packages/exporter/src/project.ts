@@ -7,6 +7,8 @@ import { tryFormatTsx } from './format'
 import { depName, importSpecifiers, packageName, parseRegSpecifier, rewriteRegistryImports } from './imports'
 import { generatePageSource, type CustomComponentFile } from './page'
 import { isRestricted } from './registry-node'
+import { shadcnCommands as buildShadcnCommands } from './shadcn'
+import { PERMISSIVE_ICON_SETS } from './icons'
 import type { FileMap, LibraryInfo, ManifestEntry, ManifestLike, PuckData } from './types'
 import { BASE_RUNTIME_DEPS, FALLBACK_VERSIONS, REGISTRY_VERSIONS, TOOLING_VERSIONS } from './versions'
 
@@ -50,6 +52,8 @@ export interface ExportResult {
   commands: { label: string; command: string }[]
   /** comandos `npx shadcn add` alternativos para items que vienen de registries shadcn */
   shadcnCommands: string[]
+  /** `pnpm add …` con las dependencias npm de runtime (para la opción "solo código") */
+  installCommand: string
 }
 
 const DEFAULT_UTILS = `import { clsx, type ClassValue } from "clsx"
@@ -234,7 +238,7 @@ export async function exportProject(input: ExportInput): Promise<ExportResult> {
       null,
       2,
     ) + '\n'
-  files['THIRD_PARTY_NOTICES.md'] = noticesMd(libraries, licenseTexts, restricted)
+  files['THIRD_PARTY_NOTICES.md'] = noticesMd(libraries, licenseTexts, restricted, page.icons)
 
   const commands = [
     { label: 'Instalar dependencias', command: 'pnpm install' },
@@ -242,7 +246,14 @@ export async function exportProject(input: ExportInput): Promise<ExportResult> {
     { label: 'Build de producción', command: 'pnpm build' },
     { label: 'Con npm', command: 'npm install && npm run dev' },
   ]
-  const shadcnCommands = includedItems.filter((it) => /\.json($|\?)/.test(it.source.url)).map((it) => `npx shadcn@latest add "${it.source.url}"`)
+  // solo los items usados directamente (los transitivos los trae el propio CLI de shadcn)
+  const directIds = new Set(page.items.map((p) => p.item.id))
+  const shadcnCommands = buildShadcnCommands(includedItems.filter((it) => directIds.has(it.id))).map((c) => c.command)
+  const installCommand = `pnpm add ${Object.entries(sortObj(dependencies))
+    .filter(([k]) => k !== 'react' && k !== 'react-dom')
+    .map(([k, v]) => (v === 'latest' ? k : `${k}@${v}`))
+    .map((s) => (/^[\w@/.^~-]+$/.test(s) ? s : `"${s}"`))
+    .join(' ')}`
   files['README.md'] = readmeMd({ title, name, libraries, restricted, commands, dependencies })
 
   return {
@@ -257,7 +268,59 @@ export async function exportProject(input: ExportInput): Promise<ExportResult> {
     warnings: [...new Set(warnings)],
     commands,
     shadcnCommands,
+    installCommand,
   }
+}
+
+/**
+ * Opción "solo código": los archivos para pegar en un proyecto existente (Vite/Next con
+ * Tailwind v4 y alias `@/` → `src/`), sin boilerplate. Incluye un LEEME con los pasos.
+ */
+export function codeOnlyFiles(result: ExportResult): FileMap {
+  const out: FileMap = {}
+  for (const [path, content] of Object.entries(result.files)) {
+    if (path.startsWith('src/components/') || path.startsWith('src/lib/') || path === 'src/page.tsx' || path === 'THIRD_PARTY_NOTICES.md') out[path] = content
+  }
+  out['src/tgh-styles.css'] = result.files['src/index.css'] ?? ''
+  out['LEEME.md'] = [
+    `# ${result.name} — solo código`,
+    '',
+    'Archivos para copiar en un proyecto React que ya tenga **Tailwind CSS v4** y el alias `@/` apuntando a `src/`.',
+    '',
+    '## Pasos',
+    '',
+    '1. Copia la carpeta `src/` sobre la de tu proyecto (no pisa nada fuera de `components/`, `lib/` y `page.tsx`).',
+    '2. Instala las dependencias:',
+    '',
+    '```bash',
+    result.installCommand,
+    '```',
+    '',
+    '3. Importa `src/tgh-styles.css` en tu CSS principal (o copia su contenido): trae los tokens del tema shadcn y el CSS de los componentes.',
+    '   Si tu CSS ya tiene `@import "tailwindcss";`, quita esa línea de `tgh-styles.css` para no importarlo dos veces.',
+    '4. Renderiza `src/page.tsx` (export default) donde quieras.',
+    '',
+    ...(result.shadcnCommands.length
+      ? [
+          '## Alternativa: traer los componentes con el CLI de shadcn',
+          '',
+          'En vez de copiar `src/components/`, puedes instalar cada componente desde su registry original:',
+          '',
+          '```bash',
+          ...result.shadcnCommands,
+          '```',
+          '',
+          '> Los imports de `page.tsx` apuntan a `@/components/<librería>/<componente>/…`; si usas el CLI, ajústalos a donde shadcn deje cada archivo (normalmente `@/components/ui/…`).',
+          '',
+        ]
+      : []),
+    '## Licencias',
+    '',
+    'Mantén `THIRD_PARTY_NOTICES.md` junto al código copiado.',
+    ...(result.restricted.length ? ['', `> **Atención:** ${result.restricted.map((r) => `\`${r.id}\``).join(', ')} tienen licencia restringida: solo uso privado.`] : []),
+    '',
+  ].join('\n')
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)))
 }
 
 /* ───────────────────────── plantillas ───────────────────────── */
@@ -338,7 +401,7 @@ function indexHtml(title: string, theme?: 'light' | 'dark') {
 `
 }
 
-function noticesMd(libraries: ExportResult['libraries'], texts: Map<string, string | null>, restricted: RestrictedUse[]) {
+function noticesMd(libraries: ExportResult['libraries'], texts: Map<string, string | null>, restricted: RestrictedUse[], icons: string[] = []) {
   const out = [
     '# Avisos de terceros (THIRD_PARTY_NOTICES)',
     '',
@@ -364,6 +427,22 @@ function noticesMd(libraries: ExportResult['libraries'], texts: Map<string, stri
     const t = texts.get(l.library)
     out.push(t ? '```text\n' + t.trim() + '\n```' : '_No se encontró el texto de la licencia; consulta el repositorio original._', '')
   }
+  const sets = [...new Set(icons.map((i) => i.split(':')[0]!))].sort()
+  if (sets.length) {
+    out.push(
+      '## Íconos (Iconify)',
+      '',
+      'Los íconos se cargan en tiempo de ejecución desde la API pública de Iconify con `@iconify/react` (MIT).',
+      'Solo se usan sets con licencia permisiva:',
+      '',
+      ...sets.map((s) => {
+        const info = PERMISSIVE_ICON_SETS[s]
+        return `- \`${s}\` — ${info ? `${info.name} (${info.license})` : 'licencia no verificada'}: ${icons.filter((i) => i.startsWith(s + ':')).map((i) => `\`${i}\``).join(', ')}`
+      }),
+      '',
+    )
+  }
+  if (!libraries.length && !sets.length) out.push('_Este proyecto solo usa primitivas propias del canvas: no incluye código de terceros._', '')
   return out.join('\n')
 }
 

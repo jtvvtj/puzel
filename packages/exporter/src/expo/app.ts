@@ -5,7 +5,7 @@
  * - Items solo-web, Ícono (Iconify) y Custom JSX → se omiten con un comentario y un aviso.
  */
 import { jsxAttr, jsxElement, jsxText } from '../jsx'
-import { pascalCase } from '../primitives'
+import { pascalCase, safeUrl } from '../primitives'
 import { HEIGHT_PROP, INTERNAL_PROPS, isFillItem, resolveView, slotKeys } from '../registry-node'
 import type { ManifestEntry, ManifestLike, PuckData, PuckNode } from '../types'
 
@@ -105,8 +105,10 @@ const clean = (s: Record<string, string | number | null | undefined>): Style =>
 
 /* ───────────────────────── imports + estilos ───────────────────────── */
 
+type ImportEntry = { def?: string; named: Map<string, string> }
+
 class ImportSet {
-  private mods = new Map<string, { def?: string; named: Map<string, string> }>()
+  private mods = new Map<string, ImportEntry>()
   private used = new Set<string>(['App', 'React', 'styles', 'colors', 'height'])
   alloc(...candidates: string[]): string {
     for (const c of candidates) if (!this.used.has(c)) return this.used.add(c), c
@@ -117,12 +119,12 @@ class ImportSet {
     this.used.add(name)
   }
   named(mod: string, imported: string, local: string) {
-    const m = this.mods.get(mod) ?? { named: new Map() }
+    const m: ImportEntry = this.mods.get(mod) ?? { named: new Map() }
     m.named.set(local, imported)
     this.mods.set(mod, m)
   }
   default(mod: string, local: string) {
-    const m = this.mods.get(mod) ?? { named: new Map() }
+    const m: ImportEntry = this.mods.get(mod) ?? { named: new Map() }
     m.def = local
     this.mods.set(mod, m)
   }
@@ -318,7 +320,7 @@ export function generateExpoAppSource(data: PuckData, manifest: ManifestLike, op
         return jsxElement(useRn('Text'), [`style={${styles.add('text', style)}}`], [jsxText(str(p.text))])
       }
       case 'Image': {
-        const src = str(p.src) || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80'
+        const src = safeUrl(p.src, 'src') || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80'
         const style = clean({
           width: '100%',
           maxWidth: pick(IMG_MAXW, p.width, 'full'),

@@ -6,6 +6,7 @@
  * El proyecto exportado lo declara en su package.json (lo agrega el exportador).
  */
 import { lazy, Suspense, type CSSProperties } from 'react'
+import { iconSearchUrl, safeIconName } from '@tgh/exporter'
 
 type IconProps = { icon: string; width?: number; height?: number; color?: string; className?: string; style?: CSSProperties }
 
@@ -27,15 +28,15 @@ export function IconifyIcon(props: IconProps) {
   )
 }
 
-/** Búsqueda en la API pública de Iconify (solo sets abiertos). */
+/** Búsqueda en la API pública de Iconify, restringida a sets con licencia permisiva. */
 export async function searchIcons(query: string, signal?: AbortSignal): Promise<string[]> {
   const q = query.trim()
   if (!q) return []
-  const url = `https://api.iconify.design/search?query=${encodeURIComponent(q)}&limit=64`
-  const res = await fetch(url, { signal })
+  const res = await fetch(iconSearchUrl(q, 64), { signal })
   if (!res.ok) throw new Error(`Iconify respondió ${res.status}`)
-  const json = (await res.json()) as { icons?: string[] }
-  return json.icons ?? []
+  const json = (await res.json()) as { icons?: unknown }
+  // doble filtro: aunque la API devolviera otro set, solo pasan nombres válidos y permitidos
+  return Array.isArray(json.icons) ? json.icons.filter((i): i is string => typeof i === 'string' && safeIconName(i, '') === i) : []
 }
 
 /** Sugerencias cuando el buscador está vacío. */

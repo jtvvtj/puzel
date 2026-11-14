@@ -1,45 +1,53 @@
 /**
  * Canvas (/canvas): arrastra primitivas y componentes del libro a un lienzo en blanco (Puck),
- * edita sus props, cambia entre móvil/tablet/escritorio y exporta page.tsx o un proyecto Vite en ZIP.
- * El proyecto se guarda solo en localStorage.
+ * edita sus props, cambia entre teléfono/tablet/escritorio (con marco de dispositivo) y exporta
+ * page.tsx, un proyecto Vite en ZIP, "solo código" o un proyecto Expo.
+ *
+ * - Varios proyectos guardados en IndexedDB (ver projects.ts), autoguardado con debounce.
+ * - Plantillas de página (landing, dashboard, login, perfil móvil) desde el menú "Plantillas".
+ * - Deshacer/rehacer: los botones y atajos (Ctrl+Z / Ctrl+Shift+Z) del historial de Puck.
+ * - Todo lo que entra (proyecto guardado, JSON importado, plantilla) pasa por `sanitizeData`.
  */
 import '@puckeditor/core/puck.css'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Drawer, Puck, type Data } from '@puckeditor/core'
+import './canvas.css'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { createUsePuck, Drawer, Puck, type Data, type Overrides } from '@puckeditor/core'
 import { useNavigate, useSearch } from '@tanstack/react-router'
-import { Code2, Download, FileJson, Monitor, Search, Smartphone, Tablet, Trash2, Upload } from 'lucide-react'
-import { PRIMITIVES, PRIMITIVE_CATEGORY_LABELS, type ExportResult, type PuckData } from '@tgh/exporter'
-import { isRestricted } from '@tgh/exporter/registry-node'
+import {
+  ChevronDown,
+  Code2,
+  Download,
+  FileJson,
+  FilePlus2,
+  FolderOpen,
+  LayoutDashboard,
+  LayoutTemplate,
+  LogIn,
+  Monitor,
+  Search,
+  Smartphone,
+  Tablet,
+  Trash2,
+  Upload,
+} from 'lucide-react'
+import { PRIMITIVES, PRIMITIVE_CATEGORY_LABELS, slugify, type ExportResult, type PuckData } from '@tgh/exporter'
 import frameCss from '@/lib/canvas/frame.css?inline'
 import { FrameDocContext } from '@/lib/canvas/frame-context'
 import { buildConfig, itemDefaultProps, sanitizeData } from '@/lib/canvas/config'
-import { buildProject, downloadBlob, downloadZip, pageSource } from '@/lib/canvas/export'
+import { buildProject, downloadBlob, pageSource } from '@/lib/canvas/export'
 import { items, itemsById, librariesById } from '@/lib/registry'
-import { Button, Dialog, toast } from '@/components/ui'
+import { Button, Dialog, MenuItem, Popover, toast } from '@/components/ui'
 import { CodeView } from '@/components/CodeView'
+import { ExportExpoButton } from './ExportExpoButton'
+import { ExportDialog } from './ExportDialog'
+import { ProjectsDialog } from './ProjectsDialog'
+import { PUCK_ES } from './dictionary'
+import { TEMPLATES, type PageTemplate } from './templates'
+import { cleanName, createProject, getProject, openInitialProject, setCurrentProjectId, updateProject, type CanvasProject } from './projects'
 
-const STORAGE_KEY = 'tgh:canvas:v1'
 const EMPTY: Data = { root: { props: {} }, content: [] }
-
-function loadSaved(): Data {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) return JSON.parse(raw) as Data
-  } catch {
-    /* sin almacenamiento disponible */
-  }
-  return EMPTY
-}
-
-function save(data: Data) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
-  } catch {
-    /* lleno o bloqueado: se pierde el autoguardado, no el trabajo en pantalla */
-  }
-}
-
 const uid = (type: string) => `${type}-${Math.random().toString(36).slice(2, 10)}`
+const usePuckSel = createUsePuck()
 
 /** ¿El árbol contiene bloques JSX personalizados (código que se ejecuta)? */
 function hasCustomJsx(v: unknown): boolean {
@@ -52,11 +60,23 @@ function hasCustomJsx(v: unknown): boolean {
   return false
 }
 
+/* ───────────── viewports (marco de teléfono/tablet en canvas.css) ───────────── */
+
 const VIEWPORTS = [
-  { width: 390, height: 844, label: 'Móvil', icon: <Smartphone size={16} /> },
-  { width: 768, height: 1024, label: 'Tablet', icon: <Tablet size={16} /> },
-  { width: 1280, height: 'auto' as const, label: 'Escritorio', icon: <Monitor size={16} /> },
+  { width: 375, height: 667, label: 'iPhone SE (375)', icon: <Smartphone size={14} /> },
+  { width: 390, height: 844, label: 'iPhone 15 (390)', icon: <Smartphone size={16} /> },
+  { width: 412, height: 915, label: 'Android (412)', icon: <Smartphone size={18} /> },
+  { width: 768, height: 1024, label: 'Tablet (768)', icon: <Tablet size={16} /> },
+  { width: 1280, height: 'auto' as const, label: 'Escritorio (1280)', icon: <Monitor size={16} /> },
 ]
+const DESKTOP = VIEWPORTS[VIEWPORTS.length - 1]!
+const PHONE_DEFAULT = VIEWPORTS[1]!
+
+type Device = 'phone' | 'tablet' | 'desktop'
+const deviceOf = (w: number | '100%'): Device => (w === '100%' ? 'desktop' : w <= 480 ? 'phone' : w <= 1024 ? 'tablet' : 'desktop')
+const viewportFor = (w: CanvasProject['viewport']) => VIEWPORTS.find((v) => v.width === w) ?? DESKTOP
+
+const IFRAME = { enabled: true, syncHostStyles: false, waitForStyles: false }
 
 /* ───────────── iframe: CSS propio (Tailwind + tema + registry) sin contaminar con el Studio ───────────── */
 
@@ -123,125 +143,328 @@ function DrawerOverride() {
   )
 }
 
+/* ───────────── acciones del header (componente estable; lee el estado por contexto) ───────────── */
+
+type Actions = {
+  projectName: string
+  busy: boolean
+  getData: () => Data
+  openProjects: () => void
+  newBlank: () => void
+  fromTemplate: (t: PageTemplate) => void
+  importJson: () => void
+  exportJson: () => void
+  showCode: () => void
+  prepareExport: () => void
+  onViewport: (width: number | '100%') => void
+}
+const ActionsContext = createContext<Actions | null>(null)
+
+const TEMPLATE_ICONS: Record<PageTemplate['icon'], ReactNode> = {
+  'layout-template': <LayoutTemplate />,
+  'layout-dashboard': <LayoutDashboard />,
+  'log-in': <LogIn />,
+  smartphone: <Smartphone />,
+}
+
+/** Informa el viewport actual de Puck (para el marco de dispositivo y recordarlo por proyecto). */
+function ViewportSync() {
+  const a = useContext(ActionsContext)!
+  const width = usePuckSel((s) => s.appState.ui.viewports.current.width)
+  const onViewport = a.onViewport
+  useEffect(() => onViewport(width), [width, onViewport])
+  return null
+}
+
+function HeaderActions() {
+  const a = useContext(ActionsContext)
+  const dispatch = usePuckSel((s) => s.dispatch)
+  // vaciar con una acción de Puck: queda en el historial y se puede deshacer
+  const clear = () => {
+    if (window.confirm('¿Vaciar el canvas? Puedes deshacerlo con Ctrl+Z.')) dispatch({ type: 'setData', data: { content: [], zones: {} } })
+  }
+  if (!a) return <></>
+  return (
+    <div className="flex items-center gap-1.5">
+      <ViewportSync />
+      <Button size="sm" variant="ghost" onClick={a.openProjects} title="Proyectos guardados" className="max-w-48">
+        <FolderOpen size={14} /> <span className="truncate">{a.projectName}</span>
+      </Button>
+      <Popover
+        label="Archivo"
+        trigger={({ toggle, props }) => (
+          <Button size="sm" variant="ghost" onClick={toggle} {...props}>
+            Archivo <ChevronDown size={12} />
+          </Button>
+        )}
+      >
+        {(close) => (
+          <>
+            <MenuItem icon={<FolderOpen />} onClick={() => (close(), a.openProjects())}>
+              Proyectos…
+            </MenuItem>
+            <MenuItem icon={<FilePlus2 />} onClick={() => (close(), a.newBlank())}>
+              Nuevo en blanco
+            </MenuItem>
+            <MenuItem icon={<Upload />} onClick={() => (close(), a.importJson())}>
+              Importar JSON…
+            </MenuItem>
+            <MenuItem icon={<FileJson />} onClick={() => (close(), a.exportJson())}>
+              Descargar JSON
+            </MenuItem>
+            <MenuItem icon={<Trash2 />} danger onClick={() => (close(), clear())}>
+              Vaciar canvas
+            </MenuItem>
+          </>
+        )}
+      </Popover>
+      <Popover
+        label="Plantillas"
+        className="w-80"
+        trigger={({ toggle, props }) => (
+          <Button size="sm" variant="ghost" onClick={toggle} {...props}>
+            <LayoutTemplate size={14} /> Plantillas <ChevronDown size={12} />
+          </Button>
+        )}
+      >
+        {(close) => (
+          <>
+            <p className="px-2.5 pt-1.5 pb-1 text-[11px] text-muted-foreground">Se abre como proyecto nuevo (no pisa el actual).</p>
+            {TEMPLATES.map((t) => (
+              <MenuItem key={t.id} icon={TEMPLATE_ICONS[t.icon]} hint={t.viewport === 'phone' ? 'móvil' : undefined} onClick={() => (close(), a.fromTemplate(t))}>
+                <span className="flex flex-col items-start text-left">
+                  <span>{t.name}</span>
+                  <span className="text-[11px] font-normal text-muted-foreground">{t.description}</span>
+                </span>
+              </MenuItem>
+            ))}
+          </>
+        )}
+      </Popover>
+      <Button size="sm" variant="outline" onClick={a.showCode}>
+        <Code2 size={14} /> Código
+      </Button>
+      <ExportExpoButton getData={a.getData} projectName={slugify(a.projectName)} />
+      <Button size="sm" variant="primary" onClick={a.prepareExport} disabled={a.busy}>
+        <Download size={14} /> {a.busy ? 'Preparando…' : 'Exportar'}
+      </Button>
+    </div>
+  )
+}
+
+const OVERRIDES: Partial<Overrides> = { iframe: FrameOverride, drawer: DrawerOverride, headerActions: HeaderActions }
+
 /* ───────────── página ───────────── */
+
+type Session = { id: string; name: string; data: Data; viewport: number | '100%'; key: number }
 
 export function CanvasPage() {
   const config = useMemo(() => buildConfig(), [])
   const search = useSearch({ from: '/canvas' })
   const navigate = useNavigate()
-  const [data, setData] = useState<Data>(() => {
-    const base = sanitizeData(loadSaved(), config)
-    const add = (search.add ?? '').split(',').filter((id) => config.components[id])
-    if (!add.length) return base
-    const nodes = add.map((id) => {
-      const item = itemsById.get(id)!
-      return { type: id, props: { ...itemDefaultProps(item), id: uid(id) } }
-    })
-    const next = { ...base, content: [...(base.content ?? []), ...nodes] } as Data
-    save(next)
-    return next
-  })
-  const [puckKey, setPuckKey] = useState(0)
-  const latest = useRef(data)
+  const [session, setSession] = useState<Session | null>(null)
+  const sessionRef = useRef<Session | null>(null)
+  const latest = useRef<Data>(EMPTY)
+  const [device, setDevice] = useState<Device>('desktop')
   const [code, setCode] = useState<string | null>(null)
   const [exporting, setExporting] = useState<ExportResult | null>(null)
   const [busy, setBusy] = useState(false)
+  const [projectsOpen, setProjectsOpen] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
+  const started = useRef(false)
 
-  // limpiar ?add= para que recargar no duplique los componentes
+  /* ── autoguardado con debounce ── */
+  const pending = useRef<{ data?: Data; viewport?: number | '100%' }>({})
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const flush = useCallback(async () => {
+    if (timer.current) clearTimeout(timer.current)
+    timer.current = null
+    const s = sessionRef.current
+    const patch = pending.current
+    pending.current = {}
+    if (!s || !Object.keys(patch).length) return
+    try {
+      await updateProject(s.id, patch)
+    } catch (e) {
+      toast(`No se pudo guardar: ${(e as Error).message}`)
+    }
+  }, [])
+  const schedule = useCallback(
+    (patch: { data?: Data; viewport?: number | '100%' }) => {
+      pending.current = { ...pending.current, ...patch }
+      if (timer.current) clearTimeout(timer.current)
+      timer.current = setTimeout(() => void flush(), 400)
+    },
+    [flush],
+  )
   useEffect(() => {
-    if (search.add) void navigate({ to: '/canvas', search: {}, replace: true })
-  }, [search.add, navigate])
-
-  const onChange = (d: Data) => {
-    latest.current = d
-    save(d)
-  }
-
-  const replaceData = (d: Data) => {
-    latest.current = d
-    save(d)
-    setData(d)
-    setPuckKey((k) => k + 1)
-  }
-
-  const showCode = async () => {
-    const r = await pageSource(latest.current as unknown as PuckData)
-    setCode(r.code)
-  }
-
-  const prepareExport = async () => {
-    setBusy(true)
-    try {
-      setExporting(await buildProject(latest.current as unknown as PuckData, 'mi-vista'))
-    } catch (e) {
-      toast(`No se pudo exportar: ${(e as Error).message}`)
-    } finally {
-      setBusy(false)
+    const onHide = () => document.visibilityState === 'hidden' && void flush()
+    document.addEventListener('visibilitychange', onHide)
+    window.addEventListener('pagehide', onHide)
+    return () => {
+      document.removeEventListener('visibilitychange', onHide)
+      window.removeEventListener('pagehide', onHide)
+      void flush()
     }
-  }
+  }, [flush])
 
-  const importJson = async (file: File) => {
-    try {
-      const d = JSON.parse(await file.text()) as Data
-      if (!d || !Array.isArray(d.content)) throw new Error('no parece un proyecto del canvas')
-      if (hasCustomJsx(d) && !window.confirm('Este proyecto trae bloques de JSX personalizado: su código se ejecutará en tu navegador. ¿Lo abres solo si confías en quien lo hizo?')) return
-      replaceData(sanitizeData(d, config))
-      toast('Proyecto importado')
-    } catch (e) {
-      toast(`JSON inválido: ${(e as Error).message}`)
+  /** Abre un proyecto ya cargado (saneando sus datos) y reinicia Puck (y su historial). */
+  const show = useCallback(
+    (p: Pick<CanvasProject, 'id' | 'name' | 'viewport'>, data: Data) => {
+      const vp = viewportFor(p.viewport)
+      const s: Session = { id: p.id, name: p.name, data, viewport: vp.width, key: (sessionRef.current?.key ?? 0) + 1 }
+      sessionRef.current = s
+      latest.current = data
+      setCurrentProjectId(p.id)
+      setDevice(deviceOf(vp.width))
+      setSession(s)
+    },
+    [],
+  )
+
+  const openById = useCallback(
+    async (id: string) => {
+      await flush()
+      const p = await getProject(id)
+      if (!p) return toast('Ese proyecto ya no existe')
+      show(p, sanitizeData((p.data ?? EMPTY) as Data, config))
+    },
+    [flush, show, config],
+  )
+
+  const openNew = useCallback(
+    async (name: string, data: Data, extra: { viewport?: number; template?: string } = {}) => {
+      await flush()
+      const clean = sanitizeData(data, config)
+      const p = await createProject(name, clean, extra)
+      show(p, clean)
+      return p
+    },
+    [flush, show, config],
+  )
+
+  /* ── carga inicial (una vez, también bajo StrictMode) ── */
+  useEffect(() => {
+    if (started.current) return
+    started.current = true
+    void (async () => {
+      try {
+        const p = await openInitialProject(search.project, EMPTY)
+        let data = sanitizeData((p.data ?? EMPTY) as Data, config)
+        const add = (search.add ?? '').split(',').filter((id) => Object.hasOwn(config.components, id) && itemsById.has(id))
+        if (add.length) {
+          const nodes = add.map((id) => ({ type: id, props: { ...itemDefaultProps(itemsById.get(id)!), id: uid(id) } }))
+          data = { ...data, content: [...(data.content ?? []), ...nodes] } as Data
+          await updateProject(p.id, { data })
+          toast(`${add.length} componente(s) agregado(s) a "${p.name}"`)
+        }
+        show(p, data)
+      } catch (e) {
+        toast(`No se pudo abrir el proyecto guardado: ${(e as Error).message}`)
+        show({ id: 'memoria', name: 'Sin guardar' }, EMPTY)
+      }
+      // limpiar ?add= / ?project= para que recargar no duplique componentes
+      if (search.add || search.project) void navigate({ to: '/canvas', search: {}, replace: true })
+    })()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  /* ── acciones ── */
+  const onChange = useCallback(
+    (d: Data) => {
+      latest.current = d
+      schedule({ data: d })
+    },
+    [schedule],
+  )
+
+  const onViewport = useCallback(
+    (width: number | '100%') => {
+      setDevice(deviceOf(width))
+      const s = sessionRef.current
+      if (s && s.viewport !== width) {
+        s.viewport = width
+        schedule({ viewport: width })
+      }
+    },
+    [schedule],
+  )
+
+  const importFile = useCallback(
+    async (file: File) => {
+      try {
+        if (file.size > 5_000_000) throw new Error('el archivo pesa más de 5 MB')
+        const raw = JSON.parse(await file.text()) as unknown
+        // acepta Data de Puck directo o { name, data } (formato con nombre)
+        const wrapped = raw && typeof raw === 'object' && 'data' in raw ? (raw as { name?: unknown; data: unknown }) : null
+        const d = (wrapped ? wrapped.data : raw) as Data
+        if (!d || typeof d !== 'object' || !Array.isArray(d.content)) throw new Error('no parece un proyecto del canvas')
+        if (hasCustomJsx(d) && !window.confirm('Este proyecto trae bloques de JSX personalizado: su código se ejecutará en tu navegador. ¿Lo abres solo si confías en quien lo hizo?')) return
+        const name = cleanName(wrapped?.name, cleanName(file.name.replace(/\.json$/i, ''), 'Importado'))
+        await openNew(name, d)
+        toast(`Importado como proyecto nuevo: "${name}"`)
+      } catch (e) {
+        toast(`JSON inválido: ${(e as Error).message}`)
+      }
+    },
+    [openNew],
+  )
+
+  const actions = useMemo<Actions | null>(() => {
+    if (!session) return null
+    return {
+      projectName: session.name,
+      busy,
+      getData: () => latest.current,
+      openProjects: () => setProjectsOpen(true),
+      newBlank: () => void openNew('Sin título', EMPTY).then(() => toast('Proyecto nuevo')),
+      fromTemplate: (t) => {
+        let data: Data
+        try {
+          data = t.build() as unknown as Data
+        } catch (e) {
+          return toast(`No se pudo crear la plantilla: ${(e as Error).message}`)
+        }
+        void openNew(t.name, data, { template: t.id, viewport: t.viewport === 'phone' ? PHONE_DEFAULT.width : DESKTOP.width }).then(() => toast(`Plantilla "${t.name}" abierta como proyecto nuevo`))
+      },
+      importJson: () => fileRef.current?.click(),
+      exportJson: () =>
+        downloadBlob(new Blob([JSON.stringify({ name: sessionRef.current?.name, data: latest.current }, null, 2)], { type: 'application/json' }), `${slugify(sessionRef.current?.name ?? 'canvas')}.json`),
+      showCode: () => void pageSource(latest.current as unknown as PuckData).then((r) => setCode(r.code)),
+      prepareExport: () => {
+        setBusy(true)
+        buildProject(latest.current as unknown as PuckData, sessionRef.current?.name || 'mi-vista')
+          .then(setExporting)
+          .catch((e: unknown) => toast(`No se pudo exportar: ${(e as Error).message}`))
+          .finally(() => setBusy(false))
+      },
+      onViewport,
     }
+  }, [session, busy, openNew, onViewport])
+
+  if (!session || !actions) {
+    return <div className="grid h-[calc(100dvh-57px)] place-items-center text-sm text-muted-foreground">Abriendo proyecto…</div>
   }
 
-  const restrictedCount = (r: ExportResult) => r.items.filter((i) => isRestricted(i, librariesById.get(i.library)?.licenseKind)).length
+  const vp = viewportFor(session.viewport)
 
   return (
-    <div className="tgh-canvas h-[calc(100dvh-57px)]">
-      <Puck
-        key={puckKey}
-        config={config}
-        data={data}
-        onChange={onChange}
-        onPublish={() => void prepareExport()}
-        headerTitle="Canvas"
-        viewports={VIEWPORTS}
-        iframe={{ enabled: true, syncHostStyles: false, waitForStyles: false }}
-        overrides={{
-          iframe: FrameOverride,
-          drawer: DrawerOverride,
-          headerActions: () => (
-            <div className="flex items-center gap-1.5">
-              <Button size="sm" variant="ghost" onClick={() => fileRef.current?.click()} title="Importar proyecto JSON">
-                <Upload size={14} /> Importar
-              </Button>
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => downloadBlob(new Blob([JSON.stringify(latest.current, null, 2)], { type: 'application/json' }), 'canvas.json')}
-                title="Descargar el proyecto como JSON"
-              >
-                <FileJson size={14} /> JSON
-              </Button>
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => {
-                  if (window.confirm('¿Vaciar el canvas? Se borra el proyecto guardado.')) replaceData(EMPTY)
-                }}
-                title="Vaciar el canvas"
-              >
-                <Trash2 size={14} /> Vaciar
-              </Button>
-              <Button size="sm" variant="outline" onClick={() => void showCode()}>
-                <Code2 size={14} /> Código
-              </Button>
-              <Button size="sm" variant="primary" onClick={() => void prepareExport()} disabled={busy}>
-                <Download size={14} /> {busy ? 'Preparando…' : 'Exportar ZIP'}
-              </Button>
-            </div>
-          ),
-        }}
-      />
+    <div className="tgh-canvas h-[calc(100dvh-57px)]" data-device={device}>
+      <ActionsContext.Provider value={actions}>
+        <Puck
+          key={session.key}
+          config={config}
+          data={session.data}
+          onChange={onChange}
+          onPublish={actions.prepareExport}
+          headerTitle={session.name}
+          viewports={VIEWPORTS}
+          ui={{ viewports: { current: { width: vp.width, height: vp.height }, controlsVisible: true, options: [] } }}
+          iframe={IFRAME}
+          dictionary={PUCK_ES}
+          overrides={OVERRIDES}
+        />
+      </ActionsContext.Provider>
       <input
         ref={fileRef}
         type="file"
@@ -249,63 +472,37 @@ export function CanvasPage() {
         hidden
         onChange={(e) => {
           const f = e.target.files?.[0]
-          if (f) void importJson(f)
+          if (f) void importFile(f)
           e.target.value = ''
         }}
       />
 
-      <Dialog open={code !== null} onClose={() => setCode(null)} title="page.tsx" description="El código de la vista tal como se exporta." className="max-w-4xl">
-        {code !== null && <div className="px-5 pb-4"><CodeView code={code} maxHeight={600} /></div>}
-      </Dialog>
+      <ProjectsDialog
+        open={projectsOpen}
+        onClose={() => setProjectsOpen(false)}
+        currentId={session.id}
+        beforeList={flush}
+        onOpen={(id) => void openById(id)}
+        onNew={() => void openNew('Sin título', EMPTY)}
+        onRenamed={(id, name) => {
+          const s = sessionRef.current
+          if (s?.id === id) {
+            const next = { ...s, name }
+            sessionRef.current = next
+            setSession(next)
+          }
+        }}
+      />
 
-      <Dialog
-        open={exporting !== null}
-        onClose={() => setExporting(null)}
-        title="Exportar proyecto"
-        description="Proyecto Vite + React + TypeScript + Tailwind v4 listo para correr."
-        className="max-w-2xl"
-        footer={
-          exporting && (
-            <div className="flex justify-end gap-2">
-              <Button variant="ghost" onClick={() => setExporting(null)}>
-                Cerrar
-              </Button>
-              <Button
-                variant="primary"
-                onClick={() => {
-                  void downloadZip(exporting).then(() => toast('ZIP descargado'))
-                }}
-              >
-                <Download size={14} /> Descargar {exporting.name}.zip
-              </Button>
-            </div>
-          )
-        }
-      >
-        {exporting && (
-          <div className="space-y-3 px-5 pb-2 text-sm">
-            <p>
-              {Object.keys(exporting.files).length} archivos · {exporting.items.length} componentes de {exporting.libraries.length} librerías · {Object.keys(exporting.dependencies).length} dependencias.
-            </p>
-            <pre className="rounded-md bg-neutral-950 p-3 font-mono text-xs text-neutral-100">{exporting.commands.map((c) => c.command).join('\n') || 'pnpm i && pnpm dev'}</pre>
-            {restrictedCount(exporting) > 0 && (
-              <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-xs">
-                Incluye {restrictedCount(exporting)} componente(s) de uso privado (licencia restringida): no publiques este proyecto ni redistribuyas ese código.
-              </p>
-            )}
-            {exporting.warnings.length > 0 && (
-              <details className="text-xs">
-                <summary className="cursor-pointer">{exporting.warnings.length} aviso(s)</summary>
-                <ul className="mt-1 list-disc pl-5">
-                  {exporting.warnings.map((w, i) => (
-                    <li key={i}>{w}</li>
-                  ))}
-                </ul>
-              </details>
-            )}
+      <Dialog open={code !== null} onClose={() => setCode(null)} title="page.tsx" description="El código de la vista tal como se exporta." className="max-w-4xl">
+        {code !== null && (
+          <div className="px-5 pb-4">
+            <CodeView code={code} maxHeight={600} />
           </div>
         )}
       </Dialog>
+
+      <ExportDialog result={exporting} onClose={() => setExporting(null)} />
     </div>
   )
 }

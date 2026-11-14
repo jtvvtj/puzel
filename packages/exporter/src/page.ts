@@ -24,6 +24,8 @@ export interface PageSource {
   items: { item: ManifestEntry; view: 'component' | 'demo' }[]
   customComponents: CustomComponentFile[]
   usesIconify: boolean
+  /** íconos Iconify usados (`set:nombre`), ordenados */
+  icons: string[]
   warnings: string[]
 }
 
@@ -84,6 +86,7 @@ export function generatePageSource(data: PuckData, manifest: ManifestLike, opts:
   const customComponents: CustomComponentFile[] = []
   const compNames = new Map<string, string>() // `${id}#${view}` → identificador local
   let iconName: string | null = null
+  const icons = new Set<string>()
 
   const iconLocal = () => {
     if (!iconName) {
@@ -124,6 +127,7 @@ export function generatePageSource(data: PuckData, manifest: ManifestLike, opts:
     if (typeof spec === 'string') return jsxText(spec)
     if ('iconify' in spec) {
       const { icon, width, height, color, className } = spec.iconify
+      icons.add(icon)
       return jsxElement(iconLocal(), [jsxAttr('icon', icon), jsxAttr('width', width), jsxAttr('height', height), jsxAttr('color', color), jsxAttr('className', className)], [])
     }
     const el = spec as ElementSpec
@@ -192,5 +196,5 @@ export function generatePageSource(data: PuckData, manifest: ManifestLike, opts:
   const main = jsxElement('main', ['className="min-h-screen bg-background text-foreground"'], body)
   const head = imports.render()
   const code = `${head ? head + '\n\n' : ''}export default function ${name}() {\n  return (\n${main}\n  )\n}\n`
-  return { code, items: [...usedItems.values()], customComponents, usesIconify: iconName !== null, warnings }
+  return { code, items: [...usedItems.values()], customComponents, usesIconify: iconName !== null, icons: [...icons].sort(), warnings }
 }
