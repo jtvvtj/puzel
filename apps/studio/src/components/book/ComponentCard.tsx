@@ -169,9 +169,13 @@ export function CardButton({ label, onClick, children, pressed }: { label: strin
   )
 }
 
-/** Thumbnail con cadena de respaldo: oscuro → claro → placeholder. */
+/**
+ * Thumbnail con respaldo a placeholder. Solo se pide el PNG si el smoke test ya pasó (`status: ok`):
+ * los `untested` todavía no tienen captura y pedirla sería un 404 por tarjeta. El smoke solo
+ * captura la variante clara, así que en oscuro se usa la misma (atenuada).
+ */
 function Thumb({ item, theme }: { item: ManifestEntry; theme: 'light' | 'dark' }) {
-  const candidates = (theme === 'dark' ? [thumbUrl(item, 'dark'), thumbUrl(item)] : [thumbUrl(item)]).filter((u) => !missingThumbs.has(u))
+  const candidates = (item.status === 'ok' ? [thumbUrl(item)] : []).filter((u) => !missingThumbs.has(u))
   const [k, setK] = useState(0)
   const [loaded, setLoaded] = useState(false)
   useEffect(() => {

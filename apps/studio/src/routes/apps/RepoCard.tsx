@@ -4,7 +4,7 @@
 import { GitFork, ShieldCheck, Sparkles, Star, Funnel, Clock } from 'lucide-react'
 import type { IndexRow, Tier } from '../../../../../packages/catalog/src/index-format'
 import { cn } from '@/lib/cn'
-import { ACTIVITY_LABELS, activityOf, fmtNum, KIND_LABELS, PLATFORM_GROUPS, platformGroupsOf, relativeDate, scoreBreakdown, TIER_INFO } from './catalog'
+import { ACTIVITY_LABELS, activityOf, fmtNum, KIND_LABELS, PLATFORM_GROUPS, platformGroupsOf, relativeDate, scoreBreakdown, TIER_INFO, cleanDesc } from './catalog'
 
 export const CARD_H = 216
 
@@ -101,7 +101,7 @@ export function RepoCard({ r, index, onOpen }: { r: IndexRow; index: number; onO
         <ScoreBadge r={r} />
       </header>
 
-      <p className="line-clamp-2 min-h-[2.5rem] text-sm text-pretty">{r.d || <span className="text-muted-foreground italic">Sin descripción.</span>}</p>
+      <p className="line-clamp-2 min-h-[2.5rem] text-sm text-pretty">{cleanDesc(r.d) || <span className="text-muted-foreground italic">Sin descripción.</span>}</p>
       {r.n ? <p className="line-clamp-1 rounded-md bg-amber-500/10 px-2 py-0.5 text-xs text-amber-800 dark:text-amber-200">{r.n}</p> : <ScoreBar r={r} />}
 
       <footer className="mt-auto flex flex-nowrap items-center gap-1.5 overflow-hidden">
