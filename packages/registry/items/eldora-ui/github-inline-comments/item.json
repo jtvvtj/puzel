@@ -41,7 +41,6 @@
     "licenseKind": "permissive",
     "author": "Karthikeya Varma Mudunuri"
   },
-  "status": "broken",
-  "addedAt": "2026-11-13",
-  "smokeError": "page.goto: Timeout 45000ms exceeded."
+  "status": "ok",
+  "addedAt": "2026-11-13"
 }

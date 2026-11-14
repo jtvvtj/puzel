@@ -34,6 +34,7 @@
     "licenseKind": "permissive",
     "author": "Daniel Petho"
   },
-  "status": "untested",
-  "addedAt": "2026-11-13"
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <div> p \n\n  <Preview>\n    <Boundary resetKey={0}>\n      <div className=\"relative h...\" style={undefined}>\n        <Preview>\n          <div className=\"w-dvw h-dv...\">\n>           <p className=\"whitespace-pre-wrap\">\n     "
 }

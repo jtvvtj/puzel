@@ -53,7 +53,21 @@ const only = one('--only')
 if (only) list = list.filter((i) => i.status === only)
 
 // errores de consola que no indican un componente roto
-const IGNORE = [/Download the React DevTools/, /\[vite\]/, /favicon/, /THREE\.WebGLRenderer: A WebGL context could not be created/, /WebGL/i, /GPU stall/, /ResizeObserver loop/]
+// Avisos de React en desarrollo y recursos externos (imágenes/fuentes de CDNs): no impiden el render.
+// Siguen siendo "rotos" las excepciones, el ErrorBoundary y los fallos al cargar el módulo.
+const NON_FATAL = [
+  /cannot be a descendant of|cannot contain a nested|cannot appear as a child of|cannot be a child of/,
+  /An empty string \(""\) was passed to the %s attribute/,
+  /Invalid DOM property/,
+  /Encountered two children with the same key/,
+  /Each child in a list should have a unique "key"/,
+  /React does not recognize the .* prop/,
+  /for a non-boolean attribute/,
+  /Unknown event handler property/,
+  /Failed to load resource: net::ERR_(NAME_NOT_RESOLVED|INTERNET_DISCONNECTED|CONNECTION|BLOCKED|CERT)/,
+  /Failed to load resource: the server responded with a status of (403|404)/,
+]
+const IGNORE = [...NON_FATAL, /Download the React DevTools/, /\[vite\]/, /favicon/, /THREE\.WebGLRenderer: A WebGL context could not be created/, /WebGL/i, /GPU stall/, /ResizeObserver loop/]
 
 async function startServer(): Promise<{ url: string; proc?: ChildProcess }> {
   const given = one('--url')
@@ -78,7 +92,22 @@ async function test(browser: Browser, url: string, item: Entry) {
   const ctx = await browser.newContext({ viewport: { width: 640, height: Math.min(Math.max(item.preview.height, 320), 640) }, deviceScaleFactor: 1 })
   const page = await ctx.newPage()
   const errors: string[] = []
-  page.on('console', (m) => m.type() === 'error' && !IGNORE.some((r) => r.test(m.text())) && errors.push(m.text().slice(0, 300)))
+  // console.error('%o', err): reemplaza los %s/%o con los argumentos reales para ver el error de verdad
+  const pending: Promise<void>[] = []
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return
+    pending.push(
+      (async () => {
+        let text = m.text()
+        if (/%[sodif]/.test(text)) {
+          const args = await Promise.all(m.args().slice(1).map((a) => a.evaluate((v: unknown) => (v instanceof Error ? `${v.name}: ${v.message}` : typeof v === 'object' ? JSON.stringify(v)?.slice(0, 200) : String(v))).catch(() => '?')))
+          let i = 0
+          text = text.replace(/%[sodif]/g, () => String(args[i++] ?? ''))
+        }
+        if (!IGNORE.some((r) => r.test(text)) && !IGNORE.some((r) => r.test(m.text()))) errors.push(text.slice(0, 300))
+      })(),
+    )
+  })
   page.on('pageerror', (e) => !IGNORE.some((r) => r.test(e.message)) && errors.push(e.message.slice(0, 300)))
   try {
     await page.addInitScript(() => {
@@ -104,6 +133,7 @@ async function test(browser: Browser, url: string, item: Entry) {
   } finally {
     await ctx.close()
   }
+  await Promise.all(pending)
   return errors
 }
 

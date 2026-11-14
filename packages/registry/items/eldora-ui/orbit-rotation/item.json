@@ -54,6 +54,7 @@
     "licenseKind": "permissive",
     "author": "Karthikeya Varma Mudunuri"
   },
-  "status": "untested",
-  "addedAt": "2026-11-13"
+  "status": "broken",
+  "addedAt": "2026-11-13",
+  "smokeError": "Invalid DOM property `%s`. Did you mean `%s`? stroke-width strokeWidth"
 }
