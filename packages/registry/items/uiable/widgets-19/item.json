@@ -1,0 +1,44 @@
+{
+  "name": "widgets-19",
+  "title": "Widgets 19",
+  "description": "Widgets 19 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "widgets"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Widgets19",
+  "files": [
+    "widgets-19.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "shadcn/card",
+    "shadcn/chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

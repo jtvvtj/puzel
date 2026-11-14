@@ -27,10 +27,12 @@
       "type": "text"
     },
     "placeholder": {
-      "type": "text"
+      "type": "text",
+      "default": "Search every page…"
     },
     "emptyLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Nothing matches. Try a product name."
     },
     "copyright": {
       "type": "text"
@@ -50,5 +52,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

@@ -1,0 +1,66 @@
+{
+  "name": "record-detail-02",
+  "title": "Record Detail 02",
+  "description": "An order page with line items and totals, a timeline of what happened, the customer, and shipping and payment.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RecordDetail2",
+  "files": [
+    "record-detail-02.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/activity-feed",
+    "dashboardblocks/block-state",
+    "dashboardblocks/details",
+    "dashboardblocks/page-header",
+    "dashboardblocks/record-detail",
+    "dashboardblocks/status-label",
+    "dashboardblocks/table",
+    "shadcn/button"
+  ],
+  "props": {
+    "id": {
+      "type": "text"
+    },
+    "payment": {
+      "type": "text"
+    },
+    "placed": {
+      "type": "text"
+    },
+    "shipping": {
+      "type": "number"
+    },
+    "taxRate": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

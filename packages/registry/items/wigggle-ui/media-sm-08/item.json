@@ -1,0 +1,45 @@
+{
+  "name": "media-sm-08",
+  "title": "Media Sm 08",
+  "description": "Componente Media Sm 08 de Wigggle UI.",
+  "library": "wigggle-ui",
+  "categories": [
+    "dashboard",
+    "media",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WidgetDemo",
+  "files": [
+    "media-sm-08.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/label",
+    "wigggle-ui/widget"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://wigggle-ui.vercel.app",
+    "repo": "https://github.com/wigggle-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "wigggle-ui"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

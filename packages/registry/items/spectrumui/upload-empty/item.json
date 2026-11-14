@@ -24,22 +24,28 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Files"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Nothing uploaded yet"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Drop files anywhere on this panel, or pick them from your machine. Uploads resume if the connection drops."
     },
     "accept": {
-      "type": "text"
+      "type": "text",
+      "default": ".csv,.parquet,.sql,.json"
     },
     "maxLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "CSV, Parquet, SQL or JSON up to 2 GB"
     },
     "browseLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Choose files"
     }
   },
   "defaultProps": {},

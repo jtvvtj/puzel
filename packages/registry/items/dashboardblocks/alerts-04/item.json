@@ -1,0 +1,53 @@
+{
+  "name": "alerts-04",
+  "title": "Alerts 04",
+  "description": "A slim strip with open alerts by severity and the latest one, for the top of a dashboard.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Alerts4",
+  "files": [
+    "alerts-04.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/alerts",
+    "dashboardblocks/block-state",
+    "dashboardblocks/details",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "source": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

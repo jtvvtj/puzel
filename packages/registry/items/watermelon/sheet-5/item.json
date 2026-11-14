@@ -1,0 +1,42 @@
+{
+  "name": "sheet-5",
+  "title": "Sheet 5",
+  "description": "Sheet 5. A panel that slides in from the edge of the screen to display additional content, forms, or actions without navigating away.",
+  "library": "watermelon",
+  "categories": [
+    "dialog",
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sheet5",
+  "files": [
+    "sheet-5.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/sheet"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -25,19 +25,24 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Notifications"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Nothing new"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "You have read everything. What lands here is up to you, and everything you leave off stays quiet."
     },
     "quietUntil": {
-      "type": "text"
+      "type": "text",
+      "default": "09:00"
     },
     "settingsLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Notification settings"
     }
   },
   "defaultProps": {},

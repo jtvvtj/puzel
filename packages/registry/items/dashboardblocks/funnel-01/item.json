@@ -1,0 +1,55 @@
+{
+  "name": "funnel-01",
+  "title": "Funnel 01",
+  "description": "Each stage as a bar sized against the first, with the conversion at each step and overall.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Funnel1",
+  "files": [
+    "funnel-01.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/funnel",
+    "dashboardblocks/kpi",
+    "dashboardblocks/link",
+    "dashboardblocks/table",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

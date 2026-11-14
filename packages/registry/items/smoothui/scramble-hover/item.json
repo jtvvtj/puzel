@@ -24,10 +24,12 @@
       "label": "Contenido"
     },
     "duration": {
-      "type": "number"
+      "type": "number",
+      "default": 600
     },
     "speed": {
-      "type": "number"
+      "type": "number",
+      "default": 30
     }
   },
   "defaultProps": {},

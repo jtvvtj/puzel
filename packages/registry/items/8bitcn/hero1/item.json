@@ -25,7 +25,10 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button"
+  ],
   "props": {
     "children": {
       "type": "slot",
@@ -40,13 +43,15 @@
         "h1",
         "h2",
         "h3"
-      ]
+      ],
+      "default": "h1"
     },
     "subtitle": {
       "type": "text"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Construye tu próxima aventura"
     }
   },
   "defaultProps": {},

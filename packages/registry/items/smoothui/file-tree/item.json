@@ -27,13 +27,15 @@
       "label": "Contenido"
     },
     "indent": {
-      "type": "number"
+      "type": "number",
+      "default": 16
     },
     "selected": {
       "type": "text"
     },
     "showLines": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

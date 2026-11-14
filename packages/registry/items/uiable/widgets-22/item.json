@@ -1,0 +1,45 @@
+{
+  "name": "widgets-22",
+  "title": "Widgets 22",
+  "description": "Widgets 22 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "widgets"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Widgets22",
+  "files": [
+    "widgets-22.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/dropdown-menu",
+    "shadcn/tabs"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

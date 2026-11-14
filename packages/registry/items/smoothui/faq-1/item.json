@@ -40,10 +40,12 @@
       "type": "text"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Discover quick and comprehensive answers to common questions about our platform, services, and features."
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "FAQs"
     }
   },
   "defaultProps": {},

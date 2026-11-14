@@ -1,0 +1,9 @@
+{
+  "library": "cnippet",
+  "title": "Cnippet UI",
+  "url": "https://ui.cnippet.dev",
+  "repo": "https://github.com/cnippet-dev/ui-cnippet",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Solo los componentes UI (Base UI); los ~1.270 bloques se omiten por volumen."
+}

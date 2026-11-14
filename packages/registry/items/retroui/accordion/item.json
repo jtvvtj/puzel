@@ -1,0 +1,44 @@
+{
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "Componente Accordion de RetroUI.",
+  "library": "retroui",
+  "categories": [
+    "faq"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Accordion",
+  "files": [
+    "accordion.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://retroui.dev/docs/components/accordion",
+    "repo": "https://github.com/Logging-Studio/RetroUI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Arif Hossain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

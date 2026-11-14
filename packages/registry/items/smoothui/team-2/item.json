@@ -32,13 +32,16 @@
   ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "We bring together brilliant developers, engineers, and tech innovators to create groundbreaking digital solutions."
     },
     "subtitle": {
-      "type": "text"
+      "type": "text",
+      "default": "building the future"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Tech Pioneers"
     }
   },
   "defaultProps": {},

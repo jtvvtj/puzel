@@ -25,22 +25,28 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Not found"
     },
     "code": {
-      "type": "text"
+      "type": "text",
+      "default": "404"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "That page is not here"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "The link may be old, or the page may have moved. These are the places people end up looking for."
     },
     "attempted": {
-      "type": "text"
+      "type": "text",
+      "default": "/docs/webhooks/retry-policy"
     },
     "homeLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Back to dashboard"
     }
   },
   "defaultProps": {},

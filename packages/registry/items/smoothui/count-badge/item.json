@@ -28,13 +28,16 @@
       "label": "Contenido"
     },
     "count": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "max": {
-      "type": "number"
+      "type": "number",
+      "default": 99
     },
     "ping": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "position": {
       "type": "select",
@@ -43,10 +46,12 @@
         "top-left",
         "bottom-right",
         "bottom-left"
-      ]
+      ],
+      "default": "top-right"
     },
     "showZero": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "status": {
       "type": "select",
@@ -55,7 +60,8 @@
         "offline",
         "busy",
         "away"
-      ]
+      ],
+      "default": "online"
     },
     "variant": {
       "type": "select",
@@ -63,7 +69,8 @@
         "dot",
         "count",
         "status"
-      ]
+      ],
+      "default": "dot"
     }
   },
   "defaultProps": {},

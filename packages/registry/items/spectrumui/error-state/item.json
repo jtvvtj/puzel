@@ -21,13 +21,16 @@
   "registryDependencies": [],
   "props": {
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Generation failed"
     },
     "message": {
-      "type": "text"
+      "type": "text",
+      "default": "The model timed out before finishing. Your prompt is preserved — retrying usually resolves this."
     },
     "retryLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Retry"
     },
     "retrying": {
       "type": "boolean"

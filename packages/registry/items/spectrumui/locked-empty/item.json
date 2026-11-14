@@ -25,22 +25,28 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Cohort analysis"
     },
     "planName": {
-      "type": "text"
+      "type": "text",
+      "default": "Pro"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Cohort analysis is on Pro"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "This is what the report looks like with your data in it. Everything else in the workspace stays exactly as it is."
     },
     "plansLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Compare plans"
     },
     "trialLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Start 14-day trial"
     }
   },
   "defaultProps": {},

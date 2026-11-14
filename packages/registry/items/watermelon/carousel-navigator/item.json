@@ -1,0 +1,56 @@
+{
+  "name": "carousel-navigator",
+  "title": "Carousel Navigator",
+  "description": "A dynamic carousel navigator with theme-adaptive background transitions and progress-syncing indicators.",
+  "library": "watermelon",
+  "categories": [
+    "background",
+    "carousel",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CarouselNavigator",
+  "files": [
+    "carousel-navigator.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "totalSlides": {
+      "type": "number"
+    },
+    "autoDelay": {
+      "type": "number"
+    },
+    "currentIndex": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

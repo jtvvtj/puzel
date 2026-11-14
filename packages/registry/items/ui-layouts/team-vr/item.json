@@ -15,7 +15,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "VR_TEAM",
+  "exportName": "TeamVR",
   "files": [
     "team-vr.tsx",
     "timeline-animation.tsx"

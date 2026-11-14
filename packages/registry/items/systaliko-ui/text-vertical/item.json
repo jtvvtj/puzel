@@ -1,0 +1,37 @@
+{
+  "name": "text-vertical",
+  "title": "Vertical Text",
+  "description": "Text with vertical display, Can be used as a title or a subtitle.",
+  "library": "systaliko-ui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextVertical",
+  "files": [
+    "text-vertical.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

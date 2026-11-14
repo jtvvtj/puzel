@@ -22,38 +22,48 @@
   "registryDependencies": [],
   "props": {
     "symbol": {
-      "type": "text"
+      "type": "text",
+      "default": "SOL"
     },
     "name": {
-      "type": "text"
+      "type": "text",
+      "default": "Solana"
     },
     "variant": {
       "type": "select",
       "options": [
         "candles",
         "area"
-      ]
+      ],
+      "default": "candles"
     },
     "showVolume": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "hollowUp": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "defaultRange": {
-      "type": "text"
+      "type": "text",
+      "default": "3M"
     },
     "showRangeSelector": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "live": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "height": {
-      "type": "number"
+      "type": "number",
+      "default": 380
     },
     "compactPrice": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

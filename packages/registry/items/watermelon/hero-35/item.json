@@ -1,0 +1,40 @@
+{
+  "name": "hero-35",
+  "title": "Hero 35",
+  "description": "Componente Hero 35 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "hero"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero35",
+  "files": [
+    "hero-35.tsx",
+    "logo-icon.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

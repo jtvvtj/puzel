@@ -1,0 +1,52 @@
+{
+  "name": "hero-32",
+  "title": "Hero 32",
+  "description": "Componente Hero 32 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "hero"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero32",
+  "files": [
+    "hero-32.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "logoText": {
+      "type": "text"
+    },
+    "loginText": {
+      "type": "text"
+    },
+    "primaryActionText": {
+      "type": "text"
+    },
+    "backgroundImage": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

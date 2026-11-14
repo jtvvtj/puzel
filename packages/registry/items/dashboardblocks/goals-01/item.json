@@ -1,0 +1,53 @@
+{
+  "name": "goals-01",
+  "title": "Goals 01",
+  "description": "One target with an expected-by-today marker, the projection at the current pace hatched on the bar, and what is left to do each day.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Goals1",
+  "files": [
+    "goals-01.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/goals",
+    "dashboardblocks/kpi",
+    "shadcn/card"
+  ],
+  "props": {
+    "current": {
+      "type": "number"
+    },
+    "target": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

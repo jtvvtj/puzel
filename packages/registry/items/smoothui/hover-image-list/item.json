@@ -26,10 +26,12 @@
   "registryDependencies": [],
   "props": {
     "follow": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "imageSize": {
-      "type": "number"
+      "type": "number",
+      "default": 240
     }
   },
   "defaultProps": {},

@@ -27,10 +27,12 @@
       "type": "text"
     },
     "size": {
-      "type": "number"
+      "type": "number",
+      "default": 64
     },
     "animated": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},

@@ -1,0 +1,74 @@
+{
+  "name": "footer-6",
+  "title": "Footer 6",
+  "description": "Componente Footer 6 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "footer"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer6",
+  "files": [
+    "footer-6.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/input",
+    "watermelon/separator"
+  ],
+  "props": {
+    "brandName": {
+      "type": "text"
+    },
+    "tagLine": {
+      "type": "text"
+    },
+    "headline": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "inputPlaceholder": {
+      "type": "text"
+    },
+    "buttonText": {
+      "type": "text"
+    },
+    "statusText": {
+      "type": "text"
+    },
+    "statusTag": {
+      "type": "text"
+    },
+    "brandSubtitle": {
+      "type": "text"
+    },
+    "copyright": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

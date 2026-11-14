@@ -1,0 +1,55 @@
+{
+  "name": "card-testimonial",
+  "title": "Card Testimonial",
+  "description": "Card Testimonial, with rating, block quote, and author's informations.",
+  "library": "systaliko-ui",
+  "categories": [
+    "testimonial",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardTestimonial",
+  "files": [
+    "card-testimonial.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "systaliko-ui/avatar",
+    "systaliko-ui/card",
+    "systaliko-ui/rating-stars"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "testimonialQuote": {
+      "type": "text"
+    },
+    "testimonialRating": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

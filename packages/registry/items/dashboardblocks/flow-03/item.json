@@ -1,0 +1,54 @@
+{
+  "name": "flow-03",
+  "title": "Flow 03",
+  "description": "Revenue streams into total revenue, then out to costs and profit, with each part's share of revenue.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Flow3",
+  "files": [
+    "flow-03.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/chart-panel",
+    "dashboardblocks/flow",
+    "dashboardblocks/kpi",
+    "shadcn/card"
+  ],
+  "props": {
+    "currency": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

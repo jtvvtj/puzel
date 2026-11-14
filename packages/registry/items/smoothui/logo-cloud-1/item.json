@@ -32,13 +32,16 @@
   ],
   "props": {
     "count": {
-      "type": "number"
+      "type": "number",
+      "default": 4
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Trusted by leading teams from around the world"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "You're in good company"
     }
   },
   "defaultProps": {},

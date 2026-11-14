@@ -1,0 +1,55 @@
+{
+  "name": "infinite-scroll",
+  "title": "Infinite Scroll",
+  "description": "infinite scroll container instead of pagination, for large lists and fetching data.",
+  "library": "systaliko-ui",
+  "categories": [
+    "navigation",
+    "scroll",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InfiniteScroll",
+  "files": [
+    "infinite-scroll.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/skeleton",
+    "systaliko-ui/spinner"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "isPending": {
+      "type": "boolean"
+    },
+    "currentItemsLength": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

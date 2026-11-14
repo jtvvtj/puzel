@@ -1,0 +1,45 @@
+{
+  "name": "pricing-18",
+  "title": "Pricing 18",
+  "description": "Pricing 18 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "pricing"
+  ],
+  "tags": [
+    "pricing"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Pricing18",
+  "files": [
+    "pricing-18.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -28,25 +28,32 @@
       "label": "Contenido"
     },
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "API keys"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "No API keys"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "A key authenticates requests from your servers. Create one per environment so you can revoke staging without taking production down."
     },
     "sampleKey": {
-      "type": "text"
+      "type": "text",
+      "default": "spm_live_4Nq8ZtRa2VmPd7Wc6Ly0BxKj"
     },
     "keyName": {
-      "type": "text"
+      "type": "text",
+      "default": "Production"
     },
     "createLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Create key"
     },
     "warning": {
-      "type": "text"
+      "type": "text",
+      "default": "This is the only time the full key is shown. Store it in your secret manager now."
     }
   },
   "defaultProps": {},

@@ -1,0 +1,78 @@
+{
+  "name": "data-table",
+  "title": "Data Table",
+  "description": "Powerful data table with sorting, filtering, pagination, and row selection",
+  "library": "boldkit",
+  "categories": [
+    "navigation",
+    "table"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DataTable",
+  "files": [
+    "data-table.tsx"
+  ],
+  "dependencies": [
+    "@tanstack/react-table",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "boldkit/button",
+    "boldkit/checkbox",
+    "boldkit/dropdown-menu",
+    "boldkit/input",
+    "boldkit/select",
+    "boldkit/table"
+  ],
+  "props": {
+    "enableSorting": {
+      "type": "boolean"
+    },
+    "enableFiltering": {
+      "type": "boolean"
+    },
+    "enableColumnVisibility": {
+      "type": "boolean"
+    },
+    "enableRowSelection": {
+      "type": "boolean"
+    },
+    "enablePagination": {
+      "type": "boolean"
+    },
+    "pageSize": {
+      "type": "number"
+    },
+    "filterColumn": {
+      "type": "text"
+    },
+    "filterPlaceholder": {
+      "type": "text"
+    },
+    "emptyMessage": {
+      "type": "text"
+    },
+    "isLoading": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/data-table",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,61 @@
+{
+  "name": "app-shell-04",
+  "title": "App Shell 04",
+  "description": "An app shell with no sidebar: page links sit under the top bar and scroll sideways on small screens.",
+  "library": "dashboardblocks",
+  "categories": [
+    "navigation",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AppShell4",
+  "files": [
+    "app-shell-04.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/app-shell",
+    "dashboardblocks/link",
+    "dashboardblocks/tag"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "description": {
+      "type": "text"
+    },
+    "notificationCount": {
+      "type": "number"
+    },
+    "pathname": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -12,15 +12,8 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@reg/shadcn/tooltip/tooltip";
-import {
-  Facebook,
-  Instagram,
-  Linkedin,
-  Moon,
-  Send,
-  Sun,
-  Twitter,
-} from "lucide-react";
+import { Moon, Send, Sun } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Twitter } from "./brand-icons";
 import { useTheme } from "next-themes";
 
 export default function Footerdemo() {

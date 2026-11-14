@@ -1,0 +1,54 @@
+{
+  "name": "container-stagger",
+  "title": "Stagger Animations",
+  "description": "Animated Block with orchestrated stagger animations, for your motion components, the animations are triggered by view.",
+  "library": "systaliko-ui",
+  "categories": [
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContainerStagger",
+  "files": [
+    "container-stagger.tsx",
+    "animation-config.tsx",
+    "animation-variants.tsx",
+    "next-link.tsx",
+    "set-stagger-direction.tsx",
+    "transitions.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "systaliko-ui/badge"
+  ],
+  "props": {
+    "staggerChildren": {
+      "type": "number"
+    },
+    "delayChildren": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

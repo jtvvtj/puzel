@@ -1,0 +1,39 @@
+{
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Componente Tabs de RetroUI.",
+  "library": "retroui",
+  "categories": [
+    "tabs"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tabs",
+  "files": [
+    "tabs.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://retroui.dev/docs/components/tabs",
+    "repo": "https://github.com/Logging-Studio/RetroUI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Arif Hossain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -40,37 +40,47 @@
       "type": "number"
     },
     "minItems": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "keyPlaceholder": {
-      "type": "text"
+      "type": "text",
+      "default": "Key"
     },
     "valuePlaceholder": {
-      "type": "text"
+      "type": "text",
+      "default": "Value"
     },
     "name": {
       "type": "text"
     },
     "allowDuplicateKeys": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "enablePaste": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "trim": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "stripQuotes": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "readOnly": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "required": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "value": {
       "type": "text"

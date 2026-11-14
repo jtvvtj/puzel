@@ -1,0 +1,44 @@
+{
+  "name": "navigation-5",
+  "title": "Navigation 5",
+  "description": "Componente Navigation 5 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Navigation5",
+  "files": [
+    "navigation-5.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/navigation-menu",
+    "watermelon/accordion",
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/sheet"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -6,20 +6,8 @@ import { Button } from "@reg/shadcn/button/button";
 import { Card, CardContent } from "@reg/shadcn/card/card";
 import { Separator } from "@reg/shadcn/separator/separator";
 import { motion, Variants } from "motion/react";
-import {
-  Briefcase,
-  Building2,
-  Code2,
-  Download,
-  ExternalLink,
-  Globe,
-  GraduationCap,
-  Languages,
-  Linkedin,
-  Mail,
-  MapPin,
-  Phone,
-} from "lucide-react";
+import { Briefcase, Building2, Code2, Download, ExternalLink, Globe, GraduationCap, Languages, Mail, MapPin, Phone } from "lucide-react";
+import { Linkedin } from "./brand-icons";
 
 const RESUME_DATA = {
   personalInfo: {

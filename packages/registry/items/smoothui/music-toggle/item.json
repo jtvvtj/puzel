@@ -23,22 +23,26 @@
   "registryDependencies": [],
   "props": {
     "bars": {
-      "type": "number"
+      "type": "number",
+      "default": 24
     },
     "cover": {
       "type": "text"
     },
     "defaultPlaying": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "playing": {
       "type": "boolean"
     },
     "progress": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "size": {
-      "type": "number"
+      "type": "number",
+      "default": 96
     },
     "src": {
       "type": "text"

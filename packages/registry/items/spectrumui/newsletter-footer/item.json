@@ -34,13 +34,16 @@
       "type": "text"
     },
     "headline": {
-      "type": "text"
+      "type": "text",
+      "default": "One short email when something worth reading ships."
     },
     "blurb": {
-      "type": "text"
+      "type": "text",
+      "default": "Product notes, teardown posts, and the occasional postmortem. No drip sequence."
     },
     "cadence": {
-      "type": "text"
+      "type": "text",
+      "default": "Roughly monthly · 2,400 readers"
     },
     "copyright": {
       "type": "text"
@@ -60,5 +63,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

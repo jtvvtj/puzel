@@ -1,0 +1,40 @@
+{
+  "name": "feature-8",
+  "title": "Feature 8",
+  "description": "Feature 8 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "feature"
+  ],
+  "tags": [
+    "feature"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Feature8",
+  "files": [
+    "feature-8.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

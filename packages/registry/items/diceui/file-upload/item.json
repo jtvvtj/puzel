@@ -50,16 +50,20 @@
       "type": "boolean"
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "invalid": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "multiple": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "required": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

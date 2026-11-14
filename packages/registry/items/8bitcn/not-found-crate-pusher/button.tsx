@@ -2,7 +2,7 @@ import { type VariantProps, cva } from "class-variance-authority";
 import { Slot } from "radix-ui";
 import type { ButtonHTMLAttributes, Ref } from "react";
 
-import { Button as ShadcnButton } from "./button";
+import { Button as ShadcnButton } from "@reg/shadcn/button/button";
 import { cn } from "@reg/lib/utils";
 
 import "./retro.css";

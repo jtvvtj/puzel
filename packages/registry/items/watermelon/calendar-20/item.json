@@ -1,0 +1,43 @@
+{
+  "name": "calendar-20",
+  "title": "Calendar 20",
+  "description": "Calendar 20. A calendar component for displaying and selecting dates.",
+  "library": "watermelon",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Calendar20",
+  "files": [
+    "calendar-20.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "watermelon/calendar",
+    "watermelon/card",
+    "watermelon/input",
+    "watermelon/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

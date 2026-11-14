@@ -20,16 +20,20 @@
   "registryDependencies": [],
   "props": {
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Portfolio"
     },
     "defaultRange": {
-      "type": "text"
+      "type": "text",
+      "default": "1Y"
     },
     "showDrawdown": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "height": {
-      "type": "number"
+      "type": "number",
+      "default": 400
     }
   },
   "defaultProps": {},

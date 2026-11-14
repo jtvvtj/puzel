@@ -1,0 +1,40 @@
+{
+  "name": "cards-stack-full-demo",
+  "title": "Cards stack full screen Demo",
+  "description": "Demo showing different usecase of Cards Stack component.",
+  "library": "systaliko-ui",
+  "categories": [
+    "card",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardsStackWorkDemo",
+  "files": [
+    "cards-stack-full-demo.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "systaliko-ui/badge",
+    "systaliko-ui/cards-stack"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

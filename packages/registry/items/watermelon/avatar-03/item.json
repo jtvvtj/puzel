@@ -1,0 +1,38 @@
+{
+  "name": "avatar-03",
+  "title": "Avatar 03",
+  "description": "Componente Avatar 03 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Avatar03",
+  "files": [
+    "avatar-03.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/avatar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

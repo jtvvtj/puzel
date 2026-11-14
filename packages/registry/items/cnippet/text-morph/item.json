@@ -1,0 +1,46 @@
+{
+  "name": "text-morph",
+  "title": "Text Morph",
+  "description": "Smooth character-level morphing between two strings using shared layout",
+  "library": "cnippet",
+  "categories": [
+    "text-animation",
+    "layout"
+  ],
+  "tags": [
+    "text animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextMorph",
+  "files": [
+    "text-morph.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/text-morph",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

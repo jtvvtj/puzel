@@ -24,13 +24,16 @@
   "registryDependencies": [],
   "props": {
     "companyName": {
-      "type": "text"
+      "type": "text",
+      "default": "SmoothUI"
     },
     "copyright": {
-      "type": "text"
+      "type": "text",
+      "default": "© 2024 SmoothUI. All rights reserved."
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Build beautiful UIs, effortlessly."
     },
     "twitter": {
       "type": "text"

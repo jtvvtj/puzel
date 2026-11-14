@@ -25,13 +25,16 @@
       "type": "color"
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Loading"
     },
     "size": {
-      "type": "number"
+      "type": "number",
+      "default": 40
     },
     "speed": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     }
   },
   "defaultProps": {},

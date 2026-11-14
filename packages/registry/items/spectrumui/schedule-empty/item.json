@@ -25,25 +25,32 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Schedule"
     },
     "dateLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Thursday, 16 September"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Nothing scheduled today"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "A clear day is a result, not a bug. Click any hour to put something in it, or let it stay clear."
     },
     "nowLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "11:20"
     },
     "nowAt": {
-      "type": "number"
+      "type": "number",
+      "default": 11.33
     },
     "createLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "New event"
     }
   },
   "defaultProps": {},

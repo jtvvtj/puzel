@@ -1,7 +1,7 @@
 "use client"
 
-import { ElementType, useEffect, useState } from "react"
-import { motion, Variants } from "motion/react"
+import { type ElementType, useEffect, useState } from "react"
+import { motion, type Variants } from "motion/react"
 
 import { cn } from "@reg/lib/utils"
 
@@ -119,7 +119,7 @@ const Typewriter = ({
   const texts = Array.isArray(text) ? text : [text]
 
   useEffect(() => {
-    let timeout: NodeJS.Timeout
+    let timeout: ReturnType<typeof setTimeout>
 
     const currentText = texts[currentTextIndex]
 

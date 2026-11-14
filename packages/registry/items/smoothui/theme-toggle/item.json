@@ -30,7 +30,8 @@
       "type": "text"
     },
     "showSystem": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "size": {
       "type": "select",
@@ -38,7 +39,8 @@
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     }
   },
   "defaultProps": {},

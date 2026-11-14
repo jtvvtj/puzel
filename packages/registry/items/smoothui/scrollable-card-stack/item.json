@@ -29,13 +29,16 @@
   "registryDependencies": [],
   "props": {
     "cardHeight": {
-      "type": "number"
+      "type": "number",
+      "default": 384
     },
     "perspective": {
-      "type": "number"
+      "type": "number",
+      "default": 1000
     },
     "transitionDuration": {
-      "type": "number"
+      "type": "number",
+      "default": 180
     }
   },
   "defaultProps": {},

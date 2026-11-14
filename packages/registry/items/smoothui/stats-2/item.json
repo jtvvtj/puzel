@@ -25,7 +25,8 @@
   "registryDependencies": [],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Track your success with these important numbers"
     },
     "value": {
       "type": "text"
@@ -44,7 +45,8 @@
       ]
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Key Metrics"
     }
   },
   "defaultProps": {},

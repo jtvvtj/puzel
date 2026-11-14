@@ -1,0 +1,43 @@
+{
+  "name": "container-stagger-2-demo",
+  "title": "Container Stagger Demo",
+  "description": "Demo showing another use case for container stagger with your motion components.",
+  "library": "systaliko-ui",
+  "categories": [
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContainerStagger2Demo",
+  "files": [
+    "container-stagger-2-demo.tsx",
+    "animation-config.tsx",
+    "animation-variants.tsx",
+    "set-stagger-direction.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "systaliko-ui/container-stagger"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

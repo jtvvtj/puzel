@@ -1,0 +1,59 @@
+{
+  "name": "usage-meter-07",
+  "title": "Usage Meter 07",
+  "description": "What is left as a liquid that drains as usage grows, turning orange and then red.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "UsageMeter7",
+  "files": [
+    "usage-meter-07.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/animated-number",
+    "dashboardblocks/animated-wave",
+    "dashboardblocks/block-state",
+    "dashboardblocks/usage-meter",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "limit": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    },
+    "unit": {
+      "type": "text"
+    },
+    "used": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

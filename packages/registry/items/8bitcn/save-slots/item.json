@@ -25,29 +25,39 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card"
+  ],
   "props": {
     "layout": {
       "type": "select",
       "options": [
         "vertical",
         "grid"
-      ]
+      ],
+      "default": "vertical"
     },
     "maxSlots": {
-      "type": "number"
+      "type": "number",
+      "default": 10
     },
     "maxVisibleSlots": {
-      "type": "number"
+      "type": "number",
+      "default": 4
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "SAVE FILES"
     },
     "showTimestamp": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "showPreview": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},
@@ -64,5 +74,6 @@
     "author": "TheOrcDev"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

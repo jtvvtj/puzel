@@ -24,22 +24,28 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Webhook endpoint"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Listening for your first event"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "This endpoint is live and has not been called yet. Send anything to it — the first delivery appears here with its payload and response."
     },
     "endpoint": {
-      "type": "text"
+      "type": "text",
+      "default": "https://api.spectrumhq.in/hooks/9f3a1c"
     },
     "snippet": {
-      "type": "text"
+      "type": "text",
+      "default": "curl -X POST $ENDPOINT -d '{\"type\":\"ping\"}'"
     },
     "testLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Send test event"
     }
   },
   "defaultProps": {},

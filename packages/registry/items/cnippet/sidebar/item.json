@@ -1,0 +1,54 @@
+{
+  "name": "sidebar",
+  "title": "Sidebar",
+  "description": "Componente Sidebar de Cnippet UI.",
+  "library": "cnippet",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sidebar",
+  "files": [
+    "sidebar.tsx",
+    "use-media-query.ts"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "cnippet/button",
+    "cnippet/input",
+    "cnippet/scroll-area",
+    "cnippet/separator",
+    "cnippet/sheet",
+    "cnippet/skeleton",
+    "cnippet/tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/sidebar",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

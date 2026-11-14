@@ -3,14 +3,8 @@
 import { Button } from "@reg/shadcn/button/button";
 import { Separator } from "@reg/shadcn/separator/separator";
 import { motion, Variants } from "motion/react";
-import {
-  ArrowUpRight,
-  Github,
-  Globe,
-  Mail,
-  MapPin,
-  Twitter,
-} from "lucide-react";
+import { ArrowUpRight, Globe, Mail, MapPin } from "lucide-react";
+import { Github, Twitter } from "./brand-icons";
 
 const RESUME_DATA = {
   profile: {

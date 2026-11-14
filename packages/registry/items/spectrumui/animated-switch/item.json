@@ -25,7 +25,8 @@
       "type": "boolean"
     },
     "defaultChecked": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "size": {
       "type": "select",
@@ -33,13 +34,16 @@
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Toggle"
     }
   },
   "defaultProps": {},

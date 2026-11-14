@@ -26,13 +26,15 @@
       "type": "text"
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Choose an option"
     },
     "description": {
       "type": "text"
     },
     "placeholder": {
-      "type": "text"
+      "type": "text",
+      "default": "Select…"
     }
   },
   "defaultProps": {},
@@ -49,5 +51,6 @@
     "author": "Moumen Soliman"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

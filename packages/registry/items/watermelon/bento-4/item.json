@@ -1,0 +1,41 @@
+{
+  "name": "bento-4",
+  "title": "Bento 4",
+  "description": "Componente Bento 4 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "feature"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Bento4",
+  "files": [
+    "bento-4.tsx"
+  ],
+  "dependencies": [
+    "matter-js",
+    "motion"
+  ],
+  "registryDependencies": [
+    "watermelon/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

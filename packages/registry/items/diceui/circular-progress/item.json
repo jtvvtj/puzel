@@ -27,16 +27,19 @@
       "label": "Contenido"
     },
     "min": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "max": {
       "type": "number"
     },
     "size": {
-      "type": "number"
+      "type": "number",
+      "default": 48
     },
     "thickness": {
-      "type": "number"
+      "type": "number",
+      "default": 4
     },
     "label": {
       "type": "text"

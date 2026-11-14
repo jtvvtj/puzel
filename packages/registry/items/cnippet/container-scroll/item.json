@@ -1,0 +1,50 @@
+{
+  "name": "container-scroll",
+  "title": "Container Scroll",
+  "description": "A card tilts back flat and settles as it scrolls into view",
+  "library": "cnippet",
+  "categories": [
+    "scroll",
+    "card",
+    "layout"
+  ],
+  "tags": [
+    "scroll animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContainerScroll",
+  "files": [
+    "container-scroll.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "cardClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/container-scroll",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

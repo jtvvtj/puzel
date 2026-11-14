@@ -26,16 +26,20 @@
       "type": "boolean"
     },
     "defaultFollowing": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "followLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Follow"
     },
     "followingLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Following"
     },
     "unfollowLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Unfollow"
     },
     "size": {
       "type": "select",
@@ -43,10 +47,12 @@
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

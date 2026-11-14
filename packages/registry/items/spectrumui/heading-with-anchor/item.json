@@ -24,6 +24,21 @@
     "children": {
       "type": "slot",
       "label": "Contenido"
+    },
+    "anchor": {
+      "type": "text",
+      "label": "Ancla",
+      "default": "introduccion"
+    },
+    "anchorVisibility": {
+      "type": "select",
+      "label": "Visibilidad del ancla",
+      "options": [
+        "hover",
+        "always",
+        "never"
+      ],
+      "default": "always"
     }
   },
   "defaultProps": {},
@@ -40,5 +55,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

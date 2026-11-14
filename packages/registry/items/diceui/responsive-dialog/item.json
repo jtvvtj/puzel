@@ -30,7 +30,8 @@
   ],
   "props": {
     "breakpoint": {
-      "type": "number"
+      "type": "number",
+      "default": 768
     }
   },
   "defaultProps": {},

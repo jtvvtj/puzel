@@ -32,10 +32,12 @@
       "type": "number"
     },
     "defaultValue": {
-      "type": "number"
+      "type": "number",
+      "default": 50
     },
     "step": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     }
   },
   "defaultProps": {},

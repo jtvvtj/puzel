@@ -24,19 +24,24 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Projects"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "No projects yet"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "A project holds your sources, queries and everything built on top of them. Start from a template or an empty one."
     },
     "createLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "New project"
     },
     "docsLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Read the guide"
     }
   },
   "defaultProps": {},

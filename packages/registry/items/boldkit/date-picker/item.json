@@ -1,0 +1,55 @@
+{
+  "name": "date-picker",
+  "title": "Date Picker",
+  "description": "A single-date picker: a button trigger that opens a calendar popover",
+  "library": "boldkit",
+  "categories": [
+    "button",
+    "input",
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DatePicker",
+  "files": [
+    "date-picker.tsx"
+  ],
+  "dependencies": [
+    "date-fns",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "boldkit/button",
+    "boldkit/calendar",
+    "boldkit/popover"
+  ],
+  "props": {
+    "placeholder": {
+      "type": "text"
+    },
+    "dateFormat": {
+      "type": "text"
+    },
+    "disabled": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/date-picker",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

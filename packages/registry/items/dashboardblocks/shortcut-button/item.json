@@ -1,0 +1,80 @@
+{
+  "name": "shortcut-button",
+  "title": "Shortcut Button",
+  "description": "A button whose tooltip shows its label and its keyboard shortcut. With `listen`, the key presses it from anywhere on the page, except while someone types or a menu or dialog is open.",
+  "library": "dashboardblocks",
+  "categories": [
+    "button",
+    "dialog",
+    "menu"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ShortcutButton",
+  "files": [
+    "shortcut-button.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/kbd",
+    "shadcn/tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "collapseBelow": {
+      "type": "select",
+      "options": [
+        "lg",
+        "sm"
+      ]
+    },
+    "label": {
+      "type": "text"
+    },
+    "listen": {
+      "type": "boolean"
+    },
+    "shortcut": {
+      "type": "text"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "icon-xs",
+        "icon-sm",
+        "sm"
+      ]
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "ghost",
+        "outline",
+        "secondary"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

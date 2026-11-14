@@ -2,16 +2,16 @@
 
 import React, {
   createContext,
-  ReactNode,
+  type ReactNode,
   useContext,
   useEffect,
   useState,
 } from "react"
 import {
   AnimatePresence,
-  HTMLMotionProps,
+  type HTMLMotionProps,
   motion,
-  TargetAndTransition,
+  type TargetAndTransition,
   useMotionValue,
   useSpring,
 } from "motion/react"

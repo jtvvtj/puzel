@@ -22,13 +22,17 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
   "props": {
     "showstatus": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "showactivity": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},
@@ -45,5 +49,6 @@
     "author": "TheOrcDev"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

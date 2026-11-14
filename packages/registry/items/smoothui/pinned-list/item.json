@@ -13,7 +13,8 @@
   "runtime": "react",
   "exportName": "default",
   "files": [
-    "pinned-list.tsx"
+    "pinned-list.tsx",
+    "brand-icons.tsx"
   ],
   "demo": "demo.tsx",
   "dependencies": [
@@ -25,16 +26,20 @@
   ],
   "props": {
     "emptyPinnedMessage": {
-      "type": "text"
+      "type": "text",
+      "default": "Pin an item to keep it at the top."
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Pinnable items"
     },
     "maxPinned": {
-      "type": "number"
+      "type": "number",
+      "default": 5
     },
     "showDivider": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},

@@ -15,7 +15,8 @@
   "files": [
     "auth-form.tsx",
     "animation.ts",
-    "springs.ts"
+    "springs.ts",
+    "brand-icons.tsx"
   ],
   "demo": "demo.tsx",
   "dependencies": [

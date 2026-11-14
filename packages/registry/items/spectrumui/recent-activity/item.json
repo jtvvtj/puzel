@@ -24,7 +24,8 @@
   "registryDependencies": [],
   "props": {
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Recent Activity"
     }
   },
   "defaultProps": {},

@@ -11,7 +11,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "AiInput",
+  "exportName": "MorphSurface",
   "files": [
     "ai-input.tsx"
   ],

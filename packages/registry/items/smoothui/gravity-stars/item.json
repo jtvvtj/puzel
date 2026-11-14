@@ -28,40 +28,52 @@
       "label": "Contenido"
     },
     "color": {
-      "type": "color"
+      "type": "color",
+      "default": "var(--color-foreground, oklch(0.93 0.004 265))"
     },
     "connect": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "connectDistance": {
-      "type": "number"
+      "type": "number",
+      "default": 130
     },
     "count": {
-      "type": "number"
+      "type": "number",
+      "default": 220
     },
     "drag": {
-      "type": "number"
+      "type": "number",
+      "default": 0.03
     },
     "glow": {
-      "type": "number"
+      "type": "number",
+      "default": 5.5
     },
     "gravity": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "paused": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "speed": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "starSize": {
-      "type": "number"
+      "type": "number",
+      "default": 1.5
     },
     "tint": {
-      "type": "number"
+      "type": "number",
+      "default": 0.5
     },
     "twinkle": {
-      "type": "number"
+      "type": "number",
+      "default": 0.55
     }
   },
   "defaultProps": {},

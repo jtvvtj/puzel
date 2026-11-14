@@ -25,22 +25,28 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Team"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "It is just you in here"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Everything you build stays private until someone else can see it. Invite one of the people you already work with, or type any address."
     },
     "inviteLink": {
-      "type": "text"
+      "type": "text",
+      "default": "spectrumhq.in/join/9K2-QT4"
     },
     "placeholder": {
-      "type": "text"
+      "type": "text",
+      "default": "teammate@company.com"
     },
     "sendLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Send invite"
     }
   },
   "defaultProps": {},

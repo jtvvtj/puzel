@@ -26,7 +26,8 @@
   ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Find answers to common questions about our product and services"
     },
     "question": {
       "type": "text"
@@ -35,7 +36,8 @@
       "type": "text"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Frequently Asked Questions"
     }
   },
   "defaultProps": {},

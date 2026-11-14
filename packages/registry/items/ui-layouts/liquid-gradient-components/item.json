@@ -14,7 +14,8 @@
   "exportName": "GitHubButton",
   "files": [
     "index.tsx",
-    "liquid-gradient.tsx"
+    "liquid-gradient.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",

@@ -25,16 +25,20 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Saved"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Nothing saved yet"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Saving keeps a page one keystroke away instead of one search away. Try it on any of these — the bookmark is the whole gesture."
     },
     "browseLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Browse the library"
     }
   },
   "defaultProps": {},

@@ -1,0 +1,38 @@
+{
+  "name": "scroll-animation-rotate-x-demo",
+  "title": "scroll rotate animation device Demo",
+  "description": "Demo showing how to use scroll rotate animations.",
+  "library": "systaliko-ui",
+  "categories": [
+    "scroll"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollAnimationRotateXDemo",
+  "files": [
+    "scroll-animation-rotate-x-demo.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "systaliko-ui/scroll-animation-rotate"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

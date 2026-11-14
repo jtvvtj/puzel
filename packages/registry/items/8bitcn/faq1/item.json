@@ -21,13 +21,17 @@
   "dependencies": [
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/accordion"
+  ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Got questions? We've got answers."
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Frequently Asked Questions"
     }
   },
   "defaultProps": {},

@@ -28,25 +28,32 @@
       "label": "Contenido"
     },
     "speed": {
-      "type": "number"
+      "type": "number",
+      "default": 50
     },
     "delay": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "loopCount": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "autoFill": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "pauseOnHover": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "pauseOnKeyboard": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "reverse": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

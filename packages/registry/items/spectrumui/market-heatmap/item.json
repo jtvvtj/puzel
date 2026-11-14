@@ -20,16 +20,20 @@
   "registryDependencies": [],
   "props": {
     "height": {
-      "type": "number"
+      "type": "number",
+      "default": 380
     },
     "cap": {
-      "type": "number"
+      "type": "number",
+      "default": 6
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Crypto market map"
     },
     "subtitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Top 12 · 24h change · area by market cap"
     }
   },
   "defaultProps": {},

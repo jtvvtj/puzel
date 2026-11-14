@@ -25,13 +25,19 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card"
+  ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "No matter what you're building"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Built For You"
     }
   },
   "defaultProps": {},

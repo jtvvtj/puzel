@@ -26,25 +26,32 @@
       "label": "Contenido"
     },
     "clearOnLeave": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "color": {
-      "type": "color"
+      "type": "color",
+      "default": "var(--color-brand, #6366f1)"
     },
     "decay": {
-      "type": "number"
+      "type": "number",
+      "default": 800
     },
     "lineWidth": {
-      "type": "number"
+      "type": "number",
+      "default": 3
     },
     "paused": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "smoothing": {
-      "type": "number"
+      "type": "number",
+      "default": 0.5
     },
     "taper": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},

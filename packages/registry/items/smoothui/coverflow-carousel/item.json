@@ -24,31 +24,39 @@
   ],
   "props": {
     "autoplay": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "autoplayDelay": {
-      "type": "number"
+      "type": "number",
+      "default": 4000
     },
     "depth": {
-      "type": "number"
+      "type": "number",
+      "default": 180
     },
     "index": {
       "type": "number"
     },
     "inverted": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "loop": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "rotation": {
-      "type": "number"
+      "type": "number",
+      "default": 45
     },
     "scaleStep": {
-      "type": "number"
+      "type": "number",
+      "default": 0.15
     },
     "spacing": {
-      "type": "number"
+      "type": "number",
+      "default": 220
     }
   },
   "defaultProps": {},

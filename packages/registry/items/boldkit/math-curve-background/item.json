@@ -1,0 +1,65 @@
+{
+  "name": "math-curve-background",
+  "title": "Math Curve Background",
+  "description": "Ambient animated mathematical curve background layer with neubrutalism aesthetics — wraps content with a slow-moving curve animation",
+  "library": "boldkit",
+  "categories": [
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MathCurveBackground",
+  "files": [
+    "math-curve-background.tsx",
+    "math-curves.ts",
+    "motion-core.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "boldkit/error-boundary"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "speed": {
+      "type": "select",
+      "options": [
+        "slow",
+        "normal",
+        "fast"
+      ]
+    },
+    "opacity": {
+      "type": "number"
+    },
+    "trackColor": {
+      "type": "color"
+    },
+    "headColor": {
+      "type": "color"
+    },
+    "strokeWidth": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/math-curve-background",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,38 @@
+{
+  "name": "custom-cursor-2-demo",
+  "title": "Custom Cursor 2 Demo",
+  "description": "Demo showing another usecase of Custom Cursor component.",
+  "library": "systaliko-ui",
+  "categories": [
+    "cursor"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CustomCursor2Demo",
+  "files": [
+    "custom-cursor-2-demo.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "systaliko-ui/custom-cursor"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

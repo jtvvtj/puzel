@@ -23,13 +23,16 @@
   "registryDependencies": [],
   "props": {
     "duration": {
-      "type": "number"
+      "type": "number",
+      "default": 1200
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Hold to delete"
     },
     "confirmedLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Deleted"
     },
     "size": {
       "type": "select",
@@ -37,13 +40,16 @@
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     },
     "resetDelay": {
-      "type": "number"
+      "type": "number",
+      "default": 1500
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},
@@ -60,5 +66,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

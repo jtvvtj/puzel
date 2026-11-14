@@ -1,0 +1,47 @@
+{
+  "name": "calendar-03",
+  "title": "Calendar 03",
+  "description": "A content calendar that switches between month and week, with each calendar toggled from a sidebar.",
+  "library": "dashboardblocks",
+  "categories": [
+    "input",
+    "navigation",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Calendar3",
+  "files": [
+    "calendar-03.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/calendar",
+    "dashboardblocks/schedule"
+  ],
+  "props": {
+    "timeZone": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

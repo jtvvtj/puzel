@@ -21,13 +21,16 @@
   "registryDependencies": [],
   "props": {
     "suggestion": {
-      "type": "text"
+      "type": "text",
+      "default": "Flag Meridian Lines in the weekly carrier report"
     },
     "detail": {
-      "type": "text"
+      "type": "text",
+      "default": "Based on the SLA breach found on the Rotterdam–Felixstowe lane."
     },
     "applyLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Apply"
     }
   },
   "defaultProps": {},

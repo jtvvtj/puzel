@@ -25,16 +25,21 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
   "props": {
     "copyright": {
-      "type": "text"
+      "type": "text",
+      "default": "2026 8bitcn. All rights reserved."
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "The retro component library for modern builders."
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "8bitcn"
     }
   },
   "defaultProps": {},

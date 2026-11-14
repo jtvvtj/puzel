@@ -24,22 +24,28 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Trash"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Trash is empty"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Deleted items sit here for 30 days before they go for good. Nothing is waiting, so nothing is about to disappear."
     },
     "retentionDays": {
-      "type": "number"
+      "type": "number",
+      "default": 30
     },
     "scheduled": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "restoreLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Restore from archive"
     }
   },
   "defaultProps": {},

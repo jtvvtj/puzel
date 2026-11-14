@@ -1,0 +1,54 @@
+{
+  "name": "tallie-dashboard",
+  "title": "Tallie Dashboard",
+  "description": "Componente Tallie Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DashboardPage",
+  "files": [
+    "tallie-dashboard.tsx",
+    "dashboard-layout.tsx",
+    "data.tsx",
+    "demo.tsx",
+    "icons.tsx",
+    "logo.tsx",
+    "navigation.tsx",
+    "sidebar.tsx",
+    "theme-provider.tsx",
+    "topbar.tsx",
+    "transaction-details-sheet.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/input-group",
+    "watermelon/button",
+    "watermelon/dropdown-menu",
+    "watermelon/sheet",
+    "watermelon/table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

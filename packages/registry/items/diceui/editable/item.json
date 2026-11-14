@@ -34,7 +34,8 @@
       "type": "text"
     },
     "defaultValue": {
-      "type": "text"
+      "type": "text",
+      "default": ""
     },
     "value": {
       "type": "text"
@@ -55,7 +56,8 @@
       "type": "text"
     },
     "autosize": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "disabled": {
       "type": "boolean"

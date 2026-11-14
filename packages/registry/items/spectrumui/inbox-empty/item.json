@@ -26,19 +26,24 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Inbox"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "You are at zero"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Nothing is waiting on you. Replies land here as they arrive, and anything you snooze comes back at the time you picked, not before."
     },
     "snoozedCount": {
-      "type": "number"
+      "type": "number",
+      "default": 3
     },
     "archiveLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Open archive"
     }
   },
   "defaultProps": {},

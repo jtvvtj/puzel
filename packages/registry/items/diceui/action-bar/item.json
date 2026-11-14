@@ -28,7 +28,8 @@
   ],
   "props": {
     "open": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "align": {
       "type": "select",
@@ -36,23 +37,28 @@
         "start",
         "center",
         "end"
-      ]
+      ],
+      "default": "center"
     },
     "alignOffset": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "side": {
       "type": "select",
       "options": [
         "top",
         "bottom"
-      ]
+      ],
+      "default": "bottom"
     },
     "sideOffset": {
-      "type": "number"
+      "type": "number",
+      "default": 16
     },
     "loop": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},

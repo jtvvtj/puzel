@@ -1,0 +1,56 @@
+{
+  "name": "scroll-snap-sections",
+  "title": "Scroll Snap Sections",
+  "description": "Full-height sections that snap into place, with dot navigation and entrance animation",
+  "library": "cnippet",
+  "categories": [
+    "navigation",
+    "scroll"
+  ],
+  "tags": [
+    "scroll animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollSnapSections",
+  "files": [
+    "scroll-snap-sections.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "direction": {
+      "type": "select",
+      "options": [
+        "vertical",
+        "horizontal"
+      ]
+    },
+    "showDots": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/scroll-snap-sections",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

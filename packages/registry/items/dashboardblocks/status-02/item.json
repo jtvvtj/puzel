@@ -1,0 +1,52 @@
+{
+  "name": "status-02",
+  "title": "Status 02",
+  "description": "Ninety days of daily status for each service as a row of bars, with its icon, its status now and a tooltip for any day.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Status2",
+  "files": [
+    "status-02.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/brand-logos",
+    "dashboardblocks/details",
+    "dashboardblocks/status",
+    "dashboardblocks/status-label",
+    "shadcn/card"
+  ],
+  "props": {
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -24,16 +24,19 @@
       "type": "text"
     },
     "headline": {
-      "type": "text"
+      "type": "text",
+      "default": "We are hiring across engineering, security and sales."
     },
     "allRolesHref": {
-      "type": "text"
+      "type": "text",
+      "default": "#"
     },
     "copyright": {
       "type": "text"
     },
     "interval": {
-      "type": "number"
+      "type": "number",
+      "default": 3400
     }
   },
   "defaultProps": {},
@@ -50,5 +53,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

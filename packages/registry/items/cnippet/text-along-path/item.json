@@ -1,0 +1,93 @@
+{
+  "name": "text-along-path",
+  "title": "Text Along Path",
+  "description": "Text follows an SVG path, optionally animated",
+  "library": "cnippet",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "text animation",
+    "svg animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextAlongPath",
+  "files": [
+    "text-along-path.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "path": {
+      "type": "text"
+    },
+    "pathId": {
+      "type": "text"
+    },
+    "pathClassName": {
+      "type": "text"
+    },
+    "showPath": {
+      "type": "boolean"
+    },
+    "viewBox": {
+      "type": "text"
+    },
+    "svgClassName": {
+      "type": "text"
+    },
+    "text": {
+      "type": "text"
+    },
+    "textClassName": {
+      "type": "text"
+    },
+    "textAnchor": {
+      "type": "select",
+      "options": [
+        "start",
+        "middle",
+        "end"
+      ]
+    },
+    "animationType": {
+      "type": "select",
+      "options": [
+        "auto",
+        "scroll"
+      ]
+    },
+    "duration": {
+      "type": "number"
+    },
+    "calcMode": {
+      "type": "text"
+    },
+    "keyTimes": {
+      "type": "text"
+    },
+    "keySplines": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/text-along-path",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

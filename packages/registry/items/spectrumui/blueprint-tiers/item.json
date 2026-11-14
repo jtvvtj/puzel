@@ -25,7 +25,8 @@
   "registryDependencies": [],
   "props": {
     "eyebrow": {
-      "type": "text"
+      "type": "text",
+      "default": "Simple and transparent"
     },
     "heading": {
       "type": "text"
@@ -34,10 +35,12 @@
       "type": "text"
     },
     "freeNote": {
-      "type": "text"
+      "type": "text",
+      "default": "No credit card required"
     },
     "yearlyNote": {
-      "type": "text"
+      "type": "text",
+      "default": "2 months free"
     }
   },
   "defaultProps": {},
@@ -54,5 +57,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

@@ -26,10 +26,12 @@
       "label": "Contenido"
     },
     "draggable": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "defaultExpanded": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

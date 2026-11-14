@@ -1,0 +1,64 @@
+{
+  "name": "file-upload",
+  "title": "File Upload",
+  "description": "Componente File Upload de Cnippet UI.",
+  "library": "cnippet",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FileUpload",
+  "files": [
+    "file-upload.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "cnippet/button",
+    "cnippet/progress"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "accept": {
+      "type": "text"
+    },
+    "maxSize": {
+      "type": "number"
+    },
+    "maxFiles": {
+      "type": "number"
+    },
+    "multiple": {
+      "type": "boolean"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "name": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/file-upload",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "feature-24",
+  "title": "Feature 24",
+  "description": "Feature 24 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "feature"
+  ],
+  "tags": [
+    "feature"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Feature24",
+  "files": [
+    "feature-24.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

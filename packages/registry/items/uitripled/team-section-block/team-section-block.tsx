@@ -4,7 +4,8 @@ import { Badge } from "@reg/shadcn/badge/badge";
 import { Button } from "@reg/shadcn/button/button";
 import { Card } from "@reg/shadcn/card/card";
 import { motion, useReducedMotion, type Variants } from "motion/react";
-import { Github, Linkedin, Mail, MapPin, Twitter } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
+import { Github, Linkedin, Twitter } from "./brand-icons";
 
 import { cn } from "@reg/lib/utils";
 

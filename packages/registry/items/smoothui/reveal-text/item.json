@@ -26,7 +26,8 @@
       "label": "Contenido"
     },
     "delay": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "direction": {
       "type": "select",
@@ -35,10 +36,12 @@
         "down",
         "left",
         "right"
-      ]
+      ],
+      "default": "up"
     },
     "triggerOnView": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

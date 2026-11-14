@@ -4,13 +4,8 @@ import { Badge } from "@reg/shadcn/badge/badge";
 import { Button } from "@reg/shadcn/button/button";
 import { motion, Variants } from "motion/react";
 import type { LucideIcon } from "lucide-react";
-import {
-  ArrowUpRight,
-  Dribbble,
-  Github,
-  Linkedin,
-  Twitter,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Dribbble, Github, Linkedin, Twitter } from "./brand-icons";
 
 type Highlight = {
   title: string;

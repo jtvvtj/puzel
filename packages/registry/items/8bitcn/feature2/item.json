@@ -25,13 +25,17 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge"
+  ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Four steps to retro glory"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "How It Works"
     }
   },
   "defaultProps": {},

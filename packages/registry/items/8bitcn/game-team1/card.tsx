@@ -10,7 +10,7 @@ import {
   CardFooter as ShadcnCardFooter,
   CardHeader as ShadcnCardHeader,
   CardTitle as ShadcnCardTitle,
-} from "./card";
+} from "@reg/shadcn/card/card";
 
 import "./retro.css";
 

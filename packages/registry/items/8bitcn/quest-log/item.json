@@ -26,16 +26,22 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/accordion",
+    "shadcn/badge",
+    "shadcn/card"
+  ],
   "props": {
     "maxHeight": {
       "type": "text"
     },
     "showEmptyState": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "emptyStateMessage": {
-      "type": "text"
+      "type": "text",
+      "default": "No quests available."
     }
   },
   "defaultProps": {},
@@ -52,5 +58,6 @@
     "author": "TheOrcDev"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

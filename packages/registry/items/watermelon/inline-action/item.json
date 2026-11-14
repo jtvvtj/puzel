@@ -1,0 +1,55 @@
+{
+  "name": "inline-action",
+  "title": "Inline Action",
+  "description": "Inline actions enabling quick edits without leaving current context view.",
+  "library": "watermelon",
+  "categories": [
+    "menu"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InlineAction",
+  "files": [
+    "inline-action.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text"
+    },
+    "actionText": {
+      "type": "text"
+    },
+    "theme": {
+      "type": "select",
+      "options": [
+        "light",
+        "dark",
+        "system"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

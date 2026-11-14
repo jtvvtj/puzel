@@ -33,7 +33,8 @@
       "type": "text"
     },
     "offset": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "asChild": {
       "type": "boolean"

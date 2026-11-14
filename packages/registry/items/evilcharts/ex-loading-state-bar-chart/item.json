@@ -1,0 +1,40 @@
+{
+  "name": "ex-loading-state-bar-chart",
+  "title": "Ex Loading State Bar Chart",
+  "description": "Componente Ex Loading State Bar Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "loader",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilExampleBarChart",
+  "files": [
+    "ex-loading-state-bar-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/recharts-bar-chart",
+    "evilcharts/recharts-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

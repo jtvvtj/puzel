@@ -1,0 +1,52 @@
+{
+  "name": "e-commerce-19",
+  "title": "E-commerce 19",
+  "description": "E-commerce 19 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "e-commerce"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Ecommerce19",
+  "files": [
+    "e-commerce-19.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/card",
+    "shadcn/item",
+    "shadcn/separator"
+  ],
+  "props": {
+    "variant": {
+      "type": "select",
+      "options": [
+        "card",
+        "plain"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

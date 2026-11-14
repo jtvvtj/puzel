@@ -24,19 +24,23 @@
   "registryDependencies": [],
   "props": {
     "size": {
-      "type": "number"
+      "type": "number",
+      "default": 40
     },
     "offset": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "asChild": {
       "type": "boolean"
     },
     "withNavigation": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "scrollStep": {
-      "type": "number"
+      "type": "number",
+      "default": 40
     },
     "scrollTriggerMode": {
       "type": "select",
@@ -44,7 +48,8 @@
         "press",
         "hover",
         "click"
-      ]
+      ],
+      "default": "press"
     }
   },
   "defaultProps": {},

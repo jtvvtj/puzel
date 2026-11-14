@@ -24,19 +24,24 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Cart"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Your cart is empty"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Nothing in here yet. These are the three things you looked at last, and adding one puts it straight in the bag."
     },
     "currency": {
-      "type": "text"
+      "type": "text",
+      "default": "$"
     },
     "shopLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Continue shopping"
     }
   },
   "defaultProps": {},

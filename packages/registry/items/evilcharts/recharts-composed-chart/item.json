@@ -1,0 +1,50 @@
+{
+  "name": "recharts-composed-chart",
+  "title": "Recharts Composed Chart",
+  "description": "Composed chart component combining bar and line charts",
+  "library": "evilcharts",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilComposedChart",
+  "files": [
+    "recharts-composed-chart.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "evilcharts/recharts-brush",
+    "evilcharts/recharts-chart",
+    "evilcharts/recharts-dot",
+    "evilcharts/recharts-legend",
+    "evilcharts/recharts-tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

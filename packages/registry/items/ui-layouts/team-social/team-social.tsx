@@ -2,7 +2,7 @@
 
 import { TimelineAnimation } from './timeline-animation'
 import { Button } from '@reg/shadcn/button/button'
-import { LinkedinIcon, TwitterIcon } from 'lucide-react'
+import { LinkedinIcon, TwitterIcon } from './brand-icons'
 import React, { useRef } from 'react'
 const TEAM_MEMBERS_3 = [
   {

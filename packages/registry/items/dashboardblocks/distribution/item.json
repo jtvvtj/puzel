@@ -1,0 +1,66 @@
+{
+  "name": "distribution",
+  "title": "Distribution",
+  "description": "Primitives for distributions: quantiles from raw values or from binned counts, binning, a five-number summary, the share above a limit, round ticks, a histogram with labelled percentile and threshold lines and a line for an earlier period, box plots and legend keys.",
+  "library": "dashboardblocks",
+  "categories": [
+    "text-animation",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BoxPlot",
+  "files": [
+    "distribution.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/chart"
+  ],
+  "props": {
+    "color": {
+      "type": "color"
+    },
+    "labels": {
+      "type": "boolean"
+    },
+    "medians": {
+      "type": "boolean"
+    },
+    "placeholderRows": {
+      "type": "number"
+    },
+    "rowHeight": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "text"
+    },
+    "whiskerLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

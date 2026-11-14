@@ -15,7 +15,8 @@
   "runtime": "react",
   "exportName": "default",
   "files": [
-    "footer-4.tsx"
+    "footer-4.tsx",
+    "brand-icons.tsx"
   ],
   "demo": "demo.tsx",
   "dependencies": [
@@ -25,7 +26,8 @@
   "registryDependencies": [],
   "props": {
     "copyright": {
-      "type": "text"
+      "type": "text",
+      "default": "© 2024 SmoothUI"
     },
     "href": {
       "type": "text"

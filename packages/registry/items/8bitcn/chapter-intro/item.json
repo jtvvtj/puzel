@@ -21,16 +21,20 @@
   "dependencies": [
     "class-variance-authority"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
   "props": {
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Capítulo 1: El despertar"
     },
     "subtitle": {
       "type": "text"
     },
     "backgroundSrc": {
-      "type": "color"
+      "type": "text",
+      "default": "/placeholder.svg"
     },
     "align": {
       "type": "select",
@@ -38,7 +42,8 @@
         "left",
         "center",
         "right"
-      ]
+      ],
+      "default": "center"
     },
     "height": {
       "type": "select",
@@ -46,10 +51,12 @@
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     },
     "darken": {
-      "type": "number"
+      "type": "number",
+      "default": 0.5
     },
     "headingAs": {
       "type": "select",
@@ -57,7 +64,8 @@
         "h1",
         "h2",
         "h3"
-      ]
+      ],
+      "default": "h1"
     }
   },
   "defaultProps": {},

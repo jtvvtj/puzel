@@ -29,16 +29,23 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card"
+  ],
   "props": {
     "badge": {
-      "type": "text"
+      "type": "text",
+      "default": "LOST ROUTE"
     },
     "cta": {
-      "type": "text"
+      "type": "text",
+      "default": "RETURN HOME"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "The route is gone. Clear the 404 wall or return home."
     },
     "headingAs": {
       "type": "select",
@@ -46,13 +53,16 @@
         "h1",
         "h2",
         "h3"
-      ]
+      ],
+      "default": "h1"
     },
     "href": {
-      "type": "text"
+      "type": "text",
+      "default": "/"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "BREAK OUT OF HERE"
     }
   },
   "defaultProps": {},

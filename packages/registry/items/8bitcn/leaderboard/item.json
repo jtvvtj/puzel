@@ -26,19 +26,26 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/card"
+  ],
   "props": {
     "maxPlayers": {
-      "type": "number"
+      "type": "number",
+      "default": 10
     },
     "showRank": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "showAvatar": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "LEADERBOARD"
     },
     "currentPlayerId": {
       "type": "text"
@@ -58,5 +65,6 @@
     "author": "TheOrcDev"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

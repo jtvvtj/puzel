@@ -1,0 +1,48 @@
+{
+  "name": "bento-11",
+  "title": "Bento 11",
+  "description": "Componente Bento 11 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "feature"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BentoGrid11",
+  "files": [
+    "bento-11.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/card"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

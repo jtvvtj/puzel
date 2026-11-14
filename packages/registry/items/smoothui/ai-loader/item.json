@@ -25,7 +25,8 @@
       "type": "text"
     },
     "showElapsed": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

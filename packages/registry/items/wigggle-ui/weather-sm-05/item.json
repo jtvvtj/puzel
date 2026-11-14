@@ -1,0 +1,45 @@
+{
+  "name": "weather-sm-05",
+  "title": "Weather Sm 05",
+  "description": "Componente Weather Sm 05 de Wigggle UI.",
+  "library": "wigggle-ui",
+  "categories": [
+    "dashboard",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WidgetDemo",
+  "files": [
+    "weather-sm-05.tsx",
+    "use-location.ts",
+    "use-weather.ts",
+    "weather-utils.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/label",
+    "wigggle-ui/widget"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://wigggle-ui.vercel.app",
+    "repo": "https://github.com/wigggle-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "wigggle-ui"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

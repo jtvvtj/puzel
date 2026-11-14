@@ -1,0 +1,45 @@
+{
+  "name": "sale-sm-03",
+  "title": "Sale Sm 03",
+  "description": "Componente Sale Sm 03 de Wigggle UI.",
+  "library": "wigggle-ui",
+  "categories": [
+    "dashboard",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WidgetDemo",
+  "files": [
+    "sale-sm-03.tsx"
+  ],
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/field",
+    "shadcn/input",
+    "shadcn/label",
+    "wigggle-ui/widget"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://wigggle-ui.vercel.app",
+    "repo": "https://github.com/wigggle-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "wigggle-ui"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

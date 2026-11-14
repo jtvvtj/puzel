@@ -25,7 +25,9 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
   "props": {},
   "defaultProps": {},
   "preview": {

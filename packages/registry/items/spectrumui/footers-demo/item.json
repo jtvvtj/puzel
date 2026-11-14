@@ -13,7 +13,8 @@
   "runtime": "react",
   "exportName": "Footerdemo",
   "files": [
-    "footers-demo.tsx"
+    "footers-demo.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",

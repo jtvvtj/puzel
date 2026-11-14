@@ -22,22 +22,27 @@
   "registryDependencies": [],
   "props": {
     "bounce": {
-      "type": "number"
+      "type": "number",
+      "default": 0.35
     },
     "collapsed": {
       "type": "boolean"
     },
     "friction": {
-      "type": "number"
+      "type": "number",
+      "default": 0.4
     },
     "gravity": {
-      "type": "number"
+      "type": "number",
+      "default": 1200
     },
     "spread": {
-      "type": "number"
+      "type": "number",
+      "default": 140
     },
     "stagger": {
-      "type": "number"
+      "type": "number",
+      "default": 40
     },
     "text": {
       "type": "text"

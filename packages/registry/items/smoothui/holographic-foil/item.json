@@ -31,22 +31,28 @@
       "label": "Contenido"
     },
     "foilOver": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "glare": {
-      "type": "number"
+      "type": "number",
+      "default": 0.5
     },
     "intensity": {
-      "type": "number"
+      "type": "number",
+      "default": 0.6
     },
     "sheenSpeed": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "tilt": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "useDeviceOrientation": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

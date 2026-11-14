@@ -24,37 +24,48 @@
   "registryDependencies": [],
   "props": {
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Account Access"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Update your credentials or re-authenticate."
     },
     "emailLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Email Address"
     },
     "passwordLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Current Password"
     },
     "forgotLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Forgot?"
     },
     "buttonLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Update Security"
     },
     "dangerTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Danger Zone"
     },
     "dangerDescription": {
-      "type": "text"
+      "type": "text",
+      "default": "Archive account and remove access"
     },
     "animated": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "emailValue": {
-      "type": "text"
+      "type": "text",
+      "default": "alfa@spectrum.com"
     },
     "passwordValue": {
-      "type": "text"
+      "type": "text",
+      "default": "••••••••••••••••••••••••"
     }
   },
   "defaultProps": {},

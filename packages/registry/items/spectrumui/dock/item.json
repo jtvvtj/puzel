@@ -26,17 +26,20 @@
       "label": "Contenido"
     },
     "magnification": {
-      "type": "number"
+      "type": "number",
+      "default": 80
     },
     "distance": {
-      "type": "number"
+      "type": "number",
+      "default": 140
     },
     "variant": {
       "type": "select",
       "options": [
         "normal",
         "glass"
-      ]
+      ],
+      "default": "normal"
     }
   },
   "defaultProps": {},

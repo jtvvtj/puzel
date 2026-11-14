@@ -1,0 +1,38 @@
+{
+  "name": "switch-5",
+  "title": "Switch 5",
+  "description": "Switch 5. A toggle control that allows users to switch between two states, typically on or off.",
+  "library": "watermelon",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Switch5",
+  "files": [
+    "switch-5.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/switch"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

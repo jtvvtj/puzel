@@ -1,4 +1,7 @@
-import { Button, ButtonProps } from "@reg/shadcn/button/button";
+import type * as React from "react";
+import { Button } from "@reg/shadcn/button/button";
+
+type ButtonProps = React.ComponentProps<typeof Button>;
 import { cn } from "@reg/lib/utils";
 import { Loader2 } from "lucide-react";
 import { ReactNode } from "react";

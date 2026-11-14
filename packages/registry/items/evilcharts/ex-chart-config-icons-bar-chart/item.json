@@ -1,0 +1,42 @@
+{
+  "name": "ex-chart-config-icons-bar-chart",
+  "title": "Ex Chart Config Icons Bar Chart",
+  "description": "Componente Ex Chart Config Icons Bar Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "chart",
+    "icon"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilExampleChartConfigIconsBarChart",
+  "files": [
+    "ex-chart-config-icons-bar-chart.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "evilcharts/recharts-bar-chart",
+    "evilcharts/recharts-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

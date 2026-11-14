@@ -15,7 +15,8 @@
   "runtime": "react",
   "exportName": "TeamSectionBlock",
   "files": [
-    "team-section-block.tsx"
+    "team-section-block.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",

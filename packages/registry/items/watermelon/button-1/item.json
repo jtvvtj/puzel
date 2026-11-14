@@ -1,0 +1,39 @@
+{
+  "name": "button-1",
+  "title": "Button 1",
+  "description": "Button 1. An interactive element used to trigger actions, submissions, or navigation.",
+  "library": "watermelon",
+  "categories": [
+    "button",
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Button1",
+  "files": [
+    "button-1.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

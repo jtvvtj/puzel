@@ -25,16 +25,19 @@
   ],
   "props": {
     "emptyMessage": {
-      "type": "text"
+      "type": "text",
+      "default": "No countries found"
     },
     "groupBy": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "open": {
       "type": "boolean"
     },
     "placeholder": {
-      "type": "text"
+      "type": "text",
+      "default": "Search countries..."
     },
     "value": {
       "type": "text"

@@ -25,19 +25,24 @@
       "type": "number"
     },
     "grid": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "height": {
-      "type": "number"
+      "type": "number",
+      "default": 16
     },
     "pixelSize": {
-      "type": "number"
+      "type": "number",
+      "default": 20
     },
     "showTools": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "width": {
-      "type": "number"
+      "type": "number",
+      "default": 16
     }
   },
   "defaultProps": {},

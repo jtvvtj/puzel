@@ -24,25 +24,32 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Dashboard"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "You are offline"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "The last data you saw is still on screen and still yours to read. Anything you change is queued and sent the moment the connection is back."
     },
     "retryIn": {
-      "type": "number"
+      "type": "number",
+      "default": 5
     },
     "attempts": {
-      "type": "number"
+      "type": "number",
+      "default": 2
     },
     "cachedNote": {
-      "type": "text"
+      "type": "text",
+      "default": "Showing data cached 4 minutes ago"
     },
     "retryLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Retry now"
     }
   },
   "defaultProps": {},

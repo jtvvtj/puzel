@@ -24,19 +24,24 @@
   ],
   "props": {
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Payments"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "No rows match these filters"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Four filters are narrowing this table at once. Drop one and see what comes back — the count updates as you go."
     },
     "total": {
-      "type": "number"
+      "type": "number",
+      "default": 1284
     },
     "clearLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Clear all filters"
     }
   },
   "defaultProps": {},

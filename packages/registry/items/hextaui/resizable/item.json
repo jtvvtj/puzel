@@ -45,7 +45,6 @@
     "licenseKind": "permissive",
     "author": "Preet Suthar"
   },
-  "status": "broken",
-  "addedAt": "2026-11-13",
-  "smokeError": "page.goto: Timeout 45000ms exceeded."
+  "status": "untested",
+  "addedAt": "2026-11-13"
 }

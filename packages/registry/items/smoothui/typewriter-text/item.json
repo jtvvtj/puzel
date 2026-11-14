@@ -24,10 +24,12 @@
       "label": "Contenido"
     },
     "loop": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "speed": {
-      "type": "number"
+      "type": "number",
+      "default": 50
     }
   },
   "defaultProps": {},

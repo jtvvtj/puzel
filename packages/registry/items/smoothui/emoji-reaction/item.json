@@ -25,19 +25,24 @@
   ],
   "props": {
     "allowMultiple": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "burst": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "burstCount": {
-      "type": "number"
+      "type": "number",
+      "default": 10
     },
     "defaultPickerOpen": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "showPicker": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

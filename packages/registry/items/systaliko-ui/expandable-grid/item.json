@@ -1,0 +1,56 @@
+{
+  "name": "expandable-grid",
+  "title": "Expandable Grid",
+  "description": "expandable grid for previewing clicked item.",
+  "library": "systaliko-ui",
+  "categories": [
+    "testimonial",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ExpandableGrid",
+  "files": [
+    "expandable-grid.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "systaliko-ui/badge"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "expandScale": {
+      "type": "number"
+    },
+    "transitionDuration": {
+      "type": "number"
+    },
+    "padding": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

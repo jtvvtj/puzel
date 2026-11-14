@@ -1,0 +1,41 @@
+{
+  "name": "tracker",
+  "title": "Tracker",
+  "description": "Row of status blocks with tooltips, e.g. daily uptime or build history",
+  "library": "cnippet",
+  "categories": [
+    "chart",
+    "feedback"
+  ],
+  "tags": [
+    "tracker"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tracker",
+  "files": [
+    "tracker.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "cnippet/tooltip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/tracker",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

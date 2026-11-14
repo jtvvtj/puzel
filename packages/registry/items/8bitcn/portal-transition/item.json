@@ -26,31 +26,40 @@
   ],
   "props": {
     "badge": {
-      "type": "text"
+      "type": "text",
+      "default": "FAST TRAVEL"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "The gateway is open. One step and you're in the next realm."
     },
     "href": {
-      "type": "text"
+      "type": "text",
+      "default": "/docs"
     },
     "hrefSecondary": {
-      "type": "text"
+      "type": "text",
+      "default": "/docs/blocks"
     },
     "imageSrc": {
-      "type": "text"
+      "type": "text",
+      "default": "/images/8bit-portal.png"
     },
     "primaryLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Enter Portal"
     },
     "secondaryLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Choose Destination"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Click to go through the portal"
     },
     "travelingText": {
-      "type": "text"
+      "type": "text",
+      "default": "Traveling..."
     }
   },
   "defaultProps": {},

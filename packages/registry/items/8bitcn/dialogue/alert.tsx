@@ -6,7 +6,7 @@ import {
   Alert as ShadcnAlert,
   AlertDescription as ShadcnAlertDescription,
   AlertTitle as ShadcnAlertTitle,
-} from "./alert";
+} from "@reg/shadcn/alert/alert";
 
 export const alertVariants = cva("", {
   variants: {

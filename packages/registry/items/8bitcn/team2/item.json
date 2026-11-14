@@ -25,13 +25,18 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/card"
+  ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "What we shipped and when"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Changelog"
     }
   },
   "defaultProps": {},

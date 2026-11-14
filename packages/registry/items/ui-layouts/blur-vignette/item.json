@@ -58,8 +58,7 @@
     "repo": "https://github.com/ui-layouts/uilayouts",
     "author": "UI Layouts (naymurdev)"
   },
-  "status": "broken",
+  "status": "untested",
   "addedAt": "2026-11-13",
-  "demo": "demo.tsx",
-  "smokeError": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  "demo": "demo.tsx"
 }

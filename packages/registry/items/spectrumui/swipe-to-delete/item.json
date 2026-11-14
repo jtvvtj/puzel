@@ -27,22 +27,28 @@
       "label": "Contenido"
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "item"
     },
     "actionWidth": {
-      "type": "number"
+      "type": "number",
+      "default": 96
     },
     "threshold": {
-      "type": "number"
+      "type": "number",
+      "default": 0.6
     },
     "revealOnHover": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "hoverPeek": {
-      "type": "number"
+      "type": "number",
+      "default": 56
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},
@@ -59,5 +65,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

@@ -1,0 +1,49 @@
+{
+  "name": "sticky-scroll-reveal",
+  "title": "Sticky Scroll Reveal",
+  "description": "Text steps scroll past a sticky panel that swaps to each step's content",
+  "library": "cnippet",
+  "categories": [
+    "text-animation",
+    "scroll",
+    "effect"
+  ],
+  "tags": [
+    "scroll animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StickyScrollReveal",
+  "files": [
+    "sticky-scroll-reveal.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "itemClassName": {
+      "type": "text"
+    },
+    "contentClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/sticky-scroll-reveal",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

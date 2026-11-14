@@ -1,0 +1,41 @@
+{
+  "name": "accordion-7",
+  "title": "Accordion 7",
+  "description": "Accordion 7. A vertically stacked set of interactive headings that each reveal a section of content.",
+  "library": "watermelon",
+  "categories": [
+    "faq",
+    "effect",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Accordion7",
+  "files": [
+    "accordion-7.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/accordion",
+    "watermelon/avatar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

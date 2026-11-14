@@ -58,7 +58,8 @@
       "default": false
     },
     "hasMore": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "maxAvatars": {
       "type": "number",
@@ -69,7 +70,8 @@
       "step": 1
     },
     "maxVisibleInPopup": {
-      "type": "number"
+      "type": "number",
+      "default": 5
     }
   },
   "defaultProps": {},

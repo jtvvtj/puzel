@@ -1,0 +1,41 @@
+{
+  "name": "grid-bar-chart",
+  "title": "Grid Bar Chart",
+  "description": "Bar chart where each bar is composed of stacked 10x10px squares",
+  "library": "evilcharts",
+  "categories": [
+    "chart",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilGridBarChart",
+  "files": [
+    "grid-bar-chart.tsx"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "evilcharts/recharts-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -20,16 +20,20 @@
   "registryDependencies": [],
   "props": {
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "API latency"
     },
     "tailCutoff": {
-      "type": "number"
+      "type": "number",
+      "default": 99
     },
     "bins": {
-      "type": "number"
+      "type": "number",
+      "default": 26
     },
     "height": {
-      "type": "number"
+      "type": "number",
+      "default": 320
     }
   },
   "defaultProps": {},

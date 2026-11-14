@@ -1,0 +1,43 @@
+{
+  "name": "reset-password-1",
+  "title": "Reset Password 1",
+  "description": "Reset Password 1 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "reset-password"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ResetPassword1",
+  "files": [
+    "reset-password-1.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/field",
+    "shadcn/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

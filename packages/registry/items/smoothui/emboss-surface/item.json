@@ -26,19 +26,24 @@
       "label": "Contenido"
     },
     "color": {
-      "type": "color"
+      "type": "color",
+      "default": "var(--color-background)"
     },
     "depth": {
-      "type": "number"
+      "type": "number",
+      "default": 2
     },
     "interactive": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "lightAngle": {
-      "type": "number"
+      "type": "number",
+      "default": 135
     },
     "softness": {
-      "type": "number"
+      "type": "number",
+      "default": 0.5
     }
   },
   "defaultProps": {},

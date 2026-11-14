@@ -35,7 +35,8 @@
       "options": [
         "click",
         "hover"
-      ]
+      ],
+      "default": "click"
     },
     "animation": {
       "type": "select",
@@ -44,7 +45,8 @@
         "rotate",
         "flip",
         "scale"
-      ]
+      ],
+      "default": "fade"
     },
     "disabled": {
       "type": "boolean"

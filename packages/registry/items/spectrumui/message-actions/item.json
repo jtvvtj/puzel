@@ -26,7 +26,8 @@
       "label": "Contenido"
     },
     "content": {
-      "type": "text"
+      "type": "text",
+      "default": ""
     }
   },
   "defaultProps": {},

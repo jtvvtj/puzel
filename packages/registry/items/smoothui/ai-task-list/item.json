@@ -27,7 +27,8 @@
       "label": "Contenido"
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Plan"
     }
   },
   "defaultProps": {},

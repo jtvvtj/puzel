@@ -16,7 +16,8 @@
   "exportName": "GitHubProfileCard",
   "files": [
     "github-profile-card.tsx",
-    "icon.tsx"
+    "icon.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react"

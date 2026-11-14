@@ -26,13 +26,16 @@
       "label": "Contenido"
     },
     "amplitude": {
-      "type": "number"
+      "type": "number",
+      "default": 8
     },
     "duration": {
-      "type": "number"
+      "type": "number",
+      "default": 1.2
     },
     "staggerDelay": {
-      "type": "number"
+      "type": "number",
+      "default": 0.05
     }
   },
   "defaultProps": {},

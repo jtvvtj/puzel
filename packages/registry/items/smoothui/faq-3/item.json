@@ -29,7 +29,8 @@
   ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Search through our FAQ to find answers to your questions"
     },
     "question": {
       "type": "text"
@@ -38,13 +39,16 @@
       "type": "text"
     },
     "noResultsText": {
-      "type": "text"
+      "type": "text",
+      "default": "No matching questions found. Try a different search term."
     },
     "searchPlaceholder": {
-      "type": "text"
+      "type": "text",
+      "default": "Search questions..."
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Frequently Asked Questions"
     }
   },
   "defaultProps": {},

@@ -1,0 +1,46 @@
+{
+  "name": "polar-area-chart",
+  "title": "Polar Area Chart",
+  "description": "Rose chart: equal-angle slices whose length shows the value",
+  "library": "cnippet",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "polar area chart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PolarAreaChart",
+  "files": [
+    "polar-area-chart.tsx",
+    "chart-utils.ts",
+    "use-media-query.ts"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "cnippet/chart",
+    "cnippet/chart-empty",
+    "cnippet/chart-skeleton"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/polar-area-chart",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

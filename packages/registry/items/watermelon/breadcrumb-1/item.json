@@ -1,0 +1,38 @@
+{
+  "name": "breadcrumb-1",
+  "title": "Breadcrumb 1",
+  "description": "Breadcrumb 1. Displays the hierarchical structure of a website or application.",
+  "library": "watermelon",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Breadcrumb1",
+  "files": [
+    "breadcrumb-1.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/breadcrumb"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

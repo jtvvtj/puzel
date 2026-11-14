@@ -1,0 +1,40 @@
+{
+  "name": "grid-bento-three-cells-demo",
+  "title": "Grid Bento Three Cells Demo",
+  "description": "Demo showing another variant of grid bento component.",
+  "library": "systaliko-ui",
+  "categories": [
+    "feature",
+    "3d",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GridBentoThreeCellsDemo",
+  "files": [
+    "grid-bento-three-cells-demo.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "systaliko-ui/grid-bento"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

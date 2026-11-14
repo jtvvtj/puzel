@@ -1,0 +1,63 @@
+{
+  "name": "invoice-generator-dashboard",
+  "title": "Invoice Generator Dashboard",
+  "description": "Componente Invoice Generator Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AppSidebar",
+  "files": [
+    "invoice-generator-dashboard.tsx",
+    "dashboardLayout.tsx",
+    "data.ts",
+    "demo.tsx",
+    "invoicePageView.tsx",
+    "mode-toggle.tsx",
+    "search-form.tsx",
+    "site-header.tsx",
+    "version-switcher.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "next-themes"
+  ],
+  "registryDependencies": [
+    "watermelon/agndex-dashboard",
+    "watermelon/breadcrumb",
+    "watermelon/button",
+    "watermelon/dialog",
+    "watermelon/dropdown-menu",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/popover",
+    "watermelon/select",
+    "watermelon/separator",
+    "watermelon/textarea"
+  ],
+  "props": {
+    "currentView": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -25,13 +25,16 @@
   ],
   "props": {
     "clampOnBlur": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "defaultValue": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "label": {
       "type": "text"
@@ -46,19 +49,24 @@
       "type": "number"
     },
     "prefix": {
-      "type": "text"
+      "type": "text",
+      "default": ""
     },
     "scrub": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "step": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "stepper": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "suffix": {
-      "type": "text"
+      "type": "text",
+      "default": ""
     },
     "value": {
       "type": "number"

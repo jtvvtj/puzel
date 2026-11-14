@@ -27,13 +27,16 @@
       "type": "number"
     },
     "collapsedFlex": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "expandedFlex": {
-      "type": "number"
+      "type": "number",
+      "default": 4
     },
     "showLabelsWhenCollapsed": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},

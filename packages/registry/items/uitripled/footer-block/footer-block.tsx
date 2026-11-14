@@ -5,17 +5,8 @@ import { Button } from "@reg/shadcn/button/button";
 import { Card } from "@reg/shadcn/card/card";
 import { Input } from "@reg/shadcn/input/input";
 import { motion, useReducedMotion } from "motion/react";
-import {
-  ArrowUp,
-  Facebook,
-  Github,
-  Instagram,
-  Linkedin,
-  Mail,
-  MapPin,
-  Phone,
-  Twitter,
-} from "lucide-react";
+import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
+import { Facebook, Github, Instagram, Linkedin, Twitter } from "./brand-icons";
 
 const footerLinks = [
   {

@@ -1,0 +1,56 @@
+{
+  "name": "settings-04",
+  "title": "Settings 04",
+  "description": "Connected and available integrations in tabs, one row each with what it does, its status and a prompt for ones that need reconnecting.",
+  "library": "dashboardblocks",
+  "categories": [
+    "input",
+    "tabs",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Settings4",
+  "files": [
+    "settings-04.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/brand-logos",
+    "dashboardblocks/settings",
+    "dashboardblocks/tag",
+    "dashboardblocks/team",
+    "shadcn/button",
+    "shadcn/tabs"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

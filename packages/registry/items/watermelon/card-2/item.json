@@ -1,0 +1,41 @@
+{
+  "name": "card-2",
+  "title": "Card 2",
+  "description": "Card 2. A card is a container that displays content in a structured and visually appealing way.",
+  "library": "watermelon",
+  "categories": [
+    "card",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Card2",
+  "files": [
+    "card-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/avatar",
+    "watermelon/card",
+    "watermelon/tooltip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

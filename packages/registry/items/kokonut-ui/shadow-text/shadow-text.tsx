@@ -85,7 +85,7 @@ export function ShadowText({
   className,
 }: ShadowTextProps) {
   const rootRef = useRef<HTMLElement>(null);
-  const words = children.split(" ");
+  const words = (typeof children === "string" ? children : "").split(" ");
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: children renders the letter spans the effect reads
   useEffect(() => {

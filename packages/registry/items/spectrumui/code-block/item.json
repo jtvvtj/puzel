@@ -27,10 +27,12 @@
       "type": "text"
     },
     "language": {
-      "type": "text"
+      "type": "text",
+      "default": "tsx"
     },
     "collapsedLines": {
-      "type": "number"
+      "type": "number",
+      "default": 8
     }
   },
   "defaultProps": {},
@@ -47,5 +49,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

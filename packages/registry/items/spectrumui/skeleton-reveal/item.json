@@ -27,13 +27,16 @@
       "type": "boolean"
     },
     "pulseCount": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "pulseDuration": {
-      "type": "number"
+      "type": "number",
+      "default": 1000
     },
     "revealDuration": {
-      "type": "number"
+      "type": "number",
+      "default": 400
     }
   },
   "defaultProps": {},
@@ -50,5 +53,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

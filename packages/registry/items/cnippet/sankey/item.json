@@ -1,0 +1,59 @@
+{
+  "name": "sankey",
+  "title": "Sankey",
+  "description": "Flows between named stages, with link widths proportional to value",
+  "library": "cnippet",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "sankey"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sankey",
+  "files": [
+    "sankey.tsx",
+    "chart-utils.ts"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "cnippet/chart",
+    "cnippet/chart-empty",
+    "cnippet/chart-skeleton",
+    "cnippet/chart-tooltip-presets"
+  ],
+  "props": {
+    "showTooltip": {
+      "type": "boolean"
+    },
+    "nodeWidth": {
+      "type": "number"
+    },
+    "nodePadding": {
+      "type": "number"
+    },
+    "loading": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/sankey",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

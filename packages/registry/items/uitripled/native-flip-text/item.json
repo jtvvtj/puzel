@@ -24,7 +24,8 @@
   "registryDependencies": [],
   "props": {
     "duration": {
-      "type": "number"
+      "type": "number",
+      "default": 2000
     }
   },
   "defaultProps": {},

@@ -27,14 +27,18 @@
     "embla-carousel-react"
   ],
   "registryDependencies": [
-    "8bitcn/button"
+    "8bitcn/button",
+    "shadcn/badge",
+    "shadcn/card"
   ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Swipe through to discover what makes this game legendary"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "The Adventure Awaits"
     }
   },
   "defaultProps": {},

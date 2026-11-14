@@ -29,19 +29,23 @@
       "type": "text"
     },
     "eyebrow": {
-      "type": "text"
+      "type": "text",
+      "default": "Trusted by product teams"
     },
     "rating": {
-      "type": "number"
+      "type": "number",
+      "default": 4.9
     },
     "ratingSource": {
-      "type": "text"
+      "type": "text",
+      "default": "G2 · 214 reviews"
     },
     "copyright": {
       "type": "text"
     },
     "speed": {
-      "type": "number"
+      "type": "number",
+      "default": 42
     }
   },
   "defaultProps": {},
@@ -58,5 +62,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

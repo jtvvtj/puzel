@@ -68,14 +68,7 @@ export function DashboardSidebar() {
           <SidebarMenu>
             <SidebarMenuItem>
               <DropdownMenu>
-                <DropdownMenuTrigger
-                  render={
-                    <SidebarMenuButton
-                      aria-label={`${workspace}, switch workspace`}
-                      className="h-9 gap-2 rounded-lg px-2 font-medium group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
-                    />
-                  }
-                >
+                <DropdownMenuTrigger asChild><SidebarMenuButton aria-label={`${workspace}, switch workspace`} className="h-9 gap-2 rounded-lg px-2 font-medium group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!">
                   <span className="flex size-5 shrink-0 items-center justify-center rounded-[5px] bg-blue-500 font-semibold text-[0.6875rem] text-white">
                     {workspace.slice(0, 1)}
                   </span>
@@ -83,13 +76,13 @@ export function DashboardSidebar() {
                     {workspace}
                   </span>
                   <ChevronDown className="text-muted-foreground group-data-[collapsible=icon]:hidden" />
-                </DropdownMenuTrigger>
+                </SidebarMenuButton></DropdownMenuTrigger>
                 <DropdownMenuContent
                   className={cn(
                     'rounded-[10px] p-1.5',
                     state === 'collapsed' && !isMobile
                       ? 'w-56'
-                      : 'w-(--anchor-width)'
+                      : 'w-(--radix-dropdown-menu-trigger-width)'
                   )}
                   side={state === 'collapsed' && !isMobile ? 'right' : 'bottom'}
                   sideOffset={8}
@@ -152,12 +145,7 @@ export function DashboardSidebar() {
                   }
                   key={item.label}
                 >
-                  <SidebarMenuButton
-                    className="h-9 gap-2.5 rounded-lg px-2.5"
-                    isActive={item.label === 'Overview'}
-                    onClick={() => setOpenMobile(false)}
-                    render={
-                      <a aria-label={item.label} href={item.href}>
+                  <SidebarMenuButton asChild className="h-9 gap-2.5 rounded-lg px-2.5" isActive={item.label === 'Overview'} onClick={() => setOpenMobile(false)} tooltip={item.label}><a aria-label={item.label} href={item.href}>
                         <item.icon
                           aria-hidden="true"
                           className={
@@ -174,10 +162,7 @@ export function DashboardSidebar() {
                             12
                           </div>
                         )}
-                      </a>
-                    }
-                    tooltip={item.label}
-                  />
+                      </a></SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
@@ -187,59 +172,36 @@ export function DashboardSidebar() {
           <SidebarMenu className="gap-0.5">
             <SidebarMenuItem>
               <DropdownMenu>
-                <DropdownMenuTrigger
-                  render={
-                    <SidebarMenuButton
-                      aria-label="Settings"
-                      className="h-9 gap-2.5 rounded-lg px-2.5"
-                      tooltip="Settings"
-                    />
-                  }
-                >
+                <DropdownMenuTrigger asChild><SidebarMenuButton aria-label="Settings" className="h-9 gap-2.5 rounded-lg px-2.5" tooltip="Settings">
                   <Settings className="text-muted-foreground" />
                   <span className="group-data-[collapsible=icon]:hidden">
                     Settings
                   </span>
-                </DropdownMenuTrigger>
+                </SidebarMenuButton></DropdownMenuTrigger>
                 <DropdownMenuContent
                   className="w-64 rounded-[10px] p-1.5"
                   side="top"
                   sideOffset={8}
                 >
                   <DropdownMenuGroup>
-                    <DropdownMenuItem
-                      className="min-h-9 gap-2.5 px-2.5"
-                      render={
-                        <a
+                    <DropdownMenuItem asChild className="min-h-9 gap-2.5 px-2.5"><a
                           aria-label="Company profile"
                           href="/settings/company"
                         >
                           <BriefcaseBusiness />
                           Company profile
-                        </a>
-                      }
-                    />
-                    <DropdownMenuItem
-                      className="min-h-9 gap-2.5 px-2.5"
-                      render={
-                        <a aria-label="Team" href="/settings/team">
+                        </a></DropdownMenuItem>
+                    <DropdownMenuItem asChild className="min-h-9 gap-2.5 px-2.5"><a aria-label="Team" href="/settings/team">
                           <Users />
                           Team
-                        </a>
-                      }
-                    />
-                    <DropdownMenuItem
-                      className="min-h-9 gap-2.5 px-2.5"
-                      render={
-                        <a aria-label="Billing" href="/settings/billing">
+                        </a></DropdownMenuItem>
+                    <DropdownMenuItem asChild className="min-h-9 gap-2.5 px-2.5"><a aria-label="Billing" href="/settings/billing">
                           <CreditCard />
                           Billing
-                        </a>
-                      }
-                    />
+                        </a></DropdownMenuItem>
                     <DropdownMenuItem
                       className="min-h-9 gap-2.5 px-2.5"
-                      closeOnClick={false}
+                      onSelect={(event) => event.preventDefault()}
                       onClick={() =>
                         document.documentElement.classList.toggle('dark')
                       }
@@ -256,10 +218,7 @@ export function DashboardSidebar() {
               </DropdownMenu>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton
-                className="h-9 gap-2.5 rounded-lg px-2.5"
-                render={
-                  <a
+              <SidebarMenuButton asChild className="h-9 gap-2.5 rounded-lg px-2.5" tooltip="Help and support"><a
                     aria-label="Help and support"
                     href="mailto:support@lumenlabs.io"
                   >
@@ -267,10 +226,7 @@ export function DashboardSidebar() {
                     <span className="group-data-[collapsible=icon]:hidden">
                       Help &amp; support
                     </span>
-                  </a>
-                }
-                tooltip="Help and support"
-              />
+                  </a></SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
           <div className="flex flex-col gap-3 rounded-[10px] border border-border bg-background p-3 group-data-[collapsible=icon]:hidden dark:border-input dark:bg-input/30">

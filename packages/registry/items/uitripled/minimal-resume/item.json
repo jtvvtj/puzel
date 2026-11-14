@@ -13,7 +13,8 @@
   "runtime": "react",
   "exportName": "MinimalResume",
   "files": [
-    "minimal-resume.tsx"
+    "minimal-resume.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",

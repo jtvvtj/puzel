@@ -5,7 +5,7 @@ import { Checkbox } from "@reg/shadcn/checkbox/checkbox";
 import { Input } from "@reg/shadcn/input/input";
 import { Label } from "@reg/shadcn/label/label";
 import { motion, useReducedMotion } from "motion/react";
-import { Chrome, Github, Twitter } from "lucide-react";
+import { Chrome, Github, Twitter } from "./brand-icons";
 import { FormEvent, useState } from "react";
 
 const socialProviders = [

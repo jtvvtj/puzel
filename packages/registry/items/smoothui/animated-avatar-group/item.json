@@ -25,16 +25,20 @@
   "registryDependencies": [],
   "props": {
     "maxVisible": {
-      "type": "number"
+      "type": "number",
+      "default": 4
     },
     "size": {
-      "type": "number"
+      "type": "number",
+      "default": 40
     },
     "overlap": {
-      "type": "number"
+      "type": "number",
+      "default": 0.3
     },
     "expandOnHover": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},

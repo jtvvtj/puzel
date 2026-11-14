@@ -1,0 +1,9 @@
+{
+  "library": "watermelon",
+  "title": "Watermelon UI",
+  "url": "https://ui.watermelon.sh",
+  "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Se importa la variante Radix/motion; las variantes \"-base\" duplicadas se omiten. Items con react-icons/hugeicons/tabler se descartan (paquetes no instalados)."
+}

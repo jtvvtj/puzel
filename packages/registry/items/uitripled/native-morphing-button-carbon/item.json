@@ -29,10 +29,12 @@
         "bottom-left",
         "top-right",
         "top-left"
-      ]
+      ],
+      "default": "bottom-right"
     },
     "fixed": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},
@@ -49,5 +51,6 @@
     "author": "Moumen Soliman"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

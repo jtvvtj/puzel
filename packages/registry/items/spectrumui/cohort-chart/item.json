@@ -20,13 +20,16 @@
   "registryDependencies": [],
   "props": {
     "period": {
-      "type": "text"
+      "type": "text",
+      "default": "Month"
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Signup cohort retention"
     },
     "hue": {
-      "type": "text"
+      "type": "text",
+      "default": "var(--spectrum-series-1)"
     }
   },
   "defaultProps": {},

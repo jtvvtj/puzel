@@ -1,0 +1,56 @@
+{
+  "name": "funnel-chart",
+  "title": "Funnel Chart",
+  "description": "Funnel chart for conversion flows and pipeline stages with neubrutalism styling",
+  "library": "boldkit",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FunnelChart",
+  "files": [
+    "funnel-chart.tsx"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "boldkit/chart"
+  ],
+  "props": {
+    "showLabels": {
+      "type": "boolean"
+    },
+    "showTooltip": {
+      "type": "boolean"
+    },
+    "animated": {
+      "type": "boolean"
+    },
+    "height": {
+      "type": "number"
+    },
+    "ariaLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/funnel-chart",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

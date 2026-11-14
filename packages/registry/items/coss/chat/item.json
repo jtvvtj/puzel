@@ -51,6 +51,7 @@
     "coss/button",
     "coss/chat-demo",
     "coss/collapsible",
+    "coss/drawer",
     "coss/empty",
     "coss/menu",
     "coss/popover",

@@ -1,0 +1,58 @@
+{
+  "name": "heatmap-chart",
+  "title": "Heatmap Chart",
+  "description": "Heatmap grid for correlation and intensity data - custom CSS Grid implementation",
+  "library": "boldkit",
+  "categories": [
+    "chart",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HeatmapChart",
+  "files": [
+    "heatmap-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "boldkit/chart"
+  ],
+  "props": {
+    "colorLow": {
+      "type": "color"
+    },
+    "colorHigh": {
+      "type": "color"
+    },
+    "showLabels": {
+      "type": "boolean"
+    },
+    "showTooltip": {
+      "type": "boolean"
+    },
+    "cellSize": {
+      "type": "number"
+    },
+    "ariaLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/heatmap-chart",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

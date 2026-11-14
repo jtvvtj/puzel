@@ -1,0 +1,57 @@
+{
+  "name": "custom-pricing",
+  "title": "Custom Pricing",
+  "description": "Flexible custom pricing component with with set of tools that allow to update the price depending on quantity unit and if or not is checked.",
+  "library": "systaliko-ui",
+  "categories": [
+    "pricing"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CustomPricingQuantityControl",
+  "files": [
+    "custom-pricing.tsx",
+    "custom-pricing-utils.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "id": {
+      "type": "text"
+    },
+    "unitPrice": {
+      "type": "number"
+    },
+    "defaultValue": {
+      "type": "number"
+    },
+    "subtotal": {
+      "type": "number"
+    },
+    "quantity": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

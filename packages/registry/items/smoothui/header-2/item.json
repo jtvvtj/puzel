@@ -41,16 +41,20 @@
   ],
   "props": {
     "badgeText": {
-      "type": "text"
+      "type": "text",
+      "default": "New animation library"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Craft. Build. Ship Modern Websites With Smooth Animations."
     },
     "heading": {
-      "type": "text"
+      "type": "text",
+      "default": "Build Beautiful UIs, Effortlessly"
     },
     "imageAlt": {
-      "type": "text"
+      "type": "text",
+      "default": "SmoothUI desktop application interface"
     },
     "imageSrc": {
       "type": "text"

@@ -13,7 +13,8 @@
   "runtime": "react",
   "exportName": "AnimatedWaveFooter",
   "files": [
-    "animated-wave-footer.tsx"
+    "animated-wave-footer.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react"

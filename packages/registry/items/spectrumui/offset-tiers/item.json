@@ -33,7 +33,8 @@
       "type": "text"
     },
     "currency": {
-      "type": "text"
+      "type": "text",
+      "default": "$"
     }
   },
   "defaultProps": {},
@@ -50,5 +51,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

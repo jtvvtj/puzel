@@ -1,0 +1,62 @@
+{
+  "name": "text-reveal",
+  "title": "Text Reveal",
+  "description": "Characters or words animate in with fade, slide-up, or blur and stagger",
+  "library": "cnippet",
+  "categories": [
+    "text-animation",
+    "carousel",
+    "effect"
+  ],
+  "tags": [
+    "text animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextReveal",
+  "files": [
+    "text-reveal.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "delay": {
+      "type": "number"
+    },
+    "speedReveal": {
+      "type": "number"
+    },
+    "speedSegment": {
+      "type": "number"
+    },
+    "trigger": {
+      "type": "boolean"
+    },
+    "segmentWrapperClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/text-reveal",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -28,16 +28,20 @@
       "label": "Contenido"
     },
     "errorMessage": {
-      "type": "text"
+      "type": "text",
+      "default": "Face not recognized. Try again."
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Scan to unlock"
     },
     "scanDuration": {
-      "type": "number"
+      "type": "number",
+      "default": 1800
     },
     "size": {
-      "type": "number"
+      "type": "number",
+      "default": 128
     }
   },
   "defaultProps": {},

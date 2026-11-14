@@ -22,7 +22,8 @@
   "registryDependencies": [],
   "props": {
     "rows": {
-      "type": "number"
+      "type": "number",
+      "default": 4
     }
   },
   "defaultProps": {},

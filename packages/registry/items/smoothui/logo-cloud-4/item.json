@@ -34,7 +34,8 @@
   ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Leading organizations rely on our platform to power their success"
     },
     "name": {
       "type": "text"
@@ -43,7 +44,8 @@
       "type": "text"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Trusted by innovative companies"
     }
   },
   "defaultProps": {},

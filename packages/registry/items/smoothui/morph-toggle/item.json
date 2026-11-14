@@ -25,10 +25,12 @@
       "type": "boolean"
     },
     "defaultChecked": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "label": {
       "type": "text"
@@ -39,7 +41,8 @@
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     },
     "variant": {
       "type": "select",
@@ -47,7 +50,8 @@
         "default",
         "morph",
         "icon"
-      ]
+      ],
+      "default": "default"
     }
   },
   "defaultProps": {},

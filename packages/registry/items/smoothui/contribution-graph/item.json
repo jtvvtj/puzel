@@ -22,10 +22,12 @@
   "registryDependencies": [],
   "props": {
     "showLegend": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "showTooltips": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "year": {
       "type": "number"

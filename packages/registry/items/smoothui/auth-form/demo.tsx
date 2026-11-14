@@ -6,7 +6,7 @@ import type {
   AuthFormValues,
 } from "./auth-form";
 import AuthForm from "./auth-form";
-import { Chrome, Github } from "lucide-react";
+import { Chrome, Github } from "./brand-icons";
 import { useState } from "react";
 
 const SUBMIT_DELAY_MS = 1200;

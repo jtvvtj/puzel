@@ -15,7 +15,8 @@
   "runtime": "react",
   "exportName": "HeroBlock",
   "files": [
-    "hero-block.tsx"
+    "hero-block.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",

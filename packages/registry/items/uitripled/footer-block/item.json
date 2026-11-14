@@ -15,7 +15,8 @@
   "runtime": "react",
   "exportName": "FooterBlock",
   "files": [
-    "footer-block.tsx"
+    "footer-block.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",

@@ -1,0 +1,40 @@
+{
+  "name": "ex-gradient-colors-bar-chart",
+  "title": "Ex Gradient Colors Bar Chart",
+  "description": "Componente Ex Gradient Colors Bar Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "background",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilExampleBarChart",
+  "files": [
+    "ex-gradient-colors-bar-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/recharts-bar-chart",
+    "evilcharts/recharts-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

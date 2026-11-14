@@ -22,7 +22,8 @@
       "type": "boolean"
     },
     "bubbles": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},

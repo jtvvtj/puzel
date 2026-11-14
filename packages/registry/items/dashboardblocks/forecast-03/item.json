@@ -1,0 +1,62 @@
+{
+  "name": "forecast-03",
+  "title": "Forecast 03",
+  "description": "Month to date, projected to the end of the month at the daily run-rate, with what is needed per day to hit the target.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Forecast3",
+  "files": [
+    "forecast-03.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/forecast",
+    "dashboardblocks/kpi",
+    "shadcn/card"
+  ],
+  "props": {
+    "current": {
+      "type": "number"
+    },
+    "description": {
+      "type": "text"
+    },
+    "elapsed": {
+      "type": "number"
+    },
+    "target": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    },
+    "total": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

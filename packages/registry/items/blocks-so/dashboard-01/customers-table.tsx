@@ -153,28 +153,21 @@ export function CustomersTable() {
                       key={facet}
                     >
                       <DropdownMenu>
-                        <DropdownMenuTrigger
-                          render={
-                            <button
-                              className="flex h-full max-w-56 items-center gap-1 rounded-l-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-                              type="button"
-                            />
-                          }
-                        >
+                        <DropdownMenuTrigger asChild><button className="flex h-full max-w-56 items-center gap-1 rounded-l-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50" type="button">
                           <span className="text-muted-foreground">
                             {facet}:
                           </span>
                           <span className="truncate font-medium">
                             {selected[facet].join(', ')}
                           </span>
-                        </DropdownMenuTrigger>
+                        </button></DropdownMenuTrigger>
                         <DropdownMenuContent className="w-44 rounded-[10px] p-1.5">
                           <DropdownMenuGroup>
                             {options[facet].map((option) => (
                               <DropdownMenuCheckboxItem
                                 checked={selected[facet].includes(option)}
                                 className="min-h-9 px-2.5"
-                                closeOnClick={false}
+                                onSelect={(event) => event.preventDefault()}
                                 key={option}
                                 onCheckedChange={() => toggle(facet, option)}
                               >
@@ -235,18 +228,10 @@ export function CustomersTable() {
           </InputGroup>
           <div className="flex gap-2">
             <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <Button
-                    className={cn(press, 'h-9 flex-1 sm:flex-none')}
-                    size="lg"
-                    variant="outline"
-                  />
-                }
-              >
+              <DropdownMenuTrigger asChild><Button className={cn(press, 'h-9 flex-1 sm:flex-none')} size="lg" variant="outline">
                 <FunnelIcon aria-hidden="true" />
                 Filter{filterCount ? ` (${filterCount})` : ''}
-              </DropdownMenuTrigger>
+              </Button></DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
                 {facets.map((facet, index) => (
                   <DropdownMenuGroup key={facet}>
@@ -338,17 +323,9 @@ export function CustomersTable() {
                 </TableCell>
                 <TableCell className="px-0 py-0 text-right">
                   <DropdownMenu>
-                    <DropdownMenuTrigger
-                      render={
-                        <Button
-                          aria-label={`Actions for ${item.name}`}
-                          size="icon-sm"
-                          variant="ghost"
-                        />
-                      }
-                    >
+                    <DropdownMenuTrigger asChild><Button aria-label={`Actions for ${item.name}`} size="icon-sm" variant="ghost">
                       <EllipsisIcon aria-hidden="true" />
-                    </DropdownMenuTrigger>
+                    </Button></DropdownMenuTrigger>
                     <DropdownMenuContent
                       align="end"
                       className="w-60 rounded-[10px] p-1.5"
@@ -376,10 +353,7 @@ export function CustomersTable() {
                           />
                           View customer
                         </DropdownMenuItem>
-                        <DropdownMenuItem
-                          className="min-h-9 gap-2.5 px-2.5"
-                          render={
-                            <a
+                        <DropdownMenuItem asChild className="min-h-9 gap-2.5 px-2.5"><a
                               aria-label={`Send email to ${item.name}`}
                               href={`mailto:${item.email}`}
                             >
@@ -388,9 +362,7 @@ export function CustomersTable() {
                                 className="text-muted-foreground"
                               />
                               Send email
-                            </a>
-                          }
-                        />
+                            </a></DropdownMenuItem>
                       </DropdownMenuGroup>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -482,17 +454,13 @@ export function CustomersTable() {
                 </dd>
               </dl>
               <DialogFooter>
-                <Button
-                  render={
-                    <a
+                <Button asChild><a
                       aria-label={`Contact ${customer.name}`}
                       href={`mailto:${customer.email}`}
                     >
                       <MailIcon aria-hidden="true" />
                       Contact customer
-                    </a>
-                  }
-                />
+                    </a></Button>
               </DialogFooter>
             </>
           )}

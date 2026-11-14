@@ -1,0 +1,41 @@
+{
+  "name": "table-13",
+  "title": "Table 13",
+  "description": "Table 13. A structured layout used to display data in rows and columns, enabling easy comparison, sorting, and organization of information.",
+  "library": "watermelon",
+  "categories": [
+    "table",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Table13",
+  "files": [
+    "table-13.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/badge",
+    "watermelon/checkbox",
+    "watermelon/table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

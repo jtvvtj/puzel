@@ -31,13 +31,15 @@
       "label": "Contenido"
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "maxLength": {
       "type": "number"
     },
     "placeholder": {
-      "type": "text"
+      "type": "text",
+      "default": "Ask anything…"
     },
     "value": {
       "type": "text"

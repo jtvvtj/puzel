@@ -23,7 +23,8 @@
   "registryDependencies": [],
   "props": {
     "max": {
-      "type": "number"
+      "type": "number",
+      "default": 4
     },
     "size": {
       "type": "select",
@@ -31,10 +32,12 @@
         "sm",
         "md",
         "lg"
-      ]
+      ],
+      "default": "md"
     },
     "expandable": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},
@@ -51,5 +54,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

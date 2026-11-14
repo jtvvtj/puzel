@@ -1,0 +1,58 @@
+{
+  "name": "progress-circle",
+  "title": "Progress Circle",
+  "description": "Ring showing progress toward a maximum, with centre content",
+  "library": "cnippet",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "progress circle"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ProgressCircle",
+  "files": [
+    "progress-circle.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "value": {
+      "type": "number"
+    },
+    "max": {
+      "type": "number"
+    },
+    "size": {
+      "type": "number"
+    },
+    "strokeWidth": {
+      "type": "number"
+    },
+    "color": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/progress-circle",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

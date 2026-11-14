@@ -28,7 +28,8 @@
         "follow",
         "end",
         "end-outside"
-      ]
+      ],
+      "default": "end"
     },
     "valueClassName": {
       "type": "text"

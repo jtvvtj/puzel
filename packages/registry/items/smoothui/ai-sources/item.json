@@ -24,10 +24,12 @@
   "registryDependencies": [],
   "props": {
     "defaultOpen": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Sources"
     }
   },
   "defaultProps": {},

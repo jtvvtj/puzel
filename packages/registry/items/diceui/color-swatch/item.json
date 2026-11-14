@@ -30,13 +30,16 @@
       "type": "color"
     },
     "asChild": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "withoutTransparency": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

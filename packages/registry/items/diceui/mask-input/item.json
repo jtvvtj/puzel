@@ -38,25 +38,31 @@
         "onSubmit",
         "onTouched",
         "all"
-      ]
+      ],
+      "default": "onChange"
     },
     "maskPlaceholder": {
       "type": "text"
     },
     "currency": {
-      "type": "text"
+      "type": "text",
+      "default": "USD"
     },
     "locale": {
-      "type": "text"
+      "type": "text",
+      "default": "en-US"
     },
     "asChild": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "invalid": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "withoutMask": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

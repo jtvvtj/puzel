@@ -24,7 +24,8 @@
   "registryDependencies": [],
   "props": {
     "eyebrow": {
-      "type": "text"
+      "type": "text",
+      "default": "Pricing"
     },
     "heading": {
       "type": "text"
@@ -47,5 +48,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

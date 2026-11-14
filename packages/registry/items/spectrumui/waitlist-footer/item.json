@@ -28,16 +28,20 @@
       "type": "text"
     },
     "headline": {
-      "type": "text"
+      "type": "text",
+      "default": "Get in before we open the doors."
     },
     "blurb": {
-      "type": "text"
+      "type": "text",
+      "default": "Invites go out in the order they were requested. No queue-jumping, no referral loops."
     },
     "count": {
-      "type": "number"
+      "type": "number",
+      "default": 2418
     },
     "ctaLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Request an invite"
     },
     "copyright": {
       "type": "text"
@@ -57,5 +61,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

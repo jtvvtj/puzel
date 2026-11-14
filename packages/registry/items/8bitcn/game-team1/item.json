@@ -27,14 +27,18 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "8bitcn/player-profile-card"
+    "8bitcn/player-profile-card",
+    "shadcn/badge",
+    "shadcn/card"
   ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "The squad that ships together, wins together"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Your Party"
     }
   },
   "defaultProps": {},

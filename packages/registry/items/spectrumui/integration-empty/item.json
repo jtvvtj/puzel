@@ -28,16 +28,20 @@
       "label": "Contenido"
     },
     "panelTitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Sources"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Nothing is connected yet"
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "A source is where your data comes from. Connect one and every chart, table and alert in this project has something to read."
     },
     "browseLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Browse all 42 connectors"
     }
   },
   "defaultProps": {},

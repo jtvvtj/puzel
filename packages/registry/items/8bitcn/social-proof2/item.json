@@ -23,13 +23,18 @@
   "dependencies": [
     "class-variance-authority"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/card"
+  ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "What the guild is saying"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Wall of Fame"
     }
   },
   "defaultProps": {},

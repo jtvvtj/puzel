@@ -18,7 +18,9 @@
   "dependencies": [
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
   "props": {
     "children": {
       "type": "slot",
@@ -39,5 +41,6 @@
     "author": "shadcn"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

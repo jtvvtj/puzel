@@ -21,7 +21,7 @@ import {
   DynamicIsland,
   DynamicIslandProvider,
   DynamicTitle,
-  SizePresets,
+  type SizePresets,
   useDynamicIslandSize,
   useScheduledAnimations,
 } from "./dynamic-island"

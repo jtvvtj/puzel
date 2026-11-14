@@ -1,0 +1,54 @@
+{
+  "name": "usage-meter-05",
+  "title": "Usage Meter 05",
+  "description": "Storage split into categories as one segmented bar, with each category's size and share, and the space that is free.",
+  "library": "dashboardblocks",
+  "categories": [
+    "tabs",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "UsageMeter5",
+  "files": [
+    "usage-meter-05.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/progress-bar",
+    "dashboardblocks/usage-meter",
+    "shadcn/card"
+  ],
+  "props": {
+    "limit": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    },
+    "unit": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

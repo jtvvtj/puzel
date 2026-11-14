@@ -5,7 +5,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@reg/shadcn/avatar/avatar';
 import { Card } from '@reg/shadcn/card/card';
 import { Input } from '@reg/shadcn/input/input';
 import { Button } from '@reg/shadcn/button/button';
-import { Linkedin, Mail, Search, Loader2, Share2, Globe } from 'lucide-react';
+import { Mail, Search, Loader2, Share2, Globe } from 'lucide-react';
+import { Linkedin } from './brand-icons';
 import { Icons } from './icon';
 
 interface GitHubUser {

@@ -20,7 +20,8 @@
   "registryDependencies": [],
   "props": {
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Churning"
     }
   },
   "defaultProps": {},

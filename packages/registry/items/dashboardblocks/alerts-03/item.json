@@ -1,0 +1,51 @@
+{
+  "name": "alerts-03",
+  "title": "Alerts 03",
+  "description": "A table of alert rules with their conditions, severities and channels, and a switch to pause or resume each one.",
+  "library": "dashboardblocks",
+  "categories": [
+    "toggle",
+    "table",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Alerts3",
+  "files": [
+    "alerts-03.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/alerts",
+    "dashboardblocks/block-state",
+    "dashboardblocks/table",
+    "shadcn/switch"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

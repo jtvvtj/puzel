@@ -23,13 +23,18 @@
   "dependencies": [
     "class-variance-authority"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/card"
+  ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Where we've been and where we're going"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Roadmap"
     }
   },
   "defaultProps": {},

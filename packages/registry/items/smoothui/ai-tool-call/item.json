@@ -25,7 +25,8 @@
   "registryDependencies": [],
   "props": {
     "defaultOpen": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "name": {
       "type": "text"

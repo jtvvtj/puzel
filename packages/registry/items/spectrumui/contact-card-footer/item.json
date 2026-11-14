@@ -25,7 +25,8 @@
       "type": "text"
     },
     "blurb": {
-      "type": "text"
+      "type": "text",
+      "default": "Real people answer. Usually within a working day."
     },
     "email": {
       "type": "text"
@@ -60,5 +61,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

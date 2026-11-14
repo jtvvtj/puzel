@@ -1,0 +1,54 @@
+{
+  "name": "dashboard-header-04",
+  "title": "Dashboard Header 04",
+  "description": "A dashboard header with a description, the time of the last update and a refresh button beside the date range and export.",
+  "library": "dashboardblocks",
+  "categories": [
+    "button",
+    "input",
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DashboardHeader4",
+  "files": [
+    "dashboard-header-04.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/dashboard-header",
+    "shadcn/button"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "lastUpdated": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

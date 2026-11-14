@@ -1,0 +1,61 @@
+{
+  "name": "app-shell-01",
+  "title": "App Shell 01",
+  "description": "A sidebar app shell with a workspace switcher, navigation sections with count badges, a user menu and a top bar with breadcrumbs, search and notifications.",
+  "library": "dashboardblocks",
+  "categories": [
+    "input",
+    "menu",
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AppShell1",
+  "files": [
+    "app-shell-01.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/app-shell",
+    "shadcn/separator",
+    "shadcn/sidebar"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "notificationCount": {
+      "type": "number"
+    },
+    "pathname": {
+      "type": "text"
+    },
+    "searchPlaceholder": {
+      "type": "text"
+    },
+    "workspaceId": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

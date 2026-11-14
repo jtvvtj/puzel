@@ -27,22 +27,28 @@
       "type": "text"
     },
     "charset": {
-      "type": "text"
+      "type": "text",
+      "default": "@%#*+=-:. "
     },
     "columns": {
-      "type": "number"
+      "type": "number",
+      "default": 80
     },
     "fontSize": {
-      "type": "number"
+      "type": "number",
+      "default": 10
     },
     "fps": {
-      "type": "number"
+      "type": "number",
+      "default": 24
     },
     "invert": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "paused": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

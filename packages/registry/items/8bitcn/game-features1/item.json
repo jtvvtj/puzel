@@ -26,13 +26,18 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/card"
+  ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Unlock abilities as the project evolves"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Skill Tree"
     }
   },
   "defaultProps": {},

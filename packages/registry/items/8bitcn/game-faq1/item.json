@@ -23,13 +23,18 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/accordion",
+    "shadcn/badge"
+  ],
   "props": {
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Clear each checkpoint to proceed"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "Checkpoints"
     }
   },
   "defaultProps": {},

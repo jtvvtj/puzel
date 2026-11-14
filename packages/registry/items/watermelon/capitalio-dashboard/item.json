@@ -1,0 +1,58 @@
+{
+  "name": "capitalio-dashboard",
+  "title": "Capitalio Dashboard",
+  "description": "Componente Capitalio Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnalyticsPage",
+  "files": [
+    "capitalio-dashboard.tsx",
+    "dashboard-layout.tsx",
+    "dashboard-page.tsx",
+    "data.ts",
+    "demo.tsx",
+    "icons.tsx",
+    "logo.tsx",
+    "navigation.tsx",
+    "shared.tsx",
+    "sidebar.tsx",
+    "topbar.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "watermelon/avatar",
+    "watermelon/button",
+    "watermelon/dropdown-menu"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

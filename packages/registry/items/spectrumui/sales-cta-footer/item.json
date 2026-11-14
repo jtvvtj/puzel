@@ -27,28 +27,36 @@
       "type": "text"
     },
     "headline": {
-      "type": "text"
+      "type": "text",
+      "default": "Priced per seat until it should not be."
     },
     "blurb": {
-      "type": "text"
+      "type": "text",
+      "default": "Move the slider for an indicative annual figure. Anything above four hundred seats is quoted, not listed."
     },
     "minSeats": {
-      "type": "number"
+      "type": "number",
+      "default": 25
     },
     "maxSeats": {
-      "type": "number"
+      "type": "number",
+      "default": 2000
     },
     "defaultSeats": {
-      "type": "number"
+      "type": "number",
+      "default": 250
     },
     "pricePerSeat": {
-      "type": "number"
+      "type": "number",
+      "default": 38
     },
     "currency": {
-      "type": "text"
+      "type": "text",
+      "default": "$"
     },
     "ctaLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Talk to sales"
     },
     "copyright": {
       "type": "text"
@@ -68,5 +76,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

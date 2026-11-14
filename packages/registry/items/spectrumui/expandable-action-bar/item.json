@@ -30,19 +30,23 @@
       "type": "boolean"
     },
     "defaultExpanded": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "activeId": {
       "type": "text"
     },
     "expandOnHover": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "expandOnFocus": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "collapseDelay": {
-      "type": "number"
+      "type": "number",
+      "default": 90
     }
   },
   "defaultProps": {},
@@ -59,5 +63,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }

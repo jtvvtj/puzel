@@ -30,7 +30,8 @@
       "label": "Contenido"
     },
     "bubble": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "copyText": {
       "type": "text"

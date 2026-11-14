@@ -1,0 +1,54 @@
+{
+  "name": "credit-usage-card",
+  "title": "Credit Usage Card",
+  "description": "Displays credit consumption progress with clear limits and usage breakdown.",
+  "library": "watermelon",
+  "categories": [
+    "feedback",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CreditUsageCard",
+  "files": [
+    "credit-usage-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "usedCreditsPercent": {
+      "type": "number"
+    },
+    "totalCreditsLabel": {
+      "type": "text"
+    },
+    "creditsUsedLabel": {
+      "type": "text"
+    },
+    "creditsLeftLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

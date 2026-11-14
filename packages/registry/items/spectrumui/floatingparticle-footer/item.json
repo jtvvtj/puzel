@@ -13,7 +13,8 @@
   "runtime": "react",
   "exportName": "GradientFooter",
   "files": [
-    "floatingparticle-footer.tsx"
+    "floatingparticle-footer.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react"

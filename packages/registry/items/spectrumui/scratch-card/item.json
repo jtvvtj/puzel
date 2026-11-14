@@ -27,28 +27,36 @@
       "label": "Contenido"
     },
     "revealThreshold": {
-      "type": "number"
+      "type": "number",
+      "default": 0.5
     },
     "brushSize": {
-      "type": "number"
+      "type": "number",
+      "default": 28
     },
     "overlayLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Scratch to reveal"
     },
     "overlayColor": {
-      "type": "color"
+      "type": "color",
+      "default": "#171717"
     },
     "overlayLabelColor": {
-      "type": "color"
+      "type": "color",
+      "default": "#737373"
     },
     "particleColor": {
-      "type": "color"
+      "type": "color",
+      "default": "#a3a3a3"
     },
     "ariaLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Scratch surface. Press Enter to reveal the hidden content."
     },
     "revealAnnouncement": {
-      "type": "text"
+      "type": "text",
+      "default": "Hidden content revealed"
     }
   },
   "defaultProps": {},

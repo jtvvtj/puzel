@@ -27,10 +27,12 @@
       "label": "Contenido"
     },
     "delay": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "triggerOnView": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

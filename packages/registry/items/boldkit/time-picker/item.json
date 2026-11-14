@@ -1,0 +1,59 @@
+{
+  "name": "time-picker",
+  "title": "Time Picker",
+  "description": "Popover-based time picker with 12h/24h format and scrollable columns",
+  "library": "boldkit",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TimePicker",
+  "files": [
+    "time-picker.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "boldkit/button",
+    "boldkit/popover",
+    "boldkit/scroll-area"
+  ],
+  "props": {
+    "format": {
+      "type": "select",
+      "options": [
+        "12h",
+        "24h"
+      ]
+    },
+    "showSeconds": {
+      "type": "boolean"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "placeholder": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/time-picker",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

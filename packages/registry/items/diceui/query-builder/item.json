@@ -34,10 +34,12 @@
       "label": "Contenido"
     },
     "maxDepth": {
-      "type": "number"
+      "type": "number",
+      "default": 2
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

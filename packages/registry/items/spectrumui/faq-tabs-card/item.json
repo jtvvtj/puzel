@@ -24,13 +24,16 @@
   "registryDependencies": [],
   "props": {
     "defaultTab": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "defaultOpenIndex": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "footerLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "Contact Support"
     }
   },
   "defaultProps": {},

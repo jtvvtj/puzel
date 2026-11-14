@@ -1,0 +1,82 @@
+{
+  "name": "billing-02",
+  "title": "Billing 02",
+  "description": "The current plan and its price, when it renews, the next invoice and the payment method on file, with actions to manage them.",
+  "library": "dashboardblocks",
+  "categories": [
+    "pricing",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Billing2",
+  "files": [
+    "billing-02.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/billing",
+    "dashboardblocks/block-state",
+    "dashboardblocks/details",
+    "dashboardblocks/kpi",
+    "dashboardblocks/status-label",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "cancelsAtPeriodEnd": {
+      "type": "boolean"
+    },
+    "currency": {
+      "type": "text"
+    },
+    "interval": {
+      "type": "select",
+      "options": [
+        "month",
+        "year"
+      ]
+    },
+    "nextInvoiceAmount": {
+      "type": "number"
+    },
+    "plan": {
+      "type": "text"
+    },
+    "price": {
+      "type": "number"
+    },
+    "summary": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

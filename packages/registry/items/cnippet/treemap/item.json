@@ -1,0 +1,61 @@
+{
+  "name": "treemap",
+  "title": "Treemap",
+  "description": "Nested rectangles sized by value, coloured by top-level group",
+  "library": "cnippet",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "treemap"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Treemap",
+  "files": [
+    "treemap.tsx",
+    "chart-utils.ts",
+    "use-media-query.ts"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "cnippet/chart",
+    "cnippet/chart-empty",
+    "cnippet/chart-skeleton",
+    "cnippet/chart-tooltip-presets"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "showTooltip": {
+      "type": "boolean"
+    },
+    "showLegend": {
+      "type": "boolean"
+    },
+    "loading": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/treemap",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -9,24 +9,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger } from "@reg/shadcn/se
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reg/shadcn/tabs/tabs"
 import { Avatar, AvatarImage } from "@reg/shadcn/avatar/avatar"
 import { Badge } from "@reg/shadcn/badge/badge"
-import {
-  Headphones,
-  X,
-  FileText,
-  ChevronDown,
-  ArrowDownNarrowWide,
-  Upload,
-  Link,
-  FolderOpen,
-  Search,
-  Play,
-  Clock,
-  Globe,
-  Youtube,
-  FileImage,
-  Copy,
-  Star,
-} from "lucide-react"
+import { Headphones, X, FileText, ChevronDown, ArrowDownNarrowWide, Upload, Link, FolderOpen, Search, Play, Clock, Globe, FileImage, Copy, Star } from "lucide-react"
+import { Youtube } from "./brand-icons"
 
 interface Project {
   id: string

@@ -15,7 +15,8 @@
   "runtime": "react",
   "exportName": "GlassSignInCard",
   "files": [
-    "glass-sign-in-card.tsx"
+    "glass-sign-in-card.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",

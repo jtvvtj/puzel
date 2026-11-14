@@ -1,0 +1,49 @@
+{
+  "name": "labeled-progress-indicator",
+  "title": "Labeled Progress Indicator",
+  "description": "An animated progress indicator with dynamic labels that update smoothly.",
+  "library": "watermelon",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LabeledProgressIndicator",
+  "files": [
+    "labeled-progress-indicator.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "progress": {
+      "type": "text"
+    },
+    "intervalMs": {
+      "type": "number"
+    },
+    "showThemeToggle": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-14"
+}

@@ -22,10 +22,12 @@
   "registryDependencies": [],
   "props": {
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "What do you want to know?"
     },
     "subtitle": {
-      "type": "text"
+      "type": "text",
+      "default": "Ask a question, or start from one of these."
     }
   },
   "defaultProps": {},

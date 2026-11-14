@@ -26,7 +26,10 @@
     "class-variance-authority",
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button"
+  ],
   "props": {
     "href": {
       "type": "text"
@@ -45,7 +48,8 @@
       ]
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "default": "Your product is ready for battle. Ship it before the competition respawns."
     },
     "headingAs": {
       "type": "select",
@@ -53,19 +57,24 @@
         "h1",
         "h2",
         "h3"
-      ]
+      ],
+      "default": "h1"
     },
     "xpLabel": {
-      "type": "text"
+      "type": "text",
+      "default": "XP to Next Level"
     },
     "xpValue": {
-      "type": "number"
+      "type": "number",
+      "default": 72
     },
     "subtitle": {
-      "type": "text"
+      "type": "text",
+      "default": "v2.0 — Now Live"
     },
     "title": {
-      "type": "text"
+      "type": "text",
+      "default": "LAUNCH SEQUENCE INITIATED"
     }
   },
   "defaultProps": {},

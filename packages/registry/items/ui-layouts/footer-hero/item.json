@@ -17,7 +17,8 @@
   "exportName": "HeroFooter",
   "files": [
     "hero-footer.tsx",
-    "timeline-animation.tsx"
+    "timeline-animation.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",

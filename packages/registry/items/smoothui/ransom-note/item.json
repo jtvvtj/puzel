@@ -22,16 +22,20 @@
   "registryDependencies": [],
   "props": {
     "intensity": {
-      "type": "number"
+      "type": "number",
+      "default": 0.6
     },
     "rotation": {
-      "type": "number"
+      "type": "number",
+      "default": 8
     },
     "seed": {
-      "type": "number"
+      "type": "number",
+      "default": 1
     },
     "stagger": {
-      "type": "number"
+      "type": "number",
+      "default": 0.03
     },
     "text": {
       "type": "text"

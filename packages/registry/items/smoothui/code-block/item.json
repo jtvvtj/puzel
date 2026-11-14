@@ -28,22 +28,27 @@
       "type": "text"
     },
     "copyable": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "filename": {
       "type": "text"
     },
     "showLineNumbers": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "typing": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     },
     "typingSpeed": {
-      "type": "number"
+      "type": "number",
+      "default": 40
     },
     "wrap": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "defaultProps": {},

@@ -13,7 +13,8 @@
   "runtime": "react",
   "exportName": "ShareButtonDemo",
   "files": [
-    "share-button-demo.tsx"
+    "share-button-demo.tsx",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react"

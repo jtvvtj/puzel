@@ -14,14 +14,17 @@
   "exportName": "CommandPalette",
   "files": [
     "command-palette.tsx",
-    "next-navigation.ts"
+    "next-navigation.ts",
+    "brand-icons.tsx"
   ],
   "dependencies": [
     "lucide-react",
     "motion",
     "next-themes"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
   "props": {
     "isOpen": {
       "type": "boolean"
@@ -41,5 +44,6 @@
     "author": "Arihant Jain"
   },
   "status": "untested",
-  "addedAt": "2026-11-13"
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
 }
