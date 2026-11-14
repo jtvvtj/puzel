@@ -1,0 +1,82 @@
+id: sgomez__rfirma
+name: rfirma
+owner: sgomez
+repo: sgomez/rfirma
+url: https://github.com/sgomez/rfirma
+homepage: https://rfirma.com
+description: Reimplementación nativa y ligera de AutoFirma en Rust (Tauri) y React, sin dependencia de JRE.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - tauri
+  - rust
+  - typescript
+license: EUPL-1.2
+sources:
+  - github-search
+metrics:
+  stars: 72
+  forks: 3
+  openIssues: 35
+  pushedAt: 2026-11-14T02:57:08Z
+  createdAt: 2026-08-28T14:21:59Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - XSLT
+    - Java
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v0.17.0
+    publishedAt: 2026-10-27T10:51:28Z
+  defaultBranch: main
+  headSha: edf810d6cdde26b35f701eb5aadfba421974e5ac
+  isTemplate: false
+  topics:
+    - autofirma
+    - cades
+    - firma-electronica
+    - graalvm
+    - pades
+    - pkcs11
+    - react
+    - rust
+    - tauri
+    - xades
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 11
+    deps: 1538
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 1.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:49:43.891Z

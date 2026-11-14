@@ -1,0 +1,77 @@
+id: angular__angular
+name: angular
+owner: angular
+repo: angular/angular
+url: https://github.com/angular/angular
+homepage: https://angular.dev
+description: Deliver web apps with confidence 🚀
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - angular
+  - rust
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 101482
+  forks: 28205
+  openIssues: 827
+  pushedAt: 2026-11-14T01:10:27Z
+  createdAt: 2014-09-18T16:12:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Rust
+    - HTML
+    - Starlark
+    - CSS
+  latestRelease:
+    tag: v22.2.6
+    publishedAt: 2026-11-12T00:01:30Z
+  defaultBranch: main
+  headSha: 1e6afa4cb84c9194d72d946ba9c22bf740360d9c
+  isTemplate: false
+  topics:
+    - angular
+    - typescript
+    - web
+    - javascript
+    - pwa
+    - web-framework
+    - web-performance
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 7.7
+  scorecardDate: 2026-08-24T17:22:39Z
+  scorecardVulns: 0
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 23
+    total: 65
+    deps: 2967
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 11.6
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:55.434Z

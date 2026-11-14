@@ -66,6 +66,13 @@ security:
   scorecard: 6.8
   scorecardDate: 2026-11-10T13:38:20Z
   scorecardVulns: 7
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 3
+    deps: 160
+    date: 2026-11-14
 ci:
   state: success
 verify: null

@@ -20,6 +20,7 @@ stack:
 license: AGPL-3.0
 sources:
   - awesome-selfhosted
+  - github-search
 metrics:
   stars: 5379
   forks: 512
@@ -54,10 +55,17 @@ security:
   scorecard: 4.5
   scorecardDate: 2026-11-02
   scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 31
+    total: 89
+    deps: 2085
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 75
+score: 65
 scoreBreakdown:
   stars: 16.9
   recency: 20
@@ -68,7 +76,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 0
-  vulns: 0
+  vulns: -10
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:32:24.801Z

@@ -1,0 +1,80 @@
+id: wox-launcher__wox
+name: Wox
+owner: Wox-launcher
+repo: Wox-launcher/Wox
+url: https://github.com/Wox-launcher/Wox
+homepage: https://woxlauncher.com
+description: A cross-platform launcher that simply works
+kind: app
+platforms:
+  - web
+categories:
+  - productivity
+stack:
+  - go
+license: GPL-3.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 27641
+  forks: 2448
+  openIssues: 3
+  pushedAt: 2026-11-14T08:40:39Z
+  createdAt: 2013-12-19T15:49:32Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - C
+    - Python
+    - Objective-C
+    - C++
+    - JavaScript
+  latestRelease:
+    tag: v2.5.0
+    publishedAt: 2026-11-09T06:12:08Z
+  defaultBranch: master
+  headSha: adc5e817552c5ddece4296e1a485d1c85567fde1
+  isTemplate: false
+  topics:
+    - launchy
+    - alfred
+    - launcher
+    - wox
+    - spotlight
+    - raycast
+    - productivity
+    - productivity-tools
+    - wox-launcher
+    - app-launcher
+    - launchpad
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 10
+    criticalUnfixed: 0
+    high: 31
+    total: 192
+    deps: 441
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 22.9
+  recency: 20
+  scorecard: 6
+  ci: 6
+  license: 8
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:50.816Z

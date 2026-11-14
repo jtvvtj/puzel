@@ -1,0 +1,87 @@
+id: yeahhe365__amc-webui
+name: AMC-WebUI
+owner: yeahhe365
+repo: yeahhe365/AMC-WebUI
+url: https://github.com/yeahhe365/AMC-WebUI
+homepage: https://all-model-chat.pages.dev/
+description: 面向 Gemini 的 Local-First AI 工作流 WebUI，集成多模态聊天、Canvas、文件处理、实时搜索、代码执行与高级推理。
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+  - media
+  - design
+stack:
+  - react
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 932
+  forks: 188
+  openIssues: 1
+  pushedAt: 2026-11-14T04:06:34Z
+  createdAt: 2025-06-24T10:44:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+    - Astro
+    - HTML
+  latestRelease:
+    tag: v1.24.0
+    publishedAt: 2026-11-09T02:54:49Z
+  defaultBranch: main
+  headSha: 6a4a994cdc444da17f170f9b4558982f8852782d
+  isTemplate: false
+  topics:
+    - gemini
+    - google
+    - gemini-api
+    - react
+    - image-generation
+    - typescript
+    - ai
+    - chatbot
+    - pwa
+    - vite
+    - local-first
+    - tailwindcss
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 1540
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:03.151Z

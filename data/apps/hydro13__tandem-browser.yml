@@ -1,0 +1,77 @@
+id: hydro13__tandem-browser
+name: tandem-browser
+owner: hydro13
+repo: hydro13/tandem-browser
+url: https://github.com/hydro13/tandem-browser
+homepage: https://tandembrowser.org/
+description: AI-Human symbiotic browser — browse the web as one entity
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+stack:
+  - electron
+  - express
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 631
+  forks: 90
+  openIssues: 6
+  pushedAt: 2026-11-13T12:29:21Z
+  createdAt: 2026-02-11T13:05:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - Python
+  latestRelease:
+    tag: v1.10.0
+    publishedAt: 2026-05-05T08:09:12Z
+  defaultBranch: main
+  headSha: 3b613cfd4c299609ca7ca415d638c1b71c6ba5de
+  isTemplate: false
+  topics:
+    - ai
+    - browser
+    - chromium
+    - electron
+    - human-ai-collaboration
+    - local-first
+    - openclaw
+    - typescript
+    - claude-code
+    - claude-desktop
+    - codex
+    - hermes
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:42.416Z

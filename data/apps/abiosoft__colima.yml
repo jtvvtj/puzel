@@ -1,0 +1,81 @@
+id: abiosoft__colima
+name: colima
+owner: abiosoft
+repo: abiosoft/colima
+url: https://github.com/abiosoft/colima
+homepage: https://colima.run
+description: Container runtimes on macOS (and Linux) with minimal setup
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - go
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 31667
+  forks: 640
+  openIssues: 381
+  pushedAt: 2026-10-13T21:49:45Z
+  createdAt: 2021-09-04T09:52:22Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Nix
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v0.10.3
+    publishedAt: 2026-06-04T17:14:15Z
+  defaultBranch: main
+  headSha: 49dfe87aecc1645905d0fb8a0e43ce29e12138f6
+  isTemplate: false
+  topics:
+    - docker
+    - docker-compose
+    - kubernetes
+    - containers
+    - macos
+    - k8s
+    - containerd
+    - containerd-compose
+    - nerdctl
+    - lima
+    - k3s
+    - incus
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 19
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 23.3
+  recency: 16
+  scorecard: 8
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:44.552Z

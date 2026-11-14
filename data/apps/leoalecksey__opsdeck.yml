@@ -1,0 +1,90 @@
+id: leoalecksey__opsdeck
+name: opsdeck
+owner: LeoAlecksey
+repo: LeoAlecksey/opsdeck
+url: https://github.com/LeoAlecksey/opsdeck
+homepage: https://leoalecksey.github.io/opsdeck/
+description: "DevOps cockpit in one window: terminal with local AI, Kubernetes, SSH, databases, IDE with git, alerts, notes and KeePass. Free, open source, Linux/Windows/macOS. Рабочее место DevOps-инженера в одном окне."
+kind: app
+platforms:
+  - desktop
+categories:
+  - dashboard
+  - docs
+  - analytics
+  - devtools
+  - ai
+stack:
+  - tauri
+  - typescript
+  - vite
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 222
+  forks: 23
+  openIssues: 9
+  pushedAt: 2026-11-10T18:30:17Z
+  createdAt: 2026-09-28T08:07:18Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - HTML
+    - JavaScript
+    - Go
+  latestRelease:
+    tag: v0.8.4
+    publishedAt: 2026-11-01T19:37:11Z
+  defaultBranch: master
+  headSha: 76fc4f021593f610d5d60cf0db31f932b218b285
+  isTemplate: false
+  topics:
+    - ai-assistant
+    - cross-platform
+    - desktop-app
+    - devops
+    - devops-tools
+    - k8s
+    - keepass
+    - kubernetes
+    - llm
+    - local-ai
+    - monitoring
+    - observability
+    - rust
+    - ssh
+    - ssh-client
+    - sysadmin
+    - tauri
+    - terminal
+    - terminal-emulator
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:37.399Z

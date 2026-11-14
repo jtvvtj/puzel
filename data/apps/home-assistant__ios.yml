@@ -15,6 +15,7 @@ stack:
 license: Apache-2.0
 sources:
   - open-source-ios-apps
+  - github-search
 metrics:
   stars: 2412
   forks: 560
@@ -49,10 +50,17 @@ security:
   scorecard: 4.8
   scorecardDate: 2026-11-09
   scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 6
+    deps: 190
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 80
+score: 78
 scoreBreakdown:
   stars: 14
   recency: 20
@@ -63,7 +71,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 5
-  vulns: 0
+  vulns: -2
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:41:40.956Z

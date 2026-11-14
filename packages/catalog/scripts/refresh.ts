@@ -12,8 +12,8 @@ const skip = new Set(typeof flags.skip === 'string' ? flags.skip.split(',') : []
 const pass = (names: string[]) => names.flatMap((n) => (flags[n] === undefined ? [] : flags[n] === true ? [`--${n}`] : [`--${n}`, String(flags[n])]))
 
 const steps: [string, string[]][] = [
-  ['discover', pass(['limit', 'only'])],
-  ['enrich', pass(['limit', 'no-scorecard', 'stale-hours', 'batch', 'concurrency'])],
+  ['discover', pass(['limit', 'only', 'merge'])],
+  ['enrich', pass(['limit', 'no-scorecard', 'no-osv', 'osv-limit', 'stale-hours', 'batch', 'concurrency'])],
   ['score', []],
   ['build', []],
 ]

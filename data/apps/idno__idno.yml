@@ -16,6 +16,7 @@ stack: []
 license: NOASSERTION
 sources:
   - awesome-selfhosted
+  - github-search
 metrics:
   stars: 1127
   forks: 197
@@ -48,10 +49,17 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 2
+    deps: 145
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 67
+score: 65
 scoreBreakdown:
   stars: 11.3
   recency: 20
@@ -62,7 +70,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 5
-  vulns: 0
+  vulns: -2
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:26:48.915Z

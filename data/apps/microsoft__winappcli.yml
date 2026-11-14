@@ -1,0 +1,82 @@
+id: microsoft__winappcli
+name: winappCli
+owner: microsoft
+repo: microsoft/winappCli
+url: https://github.com/microsoft/winappCli
+homepage: null
+description: winapp, the Windows App Development CLI, is a single command-line interface for managing Windows SDKs, packaging, generating app identity, manifests, certificates, and using build tools with any app framework.
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - auth
+stack:
+  - electron
+  - dotnet
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1382
+  forks: 96
+  openIssues: 118
+  pushedAt: 2026-11-13T23:14:37Z
+  createdAt: 2025-07-30T20:40:55Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - C++
+    - PowerShell
+    - TypeScript
+    - JavaScript
+    - CMake
+  latestRelease:
+    tag: v0.8.0
+    publishedAt: 2026-11-07T05:48:35Z
+  defaultBranch: main
+  headSha: bddb2f5a061756dd136cce04345e47d7e496c67f
+  isTemplate: false
+  topics:
+    - cli
+    - electron
+    - identity
+    - msix
+    - winappsdk
+    - windev
+    - windows
+    - windows-development
+    - windows-sdk
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 49
+    deps: 1105
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:03.146Z

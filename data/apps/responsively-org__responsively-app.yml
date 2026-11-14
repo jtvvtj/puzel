@@ -1,0 +1,84 @@
+id: responsively-org__responsively-app
+name: responsively-app
+owner: responsively-org
+repo: responsively-org/responsively-app
+url: https://github.com/responsively-org/responsively-app
+homepage: https://responsively.app
+description: A modified web browser that helps in responsive web development. A web developer's must have dev-tool.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+stack:
+  - react
+  - electron
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 25550
+  forks: 1433
+  openIssues: 230
+  pushedAt: 2026-10-03T14:34:26Z
+  createdAt: 2019-08-10T02:48:18Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+    - EJS
+  latestRelease:
+    tag: v1.18.0
+    publishedAt: 2026-02-17T04:58:48Z
+  defaultBranch: main
+  headSha: b23488fce1de2a48971624f134f7f0afcec68ecf
+  isTemplate: false
+  topics:
+    - web-development
+    - responsive
+    - responsive-web-design
+    - desktop-app
+    - electron
+    - developer-tools
+    - good-first-issue
+    - contributions-welcome
+    - react
+    - redux
+    - javascript
+    - opensource-alternative
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 23
+    total: 70
+    deps: 2066
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 22.6
+  recency: 16
+  scorecard: 8.7
+  ci: 10
+  license: 8
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:45.564Z

@@ -1,0 +1,72 @@
+id: yuelioi__bdl
+name: bdl
+owner: Yuelioi
+repo: Yuelioi/bdl
+url: https://github.com/Yuelioi/bdl
+homepage: https://apps.yuelili.com/software/bdl
+description: Bilibili rust下载器, 支持win mac linux 安卓。4k,up主空间, 批量, 字幕等等
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - vue
+  - tauri
+  - rust
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 463
+  forks: 37
+  openIssues: 1
+  pushedAt: 2026-11-10T22:23:47Z
+  createdAt: 2026-07-11T12:31:35Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Vue
+    - CSS
+    - Kotlin
+    - JavaScript
+  latestRelease:
+    tag: v0.10.5
+    publishedAt: 2026-11-10T22:37:27Z
+  defaultBranch: main
+  headSha: a85c51d37a22a8b6f39c82dc24e91e815c37642b
+  isTemplate: false
+  topics:
+    - bilibili
+    - downloader
+    - rust
+    - tauri
+    - vue
+    - bilibili-downloader
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 8.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:46.939Z

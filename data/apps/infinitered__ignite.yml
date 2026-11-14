@@ -20,6 +20,7 @@ sources:
   - top
   - awesome-react-native
   - github-search
+  - awesome-saas-boilerplates
 metrics:
   stars: 19949
   forks: 1536
@@ -51,10 +52,17 @@ security:
   scorecard: 2.8
   scorecardDate: 2026-11-09
   scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 47
+    total: 91
+    deps: 882
+    date: 2026-11-14
 ci:
   state: failure
 verify: null
-score: 60
+score: 50
 scoreBreakdown:
   stars: 21.7
   recency: 20
@@ -65,7 +73,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 0
   dependencyBot: 0
-  vulns: 0
-tier: T1
+  vulns: -10
+tier: T0
 top: true
 updatedAt: 2026-11-14T00:23:17.282Z

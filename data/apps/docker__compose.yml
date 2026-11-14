@@ -1,0 +1,73 @@
+id: docker__compose
+name: compose
+owner: docker
+repo: docker/compose
+url: https://github.com/docker/compose
+homepage: https://docs.docker.com/compose/
+description: Define and run multi-container applications with Docker
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 38829
+  forks: 5944
+  openIssues: 63
+  pushedAt: 2026-11-13T16:53:10Z
+  createdAt: 2013-12-09T11:40:58Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Dockerfile
+    - Makefile
+    - HCL
+    - HTML
+  latestRelease:
+    tag: v5.7.1
+    publishedAt: 2026-11-11T08:06:10Z
+  defaultBranch: main
+  headSha: 7eb5a292432197b5f9983bc7e5f29d8051da0310
+  isTemplate: false
+  topics:
+    - docker
+    - docker-compose
+    - orchestration
+    - go
+    - golang
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.2
+  scorecardDate: 2026-11-13T16:53:22Z
+  scorecardVulns: 5
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 52
+    total: 186
+    deps: 182
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 24.1
+  recency: 20
+  scorecard: 12.3
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:44.552Z

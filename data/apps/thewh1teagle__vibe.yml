@@ -1,0 +1,77 @@
+id: thewh1teagle__vibe
+name: vibe
+owner: thewh1teagle
+repo: thewh1teagle/vibe
+url: https://github.com/thewh1teagle/vibe
+homepage: https://thewh1teagle.github.io/vibe/
+description: Transcribe on your own!
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+stack:
+  - rust
+  - typescript
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 8097
+  forks: 586
+  openIssues: 206
+  pushedAt: 2026-11-13T18:16:31Z
+  createdAt: 2024-01-08T03:29:06Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Python
+    - C++
+    - C
+    - CSS
+  latestRelease:
+    tag: v3.3.5
+    publishedAt: 2026-11-13T17:53:14Z
+  defaultBranch: main
+  headSha: 93da97ac1176a89d78849bd59083dbd6c54d4667
+  isTemplate: false
+  topics:
+    - ai
+    - cross-platform
+    - desktop
+    - openai
+    - rust
+    - transcribe
+    - whisper
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 10
+    criticalUnfixed: 0
+    high: 156
+    total: 548
+    deps: 2542
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 18.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:20.050Z

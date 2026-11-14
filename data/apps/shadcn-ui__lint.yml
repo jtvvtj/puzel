@@ -1,0 +1,71 @@
+id: shadcn-ui__lint
+name: lint
+owner: shadcn-ui
+repo: shadcn-ui/lint
+url: https://github.com/shadcn-ui/lint
+homepage: null
+description: An agent-first linter for Tailwind design systems. Write design system rules that agents can verify.
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+  - design
+stack:
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3360
+  forks: 74
+  openIssues: 9
+  pushedAt: 2026-11-02T19:18:52Z
+  createdAt: 2026-09-02T11:51:38Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: "@shadcn/lint@0.2.5"
+    publishedAt: 2026-11-02T19:18:53Z
+  defaultBranch: main
+  headSha: 529de36e185297a46ed5ef7049eb2965272d102e
+  isTemplate: false
+  topics:
+    - agents
+    - ai
+    - design
+    - design-system
+    - design-tools
+    - shadcn
+    - shadcn-ui
+    - tailwindcss
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:29.577Z

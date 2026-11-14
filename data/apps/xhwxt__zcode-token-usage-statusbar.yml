@@ -1,0 +1,63 @@
+id: xhwxt__zcode-token-usage-statusbar
+name: zcode-token-usage-statusbar
+owner: xhwxt
+repo: xhwxt/zcode-token-usage-statusbar
+url: https://github.com/xhwxt/zcode-token-usage-statusbar
+homepage: null
+description: Real-time token usage status bar for the ZCode desktop client (Electron). Read-only on the local SQLite DB, fully offline. Installer, CLI and MCP included.
+kind: app
+platforms:
+  - desktop
+  - cli
+categories: []
+stack:
+  - electron
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 136
+  forks: 35
+  openIssues: 1
+  pushedAt: 2026-11-01T20:56:58Z
+  createdAt: 2026-09-05T04:12:27Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: 7e35a6f99b0ffe6fbabf00942f0f042921c16ea1
+  isTemplate: false
+  topics:
+    - electron
+    - overlay
+    - status-bar
+    - token-usage
+    - usage
+    - zcode
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:52:16.701Z

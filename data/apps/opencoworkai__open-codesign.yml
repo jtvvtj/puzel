@@ -1,0 +1,93 @@
+id: opencoworkai__open-codesign
+name: open-codesign
+owner: OpenCoworkAI
+repo: OpenCoworkAI/open-codesign
+url: https://github.com/OpenCoworkAI/open-codesign
+homepage: https://opencoworkai.github.io/open-codesign/
+description: Open-source Claude Design alternative. One-click import your Claude Code / Codex API key. Prompt → prototype / slides / PDF. Multi-model (Claude, GPT, Gemini, Kimi, GLM, Ollama). BYOK, local-first, MIT.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+  - design
+stack:
+  - vue
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 8223
+  forks: 873
+  openIssues: 58
+  pushedAt: 2026-11-10T07:45:31Z
+  createdAt: 2026-04-18T03:14:33Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - Vue
+  latestRelease:
+    tag: v0.3.0
+    publishedAt: 2026-10-31T08:16:43Z
+  defaultBranch: main
+  headSha: 1779bb5b0f15c734ff8ba06e2eb2463b5578e5b6
+  isTemplate: false
+  topics:
+    - ai-design
+    - anthropic
+    - byok
+    - claude-design
+    - desktop-app
+    - electron
+    - local-first
+    - multi-model
+    - ollama
+    - openai
+    - claude
+    - claude-design-alternative
+    - claude-code
+    - deepseek
+    - design-to-code
+    - figma-alternative
+    - gemini
+    - openrouter
+    - typescript
+    - ui-generator
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.9
+  scorecardDate: 2026-11-13T10:53:42Z
+  scorecardVulns: 0
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 18
+    total: 54
+    deps: 1116
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 18.5
+  recency: 20
+  scorecard: 8.9
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:52.280Z

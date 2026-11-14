@@ -1,0 +1,93 @@
+id: zhitongblog__solomd
+name: solomd
+owner: zhitongblog
+repo: zhitongblog/solomd
+url: https://github.com/zhitongblog/solomd
+homepage: https://solomd.app
+description: A markdown editor — and the bridge to your LLM. Local-first, MIT, ~15 MB. Bundled MCP server lets Claude Code / Codex / Cursor drive your vault directly. 14 AI providers BYOK.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - desktop
+categories:
+  - blog-cms
+  - docs
+  - devtools
+  - ai
+  - files
+stack:
+  - vue
+  - tauri
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1603
+  forks: 114
+  openIssues: 11
+  pushedAt: 2026-11-14T03:40:59Z
+  createdAt: 2026-04-08T03:52:45Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - Rust
+    - Astro
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v5.0.21
+    publishedAt: 2026-11-12T16:21:08Z
+  defaultBranch: main
+  headSha: af11ac2114faa71a2e1b8c5be195f6c0b465946c
+  isTemplate: false
+  topics:
+    - autogit
+    - byok
+    - knowledge-base
+    - markdown
+    - markdown-editor
+    - mcp
+    - mcp-server
+    - note-taking
+    - tauri
+    - wikilinks
+    - ai
+    - android
+    - cross-platform
+    - ios
+    - local-first
+    - obsidian-alternative
+    - tldraw
+    - typora-alternative
+    - vue
+    - whiteboard
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:15.344Z

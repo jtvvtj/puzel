@@ -1,0 +1,74 @@
+id: web-casa__deepseek-harness-desktop
+name: DeepSeek-Harness-Desktop
+owner: web-casa
+repo: web-casa/DeepSeek-Harness-Desktop
+url: https://github.com/web-casa/DeepSeek-Harness-Desktop
+homepage: null
+description: Native desktop packaging of DeepSeek Harness (DSH) for Windows & macOS — no Node.js setup required. 将 DeepSeek Harness（DSH）打包为 Windows/macOS 原生桌面应用，无需配置 Node.js。
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - svelte
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 135
+  forks: 5
+  openIssues: 22
+  pushedAt: 2026-10-23T21:54:58Z
+  createdAt: 2026-08-14T19:05:15Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Svelte
+    - CSS
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.2.18
+    publishedAt: 2026-08-27T03:33:13Z
+  defaultBranch: main
+  headSha: 4e9c6113c475cb94ebffd3ba83828875361f3b16
+  isTemplate: false
+  topics:
+    - deepseek
+    - deepseek-harness
+    - desktop-app
+    - macos
+    - rust
+    - tauri
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:48:35.720Z

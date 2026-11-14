@@ -1,0 +1,72 @@
+id: serversideup__spin
+name: spin
+owner: serversideup
+repo: serversideup/spin
+url: https://github.com/serversideup/spin
+homepage: https://serversideup.net/open-source/spin/
+description: 🚀 Replicate your production environment locally using Docker. Just run "spin up". It's really that easy.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - laravel
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1493
+  forks: 64
+  openIssues: 7
+  pushedAt: 2026-11-08T19:50:31Z
+  createdAt: 2021-10-01T14:23:37Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Blade
+  latestRelease:
+    tag: v3.5.2
+    publishedAt: 2026-09-29T13:55:41Z
+  defaultBranch: main
+  headSha: 019e5d0ee99e950b7462f54e7db3ec7eff6ab48f
+  isTemplate: false
+  topics:
+    - docker
+    - development-environment
+    - docker-compose
+    - docker-swarm
+    - laravel
+    - nodejs
+    - devops
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 8
+    criticalUnfixed: 0
+    high: 79
+    total: 176
+    deps: 1149
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 12.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:03.040Z

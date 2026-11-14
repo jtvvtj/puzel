@@ -1,0 +1,93 @@
+id: vette1123__movies-streaming-platform
+name: movies-streaming-platform
+owner: Vette1123
+repo: Vette1123/movies-streaming-platform
+url: https://github.com/Vette1123/movies-streaming-platform
+homepage: https://www.reely.space
+description: Reely — a fast, installable (PWA) movie & TV platform to discover, track & stream films and series. Deep live-applying filters, command-palette search, rich detail pages, watchlist & watch history — powered by TMDB, on Next.js 16 + React 19, shipped as a static export on Cloudflare Workers Static Assets.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - media
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 175
+  forks: 73
+  openIssues: 2
+  pushedAt: 2026-11-14T08:50:58Z
+  createdAt: 2023-09-01T17:46:15Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Python
+    - HTML
+  latestRelease:
+    tag: v2026.11.14.3
+    publishedAt: 2026-11-14T08:56:30Z
+  defaultBranch: main
+  headSha: 31be321cff053b559f6dfe6724967eb46cf1efe1
+  isTemplate: false
+  topics:
+    - nextjs
+    - react
+    - shadcn-ui
+    - tailwindcss
+    - cloudflare
+    - framer-motion
+    - movies
+    - radix-ui
+    - react-query
+    - streaming
+    - tmdb
+    - typescript
+    - cloudflare-workers
+    - posthog
+    - react-19
+    - tv-shows
+    - progressive-web-app
+    - pwa
+    - service-worker
+    - static-site
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 697
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:37.146Z

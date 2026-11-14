@@ -1,0 +1,87 @@
+id: czy0729__bangumi
+name: Bangumi
+owner: czy0729
+repo: czy0729/Bangumi
+url: https://github.com/czy0729/Bangumi
+homepage: null
+description: ":electron: An unofficial https://bgm.tv ui first app client for Android and iOS, built with React Native. 一个无广告、以爱好为驱动、不以盈利为目的、专门做 ACG 的类似豆瓣的追番记录，bgm.tv 第三方客户端。为移动端重新设计，内置大量加强的网页端难以实现的功能，且提供了相当的自定义选项。 目前已适配 iOS / Android。"
+kind: app
+platforms:
+  - ios
+  - android
+  - desktop
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - electron
+  - swiftui
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 6243
+  forks: 168
+  openIssues: 25
+  pushedAt: 2026-11-13T21:05:03Z
+  createdAt: 2019-05-08T15:23:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Java
+    - Rust
+    - HTML
+    - CSS
+  latestRelease:
+    tag: 8.41.3
+    publishedAt: 2026-10-09T15:35:26Z
+  defaultBranch: master
+  headSha: a8184acdb030f6db96e00596dd7acb9139fc465e
+  isTemplate: false
+  topics:
+    - react-native
+    - mobx
+    - ios-app
+    - react
+    - ios
+    - android
+    - android-app
+    - bangumi
+    - design
+    - expo
+    - moe
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 10
+    deps: 168
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 17.5
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:01.104Z

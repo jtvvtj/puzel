@@ -1,0 +1,81 @@
+id: kygo8__open-diff
+name: open-diff
+owner: kygo8
+repo: kygo8/open-diff
+url: https://github.com/kygo8/open-diff
+homepage: null
+description: "Open Diff: open-source Beyond Compare alternative for file/folder compare, merge, and sync on Windows, macOS, and Linux"
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - vue
+  - tauri
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 143
+  forks: 10
+  openIssues: 0
+  pushedAt: 2026-11-07T14:38:14Z
+  createdAt: 2026-03-17T05:56:50Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Vue
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v1.3.2
+    publishedAt: 2026-10-14T09:01:36Z
+  defaultBranch: master
+  headSha: f42cd1aec9f100b9f8db261a40f0d68e7dd47e22
+  isTemplate: false
+  topics:
+    - beyond-compare
+    - cross-platform
+    - diff
+    - directory-compare
+    - file-compare
+    - folder-compare
+    - hex-editor
+    - image-diff
+    - meld
+    - merge
+    - open-source
+    - tauri
+    - winmerge
+    - open-diff
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:48:03.128Z

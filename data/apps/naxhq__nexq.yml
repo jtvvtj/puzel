@@ -1,0 +1,91 @@
+id: naxhq__nexq
+name: NexQ
+owner: naxhq
+repo: naxhq/NexQ
+url: https://github.com/naxhq/NexQ
+homepage: https://naxhq.github.io/NexQ/
+description: Open-source, local-first AI meeting assistant & real-time interview copilot for Windows and macOS — live transcription, instant AI answers, invisible to screen share.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 127
+  forks: 36
+  openIssues: 0
+  pushedAt: 2026-11-10T18:40:05Z
+  createdAt: 2026-03-26T21:05:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Astro
+    - NSIS
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v2.37.0
+    publishedAt: 2026-11-10T18:53:17Z
+  defaultBranch: main
+  headSha: 8913be8f7f2c70e26d656babeebaf73e83dc2e69
+  isTemplate: false
+  topics:
+    - ai
+    - desktop-app
+    - meeting-assistant
+    - react
+    - rust
+    - speech-to-text
+    - tauri
+    - windows
+    - interview-assistant
+    - llm
+    - local-first
+    - macos
+    - ollama
+    - transcription
+    - typescript
+    - whisper
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 9
+    deps: 1414
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 3.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:48:13.001Z

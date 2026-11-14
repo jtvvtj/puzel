@@ -1,0 +1,88 @@
+id: hrzlgnm__mdns-browser
+name: mdns-browser
+owner: hrzlgnm
+repo: hrzlgnm/mdns-browser
+url: https://github.com/hrzlgnm/mdns-browser
+homepage: null
+description: A cross platform mDNS-Browser app written in Rust using tauri and SvelteKit
+kind: app
+platforms:
+  - web
+  - android
+  - desktop
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - tauri
+  - kotlin-android
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 184
+  forks: 3
+  openIssues: 3
+  pushedAt: 2026-11-14T08:04:01Z
+  createdAt: 2024-03-03T20:06:23Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - CSS
+    - Rust
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v2.9.11
+    publishedAt: 2026-11-10T19:49:50Z
+  defaultBranch: main
+  headSha: f8acffc947b5874f3729afced1a3671059e5d8d2
+  isTemplate: false
+  topics:
+    - mdns-sd
+    - rust
+    - tauri
+    - aur
+    - android-app
+    - debian-packages
+    - rpm-packages
+    - ubuntu-packages
+    - macos-application
+    - auto-update
+    - windows-application
+    - mdns
+    - flatpak
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 8
+    deps: 852
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:46.897Z

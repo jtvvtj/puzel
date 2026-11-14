@@ -1,0 +1,76 @@
+id: laravilt__laravilt
+name: laravilt
+owner: laravilt
+repo: laravilt/laravilt
+url: https://github.com/laravilt/laravilt
+homepage: https://laravilt.com
+description: A modern admin panel framework for Laravel 13, rendered with Inertia.js on Vue 3 or React 19, with built-in AI. Inspired by Filament, powered by the frontend.
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - ai
+stack:
+  - react
+  - vue
+  - laravel
+  - shadcn
+  - tailwind
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 109
+  forks: 12
+  openIssues: 1
+  pushedAt: 2026-10-25T10:33:02Z
+  createdAt: 2025-12-10T23:03:39Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+  latestRelease:
+    tag: v1.1.0
+    publishedAt: 2026-09-17T14:05:32Z
+  defaultBranch: master
+  headSha: b358b81f1399a000ffbea1e277f372a09781c6c4
+  isTemplate: false
+  topics:
+    - dashboard
+    - filamentphp
+    - kit
+    - laravel
+    - vilt
+    - vilt-stack
+    - vuejs
+    - admin-panel
+    - inertiajs
+    - laravel-admin
+    - php
+    - react
+    - shadcn-ui
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:59:34.840Z

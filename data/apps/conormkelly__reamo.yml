@@ -1,0 +1,82 @@
+id: conormkelly__reamo
+name: reamo
+owner: conormkelly
+repo: conormkelly/reamo
+url: https://github.com/conormkelly/reamo
+homepage: https://www.reddit.com/r/Reaper/comments/1seeiw6/reamo_control_reaper_from_your_phone_free_open/
+description: Phone/tablet remote control for REAPER DAW — mixer, timeline, recording, MIDI instruments, audio streaming. Runs in any browser via WebSocket.
+kind: app
+platforms:
+  - web
+categories:
+  - media
+stack:
+  - react
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 51
+  forks: 3
+  openIssues: 3
+  pushedAt: 2026-11-09T08:28:27Z
+  createdAt: 2026-01-19T20:31:35Z
+  primaryLanguage: Zig
+  languages:
+    - Zig
+    - TypeScript
+    - Python
+    - C
+    - Lua
+    - Shell
+  latestRelease:
+    tag: v0.8.1
+    publishedAt: 2026-10-31T16:18:13Z
+  defaultBranch: main
+  headSha: adae68510ebd24a5f51ebf4467a0d331eb0adf60
+  isTemplate: false
+  topics:
+    - audio
+    - control-surface
+    - daw
+    - midi
+    - music-production
+    - pwa
+    - react
+    - reaper
+    - reaper-daw
+    - remote-control
+    - websocket
+    - zig
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 345
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 0.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:21.417Z

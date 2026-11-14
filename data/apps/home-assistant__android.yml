@@ -15,6 +15,7 @@ stack:
 license: Apache-2.0
 sources:
   - top
+  - github-search
 metrics:
   stars: 4049
   forks: 1148
@@ -51,10 +52,17 @@ security:
   scorecard: 6.8
   scorecardDate: 2026-10-26
   scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 4
+    total: 14
+    deps: 1213
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 85
+score: 76
 scoreBreakdown:
   stars: 15.9
   recency: 20
@@ -65,7 +73,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 5
-  vulns: 0
+  vulns: -9
 tier: T1
 top: true
 updatedAt: 2026-11-14T00:23:14.948Z

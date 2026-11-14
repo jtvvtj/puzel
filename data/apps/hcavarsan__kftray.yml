@@ -1,0 +1,90 @@
+id: hcavarsan__kftray
+name: kftray
+owner: hcavarsan
+repo: hcavarsan/kftray
+url: https://github.com/hcavarsan/kftray
+homepage: https://kftray.app/
+description: kubectl port-forward manager and reverse tunnel (ngrok-like) for exposing local  services publicly, with TLS termination, HTTP traffic inspection, UDP forwarding,  multi-hop proxy routing through k8s clusters, stateful config via filesystem or  git - GUI and TUI available
+kind: app
+platforms:
+  - desktop
+categories:
+  - devtools
+stack:
+  - tauri
+  - rust
+  - typescript
+  - vite
+  - kubernetes
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1577
+  forks: 83
+  openIssues: 14
+  pushedAt: 2026-11-14T03:47:50Z
+  createdAt: 2023-11-26T01:02:19Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Shell
+    - Python
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v0.35.2
+    publishedAt: 2026-11-04T21:23:40Z
+  defaultBranch: main
+  headSha: 4d86be46913b57ae5a934b421c78c36e12d01551
+  isTemplate: false
+  topics:
+    - kubernetes
+    - port-forward
+    - port-forwarding
+    - rust
+    - tauri
+    - tray
+    - kubectl
+    - devops
+    - proxy
+    - kftray
+    - developer-tools
+    - devops-tools
+    - k8s
+    - vite
+    - ratatui
+    - terminal
+    - tui
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: 7.8
+  scorecardDate: 2026-11-10T15:59:50Z
+  scorecardVulns: 1
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 15
+    deps: 1587
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 11.7
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:15.344Z

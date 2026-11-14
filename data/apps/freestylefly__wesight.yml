@@ -1,0 +1,88 @@
+id: freestylefly__wesight
+name: wesight
+owner: freestylefly
+repo: freestylefly/wesight
+url: https://github.com/freestylefly/wesight
+homepage: https://wesight.ai
+description: Open-source desktop AI agent workspace with one-click Claude Code, Codex, OpenClaw, Hermes Agent setup and custom LLM model routing.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 972
+  forks: 213
+  openIssues: 3
+  pushedAt: 2026-11-08T09:25:37Z
+  createdAt: 2026-05-07T14:18:06Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v1.0.12
+    publishedAt: 2026-11-08T10:34:26Z
+  defaultBranch: main
+  headSha: 00fce466168b926f9d1a0b8611858a1ef62267b5
+  isTemplate: false
+  topics:
+    - agent-workspace
+    - ai-agent
+    - claude-code
+    - codex
+    - desktop-app
+    - electron
+    - hermes-agent
+    - llm
+    - local-first
+    - macos
+    - model-router
+    - openclaw
+    - react
+    - typescript
+    - dsh-plugin
+    - agent-skills
+    - ai-agents
+    - deepseek-harness
+    - dsh
+    - vibe-coding
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 10.7
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:23.184Z

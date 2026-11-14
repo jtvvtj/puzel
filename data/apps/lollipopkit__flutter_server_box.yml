@@ -1,0 +1,91 @@
+id: lollipopkit__flutter_server_box
+name: flutter_server_box
+owner: lollipopkit
+repo: lollipopkit/flutter_server_box
+url: https://github.com/lollipopkit/flutter_server_box
+homepage: https://serverbox.lollipopkit.com
+description: ServerBox - high performance server toolbox app & server written in Flutter & Rust.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+categories:
+  - ai
+stack:
+  - svelte
+  - flutter
+  - kotlin-android
+  - rust
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 9011
+  forks: 578
+  openIssues: 13
+  pushedAt: 2026-11-14T08:30:51Z
+  createdAt: 2021-09-13T06:23:19Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Rust
+    - TypeScript
+    - Svelte
+    - Swift
+    - Kotlin
+  latestRelease:
+    tag: v1.0.1925
+    publishedAt: 2026-11-11T09:07:31Z
+  defaultBranch: main
+  headSha: 7c34acd46a58f40e6d3a20c86525e4d802ef2e45
+  isTemplate: false
+  topics:
+    - flutter
+    - android
+    - ios
+    - vps
+    - server
+    - ssh
+    - dart
+    - status
+    - ai-agents
+    - docker
+    - podman
+    - pve
+    - rust
+    - sftp
+    - virtualization
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 14
+    deps: 1721
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 18.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:55.037Z

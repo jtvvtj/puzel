@@ -1,0 +1,71 @@
+id: lektor__lektor
+name: lektor
+owner: lektor
+repo: lektor/lektor
+url: https://github.com/lektor/lektor
+homepage: https://www.getlektor.com/
+description: The lektor static file content management system
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - typescript
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 3951
+  forks: 321
+  openIssues: 230
+  pushedAt: 2026-11-09T22:54:15Z
+  createdAt: 2015-12-19T09:18:36Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - HTML
+    - SCSS
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v3.3.14
+    publishedAt: 2026-08-07T23:59:49Z
+  defaultBranch: master
+  headSha: 396c7e1fbc7d61b14900fd02d76f8d60f05a43bf
+  isTemplate: false
+  topics:
+    - static-site-generator
+    - cms
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.3
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 11
+    total: 25
+    deps: 399
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 15.8
+  recency: 20
+  scorecard: 6.5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:28.298Z

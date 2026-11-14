@@ -1,0 +1,90 @@
+id: miurla__morphic
+name: morphic
+owner: miurla
+repo: miurla/morphic
+url: https://github.com/miurla/morphic
+homepage: https://chat.morphic.sh
+description: An AI-powered search engine with a generative UI
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - supabase
+  - drizzle
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-flutter
+  - github-search
+metrics:
+  stars: 9329
+  forks: 2375
+  openIssues: 52
+  pushedAt: 2026-11-13T06:38:07Z
+  createdAt: 2024-04-05T13:55:29Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PLpgSQL
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v1.10.0
+    publishedAt: 2026-11-09T01:25:20Z
+  defaultBranch: main
+  headSha: 244ea609ab0d604f6c7020fee214ac087f0129c9
+  isTemplate: false
+  topics:
+    - generative-ai
+    - generative-ui
+    - nextjs
+    - react
+    - tailwindcss
+    - typescript
+    - shadcn-ui
+    - vercel-ai-sdk
+    - searxng
+    - tavily
+    - upstash
+    - ollama
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 9
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:41.298Z

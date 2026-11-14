@@ -1,0 +1,72 @@
+id: cjpais__handy
+name: Handy
+owner: cjpais
+repo: cjpais/Handy
+url: https://github.com/cjpais/Handy
+homepage: https://handy.computer
+description: A free, open source, and extensible speech-to-text application that works completely offline.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 38711
+  forks: 3651
+  openIssues: 58
+  pushedAt: 2026-11-14T07:44:38Z
+  createdAt: 2025-02-13T02:42:29Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Nix
+    - CSS
+    - NSIS
+    - Python
+  latestRelease:
+    tag: v0.10.0
+    publishedAt: 2026-11-02T13:13:42Z
+  defaultBranch: main
+  headSha: aca8985190c3ad7f361d8a80cb30f179513ed690
+  isTemplate: false
+  topics:
+    - speech-to-text
+    - tauri-v2
+    - accessibility
+    - cross-platform
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 24.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:31.343Z

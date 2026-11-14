@@ -1,0 +1,91 @@
+id: termide__termide
+name: termide
+owner: termide
+repo: termide/termide
+url: https://github.com/termide/termide
+homepage: https://termide.github.io
+description: "All-in-one terminal workspace for desktops and servers: editor with LSP, file manager with SFTP/FTP, terminal, git, database viewer and a coding agent in one zero-config static Rust binary."
+kind: app
+platforms:
+  - cli
+categories:
+  - dashboard
+  - devtools
+  - ai
+stack:
+  - rust
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 188
+  forks: 10
+  openIssues: 0
+  pushedAt: 2026-11-12T10:18:19Z
+  createdAt: 2025-11-20T14:30:41Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Shell
+    - JavaScript
+    - Tape
+    - Nix
+  latestRelease:
+    tag: 0.49.0
+    publishedAt: 2026-11-05T18:39:48Z
+  defaultBranch: main
+  headSha: 104c63297d71156534970c4c27c8f834259f75cc
+  isTemplate: false
+  topics:
+    - file-manager
+    - ide
+    - terminal
+    - text-editor
+    - tui
+    - git
+    - markdown
+    - sftp
+    - ssh
+    - hex-editor
+    - cli
+    - coding-agent
+    - devops
+    - homelab
+    - llm
+    - mcp
+    - ratatui
+    - rust
+    - sql-client
+    - sysadmin
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 10
+    deps: 675
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:26.364Z

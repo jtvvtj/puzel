@@ -1,0 +1,67 @@
+id: aidotnet__nextcowork
+name: NextCoWork
+owner: AIDotNet
+repo: AIDotNet/NextCoWork
+url: https://github.com/AIDotNet/NextCoWork
+homepage: https://nextco.work/
+description: Open Cowork - Opensource Claude Cowork for Windows & macOS & Linux.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 643
+  forks: 135
+  openIssues: 5
+  pushedAt: 2026-11-11T18:03:14Z
+  createdAt: 2026-02-10T01:46:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Python
+    - HTML
+  latestRelease:
+    tag: v2.8.7
+    publishedAt: 2026-11-03T06:01:18Z
+  defaultBranch: main
+  headSha: 1cb3770a494d18e2d1c65358cfa153e680b5962b
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:00.448Z

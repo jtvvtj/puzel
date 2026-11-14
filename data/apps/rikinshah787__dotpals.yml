@@ -1,0 +1,82 @@
+id: rikinshah787__dotpals
+name: dotpals
+owner: Rikinshah787
+repo: Rikinshah787/dotpals
+url: https://github.com/Rikinshah787/dotpals
+homepage: https://dotpals.vercel.app
+description: "See what your coding agent actually did. A desktop pal and notch for Claude Code, Codex, Cursor, Gemini CLI and any agent: test results read from the output, faked passes caught, and an MCP server any AI tool can ask. New: talk to Blu, who sees your screen, draws on it as it explains and uses your apps."
+kind: app
+platforms:
+  - desktop
+  - cli
+categories:
+  - analytics
+  - devtools
+  - ai
+stack:
+  - electron
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 89
+  forks: 8
+  openIssues: 2
+  pushedAt: 2026-11-12T01:54:51Z
+  createdAt: 2026-09-30T19:43:43Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+    - Python
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v0.11.0
+    publishedAt: 2026-10-14T07:12:18Z
+  defaultBranch: main
+  headSha: 110683667f14a1ca3a22068e5085c2d99486e34b
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude-code
+    - codex
+    - coding-agent
+    - developer-tools
+    - electron
+    - web-components
+    - subagents
+    - agent-observability
+    - ai-coding
+    - anthropic
+    - cursor
+    - devtools
+    - gemini-cli
+    - opencode
+    - testing
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 2.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:53:12.807Z

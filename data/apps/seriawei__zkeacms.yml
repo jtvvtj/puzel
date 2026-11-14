@@ -1,0 +1,75 @@
+id: seriawei__zkeacms
+name: ZKEACMS
+owner: SeriaWei
+repo: SeriaWei/ZKEACMS
+url: https://github.com/SeriaWei/ZKEACMS
+homepage: http://www.zkea.net/cms
+description: ZKEACMS build with .Net 8 (.Net CMS)可视化设计在线编辑内容管理系统
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - dotnet
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2843
+  forks: 857
+  openIssues: 7
+  pushedAt: 2026-10-27T12:45:04Z
+  createdAt: 2017-03-10T01:44:33Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - JavaScript
+    - CSS
+    - HTML
+    - TSQL
+    - TypeScript
+  latestRelease:
+    tag: v4.4
+    publishedAt: 2026-05-12T12:43:45Z
+  defaultBranch: master
+  headSha: fdccabc82c1b8cd9ec0766331b146f6f09826770
+  isTemplate: false
+  topics:
+    - netcore-mvc
+    - cms-framework
+    - cms
+    - mvc-cms
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 12
+    total: 20
+    deps: 275
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 14.6
+  recency: 20
+  scorecard: 6.3
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:37.885Z

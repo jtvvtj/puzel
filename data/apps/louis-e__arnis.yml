@@ -1,0 +1,77 @@
+id: louis-e__arnis
+name: arnis
+owner: louis-e
+repo: louis-e/arnis
+url: https://github.com/louis-e/arnis
+homepage: https://arnismc.com
+description: Generate any location from the real world in Minecraft with a high level of detail.
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - tauri
+  - rust
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 18620
+  forks: 1573
+  openIssues: 63
+  pushedAt: 2026-11-14T02:30:38Z
+  createdAt: 2022-09-10T13:42:29Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - mcfunction
+    - JavaScript
+    - Python
+    - Nix
+    - Shell
+  latestRelease:
+    tag: v3.4.0
+    publishedAt: 2026-10-31T02:03:04Z
+  defaultBranch: main
+  headSha: d8274db847468690f9cdbd8f8e05a7c54876ef21
+  isTemplate: false
+  topics:
+    - minecraft
+    - openstreetmap
+    - osm
+    - rust
+    - tauri
+    - overpass-turbo
+    - procedural-generation
+    - minecraft-world-generator
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 42
+    deps: 754
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 21.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:57.503Z

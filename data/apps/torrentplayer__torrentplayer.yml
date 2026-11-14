@@ -1,0 +1,85 @@
+id: torrentplayer__torrentplayer
+name: torrentplayer
+owner: torrentplayer
+repo: torrentplayer/torrentplayer
+url: https://github.com/torrentplayer/torrentplayer
+homepage: https://torrentplayer.io
+description: Stream any torrent, video or audio, and skip to any moment in about a second. Free, open-source desktop app for Windows, macOS and Linux. No servers, no accounts, no telemetry.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - svelte
+  - tauri
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 975
+  forks: 35
+  openIssues: 4
+  pushedAt: 2026-11-11T12:59:00Z
+  createdAt: 2026-10-20T19:44:10Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Svelte
+    - TypeScript
+    - JavaScript
+    - Python
+    - Shell
+  latestRelease:
+    tag: v0.3.3
+    publishedAt: 2026-10-29T14:08:49Z
+  defaultBranch: main
+  headSha: 9b51fa2ebde588e32dc865683a8e73149b16088b
+  isTemplate: false
+  topics:
+    - audio-player
+    - bittorrent
+    - cross-platform
+    - desktop-app
+    - media-player
+    - p2p
+    - rust
+    - streaming
+    - svelte
+    - tauri
+    - torrent
+    - video-player
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 10
+    deps: 904
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 10.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:29.102Z

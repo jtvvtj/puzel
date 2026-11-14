@@ -1,0 +1,80 @@
+id: maplibre__maplibre-react-native
+name: maplibre-react-native
+owner: maplibre
+repo: maplibre/maplibre-react-native
+url: https://github.com/maplibre/maplibre-react-native
+homepage: http://maplibre.org/maplibre-react-native/
+description: MapLibre React Native – Interactive vector tile maps with MapLibre Native in Expo and React Native supporting Android & iOS.
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 676
+  forks: 130
+  openIssues: 37
+  pushedAt: 2026-11-12T05:32:38Z
+  createdAt: 2022-11-03T10:37:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Kotlin
+    - Objective-C
+    - Objective-C++
+    - Java
+    - Ruby
+  latestRelease:
+    tag: v11.5.1
+    publishedAt: 2026-10-29T21:43:03Z
+  defaultBranch: main
+  headSha: 6941f96d1c7bc0e52847663d46935dc43e3ce2ab
+  isTemplate: false
+  topics:
+    - android
+    - ios
+    - maplibre
+    - maps
+    - react-native
+    - react
+    - expo
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 36
+    total: 85
+    deps: 2596
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:09.829Z

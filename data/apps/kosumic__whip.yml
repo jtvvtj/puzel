@@ -1,0 +1,94 @@
+id: kosumic__whip
+name: whip
+owner: kosumic
+repo: kosumic/whip
+url: https://github.com/kosumic/whip
+homepage: https://kosumic.github.io/whip/
+description: Whip is an agent-native SSH mobile client, designed specifically for the Herdr multiplexer from day one
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - devtools
+  - ai
+stack:
+  - react-native
+  - expo
+  - react
+  - kotlin-android
+  - rust
+  - tailwind
+  - shadcn
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 151
+  forks: 17
+  openIssues: 7
+  pushedAt: 2026-11-14T05:36:07Z
+  createdAt: 2026-07-17T06:47:52Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Kotlin
+    - Objective-C
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v2.3.0
+    publishedAt: 2026-11-11T11:52:08Z
+  defaultBranch: main
+  headSha: d187186cedeba6aea42f9fdb3461b31c83c02692
+  isTemplate: false
+  topics:
+    - ai-agents
+    - android
+    - developer-tools
+    - expo
+    - herdr
+    - react-native
+    - ssh
+    - tailscale
+    - terminal
+    - termius
+    - ai-coding
+    - mobile-development
+    - russh
+    - rust
+    - uniffi-rs
+    - xterm-js
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 32
+    deps: 3142
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:45.223Z

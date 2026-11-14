@@ -1,0 +1,76 @@
+id: le0pard__pgtune
+name: pgtune
+owner: le0pard
+repo: le0pard/pgtune
+url: https://github.com/le0pard/pgtune
+homepage: https://pgtune.leopard.in.ua/
+description: Pgtune - tuning PostgreSQL config by your hardware
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - postgres
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2761
+  forks: 246
+  openIssues: 0
+  pushedAt: 2026-11-13T08:24:56Z
+  createdAt: 2014-03-21T13:29:14Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - Liquid
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 8cae5d29ed0753c0bf0e8940146b99ad47669949
+  isTemplate: false
+  topics:
+    - javascript
+    - pgtune
+    - hardware
+    - postgresql
+    - pwa
+    - rdbms
+    - database
+    - tunning
+    - performance
+    - performance-tuning
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 6.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 20
+    deps: 798
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 9.3
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:01.980Z

@@ -1,0 +1,83 @@
+id: chicogong__html-tools
+name: html-tools
+owner: chicogong
+repo: chicogong/html-tools
+url: https://github.com/chicogong/html-tools
+homepage: https://tools.realtime-ai.chat
+description: 🛠️ 1088+ 纯前端在线工具集 | 单文件·零构建·可离线·隐私优先 | Pure HTML Tools - Single file, Zero build, Offline-ready, Privacy-first
+kind: app
+platforms:
+  - web
+categories:
+  - productivity
+  - devtools
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 172
+  forks: 73
+  openIssues: 0
+  pushedAt: 2026-10-20T11:57:34Z
+  createdAt: 2025-12-25T06:15:43Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - JavaScript
+    - CSS
+    - EJS
+    - Shell
+  latestRelease:
+    tag: v2.2.0
+    publishedAt: 2026-08-26T09:39:25Z
+  defaultBranch: master
+  headSha: 2384b2dea566f30311c37ba3c8de2db77a4ba9d9
+  isTemplate: false
+  topics:
+    - html
+    - no-build
+    - offline-first
+    - tools
+    - vanilla-js
+    - developer-tools
+    - html-tools
+    - online-tools
+    - web-tools
+    - ai-tools
+    - free-tools
+    - frontend-tools
+    - mcp
+    - no-tracking
+    - privacy-first
+    - productivity-tools
+    - pwa
+    - seo-tools
+    - single-file
+    - web-utilities
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 4.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:37.146Z

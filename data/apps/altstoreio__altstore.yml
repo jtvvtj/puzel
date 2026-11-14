@@ -15,6 +15,7 @@ stack:
 license: AGPL-3.0
 sources:
   - open-source-ios-apps
+  - awesome-flutter
 metrics:
   stars: 14964
   forks: 1741
@@ -42,6 +43,13 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 5
+    date: 2026-11-14
 ci:
   state: none
 verify: null
@@ -56,7 +64,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 0
   dependencyBot: 0
-  vulns: 0
+  vulns: -0
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:42:58.148Z

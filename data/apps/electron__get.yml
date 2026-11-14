@@ -1,0 +1,66 @@
+id: electron__get
+name: get
+owner: electron
+repo: electron/get
+url: https://github.com/electron/get
+homepage: https://npm.im/@electron/get
+description: Download Electron release artifacts
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 368
+  forks: 109
+  openIssues: 1
+  pushedAt: 2026-11-02T01:35:37Z
+  createdAt: 2015-05-10T19:47:51Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+  latestRelease:
+    tag: v5.1.0
+    publishedAt: 2026-07-27T05:10:54Z
+  defaultBranch: main
+  headSha: a1de8da883625c64f37f05f182471dddc4685ea1
+  isTemplate: false
+  topics:
+    - electron
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 6.6
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 4
+    deps: 168
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 7.2
+  recency: 20
+  scorecard: 9.9
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:55.478Z

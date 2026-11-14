@@ -1,0 +1,79 @@
+id: area17__twill
+name: twill
+owner: area17
+repo: area17/twill
+url: https://github.com/area17/twill
+homepage: https://twillcms.com
+description: Twill is an open source CMS toolkit for Laravel that helps developers rapidly create a custom admin console that is intuitive, powerful and flexible. Chat with us on Discord at https://discord.gg/cnWk7EFv8R.
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - blog-cms
+  - chat
+stack:
+  - vue
+  - laravel
+  - tailwind
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 3973
+  forks: 591
+  openIssues: 82
+  pushedAt: 2026-09-09T21:16:32Z
+  createdAt: 2018-06-29T17:46:46Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Vue
+    - JavaScript
+    - Blade
+    - SCSS
+    - CSS
+  latestRelease:
+    tag: 3.6.0
+    publishedAt: 2026-07-19T15:15:12Z
+  defaultBranch: 3.x
+  headSha: d763dee5b60109ee38f83806e478e9c4a2ac36d5
+  isTemplate: false
+  topics:
+    - laravel
+    - vue
+    - cms
+    - content-management-system
+    - cms-framework
+    - headless-cms
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 56
+    total: 114
+    deps: 1112
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 15.8
+  recency: 16
+  scorecard: 5.9
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:28.298Z

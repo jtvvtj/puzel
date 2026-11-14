@@ -1,0 +1,76 @@
+id: tobi-de__cookiecutter-fastapi
+name: cookiecutter-fastapi
+owner: Tobi-De
+repo: Tobi-De/cookiecutter-fastapi
+url: https://github.com/Tobi-De/cookiecutter-fastapi
+homepage: https://cookiecutter-fastapi.readthedocs.io/en/latest/
+description: Cookiecutter fastapi is a framework for jumpstarting production-ready fastapi projects quickly.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - django
+  - fastapi
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 165
+  forks: 11
+  openIssues: 3
+  pushedAt: 2026-11-13T09:34:13Z
+  createdAt: 2022-05-03T17:43:54Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Just
+    - HTML
+    - Dockerfile
+    - Procfile
+  latestRelease:
+    tag: 0.1.5
+    publishedAt: 2025-12-07T11:37:22Z
+  defaultBranch: main
+  headSha: bb5fd5c0d47829431a610f883c51ddb2db72eb5c
+  isTemplate: false
+  topics:
+    - cookiecutter
+    - fastapi
+    - fastapi-template
+    - python3
+    - asgi
+    - celery
+    - django
+    - python
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 4
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:01.104Z

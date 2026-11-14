@@ -17,6 +17,7 @@ stack:
 license: AGPL-3.0
 sources:
   - awesome-vue
+  - github-search
 metrics:
   stars: 20138
   forks: 575
@@ -58,6 +59,7 @@ security:
   scorecard: 5.3
   scorecardDate: 2026-11-09
   scorecardVulns: null
+  osv: null
 ci:
   state: none
 verify: null

@@ -1,0 +1,82 @@
+id: paymenter__paymenter
+name: Paymenter
+owner: Paymenter
+repo: Paymenter/Paymenter
+url: https://github.com/Paymenter/Paymenter
+homepage: https://paymenter.org
+description: Free and open-source webshop solution for hostings
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+  - finance
+stack:
+  - laravel
+  - tailwind
+  - stripe
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2844
+  forks: 572
+  openIssues: 77
+  pushedAt: 2026-11-13T21:52:30Z
+  createdAt: 2022-10-07T05:59:21Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.5.9
+    publishedAt: 2026-10-02T09:40:54Z
+  defaultBranch: master
+  headSha: f962619b88c1b742a3e97a7125af6effe000d2b7
+  isTemplate: false
+  topics:
+    - ecommerce
+    - hosting
+    - marketplace
+    - php
+    - pterodactyl
+    - stripe
+    - website
+    - laravel
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 324
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:04:50.840Z

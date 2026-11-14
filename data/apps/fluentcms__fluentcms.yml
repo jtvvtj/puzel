@@ -1,0 +1,92 @@
+id: fluentcms__fluentcms
+name: FluentCMS
+owner: fluentcms
+repo: fluentcms/FluentCMS
+url: https://github.com/fluentcms/FluentCMS
+homepage: https://fluentcms.com
+description: ASP.NET Core Blazor Content Management System (CMS)
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - dotnet
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 569
+  forks: 107
+  openIssues: 22
+  pushedAt: 2026-11-13T09:03:34Z
+  createdAt: 2023-10-20T14:13:45Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - TSQL
+    - TypeScript
+    - PowerShell
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v0.0.5
+    publishedAt: 2024-12-16T15:40:45Z
+  defaultBranch: main
+  headSha: dbf18db17a7f71c86e75c638dca92aa92db02503
+  isTemplate: false
+  topics:
+    - asp-net-core
+    - aspnet-core
+    - aspnetcore
+    - blazor
+    - blazor-application
+    - blazor-server
+    - cms
+    - cms-backend
+    - cms-framework
+    - blazor-client
+    - blazor-client-side
+    - csharp
+    - flowbite
+    - flowbite-ui
+    - headless-cms
+    - tailwind
+    - tailwind-css
+    - tailwind-css-theme
+    - tailwindcss
+    - asp-net-core-cms
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 1
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 8.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:07:09.835Z

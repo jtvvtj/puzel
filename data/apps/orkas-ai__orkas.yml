@@ -1,0 +1,85 @@
+id: orkas-ai__orkas
+name: Orkas
+owner: Orkas-AI
+repo: Orkas-AI/Orkas
+url: https://github.com/Orkas-AI/Orkas
+homepage: https://orkas.ai?source=gh-orkas
+description: "Orkas is an open-source (MIT), local-first AI team for your desktop: a Commander turns your goal into to-dos and coordinates 16 built-in specialist agents plus Claude Code, Codex, OpenCode, OpenClaw and Hermes, with projects, scheduled automations and connectors. Free app for macOS & Windows; built-in models or your own keys."
+kind: app
+platforms:
+  - desktop
+categories:
+  - productivity
+  - ai
+stack:
+  - electron
+  - typescript
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 9342
+  forks: 554
+  openIssues: 9
+  pushedAt: 2026-11-14T02:13:46Z
+  createdAt: 2026-04-29T12:19:08Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Python
+    - CSS
+    - HTML
+    - PowerShell
+  latestRelease:
+    tag: v2026.11.4
+    publishedAt: 2026-11-04T15:59:03Z
+  defaultBranch: main
+  headSha: dedf054127adc0ad35d8442ba8e5adb4b114ca7d
+  isTemplate: false
+  topics:
+    - agent-collaboration
+    - agent-orchestration
+    - agent-team
+    - ai-assistant
+    - ai-team
+    - ai-workflow
+    - autonomous-agents
+    - local-first
+    - multi-agent
+    - multi-agent-system
+    - self-evolving-agents
+    - agent-harness
+    - claude-code-gui
+    - claude-cowork
+    - desktop-agent
+    - agent-workflow
+    - ai-automation
+    - ai-employee
+    - ai-productivity
+    - task-automation
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:41.298Z

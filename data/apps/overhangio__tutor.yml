@@ -1,0 +1,78 @@
+id: overhangio__tutor
+name: tutor
+owner: overhangio
+repo: overhangio/tutor
+url: https://github.com/overhangio/tutor
+homepage: https://docs.tutor.edly.io/
+description: The Docker-based Open edX distribution designed for peace of mind
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - education
+stack:
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1131
+  forks: 507
+  openIssues: 32
+  pushedAt: 2026-11-13T13:08:51Z
+  createdAt: 2017-07-03T10:39:53Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+    - Shell
+    - Makefile
+    - Jinja
+  latestRelease:
+    tag: v22.0.4
+    publishedAt: 2026-11-03T14:42:56Z
+  defaultBranch: release
+  headSha: bca91d56136f3868b4764e5008337204c61914a0
+  isTemplate: false
+  topics:
+    - openedx
+    - edx-platform
+    - lms
+    - cms
+    - python
+    - docker
+    - docker-compose
+    - kubernetes
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 13
+    total: 30
+    deps: 86
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 11.3
+  recency: 20
+  scorecard: 7.5
+  ci: 10
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:09.374Z

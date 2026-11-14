@@ -1,0 +1,83 @@
+id: phase-rs__phase
+name: phase
+owner: phase-rs
+repo: phase-rs/phase
+url: https://github.com/phase-rs/phase
+homepage: http://preview.phase-rs.dev/
+description: A rules engine and game client — Rust + WASM + React
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - games
+stack:
+  - react
+  - tauri
+  - rust
+  - supabase
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 328
+  forks: 233
+  openIssues: 1611
+  pushedAt: 2026-11-14T06:44:06Z
+  createdAt: 2026-03-10T21:31:17Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Python
+    - Shell
+    - JavaScript
+    - Starlark
+  latestRelease:
+    tag: shell-v1.0.14
+    publishedAt: 2026-09-22T20:57:49Z
+  defaultBranch: main
+  headSha: f31e0d6733bc5a1126a62f3e2f3062a2a3108871
+  isTemplate: false
+  topics:
+    - game-engine
+    - magic-the-gathering
+    - mtg
+    - react
+    - rust
+    - tauri
+    - typescript
+    - wasm
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 28
+    total: 107
+    deps: 1837
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 6.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:06.767Z

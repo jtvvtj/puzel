@@ -1,0 +1,82 @@
+id: vastsa__pi-desktop
+name: PI-Desktop
+owner: vastsa
+repo: vastsa/PI-Desktop
+url: https://github.com/vastsa/PI-Desktop
+homepage: https://www.aiuo.net
+description: "Local-first AI coding agent desktop: Electron + Rust host core + pi Agent Harness + user-installable plugins"
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - rust
+  - typescript
+license: LGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 7972
+  forks: 776
+  openIssues: 221
+  pushedAt: 2026-11-14T08:06:58Z
+  createdAt: 2023-03-22T14:23:39Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Rust
+    - CSS
+    - Shell
+    - Python
+  latestRelease:
+    tag: v0.22.0
+    publishedAt: 2026-11-08T16:39:56Z
+  defaultBranch: main
+  headSha: 8808b28773c0418dbc2224a0f5884b21feba76ba
+  isTemplate: false
+  topics:
+    - pi-desktop
+    - ai-agent
+    - coding-agent
+    - desktop-app
+    - electron
+    - global
+    - i18n
+    - local-first
+    - mcp
+    - pi-agent
+    - plugins
+    - react
+    - rust
+    - typescript
+    - pi
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 18.4
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:52.280Z

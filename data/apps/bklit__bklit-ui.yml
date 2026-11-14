@@ -1,0 +1,78 @@
+id: bklit__bklit-ui
+name: bklit-ui
+owner: bklit
+repo: bklit/bklit-ui
+url: https://github.com/bklit/bklit-ui
+homepage: https://bklit.com
+description: Open-source UI & Charts library
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1967
+  forks: 125
+  openIssues: 5
+  pushedAt: 2026-11-11T11:21:58Z
+  createdAt: 2026-01-19T13:44:47Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: a02b9496b0ea4b665bd12f234d75ec2aa87baa5a
+  isTemplate: false
+  topics:
+    - base-ui
+    - baseui
+    - charts
+    - data-visualization
+    - motion
+    - shadcn
+    - shadcn-ui
+    - bklit
+    - chart
+    - react
+    - typescript
+    - ui
+    - visx
+    - shadcnui
+    - shadcn-registry
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:31.587Z

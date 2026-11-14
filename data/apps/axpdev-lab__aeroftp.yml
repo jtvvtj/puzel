@@ -1,0 +1,95 @@
+id: axpdev-lab__aeroftp
+name: aeroftp
+owner: axpdev-lab
+repo: axpdev-lab/aeroftp
+url: https://github.com/axpdev-lab/aeroftp
+homepage: https://www.aeroftp.app
+description: "Cross-platform file manager: 63 storage backends through 70 connection methods (FTP, FTPS, SFTP, SCP, WebDAV, S3 and native cloud providers), built with Rust 🦀 (Tauri) + React"
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - files
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 282
+  forks: 18
+  openIssues: 6
+  pushedAt: 2026-11-14T08:38:16Z
+  createdAt: 2025-12-19T15:12:50Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Shell
+    - JavaScript
+    - Python
+    - NSIS
+  latestRelease:
+    tag: v4.2.7
+    publishedAt: 2026-11-08T15:39:18Z
+  defaultBranch: main
+  headSha: 94dc427a7f196aefb9d7da23d80ca1c21d8fc57d
+  isTemplate: false
+  topics:
+    - ftp
+    - ftp-client
+    - ftps
+    - i18n
+    - open-source
+    - react
+    - rust
+    - tauri
+    - typescript
+    - cloud-storage
+    - cross-platform
+    - dropbox
+    - encryption
+    - file-manager
+    - file-transfer
+    - google-drive
+    - onedrive
+    - s3
+    - sftp
+    - webdav
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 20
+    deps: 1807
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 6.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:28.482Z

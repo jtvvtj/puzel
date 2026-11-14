@@ -33,7 +33,7 @@ describe('exclusiones duras', () => {
     expect(exclusionReason({ ...base, stars: 49 }, NOW)).toBe('low-stars')
     expect(exclusionReason({ ...base, stars: 50 }, NOW)).toBeNull()
   })
-  it('excluye vulnerabilidades críticas conocidas', () => expect(exclusionReason({ ...base, criticalVulns: 1 }, NOW)).toBe('critical-vulns'))
+  it('excluye vulnerabilidades críticas sin parche publicado', () => expect(exclusionReason({ ...base, criticalVulns: 1, criticalUnfixedVulns: 1 }, NOW)).toBe('critical-vulns'))
 })
 
 describe('computeScore', () => {

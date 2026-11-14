@@ -1,0 +1,92 @@
+id: dota2modmanager__dota2-mod-manager
+name: dota2-mod-manager
+owner: dota2modmanager
+repo: dota2modmanager/dota2-mod-manager
+url: https://github.com/dota2modmanager/dota2-mod-manager
+homepage: https://dota2modmanager.com
+description: "The mod manager and modding toolkit for Dota 2: 1,600+ mods from the D2PFX catalog in one click, an item builder with a live 3D preview, and a Workshop for effects, the HUD, colours and the map. Windows and Linux, no account, no telemetry. hello@dota2modmanager.com"
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ecommerce
+  - analytics
+  - games
+stack:
+  - react
+  - electron
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 272
+  forks: 16
+  openIssues: 6
+  pushedAt: 2026-11-14T08:47:28Z
+  createdAt: 2026-07-20T13:52:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - CSS
+    - Astro
+    - Python
+  latestRelease:
+    tag: v3.8.0
+    publishedAt: 2026-11-12T11:43:16Z
+  defaultBranch: main
+  headSha: 243e42ad8b8409e3c1b5502120f945806de8ee73
+  isTemplate: false
+  topics:
+    - dota2
+    - dota2-mods
+    - electron
+    - mod-manager
+    - mods
+    - skins
+    - vpk
+    - desktop-app
+    - dota-2
+    - dota2-skins
+    - game-modding
+    - open-source
+    - windows
+    - linux
+    - modding-tools
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.8
+  scorecardDate: 2026-11-14T08:52:05Z
+  scorecardVulns: 0
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 1
+    total: 13
+    deps: 1270
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 6.1
+  recency: 20
+  scorecard: 11.7
+  ci: 10
+  license: 8
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:26.529Z

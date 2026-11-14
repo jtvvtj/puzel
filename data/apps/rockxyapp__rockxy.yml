@@ -1,0 +1,82 @@
+id: rockxyapp__rockxy
+name: Rockxy
+owner: RockxyApp
+repo: RockxyApp/Rockxy
+url: https://github.com/RockxyApp/Rockxy
+homepage: https://rockxy.io
+description: Open-source native macOS HTTP debugging proxy — intercept HTTPS, inspect APIs, mock responses, debug WebSocket & GraphQL. Community-driven. For developers, by developers.
+kind: app
+platforms:
+  - ios
+categories:
+  - ai
+stack:
+  - swiftui
+  - graphql
+license: AGPL-3.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 1496
+  forks: 86
+  openIssues: 85
+  pushedAt: 2026-11-09T06:24:26Z
+  createdAt: 2026-03-26T14:28:14Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Python
+    - HTML
+    - Makefile
+  latestRelease:
+    tag: v0.42.0
+    publishedAt: 2026-11-09T06:24:35Z
+  defaultBranch: main
+  headSha: acbe8fb01f6669e40a9d781e1849d5f935dcac48
+  isTemplate: false
+  topics:
+    - api-debugging
+    - debugging-proxy
+    - graphql
+    - http-proxy
+    - https-inspection
+    - macos-app
+    - man-in-the-middle
+    - mock-api
+    - network-debugging
+    - proxy-server
+    - swift
+    - swiftnio
+    - swiftui
+    - traffic-capture
+    - websocket
+    - charles-proxy-alternative
+    - proxyman-alternative
+    - proxyman
+    - ai
+    - web3
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 12.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:00.451Z

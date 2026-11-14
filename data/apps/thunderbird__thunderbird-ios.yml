@@ -15,6 +15,7 @@ stack:
 license: MPL-2.0
 sources:
   - open-source-ios-apps
+  - awesome-flutter
 metrics:
   stars: 1297
   forks: 51
@@ -38,6 +39,7 @@ security:
   scorecard: 8.6
   scorecardDate: 2026-11-12T16:52:46Z
   scorecardVulns: 10
+  osv: null
 ci:
   state: success
 verify: null

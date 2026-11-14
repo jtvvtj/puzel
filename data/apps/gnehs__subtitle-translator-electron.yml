@@ -1,0 +1,80 @@
+id: gnehs__subtitle-translator-electron
+name: subtitle-translator-electron
+owner: gnehs
+repo: gnehs/subtitle-translator-electron
+url: https://github.com/gnehs/subtitle-translator-electron
+homepage: null
+description: ↔️ Translate subtitle using LLM
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1687
+  forks: 97
+  openIssues: 1
+  pushedAt: 2026-10-17T04:11:46Z
+  createdAt: 2023-03-07T02:41:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: 2.1.0
+    publishedAt: 2026-07-28T15:55:18Z
+  defaultBranch: main
+  headSha: e8803bb3d003f995aeea4eed1ece8e537149f4c2
+  isTemplate: false
+  topics:
+    - chatgpt
+    - electron
+    - open-ai
+    - subtitle
+    - translation
+    - gpt-3
+    - gpt-4
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 39
+    total: 109
+    deps: 993
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:02.640Z

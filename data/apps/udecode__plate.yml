@@ -1,0 +1,78 @@
+id: udecode__plate
+name: plate
+owner: udecode
+repo: udecode/plate
+url: https://github.com/udecode/plate
+homepage: https://platejs.org
+description: Rich-text editor with AI and shadcn/ui
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 16705
+  forks: 998
+  openIssues: 14
+  pushedAt: 2026-11-14T08:48:50Z
+  createdAt: 2019-12-02T01:40:10Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v53.5.6
+    publishedAt: 2026-11-11T11:43:09Z
+  defaultBranch: next
+  headSha: 64620803089ea599f92bba8a3c18220c13d2d88c
+  isTemplate: false
+  topics:
+    - slate
+    - wysiwyg
+    - react
+    - typescript
+    - ai
+    - shadcn-ui
+    - mcp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 11
+    criticalUnfixed: 0
+    high: 93
+    total: 269
+    deps: 2285
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 21
+  recency: 20
+  scorecard: 5.6
+  ci: 10
+  license: 3
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:21.418Z

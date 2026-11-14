@@ -1,0 +1,79 @@
+id: kyhsa93__nestjs-rest-cqrs-example
+name: nestjs-rest-cqrs-example
+owner: kyhsa93
+repo: kyhsa93/nestjs-rest-cqrs-example
+url: https://github.com/kyhsa93/nestjs-rest-cqrs-example
+homepage: null
+description: Example for Nest.js, MySQL, REST api, CQRS, DDD, Outbox with SQS (LocalStack)
+kind: example
+platforms:
+  - web
+categories: []
+stack:
+  - nestjs
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 878
+  forks: 158
+  openIssues: 0
+  pushedAt: 2026-11-08T21:45:26Z
+  createdAt: 2019-09-17T12:48:29Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: 2.0.0
+    publishedAt: 2021-05-08T07:55:32Z
+  defaultBranch: main
+  headSha: da66be5d5868b88f631df354e5d26af310618bcb
+  isTemplate: false
+  topics:
+    - nestjs
+    - cqrs
+    - typescript
+    - dockerfile
+    - docker
+    - docker-compose
+    - mysql
+    - typeorm
+    - nest
+    - ddd-cqrs
+    - ddd-example
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 10
+    deps: 772
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:13.230Z

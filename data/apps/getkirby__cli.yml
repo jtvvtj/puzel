@@ -1,0 +1,74 @@
+id: getkirby__cli
+name: cli
+owner: getkirby
+repo: getkirby/cli
+url: https://github.com/getkirby/cli
+homepage: null
+description: Kirby Command Line Interface
+kind: app
+platforms:
+  - cli
+categories:
+  - blog-cms
+  - devtools
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 66
+  forks: 7
+  openIssues: 7
+  pushedAt: 2026-11-12T12:25:26Z
+  createdAt: 2022-09-22T14:03:54Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Hack
+  latestRelease:
+    tag: 2.0.0
+    publishedAt: 2026-11-04T12:45:04Z
+  defaultBranch: main
+  headSha: ccd3fd32455322396af71cca153e4c48ecaba476
+  isTemplate: false
+  topics:
+    - cli
+    - cms
+    - devtools
+    - dx
+    - kirby
+    - kirby4
+    - kirby5
+    - php
+    - kirby3
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 12
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:08:01.111Z

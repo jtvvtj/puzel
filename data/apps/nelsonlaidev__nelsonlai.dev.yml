@@ -1,0 +1,87 @@
+id: nelsonlaidev__nelsonlai.dev
+name: nelsonlai.dev
+owner: nelsonlaidev
+repo: nelsonlaidev/nelsonlai.dev
+url: https://github.com/nelsonlaidev/nelsonlai.dev
+homepage: https://nelsonlai.dev
+description: My personal website built with TypeScript, Next.js, and TailwindCSS
+kind: app
+platforms:
+  - web
+categories:
+  - landing
+  - blog-cms
+  - analytics
+stack:
+  - nextjs
+  - react
+  - drizzle
+  - postgres
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 845
+  forks: 129
+  openIssues: 0
+  pushedAt: 2026-11-09T01:13:32Z
+  createdAt: 2022-01-31T19:55:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - PLpgSQL
+  latestRelease: null
+  defaultBranch: main
+  headSha: c0d625e37123f57703ef94977d92b08c0f8ed4ac
+  isTemplate: false
+  topics:
+    - blog
+    - nextjs
+    - portfolio
+    - personal-blog
+    - typescript
+    - vercel
+    - tailwindcss
+    - react
+    - website
+    - monorepo
+    - turborepo
+    - mdx
+    - drizzle-orm
+    - i18n
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 19
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:43:33.797Z

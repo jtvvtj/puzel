@@ -1,0 +1,71 @@
+id: specta-rs__tauri-specta
+name: tauri-specta
+owner: specta-rs
+repo: specta-rs/tauri-specta
+url: https://github.com/specta-rs/tauri-specta
+homepage: null
+description: Completely typesafe Tauri commands
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - tauri
+  - rust
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 816
+  forks: 76
+  openIssues: 1
+  pushedAt: 2026-11-13T06:06:08Z
+  createdAt: 2022-11-06T14:17:35Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - JavaScript
+    - TypeScript
+  latestRelease:
+    tag: v2.0.0-rc.29
+    publishedAt: 2026-11-13T06:08:31Z
+  defaultBranch: main
+  headSha: e0e7f83d7b4d4daaa52a69d25605d1532d51205c
+  isTemplate: false
+  topics:
+    - rspc
+    - tauri
+    - specta
+    - typesafey
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 4
+    deps: 600
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 10.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:34.077Z

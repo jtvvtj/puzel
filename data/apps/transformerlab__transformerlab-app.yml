@@ -1,0 +1,82 @@
+id: transformerlab__transformerlab-app
+name: transformerlab-app
+owner: transformerlab
+repo: transformerlab/transformerlab-app
+url: https://github.com/transformerlab/transformerlab-app
+homepage: https://lab.cloud
+description: The open source research environment for AI researchers to seamlessly train, evaluate, and scale models from local hardware to GPU clusters.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 5198
+  forks: 552
+  openIssues: 11
+  pushedAt: 2026-11-05T09:32:59Z
+  createdAt: 2023-12-24T22:09:14Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - JavaScript
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v0.40.1
+    publishedAt: 2026-06-19T19:10:36Z
+  defaultBranch: main
+  headSha: db4ce30840db7ccbf52d637b15769d454d22cf15
+  isTemplate: false
+  topics:
+    - electron
+    - llama
+    - llms
+    - lora
+    - rlhf
+    - transformers
+    - mlx
+    - diffusion
+    - diffusion-models
+    - stability-diffusion
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 35
+    total: 122
+    deps: 1415
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:45.229Z

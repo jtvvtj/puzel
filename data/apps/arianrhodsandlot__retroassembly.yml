@@ -1,0 +1,94 @@
+id: arianrhodsandlot__retroassembly
+name: retroassembly
+owner: arianrhodsandlot
+repo: arianrhodsandlot/retroassembly
+url: https://github.com/arianrhodsandlot/retroassembly
+homepage: https://retroassembly.com
+description: The personal retro game collection cabinet in your browser. Join us on Discord https://discord.gg/gwaKRAYG6t
+kind: app
+platforms:
+  - web
+categories:
+  - chat
+  - files
+  - games
+stack:
+  - remix
+  - react
+  - hono
+  - supabase
+  - drizzle
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1166
+  forks: 63
+  openIssues: 8
+  pushedAt: 2026-11-10T03:40:49Z
+  createdAt: 2023-04-13T10:22:17Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v7.260719.1051
+    publishedAt: 2026-07-19T13:41:37Z
+  defaultBranch: main
+  headSha: fb062eff8e0a51d6f63a3e771ef8461fa99b68ad
+  isTemplate: false
+  topics:
+    - emulator
+    - pwa
+    - retroarch
+    - retroarch-wasm
+    - retroarch-web
+    - retrogaming
+    - atari
+    - atari2600
+    - gb
+    - gba
+    - gbc
+    - megadrive
+    - nes
+    - nintendo
+    - sega
+    - snes
+    - virtualboy
+    - webassembly
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 15
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:03.150Z

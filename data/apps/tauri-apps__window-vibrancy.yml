@@ -1,0 +1,74 @@
+id: tauri-apps__window-vibrancy
+name: window-vibrancy
+owner: tauri-apps
+repo: tauri-apps/window-vibrancy
+url: https://github.com/tauri-apps/window-vibrancy
+homepage: null
+description: Make your windows vibrant.
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - tauri
+  - rust
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1042
+  forks: 62
+  openIssues: 18
+  pushedAt: 2026-10-26T12:27:36Z
+  createdAt: 2021-11-30T17:19:44Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+  latestRelease:
+    tag: window-vibrancy-v0.8.1
+    publishedAt: 2026-09-22T17:05:36Z
+  defaultBranch: dev
+  headSha: c93f682aa957560d778ca903a881b7c5ba0eb5b9
+  isTemplate: false
+  topics:
+    - tauri
+    - plugin
+    - vibrancy
+    - blur
+    - acrylic
+    - tao
+    - macos
+    - windows
+    - tauri-plugin
+    - winit
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 8
+    deps: 301
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 11
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:29.102Z

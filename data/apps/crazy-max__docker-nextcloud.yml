@@ -1,0 +1,72 @@
+id: crazy-max__docker-nextcloud
+name: docker-nextcloud
+owner: crazy-max
+repo: crazy-max/docker-nextcloud
+url: https://github.com/crazy-max/docker-nextcloud
+homepage: null
+description: Nextcloud Docker image
+kind: app
+platforms:
+  - web
+categories:
+  - media
+  - files
+  - email
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 269
+  forks: 44
+  openIssues: 2
+  pushedAt: 2026-11-10T18:22:32Z
+  createdAt: 2017-09-28T23:14:54Z
+  primaryLanguage: Dockerfile
+  languages:
+    - Dockerfile
+    - HCL
+  latestRelease:
+    tag: 35.0.2-r2
+    publishedAt: 2026-10-25T13:50:49Z
+  defaultBranch: master
+  headSha: 1b5ccda12080e9b9babd1bce0a18bf0199110f21
+  isTemplate: false
+  topics:
+    - nextcloud
+    - docker
+    - docker-compose
+    - letsencrypt
+    - cron
+    - mariadb
+    - redis
+    - ssmtp
+    - nginx
+    - alpine-linux
+    - traefik
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:32.227Z

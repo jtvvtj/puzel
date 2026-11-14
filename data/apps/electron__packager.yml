@@ -1,0 +1,66 @@
+id: electron__packager
+name: packager
+owner: electron
+repo: electron/packager
+url: https://github.com/electron/packager
+homepage: https://npm.im/@electron/packager
+description: Customize and package your Electron app with OS-specific bundles (.app, .exe, etc.) via JS or CLI
+kind: app
+platforms:
+  - desktop
+  - cli
+categories: []
+stack:
+  - electron
+  - typescript
+  - vite
+license: BSD-2-Clause
+sources:
+  - github-search
+metrics:
+  stars: 308
+  forks: 45
+  openIssues: 12
+  pushedAt: 2026-11-12T18:48:23Z
+  createdAt: 2015-03-23T02:54:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v20.3.0
+    publishedAt: 2026-08-11T20:23:47Z
+  defaultBranch: main
+  headSha: 21c5955cc3877e93d268ceaae7b1beae673aced7
+  isTemplate: false
+  topics:
+    - electron
+    - javascript
+    - electron-packager
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:17.795Z

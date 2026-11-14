@@ -1,0 +1,74 @@
+id: eynzof__hermes-cn-desktop
+name: Hermes-CN-Desktop
+owner: Eynzof
+repo: Eynzof/Hermes-CN-Desktop
+url: https://github.com/Eynzof/Hermes-CN-Desktop
+homepage: https://hermesagent.org.cn
+description: Hermes Agent CN desktop app, Windows-First, built with Tauri, Typescript and Rust. Isolated Hermes Agent core insides.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1939
+  forks: 103
+  openIssues: 145
+  pushedAt: 2026-11-11T08:06:53Z
+  createdAt: 2026-05-21T03:58:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - Python
+    - HTML
+  latestRelease:
+    tag: v0.9.0
+    publishedAt: 2026-09-21T03:42:07Z
+  defaultBranch: main
+  headSha: 06e15d0e5d3c27f1fd37f09579f26f91c020036e
+  isTemplate: false
+  topics:
+    - ai-agent
+    - desktop-app
+    - hermes-agent
+    - react
+    - rust
+    - tauri
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 13.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:18.736Z

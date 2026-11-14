@@ -1,0 +1,73 @@
+id: laofeng-mouse__flyingmouse-format
+name: flyingmouse-format
+owner: LaoFeng-mouse
+repo: LaoFeng-mouse/flyingmouse-format
+url: https://github.com/LaoFeng-mouse/flyingmouse-format
+homepage: null
+description: 飞鼠格式 FlyingMouse Format - Windows 免费文件格式转换工具（离线可用，内置 FFmpeg/LibreOffice/Poppler/Tesseract）。图片/文档/表格/PPT/PDF/音视频/WPS 格式互转 + OCR + 批量转换；音频仅支持普通格式。作者：牢蜂（LaoFeng）｜仅供个人免费使用，禁止商业售卖/转卖/套壳
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - express
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 7104
+  forks: 575
+  openIssues: 59
+  pushedAt: 2026-11-09T05:50:28Z
+  createdAt: 2026-08-06T03:59:32Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - PowerShell
+    - C++
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.8.3
+    publishedAt: 2026-11-04T10:53:52Z
+  defaultBranch: main
+  headSha: f7d9eab18e91848f9740261d348717bae3f40c21
+  isTemplate: false
+  topics:
+    - desktop-app
+    - electron
+    - ffmpeg
+    - file-converter
+    - format-converter
+    - libreoffice
+    - ocr
+    - pdf
+    - windows
+    - wps
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 17.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:55.434Z

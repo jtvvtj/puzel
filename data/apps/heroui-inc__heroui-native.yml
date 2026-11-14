@@ -1,0 +1,76 @@
+id: heroui-inc__heroui-native
+name: heroui-native
+owner: heroui-inc
+repo: heroui-inc/heroui-native
+url: https://github.com/heroui-inc/heroui-native
+homepage: https://heroui.com/docs/native/getting-started
+description: 📱Beautiful, fast and modern React Native UI library
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - mobile-ui
+stack:
+  - react-native
+  - expo
+  - react
+  - kotlin-android
+  - tailwind
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 3715
+  forks: 154
+  openIssues: 7
+  pushedAt: 2026-11-11T17:07:23Z
+  createdAt: 2025-06-03T15:21:45Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v1.0.11
+    publishedAt: 2026-10-20T15:46:22Z
+  defaultBranch: main
+  headSha: 91d16988d366d28314f8ce6ae3fd84d0d96fbed4
+  isTemplate: false
+  topics:
+    - library
+    - nativewind
+    - react-native
+    - android
+    - design-system
+    - expo
+    - heroui
+    - ios
+    - ui-components
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:02.571Z

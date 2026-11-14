@@ -1,0 +1,87 @@
+id: openhands__openhands
+name: OpenHands
+owner: OpenHands
+repo: OpenHands/OpenHands
+url: https://github.com/OpenHands/OpenHands
+homepage: https://openhands.dev
+description: "🙌 OpenHands: AI-Driven Development"
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - remix
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+  - kubernetes
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 93449
+  forks: 12506
+  openIssues: 627
+  pushedAt: 2026-11-14T06:37:07Z
+  createdAt: 2024-03-13T03:33:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - Shell
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v1.40.0
+    publishedAt: 2026-11-12T14:22:00Z
+  defaultBranch: main
+  headSha: 830c0459e2f6056ab81e020c22970e782ae1be75
+  isTemplate: false
+  topics:
+    - agent
+    - artificial-intelligence
+    - llm
+    - chatgpt
+    - claude-ai
+    - cli
+    - developer-tools
+    - gpt
+    - openai
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 12
+    criticalUnfixed: 0
+    high: 186
+    total: 599
+    deps: 2034
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:00.450Z

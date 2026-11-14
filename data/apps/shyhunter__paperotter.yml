@@ -1,0 +1,81 @@
+id: shyhunter__paperotter
+name: PaperOtter
+owner: shyhunter
+repo: shyhunter/PaperOtter
+url: https://github.com/shyhunter/PaperOtter
+homepage: https://shyhunter.github.io/PaperOtter/
+description: Your local document toolkit  -> compress, resize, convert, and edit PDFs, images, and documents. Private, fast, offline.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - tauri
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 58
+  forks: 8
+  openIssues: 2
+  pushedAt: 2026-11-07T14:40:27Z
+  createdAt: 2026-09-12T20:07:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - HTML
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v1.0.2
+    publishedAt: 2026-10-22T12:44:43Z
+  defaultBranch: main
+  headSha: 4502765fbea6655c79ec8f089a83d644e9928cd5
+  isTemplate: false
+  topics:
+    - desktop-app
+    - document-tools
+    - pdf
+    - rust
+    - tauri
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 8
+    deps: 1392
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:12.404Z

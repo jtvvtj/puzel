@@ -1,0 +1,88 @@
+id: learnhouse__learnhouse
+name: learnhouse
+owner: learnhouse
+repo: learnhouse/learnhouse
+url: https://github.com/learnhouse/learnhouse
+homepage: https://learnhouse.app
+description: The Next-gen Open Source learning platform for everyone ✨
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - ai
+  - education
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - stripe
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2474
+  forks: 606
+  openIssues: 4
+  pushedAt: 2026-11-14T08:40:18Z
+  createdAt: 2022-05-10T21:10:28Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: 1.4.4
+    publishedAt: 2026-11-11T16:38:27Z
+  defaultBranch: dev
+  headSha: f38647684ac6aa27f23b22f60592fbb7610a8b25
+  isTemplate: false
+  topics:
+    - education
+    - learning
+    - lms
+    - educational
+    - platforms
+    - python
+    - react
+    - api
+    - ai
+    - ai-powered
+    - cms
+    - headless
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 13
+    total: 14
+    deps: 140
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 14.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:37.886Z

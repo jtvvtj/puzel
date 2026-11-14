@@ -1,0 +1,88 @@
+id: playa-cyrene__cyrene-agent
+name: Cyrene-Agent
+owner: Playa-Cyrene
+repo: Playa-Cyrene/Cyrene-Agent
+url: https://github.com/Playa-Cyrene/Cyrene-Agent
+homepage: https://playaagentcyrene.online/
+description: 一款开源、基于昔涟开发的桌面 AI 智能体/An open-source desktop AI agent based on Cyrene.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 801
+  forks: 103
+  openIssues: 23
+  pushedAt: 2026-11-14T00:39:10Z
+  createdAt: 2026-07-06T21:33:15Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Rust
+    - JavaScript
+    - HTML
+    - PowerShell
+  latestRelease:
+    tag: v1.3.7
+    publishedAt: 2026-11-10T18:25:24Z
+  defaultBranch: master
+  headSha: 45aa2b27c61b7df5741cacc5eb115851ac3179b0
+  isTemplate: false
+  topics:
+    - agent
+    - ai-agent
+    - cyrene
+    - electron
+    - honkai-star-rail
+    - typescript
+    - ai-assistants
+    - ai-companion
+    - ai-memory
+    - desktop-app
+    - desktop-assistant
+    - desktop-pet
+    - live2d
+    - long-term-memory
+    - model-context-protocol
+    - windows
+    - function-calling
+    - llm
+    - harness
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 10
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:36.549Z

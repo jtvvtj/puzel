@@ -1,0 +1,82 @@
+id: mattboxx__esp32-tailnet-gateway
+name: esp32-tailnet-gateway
+owner: Mattboxx
+repo: Mattboxx/esp32-tailnet-gateway
+url: https://github.com/Mattboxx/esp32-tailnet-gateway
+homepage: https://mattboxx.github.io/esp32-tailnet-gateway/
+description: Modular ESP32-S3 Tailscale/Headscale gateway with selective LAN-to-Tailnet access, AP, subnet routing, remote recovery and optional automation. With Ethernet and Mobile SIM card external modules support.
+kind: app
+platforms:
+  - web
+categories:
+  - iot
+stack: []
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 99
+  forks: 8
+  openIssues: 0
+  pushedAt: 2026-11-13T13:56:28Z
+  createdAt: 2026-09-02T06:32:49Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Python
+    - HTML
+    - JavaScript
+    - CMake
+    - CSS
+  latestRelease:
+    tag: v3.0.19
+    publishedAt: 2026-11-13T13:56:48Z
+  defaultBranch: Main
+  headSha: 39495f9ce69fb3cea8bebe58df6ad63a87fcf3da
+  isTemplate: false
+  topics:
+    - esp32
+    - esp32-s3
+    - headscale
+    - home-assistant
+    - iot
+    - mqtt
+    - port-forwarding
+    - subnet-router
+    - tailscale
+    - vpn
+    - wake-on-lan
+    - wifi-router
+    - wireguard
+    - lan-gateway
+    - gateway
+    - homelab
+    - tailnet
+    - platformio
+    - esp-idf
+    - remote-access
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 2.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:34.637Z

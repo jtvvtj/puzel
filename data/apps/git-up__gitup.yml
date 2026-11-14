@@ -14,6 +14,7 @@ stack: []
 license: GPL-3.0
 sources:
   - open-source-ios-apps
+  - awesome-flutter
 metrics:
   stars: 12160
   forks: 1514
@@ -38,6 +39,7 @@ security:
   scorecard: 3.1
   scorecardDate: 2026-11-09
   scorecardVulns: null
+  osv: null
 ci:
   state: success
 verify: null

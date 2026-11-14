@@ -58,6 +58,7 @@ security:
   scorecard: 7.4
   scorecardDate: 2026-11-11T14:37:16Z
   scorecardVulns: 3
+  osv: null
 ci:
   state: success
 verify: null

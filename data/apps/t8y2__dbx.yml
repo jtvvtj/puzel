@@ -1,0 +1,91 @@
+id: t8y2__dbx
+name: dbx
+owner: t8y2
+repo: t8y2/dbx
+url: https://github.com/t8y2/dbx
+homepage: https://dbxio.com
+description: 25 MB lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - ai
+stack:
+  - vue
+  - tauri
+  - rust
+  - postgres
+  - mongodb
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 30327
+  forks: 2756
+  openIssues: 1569
+  pushedAt: 2026-11-14T07:05:05Z
+  createdAt: 2026-04-29T03:00:36Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Vue
+    - Go
+    - Java
+    - JavaScript
+  latestRelease:
+    tag: v0.6.70
+    publishedAt: 2026-11-12T20:02:04Z
+  defaultBranch: main
+  headSha: c23c26250a28926063cba0ee784faca7bea83edd
+  isTemplate: false
+  topics:
+    - clickhouse
+    - database
+    - database-client
+    - database-management
+    - gui
+    - mongodb
+    - mysql
+    - postgresql
+    - redis
+    - rust
+    - sql-server
+    - sqlite
+    - tauri
+    - vue
+    - ai
+    - cli
+    - docker
+    - mcp
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 23.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:56.734Z

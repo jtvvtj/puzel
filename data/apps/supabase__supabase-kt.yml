@@ -1,0 +1,83 @@
+id: supabase__supabase-kt
+name: supabase-kt
+owner: supabase
+repo: supabase/supabase-kt
+url: https://github.com/supabase/supabase-kt
+homepage: https://supabase.com/docs/reference/kotlin/introduction
+description: A Kotlin Multiplatform Client for Supabase.
+kind: app
+platforms:
+  - android
+categories:
+  - auth
+stack:
+  - kotlin-android
+  - supabase
+  - postgres
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 853
+  forks: 107
+  openIssues: 43
+  pushedAt: 2026-11-13T08:28:40Z
+  createdAt: 2022-05-22T14:31:33Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Shell
+    - TypeScript
+  latestRelease:
+    tag: 3.9.0
+    publishedAt: 2026-11-03T22:00:45Z
+  defaultBranch: master
+  headSha: 4b844142f64512926377cf834e5431c7ae0ff4df
+  isTemplate: false
+  topics:
+    - kotlin
+    - supabase
+    - kotlin-multiplatform
+    - android
+    - kotlin-android
+    - kotlin-js
+    - kotlin-native
+    - auth
+    - authentication
+    - community
+    - compose
+    - compose-multiplatform
+    - jetpack-compose
+    - postgres
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 56
+    total: 122
+    deps: 446
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:27.885Z

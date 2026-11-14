@@ -51,6 +51,7 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv: null
 ci:
   state: none
 verify: null

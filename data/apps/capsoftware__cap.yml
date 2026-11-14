@@ -26,6 +26,7 @@ stack:
 license: NOASSERTION
 sources:
   - github-search
+  - awesome-flutter
 metrics:
   stars: 24989
   forks: 2346
@@ -73,6 +74,13 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 39
+    deps: 1879
+    date: 2026-11-14
 ci:
   state: failure
 verify: null
@@ -87,7 +95,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 0
   dependencyBot: 0
-  vulns: 0
+  vulns: -0
 tier: T1
 top: false
 updatedAt: 2026-11-14T01:05:37.092Z

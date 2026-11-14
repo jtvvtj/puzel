@@ -1,0 +1,83 @@
+id: decaporg__decap-cms
+name: decap-cms
+owner: decaporg
+repo: decaporg/decap-cms
+url: https://github.com/decaporg/decap-cms
+homepage: https://decapcms.org
+description: A Git-based CMS for Static Site Generators
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - devtools
+stack:
+  - react
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 19477
+  forks: 3142
+  openIssues: 377
+  pushedAt: 2026-11-09T11:08:46Z
+  createdAt: 2015-01-20T05:47:47Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - HTML
+    - CSS
+    - Shell
+  latestRelease:
+    tag: decap-cms@3.17.3
+    publishedAt: 2026-10-26T10:51:45Z
+  defaultBranch: main
+  headSha: 61ceb6e0680bb0362dba6d0cfe346c51e3ca3a58
+  isTemplate: false
+  topics:
+    - cms
+    - jamstack
+    - react
+    - static
+    - javascript
+    - npm-package
+    - netlify-cms
+    - static-site-generator
+    - content-management-system
+    - git-based-cms
+    - headless-cms
+    - static-site
+    - decap-cms
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 11
+    total: 43
+    deps: 2464
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 21.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:20.480Z

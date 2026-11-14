@@ -1,0 +1,64 @@
+id: supabase__splinter
+name: splinter
+owner: supabase
+repo: supabase/splinter
+url: https://github.com/supabase/splinter
+homepage: https://supabase.github.io/splinter/
+description: "Supabase Postgres Linter: Performance and Security Advisors"
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - supabase
+  - postgres
+license: PostgreSQL
+sources:
+  - github-search
+metrics:
+  stars: 291
+  forks: 110
+  openIssues: 22
+  pushedAt: 2026-11-12T02:12:04Z
+  createdAt: 2024-02-08T19:32:56Z
+  primaryLanguage: PLpgSQL
+  languages:
+    - PLpgSQL
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 2026.09.1
+    publishedAt: 2026-09-08T20:20:28Z
+  defaultBranch: main
+  headSha: cd238c833d279c22863d46d7692d6d1d4ec39f6b
+  isTemplate: false
+  topics:
+    - linter
+    - postgres
+    - supabase
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 6.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:41.478Z

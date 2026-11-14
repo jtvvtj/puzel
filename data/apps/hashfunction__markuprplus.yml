@@ -1,0 +1,89 @@
+id: hashfunction__markuprplus
+name: MarkuprPlus
+owner: hashfunction
+repo: hashfunction/MarkuprPlus
+url: https://github.com/hashfunction/MarkuprPlus
+homepage: https://markuprplus.com
+description: Record your screen, narrate the bug, and hand your AI coding agent structured Markdown - one annotated screenshot per mark. Desktop app, CLI, and MCP server for Claude Code, Cursor, Codex, and Windsurf. On-device Whisper transcription, local-first, MIT.
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 85
+  forks: 30
+  openIssues: 0
+  pushedAt: 2026-11-01T12:15:03Z
+  createdAt: 2026-08-17T07:06:53Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - JavaScript
+    - CSS
+    - Python
+    - Shell
+  latestRelease:
+    tag: v3.2.0
+    publishedAt: 2026-09-23T16:06:46Z
+  defaultBranch: main
+  headSha: dd622f9bd4c943cc4e084345db8421a2d6260f8b
+  isTemplate: false
+  topics:
+    - ai-agents
+    - ai-coding-assistant
+    - annotation
+    - bug-reporting
+    - claude-code
+    - cli
+    - code-review
+    - cursor
+    - developer-tools
+    - devtools
+    - electron
+    - macos
+    - mcp
+    - mcp-server
+    - qa
+    - screen-recording
+    - screenshot
+    - transcription
+    - whisper
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 1.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:53:22.834Z

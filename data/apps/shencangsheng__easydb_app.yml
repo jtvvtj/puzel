@@ -1,0 +1,76 @@
+id: shencangsheng__easydb_app
+name: easydb_app
+owner: shencangsheng
+repo: shencangsheng/easydb_app
+url: https://github.com/shencangsheng/easydb_app
+homepage: null
+description: EasyDB is a lightweight desktop app built with Tauri + Rust, powered by Apache DataFusion. Query local CSV, TSV, Text, NdJson, Excel, Parquet files and MySQL databases directly with SQL — no external database required. Handles datasets from hundreds of MB to several GB with ease. 让所有数据说同一种“语言”
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 591
+  forks: 34
+  openIssues: 2
+  pushedAt: 2026-10-28T06:41:40Z
+  createdAt: 2025-08-19T03:23:50Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v2.13.0
+    publishedAt: 2026-10-28T07:03:39Z
+  defaultBranch: main
+  headSha: 01b8bbc87745d51498073f96486edefded33601f
+  isTemplate: false
+  topics:
+    - csv
+    - databases
+    - json
+    - query-editor
+    - read
+    - sql-assistant
+    - tsv
+    - rust
+    - tauri
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:38.092Z

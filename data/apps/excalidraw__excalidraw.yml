@@ -18,6 +18,7 @@ stack:
 license: MIT
 sources:
   - top
+  - awesome-flutter
 metrics:
   stars: 135641
   forks: 16152
@@ -52,10 +53,17 @@ security:
   scorecard: 5.4
   scorecardDate: 2026-11-09
   scorecardVulns: null
+  osv:
+    critical: 12
+    criticalUnfixed: 0
+    high: 136
+    total: 325
+    deps: 2321
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 83
+score: 73
 scoreBreakdown:
   stars: 25
   recency: 20
@@ -66,7 +74,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 0
   dependencyBot: 0
-  vulns: 0
+  vulns: -10
 tier: T1
 top: true
 updatedAt: 2026-11-14T00:22:41.663Z

@@ -1,0 +1,82 @@
+id: amasen02__freshcart-backend
+name: freshcart-backend
+owner: amasen02
+repo: amasen02/freshcart-backend
+url: https://github.com/amasen02/freshcart-backend
+homepage: null
+description: FreshCart — .NET 10 + Aspire microservices reference e-commerce platform with an Angular 20 SPA
+kind: app
+platforms:
+  - web
+categories:
+  - landing
+  - ecommerce
+stack:
+  - angular
+  - dotnet
+  - typescript
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 250
+  forks: 7
+  openIssues: 1
+  pushedAt: 2026-09-12T22:35:47Z
+  createdAt: 2026-06-25T18:24:01Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - Bicep
+    - Dockerfile
+    - Mustache
+    - TypeScript
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-09-04T02:59:38Z
+  defaultBranch: master
+  headSha: 518aab1ed09411f3916664674b4f69a1e1ae5ed2
+  isTemplate: false
+  topics:
+    - angular
+    - azure
+    - clean-architecture
+    - cqrs
+    - csharp
+    - ddd
+    - dotnet
+    - dotnet-aspire
+    - ecommerce
+    - event-sourcing
+    - kubernetes
+    - microservices
+    - portfolio
+    - reference-architecture
+    - vertical-slice
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.5
+  scorecardDate: 2026-11-14T07:53:07Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5.8
+  recency: 16
+  scorecard: 9.8
+  ci: 10
+  license: 10
+  forks: 0.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:05:13.822Z

@@ -1,0 +1,91 @@
+id: alexx855__better-resource-monitor
+name: better-resource-monitor
+owner: alexx855
+repo: alexx855/better-resource-monitor
+url: https://github.com/alexx855/better-resource-monitor
+homepage: https://better-resource-monitor.alexpedersen.dev/
+description: Lightweight open-source macOS menu bar monitor for CPU, memory, storage, GPU, and network usage, built with Rust and Tauri.
+kind: app
+platforms:
+  - desktop
+categories:
+  - ecommerce
+stack:
+  - tauri
+  - rust
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 60
+  forks: 6
+  openIssues: 0
+  pushedAt: 2026-11-14T02:04:10Z
+  createdAt: 2026-01-03T13:49:03Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - JavaScript
+    - Astro
+    - TypeScript
+    - Shell
+    - Ruby
+  latestRelease:
+    tag: v1.1.11
+    publishedAt: 2026-11-09T19:08:25Z
+  defaultBranch: main
+  headSha: 4e565f8cfd5c0d5ec60bd38f84cadaf8bd866c01
+  isTemplate: false
+  topics:
+    - resource-monitor
+    - system-monitor
+    - rust
+    - tauri
+    - macos
+    - activity-monitor
+    - apple-silicon
+    - cpu-monitor
+    - disk-monitor
+    - gpu-monitor
+    - istat-menus
+    - istat-menus-alternative
+    - mac-app-store
+    - macos-app
+    - memory-monitor
+    - menu-bar
+    - menu-bar-app
+    - network-monitor
+    - rust-lang
+    - stats-alternative
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 15
+    deps: 954
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:02.339Z

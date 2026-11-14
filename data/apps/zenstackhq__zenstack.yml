@@ -1,0 +1,89 @@
+id: zenstackhq__zenstack
+name: zenstack
+owner: zenstackhq
+repo: zenstackhq/zenstack
+url: https://github.com/zenstackhq/zenstack
+homepage: https://zenstack.dev
+description: Modern data layer for TypeScript apps - type-safe ORM, built-in access control, automatic query services
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - auth
+stack:
+  - nextjs
+  - prisma
+  - typescript
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2964
+  forks: 159
+  openIssues: 166
+  pushedAt: 2026-11-13T23:30:15Z
+  createdAt: 2022-09-22T02:42:35Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Langium
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v3.10.2
+    publishedAt: 2026-11-13T23:30:15Z
+  defaultBranch: dev
+  headSha: 0ea271126e66d06ca9e265c9bb2217f8028c4f74
+  isTemplate: false
+  topics:
+    - fullstack
+    - nextjs
+    - orm
+    - authorization
+    - prisma
+    - access-control
+    - api
+    - openapi
+    - rls
+    - saas
+    - auth
+    - acl
+    - node
+    - permission
+    - authz
+    - rbac
+    - bun
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.4
+  scorecardDate: 2026-02-07T09:49:38Z
+  scorecardVulns: null
+  osv:
+    critical: 13
+    criticalUnfixed: 0
+    high: 106
+    total: 257
+    deps: 1743
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:43.977Z

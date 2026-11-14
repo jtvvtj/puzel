@@ -17,8 +17,12 @@ export interface ScoreInput {
   scorecard: number | null
   /** Check "Vulnerabilities" de Scorecard (0–10; 10 = 0 vulnerabilidades abiertas). */
   scorecardVulns: number | null
-  /** Vulnerabilidades críticas sin parche conocidas (OSV), si se calcularon. */
+  /** Vulnerabilidades críticas conocidas en las dependencias (OSV), si se calcularon. Penalizan el score. */
   criticalVulns?: number | null
+  /** Críticas SIN versión corregida publicada (OSV). Exclusión dura: no hay forma de parchearlas. */
+  criticalUnfixedVulns?: number | null
+  /** Vulnerabilidades altas (OSV), si se calcularon. Con datos OSV la penalización usa OSV en vez de Scorecard. */
+  highVulns?: number | null
 }
 
 export const MIN_STARS = 50
@@ -43,7 +47,7 @@ export function exclusionReason(i: ScoreInput, now: Date = new Date()): Exclusio
   if (!i.license) return 'no-license'
   if (daysSince(i.pushedAt, now) > MAX_INACTIVE_DAYS) return 'inactive'
   if (i.stars < MIN_STARS) return 'low-stars'
-  if ((i.criticalVulns ?? 0) > 0) return 'critical-vulns'
+  if ((i.criticalUnfixedVulns ?? 0) > 0) return 'critical-vulns'
   return null
 }
 
@@ -94,7 +98,12 @@ export function computeScore(i: ScoreInput, now: Date = new Date()): { score: nu
     releases: relDays != null && relDays <= 365 ? 5 : i.hasRelease ? 2 : 0,
     securityPolicy: i.securityPolicy ? 5 : 0,
     dependencyBot: i.dependencyBot !== 'none' ? 5 : 0,
-    vulns: i.scorecardVulns == null ? 0 : -round1(clamp(10 - i.scorecardVulns, 0, 10)),
+    vulns:
+      i.criticalVulns != null
+        ? -Math.min(10, i.criticalVulns * 5 + (i.highVulns ?? 0))
+        : i.scorecardVulns == null
+          ? 0
+          : -round1(clamp(10 - i.scorecardVulns, 0, 10)),
   }
   const total = Object.values(b).reduce((a, x) => a + x, 0)
   return { score: Math.round(clamp(total, 0, 100)), breakdown: b }

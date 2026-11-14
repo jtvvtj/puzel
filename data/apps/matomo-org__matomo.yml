@@ -18,6 +18,7 @@ stack:
 license: GPL-3.0
 sources:
   - awesome-selfhosted
+  - awesome-flutter
 metrics:
   stars: 22027
   forks: 2933
@@ -60,10 +61,17 @@ security:
   scorecard: 8
   scorecardDate: 2026-11-09
   scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 9
+    total: 34
+    deps: 1097
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 92
+score: 82
 scoreBreakdown:
   stars: 22
   recency: 20
@@ -74,7 +82,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 5
-  vulns: 0
+  vulns: -10
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:27:41.848Z

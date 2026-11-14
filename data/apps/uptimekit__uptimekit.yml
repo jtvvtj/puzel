@@ -1,0 +1,88 @@
+id: uptimekit__uptimekit
+name: uptimekit
+owner: uptimekit
+repo: uptimekit/uptimekit
+url: https://github.com/uptimekit/uptimekit
+homepage: https://demo.uptimekit.dev/
+description: Uptimekit is the only FOSS distributed uptime monitor
+kind: app
+platforms:
+  - web
+categories:
+  - analytics
+stack:
+  - drizzle
+  - postgres
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 129
+  forks: 22
+  openIssues: 0
+  pushedAt: 2026-11-11T12:56:09Z
+  createdAt: 2025-12-02T11:59:43Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - MDX
+    - CSS
+    - PLpgSQL
+    - JavaScript
+  latestRelease:
+    tag: v5.2.2
+    publishedAt: 2026-11-04T03:29:42Z
+  defaultBranch: main
+  headSha: 57fa6c7ab89192ff8b75a05a23c3f583a2a84b33
+  isTemplate: false
+  topics:
+    - clickhouse
+    - distributed
+    - docker
+    - monitor
+    - monitoring
+    - postgres
+    - typescript
+    - uptime
+    - status
+    - status-page
+    - timescale
+    - fault-tolerant
+    - high-availability
+    - homelab
+    - homelab-enterprise
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 21
+    deps: 656
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:34.636Z

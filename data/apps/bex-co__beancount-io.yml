@@ -1,0 +1,87 @@
+id: bex-co__beancount-io
+name: beancount-io
+owner: bex-co
+repo: bex-co/beancount-io
+url: https://github.com/bex-co/beancount-io
+homepage: https://beancount.io/
+description: 💰 Double-entry bookkeeping made easy — plain-text accounting for humans and AI agents. Polished iOS & Android app built with React Native + Expo.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - ai
+  - finance
+stack:
+  - react-native
+  - expo
+  - kotlin-android
+  - graphql
+  - typescript
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 338
+  forks: 38
+  openIssues: 1
+  pushedAt: 2026-11-14T08:13:49Z
+  createdAt: 2020-10-02T07:00:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - HTML
+    - JavaScript
+    - Shell
+    - CSS
+  latestRelease:
+    tag: mobile-v1.20261002.50
+    publishedAt: 2026-10-02T08:25:19Z
+  defaultBranch: main
+  headSha: 72084dfe84c171f25baeaeaacd6de788615b6ea0
+  isTemplate: false
+  topics:
+    - beancount
+    - plaintext-accounting
+    - ledger
+    - accounting
+    - android
+    - bookkeeping
+    - double-entry
+    - expo
+    - finance
+    - fintech
+    - graphql
+    - ios
+    - mobile-app
+    - money-manager
+    - personal-finance
+    - react-native
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:35.643Z

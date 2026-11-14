@@ -1,0 +1,4620 @@
+{
+  "v": 1,
+  "generatedAt": "2026-11-14T08:40:21.557Z",
+  "perRepo": {
+    "vercel/next.js": 232,
+    "expo/examples": 72,
+    "supabase/supabase": 63
+  },
+  "rows": [
+    {
+      "id": "vercel__next.js--examples-active-class-name",
+      "r": "vercel/next.js",
+      "path": "examples/active-class-name",
+      "n": "active-class-name",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/active-class-name",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-api-routes-apollo-server",
+      "r": "vercel/next.js",
+      "path": "examples/api-routes-apollo-server",
+      "n": "api-routes-apollo-server",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/api-routes-apollo-server",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "graphql"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-api-routes-apollo-server-and-client",
+      "r": "vercel/next.js",
+      "path": "examples/api-routes-apollo-server-and-client",
+      "n": "api-routes-apollo-server-and-client",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/api-routes-apollo-server-and-client",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "graphql"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-api-routes-apollo-server-and-client-auth",
+      "r": "vercel/next.js",
+      "path": "examples/api-routes-apollo-server-and-client-auth",
+      "n": "api-routes-apollo-server-and-client-auth",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/api-routes-apollo-server-and-client-auth",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "graphql",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-api-routes-cors",
+      "r": "vercel/next.js",
+      "path": "examples/api-routes-cors",
+      "n": "api-routes-cors",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/api-routes-cors",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-api-routes-graphql",
+      "r": "vercel/next.js",
+      "path": "examples/api-routes-graphql",
+      "n": "api-routes-graphql",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/api-routes-graphql",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "graphql"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-api-routes-middleware",
+      "r": "vercel/next.js",
+      "path": "examples/api-routes-middleware",
+      "n": "api-routes-middleware",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/api-routes-middleware",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-api-routes-rest",
+      "r": "vercel/next.js",
+      "path": "examples/api-routes-rest",
+      "n": "api-routes-rest",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/api-routes-rest",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-auth",
+      "r": "vercel/next.js",
+      "path": "examples/auth",
+      "n": "auth",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/auth",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-auth-with-stytch",
+      "r": "vercel/next.js",
+      "path": "examples/auth-with-stytch",
+      "n": "auth-with-stytch",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/auth-with-stytch",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-auth0",
+      "r": "vercel/next.js",
+      "path": "examples/auth0",
+      "n": "auth0",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/auth0",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-basic-css",
+      "r": "vercel/next.js",
+      "path": "examples/basic-css",
+      "n": "basic-css",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/basic-css",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-blog",
+      "r": "vercel/next.js",
+      "path": "examples/blog",
+      "n": "blog",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/blog",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-blog-starter",
+      "r": "vercel/next.js",
+      "path": "examples/blog-starter",
+      "n": "blog-starter",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/blog-starter",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-blog-with-comment",
+      "r": "vercel/next.js",
+      "path": "examples/blog-with-comment",
+      "n": "blog-with-comment",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/blog-with-comment",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cache-handler-redis",
+      "r": "vercel/next.js",
+      "path": "examples/cache-handler-redis",
+      "n": "cache-handler-redis",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cache-handler-redis",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cache-handler-redis-turbo",
+      "r": "vercel/next.js",
+      "path": "examples/cache-handler-redis-turbo",
+      "n": "cache-handler-redis-turbo",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cache-handler-redis-turbo",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cloudflare-turnstile",
+      "r": "vercel/next.js",
+      "path": "examples/cloudflare-turnstile",
+      "n": "cloudflare-turnstile",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cloudflare-turnstile",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-agilitycms",
+      "r": "vercel/next.js",
+      "path": "examples/cms-agilitycms",
+      "n": "cms-agilitycms",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-agilitycms",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-builder-io",
+      "r": "vercel/next.js",
+      "path": "examples/cms-builder-io",
+      "n": "cms-builder-io",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-builder-io",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-buttercms",
+      "r": "vercel/next.js",
+      "path": "examples/cms-buttercms",
+      "n": "cms-buttercms",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-buttercms",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-contentful",
+      "r": "vercel/next.js",
+      "path": "examples/cms-contentful",
+      "n": "cms-contentful",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-contentful",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-cosmic",
+      "r": "vercel/next.js",
+      "path": "examples/cms-cosmic",
+      "n": "cms-cosmic",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-cosmic",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-datocms",
+      "r": "vercel/next.js",
+      "path": "examples/cms-datocms",
+      "n": "cms-datocms",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-datocms",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-dotcms",
+      "r": "vercel/next.js",
+      "path": "examples/cms-dotcms",
+      "n": "cms-dotcms",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-dotcms",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-drupal",
+      "r": "vercel/next.js",
+      "path": "examples/cms-drupal",
+      "n": "cms-drupal",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-drupal",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-enterspeed",
+      "r": "vercel/next.js",
+      "path": "examples/cms-enterspeed",
+      "n": "cms-enterspeed",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-enterspeed",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-ghost",
+      "r": "vercel/next.js",
+      "path": "examples/cms-ghost",
+      "n": "cms-ghost",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-ghost",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-graphcms",
+      "r": "vercel/next.js",
+      "path": "examples/cms-graphcms",
+      "n": "cms-graphcms",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-graphcms",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-keystonejs-embedded",
+      "r": "vercel/next.js",
+      "path": "examples/cms-keystonejs-embedded",
+      "n": "cms-keystonejs-embedded",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-keystonejs-embedded",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-kontent-ai",
+      "r": "vercel/next.js",
+      "path": "examples/cms-kontent-ai",
+      "n": "cms-kontent-ai",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-kontent-ai",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-makeswift",
+      "r": "vercel/next.js",
+      "path": "examples/cms-makeswift",
+      "n": "cms-makeswift",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-makeswift",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-payload",
+      "r": "vercel/next.js",
+      "path": "examples/cms-payload",
+      "n": "cms-payload",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-payload",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-plasmic",
+      "r": "vercel/next.js",
+      "path": "examples/cms-plasmic",
+      "n": "cms-plasmic",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-plasmic",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-prepr",
+      "r": "vercel/next.js",
+      "path": "examples/cms-prepr",
+      "n": "cms-prepr",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-prepr",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-prismic",
+      "r": "vercel/next.js",
+      "path": "examples/cms-prismic",
+      "n": "cms-prismic",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-prismic",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-sanity",
+      "r": "vercel/next.js",
+      "path": "examples/cms-sanity",
+      "n": "cms-sanity",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-sanity",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-sitecore-xmcloud",
+      "r": "vercel/next.js",
+      "path": "examples/cms-sitecore-xmcloud",
+      "n": "cms-sitecore-xmcloud",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-sitecore-xmcloud",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-sitefinity",
+      "r": "vercel/next.js",
+      "path": "examples/cms-sitefinity",
+      "n": "cms-sitefinity",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-sitefinity",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-storyblok",
+      "r": "vercel/next.js",
+      "path": "examples/cms-storyblok",
+      "n": "cms-storyblok",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-storyblok",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-strapi",
+      "r": "vercel/next.js",
+      "path": "examples/cms-strapi",
+      "n": "cms-strapi",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-strapi",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-takeshape",
+      "r": "vercel/next.js",
+      "path": "examples/cms-takeshape",
+      "n": "cms-takeshape",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-takeshape",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-tina",
+      "r": "vercel/next.js",
+      "path": "examples/cms-tina",
+      "n": "cms-tina",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-tina",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-umbraco",
+      "r": "vercel/next.js",
+      "path": "examples/cms-umbraco",
+      "n": "cms-umbraco",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-umbraco",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-umbraco-heartcore",
+      "r": "vercel/next.js",
+      "path": "examples/cms-umbraco-heartcore",
+      "n": "cms-umbraco-heartcore",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-umbraco-heartcore",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-webiny",
+      "r": "vercel/next.js",
+      "path": "examples/cms-webiny",
+      "n": "cms-webiny",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-webiny",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-cms-wordpress",
+      "r": "vercel/next.js",
+      "path": "examples/cms-wordpress",
+      "n": "cms-wordpress",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/cms-wordpress",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-convex",
+      "r": "vercel/next.js",
+      "path": "examples/convex",
+      "n": "convex",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/convex",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-custom-server",
+      "r": "vercel/next.js",
+      "path": "examples/custom-server",
+      "n": "custom-server",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/custom-server",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-eve",
+      "r": "vercel/next.js",
+      "path": "examples/eve",
+      "n": "eve",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/eve",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-github-pages",
+      "r": "vercel/next.js",
+      "path": "examples/github-pages",
+      "n": "github-pages",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/github-pages",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-hello-world",
+      "r": "vercel/next.js",
+      "path": "examples/hello-world",
+      "n": "hello-world",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/hello-world",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-i18n-routing",
+      "r": "vercel/next.js",
+      "path": "examples/i18n-routing",
+      "n": "i18n-routing",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/i18n-routing",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-i18n-routing-pages",
+      "r": "vercel/next.js",
+      "path": "examples/i18n-routing-pages",
+      "n": "i18n-routing-pages",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/i18n-routing-pages",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-image-component",
+      "r": "vercel/next.js",
+      "path": "examples/image-component",
+      "n": "image-component",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/image-component",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-image-secure-compute",
+      "r": "vercel/next.js",
+      "path": "examples/image-secure-compute",
+      "n": "image-secure-compute",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/image-secure-compute",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-inngest",
+      "r": "vercel/next.js",
+      "path": "examples/inngest",
+      "n": "inngest",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/inngest",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-markdoc",
+      "r": "vercel/next.js",
+      "path": "examples/markdoc",
+      "n": "markdoc",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/markdoc",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-mdx",
+      "r": "vercel/next.js",
+      "path": "examples/mdx",
+      "n": "mdx",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/mdx",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-mdx-pages",
+      "r": "vercel/next.js",
+      "path": "examples/mdx-pages",
+      "n": "mdx-pages",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/mdx-pages",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-next-forms",
+      "r": "vercel/next.js",
+      "path": "examples/next-forms",
+      "n": "next-forms",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/next-forms",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-panda-css",
+      "r": "vercel/next.js",
+      "path": "examples/panda-css",
+      "n": "panda-css",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/panda-css",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-prisma-postgres",
+      "r": "vercel/next.js",
+      "path": "examples/prisma-postgres",
+      "n": "prisma-postgres",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/prisma-postgres",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "prisma",
+        "postgres"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-radix-ui",
+      "r": "vercel/next.js",
+      "path": "examples/radix-ui",
+      "n": "radix-ui",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/radix-ui",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-react-remove-properties",
+      "r": "vercel/next.js",
+      "path": "examples/react-remove-properties",
+      "n": "react-remove-properties",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/react-remove-properties",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-remove-console",
+      "r": "vercel/next.js",
+      "path": "examples/remove-console",
+      "n": "remove-console",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/remove-console",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-reproduction-template",
+      "r": "vercel/next.js",
+      "path": "examples/reproduction-template",
+      "n": "reproduction-template",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/reproduction-template",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-reproduction-template-pages",
+      "r": "vercel/next.js",
+      "path": "examples/reproduction-template-pages",
+      "n": "reproduction-template-pages",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/reproduction-template-pages",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-ably",
+      "r": "vercel/next.js",
+      "path": "examples/with-ably",
+      "n": "with-ably",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-ably",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-absolute-imports",
+      "r": "vercel/next.js",
+      "path": "examples/with-absolute-imports",
+      "n": "with-absolute-imports",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-absolute-imports",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-algolia-react-instantsearch",
+      "r": "vercel/next.js",
+      "path": "examples/with-algolia-react-instantsearch",
+      "n": "with-algolia-react-instantsearch",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-algolia-react-instantsearch",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-ant-design",
+      "r": "vercel/next.js",
+      "path": "examples/with-ant-design",
+      "n": "with-ant-design",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-ant-design",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-apivideo",
+      "r": "vercel/next.js",
+      "path": "examples/with-apivideo",
+      "n": "with-apivideo",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-apivideo",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-apollo",
+      "r": "vercel/next.js",
+      "path": "examples/with-apollo",
+      "n": "with-apollo",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-apollo",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "graphql"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-apollo-and-redux",
+      "r": "vercel/next.js",
+      "path": "examples/with-apollo-and-redux",
+      "n": "with-apollo-and-redux",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-apollo-and-redux",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "graphql",
+        "redux"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-axiom",
+      "r": "vercel/next.js",
+      "path": "examples/with-axiom",
+      "n": "with-axiom",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-axiom",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-azure-cosmos",
+      "r": "vercel/next.js",
+      "path": "examples/with-azure-cosmos",
+      "n": "with-azure-cosmos",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-azure-cosmos",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-babel-macros",
+      "r": "vercel/next.js",
+      "path": "examples/with-babel-macros",
+      "n": "with-babel-macros",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-babel-macros",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-biome",
+      "r": "vercel/next.js",
+      "path": "examples/with-biome",
+      "n": "with-biome",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-biome",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-chakra-ui",
+      "r": "vercel/next.js",
+      "path": "examples/with-chakra-ui",
+      "n": "with-chakra-ui",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-chakra-ui",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-clerk",
+      "r": "vercel/next.js",
+      "path": "examples/with-clerk",
+      "n": "with-clerk",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-clerk",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-compiled-css",
+      "r": "vercel/next.js",
+      "path": "examples/with-compiled-css",
+      "n": "with-compiled-css",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-compiled-css",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-context-api",
+      "r": "vercel/next.js",
+      "path": "examples/with-context-api",
+      "n": "with-context-api",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-context-api",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-cookies-next",
+      "r": "vercel/next.js",
+      "path": "examples/with-cookies-next",
+      "n": "with-cookies-next",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-cookies-next",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-couchbase",
+      "r": "vercel/next.js",
+      "path": "examples/with-couchbase",
+      "n": "with-couchbase",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-couchbase",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-custom-babel-config",
+      "r": "vercel/next.js",
+      "path": "examples/with-custom-babel-config",
+      "n": "with-custom-babel-config",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-custom-babel-config",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-cxs",
+      "r": "vercel/next.js",
+      "path": "examples/with-cxs",
+      "n": "with-cxs",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-cxs",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-cypress",
+      "r": "vercel/next.js",
+      "path": "examples/with-cypress",
+      "n": "with-cypress",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-cypress",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-docker",
+      "r": "vercel/next.js",
+      "path": "examples/with-docker",
+      "n": "with-docker",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-docker",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-docker-compose",
+      "r": "vercel/next.js",
+      "path": "examples/with-docker-compose",
+      "n": "with-docker-compose",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-docker-compose",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-docker-export-output",
+      "r": "vercel/next.js",
+      "path": "examples/with-docker-export-output",
+      "n": "with-docker-export-output",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-docker-export-output",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-docker-multi-env",
+      "r": "vercel/next.js",
+      "path": "examples/with-docker-multi-env",
+      "n": "with-docker-multi-env",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-docker-multi-env",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-dynamic-import",
+      "r": "vercel/next.js",
+      "path": "examples/with-dynamic-import",
+      "n": "with-dynamic-import",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-dynamic-import",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-edgedb",
+      "r": "vercel/next.js",
+      "path": "examples/with-edgedb",
+      "n": "with-edgedb",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-edgedb",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-elasticsearch",
+      "r": "vercel/next.js",
+      "path": "examples/with-elasticsearch",
+      "n": "with-elasticsearch",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-elasticsearch",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-electron",
+      "r": "vercel/next.js",
+      "path": "examples/with-electron",
+      "n": "with-electron",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-electron",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-electron-typescript",
+      "r": "vercel/next.js",
+      "path": "examples/with-electron-typescript",
+      "n": "with-electron-typescript",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-electron-typescript",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "typescript"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-emotion",
+      "r": "vercel/next.js",
+      "path": "examples/with-emotion",
+      "n": "with-emotion",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-emotion",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-eslint",
+      "r": "vercel/next.js",
+      "path": "examples/with-eslint",
+      "n": "with-eslint",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-eslint",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-expo-typescript",
+      "r": "vercel/next.js",
+      "path": "examples/with-expo-typescript",
+      "n": "with-expo-typescript",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-expo-typescript",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "expo",
+        "react-native",
+        "typescript"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-facebook-pixel",
+      "r": "vercel/next.js",
+      "path": "examples/with-facebook-pixel",
+      "n": "with-facebook-pixel",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-facebook-pixel",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-fela",
+      "r": "vercel/next.js",
+      "path": "examples/with-fela",
+      "n": "with-fela",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-fela",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-filbert",
+      "r": "vercel/next.js",
+      "path": "examples/with-filbert",
+      "n": "with-filbert",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-filbert",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-fingerprintjs-pro",
+      "r": "vercel/next.js",
+      "path": "examples/with-fingerprintjs-pro",
+      "n": "with-fingerprintjs-pro",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-fingerprintjs-pro",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-firebase",
+      "r": "vercel/next.js",
+      "path": "examples/with-firebase",
+      "n": "with-firebase",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-firebase",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "firebase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-firebase-cloud-messaging",
+      "r": "vercel/next.js",
+      "path": "examples/with-firebase-cloud-messaging",
+      "n": "with-firebase-cloud-messaging",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-firebase-cloud-messaging",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "firebase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-firebase-hosting",
+      "r": "vercel/next.js",
+      "path": "examples/with-firebase-hosting",
+      "n": "with-firebase-hosting",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-firebase-hosting",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "firebase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-flow",
+      "r": "vercel/next.js",
+      "path": "examples/with-flow",
+      "n": "with-flow",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-flow",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-formspree",
+      "r": "vercel/next.js",
+      "path": "examples/with-formspree",
+      "n": "with-formspree",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-formspree",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-framer-motion",
+      "r": "vercel/next.js",
+      "path": "examples/with-framer-motion",
+      "n": "with-framer-motion",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-framer-motion",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-goober",
+      "r": "vercel/next.js",
+      "path": "examples/with-goober",
+      "n": "with-goober",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-goober",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-google-analytics",
+      "r": "vercel/next.js",
+      "path": "examples/with-google-analytics",
+      "n": "with-google-analytics",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-google-analytics",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-google-maps-embed",
+      "r": "vercel/next.js",
+      "path": "examples/with-google-maps-embed",
+      "n": "with-google-maps-embed",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-google-maps-embed",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-google-tag-manager",
+      "r": "vercel/next.js",
+      "path": "examples/with-google-tag-manager",
+      "n": "with-google-tag-manager",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-google-tag-manager",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-grafbase",
+      "r": "vercel/next.js",
+      "path": "examples/with-grafbase",
+      "n": "with-grafbase",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-grafbase",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-graphql-gateway",
+      "r": "vercel/next.js",
+      "path": "examples/with-graphql-gateway",
+      "n": "with-graphql-gateway",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-graphql-gateway",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "graphql"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-graphql-hooks",
+      "r": "vercel/next.js",
+      "path": "examples/with-graphql-hooks",
+      "n": "with-graphql-hooks",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-graphql-hooks",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "graphql"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-graphql-react",
+      "r": "vercel/next.js",
+      "path": "examples/with-graphql-react",
+      "n": "with-graphql-react",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-graphql-react",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "graphql",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-gsap",
+      "r": "vercel/next.js",
+      "path": "examples/with-gsap",
+      "n": "with-gsap",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-gsap",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-hls-js",
+      "r": "vercel/next.js",
+      "path": "examples/with-hls-js",
+      "n": "with-hls-js",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-hls-js",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-http2",
+      "r": "vercel/next.js",
+      "path": "examples/with-http2",
+      "n": "with-http2",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-http2",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-i18n-next-intl",
+      "r": "vercel/next.js",
+      "path": "examples/with-i18n-next-intl",
+      "n": "with-i18n-next-intl",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-i18n-next-intl",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-i18n-rosetta",
+      "r": "vercel/next.js",
+      "path": "examples/with-i18n-rosetta",
+      "n": "with-i18n-rosetta",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-i18n-rosetta",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-ionic",
+      "r": "vercel/next.js",
+      "path": "examples/with-ionic",
+      "n": "with-ionic",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-ionic",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-iron-session",
+      "r": "vercel/next.js",
+      "path": "examples/with-iron-session",
+      "n": "with-iron-session",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-iron-session",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-iron-session-cache-components",
+      "r": "vercel/next.js",
+      "path": "examples/with-iron-session-cache-components",
+      "n": "with-iron-session-cache-components",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-iron-session-cache-components",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-jest",
+      "r": "vercel/next.js",
+      "path": "examples/with-jest",
+      "n": "with-jest",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-jest",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-jest-babel",
+      "r": "vercel/next.js",
+      "path": "examples/with-jest-babel",
+      "n": "with-jest-babel",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-jest-babel",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-joi",
+      "r": "vercel/next.js",
+      "path": "examples/with-joi",
+      "n": "with-joi",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-joi",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-jotai",
+      "r": "vercel/next.js",
+      "path": "examples/with-jotai",
+      "n": "with-jotai",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-jotai",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-kea",
+      "r": "vercel/next.js",
+      "path": "examples/with-kea",
+      "n": "with-kea",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-kea",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-knex",
+      "r": "vercel/next.js",
+      "path": "examples/with-knex",
+      "n": "with-knex",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-knex",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-linaria",
+      "r": "vercel/next.js",
+      "path": "examples/with-linaria",
+      "n": "with-linaria",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-linaria",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-lingui",
+      "r": "vercel/next.js",
+      "path": "examples/with-lingui",
+      "n": "with-lingui",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-lingui",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-magic",
+      "r": "vercel/next.js",
+      "path": "examples/with-magic",
+      "n": "with-magic",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-magic",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-mantine",
+      "r": "vercel/next.js",
+      "path": "examples/with-mantine",
+      "n": "with-mantine",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-mantine",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-mdbreact",
+      "r": "vercel/next.js",
+      "path": "examples/with-mdbreact",
+      "n": "with-mdbreact",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-mdbreact",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-meilisearch",
+      "r": "vercel/next.js",
+      "path": "examples/with-meilisearch",
+      "n": "with-meilisearch",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-meilisearch",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-mobx",
+      "r": "vercel/next.js",
+      "path": "examples/with-mobx",
+      "n": "with-mobx",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-mobx",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-mobx-state-tree",
+      "r": "vercel/next.js",
+      "path": "examples/with-mobx-state-tree",
+      "n": "with-mobx-state-tree",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-mobx-state-tree",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-mocha",
+      "r": "vercel/next.js",
+      "path": "examples/with-mocha",
+      "n": "with-mocha",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-mocha",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-mongodb",
+      "r": "vercel/next.js",
+      "path": "examples/with-mongodb",
+      "n": "with-mongodb",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-mongodb",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "mongodb"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-mongodb-mongoose",
+      "r": "vercel/next.js",
+      "path": "examples/with-mongodb-mongoose",
+      "n": "with-mongodb-mongoose",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-mongodb-mongoose",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "mongodb"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-mqtt-js",
+      "r": "vercel/next.js",
+      "path": "examples/with-mqtt-js",
+      "n": "with-mqtt-js",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-mqtt-js",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-msw",
+      "r": "vercel/next.js",
+      "path": "examples/with-msw",
+      "n": "with-msw",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-msw",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-mux-video",
+      "r": "vercel/next.js",
+      "path": "examples/with-mux-video",
+      "n": "with-mux-video",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-mux-video",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-mysql",
+      "r": "vercel/next.js",
+      "path": "examples/with-mysql",
+      "n": "with-mysql",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-mysql",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "mysql"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-neo4j",
+      "r": "vercel/next.js",
+      "path": "examples/with-neo4j",
+      "n": "with-neo4j",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-neo4j",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-next-page-transitions",
+      "r": "vercel/next.js",
+      "path": "examples/with-next-page-transitions",
+      "n": "with-next-page-transitions",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-next-page-transitions",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-next-seo",
+      "r": "vercel/next.js",
+      "path": "examples/with-next-seo",
+      "n": "with-next-seo",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-next-seo",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-next-sitemap",
+      "r": "vercel/next.js",
+      "path": "examples/with-next-sitemap",
+      "n": "with-next-sitemap",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-next-sitemap",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-next-translate",
+      "r": "vercel/next.js",
+      "path": "examples/with-next-translate",
+      "n": "with-next-translate",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-next-translate",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-next-ui",
+      "r": "vercel/next.js",
+      "path": "examples/with-next-ui",
+      "n": "with-next-ui",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-next-ui",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-nhost-auth-realtime-graphql",
+      "r": "vercel/next.js",
+      "path": "examples/with-nhost-auth-realtime-graphql",
+      "n": "with-nhost-auth-realtime-graphql",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-nhost-auth-realtime-graphql",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "graphql",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-opentelemetry",
+      "r": "vercel/next.js",
+      "path": "examples/with-opentelemetry",
+      "n": "with-opentelemetry",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-opentelemetry",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-orbit-components",
+      "r": "vercel/next.js",
+      "path": "examples/with-orbit-components",
+      "n": "with-orbit-components",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-orbit-components",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-overmind",
+      "r": "vercel/next.js",
+      "path": "examples/with-overmind",
+      "n": "with-overmind",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-overmind",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-oxlint",
+      "r": "vercel/next.js",
+      "path": "examples/with-oxlint",
+      "n": "with-oxlint",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-oxlint",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-particles",
+      "r": "vercel/next.js",
+      "path": "examples/with-particles",
+      "n": "with-particles",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-particles",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-passport",
+      "r": "vercel/next.js",
+      "path": "examples/with-passport",
+      "n": "with-passport",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-passport",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-passport-and-next-connect",
+      "r": "vercel/next.js",
+      "path": "examples/with-passport-and-next-connect",
+      "n": "with-passport-and-next-connect",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-passport-and-next-connect",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-paste-typescript",
+      "r": "vercel/next.js",
+      "path": "examples/with-paste-typescript",
+      "n": "with-paste-typescript",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-paste-typescript",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "typescript"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-plausible",
+      "r": "vercel/next.js",
+      "path": "examples/with-plausible",
+      "n": "with-plausible",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-plausible",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-playwright",
+      "r": "vercel/next.js",
+      "path": "examples/with-playwright",
+      "n": "with-playwright",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-playwright",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-polyfills",
+      "r": "vercel/next.js",
+      "path": "examples/with-polyfills",
+      "n": "with-polyfills",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-polyfills",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-portals",
+      "r": "vercel/next.js",
+      "path": "examples/with-portals",
+      "n": "with-portals",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-portals",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-portals-ssr",
+      "r": "vercel/next.js",
+      "path": "examples/with-portals-ssr",
+      "n": "with-portals-ssr",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-portals-ssr",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-postgres",
+      "r": "vercel/next.js",
+      "path": "examples/with-postgres",
+      "n": "with-postgres",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-postgres",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "postgres"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-prefetching",
+      "r": "vercel/next.js",
+      "path": "examples/with-prefetching",
+      "n": "with-prefetching",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-prefetching",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-quill-js",
+      "r": "vercel/next.js",
+      "path": "examples/with-quill-js",
+      "n": "with-quill-js",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-quill-js",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-rbx-bulma-pro",
+      "r": "vercel/next.js",
+      "path": "examples/with-rbx-bulma-pro",
+      "n": "with-rbx-bulma-pro",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-rbx-bulma-pro",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-react-bootstrap",
+      "r": "vercel/next.js",
+      "path": "examples/with-react-bootstrap",
+      "n": "with-react-bootstrap",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-react-bootstrap",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-react-ga4",
+      "r": "vercel/next.js",
+      "path": "examples/with-react-ga4",
+      "n": "with-react-ga4",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-react-ga4",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-react-hook-form",
+      "r": "vercel/next.js",
+      "path": "examples/with-react-hook-form",
+      "n": "with-react-hook-form",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-react-hook-form",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-react-intl",
+      "r": "vercel/next.js",
+      "path": "examples/with-react-intl",
+      "n": "with-react-intl",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-react-intl",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-react-md-typescript",
+      "r": "vercel/next.js",
+      "path": "examples/with-react-md-typescript",
+      "n": "with-react-md-typescript",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-react-md-typescript",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "typescript",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-react-multi-carousel",
+      "r": "vercel/next.js",
+      "path": "examples/with-react-multi-carousel",
+      "n": "with-react-multi-carousel",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-react-multi-carousel",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-react-native-web",
+      "r": "vercel/next.js",
+      "path": "examples/with-react-native-web",
+      "n": "with-react-native-web",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-react-native-web",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-react-toolbox",
+      "r": "vercel/next.js",
+      "path": "examples/with-react-toolbox",
+      "n": "with-react-toolbox",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-react-toolbox",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-reactstrap",
+      "r": "vercel/next.js",
+      "path": "examples/with-reactstrap",
+      "n": "with-reactstrap",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-reactstrap",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-realm-web",
+      "r": "vercel/next.js",
+      "path": "examples/with-realm-web",
+      "n": "with-realm-web",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-realm-web",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-rebass",
+      "r": "vercel/next.js",
+      "path": "examples/with-rebass",
+      "n": "with-rebass",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-rebass",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-redis",
+      "r": "vercel/next.js",
+      "path": "examples/with-redis",
+      "n": "with-redis",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-redis",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-redux",
+      "r": "vercel/next.js",
+      "path": "examples/with-redux",
+      "n": "with-redux",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-redux",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "redux"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-reflexjs",
+      "r": "vercel/next.js",
+      "path": "examples/with-reflexjs",
+      "n": "with-reflexjs",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-reflexjs",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-reflux",
+      "r": "vercel/next.js",
+      "path": "examples/with-reflux",
+      "n": "with-reflux",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-reflux",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-relay-modern",
+      "r": "vercel/next.js",
+      "path": "examples/with-relay-modern",
+      "n": "with-relay-modern",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-relay-modern",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-rematch",
+      "r": "vercel/next.js",
+      "path": "examples/with-rematch",
+      "n": "with-rematch",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-rematch",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-route-as-modal",
+      "r": "vercel/next.js",
+      "path": "examples/with-route-as-modal",
+      "n": "with-route-as-modal",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-route-as-modal",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-rspack",
+      "r": "vercel/next.js",
+      "path": "examples/with-rspack",
+      "n": "with-rspack",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-rspack",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-sass",
+      "r": "vercel/next.js",
+      "path": "examples/with-sass",
+      "n": "with-sass",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-sass",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-segment-analytics",
+      "r": "vercel/next.js",
+      "path": "examples/with-segment-analytics",
+      "n": "with-segment-analytics",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-segment-analytics",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-segment-analytics-pages-router",
+      "r": "vercel/next.js",
+      "path": "examples/with-segment-analytics-pages-router",
+      "n": "with-segment-analytics-pages-router",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-segment-analytics-pages-router",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-sentry",
+      "r": "vercel/next.js",
+      "path": "examples/with-sentry",
+      "n": "with-sentry",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-sentry",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-service-worker",
+      "r": "vercel/next.js",
+      "path": "examples/with-service-worker",
+      "n": "with-service-worker",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-service-worker",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-sfcc",
+      "r": "vercel/next.js",
+      "path": "examples/with-sfcc",
+      "n": "with-sfcc",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-sfcc",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-shallow-routing",
+      "r": "vercel/next.js",
+      "path": "examples/with-shallow-routing",
+      "n": "with-shallow-routing",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-shallow-routing",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-sitemap",
+      "r": "vercel/next.js",
+      "path": "examples/with-sitemap",
+      "n": "with-sitemap",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-sitemap",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-slate",
+      "r": "vercel/next.js",
+      "path": "examples/with-slate",
+      "n": "with-slate",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-slate",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-static-export",
+      "r": "vercel/next.js",
+      "path": "examples/with-static-export",
+      "n": "with-static-export",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-static-export",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-stencil",
+      "r": "vercel/next.js",
+      "path": "examples/with-stencil",
+      "n": "with-stencil",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-stencil",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-stitches",
+      "r": "vercel/next.js",
+      "path": "examples/with-stitches",
+      "n": "with-stitches",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-stitches",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-storybook",
+      "r": "vercel/next.js",
+      "path": "examples/with-storybook",
+      "n": "with-storybook",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-storybook",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-strict-csp",
+      "r": "vercel/next.js",
+      "path": "examples/with-strict-csp",
+      "n": "with-strict-csp",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-strict-csp",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-stripe-typescript",
+      "r": "vercel/next.js",
+      "path": "examples/with-stripe-typescript",
+      "n": "with-stripe-typescript",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-stripe-typescript",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "stripe",
+        "typescript"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-styled-components",
+      "r": "vercel/next.js",
+      "path": "examples/with-styled-components",
+      "n": "with-styled-components",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-styled-components",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-styled-jsx",
+      "r": "vercel/next.js",
+      "path": "examples/with-styled-jsx",
+      "n": "with-styled-jsx",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-styled-jsx",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-supabase",
+      "r": "vercel/next.js",
+      "path": "examples/with-supabase",
+      "n": "with-supabase",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-supabase",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-temporal",
+      "r": "vercel/next.js",
+      "path": "examples/with-temporal",
+      "n": "with-temporal",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-temporal",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-three-js",
+      "r": "vercel/next.js",
+      "path": "examples/with-three-js",
+      "n": "with-three-js",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-three-js",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-turbopack",
+      "r": "vercel/next.js",
+      "path": "examples/with-turbopack",
+      "n": "with-turbopack",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-turbopack",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-turbopack-loaders",
+      "r": "vercel/next.js",
+      "path": "examples/with-turbopack-loaders",
+      "n": "with-turbopack-loaders",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-turbopack-loaders",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-turso",
+      "r": "vercel/next.js",
+      "path": "examples/with-turso",
+      "n": "with-turso",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-turso",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-typescript",
+      "r": "vercel/next.js",
+      "path": "examples/with-typescript",
+      "n": "with-typescript",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-typescript",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "typescript"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-typescript-graphql",
+      "r": "vercel/next.js",
+      "path": "examples/with-typescript-graphql",
+      "n": "with-typescript-graphql",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-typescript-graphql",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "graphql",
+        "typescript"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-typescript-types",
+      "r": "vercel/next.js",
+      "path": "examples/with-typescript-types",
+      "n": "with-typescript-types",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-typescript-types",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "typescript"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-unsplash",
+      "r": "vercel/next.js",
+      "path": "examples/with-unsplash",
+      "n": "with-unsplash",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-unsplash",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-urql",
+      "r": "vercel/next.js",
+      "path": "examples/with-urql",
+      "n": "with-urql",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-urql",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-userbase",
+      "r": "vercel/next.js",
+      "path": "examples/with-userbase",
+      "n": "with-userbase",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-userbase",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-vanilla-extract",
+      "r": "vercel/next.js",
+      "path": "examples/with-vanilla-extract",
+      "n": "with-vanilla-extract",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-vanilla-extract",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-vercel-blob",
+      "r": "vercel/next.js",
+      "path": "examples/with-vercel-blob",
+      "n": "with-vercel-blob",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-vercel-blob",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-videojs",
+      "r": "vercel/next.js",
+      "path": "examples/with-videojs",
+      "n": "with-videojs",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-videojs",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-vitest",
+      "r": "vercel/next.js",
+      "path": "examples/with-vitest",
+      "n": "with-vitest",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-vitest",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-web-worker",
+      "r": "vercel/next.js",
+      "path": "examples/with-web-worker",
+      "n": "with-web-worker",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-web-worker",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-webassembly",
+      "r": "vercel/next.js",
+      "path": "examples/with-webassembly",
+      "n": "with-webassembly",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-webassembly",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-xata",
+      "r": "vercel/next.js",
+      "path": "examples/with-xata",
+      "n": "with-xata",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-xata",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-xstate",
+      "r": "vercel/next.js",
+      "path": "examples/with-xstate",
+      "n": "with-xstate",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-xstate",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-yarn-workspaces",
+      "r": "vercel/next.js",
+      "path": "examples/with-yarn-workspaces",
+      "n": "with-yarn-workspaces",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-yarn-workspaces",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-yoga",
+      "r": "vercel/next.js",
+      "path": "examples/with-yoga",
+      "n": "with-yoga",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-yoga",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-youtube-embed",
+      "r": "vercel/next.js",
+      "path": "examples/with-youtube-embed",
+      "n": "with-youtube-embed",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-youtube-embed",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-zones",
+      "r": "vercel/next.js",
+      "path": "examples/with-zones",
+      "n": "with-zones",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-zones",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "vercel__next.js--examples-with-zustand",
+      "r": "vercel/next.js",
+      "path": "examples/with-zustand",
+      "n": "with-zustand",
+      "u": "https://github.com/vercel/next.js/tree/canary/examples/with-zustand",
+      "l": "MIT",
+      "s": [
+        "nextjs"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--blank",
+      "r": "expo/examples",
+      "path": "blank",
+      "n": "blank",
+      "u": "https://github.com/expo/examples/tree/master/blank",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--stickersmash",
+      "r": "expo/examples",
+      "path": "stickersmash",
+      "n": "stickersmash",
+      "u": "https://github.com/expo/examples/tree/master/stickersmash",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-apollo",
+      "r": "expo/examples",
+      "path": "with-apollo",
+      "n": "with-apollo",
+      "u": "https://github.com/expo/examples/tree/master/with-apollo",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "graphql"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-app-integrity",
+      "r": "expo/examples",
+      "path": "with-app-integrity",
+      "n": "with-app-integrity",
+      "u": "https://github.com/expo/examples/tree/master/with-app-integrity",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-auth0",
+      "r": "expo/examples",
+      "path": "with-auth0",
+      "n": "with-auth0",
+      "u": "https://github.com/expo/examples/tree/master/with-auth0",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-aws-storage-upload",
+      "r": "expo/examples",
+      "path": "with-aws-storage-upload",
+      "n": "with-aws-storage-upload",
+      "u": "https://github.com/expo/examples/tree/master/with-aws-storage-upload",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-better-auth",
+      "r": "expo/examples",
+      "path": "with-better-auth",
+      "n": "with-better-auth",
+      "u": "https://github.com/expo/examples/tree/master/with-better-auth",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-camera",
+      "r": "expo/examples",
+      "path": "with-camera",
+      "n": "with-camera",
+      "u": "https://github.com/expo/examples/tree/master/with-camera",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-clerk",
+      "r": "expo/examples",
+      "path": "with-clerk",
+      "n": "with-clerk",
+      "u": "https://github.com/expo/examples/tree/master/with-clerk",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-convex",
+      "r": "expo/examples",
+      "path": "with-convex",
+      "n": "with-convex",
+      "u": "https://github.com/expo/examples/tree/master/with-convex",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-custom-font",
+      "r": "expo/examples",
+      "path": "with-custom-font",
+      "n": "with-custom-font",
+      "u": "https://github.com/expo/examples/tree/master/with-custom-font",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-drawer-navigation",
+      "r": "expo/examples",
+      "path": "with-drawer-navigation",
+      "n": "with-drawer-navigation",
+      "u": "https://github.com/expo/examples/tree/master/with-drawer-navigation",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-e2e",
+      "r": "expo/examples",
+      "path": "with-e2e",
+      "n": "with-e2e",
+      "u": "https://github.com/expo/examples/tree/master/with-e2e",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-facebook-auth",
+      "r": "expo/examples",
+      "path": "with-facebook-auth",
+      "n": "with-facebook-auth",
+      "u": "https://github.com/expo/examples/tree/master/with-facebook-auth",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-firebase-saml-login",
+      "r": "expo/examples",
+      "path": "with-firebase-saml-login",
+      "n": "with-firebase-saml-login",
+      "u": "https://github.com/expo/examples/tree/master/with-firebase-saml-login",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "firebase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-firebase-storage-upload",
+      "r": "expo/examples",
+      "path": "with-firebase-storage-upload",
+      "n": "with-firebase-storage-upload",
+      "u": "https://github.com/expo/examples/tree/master/with-firebase-storage-upload",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "firebase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-formdata-image-upload",
+      "r": "expo/examples",
+      "path": "with-formdata-image-upload",
+      "n": "with-formdata-image-upload",
+      "u": "https://github.com/expo/examples/tree/master/with-formdata-image-upload",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-github-remote-build-cache-provider",
+      "r": "expo/examples",
+      "path": "with-github-remote-build-cache-provider",
+      "n": "with-github-remote-build-cache-provider",
+      "u": "https://github.com/expo/examples/tree/master/with-github-remote-build-cache-provider",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-google-vision",
+      "r": "expo/examples",
+      "path": "with-google-vision",
+      "n": "with-google-vision",
+      "u": "https://github.com/expo/examples/tree/master/with-google-vision",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-graphql",
+      "r": "expo/examples",
+      "path": "with-graphql",
+      "n": "with-graphql",
+      "u": "https://github.com/expo/examples/tree/master/with-graphql",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "graphql"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-html",
+      "r": "expo/examples",
+      "path": "with-html",
+      "n": "with-html",
+      "u": "https://github.com/expo/examples/tree/master/with-html",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-icons",
+      "r": "expo/examples",
+      "path": "with-icons",
+      "n": "with-icons",
+      "u": "https://github.com/expo/examples/tree/master/with-icons",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-legend-state-supabase",
+      "r": "expo/examples",
+      "path": "with-legend-state-supabase",
+      "n": "with-legend-state-supabase",
+      "u": "https://github.com/expo/examples/tree/master/with-legend-state-supabase",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-libsql",
+      "r": "expo/examples",
+      "path": "with-libsql",
+      "n": "with-libsql",
+      "u": "https://github.com/expo/examples/tree/master/with-libsql",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-maestro",
+      "r": "expo/examples",
+      "path": "with-maestro",
+      "n": "with-maestro",
+      "u": "https://github.com/expo/examples/tree/master/with-maestro",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-magic",
+      "r": "expo/examples",
+      "path": "with-magic",
+      "n": "with-magic",
+      "u": "https://github.com/expo/examples/tree/master/with-magic",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-maps",
+      "r": "expo/examples",
+      "path": "with-maps",
+      "n": "with-maps",
+      "u": "https://github.com/expo/examples/tree/master/with-maps",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-moti",
+      "r": "expo/examples",
+      "path": "with-moti",
+      "n": "with-moti",
+      "u": "https://github.com/expo/examples/tree/master/with-moti",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-nextjs",
+      "r": "expo/examples",
+      "path": "with-nextjs",
+      "n": "with-nextjs",
+      "u": "https://github.com/expo/examples/tree/master/with-nextjs",
+      "l": "MIT",
+      "s": [
+        "nextjs",
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-openai",
+      "r": "expo/examples",
+      "path": "with-openai",
+      "n": "with-openai",
+      "u": "https://github.com/expo/examples/tree/master/with-openai",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-pdf",
+      "r": "expo/examples",
+      "path": "with-pdf",
+      "n": "with-pdf",
+      "u": "https://github.com/expo/examples/tree/master/with-pdf",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-processing",
+      "r": "expo/examples",
+      "path": "with-processing",
+      "n": "with-processing",
+      "u": "https://github.com/expo/examples/tree/master/with-processing",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-react-compiler",
+      "r": "expo/examples",
+      "path": "with-react-compiler",
+      "n": "with-react-compiler",
+      "u": "https://github.com/expo/examples/tree/master/with-react-compiler",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-react-flow",
+      "r": "expo/examples",
+      "path": "with-react-flow",
+      "n": "with-react-flow",
+      "u": "https://github.com/expo/examples/tree/master/with-react-flow",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-react-navigation",
+      "r": "expo/examples",
+      "path": "with-react-navigation",
+      "n": "with-react-navigation",
+      "u": "https://github.com/expo/examples/tree/master/with-react-navigation",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-react-router",
+      "r": "expo/examples",
+      "path": "with-react-router",
+      "n": "with-react-router",
+      "u": "https://github.com/expo/examples/tree/master/with-react-router",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-react-strict-dom",
+      "r": "expo/examples",
+      "path": "with-react-strict-dom",
+      "n": "with-react-strict-dom",
+      "u": "https://github.com/expo/examples/tree/master/with-react-strict-dom",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-react-three-fiber",
+      "r": "expo/examples",
+      "path": "with-react-three-fiber",
+      "n": "with-react-three-fiber",
+      "u": "https://github.com/expo/examples/tree/master/with-react-three-fiber",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-reanimated",
+      "r": "expo/examples",
+      "path": "with-reanimated",
+      "n": "with-reanimated",
+      "u": "https://github.com/expo/examples/tree/master/with-reanimated",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-router",
+      "r": "expo/examples",
+      "path": "with-router",
+      "n": "with-router",
+      "u": "https://github.com/expo/examples/tree/master/with-router",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-router-ai",
+      "r": "expo/examples",
+      "path": "with-router-ai",
+      "n": "with-router-ai",
+      "u": "https://github.com/expo/examples/tree/master/with-router-ai",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-router-menus",
+      "r": "expo/examples",
+      "path": "with-router-menus",
+      "n": "with-router-menus",
+      "u": "https://github.com/expo/examples/tree/master/with-router-menus",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-router-tv",
+      "r": "expo/examples",
+      "path": "with-router-tv",
+      "n": "with-router-tv",
+      "u": "https://github.com/expo/examples/tree/master/with-router-tv",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-router-uniwind",
+      "r": "expo/examples",
+      "path": "with-router-uniwind",
+      "n": "with-router-uniwind",
+      "u": "https://github.com/expo/examples/tree/master/with-router-uniwind",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-rsc",
+      "r": "expo/examples",
+      "path": "with-rsc",
+      "n": "with-rsc",
+      "u": "https://github.com/expo/examples/tree/master/with-rsc",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-s3",
+      "r": "expo/examples",
+      "path": "with-s3",
+      "n": "with-s3",
+      "u": "https://github.com/expo/examples/tree/master/with-s3",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-satori",
+      "r": "expo/examples",
+      "path": "with-satori",
+      "n": "with-satori",
+      "u": "https://github.com/expo/examples/tree/master/with-satori",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-sentry",
+      "r": "expo/examples",
+      "path": "with-sentry",
+      "n": "with-sentry",
+      "u": "https://github.com/expo/examples/tree/master/with-sentry",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-shadcn",
+      "r": "expo/examples",
+      "path": "with-shadcn",
+      "n": "with-shadcn",
+      "u": "https://github.com/expo/examples/tree/master/with-shadcn",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-skia",
+      "r": "expo/examples",
+      "path": "with-skia",
+      "n": "with-skia",
+      "u": "https://github.com/expo/examples/tree/master/with-skia",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-socket-io",
+      "r": "expo/examples",
+      "path": "with-socket-io",
+      "n": "with-socket-io",
+      "u": "https://github.com/expo/examples/tree/master/with-socket-io",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-splash-screen",
+      "r": "expo/examples",
+      "path": "with-splash-screen",
+      "n": "with-splash-screen",
+      "u": "https://github.com/expo/examples/tree/master/with-splash-screen",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-sqlite",
+      "r": "expo/examples",
+      "path": "with-sqlite",
+      "n": "with-sqlite",
+      "u": "https://github.com/expo/examples/tree/master/with-sqlite",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "sqlite"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-storybook",
+      "r": "expo/examples",
+      "path": "with-storybook",
+      "n": "with-storybook",
+      "u": "https://github.com/expo/examples/tree/master/with-storybook",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-stripe",
+      "r": "expo/examples",
+      "path": "with-stripe",
+      "n": "with-stripe",
+      "u": "https://github.com/expo/examples/tree/master/with-stripe",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "stripe"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-styled-components",
+      "r": "expo/examples",
+      "path": "with-styled-components",
+      "n": "with-styled-components",
+      "u": "https://github.com/expo/examples/tree/master/with-styled-components",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-svg",
+      "r": "expo/examples",
+      "path": "with-svg",
+      "n": "with-svg",
+      "u": "https://github.com/expo/examples/tree/master/with-svg",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-tailwindcss",
+      "r": "expo/examples",
+      "path": "with-tailwindcss",
+      "n": "with-tailwindcss",
+      "u": "https://github.com/expo/examples/tree/master/with-tailwindcss",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "tailwind"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-tfjs-camera",
+      "r": "expo/examples",
+      "path": "with-tfjs-camera",
+      "n": "with-tfjs-camera",
+      "u": "https://github.com/expo/examples/tree/master/with-tfjs-camera",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-three",
+      "r": "expo/examples",
+      "path": "with-three",
+      "n": "with-three",
+      "u": "https://github.com/expo/examples/tree/master/with-three",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-tinybase",
+      "r": "expo/examples",
+      "path": "with-tinybase",
+      "n": "with-tinybase",
+      "u": "https://github.com/expo/examples/tree/master/with-tinybase",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-tv",
+      "r": "expo/examples",
+      "path": "with-tv",
+      "n": "with-tv",
+      "u": "https://github.com/expo/examples/tree/master/with-tv",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-typescript",
+      "r": "expo/examples",
+      "path": "with-typescript",
+      "n": "with-typescript",
+      "u": "https://github.com/expo/examples/tree/master/with-typescript",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native",
+        "typescript"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-victory-native",
+      "r": "expo/examples",
+      "path": "with-victory-native",
+      "n": "with-victory-native",
+      "u": "https://github.com/expo/examples/tree/master/with-victory-native",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-video-background",
+      "r": "expo/examples",
+      "path": "with-video-background",
+      "n": "with-video-background",
+      "u": "https://github.com/expo/examples/tree/master/with-video-background",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-webbrowser-redirect",
+      "r": "expo/examples",
+      "path": "with-webbrowser-redirect",
+      "n": "with-webbrowser-redirect",
+      "u": "https://github.com/expo/examples/tree/master/with-webbrowser-redirect",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-webgpu",
+      "r": "expo/examples",
+      "path": "with-webgpu",
+      "n": "with-webgpu",
+      "u": "https://github.com/expo/examples/tree/master/with-webgpu",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-webrtc",
+      "r": "expo/examples",
+      "path": "with-webrtc",
+      "n": "with-webrtc",
+      "u": "https://github.com/expo/examples/tree/master/with-webrtc",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-widgets",
+      "r": "expo/examples",
+      "path": "with-widgets",
+      "n": "with-widgets",
+      "u": "https://github.com/expo/examples/tree/master/with-widgets",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-workbox",
+      "r": "expo/examples",
+      "path": "with-workbox",
+      "n": "with-workbox",
+      "u": "https://github.com/expo/examples/tree/master/with-workbox",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-yarn-workspaces",
+      "r": "expo/examples",
+      "path": "with-yarn-workspaces",
+      "n": "with-yarn-workspaces",
+      "u": "https://github.com/expo/examples/tree/master/with-yarn-workspaces",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "expo__examples--with-zustand",
+      "r": "expo/examples",
+      "path": "with-zustand",
+      "n": "with-zustand",
+      "u": "https://github.com/expo/examples/tree/master/with-zustand",
+      "l": "MIT",
+      "s": [
+        "expo",
+        "react-native"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-ai-aws-bedrock-image-gen",
+      "r": "supabase/supabase",
+      "path": "examples/ai/aws_bedrock_image_gen",
+      "n": "aws_bedrock_image_gen",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/ai/aws_bedrock_image_gen",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-ai-aws-bedrock-image-search",
+      "r": "supabase/supabase",
+      "path": "examples/ai/aws_bedrock_image_search",
+      "n": "aws_bedrock_image_search",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/ai/aws_bedrock_image_search",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-ai-edge-functions",
+      "r": "supabase/supabase",
+      "path": "examples/ai/edge-functions",
+      "n": "edge-functions",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/ai/edge-functions",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-ai-image-search",
+      "r": "supabase/supabase",
+      "path": "examples/ai/image_search",
+      "n": "image_search",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/ai/image_search",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-ai-llamafile-edge",
+      "r": "supabase/supabase",
+      "path": "examples/ai/llamafile-edge",
+      "n": "llamafile-edge",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/ai/llamafile-edge",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-ai-llamaindex",
+      "r": "supabase/supabase",
+      "path": "examples/ai/llamaindex",
+      "n": "llamaindex",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/ai/llamaindex",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-auth-expo-social-auth",
+      "r": "supabase/supabase",
+      "path": "examples/auth/expo-social-auth",
+      "n": "expo-social-auth",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/auth/expo-social-auth",
+      "l": "Apache-2.0",
+      "s": [
+        "expo",
+        "react-native",
+        "supabase",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-auth-flutter-mfa",
+      "r": "supabase/supabase",
+      "path": "examples/auth/flutter-mfa",
+      "n": "flutter-mfa",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/auth/flutter-mfa",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "auth",
+        "flutter"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-auth-flutter-native-google-auth",
+      "r": "supabase/supabase",
+      "path": "examples/auth/flutter-native-google-auth",
+      "n": "flutter-native-google-auth",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/auth/flutter-native-google-auth",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "auth",
+        "flutter"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-auth-hono",
+      "r": "supabase/supabase",
+      "path": "examples/auth/hono",
+      "n": "hono",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/auth/hono",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-auth-hono-full",
+      "r": "supabase/supabase",
+      "path": "examples/auth/hono-full",
+      "n": "hono-full",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/auth/hono-full",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-auth-nextjs",
+      "r": "supabase/supabase",
+      "path": "examples/auth/nextjs",
+      "n": "nextjs",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/auth/nextjs",
+      "l": "Apache-2.0",
+      "s": [
+        "nextjs",
+        "supabase",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-auth-nextjs-full",
+      "r": "supabase/supabase",
+      "path": "examples/auth/nextjs-full",
+      "n": "nextjs-full",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/auth/nextjs-full",
+      "l": "Apache-2.0",
+      "s": [
+        "nextjs",
+        "supabase",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-auth-quickstarts",
+      "r": "supabase/supabase",
+      "path": "examples/auth/quickstarts",
+      "n": "quickstarts",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/auth/quickstarts",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-auth-sveltekit",
+      "r": "supabase/supabase",
+      "path": "examples/auth/sveltekit",
+      "n": "sveltekit",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/auth/sveltekit",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "auth",
+        "svelte"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-auth-sveltekit-full",
+      "r": "supabase/supabase",
+      "path": "examples/auth/sveltekit-full",
+      "n": "sveltekit-full",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/auth/sveltekit-full",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "auth",
+        "svelte"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-auth-tanstack",
+      "r": "supabase/supabase",
+      "path": "examples/auth/tanstack",
+      "n": "tanstack",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/auth/tanstack",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-caching-with-cloudflare-workers-kv",
+      "r": "supabase/supabase",
+      "path": "examples/caching/with-cloudflare-workers-kv",
+      "n": "with-cloudflare-workers-kv",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/caching/with-cloudflare-workers-kv",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-caching-with-nextjs-13",
+      "r": "supabase/supabase",
+      "path": "examples/caching/with-nextjs-13",
+      "n": "with-nextjs-13",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/caching/with-nextjs-13",
+      "l": "Apache-2.0",
+      "s": [
+        "nextjs",
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-caching-with-nextjs-13-server-components",
+      "r": "supabase/supabase",
+      "path": "examples/caching/with-nextjs-13-server-components",
+      "n": "with-nextjs-13-server-components",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/caching/with-nextjs-13-server-components",
+      "l": "Apache-2.0",
+      "s": [
+        "nextjs",
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-caching-with-react-query-nextjs-14",
+      "r": "supabase/supabase",
+      "path": "examples/caching/with-react-query-nextjs-14",
+      "n": "with-react-query-nextjs-14",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/caching/with-react-query-nextjs-14",
+      "l": "Apache-2.0",
+      "s": [
+        "nextjs",
+        "supabase",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-clerk-app",
+      "r": "supabase/supabase",
+      "path": "examples/clerk/app",
+      "n": "app",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/clerk/app",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-clerk-components",
+      "r": "supabase/supabase",
+      "path": "examples/clerk/components",
+      "n": "components",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/clerk/components",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-clerk-hooks",
+      "r": "supabase/supabase",
+      "path": "examples/clerk/hooks",
+      "n": "hooks",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/clerk/hooks",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-clerk-public",
+      "r": "supabase/supabase",
+      "path": "examples/clerk/public",
+      "n": "public",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/clerk/public",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-clerk-supabase",
+      "r": "supabase/supabase",
+      "path": "examples/clerk/supabase",
+      "n": "supabase",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/clerk/supabase",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-database-employees",
+      "r": "supabase/supabase",
+      "path": "examples/database/employees",
+      "n": "employees",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/database/employees",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-edge-functions-app",
+      "r": "supabase/supabase",
+      "path": "examples/edge-functions/app",
+      "n": "app",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/edge-functions/app",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-edge-functions-supabase",
+      "r": "supabase/supabase",
+      "path": "examples/edge-functions/supabase",
+      "n": "supabase",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/edge-functions/supabase",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-enterprise-patterns-partitions",
+      "r": "supabase/supabase",
+      "path": "examples/enterprise-patterns/partitions",
+      "n": "partitions",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/enterprise-patterns/partitions",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-enterprise-patterns-supachat",
+      "r": "supabase/supabase",
+      "path": "examples/enterprise-patterns/supachat",
+      "n": "supachat",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/enterprise-patterns/supachat",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-oauth-app-authorization-flow-src",
+      "r": "supabase/supabase",
+      "path": "examples/oauth-app-authorization-flow/src",
+      "n": "src",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/oauth-app-authorization-flow/src",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-product-sample-supabase-kt-app",
+      "r": "supabase/supabase",
+      "path": "examples/product-sample-supabase-kt/app",
+      "n": "app",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/product-sample-supabase-kt/app",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-product-sample-supabase-kt-gradle",
+      "r": "supabase/supabase",
+      "path": "examples/product-sample-supabase-kt/gradle",
+      "n": "gradle",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/product-sample-supabase-kt/gradle",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-realtime-flutter-figma-clone",
+      "r": "supabase/supabase",
+      "path": "examples/realtime/flutter-figma-clone",
+      "n": "flutter-figma-clone",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/realtime/flutter-figma-clone",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "flutter"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-realtime-flutter-multiplayer-shooting-game",
+      "r": "supabase/supabase",
+      "path": "examples/realtime/flutter-multiplayer-shooting-game",
+      "n": "flutter-multiplayer-shooting-game",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/realtime/flutter-multiplayer-shooting-game",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "flutter"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-realtime-nextjs-auth-presence",
+      "r": "supabase/supabase",
+      "path": "examples/realtime/nextjs-auth-presence",
+      "n": "nextjs-auth-presence",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/realtime/nextjs-auth-presence",
+      "l": "Apache-2.0",
+      "s": [
+        "nextjs",
+        "supabase",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-realtime-nextjs-authorization-demo",
+      "r": "supabase/supabase",
+      "path": "examples/realtime/nextjs-authorization-demo",
+      "n": "nextjs-authorization-demo",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/realtime/nextjs-authorization-demo",
+      "l": "Apache-2.0",
+      "s": [
+        "nextjs",
+        "supabase",
+        "auth"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-slack-clone-nextjs-slack-clone",
+      "r": "supabase/supabase",
+      "path": "examples/slack-clone/nextjs-slack-clone",
+      "n": "nextjs-slack-clone",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/slack-clone/nextjs-slack-clone",
+      "l": "Apache-2.0",
+      "s": [
+        "nextjs",
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-slack-clone-nextjs-slack-clone-dotenvx",
+      "r": "supabase/supabase",
+      "path": "examples/slack-clone/nextjs-slack-clone-dotenvx",
+      "n": "nextjs-slack-clone-dotenvx",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/slack-clone/nextjs-slack-clone-dotenvx",
+      "l": "Apache-2.0",
+      "s": [
+        "nextjs",
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-storage-protomaps",
+      "r": "supabase/supabase",
+      "path": "examples/storage/protomaps",
+      "n": "protomaps",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/storage/protomaps",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-storage-resumable-upload-signed-uppy",
+      "r": "supabase/supabase",
+      "path": "examples/storage/resumable-upload-signed-uppy",
+      "n": "resumable-upload-signed-uppy",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/storage/resumable-upload-signed-uppy",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-storage-resumable-upload-uppy",
+      "r": "supabase/supabase",
+      "path": "examples/storage/resumable-upload-uppy",
+      "n": "resumable-upload-uppy",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/storage/resumable-upload-uppy",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-todo-list-nextjs-todo-list",
+      "r": "supabase/supabase",
+      "path": "examples/todo-list/nextjs-todo-list",
+      "n": "nextjs-todo-list",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/todo-list/nextjs-todo-list",
+      "l": "Apache-2.0",
+      "s": [
+        "nextjs",
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-todo-list-nuxt3-todo-list",
+      "r": "supabase/supabase",
+      "path": "examples/todo-list/nuxt3-todo-list",
+      "n": "nuxt3-todo-list",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/todo-list/nuxt3-todo-list",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "vue"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-todo-list-sveltejs-todo-list",
+      "r": "supabase/supabase",
+      "path": "examples/todo-list/sveltejs-todo-list",
+      "n": "sveltejs-todo-list",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/todo-list/sveltejs-todo-list",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "svelte"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-user-management-angular-user-management",
+      "r": "supabase/supabase",
+      "path": "examples/user-management/angular-user-management",
+      "n": "angular-user-management",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/user-management/angular-user-management",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "angular"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-user-management-expo-push-notifications",
+      "r": "supabase/supabase",
+      "path": "examples/user-management/expo-push-notifications",
+      "n": "expo-push-notifications",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/user-management/expo-push-notifications",
+      "l": "Apache-2.0",
+      "s": [
+        "expo",
+        "react-native",
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-user-management-expo-user-management",
+      "r": "supabase/supabase",
+      "path": "examples/user-management/expo-user-management",
+      "n": "expo-user-management",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/user-management/expo-user-management",
+      "l": "Apache-2.0",
+      "s": [
+        "expo",
+        "react-native",
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-user-management-flutter-user-management",
+      "r": "supabase/supabase",
+      "path": "examples/user-management/flutter-user-management",
+      "n": "flutter-user-management",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/user-management/flutter-user-management",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "flutter"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-user-management-ionic-angular-user-management",
+      "r": "supabase/supabase",
+      "path": "examples/user-management/ionic-angular-user-management",
+      "n": "ionic-angular-user-management",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/user-management/ionic-angular-user-management",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "angular"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-user-management-ionic-react-user-management",
+      "r": "supabase/supabase",
+      "path": "examples/user-management/ionic-react-user-management",
+      "n": "ionic-react-user-management",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/user-management/ionic-react-user-management",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-user-management-ionic-vue-user-management",
+      "r": "supabase/supabase",
+      "path": "examples/user-management/ionic-vue-user-management",
+      "n": "ionic-vue-user-management",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/user-management/ionic-vue-user-management",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "vue"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-user-management-nextjs-user-management",
+      "r": "supabase/supabase",
+      "path": "examples/user-management/nextjs-user-management",
+      "n": "nextjs-user-management",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/user-management/nextjs-user-management",
+      "l": "Apache-2.0",
+      "s": [
+        "nextjs",
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-user-management-nuxt3-user-management",
+      "r": "supabase/supabase",
+      "path": "examples/user-management/nuxt3-user-management",
+      "n": "nuxt3-user-management",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/user-management/nuxt3-user-management",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "vue"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-user-management-react-user-management",
+      "r": "supabase/supabase",
+      "path": "examples/user-management/react-user-management",
+      "n": "react-user-management",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/user-management/react-user-management",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "react"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-user-management-refine-user-management",
+      "r": "supabase/supabase",
+      "path": "examples/user-management/refine-user-management",
+      "n": "refine-user-management",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/user-management/refine-user-management",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-user-management-solid-user-management",
+      "r": "supabase/supabase",
+      "path": "examples/user-management/solid-user-management",
+      "n": "solid-user-management",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/user-management/solid-user-management",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-user-management-svelte-user-management",
+      "r": "supabase/supabase",
+      "path": "examples/user-management/svelte-user-management",
+      "n": "svelte-user-management",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/user-management/svelte-user-management",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "svelte"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-user-management-sveltekit-user-management",
+      "r": "supabase/supabase",
+      "path": "examples/user-management/sveltekit-user-management",
+      "n": "sveltekit-user-management",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/user-management/sveltekit-user-management",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "svelte"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-user-management-swift-user-management",
+      "r": "supabase/supabase",
+      "path": "examples/user-management/swift-user-management",
+      "n": "swift-user-management",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/user-management/swift-user-management",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-user-management-vue3-user-management",
+      "r": "supabase/supabase",
+      "path": "examples/user-management/vue3-user-management",
+      "n": "vue3-user-management",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/user-management/vue3-user-management",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase",
+        "vue"
+      ],
+      "at": "2026-11-14"
+    },
+    {
+      "id": "supabase__supabase--examples-with-cloudflare-workers-src",
+      "r": "supabase/supabase",
+      "path": "examples/with-cloudflare-workers/src",
+      "n": "src",
+      "u": "https://github.com/supabase/supabase/tree/master/examples/with-cloudflare-workers/src",
+      "l": "Apache-2.0",
+      "s": [
+        "supabase"
+      ],
+      "at": "2026-11-14"
+    }
+  ]
+}

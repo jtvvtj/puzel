@@ -20,6 +20,7 @@ stack:
 license: BSD-3-Clause
 sources:
   - open-source-ios-apps
+  - awesome-flutter
 metrics:
   stars: 9271
   forks: 1289
@@ -55,10 +56,17 @@ security:
   scorecard: 5.1
   scorecardDate: 2026-11-09
   scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 3
+    total: 21
+    deps: 2117
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 76
+score: 68
 scoreBreakdown:
   stars: 18.9
   recency: 20
@@ -69,7 +77,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 0
   dependencyBot: 0
-  vulns: 0
+  vulns: -8
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:42:38.077Z

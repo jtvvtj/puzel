@@ -1,0 +1,73 @@
+id: zed-industries__zed
+name: zed
+owner: zed-industries
+repo: zed-industries/zed
+url: https://github.com/zed-industries/zed
+homepage: https://zed.dev
+description: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - rust
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-flutter
+metrics:
+  stars: 94990
+  forks: 11698
+  openIssues: 2289
+  pushedAt: 2026-11-14T03:00:00Z
+  createdAt: 2021-02-20T03:01:06Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Inno Setup
+    - Tree-sitter Query
+    - Shell
+    - WGSL
+  latestRelease:
+    tag: v1.28.1
+    publishedAt: 2026-11-11T19:08:27Z
+  defaultBranch: main
+  headSha: f0fa51bb510fc91f6da7ec55f3e0f317f1f975ec
+  isTemplate: false
+  topics:
+    - text-editor
+    - zed
+    - gpui
+    - rust-lang
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 49
+    deps: 1663
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:00.451Z

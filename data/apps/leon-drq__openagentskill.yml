@@ -1,0 +1,97 @@
+id: leon-drq__openagentskill
+name: openagentskill
+owner: Leon-Drq
+repo: Leon-Drq/openagentskill
+url: https://github.com/Leon-Drq/openagentskill
+homepage: https://www.openagentskill.com
+description: "The skill layer for AI agents: npm for AI Agent Skills."
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+  - devtools
+  - ai
+stack:
+  - nextjs
+  - react
+  - supabase
+  - tailwind
+  - shadcn
+  - stripe
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 371
+  forks: 31
+  openIssues: 10
+  pushedAt: 2026-11-14T07:51:41Z
+  createdAt: 2026-02-19T15:18:45Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - PLpgSQL
+    - CSS
+    - HTML
+    - Python
+  latestRelease:
+    tag: cli-v0.3.0
+    publishedAt: 2026-09-03T17:15:54Z
+  defaultBranch: main
+  headSha: aed8de354fb1fd4abfed0c00ef9acf3236b40aec
+  isTemplate: false
+  topics:
+    - agent
+    - nextjs
+    - open-source
+    - skills
+    - typescript
+    - agent-skills
+    - ai-agents
+    - ai-tools
+    - claude-code
+    - codex
+    - skill-marketplace
+    - supabase
+    - vercel
+    - agentic-workflows
+    - ai-agent-skills
+    - ai-registry
+    - cursor
+    - developer-tools
+    - skill-registry
+    - trust-score
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 4
+    total: 7
+    deps: 1029
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 7.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -4
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:41.477Z

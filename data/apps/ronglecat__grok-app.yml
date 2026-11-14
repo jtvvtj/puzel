@@ -1,0 +1,77 @@
+id: ronglecat__grok-app
+name: grok-app
+owner: RongleCat
+repo: RongleCat/grok-app
+url: https://github.com/RongleCat/grok-app
+homepage: https://grok-app.com
+description: "Open-source Grok App — desktop workbench (GUI) for the local Grok Build CLI: sessions, projects, media, automations. Tauri 2."
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1537
+  forks: 198
+  openIssues: 5
+  pushedAt: 2026-11-14T05:07:04Z
+  createdAt: 2026-07-23T16:43:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - Python
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.2.50
+    publishedAt: 2026-10-28T14:27:28Z
+  defaultBranch: main
+  headSha: 130a6353718067d8edadf894ad9fe94fd4000228
+  isTemplate: false
+  topics:
+    - ai
+    - desktop
+    - gui
+    - rust
+    - tauri
+    - tauri-v2
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 12.4
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:15.344Z

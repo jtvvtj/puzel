@@ -1,0 +1,84 @@
+id: frappe__builder
+name: builder
+owner: frappe
+repo: frappe/builder
+url: https://github.com/frappe/builder
+homepage: https://frappe.io/builder
+description: Craft beautiful websites effortlessly with an intuitive visual builder and publish them instantly
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - ai
+stack:
+  - vue
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2493
+  forks: 581
+  openIssues: 36
+  pushedAt: 2026-11-12T09:47:08Z
+  createdAt: 2023-01-10T17:39:53Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Vue
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v1.38.0
+    publishedAt: 2026-11-12T09:47:09Z
+  defaultBranch: develop
+  headSha: 86b6975c84d2c4220564ca7b3f0a13318d941120
+  isTemplate: false
+  topics:
+    - frappe-framework
+    - low-code
+    - typescript
+    - vue
+    - cms
+    - erpnext-website
+    - figma
+    - responsive
+    - website-builder
+    - deployment
+    - wordpress
+    - framer
+    - ai-website-builder
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 15
+    total: 36
+    deps: 1289
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 14.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:37.886Z

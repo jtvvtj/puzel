@@ -19,6 +19,9 @@ export const P = {
   index: join(DATA_DIR, 'index.json'),
   sqlite: join(DATA_DIR, 'index.sqlite'),
   stats: join(DATA_DIR, 'stats.json'),
+  examples: join(DATA_DIR, 'examples.json'),
+  /** Resultados de OSV por repo (SBOM de GitHub → OSV querybatch) y severidad por vulnerabilidad. */
+  osv: join(CACHE_DIR, 'osv.json'),
 }
 
 export function readJson<T>(path: string, fallback: T): T {
@@ -42,7 +45,7 @@ export function writeText(path: string, text: string): void {
 }
 
 /** Parseo mínimo de flags: --limit 200 --top --force posicional... */
-const BOOLEAN_FLAGS = new Set(['top', 'force', 'dry-run', 'no-scorecard', 'all', 'host', 'keep', 'json', 'merge', 'check', 'scanners-docker', 'no-docker'])
+const BOOLEAN_FLAGS = new Set(['top', 'force', 'dry-run', 'no-scorecard', 'all', 'host', 'keep', 'json', 'merge', 'check', 'scanners-docker', 'no-docker', 'compose-up', 'no-tests', 'no-osv', 'no-sbom', 'examples'])
 
 export function parseArgs(argv = process.argv.slice(2)): { flags: Record<string, string | true>; positional: string[] } {
   const flags: Record<string, string | true> = {}

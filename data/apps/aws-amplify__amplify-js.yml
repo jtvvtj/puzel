@@ -1,0 +1,90 @@
+id: aws-amplify__amplify-js
+name: amplify-js
+owner: aws-amplify
+repo: aws-amplify/amplify-js
+url: https://github.com/aws-amplify/amplify-js
+homepage: https://docs.amplify.aws/lib/q/platform/js
+description: A declarative JavaScript library for application development using cloud services.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - analytics
+stack:
+  - react-native
+  - react
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 9554
+  forks: 2170
+  openIssues: 460
+  pushedAt: 2026-11-12T13:33:29Z
+  createdAt: 2017-10-02T22:17:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - C
+    - Kotlin
+    - JavaScript
+    - Swift
+    - Objective-C
+  latestRelease:
+    tag: "@aws-amplify/pubsub@6.2.2"
+    publishedAt: 2026-10-13T23:32:17Z
+  defaultBranch: main
+  headSha: 6a065b17940cbae5d1a387191b228b1f2a930510
+  isTemplate: false
+  topics:
+    - react
+    - cloud-service
+    - metrics
+    - javascript
+    - react-native
+    - aws
+    - aws-apigateway
+    - aws-cognito
+    - pinpoint
+    - aws-mobile
+    - aws-s3
+    - mobile-analytics
+    - pwa
+    - analytics
+    - storage
+    - cognito
+    - amazon-cognito
+    - aws-amplify
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 5
+    deps: 1637
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 19
+  recency: 20
+  scorecard: 9.9
+  ci: 2
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:55.435Z

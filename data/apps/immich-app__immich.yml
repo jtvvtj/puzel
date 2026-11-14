@@ -27,6 +27,7 @@ sources:
   - awesome-sveltekit
   - open-source-ios-apps
   - github-search
+  - awesome-flutter
 metrics:
   stars: 119109
   forks: 7589
@@ -70,10 +71,17 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 42
+    total: 98
+    deps: 3346
+    date: 2026-11-14
 ci:
   state: failure
 verify: null
-score: 80
+score: 70
 scoreBreakdown:
   stars: 25
   recency: 20
@@ -84,7 +92,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 5
-  vulns: 0
+  vulns: -10
 tier: T1
 top: true
 updatedAt: 2026-11-14T00:23:05.842Z

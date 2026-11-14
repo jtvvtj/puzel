@@ -1,0 +1,88 @@
+id: zkwi__voxtype
+name: VoxType
+owner: zkwi
+repo: zkwi/VoxType
+url: https://github.com/zkwi/VoxType
+homepage: https://github.com/zkwi/VoxType/releases/latest
+description: Privacy-conscious, open-source AI voice typing for Windows.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - sveltekit
+  - svelte
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 91
+  forks: 11
+  openIssues: 0
+  pushedAt: 2026-11-12T06:47:52Z
+  createdAt: 2026-03-31T03:02:20Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - PowerShell
+    - HTML
+  latestRelease:
+    tag: v0.19.1
+    publishedAt: 2026-11-12T06:48:08Z
+  defaultBranch: main
+  headSha: 9294640fbce062a3bb4edc196775b229db1044c7
+  isTemplate: false
+  topics:
+    - asr
+    - dictation
+    - doubao
+    - llm
+    - rust
+    - speech-to-text
+    - svelte
+    - tauri
+    - voice-typing
+    - windows
+    - open-source
+    - privacy-focused
+    - windows-desktop
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 13
+    deps: 628
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:49:04.917Z

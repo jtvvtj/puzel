@@ -1,0 +1,78 @@
+id: testcontainers__testcontainers-java
+name: testcontainers-java
+owner: testcontainers
+repo: testcontainers/testcontainers-java
+url: https://github.com/testcontainers/testcontainers-java
+homepage: https://testcontainers.org
+description: Testcontainers is a Java library that supports JUnit tests, providing lightweight, throwaway instances of common databases, Selenium web browsers, or anything else that can run in a Docker container.
+kind: app
+platforms:
+  - android
+categories: []
+stack:
+  - kotlin-android
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 8762
+  forks: 1953
+  openIssues: 421
+  pushedAt: 2026-11-14T06:38:06Z
+  createdAt: 2015-04-12T12:44:59Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Groovy
+    - Shell
+    - FreeMarker
+    - Dockerfile
+    - Batchfile
+  latestRelease:
+    tag: 2.0.5
+    publishedAt: 2026-04-20T17:41:01Z
+  defaultBranch: main
+  headSha: 2538fb8e58aa41ee2374b224c1f2d1d0e9b5f138
+  isTemplate: false
+  topics:
+    - java
+    - docker
+    - docker-compose
+    - junit
+    - test-automation
+    - jvm
+    - testing
+    - hacktoberfest
+    - integration-testing
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.7
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 4
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 18.7
+  recency: 20
+  scorecard: 7.1
+  ci: 2
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:44.552Z

@@ -2,11 +2,13 @@
  * ENRICH — metadatos vía GitHub GraphQL por lotes (alias) + OpenSSF Scorecard para candidatos T1.
  *   pnpm --filter @tgh/catalog enrich [--limit N] [--batch 20] [--concurrency 2] [--stale-hours 0] [--no-scorecard]
  * --stale-hours H: reutiliza lo consultado hace menos de H horas (corridas incrementales).
+ * Luego: OpenSSF Scorecard y OSV (SBOM → querybatch) para candidatos T1 (--no-scorecard / --no-osv).
  */
 import pLimit from 'p-limit'
 import type { DiscoveredFile, EnrichedFile, ScorecardEntry } from '../src/cache-types'
 import { fetchBatch, fetchScorecard, isScorecardCandidate, normalize, waitRateLimit } from '../src/enrich'
-import { githubToken } from '../src/github'
+import { ghRest, githubToken } from '../src/github'
+import { type OsvCache, osvQueryBatch, purlsFromSbom, resolveSeverities, summarize } from '../src/osv'
 import { P, enforceCacheBudget, log, parseArgs, readJson, writeJson } from '../src/paths'
 
 async function main() {
@@ -71,7 +73,12 @@ async function main() {
     `✔ GraphQL: ${Object.keys(out.repos).length} repos, ${out.notFound.length} no encontrados, ${Object.keys(out.aliases).length} renombrados, ${failedTotal} con error transitorio`,
   )
 
-  if (flags['no-scorecard']) return enforceCacheBudget(log)
+  if (!flags['no-scorecard']) await scorecardStep(out, flags)
+  if (!flags['no-osv']) await osvStep(out, flags)
+  enforceCacheBudget(log)
+}
+
+async function scorecardStep(out: EnrichedFile, flags: Record<string, string | true>) {
   const sc = readJson<Record<string, ScorecardEntry>>(P.scorecard, {})
   const cands = Object.values(out.repos).filter((e) => isScorecardCandidate(e))
   const week = 7 * 86_400_000
@@ -100,7 +107,70 @@ async function main() {
   for (const k of Object.keys(sc)) if (!out.repos[k]) delete sc[k]
   writeJson(P.scorecard, sc)
   log(`✔ Scorecard: ${withData}/${need.length} con datos (resto 404 = proyecto no evaluado por OpenSSF)`)
-  enforceCacheBudget(log)
+}
+
+/**
+ * OSV: para candidatos T1, SBOM de GitHub (REST, 1 llamada por repo) → purls exactos → OSV querybatch
+ * → severidad por id (caché compartida). Resultados en .cache/osv.json (compacto: conteos, no listas).
+ *   --no-osv · --osv-limit N · --osv-concurrency 4 · (refresca entradas de más de 7 días)
+ */
+async function osvStep(out: EnrichedFile, flags: Record<string, string | true>) {
+  const cache = readJson<OsvCache>(P.osv, { repos: {}, vulns: {} })
+  const week = 7 * 86_400_000
+  const need = Object.values(out.repos)
+    .filter((e) => isScorecardCandidate(e))
+    .filter((e) => {
+      const c = cache.repos[e.full.toLowerCase()]
+      return !c || Date.now() - new Date(c.fetchedAt).getTime() > week
+    })
+    .slice(0, flags['osv-limit'] ? Number(flags['osv-limit']) : Infinity)
+  log(`▶ OSV: ${need.length} repos a consultar (SBOM de GitHub → OSV querybatch)`)
+  const lim = pLimit(Number(flags['osv-concurrency'] ?? 4))
+  let n = 0
+  let withSbom = 0
+  let flagged = 0
+  let unfixed = 0
+  let sbomErrors = 0
+  await Promise.all(
+    need.map((e) =>
+      lim(async () => {
+        const key = e.full.toLowerCase()
+        let purls: string[] = []
+        let sbom = false
+        try {
+          // null = 404 (grafo de dependencias desactivado): se guarda como "sin SBOM" por una semana.
+          const r = await ghRest<Parameters<typeof purlsFromSbom>[0]>(`/repos/${e.full}/dependency-graph/sbom`, { retries: 3 })
+          if (r) {
+            purls = purlsFromSbom(r.data)
+            sbom = true
+          }
+        } catch {
+          // Rate limit secundario / timeout en monorepos enormes: no se guarda nada → se reintenta en la próxima corrida.
+          sbomErrors++
+          return
+        }
+        try {
+          const hits = purls.length ? await osvQueryBatch(purls) : new Map<string, string[]>()
+          const ids = [...hits.values()].flat()
+          if (ids.length) await resolveSeverities(ids, cache.vulns)
+          const s = summarize(purls, hits, cache.vulns, sbom)
+          cache.repos[key] = s
+          if (sbom) withSbom++
+          if (s.critical > 0) flagged++
+          if (s.criticalUnfixed > 0) unfixed++
+        } catch {
+          /* OSV caído: se reintenta en la próxima corrida */
+        }
+        if (++n % 100 === 0) {
+          log(`  … osv ${n}/${need.length} (${withSbom} con SBOM, ${flagged} con críticas, ${unfixed} con críticas sin parche)`)
+          writeJson(P.osv, cache)
+        }
+      }),
+    ),
+  )
+  for (const k of Object.keys(cache.repos)) if (!out.repos[k]) delete cache.repos[k]
+  writeJson(P.osv, cache)
+  log(`✔ OSV: ${n} consultados (${sbomErrors} SBOM con error transitorio, se reintentan), ${withSbom} con SBOM, ${flagged} con vulnerabilidades críticas (${unfixed} sin parche publicado → excluidos) · ${Object.keys(cache.vulns).length} ids en caché`)
 }
 
 main().catch((e) => {

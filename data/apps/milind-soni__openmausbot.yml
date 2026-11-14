@@ -22,6 +22,7 @@ stack:
 license: Apache-2.0
 sources:
   - github-search
+  - awesome-flutter
 metrics:
   stars: 22187
   forks: 3077
@@ -60,6 +61,7 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv: null
 ci:
   state: success
 verify: null

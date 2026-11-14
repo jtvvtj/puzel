@@ -1,0 +1,69 @@
+id: anomalyco__opencode
+name: opencode
+owner: anomalyco
+repo: anomalyco/opencode
+url: https://github.com/anomalyco/opencode
+homepage: https://opencode.ai
+description: The open source coding agent.
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 226745
+  forks: 30711
+  openIssues: 2566
+  pushedAt: 2026-11-14T07:25:06Z
+  createdAt: 2025-04-30T20:08:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - Rust
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v1.19.5
+    publishedAt: 2026-10-28T06:17:49Z
+  defaultBranch: dev
+  headSha: cbe71595e1f370ff91b3081872b96bbe56519c41
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 13
+    total: 32
+    deps: 386
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:00.450Z

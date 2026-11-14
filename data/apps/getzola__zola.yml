@@ -1,0 +1,83 @@
+id: getzola__zola
+name: zola
+owner: getzola
+repo: getzola/zola
+url: https://github.com/getzola/zola
+homepage: https://www.getzola.org
+description: A fast static site generator in a single binary with everything built-in. https://www.getzola.org
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - docs
+  - analytics
+stack:
+  - rust
+  - docker
+license: EUPL-1.2
+sources:
+  - github-search
+metrics:
+  stars: 17604
+  forks: 1207
+  openIssues: 191
+  pushedAt: 2026-11-09T14:27:40Z
+  createdAt: 2016-12-06T02:57:25Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - HTML
+    - Python
+    - Dockerfile
+    - SCSS
+    - CSS
+  latestRelease:
+    tag: v0.23.6
+    publishedAt: 2026-09-12T22:06:53Z
+  defaultBranch: master
+  headSha: 48d4e7a9f63bbf5d838b977b6e0403949cac5698
+  isTemplate: false
+  topics:
+    - static
+    - site-generator
+    - rust
+    - tera
+    - static-site-generator
+    - blog-engine
+    - documentation-tool
+    - cms
+    - markdown
+    - markdown-to-html
+    - content-management-system
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 50
+    deps: 665
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 21.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:20.481Z

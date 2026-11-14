@@ -1,0 +1,98 @@
+id: nexu-io__open-design
+name: open-design
+owner: nexu-io
+repo: nexu-io/open-design
+url: https://github.com/nexu-io/open-design
+homepage: https://open-design.ai
+description: The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange feedback, and iterate together in one workspace.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - dashboard
+  - ai
+  - media
+  - design
+  - forms
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 107564
+  forks: 12227
+  openIssues: 582
+  pushedAt: 2026-11-14T01:09:21Z
+  createdAt: 2026-04-28T04:25:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - CSS
+    - Python
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: open-design-v0.27.1
+    publishedAt: 2026-11-10T03:03:29Z
+  defaultBranch: main
+  headSha: 59e4f2ae85de7e7318a5e6bdcf3a34584c4b7582
+  isTemplate: false
+  topics:
+    - ai-design
+    - byok
+    - design-systems
+    - claude-design
+    - hermes-agent
+    - agent-skills
+    - desktop-app
+    - figma-alternative
+    - prototyping
+    - ui-generator
+    - claude-code-for-design
+    - codex-design
+    - cursor-design
+    - deepseek-harness
+    - dsh-plugin
+    - dsh
+    - deepseek
+    - desktop-apps
+    - local-first
+    - vibe-coding
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 6
+    criticalUnfixed: 0
+    high: 74
+    total: 188
+    deps: 1343
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:00.450Z

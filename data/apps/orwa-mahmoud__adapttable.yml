@@ -1,0 +1,95 @@
+id: orwa-mahmoud__adapttable
+name: adapttable
+owner: orwa-mahmoud
+repo: orwa-mahmoud/adapttable
+url: https://github.com/orwa-mahmoud/adapttable
+homepage: https://adapttable.orwamahmoud.com/react/demo/
+description: A headless TypeScript data table for React, Angular and Vue. 25 native UI-kit adapters, optional AI agents, pivot tables, editing, mobile cards and shareable views. MIT licensed.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - ai
+stack:
+  - react
+  - vue
+  - angular
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 72
+  forks: 7
+  openIssues: 12
+  pushedAt: 2026-11-14T02:07:47Z
+  createdAt: 2026-06-02T07:28:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - JavaScript
+    - Vue
+    - CSS
+    - Astro
+  latestRelease:
+    tag: "@adapttable/core@3.13.1"
+    publishedAt: 2026-11-01T19:58:42Z
+  defaultBranch: main
+  headSha: 1ee9dc55a933d3f729cfe2e02998d61ab94f0e77
+  isTemplate: false
+  topics:
+    - ant-design
+    - chakra-ui
+    - data-table
+    - datagrid
+    - mantine
+    - mui
+    - react
+    - tailwind
+    - typescript
+    - radix-ui
+    - shadcn-ui
+    - base-ui
+    - open-source
+    - ai-agents
+    - angular
+    - vue
+    - angular-material
+    - nuxt-ui
+    - reka-ui
+    - vuetify
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 6
+    deps: 2203
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 1.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:59:45.084Z

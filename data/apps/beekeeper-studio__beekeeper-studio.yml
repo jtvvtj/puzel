@@ -19,6 +19,7 @@ stack:
 license: NOASSERTION
 sources:
   - awesome-electron
+  - github-search
 metrics:
   stars: 23891
   forks: 1679
@@ -66,10 +67,17 @@ security:
   scorecard: 5.3
   scorecardDate: 2026-11-09
   scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 31
+    total: 78
+    deps: 2192
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 83
+score: 73
 scoreBreakdown:
   stars: 22.3
   recency: 20
@@ -80,7 +88,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 5
-  vulns: 0
+  vulns: -10
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:34:38.339Z

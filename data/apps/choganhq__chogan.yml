@@ -1,0 +1,76 @@
+id: choganhq__chogan
+name: chogan
+owner: choganhq
+repo: choganhq/chogan
+url: https://github.com/choganhq/chogan
+homepage: https://playchogan.com
+description: "Fifty short, finishable games in one free, offline, open-source app: board, card, puzzle and arcade. No ads, no trackers."
+kind: app
+platforms:
+  - android
+categories: []
+stack:
+  - kotlin-android
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 145
+  forks: 11
+  openIssues: 3
+  pushedAt: 2026-11-14T05:09:57Z
+  createdAt: 2026-09-05T08:21:17Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - JavaScript
+    - Shell
+    - CSS
+    - Java
+    - Python
+  latestRelease:
+    tag: v0.32.0
+    publishedAt: 2026-11-12T19:39:12Z
+  defaultBranch: main
+  headSha: 77e5771322753aeb52078be57b7f646008cbf917
+  isTemplate: false
+  topics:
+    - android
+    - capacitor
+    - farsi
+    - fdroid
+    - games
+    - minesweeper
+    - no-ads
+    - offline
+    - open-source
+    - persian
+    - pwa
+    - sudoku
+    - tower-defense
+    - vanilla-javascript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 3.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:57:21.934Z

@@ -1,0 +1,74 @@
+id: robotostudio__turbo-start-sanity
+name: turbo-start-sanity
+owner: robotostudio
+repo: robotostudio/turbo-start-sanity
+url: https://github.com/robotostudio/turbo-start-sanity
+homepage: https://sanity.robotostudio.com
+description: Sanity + Next.js page-builder template
+kind: template
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 186
+  forks: 68
+  openIssues: 3
+  pushedAt: 2026-11-12T06:42:03Z
+  createdAt: 2025-01-08T10:27:08Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: db699fbcb5807e6911d7ddca6d562272f0405589
+  isTemplate: false
+  topics:
+    - headless-cms
+    - nextjs
+    - page-builder
+    - sanity
+    - sanity-template
+    - starter-template
+    - turborepo
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 1196
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 4.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:09.947Z

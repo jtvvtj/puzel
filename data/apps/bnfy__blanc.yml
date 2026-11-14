@@ -1,0 +1,74 @@
+id: bnfy__blanc
+name: blanc
+owner: bnfy
+repo: bnfy/blanc
+url: https://github.com/bnfy/blanc
+homepage: https://blanc.day
+description: Open-source desktop browser with a minimal Island interface, built-in ad and tracker blocking, private tabs, and releases for macOS, Windows, and Linux.
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 161
+  forks: 3
+  openIssues: 8
+  pushedAt: 2026-11-14T08:11:07Z
+  createdAt: 2026-07-03T15:06:24Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - C++
+    - CSS
+    - Java
+    - Swift
+  latestRelease:
+    tag: v1.49.0
+    publishedAt: 2026-11-13T18:21:57Z
+  defaultBranch: main
+  headSha: 47cc1af4375c266a11ee773cd98d2251322294bc
+  isTemplate: false
+  topics:
+    - ad-blocker
+    - browser
+    - chromium
+    - desktop-browser
+    - electron
+    - javascript
+    - linux
+    - macos
+    - open-source
+    - privacy
+    - tracker-blocking
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 4.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:55.628Z

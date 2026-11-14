@@ -1,0 +1,87 @@
+id: fastrepl__anarlog
+name: anarlog
+owner: fastrepl
+repo: fastrepl/anarlog
+url: https://github.com/fastrepl/anarlog
+homepage: https://anarlog.so
+description: Open source Granola AI Alternative
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - docs
+  - analytics
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - supabase
+  - tailwind
+  - stripe
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-flutter
+  - github-search
+metrics:
+  stars: 9890
+  forks: 841
+  openIssues: 0
+  pushedAt: 2026-11-13T08:58:45Z
+  createdAt: 2024-12-09T02:51:21Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - PLpgSQL
+    - MDX
+    - JavaScript
+    - Swift
+  latestRelease:
+    tag: desktop_v1.4.34
+    publishedAt: 2026-10-29T07:44:18Z
+  defaultBranch: main
+  headSha: 0a97fcd408aa62230484787e462be4b56bd4f1ee
+  isTemplate: false
+  topics:
+    - local-first
+    - notetaking
+    - open-source
+    - react
+    - rust
+    - tauri
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 11
+    criticalUnfixed: 0
+    high: 72
+    total: 291
+    deps: 4823
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 19.1
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:31.343Z

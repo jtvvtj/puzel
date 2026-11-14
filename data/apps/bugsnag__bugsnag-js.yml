@@ -1,0 +1,95 @@
+id: bugsnag__bugsnag-js
+name: bugsnag-js
+owner: bugsnag
+repo: bugsnag/bugsnag-js
+url: https://github.com/bugsnag/bugsnag-js
+homepage: https://docs.bugsnag.com/platforms/javascript
+description: JavaScript error handling tool for BugSnag. Monitor and report JavaScript bugs & errors.
+kind: app
+platforms:
+  - ios
+  - android
+  - desktop
+categories:
+  - analytics
+stack:
+  - react-native
+  - react
+  - electron
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 899
+  forks: 258
+  openIssues: 54
+  pushedAt: 2026-11-13T05:18:36Z
+  createdAt: 2013-02-05T19:06:33Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Gherkin
+    - C
+    - HTML
+    - Ruby
+  latestRelease:
+    tag: v9.1.0
+    publishedAt: 2026-10-09T11:50:43Z
+  defaultBranch: next
+  headSha: a7ca683154a62f6b8667c3ab166a9fe2a02dcaa0
+  isTemplate: false
+  topics:
+    - bugsnag
+    - javascript
+    - error-reporting
+    - debug
+    - error-handling
+    - exceptions
+    - bug
+    - crash-reporting
+    - error-monitoring
+    - bugs
+    - exception-reporting
+    - exception-handling
+    - error-stack-trace
+    - javascript-errors
+    - notifier
+    - platforms
+    - browser
+    - debugging-tool
+    - electron
+    - react-native
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.4
+  scorecardDate: 2026-11-12T12:11:38Z
+  scorecardVulns: 0
+  osv:
+    critical: 7
+    criticalUnfixed: 0
+    high: 88
+    total: 216
+    deps: 3332
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 11.1
+  ci: 2
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:23.186Z

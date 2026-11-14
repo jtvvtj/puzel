@@ -1,0 +1,70 @@
+id: ionic-team__starters
+name: starters
+owner: ionic-team
+repo: ionic-team/starters
+url: https://github.com/ionic-team/starters
+homepage: null
+description: Starter templates for Ionic apps, used by the Ionic CLI
+kind: template
+platforms:
+  - web
+  - cli
+categories: []
+stack:
+  - vue
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 483
+  forks: 317
+  openIssues: 7
+  pushedAt: 2026-11-14T00:19:03Z
+  createdAt: 2017-10-31T21:10:08Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - SCSS
+    - TypeScript
+    - HTML
+    - Vue
+  latestRelease: null
+  defaultBranch: main
+  headSha: 8baaed37d955dfedcac69b21660780a6e6eb95a9
+  isTemplate: false
+  topics:
+    - ionic
+    - starter-template
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.9
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 11
+    total: 18
+    deps: 36
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8.2
+  recency: 20
+  scorecard: 8.9
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:09.947Z

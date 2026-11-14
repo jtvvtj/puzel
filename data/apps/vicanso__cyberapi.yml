@@ -1,0 +1,75 @@
+id: vicanso__cyberapi
+name: cyberapi
+owner: vicanso
+repo: vicanso/cyberapi
+url: https://github.com/vicanso/cyberapi
+homepage: https://cyberapi.vicanso.dev/
+description: API tool based on gpui, it is smaller and faster.
+kind: app
+platforms:
+  - desktop
+categories:
+  - devtools
+stack:
+  - tauri
+  - rust
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 518
+  forks: 41
+  openIssues: 0
+  pushedAt: 2026-11-10T14:07:38Z
+  createdAt: 2022-06-25T09:20:33Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - HTML
+    - Makefile
+    - Dockerfile
+    - Tree-sitter Query
+  latestRelease:
+    tag: v0.6.1
+    publishedAt: 2026-11-08T12:33:53Z
+  defaultBranch: main
+  headSha: c851de5580da3708d8b82ede1454ae82b44771f3
+  isTemplate: false
+  topics:
+    - api
+    - rest-api
+    - tauri
+    - api-client
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 14
+    deps: 1117
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:43.636Z

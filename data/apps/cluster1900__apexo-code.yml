@@ -1,0 +1,77 @@
+id: cluster1900__apexo-code
+name: apexo-code
+owner: cluster1900
+repo: cluster1900/apexo-code
+url: https://github.com/cluster1900/apexo-code
+homepage: null
+description: "Apexo: An open-source, general-purpose coding agent for terminal (TUI), web, and desktop with autonomous goals, workflows, persistent memory, command sandboxing, and first-class support for Gemini, Grok, and OpenAI-compatible models."
+kind: app
+platforms:
+  - desktop
+  - cli
+categories:
+  - ai
+stack:
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 303
+  forks: 8
+  openIssues: 0
+  pushedAt: 2026-11-14T03:18:18Z
+  createdAt: 2026-05-27T00:41:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - Rust
+  latestRelease:
+    tag: v1.2.1
+    publishedAt: 2026-11-04T10:19:41Z
+  defaultBranch: main
+  headSha: 70a9f0d4a0b356b7888ffecb561bda40c002ad00
+  isTemplate: false
+  topics:
+    - coding-agent
+    - ai-agent
+    - grok
+    - tui
+    - xai
+    - cli
+    - electron
+    - gemini
+    - llm
+    - mcp
+    - openai
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 6.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:17.795Z

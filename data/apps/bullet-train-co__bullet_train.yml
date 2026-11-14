@@ -1,0 +1,74 @@
+id: bullet-train-co__bullet_train
+name: bullet_train
+owner: bullet-train-co
+repo: bullet-train-co/bullet_train
+url: https://github.com/bullet-train-co/bullet_train
+homepage: null
+description: The Open Source Ruby on Rails SaaS Template
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - saas
+stack:
+  - rails
+  - tailwind
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1893
+  forks: 304
+  openIssues: 68
+  pushedAt: 2026-11-14T06:16:37Z
+  createdAt: 2022-03-07T23:45:33Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - HTML
+    - JavaScript
+    - Shell
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v1.45.1
+    publishedAt: 2026-05-06T17:45:57Z
+  defaultBranch: main
+  headSha: a9f703c42a59204b3ea9a197de901aeaaffd0d9f
+  isTemplate: false
+  topics:
+    - rails
+    - saas
+    - bullet-train
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 28
+    total: 68
+    deps: 813
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 13.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:28.914Z

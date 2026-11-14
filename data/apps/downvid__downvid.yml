@@ -1,0 +1,96 @@
+id: downvid__downvid
+name: downvid
+owner: Downvid
+repo: Downvid/downvid
+url: https://github.com/Downvid/downvid
+homepage: https://downvid-coral.vercel.app
+description: 现代化的开源跨平台视频下载工具 — 一键保存全网无水印高清视频 / A modern, cross-platform open-source video downloader GUI for yt-dlp & FFmpeg
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - svelte
+  - vue
+  - electron
+  - go
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1549
+  forks: 194
+  openIssues: 2
+  pushedAt: 2026-11-11T17:51:14Z
+  createdAt: 2026-08-22T21:22:08Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - Svelte
+    - CSS
+    - Vue
+  latestRelease:
+    tag: v1.12.0
+    publishedAt: 2026-11-11T17:22:34Z
+  defaultBranch: main
+  headSha: 770bd3e3bf6157f1a2dd0ccb67ea6ce2a4b31807
+  isTemplate: false
+  topics:
+    - desktop-app
+    - electron
+    - open-source
+    - typescript
+    - video-downloader
+    - vue3
+    - watermark-free
+    - yt-dlp
+    - aria2
+    - bilibili-downloader
+    - cross-platform
+    - douyin-downloader
+    - download-manager
+    - ffmpeg
+    - kuaishou-downloader
+    - linux
+    - macos
+    - media-downloader
+    - windows
+    - youtube-downloader
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 5
+    total: 42
+    deps: 298
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 12.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:03.145Z

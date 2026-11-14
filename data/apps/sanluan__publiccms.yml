@@ -1,0 +1,79 @@
+id: sanluan__publiccms
+name: PublicCMS
+owner: sanluan
+repo: sanluan/PublicCMS
+url: https://github.com/sanluan/PublicCMS
+homepage: https://www.publiccms.com/en/
+description: More than 2.7 million lines of code modification continuously iterated for 10 years to modernize java cms, easily supporting tens of millions of data, tens of millions of PV; Support static, server side includes; Currently has 0.0005% of the world's users (w3techs provided data), language support in Chinese, Japanese, English
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 2091
+  forks: 818
+  openIssues: 2
+  pushedAt: 2026-11-14T02:57:21Z
+  createdAt: 2015-08-07T08:21:20Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - HTML
+    - Fluent
+    - CSS
+    - FreeMarker
+    - Batchfile
+  latestRelease:
+    tag: V6.202608.a
+    publishedAt: 2026-08-10T06:11:30Z
+  defaultBranch: V5
+  headSha: 6ded0ca86f564b04fd4cccb83cd16386e9eeda1d
+  isTemplate: false
+  topics:
+    - springboot
+    - freemarker
+    - hibernate-search
+    - cms
+    - maven
+    - gradle
+    - static-site-generator
+    - hibernate
+    - publiccms
+    - java
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.7
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 78
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 7.1
+  ci: 10
+  license: 3
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:37.886Z

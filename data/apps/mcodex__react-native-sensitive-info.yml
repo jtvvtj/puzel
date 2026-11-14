@@ -1,0 +1,90 @@
+id: mcodex__react-native-sensitive-info
+name: react-native-sensitive-info
+owner: mCodex
+repo: mCodex/react-native-sensitive-info
+url: https://github.com/mCodex/react-native-sensitive-info
+homepage: null
+description: 🔐 React Native secure storage, rebuilt with Nitro Modules ⚡️ Biometric-ready, StrongBox-aware, and metadata-rich for modern mobile apps
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - ecommerce
+  - auth
+stack:
+  - react-native
+  - expo
+  - react
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1071
+  forks: 235
+  openIssues: 0
+  pushedAt: 2026-11-13T21:04:16Z
+  createdAt: 2016-05-10T17:13:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Kotlin
+    - Swift
+    - JavaScript
+    - Ruby
+    - CMake
+  latestRelease:
+    tag: v6.1.6
+    publishedAt: 2026-11-06T14:29:27Z
+  defaultBranch: main
+  headSha: 5dfbabcfd7e2a8badb67482cb180fe9a0c36ac8b
+  isTemplate: false
+  topics:
+    - react-native-sensitive-info
+    - android
+    - ios-keychain
+    - ios
+    - react-native
+    - keystore
+    - fingerprint
+    - biometric-authentication
+    - macos
+    - secure-enclave
+    - strongbox
+    - tvos
+    - visionos
+    - watchos
+    - expo
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.7
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 24
+    total: 64
+    deps: 1173
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 11.1
+  recency: 20
+  scorecard: 8.6
+  ci: 2
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:09.825Z

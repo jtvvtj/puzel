@@ -1,0 +1,77 @@
+id: xoops__xoopscore26
+name: XoopsCore26
+owner: XOOPS
+repo: XOOPS/XoopsCore26
+url: https://github.com/XOOPS/XoopsCore26
+homepage: https://xoops.org
+description: "Core Framework for next version of XOOPS CMS: 2.6.0"
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack: []
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 137
+  forks: 78
+  openIssues: 47
+  pushedAt: 2026-11-14T03:56:58Z
+  createdAt: 2013-08-28T17:54:02Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - Smarty
+    - HTML
+    - Less
+  latestRelease:
+    tag: v2.6.0-alpha2
+    publishedAt: 2026-10-14T06:15:36Z
+  defaultBranch: master
+  headSha: fee1963d8e06a2a6606b7a29ebd64a7c2acafb4e
+  isTemplate: false
+  topics:
+    - xoops
+    - cms
+    - php
+    - mysql
+    - javascript
+    - jquery
+    - smarty
+    - composer
+    - website-builder
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 1
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:07:24.647Z

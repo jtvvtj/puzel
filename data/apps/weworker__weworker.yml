@@ -1,0 +1,81 @@
+id: weworker__weworker
+name: WeWorker
+owner: WeWorker
+repo: WeWorker/WeWorker
+url: https://github.com/WeWorker/WeWorker
+homepage: https://www.weworker.cc
+description: Open-source desktop AI agent that takes real actions on websites — 33 adapters for mail, shopping, social, and more.
+kind: app
+platforms:
+  - desktop
+categories:
+  - ecommerce
+  - ai
+stack:
+  - electron
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 210
+  forks: 18
+  openIssues: 12
+  pushedAt: 2026-11-13T19:53:39Z
+  createdAt: 2026-09-14T06:21:44Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Python
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v1.0.2
+    publishedAt: 2026-11-07T07:40:52Z
+  defaultBranch: main
+  headSha: 2a8ed5aafc17821c2cd97c4030b41dc40ffee3b0
+  isTemplate: false
+  topics:
+    - adapter
+    - browser-automation
+    - browsercli
+    - chrome-extension
+    - desktop-agent
+    - electron
+    - llm
+    - local-first
+    - open-source
+    - web-automation
+    - web-cli
+    - web-client
+    - ai-agent
+    - ai-automation
+    - browser-agent
+    - browser-extension
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:46.486Z

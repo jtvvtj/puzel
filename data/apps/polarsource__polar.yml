@@ -1,0 +1,87 @@
+id: polarsource__polar
+name: polar
+owner: polarsource
+repo: polarsource/polar
+url: https://github.com/polarsource/polar
+homepage: https://polar.sh
+description: Polar — A billing platform for the intelligence era
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - finance
+stack:
+  - nextjs
+  - react
+  - fastapi
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 10481
+  forks: 848
+  openIssues: 67
+  pushedAt: 2026-11-13T19:31:10Z
+  createdAt: 2023-01-26T10:04:27Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - MDX
+    - HCL
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: sdk/1.1.0
+    publishedAt: 2026-11-11T07:26:11Z
+  defaultBranch: main
+  headSha: 3e66e0f3658b7986230c42eefdcc9e831a5c0b85
+  isTemplate: false
+  topics:
+    - fastapi
+    - nextjs
+    - python
+    - typescript
+    - react
+    - polar
+    - subscriptions
+    - turborepo
+    - digital-products
+    - payments
+    - saas
+    - merchant-of-record
+    - payments-platform
+    - usage-billing
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 5
+    total: 25
+    deps: 3725
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 19.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -5
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:43.977Z

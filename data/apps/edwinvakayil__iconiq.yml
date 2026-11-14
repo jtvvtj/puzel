@@ -1,0 +1,78 @@
+id: edwinvakayil__iconiq
+name: iconiq
+owner: edwinvakayil
+repo: edwinvakayil/iconiq
+url: https://github.com/edwinvakayil/iconiq
+homepage: https://www.iconiqui.com
+description: Cut the noise. Ship the calm.
+kind: app
+platforms:
+  - web
+categories:
+  - mobile-ui
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 99
+  forks: 3
+  openIssues: 0
+  pushedAt: 2026-10-19T18:07:26Z
+  createdAt: 2026-03-06T11:05:45Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v1.1.2
+    publishedAt: 2026-06-08T19:14:38Z
+  defaultBranch: main
+  headSha: 236a851dd5ebb4c3a079d81c4646e19ab57d7574
+  isTemplate: false
+  topics:
+    - component-library
+    - framer-motion
+    - library
+    - shadcn-ui
+    - ui-components
+    - ui-ux
+    - shadcn
+    - shadcn-blocks
+    - shadcn-components
+    - shadcn-registry
+    - shadcn-template
+    - uikit
+    - ui-design
+    - ui-library
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:59:34.843Z

@@ -1,0 +1,76 @@
+id: openyak__openyak
+name: openyak
+owner: openyak
+repo: openyak/openyak
+url: https://github.com/openyak/openyak
+homepage: https://open-yak.com/
+description: One chat. Every agent. A universal interface for AI agents running on your computer.
+kind: app
+platforms:
+  - desktop
+categories:
+  - chat
+  - ai
+stack:
+  - electron
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 695
+  forks: 60
+  openIssues: 9
+  pushedAt: 2026-09-05T03:12:28Z
+  createdAt: 2026-03-20T18:51:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v1.4.0
+    publishedAt: 2026-07-24T03:21:23Z
+  defaultBranch: main
+  headSha: ab052e4cd4a94d2432a20b5fc433e80ce8bdc698
+  isTemplate: false
+  topics:
+    - agent
+    - agentic-ai
+    - desktop-application
+    - open-source
+    - ai-agent
+    - local-first
+    - acp
+    - agent-client-protocol
+    - claude-code
+    - codex
+    - electron
+    - rust
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.5
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:32.744Z

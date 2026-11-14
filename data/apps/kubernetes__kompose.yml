@@ -1,0 +1,73 @@
+id: kubernetes__kompose
+name: kompose
+owner: kubernetes
+repo: kubernetes/kompose
+url: https://github.com/kubernetes/kompose
+homepage: http://kompose.io
+description: Convert Compose to Kubernetes
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - go
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 10647
+  forks: 819
+  openIssues: 3
+  pushedAt: 2026-11-13T13:29:13Z
+  createdAt: 2016-06-27T21:08:18Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v1.38.0
+    publishedAt: 2026-01-15T21:33:45Z
+  defaultBranch: main
+  headSha: 59af0f0e641e3a4e4b4c7696dc65acf5c8c8df77
+  isTemplate: false
+  topics:
+    - kubernetes
+    - docker
+    - docker-compose
+    - go
+    - containers
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.4
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 45
+    deps: 115
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 19.4
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:44.552Z

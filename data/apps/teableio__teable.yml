@@ -1,0 +1,83 @@
+id: teableio__teable
+name: teable
+owner: teableio
+repo: teableio/teable
+url: https://github.com/teableio/teable
+homepage: https://teable.ai
+description: ✨ AI Spreadsheet for Business
+kind: app
+platforms:
+  - web
+categories:
+  - devtools
+  - ai
+stack:
+  - postgres
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-flutter
+metrics:
+  stars: 21982
+  forks: 1362
+  openIssues: 100
+  pushedAt: 2026-11-13T13:42:29Z
+  createdAt: 2022-11-01T07:02:49Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - PLpgSQL
+    - CSS
+    - ANTLR
+    - Makefile
+  latestRelease:
+    tag: release.2026-11-13T02-21-01Z.3890
+    publishedAt: 2026-11-13T03:04:03Z
+  defaultBranch: develop
+  headSha: b8425f5a60d056205adc456b9e8011ff7d622a29
+  isTemplate: false
+  topics:
+    - airtable
+    - airtable-alternative
+    - database
+    - no-code
+    - postgres
+    - postgresql
+    - low-code
+    - spreadsheet
+    - app-builder
+    - internal-tool
+    - ai-agent
+    - sandbox
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 9
+    deps: 3235
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 22
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:41.299Z

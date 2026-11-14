@@ -1,0 +1,82 @@
+id: lucasastorian__llmwiki
+name: llmwiki
+owner: lucasastorian
+repo: lucasastorian/llmwiki
+url: https://github.com/lucasastorian/llmwiki
+homepage: https://llmwiki.app
+description: Open Source Implementation of Karpathy's LLM Wiki. Upload documents, connect your Claude account via MCP, and have it write your wiki !
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - docs
+  - ai
+stack:
+  - supabase
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1770
+  forks: 247
+  openIssues: 13
+  pushedAt: 2026-11-10T20:08:37Z
+  createdAt: 2026-04-04T17:10:02Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - PLpgSQL
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 4d887e8378237fd4042ccd268a731059b6b87f20
+  isTemplate: false
+  topics:
+    - agents
+    - ai-agents
+    - claude
+    - karpathy
+    - knowledge-base
+    - llm
+    - llm-wiki
+    - mcp
+    - mcp-server
+    - rag
+    - supabase
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 1025
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 12.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:18.211Z

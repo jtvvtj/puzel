@@ -1,0 +1,83 @@
+id: carverauto__serviceradar
+name: serviceradar
+owner: carverauto
+repo: carverauto/serviceradar
+url: https://github.com/carverauto/serviceradar
+homepage: https://serviceradar.cloud
+description: Open-Source Network Management, Monitoring, ITOM, Observability, and Security Analytics
+kind: app
+platforms:
+  - web
+categories:
+  - analytics
+stack:
+  - go
+  - rust
+  - phoenix
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 933
+  forks: 3
+  openIssues: 313
+  pushedAt: 2026-11-14T09:01:01Z
+  createdAt: 2025-01-13T18:33:55Z
+  primaryLanguage: Elixir
+  languages:
+    - Elixir
+    - JavaScript
+    - Go
+    - Rust
+    - C
+    - HTML
+  latestRelease:
+    tag: v1.5.3
+    publishedAt: 2026-11-13T18:35:40Z
+  defaultBranch: staging
+  headSha: 08243f9057cb4cf0ea156efa6f3f09c5789fae3f
+  isTemplate: false
+  topics:
+    - monitoring-tool
+    - network-monitoring-tool
+    - network-scanning
+    - homelab
+    - ubiquiti
+    - observability
+    - otel
+    - ocsf
+    - ocsf-schema
+    - wasm
+    - zero-trust
+    - causal-discovery
+    - causal-inference
+    - deck-gl
+    - ebpf
+    - netflow
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:16.049Z

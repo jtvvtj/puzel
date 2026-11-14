@@ -1,0 +1,88 @@
+id: kanriapp__kanri
+name: kanri
+owner: kanriapp
+repo: kanriapp/kanri
+url: https://github.com/kanriapp/kanri
+homepage: https://kanriapp.com
+description: Modern offline Kanban board app for Windows, MacOS and Linux made with Tauri and Nuxt. Built with simplicity and user experience in mind.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+stack:
+  - nuxt
+  - vue
+  - tauri
+  - tailwind
+  - typescript
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2088
+  forks: 176
+  openIssues: 122
+  pushedAt: 2026-11-14T03:00:05Z
+  createdAt: 2022-05-20T20:45:06Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Rust
+    - Handlebars
+  latestRelease:
+    tag: app-v0.8.2
+    publishedAt: 2025-09-24T16:46:02Z
+  defaultBranch: main
+  headSha: 48f19e3a593f7c4e118bcfb76346193ca16297b2
+  isTemplate: false
+  topics:
+    - kanban
+    - kanban-board
+    - kanban-board-application
+    - nuxt
+    - nuxt3
+    - nuxtjs
+    - offline-app
+    - offline-kanban-board
+    - tauri
+    - typescript
+    - offline
+    - offline-first
+    - vue3
+    - vuejs
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 47
+    total: 122
+    deps: 1839
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:18.736Z

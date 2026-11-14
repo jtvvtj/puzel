@@ -1,0 +1,87 @@
+id: abpframework__abp
+name: abp
+owner: abpframework
+repo: abpframework/abp
+url: https://github.com/abpframework/abp
+homepage: https://abp.io
+description: Open-source web application framework for ASP.NET Core! Offers an opinionated architecture to build enterprise software solutions with best practices on top of the .NET. Provides the fundamental infrastructure, cross-cutting-concern implementations, startup templates, application modules, UI themes, tooling and documentation.
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - docs
+stack:
+  - angular
+  - dotnet
+  - typescript
+license: LGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 14475
+  forks: 3705
+  openIssues: 285
+  pushedAt: 2026-11-14T05:29:55Z
+  createdAt: 2016-12-03T22:56:24Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+    - PowerShell
+  latestRelease:
+    tag: 10.7.1
+    publishedAt: 2026-11-03T08:53:25Z
+  defaultBranch: dev
+  headSha: 2936016f45bce86527c95f09e7e57c742cbeb241
+  isTemplate: false
+  topics:
+    - abp
+    - csharp
+    - aspnetcore
+    - domain-driven-design
+    - multi-tenancy
+    - architecture
+    - framework
+    - dotnet-core
+    - c-sharp
+    - aspnet-core
+    - angular
+    - blazor
+    - saas
+    - aspnet
+    - modular-monolith
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 19
+    criticalUnfixed: 0
+    high: 163
+    total: 347
+    deps: 3228
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 20.5
+  recency: 20
+  scorecard: 8.9
+  ci: 10
+  license: 8
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:43.977Z

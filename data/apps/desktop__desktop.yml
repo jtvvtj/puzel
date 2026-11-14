@@ -1,0 +1,75 @@
+id: desktop__desktop
+name: desktop
+owner: desktop
+repo: desktop/desktop
+url: https://github.com/desktop/desktop
+homepage: https://github.com/apps/desktop
+description: Focus on what matters instead of fighting with Git.
+kind: app
+platforms:
+  - desktop
+categories:
+  - devtools
+stack:
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 22102
+  forks: 10717
+  openIssues: 1032
+  pushedAt: 2026-11-13T13:51:24Z
+  createdAt: 2016-05-11T15:59:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: release-3.6.10
+    publishedAt: 2026-10-30T08:14:26Z
+  defaultBranch: development
+  headSha: 3700c7ff3c878cf9390828c2387a166e296cca7d
+  isTemplate: false
+  topics:
+    - electron
+    - github
+    - git
+    - typescript
+    - github-desktop
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 5
+    total: 10
+    deps: 1237
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 22
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:45.564Z

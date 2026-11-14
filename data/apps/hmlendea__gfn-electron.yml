@@ -1,0 +1,68 @@
+id: hmlendea__gfn-electron
+name: gfn-electron
+owner: hmlendea
+repo: hmlendea/gfn-electron
+url: https://github.com/hmlendea/gfn-electron
+homepage: null
+description: Linux Desktop client for Nvidia's GeForce NOW game streaming service.
+kind: app
+platforms:
+  - desktop
+categories:
+  - media
+  - games
+stack:
+  - electron
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 633
+  forks: 81
+  openIssues: 2
+  pushedAt: 2026-11-03T16:38:20Z
+  createdAt: 2020-08-19T09:17:10Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+  latestRelease:
+    tag: v3.1.0
+    publishedAt: 2026-11-03T16:38:20Z
+  defaultBranch: master
+  headSha: 19ae6667bdf5c5ae774e1f9e791c2b2485fff075
+  isTemplate: false
+  topics:
+    - geforcenow
+    - electron
+    - linux
+    - nvidia
+    - linux-gaming
+    - game-streaming
+    - flatpak
+    - snap
+    - cloud-gaming
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:42.416Z

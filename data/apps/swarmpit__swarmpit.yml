@@ -1,0 +1,80 @@
+id: swarmpit__swarmpit
+name: swarmpit
+owner: swarmpit
+repo: swarmpit/swarmpit
+url: https://github.com/swarmpit/swarmpit
+homepage: https://swarmpit.io
+description: Lightweight AI-friendly Docker Swarm management
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - docker
+license: EPL-1.0
+sources:
+  - github-search
+metrics:
+  stars: 3508
+  forks: 314
+  openIssues: 171
+  pushedAt: 2026-10-13T21:49:31Z
+  createdAt: 2017-02-06T09:46:42Z
+  primaryLanguage: Clojure
+  languages:
+    - Clojure
+    - CSS
+    - Java
+    - Shell
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: "1.10"
+    publishedAt: 2026-04-16T21:03:13Z
+  defaultBranch: master
+  headSha: 65b2c99ffbf07ca986c3a5f4f5bd98ceecf8a8b9
+  isTemplate: false
+  topics:
+    - docker
+    - swarm
+    - management
+    - ui
+    - swarm-mode
+    - docker-swarm
+    - docker-containers
+    - docker-stack
+    - stack
+    - docker-compose
+    - docker-swarm-ui
+    - pwa
+    - mobile-friendly
+    - docker-devops
+    - swarmpit
+    - ai
+    - mcp
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.6
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 15.4
+  recency: 16
+  scorecard: 5.4
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:01.980Z

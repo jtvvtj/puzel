@@ -1,0 +1,76 @@
+id: ship-studio__ship-studio
+name: ship-studio
+owner: ship-studio
+repo: ship-studio/ship-studio
+url: https://github.com/ship-studio/ship-studio
+homepage: https://www.ship.studio
+description: The professional studio for modern development — build it, ship it, host it without leaving the app. Free, local-first, works with any CLI based coding agent, including Claude Code / Codex / OpenCode / Cursor.
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - tauri
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 294
+  forks: 69
+  openIssues: 140
+  pushedAt: 2026-11-11T03:56:38Z
+  createdAt: 2026-01-16T14:34:15Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v1.7.0
+    publishedAt: 2026-11-03T18:22:06Z
+  defaultBranch: main
+  headSha: 9d298eb6b2a6083a630a79ab23e948f36abfeed9
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude-code
+    - desktop-app
+    - developer-tools
+    - react
+    - rust
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:28.481Z

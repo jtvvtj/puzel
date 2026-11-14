@@ -1,0 +1,81 @@
+id: banmu123__brewping
+name: BrewPing
+owner: banmu123
+repo: banmu123/BrewPing
+url: https://github.com/banmu123/BrewPing
+homepage: https://www.commitbrew.com
+description: A local-network remote control for coding agents running on your own computer.
+kind: app
+platforms:
+  - ios
+  - android
+  - desktop
+categories:
+  - devtools
+  - ai
+stack:
+  - tauri
+  - swiftui
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 92
+  forks: 0
+  openIssues: 0
+  pushedAt: 2026-11-10T04:23:12Z
+  createdAt: 2026-09-05T16:58:27Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Rust
+    - Kotlin
+    - TypeScript
+    - Shell
+    - Python
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-09-19T06:03:21Z
+  defaultBranch: main
+  headSha: 4eec31d2191e5200042eb8aa5f9f4b2153db36ba
+  isTemplate: false
+  topics:
+    - ai-tools
+    - android
+    - claude-code
+    - codex
+    - coding-agents
+    - developer-tools
+    - ios
+    - macos
+    - opencode
+    - swift
+    - tauri
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 2.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:49:23.390Z

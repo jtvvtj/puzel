@@ -1,0 +1,69 @@
+id: supabase__agent-skills
+name: agent-skills
+owner: supabase
+repo: supabase/agent-skills
+url: https://github.com/supabase/agent-skills
+homepage: https://supabase.com/docs/guides/getting-started/ai-skills
+description: Agent Skills to help developers using AI agents with Supabase
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - supabase
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3056
+  forks: 267
+  openIssues: 485
+  pushedAt: 2026-11-12T15:32:31Z
+  createdAt: 2026-01-16T07:28:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+  latestRelease:
+    tag: v0.1.9
+    publishedAt: 2026-09-28T09:42:47Z
+  defaultBranch: main
+  headSha: c9be0e931b7930f7d02126d04774d904c381e7d7
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agents
+    - skills
+    - supabase
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 14
+    total: 31
+    deps: 113
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:18.210Z

@@ -1,0 +1,78 @@
+id: carafe-nx__carafe
+name: carafe
+owner: carafe-nx
+repo: carafe-nx/carafe
+url: https://github.com/carafe-nx/carafe
+homepage: null
+description: Desktop app that turns Windows games into Switch apps
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - tauri
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 286
+  forks: 20
+  openIssues: 12
+  pushedAt: 2026-11-12T21:16:55Z
+  createdAt: 2026-10-08T15:43:48Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Rust
+    - TypeScript
+    - CSS
+    - Python
+    - Makefile
+  latestRelease:
+    tag: v0.5.6
+    publishedAt: 2026-11-10T11:59:47Z
+  defaultBranch: main
+  headSha: 73ffb5a7503e8712546f3548150d11740e3000d4
+  isTemplate: false
+  topics:
+    - desktop-app
+    - nintendo-switch
+    - nsp
+    - switch
+    - tauri
+    - windows-games
+    - wine
+    - windows-games-on-switch
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 8
+    deps: 573
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 6.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:28.482Z

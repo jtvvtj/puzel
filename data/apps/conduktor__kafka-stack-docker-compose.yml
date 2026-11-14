@@ -1,0 +1,64 @@
+id: conduktor__kafka-stack-docker-compose
+name: kafka-stack-docker-compose
+owner: conduktor
+repo: conduktor/kafka-stack-docker-compose
+url: https://github.com/conduktor/kafka-stack-docker-compose
+homepage: null
+description: docker compose files to create a fully working kafka stack
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 3629
+  forks: 1337
+  openIssues: 7
+  pushedAt: 2026-10-23T09:33:33Z
+  createdAt: 2016-12-07T04:48:19Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+  latestRelease:
+    tag: v7.2.0
+    publishedAt: 2022-07-11T08:44:12Z
+  defaultBranch: master
+  headSha: bcd56a2510e14936498b22a53a7d96fd21751574
+  isTemplate: false
+  topics:
+    - docker-compose
+    - docker
+    - kafka-schema-registry
+    - kafka
+    - kafka-topics-ui
+    - kafka-rest-proxy
+    - zookeeper
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 15.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:53.563Z

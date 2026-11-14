@@ -18,6 +18,7 @@ stack:
 license: AGPL-3.0
 sources:
   - awesome-flutter
+  - github-search
 metrics:
   stars: 129354
   forks: 20663
@@ -64,6 +65,7 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv: null
 ci:
   state: pending
 verify: null

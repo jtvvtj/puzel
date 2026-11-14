@@ -1,0 +1,78 @@
+id: bluewallet__bluewallet
+name: BlueWallet
+owner: BlueWallet
+repo: BlueWallet/BlueWallet
+url: https://github.com/BlueWallet/BlueWallet
+homepage: https://bluewallet.io
+description: Bitcoin wallet for iOS & Android. Built with React Native
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - finance
+stack:
+  - react-native
+  - react
+  - typescript
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 3357
+  forks: 1087
+  openIssues: 391
+  pushedAt: 2026-11-13T16:05:39Z
+  createdAt: 2018-01-14T20:14:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Swift
+    - Kotlin
+    - Ruby
+    - Python
+  latestRelease:
+    tag: v8.0.2
+    publishedAt: 2026-10-06T18:21:24Z
+  defaultBranch: master
+  headSha: 9b6ff0bb4427a4d0d355a2a1b52b0bdfa471f021
+  isTemplate: false
+  topics:
+    - bitcoin
+    - blockchain
+    - cryptocurrency
+    - reactnative
+    - react-native
+    - bitcoinjs
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 42
+    total: 125
+    deps: 1437
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 9.8
+  ci: 2
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:50.816Z

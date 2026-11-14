@@ -1,0 +1,77 @@
+id: oliverschwendener__ueli
+name: ueli
+owner: oliverschwendener
+repo: oliverschwendener/ueli
+url: https://github.com/oliverschwendener/ueli
+homepage: https://ueli.app
+description: Cross-Platform Keystroke Launcher
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+stack:
+  - react
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4617
+  forks: 272
+  openIssues: 78
+  pushedAt: 2026-11-12T07:10:53Z
+  createdAt: 2016-10-11T04:59:52Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v9.29.1
+    publishedAt: 2026-10-23T11:31:04Z
+  defaultBranch: main
+  headSha: 6845d201d416fd5c564669b3c2e70f77b39d9f36
+  isTemplate: false
+  topics:
+    - keystroke
+    - launcher
+    - productivity
+    - electron
+    - typescript
+    - fluentui
+    - react
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 590
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 16.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:46.108Z

@@ -1,0 +1,91 @@
+id: ytmdesktop__ytmdesktop
+name: ytmdesktop
+owner: ytmdesktop
+repo: ytmdesktop/ytmdesktop
+url: https://github.com/ytmdesktop/ytmdesktop
+homepage: https://ytmdesktop.github.io/
+description: A Desktop App for YouTube Music
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - chat
+  - media
+stack:
+  - vue
+  - electron
+  - fastify
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 6746
+  forks: 647
+  openIssues: 262
+  pushedAt: 2026-11-06T15:48:56Z
+  createdAt: 2018-10-19T16:20:49Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v2.1.0
+    publishedAt: 2026-10-29T00:33:27Z
+  defaultBranch: development
+  headSha: d489670733dbd4af83420e802a069f64481aebc5
+  isTemplate: false
+  topics:
+    - youtube
+    - music
+    - desktop
+    - app
+    - electron
+    - node
+    - javascript
+    - scrobbler
+    - electron-application
+    - youtube-music
+    - linux
+    - windows
+    - mac
+    - youtube-player
+    - music-player
+    - youtube-music-player
+    - discord
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.3
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 4
+    total: 17
+    deps: 419
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 17.8
+  recency: 20
+  scorecard: 6.5
+  ci: 10
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:37.346Z

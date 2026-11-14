@@ -1,0 +1,75 @@
+id: dudude-bit__rubick
+name: rubick
+owner: Dudude-bit
+repo: Dudude-bit/rubick
+url: https://github.com/Dudude-bit/rubick
+homepage: https://rubick.tech
+description: Modern cross-platform Kubernetes GUI client built with Tauri and Rust
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+  - kubernetes
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 77
+  forks: 2
+  openIssues: 1
+  pushedAt: 2026-11-12T14:50:07Z
+  createdAt: 2025-12-18T09:04:30Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - Python
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v4.21.2
+    publishedAt: 2026-09-30T21:09:22Z
+  defaultBranch: main
+  headSha: 68a4670e740a75fba3936f5058b9a658a553007b
+  isTemplate: false
+  topics:
+    - desktop-app
+    - k8s
+    - kubernetes
+    - react
+    - rust
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 1.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:49:41.082Z

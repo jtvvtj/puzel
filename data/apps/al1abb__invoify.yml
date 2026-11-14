@@ -1,0 +1,74 @@
+id: al1abb__invoify
+name: invoify
+owner: al1abb
+repo: al1abb/invoify
+url: https://github.com/al1abb/invoify
+homepage: https://invoify.vercel.app
+description: An invoice generator app built using Next.js, Typescript, and Shadcn
+kind: app
+platforms:
+  - web
+categories:
+  - finance
+  - forms
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 6391
+  forks: 751
+  openIssues: 19
+  pushedAt: 2026-08-24T02:55:34Z
+  createdAt: 2023-09-17T16:56:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 3859b3cbae28ca4ec559db5ef87e41b798740340
+  isTemplate: false
+  topics:
+    - invoice-app
+    - nextjs
+    - nextjs13
+    - react
+    - shadcn-ui
+    - typescript
+    - react-hook-form
+    - zod
+    - invoice-generator
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 17.6
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:29.575Z

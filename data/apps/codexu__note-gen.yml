@@ -22,6 +22,7 @@ stack:
 license: GPL-3.0
 sources:
   - open-source-ios-apps
+  - github-search
 metrics:
   stars: 13017
   forks: 987
@@ -65,10 +66,17 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv:
+    critical: 6
+    criticalUnfixed: 0
+    high: 83
+    total: 301
+    deps: 2257
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 72
+score: 62
 scoreBreakdown:
   stars: 20.1
   recency: 20
@@ -79,7 +87,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 0
   dependencyBot: 0
-  vulns: 0
+  vulns: -10
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:42:55.894Z

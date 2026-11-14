@@ -1,0 +1,59 @@
+id: 255kb__stack-on-a-budget
+name: stack-on-a-budget
+owner: 255kb
+repo: 255kb/stack-on-a-budget
+url: https://github.com/255kb/stack-on-a-budget
+homepage: null
+description: A collection of services with great free tiers for developers on a budget. Sponsored by Mockoon, the best mock API tool. https://mockoon.com
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - finance
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 12494
+  forks: 607
+  openIssues: 0
+  pushedAt: 2026-11-11T07:20:24Z
+  createdAt: 2016-10-12T06:55:09Z
+  primaryLanguage: null
+  languages: []
+  latestRelease: null
+  defaultBranch: master
+  headSha: 81bcbd445b4dc00eaa190a7b27a1bdc072aadbbd
+  isTemplate: false
+  topics:
+    - saas
+    - free
+    - paas
+    - list
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 20
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:43.977Z

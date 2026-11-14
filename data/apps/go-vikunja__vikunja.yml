@@ -20,6 +20,7 @@ license: AGPL-3.0
 sources:
   - awesome-selfhosted
   - github-search
+  - awesome-flutter
 metrics:
   stars: 6042
   forks: 831
@@ -55,10 +56,17 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 4
+    total: 10
+    deps: 1922
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 79
+score: 75
 scoreBreakdown:
   stars: 17.4
   recency: 20
@@ -69,7 +77,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 5
-  vulns: 0
+  vulns: -4
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:32:46.671Z

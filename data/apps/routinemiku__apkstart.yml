@@ -1,0 +1,72 @@
+id: routinemiku__apkstart
+name: apkstart
+owner: RoutineMiku
+repo: RoutineMiku/apkstart
+url: https://github.com/RoutineMiku/apkstart
+homepage: null
+description: Windows 上的安卓应用运行器：双击 APK 即装，应用以独立窗口与桌面图标运行，自持 QEMU 运行时
+kind: app
+platforms:
+  - android
+  - desktop
+categories: []
+stack:
+  - electron
+  - kotlin-android
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2276
+  forks: 174
+  openIssues: 17
+  pushedAt: 2026-11-14T07:13:16Z
+  createdAt: 2026-10-29T13:44:03Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - PowerShell
+    - HTML
+    - CSS
+    - NSIS
+  latestRelease:
+    tag: v0.3.2
+    publishedAt: 2026-11-14T06:32:33Z
+  defaultBranch: main
+  headSha: 0fa5e9011c76e9ea2a10d6f70cb3541146756955
+  isTemplate: false
+  topics:
+    - android
+    - android-x86
+    - apk
+    - electron
+    - emulator
+    - freeform
+    - qemu
+    - windows
+    - wsa
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:54.647Z

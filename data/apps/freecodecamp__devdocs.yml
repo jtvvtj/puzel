@@ -1,0 +1,73 @@
+id: freecodecamp__devdocs
+name: devdocs
+owner: freeCodeCamp
+repo: freeCodeCamp/devdocs
+url: https://github.com/freeCodeCamp/devdocs
+homepage: https://devdocs.io
+description: API Documentation Browser
+kind: app
+platforms:
+  - web
+categories:
+  - docs
+  - devtools
+stack:
+  - rails
+  - typescript
+  - docker
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 39637
+  forks: 2655
+  openIssues: 157
+  pushedAt: 2026-11-13T21:58:55Z
+  createdAt: 2013-10-24T18:16:07Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - JavaScript
+    - SCSS
+    - HTML
+    - CSS
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: ccdcdee721f5dcedbd471d41d53f43fb3355d2fd
+  isTemplate: false
+  topics:
+    - devdocs
+    - documentation
+    - documentation-tool
+    - developer-tools
+    - docs
+    - offline
+    - app
+    - api-documentation
+    - pwa
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.9
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 24.2
+  recency: 20
+  scorecard: 8.9
+  ci: 10
+  license: 10
+  forks: 4.5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:55.434Z

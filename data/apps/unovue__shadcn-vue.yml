@@ -1,0 +1,82 @@
+id: unovue__shadcn-vue
+name: shadcn-vue
+owner: unovue
+repo: unovue/shadcn-vue
+url: https://github.com/unovue/shadcn-vue
+homepage: https://shadcn-vue.com
+description: Vue port of shadcn-ui
+kind: app
+platforms:
+  - web
+categories:
+  - mobile-ui
+stack:
+  - vue
+  - shadcn
+  - typescript
+  - tailwind
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 10811
+  forks: 688
+  openIssues: 124
+  pushedAt: 2026-11-13T23:31:20Z
+  createdAt: 2023-06-26T13:53:23Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - CSS
+    - JavaScript
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v2.9.0
+    publishedAt: 2026-10-28T09:15:21Z
+  defaultBranch: dev
+  headSha: d1bf1b3a2d1a824b19f32d7253a28a43797b8253
+  isTemplate: false
+  topics:
+    - accessible
+    - radix-vue
+    - shadcn
+    - shadcn-ui
+    - ui-kit
+    - ui-library
+    - vue
+    - vue-ui-kit
+    - component-library
+    - reka-ui
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 7
+    criticalUnfixed: 0
+    high: 85
+    total: 196
+    deps: 2440
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 19.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:21.419Z

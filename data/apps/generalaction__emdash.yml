@@ -1,0 +1,83 @@
+id: generalaction__emdash
+name: emdash
+owner: generalaction
+repo: generalaction/emdash
+url: https://github.com/generalaction/emdash
+homepage: https://emdash.com
+description: Emdash is the Open-Source Agentic Development Environment (🧡 YC W26). Run multiple coding agents in parallel. Use any provider.
+kind: app
+platforms:
+  - cli
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 6248
+  forks: 665
+  openIssues: 48
+  pushedAt: 2026-11-10T04:06:25Z
+  createdAt: 2025-08-28T07:19:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Nix
+    - Shell
+  latestRelease:
+    tag: v1.2.11
+    publishedAt: 2026-11-06T11:03:37Z
+  defaultBranch: main
+  headSha: ccc6cce4a41627deb6888db6763f3de5ff0e4e08
+  isTemplate: false
+  topics:
+    - ai
+    - cli
+    - containerization
+    - docker
+    - jira
+    - linear
+    - llm
+    - openai
+    - opensource
+    - orchestration
+    - parallelexecution
+    - terminal
+    - codingagents
+    - gitworktrees
+    - parallel-agents
+    - coding-agents
+    - claude-code
+    - agenticdevelopment
+    - agenticdevelopmentenvironment
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 17.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:55.037Z

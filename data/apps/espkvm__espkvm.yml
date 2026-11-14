@@ -1,0 +1,70 @@
+id: espkvm__espkvm
+name: espkvm
+owner: espkvm
+repo: espkvm/espkvm
+url: https://github.com/espkvm/espkvm
+homepage: https://espkvm.io
+description: "IP-KVM on the ESP32-P4: HDMI capture, USB keyboard and mouse, and a browser console over HTTPS"
+kind: app
+platforms:
+  - web
+categories: []
+stack: []
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 609
+  forks: 47
+  openIssues: 2
+  pushedAt: 2026-11-13T05:54:58Z
+  createdAt: 2026-07-22T20:25:01Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Python
+    - CMake
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v.0.83.1
+    publishedAt: 2026-11-13T06:07:53Z
+  defaultBranch: main
+  headSha: 2f946f12ac3f329f39207168ac5f3e9507de70ac
+  isTemplate: false
+  topics:
+    - esp3
+    - esp32p4
+    - ipkvm
+    - kvm
+    - ipmi-alternative
+    - remote-control
+    - remote-desktop
+    - hdmi-capture
+    - homelab
+    - kvm-over-ip
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:25.117Z

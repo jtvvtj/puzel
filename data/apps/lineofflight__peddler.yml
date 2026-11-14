@@ -1,0 +1,64 @@
+id: lineofflight__peddler
+name: peddler
+owner: lineofflight
+repo: lineofflight/peddler
+url: https://github.com/lineofflight/peddler
+homepage: https://lineofflight.github.io/peddler/
+description: Amazon Selling Partner API (SP-API) in Ruby
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 318
+  forks: 130
+  openIssues: 0
+  pushedAt: 2026-11-14T08:48:49Z
+  createdAt: 2010-03-17T17:46:50Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v5.5.0
+    publishedAt: 2026-06-10T15:47:25Z
+  defaultBranch: main
+  headSha: dea3c9ec6c7a972fe8f5d72bdcd23148ba9900c2
+  isTemplate: false
+  topics:
+    - ruby
+    - ecommerce
+    - amazon
+    - sp-api
+    - selling-partner-api
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 6.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:05:13.821Z

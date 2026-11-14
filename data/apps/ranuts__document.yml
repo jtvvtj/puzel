@@ -1,0 +1,91 @@
+id: ranuts__document
+name: document
+owner: ranuts
+repo: ranuts/document
+url: https://github.com/ranuts/document
+homepage: https://edit.chaxus.com/
+description: Local-first browser editor for Word, Excel, PowerPoint and PDF, with an experimental AI assistant. No Office installation or account required.
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2023
+  forks: 230
+  openIssues: 4
+  pushedAt: 2026-11-06T05:07:31Z
+  createdAt: 2025-06-08T07:29:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - JavaScript
+    - CSS
+    - EJS
+    - Shell
+  latestRelease:
+    tag: v0.0.9
+    publishedAt: 2026-11-02T03:36:21Z
+  defaultBranch: main
+  headSha: d1c9b03263aabe14789297f5c717fefff2fe4f0d
+  isTemplate: false
+  topics:
+    - excel
+    - onlyoffice
+    - pptx
+    - word
+    - editor
+    - wasm
+    - webmcp
+    - document
+    - client-side
+    - docx
+    - local-first
+    - no-server
+    - offline
+    - privacy
+    - pwa
+    - webassembly
+    - ai
+    - ai-assistant
+    - webgpu
+    - webllm
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 249
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 13.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:01.981Z

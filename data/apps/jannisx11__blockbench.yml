@@ -1,0 +1,78 @@
+id: jannisx11__blockbench
+name: blockbench
+owner: JannisX11
+repo: JannisX11/blockbench
+url: https://github.com/JannisX11/blockbench
+homepage: https://www.blockbench.net
+description: Blockbench - A low poly 3D model editor
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - vue
+  - electron
+  - typescript
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 6201
+  forks: 543
+  openIssues: 668
+  pushedAt: 2026-11-05T21:40:21Z
+  createdAt: 2017-06-08T12:33:46Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - CSS
+    - Vue
+    - GLSL
+    - HTML
+  latestRelease:
+    tag: v5.2.2
+    publishedAt: 2026-10-08T21:26:54Z
+  defaultBranch: master
+  headSha: ec0b2827104d0799c153bfb5f867579c0c44652f
+  isTemplate: false
+  topics:
+    - 3d
+    - minecraft
+    - electron
+    - blockbench
+    - low-poly
+    - pixel-art
+    - hytale
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 29
+    total: 74
+    deps: 816
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 17.4
+  recency: 20
+  scorecard: 6.8
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:45.228Z

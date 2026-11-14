@@ -1,0 +1,86 @@
+id: flow-launcher__flow.launcher
+name: Flow.Launcher
+owner: Flow-Launcher
+repo: Flow-Launcher/Flow.Launcher
+url: https://github.com/Flow-Launcher/Flow.Launcher
+homepage: https://flowlauncher.com
+description: ":mag: Quick file search & app launcher for Windows with community-made plugins"
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+stack:
+  - dotnet
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 16024
+  forks: 682
+  openIssues: 263
+  pushedAt: 2026-11-13T18:36:03Z
+  createdAt: 2020-04-21T08:12:15Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - PowerShell
+    - Python
+  latestRelease:
+    tag: v2.1.4
+    publishedAt: 2026-09-20T11:11:21Z
+  defaultBranch: dev
+  headSha: ff99ea05d7ad198de6e26e2878215f7221860dac
+  isTemplate: false
+  topics:
+    - search
+    - launcher
+    - portable
+    - plugins
+    - alfred
+    - spotlight
+    - launchy
+    - wox
+    - productivity
+    - productivity-tools
+    - flow-launcher
+    - finder
+    - listary
+    - windows
+    - desktop
+    - hacktoberfest
+    - application-launcher
+    - keyboard-launcher
+    - raycast
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 52
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 20.9
+  recency: 20
+  scorecard: 6.9
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:31.343Z

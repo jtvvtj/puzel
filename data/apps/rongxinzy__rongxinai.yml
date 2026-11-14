@@ -1,0 +1,91 @@
+id: rongxinzy__rongxinai
+name: RongxinAI
+owner: rongxinzy
+repo: rongxinzy/RongxinAI
+url: https://github.com/rongxinzy/RongxinAI
+homepage: https://www.rongxzyai.com
+description: "Open-source desktop AI agent: built-in free model, local GGUF models via llama.cpp, dispatch tasks from WeChat/Feishu/DingTalk. Files, browser & MCP tools. | 开源桌面 AI 智能体：内置免费模型，llama.cpp 本地 GGUF 模型，微信/飞书/钉钉直接派任务。"
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+  - ai
+stack:
+  - react
+  - electron
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 162
+  forks: 9
+  openIssues: 25
+  pushedAt: 2026-11-14T04:32:01Z
+  createdAt: 2026-05-11T06:46:32Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - JavaScript
+    - C#
+    - Python
+    - CSS
+  latestRelease:
+    tag: v2026.11.12-build.4
+    publishedAt: 2026-11-12T06:16:53Z
+  defaultBranch: main
+  headSha: 959e0392cace587ca282e9f6c4037d1e868ad870
+  isTemplate: false
+  topics:
+    - agentic-ai
+    - context-engineering
+    - ai
+    - ai-agent
+    - ai-agents
+    - ai-assistant
+    - browser-automation
+    - computer-use
+    - desktop-app
+    - dingtalk
+    - electron
+    - feishu
+    - gguf
+    - lark
+    - llama-cpp
+    - llm
+    - local-ai
+    - local-llm
+    - mcp
+    - wechat
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 4.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:55.627Z

@@ -1,0 +1,81 @@
+id: electron__forge
+name: forge
+owner: electron
+repo: electron/forge
+url: https://github.com/electron/forge
+homepage: https://electronforge.io
+description: ":electron: A complete tool for building and publishing Electron applications"
+kind: app
+platforms:
+  - desktop
+categories:
+  - blog-cms
+stack:
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 7173
+  forks: 654
+  openIssues: 225
+  pushedAt: 2026-11-13T17:43:19Z
+  createdAt: 2016-10-05T14:51:53Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - HTML
+    - Batchfile
+    - CSS
+  latestRelease:
+    tag: v8.0.1
+    publishedAt: 2026-09-29T20:33:46Z
+  defaultBranch: main
+  headSha: 280fb548fb78f6a5d8a44192a5af23be0d7a0fb2
+  isTemplate: false
+  topics:
+    - electron
+    - javascript
+    - typescript
+    - macos
+    - webpack
+    - build
+    - linux
+    - package
+    - windows
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 6.8
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 29
+    total: 66
+    deps: 1648
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 10.2
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:52.282Z

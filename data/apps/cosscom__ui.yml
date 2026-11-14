@@ -1,0 +1,77 @@
+id: cosscom__ui
+name: ui
+owner: cosscom
+repo: cosscom/ui
+url: https://github.com/cosscom/ui
+homepage: https://coss.com
+description: coss.com/ui is the official design system of Cal.com
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 10853
+  forks: 566
+  openIssues: 1
+  pushedAt: 2026-11-14T07:44:14Z
+  createdAt: 2024-10-15T10:05:35Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 0da83f8508d3d5fa5ea757015dbf50a73ecd089d
+  isTemplate: false
+  topics:
+    - nextjs
+    - radix-ui
+    - react
+    - tailwindcss
+    - shadcn
+    - shadcn-ui
+    - tanstack-table
+    - base-ui
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 12
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 19.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:21.419Z

@@ -1,0 +1,81 @@
+id: criptogus__hermesoffice
+name: HermesOffice
+owner: criptogus
+repo: criptogus/HermesOffice
+url: https://github.com/criptogus/HermesOffice
+homepage: https://github.com/criptogus/HermesOffice/releases/latest
+description: Free, open-source AI Office suite (Word, Excel, PowerPoint, PDF, Markdown) — macOS build, one-click install
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 629
+  forks: 84
+  openIssues: 23
+  pushedAt: 2026-11-11T08:38:04Z
+  createdAt: 2026-08-04T15:55:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Rust
+    - JavaScript
+    - Python
+    - HTML
+  latestRelease:
+    tag: ho-v0.9.0
+    publishedAt: 2026-10-25T02:15:15Z
+  defaultBranch: main
+  headSha: c4943fc6ea5cf2c21d7b255f283fc16a3410dedc
+  isTemplate: false
+  topics:
+    - univer
+    - agent
+    - ai-native
+    - docx
+    - electron
+    - hermes
+    - local-first
+    - mcp
+    - office-suite
+    - open-source
+    - pdf
+    - pptx
+    - react
+    - typescript
+    - xlsx
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:42.416Z

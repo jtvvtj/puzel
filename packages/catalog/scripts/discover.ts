@@ -1,14 +1,16 @@
 /**
  * DISCOVER — junta candidatos (owner/repo) desde varias fuentes y los guarda en .cache/discovered.json.
- *   pnpm --filter @tgh/catalog discover [--limit N] [--only selfhosted,search,lists,curated]
+ *   pnpm --filter @tgh/catalog discover [--limit N] [--only selfhosted,search,lists,curated,examples] [--merge]
+ * --merge: parte de los candidatos de la corrida anterior (útil con --only para sumar una fuente sin perder el resto).
+ * Los ejemplos oficiales de monorepos (next.js, expo, supabase) van a data/apps/examples.json, no al índice de repos.
+ * Nada se descarga a disco salvo la caché compacta (.cache/discovered.json).
  */
-import { execFileSync } from 'node:child_process'
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { parse as parseYaml } from 'yaml'
-import { fetchReadme, ghGraphql, githubToken, type GqlResult, parseGithubRepo } from '../src/github'
+import { mkdirSync } from 'node:fs'
+import { EXAMPLE_SOURCES, exampleRows, parseSelfhostedYaml, splitDates, splitStars } from '../src/discover-utils'
+import { fetchReadme, ghGraphql, githubToken, type GqlResult } from '../src/github'
+import type { ExampleRow, ExamplesFile } from '../src/index-format'
 import { extractRepoLinks } from '../src/markdown'
-import { CACHE_DIR, P, log, parseArgs, writeJson } from '../src/paths'
+import { CACHE_DIR, P, log, parseArgs, readJson, writeJson } from '../src/paths'
 import type { SourceName } from '../src/schema'
 import type { DiscoveredFile, DiscoveredRepo } from '../src/cache-types'
 import { TOP_SEED } from '../src/top-seed'
@@ -29,31 +31,34 @@ function add(fullName: string, source: SourceName, tags?: string[]) {
 }
 
 // ───────────────────────── awesome-selfhosted-data ─────────────────────────
+/**
+ * Lee software/*.yml vía GraphQL (lista del árbol + blobs por lotes de 100 alias): sin bajar tarballs
+ * ni escribir archivos; todo se procesa en memoria.
+ */
 async function fromSelfhosted() {
-  const dir = join(CACHE_DIR, 'raw', 'awesome-selfhosted-data')
-  rmSync(dir, { recursive: true, force: true })
-  mkdirSync(dir, { recursive: true })
-  const tgz = join(CACHE_DIR, 'raw', 'awesome-selfhosted-data.tar.gz')
-  const res = await fetch('https://codeload.github.com/awesome-selfhosted/awesome-selfhosted-data/tar.gz/refs/heads/master')
-  if (!res.ok) throw new Error(`awesome-selfhosted-data: ${res.status}`)
-  writeFileSync(tgz, Buffer.from(await res.arrayBuffer()))
-  // Solo extraemos software/*.yml (datos, no código).
-  execFileSync('tar', ['-xzf', tgz, '-C', dir, '--strip-components=1', '--wildcards', '*/software/*.yml'])
-  const sw = join(dir, 'software')
+  const repo = { owner: 'awesome-selfhosted', name: 'awesome-selfhosted-data', ref: 'master' }
+  const tree = await ghGraphql<{ repository: { object: { entries: { name: string }[] } | null } | null }>(
+    `query { repository(owner: "${repo.owner}", name: "${repo.name}") { object(expression: "${repo.ref}:software") { ... on Tree { entries { name } } } } }`,
+    {},
+    { log },
+  )
+  const names = (tree.data?.repository?.object?.entries ?? []).map((e) => e.name).filter((n) => /^[\w.+-]+\.ya?ml$/.test(n))
   let n = 0
-  for (const f of readdirSync(sw)) {
-    if (!f.endsWith('.yml')) continue
-    try {
-      const doc = parseYaml(readFileSync(join(sw, f), 'utf8')) as { source_code_url?: string; tags?: string[]; archived?: boolean }
-      const full = doc.source_code_url ? parseGithubRepo(doc.source_code_url) : null
-      if (!full) continue
-      add(full, 'awesome-selfhosted', doc.tags)
+  for (let i = 0; i < names.length; i += 100) {
+    const chunk = names.slice(i, i + 100)
+    const q = `query { repository(owner: "${repo.owner}", name: "${repo.name}") { ${chunk
+      .map((f, j) => `f${j}: object(expression: ${JSON.stringify(`${repo.ref}:software/${f}`)}) { ... on Blob { text } }`)
+      .join('\n')} } }`
+    const res = await ghGraphql<{ repository: Record<string, { text?: string } | null> | null }>(q, {}, { log })
+    for (let j = 0; j < chunk.length; j++) {
+      const text = res.data?.repository?.[`f${j}`]?.text
+      const p = text ? parseSelfhostedYaml(text) : null
+      if (!p) continue
+      add(p.repo, 'awesome-selfhosted', p.tags)
       n++
-    } catch {
-      /* YAML inválido: se ignora */
     }
   }
-  log(`  awesome-selfhosted: ${n} repos en GitHub`)
+  log(`  awesome-selfhosted: ${n} repos en GitHub (de ${names.length} entradas)`)
 }
 
 // ───────────────────────── listas markdown (awesome-*) ─────────────────────────
@@ -77,6 +82,9 @@ const MD_LISTS: MdList[] = [
   { source: 'awesome-vue', repo: 'vuejs/awesome-vue', sections: /^open source$|admin template|official examples|^examples$/i },
   { source: 'awesome-sveltekit', repo: 'janosh/awesome-sveltekit', sections: /sites/i },
   { source: 'open-source-ios-apps', repo: 'dkhamsing/open-source-ios-apps', skip: /bonus|thanks|contact|^contributing|^license/i },
+  { source: 'awesome-react-native', repo: 'ReactNativeNews/React-Native-Apps', skip: /contribut|license|sponsor/i },
+  { source: 'awesome-flutter', repo: 'tortuvshin/open-source-flutter-apps', skip: /contribut|license|sponsor/i },
+  { source: 'awesome-saas-boilerplates', repo: 'EinGuterWaran/awesome-opensource-boilerplates', skip: /contribut|license|sponsor/i },
 ]
 
 async function fromMdLists() {
@@ -98,6 +106,10 @@ const SEARCH_TOPICS = [
   'react-template', 'react-boilerplate', 'vue-template', 'react-native-template', 'react-native-boilerplate', 'expo-template', 'flutter-template', 'flutter-app',
   'self-hosted', 'selfhosted', 'open-source-alternative', 'dashboard-template', 'admin-template', 'admin-dashboard', 'landing-page-template', 'react-native-app',
   'realworld', 'todomvc', 'sveltekit-template', 'nuxt-template', 'laravel-template', 'django-template', 'rails-template', 'electron-app', 'tauri-app', 'expo-app',
+  // ampliación (fase A): más plantillas y apps completas por ecosistema
+  'starter-template', 'project-template', 'saas', 'nextjs-saas', 'saas-kit', 'fullstack-template', 'turborepo', 't3-stack', 'mern-stack', 'remix-template',
+  'astro-template', 'vite-template', 'express-boilerplate', 'fastapi-template', 'nestjs-boilerplate', 'expo', 'flutter-apps', 'flutter-template-app', 'tauri', 'electron',
+  'open-source-app', 'pwa', 'shadcn-ui', 'supabase', 'pocketbase', 'homelab', 'docker-compose', 'admin-panel', 'ecommerce', 'cms',
 ]
 const TEMPLATE_LANGS = ['TypeScript', 'JavaScript', 'Vue', 'Svelte', 'Dart', 'Python', 'PHP', 'Ruby', 'Go', 'Kotlin', 'Swift', 'Astro', 'HTML', 'Rust', 'Elixir', 'C#']
 
@@ -111,8 +123,13 @@ interface SearchData {
 }
 
 let searchCalls = 0
-async function searchAll(base: string, lo: number, hi: number, onRepo: (r: string) => void, limit: number): Promise<number> {
-  const q = `${base} stars:${lo}..${hi}`
+let truncated = 0
+/**
+ * Búsqueda segmentada para esquivar el tope de 1.000 resultados: primero parte el rango de estrellas
+ * (escala log); si un rango de 1 estrella sigue pasando el tope, parte por fecha de creación.
+ */
+async function searchAll(base: string, lo: number, hi: number, onRepo: (r: string) => void, limit: number, created?: [string, string]): Promise<number> {
+  const q = `${base} stars:${lo}..${hi}${created ? ` created:${created[0]}..${created[1]}` : ''}`
   let after: string | null = null
   let got = 0
   for (let page = 0; page < 10; page++) {
@@ -120,17 +137,26 @@ async function searchAll(base: string, lo: number, hi: number, onRepo: (r: strin
     const res: GqlResult<SearchData> = await ghGraphql<SearchData>(SEARCH_Q, { q, after }, { log })
     if (!res.data) break
     const s = res.data.search
-    if (page === 0 && s.repositoryCount > 1000 && hi - lo > 1) {
-      // Partir el rango de estrellas (escala log) para esquivar el tope de 1000.
-      const mid = Math.max(lo + 1, Math.floor(Math.sqrt(lo * hi)))
-      const a = await searchAll(base, lo, mid, onRepo, limit)
-      const b = await searchAll(base, mid + 1, hi, onRepo, limit)
-      return a + b
+    if (page === 0 && s.repositoryCount > 1000) {
+      const byStars = created ? null : splitStars(lo, hi)
+      if (byStars) {
+        let n = 0
+        for (const [a, b] of byStars) n += await searchAll(base, a, b, onRepo, limit)
+        return n
+      }
+      const byDate = splitDates(created?.[0] ?? '2008-01-01', created?.[1] ?? new Date().toISOString().slice(0, 10))
+      if (byDate) {
+        let n = 0
+        for (const r of byDate) n += await searchAll(base, lo, hi, onRepo, limit, r)
+        return n
+      }
+      truncated++
     }
-    for (const n of s.nodes) if (n?.nameWithOwner) {
-      onRepo(n.nameWithOwner)
-      got++
-    }
+    for (const n of s.nodes)
+      if (n?.nameWithOwner) {
+        onRepo(n.nameWithOwner)
+        got++
+      }
     if (res.data.rateLimit.remaining < 200) {
       const w = new Date(res.data.rateLimit.resetAt).getTime() - Date.now() + 2000
       log(`  ⏸ rate limit GraphQL bajo; esperando ${Math.round(w / 1000)}s`)
@@ -157,7 +183,7 @@ async function fromSearch(limit: number) {
     const n = await searchAll(q, MIN_STARS, 1_000_000, (r) => add(r, src), limit)
     log(`  search «${q.replace(common, '').trim()}»: ${n} resultados, +${repos.size - before} nuevos (total ${repos.size})`)
   }
-  log(`  (llamadas de búsqueda GraphQL: ${searchCalls})`)
+  log(`  (llamadas de búsqueda GraphQL: ${searchCalls}; segmentos aún truncados a 1.000: ${truncated})`)
 }
 
 // ───────────────────────── curados / ejemplos oficiales ─────────────────────────
@@ -193,6 +219,32 @@ const CURATED: { repo: string; src: SourceName }[] = [
   { repo: 'yukicountry/realworld-nextjs-rsc', src: 'realworld' },
 ]
 
+// ───────────────────────── ejemplos oficiales en monorepos ─────────────────────────
+/** next.js/examples, expo/examples, supabase/examples → data/apps/examples.json (una fila por carpeta). */
+async function fromExamples(): Promise<ExamplesFile> {
+  const rows: ExampleRow[] = []
+  const perRepo: Record<string, number> = {}
+  const now = new Date().toISOString()
+  type TreeNode = { name: string; type: string; object?: { entries?: TreeNode[] } | null }
+  for (const src of EXAMPLE_SOURCES) {
+    const [owner, name] = src.repo.split('/') as [string, string]
+    const inner = src.depth === 2 ? ' object { ... on Tree { entries { name type } } }' : ''
+    const q = `query { repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)}) { object(expression: ${JSON.stringify(`${src.ref}:${src.dir}`)}) { ... on Tree { entries { name type${inner} } } } } }`
+    const res = await ghGraphql<{ repository: { object: { entries: TreeNode[] } | null } | null }>(q, {}, { log })
+    const top = (res.data?.repository?.object?.entries ?? []).filter((e) => e.type === 'tree')
+    const prefix = src.dir ? `${src.dir}/` : ''
+    const dirs =
+      src.depth === 1
+        ? top.map((e) => ({ path: `${prefix}${e.name}` }))
+        : top.flatMap((c) => (c.object?.entries ?? []).filter((e) => e.type === 'tree').map((e) => ({ path: `${prefix}${c.name}/${e.name}` })))
+    const r = exampleRows(src, dirs, now)
+    perRepo[src.repo] = r.length
+    rows.push(...r)
+    log(`  ejemplos ${src.repo}/${src.dir}: ${r.length}`)
+  }
+  return { v: 1, generatedAt: now, perRepo, rows }
+}
+
 async function main() {
   const { flags } = parseArgs()
   const limit = flags.limit ? Number(flags.limit) : Infinity
@@ -202,11 +254,21 @@ async function main() {
   mkdirSync(CACHE_DIR, { recursive: true })
   const t0 = Date.now()
   log('▶ discover')
+  if (flags.merge) {
+    const prev = readJson<DiscoveredFile | null>(P.discovered, null)
+    for (const r of Object.values(prev?.repos ?? {})) for (const src of r.sources) add(r.repo, src, r.tags)
+    log(`  (merge) ${repos.size} candidatos previos`)
+  }
   for (const t of TOP_SEED) add(t.repo, 'top')
   if (want('curated')) for (const c of CURATED) add(c.repo, c.src)
   if (want('selfhosted')) await fromSelfhosted()
   if (want('lists')) await fromMdLists()
   if (want('search')) await fromSearch(limit)
+  if (want('examples')) {
+    const ex = await fromExamples()
+    // Se guarda solo si se obtuvo algo (un fallo de red no borra el archivo anterior).
+    if (ex.rows.length) writeJson(P.examples, ex, true)
+  }
   const out: DiscoveredFile = { generatedAt: new Date().toISOString(), perSource, repos: Object.fromEntries(repos) }
   writeJson(P.discovered, out)
   log(`✔ discover: ${repos.size} candidatos únicos en ${Math.round((Date.now() - t0) / 1000)}s`)

@@ -1,0 +1,71 @@
+id: electron__asar
+name: asar
+owner: electron
+repo: electron/asar
+url: https://github.com/electron/asar
+homepage: null
+description: Simple extensive tar-like archive format with indexing
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2897
+  forks: 271
+  openIssues: 7
+  pushedAt: 2026-11-14T06:07:40Z
+  createdAt: 2014-09-22T13:04:52Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: v4.3.2
+    publishedAt: 2026-11-12T18:30:25Z
+  defaultBranch: main
+  headSha: 4587f6486d62a78e10f76586f3356c37ead3bab3
+  isTemplate: false
+  topics:
+    - asar
+    - pickle
+    - javascript
+    - electron
+    - chrome
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 3
+    deps: 166
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 10.5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:53.860Z

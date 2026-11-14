@@ -1,0 +1,87 @@
+id: upscayl__upscayl
+name: upscayl
+owner: upscayl
+repo: upscayl/upscayl
+url: https://github.com/upscayl/upscayl
+homepage: https://upscayl.org
+description: "🆙 Upscayl - #1 Free and Open Source AI Image Upscaler for Linux, MacOS and Windows."
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+  - media
+stack:
+  - nextjs
+  - react
+  - electron
+  - firebase
+  - tailwind
+  - shadcn
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 52527
+  forks: 2752
+  openIssues: 50
+  pushedAt: 2026-10-05T19:13:12Z
+  createdAt: 2022-07-30T17:19:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Python
+    - Shell
+  latestRelease:
+    tag: v2.15.0
+    publishedAt: 2024-12-25T13:44:34Z
+  defaultBranch: main
+  headSha: a00d55fee90e0f9435d5eaa86e76700df8199af8
+  isTemplate: false
+  topics:
+    - ai
+    - esrgan
+    - image
+    - upscale
+    - electron
+    - gigapixel
+    - gigapixel-images
+    - image-upscaling
+    - topaz
+    - upscalerimage
+    - upscayl
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 7
+    criticalUnfixed: 0
+    high: 89
+    total: 184
+    deps: 963
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 25
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.6
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:42.418Z

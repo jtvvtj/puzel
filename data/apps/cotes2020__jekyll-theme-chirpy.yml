@@ -1,0 +1,69 @@
+id: cotes2020__jekyll-theme-chirpy
+name: jekyll-theme-chirpy
+owner: cotes2020
+repo: cotes2020/jekyll-theme-chirpy
+url: https://github.com/cotes2020/jekyll-theme-chirpy
+homepage: https://chirpy.cotes.page
+description: A minimal, responsive, and feature-rich Jekyll theme for technical writing.
+kind: app
+platforms:
+  - web
+categories: []
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 10327
+  forks: 7080
+  openIssues: 26
+  pushedAt: 2026-09-10T19:35:17Z
+  createdAt: 2019-01-12T07:37:30Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - SCSS
+    - JavaScript
+    - Shell
+    - Ruby
+  latestRelease:
+    tag: v7.6.0
+    publishedAt: 2026-06-20T13:36:00Z
+  defaultBranch: master
+  headSha: ae1057257b3927d6474deb549bdfafa71244e080
+  isTemplate: false
+  topics:
+    - jekyll-theme
+    - pwa
+    - responsive-web-design
+    - rubygems
+    - jamstack
+    - bootstrap
+    - html5
+    - jekyll
+    - devcontainer
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 19.3
+  recency: 16
+  scorecard: 8
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:55.435Z

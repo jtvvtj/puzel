@@ -1,0 +1,92 @@
+id: trycompai__comp
+name: comp
+owner: trycompai
+repo: trycompai/comp
+url: https://github.com/trycompai/comp
+homepage: https://trycomp.ai
+description: AI Native platform to get companies compliant - Vanta & Drata Alternative
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - nextjs
+  - prisma
+  - tailwind
+  - typescript
+  - docker
+  - react
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2092
+  forks: 451
+  openIssues: 19
+  pushedAt: 2026-11-13T15:14:52Z
+  createdAt: 2025-01-15T20:43:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+    - PLpgSQL
+    - Shell
+  latestRelease:
+    tag: v3.111.1
+    publishedAt: 2026-08-05T19:30:10Z
+  defaultBranch: main
+  headSha: 7fde9f2725c070e6a442f78dd1a2717fdb03bd7a
+  isTemplate: false
+  topics:
+    - ai
+    - audit
+    - authjs
+    - compliance
+    - drata
+    - gdpr
+    - iso27001
+    - nextjs
+    - open
+    - open-source
+    - prisma
+    - security
+    - soc2
+    - t3-stack
+    - tailwindcss
+    - turborepo
+    - vanta
+    - zod
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 10
+    criticalUnfixed: 0
+    high: 115
+    total: 255
+    deps: 2669
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:43:26.739Z

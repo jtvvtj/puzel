@@ -1,0 +1,76 @@
+id: robzilla1738__muse-desktop
+name: muse-desktop
+owner: robzilla1738
+repo: robzilla1738/muse-desktop
+url: https://github.com/robzilla1738/muse-desktop
+homepage: null
+description: Unofficial macOS, Windows, and Linux desktop companion for Muse Code by Robert Courson. Real CLI sessions, voice input, and five themes. Not affiliated with Meta.
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories: []
+stack:
+  - react
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 57
+  forks: 7
+  openIssues: 0
+  pushedAt: 2026-10-20T12:25:00Z
+  createdAt: 2026-10-13T04:32:19Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Objective-C++
+    - HTML
+  latestRelease:
+    tag: v0.2.0
+    publishedAt: 2026-10-13T23:15:19Z
+  defaultBranch: main
+  headSha: 874f98e49853a4787687f2a465446161c5ed4b08
+  isTemplate: false
+  topics:
+    - desktop-app
+    - electron
+    - macos
+    - muse-code
+    - react
+    - sparkle
+    - typescript
+    - unofficial
+    - linux
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:20.569Z

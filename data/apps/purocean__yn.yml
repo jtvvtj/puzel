@@ -1,0 +1,93 @@
+id: purocean__yn
+name: yn
+owner: purocean
+repo: purocean/yn
+url: https://github.com/purocean/yn
+homepage: https://yank-note.com
+description: A highly extensible Markdown editor featuring version control, AI Copilot, document annotations, mind maps, document encryption, executable code snippets, chart embedding, HTML applets, plugins, and macro replacement. Its integrated sidebar terminal makes working with AI faster and more convenient.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - vue
+  - electron
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 6783
+  forks: 923
+  openIssues: 66
+  pushedAt: 2026-11-13T13:39:10Z
+  createdAt: 2018-01-29T05:30:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - CSS
+    - SCSS
+    - HTML
+  latestRelease:
+    tag: v3.93.1
+    publishedAt: 2026-10-17T04:43:07Z
+  defaultBranch: develop
+  headSha: 5822804b83c9492cca2992203e72d74a0b460c8f
+  isTemplate: false
+  topics:
+    - vue
+    - markdown
+    - monaco-editor
+    - notebook
+    - koa2
+    - vscode
+    - electron
+    - markdown-it
+    - markdown-editor
+    - editor
+    - plantuml
+    - mermaid
+    - drawio
+    - openai
+    - reveal-js
+    - chatgpt
+    - gemini
+    - deepseek
+    - agent
+    - opencode
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 58
+    total: 138
+    deps: 1355
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 17.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:37.346Z

@@ -1,0 +1,91 @@
+id: egmtm__egm-downloader
+name: EGM-Downloader
+owner: egmtm
+repo: egmtm/EGM-Downloader
+url: https://github.com/egmtm/EGM-Downloader
+homepage: https://egmdownloader.app
+description: Free, open source video and audio downloader for 1000+ sites. Native desktop apps for Windows, macOS and Linux, built on yt-dlp. No terminal, no account, zero telemetry.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - electron
+  - flask
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 203
+  forks: 16
+  openIssues: 0
+  pushedAt: 2026-11-14T06:38:03Z
+  createdAt: 2026-04-24T07:58:33Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - Shell
+    - NSIS
+    - C
+  latestRelease:
+    tag: v1.5.3.2
+    publishedAt: 2026-11-13T21:48:54Z
+  defaultBranch: main
+  headSha: 9d48a7a3e27c8b291fc32b553c0870a7e27618c1
+  isTemplate: false
+  topics:
+    - cross-platform
+    - desktop-app
+    - electron
+    - flask
+    - javascript
+    - python
+    - video-downloader
+    - youtube-downloader
+    - yt-dlp
+    - audio-downloader
+    - media-downloader
+    - downloader
+    - media-downloader-gui
+    - mp3-downloader
+    - subtitles
+    - youtube-playlist-downloader
+    - yt-dlp-gui
+    - livestream
+    - privacy-first
+    - sponsorblock
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 388
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 5.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:46.487Z

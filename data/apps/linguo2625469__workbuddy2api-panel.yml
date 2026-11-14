@@ -1,0 +1,72 @@
+id: linguo2625469__workbuddy2api-panel
+name: workbuddy2api-panel
+owner: linguo2625469
+repo: linguo2625469/workbuddy2api-panel
+url: https://github.com/linguo2625469/workbuddy2api-panel
+homepage: null
+description: 把腾讯WorkBuddy账号变成 OpenAI 兼容 API 的多账号网关，同时自动完成任务中心全部任务，附 Web 管理面板（账号池可视化 / 积分任务 / 配置热更新）。基于 Sliverkiss/workbuddy2api 的增强分支
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - ai
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4844
+  forks: 1734
+  openIssues: 7
+  pushedAt: 2026-10-21T03:05:08Z
+  createdAt: 2026-09-12T05:13:46Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - HTML
+    - Python
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v1.13.0
+    publishedAt: 2026-10-08T00:49:33Z
+  defaultBranch: main
+  headSha: 73a7560efc7a88ebd9865db4c71ae7f6d85859f8
+  isTemplate: false
+  topics:
+    - admin-panel
+    - codebuddy
+    - gateway
+    - golang
+    - openai-api
+    - reverse-proxy
+    - workbuddy
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 16.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:04:53.950Z

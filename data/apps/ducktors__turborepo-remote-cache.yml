@@ -1,0 +1,73 @@
+id: ducktors__turborepo-remote-cache
+name: turborepo-remote-cache
+owner: ducktors
+repo: ducktors/turborepo-remote-cache
+url: https://github.com/ducktors/turborepo-remote-cache
+homepage: https://ducktors.github.io/turborepo-remote-cache/
+description: Open source implementation of the Turborepo custom remote cache server.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - fastify
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1493
+  forks: 154
+  openIssues: 7
+  pushedAt: 2026-11-13T17:24:14Z
+  createdAt: 2021-12-17T19:38:35Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v3.0.3
+    publishedAt: 2026-10-29T10:08:07Z
+  defaultBranch: main
+  headSha: c0de8f5fc1a38b751c2a4b0e31e8ca293aacaefb
+  isTemplate: false
+  topics:
+    - monorepo
+    - turborepo
+    - fastify
+    - nodejs
+    - vercel
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.3
+  scorecardDate: 2026-11-13T17:24:32Z
+  scorecardVulns: 0
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 39
+    total: 92
+    deps: 996
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 12.3
+  recency: 20
+  scorecard: 11
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:43:26.739Z

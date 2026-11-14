@@ -1,0 +1,70 @@
+id: nikhilbadyal__docker-py-revanced
+name: docker-py-revanced
+owner: nikhilbadyal
+repo: nikhilbadyal/docker-py-revanced
+url: https://github.com/nikhilbadyal/docker-py-revanced
+homepage: http://www.nikhilbadyal.com/docker-py-revanced/
+description: One Click Python util to build all Revanced apps.
+kind: app
+platforms:
+  - web
+categories:
+  - media
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 654
+  forks: 431
+  openIssues: 2
+  pushedAt: 2026-11-14T04:43:02Z
+  createdAt: 2022-08-12T15:35:26Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: Build-2026.11.07-00.41.09
+    publishedAt: 2026-11-06T19:14:47Z
+  defaultBranch: main
+  headSha: ed070317cab19862bcc4a01232900e3061df6d3c
+  isTemplate: false
+  topics:
+    - docker
+    - docker-compose
+    - python
+    - revanced
+    - vanced
+    - youtube
+    - revanced-patches
+    - telegram
+    - revanced-music
+    - revanced-youtube
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 9.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:17.728Z

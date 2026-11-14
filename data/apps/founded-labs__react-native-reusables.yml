@@ -1,0 +1,81 @@
+id: founded-labs__react-native-reusables
+name: react-native-reusables
+owner: founded-labs
+repo: founded-labs/react-native-reusables
+url: https://github.com/founded-labs/react-native-reusables
+homepage: https://reactnativereusables.com
+description: Bringing shadcn/ui to React Native. Beautifully crafted components with Nativewind/Uniwind, open source, and almost as easy to use.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - shadcn
+  - typescript
+  - tailwind
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 8729
+  forks: 320
+  openIssues: 16
+  pushedAt: 2026-11-13T15:36:06Z
+  createdAt: 2023-12-16T16:47:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: rn-primitives@1.4.0
+    publishedAt: 2026-03-28T01:38:20Z
+  defaultBranch: main
+  headSha: da1e1f222aaf8dcd6c55aaa6307a28831c1697f4
+  isTemplate: false
+  topics:
+    - expo
+    - react-native
+    - react-native-web
+    - shadcn-ui
+    - radix-ui
+    - react-native-reusables
+    - shadcn
+    - ui
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 8
+    criticalUnfixed: 0
+    high: 83
+    total: 204
+    deps: 1973
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 18.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:01.104Z

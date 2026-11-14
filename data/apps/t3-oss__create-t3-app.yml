@@ -22,6 +22,7 @@ license: MIT
 sources:
   - top
   - curated
+  - github-search
 metrics:
   stars: 29235
   forks: 1552
@@ -60,10 +61,17 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv:
+    critical: 9
+    criticalUnfixed: 0
+    high: 97
+    total: 217
+    deps: 1417
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 61
+score: 51
 scoreBreakdown:
   stars: 23.1
   recency: 7
@@ -74,7 +82,7 @@ scoreBreakdown:
   releases: 2
   securityPolicy: 0
   dependencyBot: 0
-  vulns: 0
-tier: T1
+  vulns: -10
+tier: T0
 top: true
 updatedAt: 2026-11-14T00:22:52.227Z

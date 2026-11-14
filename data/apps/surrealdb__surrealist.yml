@@ -1,0 +1,89 @@
+id: surrealdb__surrealist
+name: surrealist
+owner: surrealdb
+repo: surrealdb/surrealist
+url: https://github.com/surrealdb/surrealist
+homepage: https://app.surrealdb.com
+description: Surrealist is the ultimate way to visually manage your SurrealDB database
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - auth
+stack:
+  - react
+  - tauri
+  - graphql
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1307
+  forks: 122
+  openIssues: 35
+  pushedAt: 2026-11-12T15:16:15Z
+  createdAt: 2022-12-11T22:18:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - NSIS
+    - Rust
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: surrealist-v3.9.13
+    publishedAt: 2026-10-03T00:10:12Z
+  defaultBranch: main
+  headSha: 3f0798f396bb4015cb2c3385679803df673736f7
+  isTemplate: false
+  topics:
+    - sql
+    - surrealdb
+    - surql
+    - surrealql
+    - desktop
+    - macos
+    - windows
+    - react
+    - linux
+    - database
+    - webapp
+    - authentication
+    - rust
+    - schema
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 1
+    total: 41
+    deps: 683
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:24.187Z

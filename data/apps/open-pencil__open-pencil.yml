@@ -1,0 +1,81 @@
+id: open-pencil__open-pencil
+name: open-pencil
+owner: open-pencil
+repo: open-pencil/open-pencil
+url: https://github.com/open-pencil/open-pencil
+homepage: https://openpencil.dev
+description: AI-native design editor. Open-source Figma alternative.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+  - design
+stack:
+  - react
+  - vue
+  - tauri
+  - hono
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 9842
+  forks: 1065
+  openIssues: 87
+  pushedAt: 2026-11-14T08:45:28Z
+  createdAt: 2026-02-27T12:48:35Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - Rust
+    - JavaScript
+    - Yacc
+    - Swift
+  latestRelease:
+    tag: v0.16.0
+    publishedAt: 2026-10-14T12:37:16Z
+  defaultBranch: master
+  headSha: 773bf83d8b8e0aeda007b00fd4bef9a101b5ec83
+  isTemplate: false
+  topics:
+    - ai
+    - collaboration
+    - design-editor
+    - figma-alternative
+    - open-source
+    - skia
+    - tauri
+    - vue
+    - webgpu
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: pending
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 19.1
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:57.503Z

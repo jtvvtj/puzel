@@ -1,0 +1,94 @@
+id: btsouth__toolport
+name: toolport
+owner: btsouth
+repo: btsouth/toolport
+url: https://github.com/btsouth/toolport
+homepage: https://toolport.app
+description: Local-first MCP gateway. Set up MCP servers once and use them in every AI client, with secrets in the OS keychain, tool integrity checks and quarantine, and on-demand tool search for clients that load every tool.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 241
+  forks: 67
+  openIssues: 2
+  pushedAt: 2026-11-14T02:52:41Z
+  createdAt: 2026-06-19T19:42:40Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - Shell
+    - PowerShell
+    - Python
+  latestRelease:
+    tag: v2.3.5
+    publishedAt: 2026-11-14T02:04:46Z
+  defaultBranch: main
+  headSha: 3ab82bc63f22114612c00f39fd26d0f338414cbe
+  isTemplate: false
+  topics:
+    - ai
+    - claude
+    - cursor
+    - developer-tools
+    - gateway
+    - llm
+    - mcp
+    - model-context-protocol
+    - react
+    - rust
+    - tauri
+    - ai-agents
+    - anthropic
+    - local-first
+    - mcp-server
+    - vscode
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 13
+    deps: 1570
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:37.396Z
