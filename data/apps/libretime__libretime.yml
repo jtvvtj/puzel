@@ -1,0 +1,75 @@
+id: libretime__libretime
+name: libretime
+owner: libretime
+repo: libretime/libretime
+url: https://github.com/libretime/libretime
+homepage: http://libretime.org
+description: "LibreTime: Radio Broadcast & Automation Platform"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 938
+  forks: 249
+  openIssues: 139
+  pushedAt: 2026-11-07T12:20:40Z
+  createdAt: 2017-02-19T14:07:26Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - Python
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: 4.5.0
+    publishedAt: 2025-07-16T18:36:38Z
+  defaultBranch: main
+  headSha: b8df523b0689bbe69a10b7483914a3c96c9bd606
+  isTemplate: false
+  topics:
+    - radio
+    - broadcasting
+    - airtime
+    - liquidsoap
+    - broadcast
+    - online-radio
+    - radio-station
+    - libretime
+    - audio
+    - audio-applications
+    - audio-library
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.8
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:49.706Z

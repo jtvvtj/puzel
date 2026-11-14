@@ -1,0 +1,86 @@
+id: distr-sh__distr
+name: distr
+owner: distr-sh
+repo: distr-sh/distr
+url: https://github.com/distr-sh/distr
+homepage: https://distr.sh/docs/
+description: The Open Source control plane for self-hosted, BYOC, and on-prem deployments. Everything you need to distribute applications to self-hosted customers out of the box. Supporting Docker Compose, Docker Swarm and Helm based applications.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - angular
+  - go
+  - tailwind
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1249
+  forks: 60
+  openIssues: 1
+  pushedAt: 2026-11-13T21:23:22Z
+  createdAt: 2024-11-19T13:14:16Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - MDX
+    - TypeScript
+    - HTML
+    - Astro
+    - JavaScript
+  latestRelease:
+    tag: 4.10.0
+    publishedAt: 2026-11-11T10:00:31Z
+  defaultBranch: main
+  headSha: 53601e51d6f20d1593cbcde9e4e33d0e842f3187
+  isTemplate: false
+  topics:
+    - angular
+    - cloud
+    - go
+    - golang
+    - software-distribution
+    - docker-compose
+    - kubernetes
+    - on-prem
+    - on-premises
+    - distr
+    - byoc
+    - docker-swarm
+    - helm
+    - self-hosted
+    - alerts
+    - license-management
+    - logs
+    - oberservability
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 11.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:48.666Z

@@ -1,0 +1,72 @@
+id: viren070__aiostreams
+name: AIOStreams
+owner: Viren070
+repo: Viren070/AIOStreams
+url: https://github.com/Viren070/AIOStreams
+homepage: https://aiostreams.org/
+description: AIOStreams brings your Stremio addons, debrid services and Usenet together into one list, filtered, sorted and formatted your way, and plays it in Stremio or in its own apps for every screen.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 3156
+  forks: 942
+  openIssues: 217
+  pushedAt: 2026-11-14T00:47:44Z
+  createdAt: 2024-12-22T21:55:55Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - Kotlin
+    - Rust
+    - C
+    - JavaScript
+  latestRelease:
+    tag: v2.37.0
+    publishedAt: 2026-10-23T16:32:29Z
+  defaultBranch: main
+  headSha: 8eb12ba680775d546cc2e9bf84c966568326fbcd
+  isTemplate: false
+  topics:
+    - stremio
+    - stremio-addons
+    - self-hosted
+    - usenet
+    - debrid
+    - jellyfin
+    - streaming
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 15
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:12.516Z

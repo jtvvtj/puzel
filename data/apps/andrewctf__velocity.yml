@@ -1,0 +1,88 @@
+id: andrewctf__velocity
+name: velocity
+owner: AndrewCTF
+repo: AndrewCTF/velocity
+url: https://github.com/AndrewCTF/velocity
+homepage: https://projectvelocity.org
+description: "Self-hosted flight and ship tracker that keeps its own history: rewind any moment, every contact with its source and age. No API keys."
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - fastapi
+  - supabase
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 155
+  forks: 24
+  openIssues: 22
+  pushedAt: 2026-10-23T08:21:50Z
+  createdAt: 2026-06-12T15:57:09Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v1.2.0
+    publishedAt: 2026-10-22T04:33:10Z
+  defaultBranch: master
+  headSha: 283b9ca931e9a6ec3fc4b780894855a2c4b9e62d
+  isTemplate: false
+  topics:
+    - 3d-globe
+    - adsb
+    - aircraft-tracking
+    - ais
+    - cesium
+    - fastapi
+    - flight-tracking
+    - geoint
+    - geospatial
+    - intelligence-analysis
+    - keyless
+    - open-source-intelligence
+    - osint
+    - python
+    - react
+    - satellite-tracking
+    - self-hosted
+    - typescript
+    - vessel-tracking
+    - mcp-server
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 4.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:38.763Z

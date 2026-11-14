@@ -1,0 +1,82 @@
+id: watt-mind__coach
+name: coach
+owner: watt-mind
+repo: watt-mind/coach
+url: https://github.com/watt-mind/coach
+homepage: https://coachwatts.com
+description: Your open source AI coach and unified fitness dashboard.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ai
+  - health
+stack:
+  - nuxt
+  - react
+  - vue
+  - prisma
+  - postgres
+  - tailwind
+  - stripe
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 109
+  forks: 30
+  openIssues: 43
+  pushedAt: 2026-11-11T18:40:03Z
+  createdAt: 2025-12-03T23:40:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - HTML
+    - MDX
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.5.25
+    publishedAt: 2026-07-11T16:38:19Z
+  defaultBranch: master
+  headSha: 4d8d65c297cb326897b74553ee4766ead971b6a7
+  isTemplate: false
+  topics:
+    - ai-coach
+    - endurance-sports
+    - cycling
+    - fitness
+    - running
+    - self-hosted
+    - training
+    - typescript
+    - wasp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 2.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:50.296Z

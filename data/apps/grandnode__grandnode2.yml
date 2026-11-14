@@ -1,0 +1,76 @@
+id: grandnode__grandnode2
+name: grandnode2
+owner: grandnode
+repo: grandnode/grandnode2
+url: https://github.com/grandnode/grandnode2
+homepage: https://grandnode.com/
+description: Open-source eCommerce platform for C# and ASP.NET Core 10 with MongoDB. Build multi-store shops and multi-vendor marketplaces with B2B/B2C, REST API, plugins, Vue 3 and Docker.
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+stack:
+  - dotnet
+  - mongodb
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-vue
+metrics:
+  stars: 1344
+  forks: 554
+  openIssues: 5
+  pushedAt: 2026-11-13T22:43:09Z
+  createdAt: 2021-05-10T14:07:03Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - JavaScript
+    - CSS
+    - SCSS
+    - Dockerfile
+  latestRelease:
+    tag: 2.4.1
+    publishedAt: 2026-11-06T05:22:09Z
+  defaultBranch: develop
+  headSha: e19894c3ff85f5ca37421deaf0419ffa8d40d427
+  isTemplate: false
+  topics:
+    - ecommerce
+    - mongodb
+    - nosql
+    - csharp
+    - ecommerce-platform
+    - dotnet
+    - aspnet-core
+    - docker
+    - multi-vendor
+    - multi-store
+    - online-shop
+    - shoppingcart
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 11.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:00.755Z

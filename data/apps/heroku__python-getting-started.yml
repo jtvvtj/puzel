@@ -1,0 +1,61 @@
+id: heroku__python-getting-started
+name: python-getting-started
+owner: heroku
+repo: heroku/python-getting-started
+url: https://github.com/heroku/python-getting-started
+homepage: https://devcenter.heroku.com/articles/getting-started-with-python
+description: Getting Started with Python on Heroku
+kind: example
+platforms:
+  - web
+categories: []
+stack:
+  - django
+license: Unlicense
+sources:
+  - github-search
+metrics:
+  stars: 851
+  forks: 1786
+  openIssues: 1
+  pushedAt: 2026-11-03T18:27:25Z
+  createdAt: 2014-07-17T10:32:00Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Procfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 561bc55e4aaf22f98c040611fd613994547b31bb
+  isTemplate: true
+  topics:
+    - python
+    - heroku
+    - sample-app
+    - heroku-languages
+    - django
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.4
+  scorecardDate: 2022-11-28
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 10.3
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:05.006Z

@@ -1,0 +1,82 @@
+id: djkurlander__knock-knock
+name: knock-knock
+owner: djkurlander
+repo: djkurlander/knock-knock
+url: https://github.com/djkurlander/knock-knock
+homepage: https://knock-knock.net
+description: "Knock-Knock: A Live, Multi-Protocol Honeypot Dashboard of Internet Break-in Attempts - 13 Protocols, an Extensible Framework, and a Threat-Intelligence Database Serving a Public IP Blocklist Feed"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - email
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 214
+  forks: 11
+  openIssues: 0
+  pushedAt: 2026-11-11T01:23:54Z
+  createdAt: 2026-01-27T08:11:56Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v3.0.0
+    publishedAt: 2026-07-26T18:32:24Z
+  defaultBranch: master
+  headSha: 29699549057efcd8120123421cf48c30c993d331
+  isTemplate: false
+  topics:
+    - bots
+    - dashboard
+    - ssh
+    - honeypot
+    - ftp
+    - http
+    - rdp
+    - sip
+    - smb
+    - smtp
+    - telnet
+    - blocklist
+    - cybersecurity
+    - docker
+    - extensible
+    - python
+    - security
+    - self-hosted
+    - threat-intelligence
+    - visualizations
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:14.490Z

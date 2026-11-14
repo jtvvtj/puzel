@@ -1,0 +1,85 @@
+id: notivn__aievv2
+name: AIEVv2
+owner: notivn
+repo: notivn/AIEVv2
+url: https://github.com/notivn/AIEVv2
+homepage: https://noti.vn
+description: "Automatic AI video editing: Claude directs HyperFrames (HTML + GSAP motion graphics) and Remotion (timeline assembly). Karaoke subtitles, kinetic typography, sound effects, a timeline editor, text-to-video, video translation and dubbing - self-hosted web dashboard, built for Vietnamese."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ai
+  - media
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 142
+  forks: 66
+  openIssues: 1
+  pushedAt: 2026-11-13T01:53:34Z
+  createdAt: 2026-10-26T23:12:53Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - JavaScript
+    - CSS
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v2.0.2
+    publishedAt: 2026-10-31T02:41:49Z
+  defaultBranch: main
+  headSha: b11efbdf9ce007100701eca69ae7127e7da51e56
+  isTemplate: false
+  topics:
+    - ai-video-editor-sdk
+    - claude
+    - claude-agent-sdk
+    - claude-ai
+    - claude-code
+    - claude-skills
+    - edit-video
+    - edit-videos
+    - ffmpeg
+    - hyperframes
+    - motion-graphics
+    - remotion
+    - self-hosted
+    - video-editing
+    - video-translation
+    - video-translations
+    - videos
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 3.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:55.611Z

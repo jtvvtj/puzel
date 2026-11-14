@@ -1,0 +1,85 @@
+id: mulgadc__spinifex
+name: spinifex
+owner: mulgadc
+repo: mulgadc/spinifex
+url: https://github.com/mulgadc/spinifex
+homepage: https://mulgadc.com/spinifex
+description: Open-source, AWS-compatible cloud for bare-metal, edge and on-premise. Run existing AWS CLI, SDK and Terraform workflows against EC2, EBS, S3, VPC, IAM, EKS and RDS on your own servers.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - ai
+stack:
+  - go
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 420
+  forks: 27
+  openIssues: 1
+  pushedAt: 2026-11-13T10:26:58Z
+  createdAt: 2025-01-27T08:12:48Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - HCL
+    - Makefile
+    - Python
+  latestRelease:
+    tag: v1.24.0
+    publishedAt: 2026-11-03T00:20:23Z
+  defaultBranch: main
+  headSha: bafcf7240acd5d54bb672887a8847995413e3dd1
+  isTemplate: false
+  topics:
+    - aws
+    - ebs
+    - ec2
+    - private-cloud
+    - s3
+    - edge-ai
+    - edge-computing
+    - aws-compatible
+    - bare-metal
+    - baremetal
+    - cloud-infrastructure
+    - iam
+    - kvm
+    - offline-first
+    - open-source-cloud
+    - qemu
+    - self-hosted
+    - sovereign
+    - sovereign-cloud
+    - vpc
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 7.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:57.901Z

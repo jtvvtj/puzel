@@ -1,0 +1,72 @@
+id: grocy__grocy
+name: grocy
+owner: grocy
+repo: grocy/grocy
+url: https://github.com/grocy/grocy
+homepage: https://grocy.info
+description: ERP beyond your fridge - Grocy is a web-based self-hosted groceries & household management solution for your home
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm-erp
+stack: []
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 9677
+  forks: 834
+  openIssues: 141
+  pushedAt: 2026-11-13T08:10:15Z
+  createdAt: 2017-04-15T19:45:44Z
+  primaryLanguage: Blade
+  languages:
+    - Blade
+    - JavaScript
+    - PHP
+    - CSS
+    - Batchfile
+    - Shell
+  latestRelease:
+    tag: v4.7.1
+    publishedAt: 2026-09-04T15:57:06Z
+  defaultBranch: master
+  headSha: 146f73af47fe65f806b6eea0ac5f3bee7cb62cb5
+  isTemplate: false
+  topics:
+    - self-hosted
+    - food
+    - home
+    - erp
+    - groceries
+    - ownyourdata
+    - grocy
+    - php
+    - meal-planner
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.8
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 19.1
+  recency: 20
+  scorecard: 5.7
+  ci: 0
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:40.197Z

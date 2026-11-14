@@ -1,0 +1,73 @@
+id: rfsbraz__deleterr
+name: deleterr
+owner: rfsbraz
+repo: rfsbraz/deleterr
+url: https://github.com/rfsbraz/deleterr
+homepage: https://rfsbraz.github.io/deleterr/
+description: Automated Plex media cleanup with watch-based rules, smart exclusions, and "Leaving Soon" notifications via Radarr, Sonarr & Tautulli.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 339
+  forks: 14
+  openIssues: 20
+  pushedAt: 2026-11-13T15:17:56Z
+  createdAt: 2023-08-02T22:05:27Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v0.3.2
+    publishedAt: 2026-11-09T10:02:56Z
+  defaultBranch: main
+  headSha: dee98fe106a933f00313d6191e0bba5c479224ca
+  isTemplate: false
+  topics:
+    - overseerr
+    - plex
+    - plex-media-server
+    - plex-server
+    - python
+    - radarr
+    - radarr-api
+    - sonarr
+    - sonarr-api
+    - sonarr3
+    - tautulli
+    - tautulli-api
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 6.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:40.521Z

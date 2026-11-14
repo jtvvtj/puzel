@@ -1,0 +1,77 @@
+id: cod-e-codes__marchat
+name: marchat
+owner: Cod-e-Codes
+repo: Cod-e-Codes/marchat
+url: https://github.com/Cod-e-Codes/marchat
+homepage: https://github.com/Cod-e-Codes/marchat
+description: "Terminal chat for developers: Go WebSocket server + Bubble Tea TUI client, optional E2E, reactions, DMs, channels, plugins, files, code snippets, admin UI. Backends: SQLite, PostgreSQL, or MySQL. Self-hosted."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - chat
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 139
+  forks: 9
+  openIssues: 0
+  pushedAt: 2026-10-17T04:52:53Z
+  createdAt: 2025-07-16T15:48:32Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - PowerShell
+    - Shell
+    - Ruby
+    - Dockerfile
+  latestRelease:
+    tag: v1.3.8
+    publishedAt: 2026-10-01T17:48:40Z
+  defaultBranch: main
+  headSha: 3440f099e4b8cae8832ed3045586e933c7917c4d
+  isTemplate: false
+  topics:
+    - go
+    - golang
+    - admin-panel
+    - code-snippets
+    - plugins
+    - direct-message
+    - e2e
+    - file-share
+    - messaging
+    - self-hosted
+    - chat
+    - tui
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:04.824Z

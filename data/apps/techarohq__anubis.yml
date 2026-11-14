@@ -1,0 +1,67 @@
+id: techarohq__anubis
+name: anubis
+owner: TecharoHQ
+repo: TecharoHQ/anubis
+url: https://github.com/TecharoHQ/anubis
+homepage: https://anubis.techaro.lol/
+description: Weighs the soul of incoming HTTP requests to stop AI crawlers
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - go
+  - rust
+  - typescript
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 24155
+  forks: 821
+  openIssues: 333
+  pushedAt: 2026-11-09T00:37:14Z
+  createdAt: 2025-03-17T17:35:28Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - JavaScript
+    - Rust
+    - templ
+  latestRelease:
+    tag: v1.28.2
+    publishedAt: 2026-10-23T05:58:13Z
+  defaultBranch: main
+  headSha: f197f9a6235d255000c7b654ac478354a6e4bd02
+  isTemplate: false
+  topics:
+    - defense
+    - security
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 22.4
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:26.596Z

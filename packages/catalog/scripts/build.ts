@@ -93,6 +93,11 @@ function main() {
     process.exit(1)
   }
   log(`✔ ${entries.length} YAML válidos`)
+  // Entradas T0 (sin YAML) desde la caché de `score`; el YAML manda si existe (verify, ediciones a mano).
+  const withYaml = new Set(entries.map((e) => e.id))
+  const cached = readJson<AppEntry[]>(P.scored, [])
+  for (const e of cached) if (!withYaml.has(e.id)) entries.push(e)
+  log(`  + ${entries.length - withYaml.size} entradas T0 desde .cache/scored.json`)
   if (flags.check) return
 
   entries.sort((a, b) => b.score - a.score || b.metrics.stars - a.metrics.stars)
@@ -111,7 +116,7 @@ function main() {
     notFound: prevStats.notFound ?? 0,
     excluded: prevStats.excluded ?? {},
     indexed: entries.length,
-    yaml: prevStats.yaml ?? entries.length,
+    yaml: withYaml.size,
     tiers,
     kinds,
     bySource,

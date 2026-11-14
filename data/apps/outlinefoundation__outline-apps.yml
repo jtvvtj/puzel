@@ -1,0 +1,77 @@
+id: outlinefoundation__outline-apps
+name: outline-apps
+owner: OutlineFoundation
+repo: OutlineFoundation/outline-apps
+url: https://github.com/OutlineFoundation/outline-apps
+homepage: https://getoutline.org/
+description: Outline Client and Manager. Outline Manager makes it easy to create your own VPN server. Outline Client lets you share access to your VPN with anyone in your network, giving them access to the free and open internet.
+kind: app
+platforms:
+  - ios
+  - android
+  - desktop
+categories: []
+stack:
+  - electron
+  - kotlin-android
+  - go
+  - typescript
+license: Apache-2.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 9281
+  forks: 1469
+  openIssues: 465
+  pushedAt: 2026-11-12T10:45:12Z
+  createdAt: 2018-03-13T21:42:30Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - JavaScript
+    - Swift
+    - Java
+    - Shell
+  latestRelease:
+    tag: v1.10.1
+    publishedAt: 2023-03-20T21:16:19Z
+  defaultBranch: master
+  headSha: 22ef5924107dfc67c7c6fd61197479945560e146
+  isTemplate: false
+  topics:
+    - android
+    - ios
+    - macos
+    - chromeos
+    - windows
+    - electron
+    - linux
+    - shadowsocks
+    - cordova
+    - outline
+    - outline-vpn
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:45.743Z

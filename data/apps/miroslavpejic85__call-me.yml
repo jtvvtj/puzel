@@ -1,0 +1,84 @@
+id: miroslavpejic85__call-me
+name: call-me
+owner: miroslavpejic85
+repo: miroslavpejic85/call-me
+url: https://github.com/miroslavpejic85/call-me
+homepage: https://cme.mirotalk.com
+description: 📞 Open-source, self-hosted WebRTC click-to-call solution for websites. Add a video Call-Me button and let visitors instantly connect with your team through browser-based video communication. Ideal for customer support, sales, consultations, and remote assistance.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - media
+  - crm-erp
+stack:
+  - express
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 767
+  forks: 90
+  openIssues: 0
+  pushedAt: 2026-11-13T19:39:17Z
+  createdAt: 2024-09-12T18:03:13Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - PHP
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: a0be41031e9abbdb47220cbc522af6edddcee237
+  isTemplate: false
+  topics:
+    - open-source
+    - real-time-communication
+    - self-hosted
+    - live-streaming
+    - peer-to-peer
+    - video-conferencing
+    - click-to-call
+    - web-app
+    - customer-communication
+    - customer-support
+    - javascipt
+    - live-chat
+    - mirotalk
+    - video-call
+    - video-chat
+    - video-communication
+    - video-widget
+    - web-development
+    - webrtc-call
+    - website-integration
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 9.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:20.298Z

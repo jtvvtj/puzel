@@ -1,0 +1,84 @@
+id: thetahealth__mirobody
+name: mirobody
+owner: thetahealth
+repo: thetahealth/mirobody
+url: https://github.com/thetahealth/mirobody
+homepage: https://mirobody.ai/
+description: "Mirror your body in data. One standard, every source, one complete picture of you: a self-hosted health record built from lab reports, wearables and genetics, with every number traced to its source and a built-in MCP server. Run it with Docker and one LLM key, or keep every model local on llama.cpp."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - health
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1495
+  forks: 258
+  openIssues: 4
+  pushedAt: 2026-11-13T05:35:26Z
+  createdAt: 2025-11-29T06:55:46Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Jinja
+    - PLpgSQL
+    - PowerShell
+    - Dockerfile
+  latestRelease:
+    tag: 1.6.1
+    publishedAt: 2026-11-10T09:13:32Z
+  defaultBranch: main
+  headSha: a2b5471912c548c9645a0c7af555a017e4001f4e
+  isTemplate: false
+  topics:
+    - health-data
+    - self-hosted
+    - wearables
+    - apple-health
+    - digital-health
+    - healthcare-ai
+    - mcp-server
+    - medical-records
+    - quantified-self
+    - lab-results
+    - personal-health-record
+    - genomics
+    - llama-cpp
+    - health
+    - fhir
+    - garmin
+    - healthcare
+    - medical
+    - medical-ai
+    - wearable
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 12.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:42.150Z

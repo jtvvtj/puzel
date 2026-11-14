@@ -1,0 +1,78 @@
+id: lthoangg__openagentd
+name: OpenAgentd
+owner: lthoangg
+repo: lthoangg/OpenAgentd
+url: https://github.com/lthoangg/OpenAgentd
+homepage: https://openagentd.dev
+description: Open-source desktop app for a local coding agent. Watch every tool call, diff, and terminal command. Bring your own models; sessions stay on your machine.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+stack:
+  - tauri
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 216
+  forks: 37
+  openIssues: 0
+  pushedAt: 2026-11-13T01:45:21Z
+  createdAt: 2026-04-30T05:56:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Python
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v3.53.1
+    publishedAt: 2026-11-12T17:12:16Z
+  defaultBranch: main
+  headSha: 0046668aace19bc8d00ee7e03525b670e7321804
+  isTemplate: false
+  topics:
+    - agents
+    - ai
+    - llm
+    - multi-agent
+    - self-hosted
+    - ai-coding-assistant
+    - coding-agent
+    - desktop-app
+    - local-first
+    - mcp
+    - ollama
+    - rust
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:14.871Z

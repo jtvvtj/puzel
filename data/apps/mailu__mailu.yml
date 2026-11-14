@@ -1,0 +1,80 @@
+id: mailu__mailu
+name: Mailu
+owner: Mailu
+repo: Mailu/Mailu
+url: https://github.com/Mailu/Mailu
+homepage: https://mailu.io
+description: Insular email distribution - mail server as Docker images
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+  - auth
+  - email
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 7621
+  forks: 1033
+  openIssues: 54
+  pushedAt: 2026-11-13T11:57:52Z
+  createdAt: 2016-01-10T21:35:55Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - Shell
+    - PHP
+    - Dockerfile
+  latestRelease:
+    tag: 2024.06.68
+    publishedAt: 2026-11-08T13:17:50Z
+  defaultBranch: master
+  headSha: 963e3afdcf1f4a1d7bc91ecb7ad6dea5d8c063e6
+  isTemplate: false
+  topics:
+    - docker
+    - email
+    - imap
+    - pop3
+    - webmail
+    - mailserver
+    - mail
+    - smtp
+    - docker-compose
+    - dkim
+    - dmarc
+    - fetchmail
+    - letsencrypt
+    - 2fa
+    - passkey
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 18.2
+  recency: 20
+  scorecard: 8.7
+  ci: 10
+  license: 3
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:59.755Z

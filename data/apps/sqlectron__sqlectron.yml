@@ -1,0 +1,76 @@
+id: sqlectron__sqlectron
+name: sqlectron
+owner: sqlectron
+repo: sqlectron/sqlectron
+url: https://github.com/sqlectron/sqlectron
+homepage: https://sqlectron.github.io/
+description: A simple and lightweight SQL client desktop with cross database and platform support.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-electron
+  - github-search
+metrics:
+  stars: 4757
+  forks: 524
+  openIssues: 136
+  pushedAt: 2026-06-22T07:20:05Z
+  createdAt: 2015-09-05T12:22:51Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - SCSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v1.39.0
+    publishedAt: 2025-12-03T04:33:09Z
+  defaultBranch: main
+  headSha: b0f5e24015bca7974fbce6ab5e4ada69d51b48b3
+  isTemplate: false
+  topics:
+    - database
+    - gui
+    - sqlectron
+    - cross-database
+    - cross-platform
+    - electron
+    - javascript
+    - react
+    - electron-app
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 16.5
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:35:42.133Z

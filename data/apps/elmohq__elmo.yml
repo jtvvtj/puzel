@@ -1,0 +1,88 @@
+id: elmohq__elmo
+name: elmo
+owner: elmohq
+repo: elmohq/elmo
+url: https://github.com/elmohq/elmo
+homepage: https://www.elmohq.com
+description: Open-source Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) platform. Track how ChatGPT, Claude, Perplexity, Gemini, Copilot, Grok, and Google AI Overviews mention and cite your brand in AI search. MIT-licensed, self-hostable, every metric auditable in code.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - react
+  - drizzle
+  - postgres
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 598
+  forks: 166
+  openIssues: 100
+  pushedAt: 2026-11-13T23:22:33Z
+  createdAt: 2025-08-29T20:44:38Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - Bru
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v0.7.12
+    publishedAt: 2026-11-13T23:22:33Z
+  defaultBranch: main
+  headSha: 797d765cec65b3fc182fcd8434116368d0947a7b
+  isTemplate: false
+  topics:
+    - aeo
+    - aio
+    - geo
+    - llmo
+    - seo
+    - ai-visibility
+    - chatgpt
+    - copilot
+    - gemini
+    - grok
+    - marketing
+    - ai-seo
+    - ai-engine-optimization
+    - generative-engine-optimization
+    - geo-optimization
+    - ai-visibility-tracker
+    - answer-engine-optimization
+    - open-source
+    - self-hosted
+    - ai-search-visibility
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:37.248Z

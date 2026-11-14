@@ -1,0 +1,82 @@
+id: vendurehq__vendure
+name: vendure
+owner: vendurehq
+repo: vendurehq/vendure
+url: https://github.com/vendurehq/vendure
+homepage: https://www.vendure.io
+description: Open-source headless commerce platform built with TypeScript, NestJS, React, and GraphQL
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - blog-cms
+stack:
+  - react
+  - nestjs
+  - graphql
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 8589
+  forks: 1549
+  openIssues: 167
+  pushedAt: 2026-11-13T16:02:19Z
+  createdAt: 2018-06-11T14:29:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - JavaScript
+    - SCSS
+    - Handlebars
+    - Shell
+  latestRelease:
+    tag: v3.8.2
+    publishedAt: 2026-11-12T14:21:54Z
+  defaultBranch: master
+  headSha: d00adf9b546c9156725e548c3e1467c7f252e122
+  isTemplate: false
+  topics:
+    - ecommerce
+    - headless
+    - graphql
+    - nodejs
+    - shopping-cart
+    - ecommerce-framework
+    - ecommerce-api
+    - ecommerce-platform
+    - nestjs
+    - headless-commerce
+    - nodejs-ecommerce
+    - graphql-commerce
+    - react
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 18.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:46.671Z

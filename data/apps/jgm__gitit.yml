@@ -1,0 +1,61 @@
+id: jgm__gitit
+name: gitit
+owner: jgm
+repo: jgm/gitit
+url: https://github.com/jgm/gitit
+homepage: null
+description: A wiki using HAppS, pandoc, and git
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - devtools
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2277
+  forks: 232
+  openIssues: 189
+  pushedAt: 2026-11-07T18:18:43Z
+  createdAt: 2008-11-07T07:38:49Z
+  primaryLanguage: Haskell
+  languages:
+    - Haskell
+    - JavaScript
+    - CSS
+    - StringTemplate
+    - Shell
+    - TeX
+  latestRelease: null
+  defaultBranch: master
+  headSha: 19db4b0dd7aa77a306b00f6db1acedb01644cb3c
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.9
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5.9
+  ci: 10
+  license: 8
+  forks: 2.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:34.456Z

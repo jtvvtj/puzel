@@ -1,0 +1,70 @@
+id: blkleg__circuitbreaker
+name: CircuitBreaker
+owner: BlkLeg
+repo: BlkLeg/CircuitBreaker
+url: https://github.com/BlkLeg/CircuitBreaker
+homepage: https://blkleg.github.io/CircuitBreaker/
+description: Bring your homelab to life. A self-hosted IPAM and service mapper that visualizes complex hardware, compute, and network relationships in real-time.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 208
+  forks: 9
+  openIssues: 9
+  pushedAt: 2026-11-09T17:58:36Z
+  createdAt: 2026-02-28T00:55:35Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Go
+    - Shell
+    - CSS
+    - TypeScript
+  latestRelease:
+    tag: v0.4.7
+    publishedAt: 2026-11-07T19:31:34Z
+  defaultBranch: main
+  headSha: c5d4fe7030eea7b1ce38a0b52b79e6e6529e6f37
+  isTemplate: false
+  topics:
+    - home-lab
+    - ipam
+    - network-topology
+    - networking
+    - proxmox
+    - self-hosted
+    - visualization
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:21.103Z

@@ -1,0 +1,71 @@
+id: web-infra-dev__modern.js
+name: modern.js
+owner: web-infra-dev
+repo: web-infra-dev/modern.js
+url: https://github.com/web-infra-dev/modern.js
+homepage: https://modernjs.dev/
+description: A progressive web framework based on React and Rsbuild.
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - react
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 5050
+  forks: 425
+  openIssues: 14
+  pushedAt: 2026-11-13T10:32:40Z
+  createdAt: 2021-07-02T14:54:09Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+    - SCSS
+    - HTML
+  latestRelease:
+    tag: v3.11.3
+    publishedAt: 2026-11-12T05:06:01Z
+  defaultBranch: main
+  headSha: ce64c5d62541341b66611379e9996c1d5a718ed7
+  isTemplate: false
+  topics:
+    - react
+    - framework
+    - boilerplate
+    - build-tool
+    - website
+    - ssr
+    - web
+    - rspack
+    - webpack
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 16.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:28.190Z

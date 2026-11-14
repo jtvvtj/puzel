@@ -1,0 +1,85 @@
+id: saleor__saleor
+name: saleor
+owner: saleor
+repo: saleor/saleor
+url: https://github.com/saleor/saleor
+homepage: https://saleor.io
+description: "Saleor Core: the high performance, composable, headless commerce API."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - blog-cms
+  - finance
+stack:
+  - django
+  - graphql
+  - docker
+license: BSD-3-Clause
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 23571
+  forks: 6201
+  openIssues: 204
+  pushedAt: 2026-11-13T17:47:33Z
+  createdAt: 2013-02-12T16:46:39Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Dockerfile
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: 3.23.49
+    publishedAt: 2026-11-12T12:31:59Z
+  defaultBranch: main
+  headSha: 5e1679b1e91f76ac9fd553a62adeffb6e9acf5c3
+  isTemplate: false
+  topics:
+    - python
+    - store
+    - commerce
+    - shop
+    - ecommerce
+    - cart
+    - graphql
+    - headless
+    - headless-commerce
+    - multichannel
+    - shopping-cart
+    - composable
+    - oms
+    - pim
+    - checkout
+    - payments
+    - order-management
+    - e-commerce
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 87
+scoreBreakdown:
+  stars: 22.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.663Z

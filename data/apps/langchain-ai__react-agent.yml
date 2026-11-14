@@ -1,0 +1,58 @@
+id: langchain-ai__react-agent
+name: react-agent
+owner: langchain-ai
+repo: langchain-ai/react-agent
+url: https://github.com/langchain-ai/react-agent
+homepage: null
+description: LangGraph template for a simple ReAct agent
+kind: template
+platforms:
+  - web
+categories:
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 862
+  forks: 702
+  openIssues: 13
+  pushedAt: 2026-11-12T16:28:31Z
+  createdAt: 2024-08-21T19:57:32Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+  latestRelease: null
+  defaultBranch: main
+  headSha: ec36a67d7fe5a08632e9f64e7839b918e747b03d
+  isTemplate: true
+  topics:
+    - langgraph
+    - langgraph-python
+    - langgraph-template
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 10.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:05.006Z

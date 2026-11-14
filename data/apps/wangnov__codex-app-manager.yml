@@ -1,0 +1,85 @@
+id: wangnov__codex-app-manager
+name: Codex-App-Manager
+owner: Wangnov
+repo: Wangnov/Codex-App-Manager
+url: https://github.com/Wangnov/Codex-App-Manager
+homepage: https://codexapp.agentsmirror.com
+description: 跨平台官方 Codex 桌面应用的安装 / 增量更新 / 干净卸载管理器，内置国内可达的镜像自更新。Cross-platform installer & updater for the official Codex desktop app — incremental updates, clean uninstall, China-reachable self-update.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 688
+  forks: 47
+  openIssues: 12
+  pushedAt: 2026-11-10T15:36:15Z
+  createdAt: 2026-06-05T04:57:24Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - CSS
+    - NSIS
+    - PowerShell
+  latestRelease:
+    tag: v0.5.17
+    publishedAt: 2026-10-29T05:06:54Z
+  defaultBranch: main
+  headSha: 474658de8b3013d6f2ee68ce0cc0402219de11cc
+  isTemplate: false
+  topics:
+    - auto-update
+    - codex
+    - codex-app
+    - cross-platform
+    - desktop-app
+    - homebrew-cask
+    - installer
+    - macos
+    - msix
+    - openai
+    - react
+    - rust
+    - sparkle
+    - tauri
+    - tauri-app
+    - typescript
+    - updater
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 9.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:45.703Z

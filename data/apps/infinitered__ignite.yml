@@ -1,0 +1,71 @@
+id: infinitered__ignite
+name: ignite
+owner: infinitered
+repo: infinitered/ignite
+url: https://github.com/infinitered/ignite
+homepage: https://infinite.red/ignite
+description: Infinite Red's battle-tested React Native project boilerplate, along with a CLI, component/model generators, and more! 9 years of continuous development and counting.
+kind: boilerplate
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - typescript
+license: NOASSERTION
+sources:
+  - top
+  - awesome-react-native
+  - github-search
+metrics:
+  stars: 19949
+  forks: 1536
+  openIssues: 30
+  pushedAt: 2026-11-11T23:07:46Z
+  createdAt: 2016-02-10T16:06:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - EJS
+  latestRelease:
+    tag: v11.5.0
+    publishedAt: 2026-03-18T18:56:21Z
+  defaultBranch: master
+  headSha: 9433d3e7d532b8b2902f5108ae9e42d0255c1338
+  isTemplate: false
+  topics:
+    - cli
+    - react-native
+    - react-native-generator
+    - boilerplate
+    - generator
+    - expo
+    - mst
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 21.7
+  recency: 20
+  scorecard: 4.2
+  ci: 2
+  license: 3
+  forks: 4.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:17.282Z

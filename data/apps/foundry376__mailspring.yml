@@ -1,0 +1,72 @@
+id: foundry376__mailspring
+name: Mailspring
+owner: Foundry376
+repo: Foundry376/Mailspring
+url: https://github.com/Foundry376/Mailspring
+homepage: https://getmailspring.com/
+description: ":love_letter: A beautiful, fast and fully open source mail client for Mac, Windows and Linux."
+kind: app
+platforms:
+  - desktop
+categories:
+  - email
+stack:
+  - electron
+  - typescript
+license: GPL-3.0
+sources:
+  - awesome-electron
+  - github-search
+metrics:
+  stars: 18009
+  forks: 1066
+  openIssues: 5
+  pushedAt: 2026-11-12T22:25:10Z
+  createdAt: 2016-10-13T06:45:50Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Fluent
+    - HTML
+    - Less
+    - CSS
+  latestRelease:
+    tag: 1.26.2
+    publishedAt: 2026-10-22T14:51:00Z
+  defaultBranch: master
+  headSha: 535f13dd463536f36728bce3efb4ae0d51ab3f19
+  isTemplate: false
+  topics:
+    - email
+    - mail
+    - electron
+    - osx
+    - windows
+    - linux
+    - electron-app
+    - imap
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 21.3
+  recency: 20
+  scorecard: 6.6
+  ci: 10
+  license: 8
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:27.410Z

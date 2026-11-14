@@ -1,0 +1,74 @@
+id: weblateorg__weblate
+name: weblate
+owner: WeblateOrg
+repo: WeblateOrg/weblate
+url: https://github.com/WeblateOrg/weblate
+homepage: https://weblate.org/
+description: Web based localization tool with tight version control integration.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - django
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6167
+  forks: 1383
+  openIssues: 434
+  pushedAt: 2026-11-13T22:51:13Z
+  createdAt: 2012-02-27T09:33:29Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jinja
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: weblate-2026.11.2
+    publishedAt: 2026-11-12T19:39:42Z
+  defaultBranch: main
+  headSha: ac1ecd89594c9f532750ea553379ef06c8a7fb31
+  isTemplate: false
+  topics:
+    - localization
+    - internationalization
+    - gettext
+    - django
+    - crowdsourcing
+    - continuous-localization
+    - python
+    - l10n
+    - i18n
+    - translation
+    - hacktoberfest
+    - dcode-2025
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 7.9
+  scorecardDate: 2026-11-14T00:34:34Z
+  scorecardVulns: 9
+ci:
+  state: failure
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 17.4
+  recency: 20
+  scorecard: 11.9
+  ci: 2
+  license: 8
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:52.984Z

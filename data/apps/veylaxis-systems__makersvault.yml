@@ -1,0 +1,68 @@
+id: veylaxis-systems__makersvault
+name: MakersVault
+owner: Veylaxis-Systems
+repo: Veylaxis-Systems/MakersVault
+url: https://github.com/Veylaxis-Systems/MakersVault
+homepage: null
+description: Makers Vault - A home for all your Maker related files.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 251
+  forks: 12
+  openIssues: 5
+  pushedAt: 2026-10-30T20:54:57Z
+  createdAt: 2025-10-06T22:16:38Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - Go
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v5
+    publishedAt: 2026-01-01T14:14:07Z
+  defaultBranch: main
+  headSha: f7a5360a8fb46a38d1032adc6ce1a957055e136a
+  isTemplate: false
+  topics:
+    - docker
+    - laser-engraving
+    - python
+    - self-hosted
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:55.907Z

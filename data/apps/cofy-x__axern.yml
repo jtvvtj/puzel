@@ -1,0 +1,77 @@
+id: cofy-x__axern
+name: axern
+owner: cofy-x
+repo: cofy-x/axern
+url: https://github.com/cofy-x/axern
+homepage: https://axern.cofy-x.space
+description: Self-hosted execution platform for AI agents, powered by gVisor.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - go
+  - typescript
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 65
+  forks: 8
+  openIssues: 11
+  pushedAt: 2026-11-13T23:16:45Z
+  createdAt: 2026-07-28T05:45:33Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Python
+    - Shell
+    - TypeScript
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v0.13.0
+    publishedAt: 2026-11-08T13:48:48Z
+  defaultBranch: main
+  headSha: d9b420611ca8fe1d6a9f92920eb77249056e8ef4
+  isTemplate: false
+  topics:
+    - ai-agents
+    - code-execution
+    - remote-execution
+    - sandbox
+    - self-hosted
+    - agent-sandbox
+    - agentic-infrastructure
+    - cloud-native
+    - kubernetes
+    - deepseek
+    - deepseek-harness
+    - dsh-plugin
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:04.295Z

@@ -1,0 +1,64 @@
+id: bugsink__bugsink
+name: bugsink
+owner: bugsink
+repo: bugsink/bugsink
+url: https://github.com/bugsink/bugsink
+homepage: https://www.bugsink.com/
+description: Error Tracking Made Simple
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm-erp
+stack:
+  - django
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2191
+  forks: 149
+  openIssues: 116
+  pushedAt: 2026-11-13T15:03:52Z
+  createdAt: 2024-08-21T06:19:56Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 2.6.3
+    publishedAt: 2026-11-06T13:10:08Z
+  defaultBranch: main
+  headSha: 2d55186af6f5b8c9d5b34963c4e478a5f34bc64a
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 13.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:55.264Z

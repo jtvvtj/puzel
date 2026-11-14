@@ -1,0 +1,82 @@
+id: aashishh15__lexicon
+name: Lexicon
+owner: AashishH15
+repo: AashishH15/Lexicon
+url: https://github.com/AashishH15/Lexicon
+homepage: https://lexicon-writer.pages.dev/
+description: The free open source offline writing assistant assist with grammar, rewriting & tone entirely on your machine.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 225
+  forks: 19
+  openIssues: 1
+  pushedAt: 2026-11-10T19:20:31Z
+  createdAt: 2026-07-15T05:20:35Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+    - Python
+    - Rust
+    - Batchfile
+  latestRelease:
+    tag: v0.10.3
+    publishedAt: 2026-08-08T05:31:31Z
+  defaultBranch: master
+  headSha: e6a56353577b108bf0b4c62d45a2d188237efb85
+  isTemplate: false
+  topics:
+    - desktop
+    - grammar-checker
+    - local-first
+    - offline
+    - offline-first
+    - open-source
+    - privacy
+    - text-editor
+    - webapp
+    - ai
+    - javascript
+    - local-ai
+    - local-llm
+    - mac
+    - ollama
+    - privacy-focused
+    - review
+    - self-hosted
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:08.512Z

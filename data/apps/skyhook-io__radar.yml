@@ -1,0 +1,88 @@
+id: skyhook-io__radar
+name: radar
+owner: skyhook-io
+repo: skyhook-io/radar
+url: https://github.com/skyhook-io/radar
+homepage: https://radarhq.io
+description: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 4118
+  forks: 272
+  openIssues: 54
+  pushedAt: 2026-11-13T19:05:02Z
+  createdAt: 2026-01-20T00:09:40Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - Python
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v1.20.3
+    publishedAt: 2026-11-13T10:16:26Z
+  defaultBranch: main
+  headSha: 148a70c86903c3b94753d0a3a424ff7f8b4f87cd
+  isTemplate: false
+  topics:
+    - argocd
+    - cloud-native
+    - gitops
+    - helm
+    - k8s
+    - kubectl-plugin
+    - kubernetes
+    - kubernetes-dashboard
+    - kubernetes-monitoring
+    - kubernetes-tools
+    - kubernetes-ui
+    - mcp-server
+    - ai-agents
+    - fluxcd
+    - kubernetes-debugging
+    - kubernetes-mcp
+    - kubernetes-troubleshooting
+    - mcp
+    - model-context-protocol
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 16
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:07.148Z

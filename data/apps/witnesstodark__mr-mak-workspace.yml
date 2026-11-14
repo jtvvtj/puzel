@@ -1,0 +1,65 @@
+id: witnesstodark__mr-mak-workspace
+name: mr-mak-workspace
+owner: witnesstodark
+repo: witnesstodark/mr-mak-workspace
+url: https://github.com/witnesstodark/mr-mak-workspace
+homepage: null
+description: A local desktop workspace for Codex and Claude Code, with project reports, creative skills and optional voice.
+kind: template
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - tauri
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 776
+  forks: 228
+  openIssues: 8
+  pushedAt: 2026-11-12T07:25:54Z
+  createdAt: 2026-09-15T09:40:15Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - TypeScript
+    - HTML
+    - Rust
+    - CSS
+  latestRelease:
+    tag: v0.6.4
+    publishedAt: 2026-11-12T07:40:17Z
+  defaultBranch: main
+  headSha: 57adc6016d8886ae9cf926df00f89106c7b71deb
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 9.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:05.006Z

@@ -1,0 +1,64 @@
+id: ampache__ampache
+name: ampache
+owner: ampache
+repo: ampache/ampache
+url: https://github.com/ampache/ampache
+homepage: http://ampache.org
+description: A web based audio/video streaming application and file manager allowing you to access your music & videos from anywhere, using almost any internet enabled device.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3850
+  forks: 609
+  openIssues: 181
+  pushedAt: 2026-11-13T03:38:14Z
+  createdAt: 2013-03-21T16:42:53Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - HTML
+    - JavaScript
+    - CSS
+    - Python
+    - Shell
+  latestRelease:
+    tag: 8.4.0
+    publishedAt: 2026-11-06T00:40:02Z
+  defaultBranch: develop
+  headSha: 83d0d56711788e354000122aac0dcb7615666407
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 15.7
+  recency: 20
+  scorecard: 7.5
+  ci: 10
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:26.595Z

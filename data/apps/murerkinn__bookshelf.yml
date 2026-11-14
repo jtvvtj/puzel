@@ -1,0 +1,63 @@
+id: murerkinn__bookshelf
+name: bookshelf
+owner: murerkinn
+repo: murerkinn/bookshelf
+url: https://github.com/murerkinn/bookshelf
+homepage: null
+description: Self-hosted ebook library that runs on object storage - a Cloudflare Worker over R2, or a Node server over a directory. No database.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 375
+  forks: 16
+  openIssues: 2
+  pushedAt: 2026-11-12T06:19:18Z
+  createdAt: 2026-08-17T11:51:04Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 8888795162ff76285f246957cc34cc9988253a60
+  isTemplate: false
+  topics:
+    - cloudflare-workers
+    - ebook
+    - epub
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 7.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:08.729Z

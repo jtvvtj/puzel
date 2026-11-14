@@ -1,0 +1,78 @@
+id: samber__invoice-as-a-service
+name: invoice-as-a-service
+owner: samber
+repo: samber/invoice-as-a-service
+url: https://github.com/samber/invoice-as-a-service
+homepage: null
+description: "💰 Simple invoicing service (REST API): from JSON to PDF"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - devtools
+  - finance
+stack:
+  - laravel
+  - stripe
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 218
+  forks: 46
+  openIssues: 2
+  pushedAt: 2026-10-23T16:13:43Z
+  createdAt: 2018-03-12T11:20:16Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - Dockerfile
+  latestRelease:
+    tag: v2026-10-23
+    publishedAt: 2026-10-23T16:13:44Z
+  defaultBranch: master
+  headSha: 9cf2e13ad85e722d69a1867620ca328377d1c140
+  isTemplate: false
+  topics:
+    - invoice
+    - saas
+    - api
+    - hosted
+    - laravel
+    - pdf
+    - stripe
+    - braintree
+    - paypal
+    - paymentwall
+    - self-hosted
+    - json
+    - rest
+    - nocode
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:15.432Z

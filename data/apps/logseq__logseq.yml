@@ -1,0 +1,82 @@
+id: logseq__logseq
+name: logseq
+owner: logseq
+repo: logseq/logseq
+url: https://github.com/logseq/logseq
+homepage: https://logseq.com
+description: "A privacy-first, open-source platform for knowledge management and collaboration. Download link:  http://github.com/logseq/logseq/releases. roadmap: https://logseq.io/p/NX4mc_ggEV"
+kind: app
+platforms:
+  - desktop
+  - ios
+  - android
+  - web
+categories:
+  - docs
+  - devtools
+stack:
+  - react
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - top
+  - open-source-ios-apps
+metrics:
+  stars: 45584
+  forks: 2869
+  openIssues: 797
+  pushedAt: 2026-11-13T22:35:44Z
+  createdAt: 2020-05-23T00:06:06Z
+  primaryLanguage: Clojure
+  languages:
+    - Clojure
+    - OCaml
+    - JavaScript
+    - CSS
+    - Swift
+    - TypeScript
+  latestRelease:
+    tag: 2.0.2
+    publishedAt: 2026-10-07T14:18:57Z
+  defaultBranch: master
+  headSha: a0f4399cbeaff24d92cb33bb9524f88626056fc4
+  isTemplate: false
+  topics:
+    - knowledge-base
+    - graph
+    - clojurescript
+    - clojure
+    - org-mode
+    - markdown
+    - git
+    - local-first
+    - knowledge-graph
+    - note-taking
+    - pkm
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.6
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 24.7
+  recency: 20
+  scorecard: 5.4
+  ci: 10
+  license: 8
+  forks: 4.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.917Z

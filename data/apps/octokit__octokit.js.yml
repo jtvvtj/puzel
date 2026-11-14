@@ -1,0 +1,64 @@
+id: octokit__octokit.js
+name: octokit.js
+owner: octokit
+repo: octokit/octokit.js
+url: https://github.com/octokit/octokit.js
+homepage: null
+description: The all-batteries-included GitHub SDK for Browsers, Node.js, and Deno.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 7878
+  forks: 1289
+  openIssues: 40
+  pushedAt: 2026-10-28T19:39:44Z
+  createdAt: 2010-06-09T17:07:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: v5.0.5
+    publishedAt: 2025-10-31T02:27:31Z
+  defaultBranch: main
+  headSha: bc34deaf357486594c41f167c05921d16e6aabe9
+  isTemplate: false
+  topics:
+    - github
+    - javascript
+    - sdk
+    - octokit-js
+    - octokit
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 18.3
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:59.283Z

@@ -1,0 +1,63 @@
+id: privatenumber__fs-fixture
+name: fs-fixture
+owner: privatenumber
+repo: privatenumber/fs-fixture
+url: https://github.com/privatenumber/fs-fixture
+homepage: null
+description: Simple API to create test fixtures on disk
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 101
+  forks: 3
+  openIssues: 1
+  pushedAt: 2026-11-05T15:27:03Z
+  createdAt: 2022-07-11T04:03:23Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+  latestRelease:
+    tag: v2.16.2
+    publishedAt: 2026-11-05T15:23:22Z
+  defaultBranch: master
+  headSha: 0fc2ecab16dbf8bfd9e5c173c1077938297600b1
+  isTemplate: false
+  topics:
+    - fixture
+    - fs
+    - test
+    - utility
+    - json
+    - object
+    - template
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:50:40.634Z

@@ -1,0 +1,74 @@
+id: voidauth__voidauth
+name: voidauth
+owner: voidauth
+repo: voidauth/voidauth
+url: https://github.com/voidauth/voidauth
+homepage: http://voidauth.app
+description: Single Sign-On for Your Self-Hosted Universe
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - auth
+stack:
+  - express
+  - postgres
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2920
+  forks: 133
+  openIssues: 66
+  pushedAt: 2026-11-13T13:54:20Z
+  createdAt: 2025-04-18T02:22:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - EJS
+    - SCSS
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v1.19.1
+    publishedAt: 2026-11-11T03:29:11Z
+  defaultBranch: main
+  headSha: dd4289c63cedf8cd83c48ef164ec83831063d6f9
+  isTemplate: false
+  topics:
+    - authentication
+    - docker
+    - oidc
+    - oidc-provider
+    - proxy-auth
+    - security
+    - sso
+    - selfhosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:55.477Z

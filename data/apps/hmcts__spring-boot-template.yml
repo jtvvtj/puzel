@@ -1,0 +1,71 @@
+id: hmcts__spring-boot-template
+name: spring-boot-template
+owner: hmcts
+repo: hmcts/spring-boot-template
+url: https://github.com/hmcts/spring-boot-template
+homepage: null
+description: Template for Spring Boot applications
+kind: template
+platforms:
+  - web
+  - android
+categories:
+  - docs
+stack:
+  - kotlin-android
+  - spring
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 111
+  forks: 66
+  openIssues: 1
+  pushedAt: 2026-11-13T20:29:27Z
+  createdAt: 2017-09-05T14:55:11Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Shell
+    - Groovy
+    - Dockerfile
+    - HCL
+  latestRelease: null
+  defaultBranch: master
+  headSha: 6762a661f07f5b5e43d31b76b602eaf70af1e1cf
+  isTemplate: true
+  topics:
+    - spring-boot
+    - docker
+    - template
+    - swagger-documentation
+    - codacy
+    - jacoco
+    - infrastructure-as-code
+    - jenkins-cft
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 2.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:50:36.172Z

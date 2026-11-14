@@ -1,0 +1,44 @@
+{
+  "discovered": 9212,
+  "enriched": 9181,
+  "notFound": 3,
+  "excluded": {
+    "archived": 47,
+    "no-license": 1136,
+    "fork": 13,
+    "low-stars": 184,
+    "inactive": 421
+  },
+  "indexed": 7380,
+  "yaml": 2379,
+  "tiers": {
+    "T0": 5008,
+    "T1": 2372,
+    "T2": 0,
+    "T3": 0
+  },
+  "kinds": {
+    "app": 4663,
+    "example": 170,
+    "template": 2054,
+    "boilerplate": 493
+  },
+  "bySource": {
+    "awesome-selfhosted": 1056,
+    "top": 105,
+    "curated": 9,
+    "github-search": 6169,
+    "open-source-ios-apps": 269,
+    "awesome-electron": 52,
+    "awesome-saas-boilerplates": 18,
+    "awesome-nextjs": 12,
+    "awesome-sveltekit": 70,
+    "awesome-vue": 58,
+    "awesome-react-native": 8,
+    "awesome-flutter": 16,
+    "realworld": 35,
+    "official-examples": 4,
+    "todomvc": 4,
+    "awesome-tauri": 11
+  }
+}

@@ -1,0 +1,88 @@
+id: strelov1__freehire
+name: freehire
+owner: strelov1
+repo: strelov1/freehire
+url: https://github.com/strelov1/freehire
+homepage: https://freehire.me
+description: freehire — the open-source search engine for job seekers
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - sveltekit
+  - svelte
+  - go
+  - postgres
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3515
+  forks: 381
+  openIssues: 15
+  pushedAt: 2026-11-14T01:01:20Z
+  createdAt: 2026-06-07T03:20:31Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Svelte
+    - HTML
+    - TypeSpec
+    - JavaScript
+  latestRelease:
+    tag: deploy-20261112-2320
+    publishedAt: 2026-11-12T23:16:34Z
+  defaultBranch: main
+  headSha: f9d12da8fd6fd9c44f1c530ef8ab0d8b8b9f6338
+  isTemplate: false
+  topics:
+    - ats
+    - careers
+    - hiring
+    - job-aggregator
+    - job-board
+    - job-search
+    - jobs
+    - recruitment
+    - remote-jobs
+    - job-scraper
+    - career
+    - job-portal
+    - golang
+    - langchain
+    - llm
+    - meilisearch
+    - postgresql
+    - self-hosted
+    - svelte
+    - sveltekit
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 15.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:08.151Z

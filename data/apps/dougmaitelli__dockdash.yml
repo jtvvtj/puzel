@@ -1,0 +1,88 @@
+id: dougmaitelli__dockdash
+name: DockDash
+owner: dougmaitelli
+repo: dougmaitelli/DockDash
+url: https://github.com/dougmaitelli/DockDash
+homepage: https://dougmaitelli.github.io/DockDash/
+description: A self-hosted dashboard for visualizing Docker containers and network services. DockDash discovers services automatically, tracks their health, monitors container image updates, and lets you map connections between them on an interactive canvas.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - media
+  - design
+  - health
+stack:
+  - react
+  - express
+  - drizzle
+  - tailwind
+  - typescript
+  - vite
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 205
+  forks: 11
+  openIssues: 0
+  pushedAt: 2026-11-13T07:32:43Z
+  createdAt: 2026-05-30T23:34:49Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v1.8.1
+    publishedAt: 2026-10-16T09:05:35Z
+  defaultBranch: master
+  headSha: 6aa50498d8c33382d079e9e44d1e71e71c96de3b
+  isTemplate: false
+  topics:
+    - dashboard
+    - docker
+    - kubernetes
+    - container-management
+    - container-monitoring
+    - containers
+    - docker-dashboard
+    - homelab
+    - monitoring
+    - network-monitoring
+    - network-topology
+    - self-hosted
+    - service-discovery
+    - uptime-monitoring
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 5.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:24.881Z

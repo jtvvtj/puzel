@@ -1,0 +1,86 @@
+id: ollaya-dev__ollaya
+name: ollaya
+owner: ollaya-dev
+repo: ollaya-dev/ollaya
+url: https://github.com/ollaya-dev/ollaya
+homepage: https://ollaya.dev
+description: "Jev-compatible API server for open decision models. Ollama for decision models: pull and serve 29 model families (Laya, pplx-decider, Clef, Winnow, coba...) locally or self-hosted behind /v1/systemone. The TypeSafe SDK works unchanged: set its base URL and pick an open model. CLI, desktop app, Docker, MCP server, public bench."
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+  - cli
+categories: []
+stack:
+  - rust
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1460
+  forks: 92
+  openIssues: 7
+  pushedAt: 2026-11-10T18:55:04Z
+  createdAt: 2026-09-23T22:11:15Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v0.18.0
+    publishedAt: 2026-10-25T13:50:07Z
+  defaultBranch: main
+  headSha: d3cf29fa9f68dc370860f914052e96a659afa785
+  isTemplate: false
+  topics:
+    - decision-models
+    - jev
+    - laya
+    - local-inference
+    - ollama
+    - rust
+    - typesafe
+    - calibration
+    - onnxruntime
+    - decision-model
+    - inference-server
+    - jev-alternative
+    - jev-compatible
+    - llama-cpp
+    - mcp-server
+    - model-serving
+    - self-hosted
+    - system-one
+    - systemone
+    - typed-decisions
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 12.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:42.150Z

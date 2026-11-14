@@ -1,0 +1,90 @@
+id: chartbrew__chartbrew
+name: chartbrew
+owner: chartbrew
+repo: chartbrew/chartbrew
+url: https://github.com/chartbrew/chartbrew
+homepage: https://chartbrew.com
+description: Open-source reporting platform to build and share live dashboards from APIs, SQL and NoSQL databases, with powerful AI assistant, scheduling, and embeddable charts 📈📊
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ecommerce
+  - productivity
+  - analytics
+  - ai
+stack:
+  - react
+  - firebase
+  - postgres
+  - mongodb
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4095
+  forks: 458
+  openIssues: 1
+  pushedAt: 2026-11-13T15:45:55Z
+  createdAt: 2019-08-29T13:14:17Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - TypeScript
+    - EJS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v6.0.1
+    publishedAt: 2026-11-13T15:45:56Z
+  defaultBranch: master
+  headSha: 8d8e14aa8ea29b0ee6c5bf6953340187efa0c7a8
+  isTemplate: false
+  topics:
+    - charts
+    - nodejs
+    - react
+    - reactjs
+    - redux
+    - chartjs
+    - mysql
+    - postgresql
+    - mongodb
+    - api
+    - data-visualization
+    - analytics
+    - mongo
+    - dashboard
+    - firebase
+    - firestore
+    - firebase-firestore
+    - realtime-database
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:14.709Z

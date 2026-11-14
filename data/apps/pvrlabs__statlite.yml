@@ -1,0 +1,83 @@
+id: pvrlabs__statlite
+name: statlite
+owner: PVRLabs
+repo: PVRLabs/statlite
+url: https://github.com/PVRLabs/statlite
+homepage: https://pvrlabs.xyz/statlite/
+description: Lightweight self-hosted application monitoring for small servers. Spring Boot, Micronaut, Quarkus, SQLite-backed history, simple charts. No Prometheus/Grafana stack required.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+stack:
+  - spring
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 211
+  forks: 8
+  openIssues: 0
+  pushedAt: 2026-11-13T00:22:54Z
+  createdAt: 2026-07-14T16:49:50Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - JavaScript
+    - Python
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v0.7.2
+    publishedAt: 2026-11-13T00:20:19Z
+  defaultBranch: main
+  headSha: 845d5a25408903d8b8e7ccdc1df0de8c01f4f24b
+  isTemplate: false
+  topics:
+    - actuator
+    - dashboard
+    - go
+    - metrics
+    - monitoring
+    - observability
+    - self-hosted
+    - spring-boot
+    - sqlite
+    - vps
+    - spring-actuator
+    - server-monitoring
+    - spring-boot-actuator
+    - micronaut
+    - quarkus
+    - micrometer
+    - javalin
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:18.865Z

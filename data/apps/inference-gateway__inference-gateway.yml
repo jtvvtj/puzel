@@ -1,0 +1,82 @@
+id: inference-gateway__inference-gateway
+name: inference-gateway
+owner: inference-gateway
+repo: inference-gateway/inference-gateway
+url: https://github.com/inference-gateway/inference-gateway
+homepage: https://docs.inference-gateway.com
+description: An open-source, cloud-native, high-performance gateway unifying multiple LLM providers, from local solutions like Ollama to major cloud providers such as OpenAI, Groq, Cohere, Anthropic, Cloudflare and DeepSeek.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - go
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 213
+  forks: 47
+  openIssues: 3
+  pushedAt: 2026-11-14T00:26:05Z
+  createdAt: 2025-01-08T23:27:25Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.65.0
+    publishedAt: 2026-11-13T19:28:25Z
+  defaultBranch: main
+  headSha: ad8312cbd4d831082633c7a83d3a0c3b4ff10da2
+  isTemplate: false
+  topics:
+    - agnostic
+    - gateway
+    - gateway-api
+    - golang
+    - inference-api
+    - kubernetes
+    - llm
+    - proxy
+    - proxy-server
+    - api
+    - opensource
+    - opensource-projects
+    - performance
+    - opentelemetry
+    - tracing
+    - self-hosted
+    - anthropic
+    - openai
+    - deepseek-v4-pro
+    - mcp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:19.211Z

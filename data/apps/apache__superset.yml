@@ -1,0 +1,85 @@
+id: apache__superset
+name: superset
+owner: apache
+repo: apache/superset
+url: https://github.com/apache/superset
+homepage: https://superset.apache.org/
+description: Apache Superset is a Data Visualization and Data Exploration Platform
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - react
+  - flask
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 75519
+  forks: 18613
+  openIssues: 175
+  pushedAt: 2026-11-14T00:09:58Z
+  createdAt: 2015-07-21T18:55:34Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - HTML
+    - Jupyter Notebook
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: 6.1.0
+    publishedAt: 2026-05-13T18:32:25Z
+  defaultBranch: master
+  headSha: 7da9466e846fa6e158e276318d7ae7432aa24fea
+  isTemplate: false
+  topics:
+    - superset
+    - apache
+    - apache-superset
+    - data-visualization
+    - data-viz
+    - analytics
+    - business-intelligence
+    - data-science
+    - data-engineering
+    - asf
+    - bi
+    - business-analytics
+    - data-analytics
+    - data-analysis
+    - python
+    - react
+    - sql-editor
+    - flask
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 8.3
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:24.801Z

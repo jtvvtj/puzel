@@ -1,0 +1,71 @@
+id: hudikhq__hoodik
+name: hoodik
+owner: hudikhq
+repo: hudikhq/hoodik
+url: https://github.com/hudikhq/hoodik
+homepage: https://hoodik.io
+description: Self hosted, easy to install end to end encrypted storage drive
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - vue
+  - rust
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1556
+  forks: 74
+  openIssues: 14
+  pushedAt: 2026-11-05T14:01:18Z
+  createdAt: 2023-01-07T10:20:33Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Vue
+    - CSS
+    - Just
+    - Handlebars
+  latestRelease:
+    tag: v2.6.1
+    publishedAt: 2026-11-05T14:01:16Z
+  defaultBranch: master
+  headSha: 30a9165e39817f2e2b6ac6cbf3f07ae13d869f86
+  isTemplate: false
+  topics:
+    - cloud
+    - e2e-encryption
+    - backup
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 12.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:03.999Z

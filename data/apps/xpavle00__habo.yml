@@ -1,0 +1,74 @@
+id: xpavle00__habo
+name: Habo
+owner: xpavle00
+repo: xpavle00/Habo
+url: https://github.com/xpavle00/Habo
+homepage: https://habo.space
+description: Privacy-first habit tracker for iOS and Android. E2EE sync, self-hostable, built with Flutter.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - files
+stack:
+  - flutter
+  - kotlin-android
+  - supabase
+license: GPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 1572
+  forks: 182
+  openIssues: 29
+  pushedAt: 2026-11-11T18:14:03Z
+  createdAt: 2020-07-19T10:54:24Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - PLpgSQL
+    - Swift
+    - CMake
+    - Kotlin
+    - C++
+  latestRelease:
+    tag: v4.0.0-foss
+    publishedAt: 2026-10-02T18:59:29Z
+  defaultBranch: master
+  headSha: 1ddf4c43075f0f13121a44ae91a01ca8185cedb9
+  isTemplate: false
+  topics:
+    - flutter
+    - habit-tracker
+    - minimalistic
+    - simple
+    - android
+    - ios
+    - backup
+    - e2e-encryption
+    - sync
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:48.725Z

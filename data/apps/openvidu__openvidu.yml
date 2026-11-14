@@ -1,0 +1,83 @@
+id: openvidu__openvidu
+name: openvidu
+owner: OpenVidu
+repo: OpenVidu/openvidu
+url: https://github.com/OpenVidu/openvidu
+homepage: https://openvidu.io
+description: "OpenVidu Platform: self-hosted real-time video and audio for your apps, built on LiveKit and mediasoup"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+  - media
+  - education
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2144
+  forks: 481
+  openIssues: 78
+  pushedAt: 2026-11-13T23:17:11Z
+  createdAt: 2016-10-10T13:31:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Java
+    - HTML
+    - Bicep
+    - HCL
+    - SCSS
+  latestRelease:
+    tag: v3.9.0
+    publishedAt: 2026-09-29T16:27:34Z
+  defaultBranch: master
+  headSha: 6bc302a382df195069d42d1e4f4a6781d8b7ac17
+  isTemplate: false
+  topics:
+    - webrtc
+    - typescript
+    - room
+    - video
+    - chat
+    - openvidu
+    - sfu
+    - video-conferencing
+    - active
+    - product
+    - ai-agents
+    - e-learning
+    - meet
+    - platform
+    - embeddable
+    - self-hosted
+    - webcomponents
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 3.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 13.6
+  recency: 20
+  scorecard: 5.7
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:24.511Z

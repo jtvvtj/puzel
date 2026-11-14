@@ -1,0 +1,74 @@
+id: clash-verge-rev__clash-verge-rev
+name: clash-verge-rev
+owner: clash-verge-rev
+repo: clash-verge-rev/clash-verge-rev
+url: https://github.com/clash-verge-rev/clash-verge-rev
+homepage: https://www.clashverge.dev
+description: A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 158246
+  forks: 11391
+  openIssues: 526
+  pushedAt: 2026-11-14T00:41:33Z
+  createdAt: 2023-11-21T18:24:03Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - NSIS
+    - Shell
+    - SCSS
+  latestRelease:
+    tag: v2.5.10
+    publishedAt: 2026-11-03T10:04:21Z
+  defaultBranch: dev
+  headSha: d2e294ccceea752dc4931b8c3753378d7b0ec5c6
+  isTemplate: false
+  topics:
+    - clash
+    - clash-meta
+    - clash-verge
+    - linux
+    - mac
+    - tauri-app
+    - windows
+    - mihomo
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:37.092Z

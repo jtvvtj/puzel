@@ -1,0 +1,72 @@
+id: onehumanbeing__esp32-iphone-agent
+name: esp32-iphone-agent
+owner: onehumanbeing
+repo: onehumanbeing/esp32-iphone-agent
+url: https://github.com/onehumanbeing/esp32-iphone-agent
+homepage: https://handsy.tech?ref=github
+description: "Let an AI model use a real iPhone with a $7 ESP32: AirPlay eyes, USB HID hands, any OpenAI-compatible vision model. No Mac, no developer account, no jailbreak."
+kind: app
+platforms:
+  - ios
+categories:
+  - ai
+stack:
+  - swiftui
+license: MIT
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 4913
+  forks: 673
+  openIssues: 11
+  pushedAt: 2026-11-13T17:30:02Z
+  createdAt: 2026-10-11T19:10:25Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - C
+    - Go
+    - C++
+    - Python
+    - JavaScript
+  latestRelease:
+    tag: cli-v0.1.4
+    publishedAt: 2026-11-08T16:44:29Z
+  defaultBranch: main
+  headSha: 39aa23e17de957bc01529fbd8f22f4deef0e08ca
+  isTemplate: false
+  topics:
+    - ai-agent
+    - airplay
+    - automation
+    - computer-use
+    - esp32
+    - esp32-s3
+    - iphone
+    - llm
+    - usb-hid
+    - dsh-plugin
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 16.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:40.644Z

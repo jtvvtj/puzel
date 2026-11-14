@@ -1,0 +1,87 @@
+id: deodat-lawson__launchstack
+name: LaunchStack
+owner: Deodat-Lawson
+repo: Deodat-Lawson/LaunchStack
+url: https://github.com/Deodat-Lawson/LaunchStack
+homepage: null
+description: AI-powered StartUp Accelerator Engine built with Next.js, LangChain, PostgreSQL + pgvector. Upload, organize, and chat with documents. Includes predictive missing-document detection, role-based workflows, and page-level insight extraction.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - nextjs
+  - react
+  - drizzle
+  - postgres
+  - tailwind
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 897
+  forks: 128
+  openIssues: 20
+  pushedAt: 2026-11-13T22:40:37Z
+  createdAt: 2025-01-01T22:56:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Python
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-04-20T06:18:06Z
+  defaultBranch: main
+  headSha: c2437d73da5370bc62eb05ec9f9abbf53aba3e69
+  isTemplate: false
+  topics:
+    - langchain
+    - nextjs
+    - openai
+    - pgvector
+    - postgresql
+    - rag
+    - typescript
+    - claude
+    - docker
+    - knowlege-graph
+    - mcp
+    - n8n
+    - neo4j
+    - ollama
+    - open-source
+    - self-hosted
+    - workflow-automation
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:13.532Z

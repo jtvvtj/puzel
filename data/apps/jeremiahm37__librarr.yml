@@ -1,0 +1,81 @@
+id: jeremiahm37__librarr
+name: librarr
+owner: JeremiahM37
+repo: JeremiahM37/librarr
+url: https://github.com/JeremiahM37/librarr
+homepage: null
+description: Self-hosted book, audiobook, and manga search + download manager. 13 search sources, Torznab API, OPDS feed, request workflow, 4 download clients. The missing *arr for books.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 305
+  forks: 41
+  openIssues: 0
+  pushedAt: 2026-11-12T02:02:45Z
+  createdAt: 2026-02-18T17:03:31Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v1.5.0
+    publishedAt: 2026-11-05T03:44:37Z
+  defaultBranch: main
+  headSha: f16c7c1b490494cd257017dbd2726f040df01221
+  isTemplate: false
+  topics:
+    - arr
+    - audiobooks
+    - audiobookshelf
+    - books
+    - calibre
+    - docker
+    - ebooks
+    - selfhosted
+    - web-novels
+    - annas-archive
+    - book-manager
+    - golang
+    - manga
+    - opds
+    - self-hosted
+    - torznab
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:31.428Z

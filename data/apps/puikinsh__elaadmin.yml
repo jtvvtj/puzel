@@ -1,0 +1,75 @@
+id: puikinsh__elaadmin
+name: ElaAdmin
+owner: puikinsh
+repo: puikinsh/ElaAdmin
+url: https://github.com/puikinsh/ElaAdmin
+homepage: https://colorlib.com/polygon/elaadmin/index.html
+description: A clean & completely free Bootstrap 5 admin dashboard template
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 514
+  forks: 336
+  openIssues: 0
+  pushedAt: 2026-11-02T14:36:25Z
+  createdAt: 2018-03-08T11:58:14Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - JavaScript
+    - SCSS
+    - Handlebars
+  latestRelease:
+    tag: v4.0.0
+    publishedAt: 2026-08-03T13:32:40Z
+  defaultBranch: master
+  headSha: 86963a75bbb646cd26f7871efe57bb5cb5c1682a
+  isTemplate: false
+  topics:
+    - admin
+    - admin-dashboard
+    - admin-panel
+    - admin-template
+    - bootstrap
+    - admin-dashboard-template
+    - admin-dashboard-ui
+    - admin-ui
+    - colorlib
+    - css
+    - dashboard
+    - dashboard-template
+    - dashboard-templates
+    - htm-template
+    - html
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 8.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:22.805Z

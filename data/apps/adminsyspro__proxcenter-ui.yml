@@ -1,0 +1,80 @@
+id: adminsyspro__proxcenter-ui
+name: proxcenter-ui
+owner: adminsyspro
+repo: adminsyspro/proxcenter-ui
+url: https://github.com/adminsyspro/proxcenter-ui
+homepage: https://www.proxcenter.io
+description: ProxCenter is an alternative to VMware vCenter for Proxmox environments. It provides a modern, intuitive web interface to manage multiple Proxmox VE clusters and Proxmox Backup Server instances from a single pane of glass.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - files
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1771
+  forks: 120
+  openIssues: 6
+  pushedAt: 2026-11-13T10:40:47Z
+  createdAt: 2026-02-04T17:01:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - HTML
+    - CSS
+    - PLpgSQL
+  latestRelease:
+    tag: v1.4.14
+    publishedAt: 2026-11-04T19:47:17Z
+  defaultBranch: main
+  headSha: b05c36e84d7dac850a7f54852b1c608ecc56f4cd
+  isTemplate: false
+  topics:
+    - ceph
+    - drs
+    - pbs
+    - proxmox
+    - pve
+    - pve-cluster
+    - self-hosted
+    - virtualization
+    - backup-management
+    - cluster-management
+    - datacenter
+    - high-availability
+    - load-balancing
+    - monitoring
+    - sysadmin
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 12.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:29.762Z

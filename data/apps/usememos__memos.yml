@@ -1,0 +1,84 @@
+id: usememos__memos
+name: memos
+owner: usememos
+repo: usememos/memos
+url: https://github.com/usememos/memos
+homepage: https://usememos.com
+description: Memos is an open-source, self-hosted note-taking app that brings your everyday thoughts together in a personal timeline. Your data stays yours, and you choose what to keep private or share.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - social
+  - analytics
+stack:
+  - react
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - top
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 64448
+  forks: 4959
+  openIssues: 28
+  pushedAt: 2026-11-13T01:15:14Z
+  createdAt: 2021-12-08T15:30:18Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: 26.11.0
+    publishedAt: 2026-11-01T14:04:41Z
+  defaultBranch: main
+  headSha: d0c6e2a7afc6de17220f9b439bb077a5aa12f83f
+  isTemplate: false
+  topics:
+    - react
+    - go
+    - sqlite
+    - markdown
+    - self-hosted
+    - note-taking
+    - memo
+    - docker
+    - microblog
+    - foss
+    - own-your-data
+    - notes
+    - open-source
+    - timeline
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.917Z

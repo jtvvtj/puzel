@@ -1,0 +1,77 @@
+id: domjudge__domjudge
+name: domjudge
+owner: DOMjudge
+repo: DOMjudge/domjudge
+url: https://github.com/DOMjudge/domjudge
+homepage: https://www.domjudge.org
+description: DOMjudge programming contest jury system
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - landing
+stack:
+  - docker
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 925
+  forks: 304
+  openIssues: 67
+  pushedAt: 2026-11-13T15:32:51Z
+  createdAt: 2013-09-03T19:33:53Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Twig
+    - C
+    - Python
+    - Shell
+    - C++
+  latestRelease: null
+  defaultBranch: main
+  headSha: 1725375b4a21ce161d1b868d22e64bd8832bcbc4
+  isTemplate: false
+  topics:
+    - programming-contests
+    - domjudge
+    - icpc
+    - php
+    - linux
+    - domjudge-developers
+    - domjudge-homepage
+    - pdf-format
+    - prebuilt
+    - subscription
+    - competitive-programming
+    - jquery
+    - html
+    - programming-contest-jury
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 7.4
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:43.041Z

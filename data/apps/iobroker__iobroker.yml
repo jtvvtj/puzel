@@ -1,0 +1,63 @@
+id: iobroker__iobroker
+name: ioBroker
+owner: ioBroker
+repo: ioBroker/ioBroker
+url: https://github.com/ioBroker/ioBroker
+homepage: http://iobroker.net
+description: Automate your life!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - iot
+stack: []
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1387
+  forks: 161
+  openIssues: 39
+  pushedAt: 2026-11-09T11:28:46Z
+  createdAt: 2014-08-12T17:50:41Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - JavaScript
+    - Batchfile
+  latestRelease:
+    tag: 2026-11-09
+    publishedAt: 2026-11-09T11:28:47Z
+  defaultBranch: master
+  headSha: c0bf883770a56883a0b9b11a920069acfde333bd
+  isTemplate: false
+  topics:
+    - smarthome
+    - home-automation
+    - nodejs
+    - iobroker
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:53.630Z

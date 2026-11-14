@@ -1,0 +1,66 @@
+id: baker-scripts__starrscripts
+name: StarrScripts
+owner: baker-scripts
+repo: baker-scripts/StarrScripts
+url: https://github.com/baker-scripts/StarrScripts
+homepage: https://baker-scripts.github.io
+description: Bash scripts for Starr apps (Radarr, Sonarr, Lidarr, Readarr) — custom formats, naming, and automation
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 128
+  forks: 8
+  openIssues: 1
+  pushedAt: 2026-11-10T03:12:06Z
+  createdAt: 2022-10-27T17:50:14Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Python
+  latestRelease:
+    tag: 2026.11.10
+    publishedAt: 2026-11-10T03:12:07Z
+  defaultBranch: main
+  headSha: d01aa234b7cfa4776ca1fc755ef9a7ffcf0e2a4c
+  isTemplate: false
+  topics:
+    - automation
+    - bash
+    - lidarr
+    - radarr
+    - readarr
+    - scripts
+    - selfhosted
+    - sonarr
+    - starr
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:12.879Z

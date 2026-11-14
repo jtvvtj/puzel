@@ -1,0 +1,81 @@
+id: churchapps__b1admin
+name: B1Admin
+owner: ChurchApps
+repo: ChurchApps/B1Admin
+url: https://github.com/ChurchApps/B1Admin
+homepage: https://b1.church
+description: Church Management Software
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+stack:
+  - nextjs
+  - react
+  - stripe
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 169
+  forks: 77
+  openIssues: 0
+  pushedAt: 2026-11-13T22:25:55Z
+  createdAt: 2021-01-31T00:58:04Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: selfhost-2026.10.1
+    publishedAt: 2026-10-18T17:27:09Z
+  defaultBranch: main
+  headSha: d7851e884304f0481772a9d71af62565b596c80a
+  isTemplate: false
+  topics:
+    - church
+    - christian
+    - church-management
+    - church-members-database
+    - church-administration
+    - donations
+    - chms
+    - nextjs
+    - nonprofit
+    - open-source
+    - self-hosted
+    - typescript
+    - planning-center-alternative
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:27.014Z

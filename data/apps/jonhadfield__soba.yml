@@ -1,0 +1,82 @@
+id: jonhadfield__soba
+name: soba
+owner: jonhadfield
+repo: jonhadfield/soba
+url: https://github.com/jonhadfield/soba
+homepage: null
+description: Automated, encrypted Git repository backups from GitHub, GitLab, Bitbucket, Azure DevOps, Gitea, and Sourcehut
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - devtools
+  - files
+stack:
+  - go
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 174
+  forks: 9
+  openIssues: 1
+  pushedAt: 2026-11-13T15:03:14Z
+  createdAt: 2018-06-02T16:24:22Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: 1.5.6
+    publishedAt: 2026-11-01T11:41:28Z
+  defaultBranch: main
+  headSha: ec4ec5917777f2b97e0ac6bb7013b2a6a8447f91
+  isTemplate: false
+  topics:
+    - git
+    - backup
+    - github
+    - golang
+    - gitlab
+    - bitbucket
+    - gitea
+    - kubernetes
+    - sourcehut
+    - automation
+    - azure-devops
+    - cli
+    - encryption
+    - docker
+    - git-backup
+    - git-bundle
+    - repository-backup
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.6
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 4.5
+  recency: 20
+  scorecard: 9.9
+  ci: 10
+  license: 10
+  forks: 0.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:56.157Z

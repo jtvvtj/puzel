@@ -1,0 +1,88 @@
+id: jellyglance__server
+name: Server
+owner: JellyGlance
+repo: JellyGlance/Server
+url: https://github.com/JellyGlance/Server
+homepage: https://jellyglance.com
+description: A modern Jellyfin dashboard for live sessions, user stats, recently added media, libraries, downloads, calendars, webhooks, and backups.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - productivity
+  - analytics
+  - media
+  - files
+stack:
+  - react
+  - postgres
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 139
+  forks: 7
+  openIssues: 2
+  pushedAt: 2026-11-13T22:07:48Z
+  createdAt: 2026-07-17T22:32:40Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - Shell
+    - Python
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v1.4.2
+    publishedAt: 2026-11-07T02:06:26Z
+  defaultBranch: main
+  headSha: 335e483f19178aa808fb7b02af1522b7fc24b138
+  isTemplate: false
+  topics:
+    - analytics
+    - bazarr
+    - docker
+    - jellyfin
+    - jellyfin-dashboard
+    - lidarr
+    - media-server
+    - media-streaming
+    - playback
+    - playback-metrics
+    - postgresql
+    - qbittorent
+    - quick-connect
+    - radarr
+    - react
+    - self-hosted
+    - selfhosted
+    - sonarr
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6.7
+  scorecardDate: 2026-11-13T15:51:52Z
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 3.7
+  recency: 20
+  scorecard: 10.1
+  ci: 10
+  license: 10
+  forks: 0.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:04.824Z

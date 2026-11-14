@@ -1,0 +1,83 @@
+id: weebzone__telegram-stremio
+name: Telegram-Stremio
+owner: weebzone
+repo: weebzone/Telegram-Stremio
+url: https://github.com/weebzone/Telegram-Stremio
+homepage: https://weebzone.github.io/Telegram-Stremio/
+description: "Self-hosted server that turns your Telegram channels into a multi-user Stremio & Nuvio addon: web panel, catalogs, tokens, subscriptions. Updates: t.me/TGMediaServer"
+kind: template
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - analytics
+  - media
+stack:
+  - fastapi
+  - mongodb
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 684
+  forks: 437
+  openIssues: 0
+  pushedAt: 2026-11-13T09:28:36Z
+  createdAt: 2025-10-08T12:47:06Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v2.0.1
+    publishedAt: 2026-11-12T23:38:44Z
+  defaultBranch: master
+  headSha: 003d2593dcfb1099b2b62f6bad2868cf6300d26a
+  isTemplate: true
+  topics:
+    - pyrofork
+    - pyrogram
+    - stremio
+    - telegram-bot
+    - stremio-addon
+    - media-server
+    - media-streaming
+    - telegram-streaming
+    - docker
+    - fastapi
+    - home-media-server
+    - mongodb
+    - nuvio
+    - python
+    - self-hosted
+    - selfhosted
+    - telegram
+    - telestremio
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 9.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:27.260Z

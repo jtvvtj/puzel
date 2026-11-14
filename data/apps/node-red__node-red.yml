@@ -1,0 +1,68 @@
+id: node-red__node-red
+name: node-red
+owner: node-red
+repo: node-red/node-red
+url: https://github.com/node-red/node-red
+homepage: http://nodered.org
+description: Low-code programming for event-driven applications
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - iot
+stack:
+  - express
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 23842
+  forks: 4028
+  openIssues: 217
+  pushedAt: 2026-11-13T16:53:46Z
+  createdAt: 2013-09-05T13:30:47Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - Shell
+    - CSS
+  latestRelease:
+    tag: 5.0.9
+    publishedAt: 2026-10-21T10:29:19Z
+  defaultBranch: main
+  headSha: e4f7fc516cd8da1b4b4d571169cf6937b500bb30
+  isTemplate: false
+  topics:
+    - node-red
+    - javascript
+    - low-code
+    - openjs-foundation
+    - flow-based-programming
+    - visual-programming
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 92
+scoreBreakdown:
+  stars: 22.3
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:00.809Z

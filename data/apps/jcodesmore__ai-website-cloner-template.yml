@@ -1,0 +1,85 @@
+id: jcodesmore__ai-website-cloner-template
+name: ai-website-cloner-template
+owner: JCodesMore
+repo: JCodesMore/ai-website-cloner-template
+url: https://github.com/JCodesMore/ai-website-cloner-template
+homepage: https://dsc.gg/jcodesmore
+description: Clone any website with one command using AI coding agents
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - devtools
+  - ai
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 39117
+  forks: 5814
+  openIssues: 3
+  pushedAt: 2026-11-10T05:35:56Z
+  createdAt: 2026-03-13T11:14:39Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v0.6.1
+    publishedAt: 2026-10-05T07:34:26Z
+  defaultBranch: master
+  headSha: 5426e0e2ec35dbc173a7a18f47a3dfe2a765313e
+  isTemplate: true
+  topics:
+    - ai
+    - ai-agents
+    - ai-tools
+    - automation
+    - boilerplate
+    - claude
+    - claude-code
+    - clone
+    - developer-tools
+    - nextjs
+    - react
+    - reverse-engineering
+    - shadcn-ui
+    - skills
+    - tailwindcss
+    - template
+    - typescript
+    - web-scraping
+    - website-clone
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 24.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:40.723Z

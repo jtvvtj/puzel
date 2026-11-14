@@ -1,0 +1,73 @@
+id: keygen-sh__keygen-api
+name: keygen-api
+owner: keygen-sh
+repo: keygen-sh/keygen-api
+url: https://github.com/keygen-sh/keygen-api
+homepage: https://keygen.sh
+description: Keygen is a modern, fair source software licensing and distribution API. For developers, by developers.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rails
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1629
+  forks: 141
+  openIssues: 199
+  pushedAt: 2026-11-13T15:38:50Z
+  createdAt: 2016-04-10T22:10:48Z
+  primaryLanguage: Gherkin
+  languages:
+    - Gherkin
+    - Ruby
+    - HTML
+    - Dockerfile
+    - Shell
+    - Procfile
+  latestRelease:
+    tag: v1.7.0
+    publishedAt: 2026-06-23T15:57:37Z
+  defaultBranch: master
+  headSha: 68bf35724c8ded47f8f2e95e351575d33af94d5f
+  isTemplate: false
+  topics:
+    - api
+    - fair-source
+    - license-keys
+    - rails-api
+    - software-distribution
+    - software-licensing
+    - source-available
+    - rails
+    - ruby
+    - ruby-on-rails
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:48.915Z

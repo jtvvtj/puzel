@@ -1,0 +1,68 @@
+id: mermaid-js__mermaid-live-editor
+name: mermaid-live-editor
+owner: mermaid-js
+repo: mermaid-js/mermaid-live-editor
+url: https://github.com/mermaid-js/mermaid-live-editor
+homepage: https://mermaid.live
+description: Edit, preview and share mermaid charts/diagrams. New implementation of the live editor.
+kind: app
+platforms:
+  - web
+categories:
+  - design
+stack:
+  - sveltekit
+  - svelte
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 6907
+  forks: 1194
+  openIssues: 81
+  pushedAt: 2026-11-13T10:19:16Z
+  createdAt: 2019-11-21T20:31:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - CSS
+    - Dockerfile
+    - HTML
+  latestRelease: null
+  defaultBranch: develop
+  headSha: 7412771821d690897bd1ff2c8fd5f9e7cc175df8
+  isTemplate: false
+  topics:
+    - mermaid
+    - diagrams
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.9
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 17.8
+  recency: 20
+  scorecard: 8.9
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:17.226Z

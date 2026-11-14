@@ -1,0 +1,81 @@
+id: usekaneo__kaneo
+name: kaneo
+owner: usekaneo
+repo: usekaneo/kaneo
+url: https://github.com/usekaneo/kaneo
+homepage: https://kaneo.app/
+description: ⚡ Project management that doesn't become the project. Boards, Gantt charts, and GitHub integration. Self-host it or use Kaneo Cloud.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack:
+  - react
+  - hono
+  - tailwind
+  - typescript
+  - vite
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 9799
+  forks: 950
+  openIssues: 44
+  pushedAt: 2026-11-13T22:24:43Z
+  createdAt: 2024-12-31T08:25:09Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - MDX
+    - CSS
+    - Shell
+    - PLpgSQL
+  latestRelease:
+    tag: v2.49.0
+    publishedAt: 2026-11-02T18:58:29Z
+  defaultBranch: main
+  headSha: c7b2ae049b0f74c6d1235bf485b131aa2a3e58bc
+  isTemplate: false
+  topics:
+    - kanban
+    - project-management
+    - react
+    - self-hosted
+    - typescript
+    - hono
+    - issue-management
+    - issue-tracker
+    - jira-alternative
+    - linear-alternative
+    - mcp
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 19.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:14.928Z

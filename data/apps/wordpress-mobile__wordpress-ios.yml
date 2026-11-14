@@ -1,0 +1,68 @@
+id: wordpress-mobile__wordpress-ios
+name: WordPress-iOS
+owner: wordpress-mobile
+repo: wordpress-mobile/WordPress-iOS
+url: https://github.com/wordpress-mobile/WordPress-iOS
+homepage: http://ios.wordpress.org/
+description: WordPress for iOS - Official repository
+kind: app
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: GPL-2.0
+sources:
+  - top
+  - open-source-ios-apps
+metrics:
+  stars: 3911
+  forks: 1174
+  openIssues: 289
+  pushedAt: 2026-11-13T22:18:01Z
+  createdAt: 2013-03-18T16:59:33Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Objective-C
+    - Ruby
+    - Shell
+    - HTML
+    - CSS
+  latestRelease:
+    tag: "27.4"
+    publishedAt: 2026-11-01T19:39:17Z
+  defaultBranch: trunk
+  headSha: 1232ef5ed16d697b588c7c34a33dcef817c67632
+  isTemplate: false
+  topics:
+    - wordpress
+    - objective-c
+    - swift
+    - ios
+    - cocoapods
+    - xcode
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: pending
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 15.8
+  recency: 20
+  scorecard: 8.4
+  ci: 6
+  license: 8
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:14.948Z

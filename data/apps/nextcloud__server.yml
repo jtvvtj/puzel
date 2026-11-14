@@ -1,0 +1,85 @@
+id: nextcloud__server
+name: server
+owner: nextcloud
+repo: nextcloud/server
+url: https://github.com/nextcloud/server
+homepage: https://nextcloud.com
+description: ☁️ Nextcloud server, a safe home for all your data
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - vue
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 37512
+  forks: 5354
+  openIssues: 2789
+  pushedAt: 2026-11-14T00:10:22Z
+  createdAt: 2016-06-02T07:44:14Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - TypeScript
+    - Vue
+    - Gherkin
+    - SCSS
+  latestRelease:
+    tag: v33.0.11
+    publishedAt: 2026-11-12T17:21:37Z
+  defaultBranch: master
+  headSha: 04556a42112151ca21d2e3a81451b4b8787107cb
+  isTemplate: false
+  topics:
+    - open-source
+    - file-sharing
+    - enterprise
+    - sharing
+    - collaboration
+    - cloud
+    - nextcloud
+    - self-hosting
+    - decentralized
+    - federation
+    - free-software
+    - distributed
+    - owncloud
+    - javascript
+    - ux
+    - design
+    - usability
+    - opensource
+    - php
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.6
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 24
+  recency: 20
+  scorecard: 8.4
+  ci: 2
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:51.735Z

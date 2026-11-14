@@ -1,0 +1,66 @@
+id: sudara__pamplejuce
+name: pamplejuce
+owner: sudara
+repo: sudara/pamplejuce
+url: https://github.com/sudara/pamplejuce
+homepage: https://melatonin.dev/manuals/pamplejuce
+description: A JUCE audio plugin template. JUCE 8, Catch2, Pluginval, macOS notarization, Azure Trusted Signing, Github Actions
+kind: template
+platforms:
+  - web
+categories:
+  - media
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 779
+  forks: 74
+  openIssues: 23
+  pushedAt: 2026-10-26T12:46:27Z
+  createdAt: 2020-10-12T13:34:39Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - CMake
+    - Inno Setup
+  latestRelease:
+    tag: v0.0.1
+    publishedAt: 2023-03-28T19:37:44Z
+  defaultBranch: main
+  headSha: ca3cae0b288a644d11bb64651f81c2e0a7e7b942
+  isTemplate: true
+  topics:
+    - juce
+    - juce-framework
+    - cmake
+    - catch2
+    - audio
+    - plugin
+    - template
+    - code-signing
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 9.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:45.106Z

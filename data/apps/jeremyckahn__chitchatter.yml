@@ -1,0 +1,77 @@
+id: jeremyckahn__chitchatter
+name: chitchatter
+owner: jeremyckahn
+repo: jeremyckahn/chitchatter
+url: https://github.com/jeremyckahn/chitchatter
+homepage: https://chitchatter.im/
+description: Secure peer-to-peer chat that is serverless, decentralized, and ephemeral
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - media
+stack:
+  - react
+  - typescript
+  - vite
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2343
+  forks: 456
+  openIssues: 58
+  pushedAt: 2026-11-13T11:05:38Z
+  createdAt: 2022-08-08T02:22:28Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Shell
+    - CSS
+  latestRelease: null
+  defaultBranch: develop
+  headSha: 80d3e7830161b95d08005d26c9536a6ff5dd776e
+  isTemplate: false
+  topics:
+    - end-to-end-encryption
+    - p2p
+    - peer-to-peer
+    - privacy
+    - serverless
+    - webrtc
+    - chat
+    - decentralized
+    - react
+    - ephemeral
+    - video-conferencing
+    - web-mesh
+    - trystero
+    - webtorrent
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 13.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:14.709Z

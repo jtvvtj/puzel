@@ -1,0 +1,75 @@
+id: mautic__mautic
+name: mautic
+owner: mautic
+repo: mautic/mautic
+url: https://github.com/mautic/mautic
+homepage: https://www.mautic.org
+description: "Mautic: Open Source Marketing Automation Software."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 10986
+  forks: 3541
+  openIssues: 140
+  pushedAt: 2026-11-13T23:40:59Z
+  createdAt: 2013-08-19T00:36:28Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Twig
+    - JavaScript
+    - SCSS
+    - HTML
+    - CSS
+  latestRelease:
+    tag: 7.2.2
+    publishedAt: 2026-10-26T10:40:08Z
+  defaultBranch: 7.x
+  headSha: 6711577a1df4e46cadeb739415574b49c3345771
+  isTemplate: false
+  topics:
+    - marketing-automation
+    - mautic
+    - php
+    - hacktoberfest
+    - digital-experience-platform
+    - digitalexperienceplatform
+    - dxp
+    - email-marketing
+    - email-marketing-automation
+    - email-marketing-software
+    - marketing-tools
+    - open-source
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.1
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 19.5
+  recency: 20
+  scorecard: 10.6
+  ci: 10
+  license: 3
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:41.849Z

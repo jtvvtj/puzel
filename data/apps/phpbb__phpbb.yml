@@ -1,0 +1,65 @@
+id: phpbb__phpbb
+name: phpbb
+owner: phpbb
+repo: phpbb/phpbb
+url: https://github.com/phpbb/phpbb
+homepage: https://www.phpbb.com
+description: "phpBB Development: phpBB is a popular open-source bulletin board written in PHP. This repository also contains the history of version 2."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2110
+  forks: 1017
+  openIssues: 0
+  pushedAt: 2026-11-09T16:32:42Z
+  createdAt: 2010-03-01T22:33:17Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - HTML
+    - JavaScript
+    - CSS
+    - Shell
+    - Twig
+  latestRelease: null
+  defaultBranch: master
+  headSha: 8a4e4fd993d377a2f2d552cca11046c9042c569d
+  isTemplate: false
+  topics:
+    - forum
+    - php
+    - phpbb
+    - bulletin-board
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 8
+  forks: 3.8
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:51.978Z

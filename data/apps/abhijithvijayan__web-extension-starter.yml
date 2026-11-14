@@ -1,0 +1,81 @@
+id: abhijithvijayan__web-extension-starter
+name: web-extension-starter
+owner: abhijithvijayan
+repo: abhijithvijayan/web-extension-starter
+url: https://github.com/abhijithvijayan/web-extension-starter
+homepage: null
+description: 🖥🔋Web Extension starter to build "Write Once Run on Any Browser" extension
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - react
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2191
+  forks: 175
+  openIssues: 1
+  pushedAt: 2026-11-10T17:37:24Z
+  createdAt: 2019-09-16T15:33:44Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v3.0.0
+    publishedAt: 2026-02-03T17:01:18Z
+  defaultBranch: main
+  headSha: 006b26b4d94cec32135a1310d0b75ea5932bf997
+  isTemplate: true
+  topics:
+    - web-extensions
+    - web-extension-starter
+    - sass
+    - cross-browser
+    - web
+    - extension
+    - starter
+    - opera-extension
+    - chrome-extension
+    - firefox-addon
+    - chrome
+    - firefox
+    - edge
+    - typescript
+    - reactjs
+    - react-extension
+    - boilerplate
+    - chrome-extension-react
+    - hacktoberfest
+    - vitejs
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:29.535Z

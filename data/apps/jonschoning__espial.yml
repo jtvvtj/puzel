@@ -1,0 +1,74 @@
+id: jonschoning__espial
+name: espial
+owner: jonschoning
+repo: jonschoning/espial
+url: https://github.com/jonschoning/espial
+homepage: null
+description: Espial is an open-source, web-based bookmarking server.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 929
+  forks: 32
+  openIssues: 4
+  pushedAt: 2026-11-12T07:12:54Z
+  createdAt: 2018-04-10T00:17:07Z
+  primaryLanguage: Haskell
+  languages:
+    - Haskell
+    - TypeScript
+    - Shell
+    - CSS
+    - Makefile
+    - JavaScript
+  latestRelease:
+    tag: v0.0.42
+    publishedAt: 2026-07-26T01:24:53Z
+  defaultBranch: master
+  headSha: 27f1d4bcdc537c0182886f7fc22c1fcf0befa6e6
+  isTemplate: false
+  topics:
+    - haskell
+    - bookmark
+    - bookmarking-server
+    - database
+    - typescript
+    - i18n
+    - multilingual
+    - docker
+    - docker-compose
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:04.265Z

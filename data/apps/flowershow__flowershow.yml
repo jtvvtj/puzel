@@ -1,0 +1,76 @@
+id: flowershow__flowershow
+name: flowershow
+owner: flowershow
+repo: flowershow/flowershow
+url: https://github.com/flowershow/flowershow
+homepage: https://flowershow.app/
+description: 💐 Publish markdown (and html) websites, docs, wikis and websites in seconds. Integrates with your AI.
+kind: template
+platforms:
+  - web
+categories:
+  - blog-cms
+  - ai
+stack:
+  - nextjs
+  - tailwind
+  - typescript
+  - docker
+  - react
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1113
+  forks: 119
+  openIssues: 78
+  pushedAt: 2026-11-13T21:35:50Z
+  createdAt: 2022-05-29T12:48:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Go
+    - JavaScript
+    - MDX
+    - Shell
+  latestRelease:
+    tag: cli/v2.11.0
+    publishedAt: 2026-11-10T14:25:37Z
+  defaultBranch: main
+  headSha: db16f5029d735cd705f23d313bb877f417dd9169
+  isTemplate: false
+  topics:
+    - cms
+    - markdown
+    - obsidian-md
+    - nextjs-template
+    - blogging
+    - mdx
+    - nextjs
+    - tailwind-css
+    - digital-garden
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:59.830Z

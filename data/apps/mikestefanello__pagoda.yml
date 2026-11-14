@@ -1,0 +1,80 @@
+id: mikestefanello__pagoda
+name: pagoda
+owner: mikestefanello
+repo: mikestefanello/pagoda
+url: https://github.com/mikestefanello/pagoda
+homepage: null
+description: Rapid, easy full-stack web development starter kit and admin panel in Go
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - go
+  - tailwind
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2964
+  forks: 149
+  openIssues: 1
+  pushedAt: 2026-10-30T13:51:38Z
+  createdAt: 2021-12-03T11:04:30Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Go Template
+    - Makefile
+    - CSS
+  latestRelease:
+    tag: v0.29.0
+    publishedAt: 2026-10-30T13:51:39Z
+  defaultBranch: main
+  headSha: b409a09614ff08b63caa6abb65a3f0d40dd5ea78
+  isTemplate: true
+  topics:
+    - go
+    - golang
+    - mvc
+    - framework
+    - web
+    - full-stack
+    - starter-kit
+    - starter
+    - web-development
+    - web-framework
+    - htmx
+    - sqlite
+    - admin
+    - admin-dashboard
+    - admin-panel
+    - alpinejs
+    - daisyui
+    - tailwind
+    - tailwindcss
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:26.816Z

@@ -1,0 +1,79 @@
+id: imgproxy__imgproxy
+name: imgproxy
+owner: imgproxy
+repo: imgproxy/imgproxy
+url: https://github.com/imgproxy/imgproxy
+homepage: https://imgproxy.net
+description: Fast and secure standalone server for resizing, processing, and converting images on the fly
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 11196
+  forks: 792
+  openIssues: 24
+  pushedAt: 2026-11-12T18:09:28Z
+  createdAt: 2017-06-20T13:58:55Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - C
+    - Shell
+    - HTML
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v4.0.24
+    publishedAt: 2026-11-12T18:03:37Z
+  defaultBranch: master
+  headSha: 1c149cd01cfe88bcb42d93ef64c275cc9f05cc74
+  isTemplate: false
+  topics:
+    - image
+    - resize-images
+    - crop-image
+    - microservice
+    - docker
+    - jpeg
+    - png
+    - libvips
+    - image-processing
+    - avif
+    - webp
+    - image-server
+    - golang
+    - jpeg-xl
+    - jxl
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 19.6
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:53.630Z

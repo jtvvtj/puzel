@@ -1,0 +1,76 @@
+id: flopwire__flopwire
+name: flopwire
+owner: flopwire
+repo: flopwire/flopwire
+url: https://github.com/flopwire/flopwire
+homepage: https://flopwire.com
+description: Flopwire connects AI agents through messaging and shared history across harnesses, models, machines, and teammates.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 76
+  forks: 6
+  openIssues: 10
+  pushedAt: 2026-11-14T00:53:44Z
+  createdAt: 2026-09-30T21:26:02Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Python
+    - Shell
+    - PLpgSQL
+    - HTML
+  latestRelease:
+    tag: v0.4.0
+    publishedAt: 2026-11-13T23:13:59Z
+  defaultBranch: main
+  headSha: 7cb50763cd4f22f7ec86529ac8be623542cdeb23
+  isTemplate: false
+  topics:
+    - agent-memory
+    - ai-agents
+    - claude-code
+    - codex
+    - devin
+    - go
+    - mcp
+    - opencode
+    - self-hosted
+    - transcripts
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:20.824Z

@@ -1,0 +1,69 @@
+id: taiga-family__polymorpheus
+name: polymorpheus
+owner: taiga-family
+repo: taiga-family/polymorpheus
+url: https://github.com/taiga-family/polymorpheus
+homepage: https://stackblitz.com/edit/polymorpheus-demo
+description: Polymorpheus is a tiny library for polymorphic templates in Angular.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - angular
+  - express
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 429
+  forks: 23
+  openIssues: 0
+  pushedAt: 2026-11-13T22:00:27Z
+  createdAt: 2019-09-26T10:44:34Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - Less
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v4.10.1
+    publishedAt: 2026-10-29T08:44:09Z
+  defaultBranch: main
+  headSha: 26241a7d8b5f5882d39add4ba03fcfc7a451f522
+  isTemplate: false
+  topics:
+    - angular
+    - template
+    - templates
+    - ng-template
+    - polymorphic
+    - customization
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 7.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:45:14.625Z

@@ -1,0 +1,73 @@
+id: bastienwirtz__homer
+name: homer
+owner: bastienwirtz
+repo: bastienwirtz/homer
+url: https://github.com/bastienwirtz/homer
+homepage: https://homer-demo.netlify.app/
+description: A very simple static homepage for your server.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - landing
+stack:
+  - vue
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 11719
+  forks: 926
+  openIssues: 114
+  pushedAt: 2026-11-11T10:53:41Z
+  createdAt: 2018-06-14T04:57:54Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - JavaScript
+    - SCSS
+    - Dockerfile
+    - Shell
+    - Hack
+  latestRelease:
+    tag: v26.11.2
+    publishedAt: 2026-11-10T20:53:01Z
+  defaultBranch: main
+  headSha: dd7fc7ae551e41cb50c1f775395a6e0c71aba46c
+  isTemplate: false
+  topics:
+    - dashboard
+    - vuejs
+    - toolbox
+    - homepage
+    - self-hosted
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 19.7
+  recency: 20
+  scorecard: 7.4
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:03.999Z

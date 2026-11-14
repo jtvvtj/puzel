@@ -1,0 +1,72 @@
+id: a1ex4__ownfoil
+name: ownfoil
+owner: a1ex4
+repo: a1ex4/ownfoil
+url: https://github.com/a1ex4/ownfoil
+homepage: null
+description: Nintendo Switch library manager, with automated management tasks, serving your library to multiple supported clients on your Switch, with shop customization and multi user authentication.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - productivity
+  - auth
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 962
+  forks: 93
+  openIssues: 21
+  pushedAt: 2026-11-10T21:33:11Z
+  createdAt: 2021-06-09T10:13:19Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - CSS
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 2.5.0
+    publishedAt: 2026-10-08T22:23:35Z
+  defaultBranch: master
+  headSha: a9ac7479f7b54cd52731b24947ac0631cb77ba5f
+  isTemplate: false
+  topics:
+    - tinfoil
+    - atmosphere
+    - homebrew
+    - switch
+    - nintendo-switch
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 10.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:42.715Z

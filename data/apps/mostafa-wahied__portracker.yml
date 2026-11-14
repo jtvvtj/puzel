@@ -1,0 +1,64 @@
+id: mostafa-wahied__portracker
+name: portracker
+owner: mostafa-wahied
+repo: mostafa-wahied/portracker
+url: https://github.com/mostafa-wahied/portracker
+homepage: null
+description: An open source, self-hosted, real-time port monitoring and discovery tool.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2516
+  forks: 108
+  openIssues: 23
+  pushedAt: 2026-11-12T02:09:12Z
+  createdAt: 2025-07-07T10:32:54Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v1.3.17
+    publishedAt: 2026-11-12T02:15:16Z
+  defaultBranch: main
+  headSha: 6af99750e015dad22005905337ff0a9c2ad76f89
+  isTemplate: false
+  topics:
+    - open-source
+    - self-hosted
+    - truenas
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 14.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:19.015Z

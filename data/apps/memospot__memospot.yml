@@ -1,0 +1,78 @@
+id: memospot__memospot
+name: memospot
+owner: memospot
+repo: memospot/memospot
+url: https://github.com/memospot/memospot
+homepage: https://memospot.github.io
+description: Memospot is a self-contained desktop version of Memos -a privacy-first, lightweight note-taking service.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - docs
+  - social
+  - analytics
+stack:
+  - svelte
+  - tauri
+  - rust
+  - typescript
+  - docker
+license: BlueOak-1.0.0
+sources:
+  - github-search
+metrics:
+  stars: 321
+  forks: 25
+  openIssues: 1
+  pushedAt: 2026-11-14T00:00:55Z
+  createdAt: 2023-11-04T17:16:51Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Svelte
+    - Fluent
+    - NSIS
+    - Just
+  latestRelease:
+    tag: v1.0.5
+    publishedAt: 2026-10-10T19:39:20Z
+  defaultBranch: main
+  headSha: 0db1cc457c1af2b283a96b55cf207caebeb70c9b
+  isTemplate: false
+  topics:
+    - memo
+    - memos
+    - microblog
+    - note-taking
+    - rust
+    - self-hosted
+    - tauri
+    - desktop-app
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.8
+  scorecardDate: 2026-11-10T15:38:54Z
+  scorecardVulns: 0
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.7
+  recency: 20
+  scorecard: 10.2
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:19.847Z

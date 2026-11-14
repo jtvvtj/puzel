@@ -1,0 +1,76 @@
+id: asciimoo__hister
+name: hister
+owner: asciimoo
+repo: asciimoo/hister
+url: https://github.com/asciimoo/hister
+homepage: https://hister.org/
+description: Your own search engine
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - svelte
+  - go
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6282
+  forks: 286
+  openIssues: 52
+  pushedAt: 2026-11-13T08:16:56Z
+  createdAt: 2026-01-04T10:25:21Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Svelte
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.21.0
+    publishedAt: 2026-10-27T09:08:31Z
+  defaultBranch: master
+  headSha: ba7a7d41c3249d0bed3ba3a3943a2690848c83a1
+  isTemplate: false
+  topics:
+    - history
+    - index
+    - search
+    - search-engine
+    - web
+    - mcp
+    - privacy
+    - semantic-search
+    - browser-history
+    - personal-search
+    - personal-search-engine
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 17.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:44.614Z

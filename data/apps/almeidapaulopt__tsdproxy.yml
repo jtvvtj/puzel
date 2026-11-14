@@ -1,0 +1,81 @@
+id: almeidapaulopt__tsdproxy
+name: tsdproxy
+owner: almeidapaulopt
+repo: almeidapaulopt/tsdproxy
+url: https://github.com/almeidapaulopt/tsdproxy
+homepage: https://almeidapaulopt.github.io/tsdproxy/
+description: Automatic Tailscale reverse proxy for Docker containers. Zero sidecars. Label-based config. Automatic HTTPS.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1728
+  forks: 83
+  openIssues: 16
+  pushedAt: 2026-11-13T15:21:12Z
+  createdAt: 2024-10-07T08:57:00Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - templ
+    - CSS
+    - JavaScript
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v2.3.4
+    publishedAt: 2026-06-02T22:47:13Z
+  defaultBranch: main
+  headSha: cc0c124946d2a76b172fb9cd97cea1458f7a93a8
+  isTemplate: false
+  topics:
+    - docker
+    - go
+    - self-hosted
+    - tailscale
+    - proxy
+    - vpn
+    - containers
+    - docker-compose
+    - homelab
+    - https
+    - networking
+    - reverse-proxy
+    - tsnet
+    - wireguard
+    - automatic
+    - sidecar
+    - ssl
+    - traefik-alternative
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 12.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:32.610Z

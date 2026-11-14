@@ -1,0 +1,86 @@
+id: obsei__obsei
+name: obsei
+owner: obsei
+repo: obsei/obsei
+url: https://github.com/obsei/obsei
+homepage: https://obsei.com/
+description: Open source, privacy-first Voice of Customer analytics. A self-hosted alternative to Enterpret and Unwrap that strips PII from feedback before any LLM sees it.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+  - forms
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1452
+  forks: 182
+  openIssues: 5
+  pushedAt: 2026-11-11T21:33:24Z
+  createdAt: 2020-10-25T21:00:48Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - CSS
+    - TypeScript
+    - Astro
+    - MDX
+    - HTML
+  latestRelease:
+    tag: v1.1.1
+    publishedAt: 2026-10-17T15:10:15Z
+  defaultBranch: master
+  headSha: 392e182a58af76f82a8c9238264f2ccc9f31b693
+  isTemplate: false
+  topics:
+    - customer-feedback
+    - mcp
+    - pii-redaction
+    - privacy
+    - voice-of-customer
+    - gemini-cli-extension
+    - app-reviews
+    - customer-experience
+    - customer-intelligence
+    - feedback-analysis
+    - llm
+    - local-llm
+    - mcp-server
+    - nlp
+    - open-source-alternative
+    - python
+    - self-hosted
+    - sentiment-analysis
+    - social-listening
+    - topic-modeling
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.7
+  scorecardDate: 2026-11-10T12:49:47Z
+  scorecardVulns: 0
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 12.2
+  recency: 20
+  scorecard: 11.6
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:42.038Z

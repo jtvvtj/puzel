@@ -1,0 +1,77 @@
+id: kortix-ai__companyos
+name: CompanyOS
+owner: kortix-ai
+repo: kortix-ai/CompanyOS
+url: https://github.com/kortix-ai/CompanyOS
+homepage: https://kortix.com
+description: Kortix CompanyOS – the open-source operating system for your company. Multiplayer AI agents, your company as code, sovereign on your infrastructure or ours.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - supabase
+  - postgres
+  - tailwind
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 20701
+  forks: 3472
+  openIssues: 8
+  pushedAt: 2026-11-14T01:02:52Z
+  createdAt: 2024-10-05T17:01:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - MDX
+    - JavaScript
+    - PLpgSQL
+    - Python
+  latestRelease:
+    tag: v0.15.11
+    publishedAt: 2026-11-14T00:57:06Z
+  defaultBranch: dev
+  headSha: 8f360c82f3cc7b802daa34ce73f49bdfdd2e4b80
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agents
+    - llm
+    - open-source
+    - self-hosted
+    - company-as-code
+    - company-operating-system
+    - company-os
+    - companyos
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: pending
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 21.8
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 3
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:43.396Z

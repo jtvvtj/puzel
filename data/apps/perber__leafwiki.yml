@@ -1,0 +1,81 @@
+id: perber__leafwiki
+name: leafwiki
+owner: perber
+repo: perber/leafwiki
+url: https://github.com/perber/leafwiki
+homepage: https://leafwiki.com
+description: LeafWiki - Self-hosted wiki. Single Go binary, SQLite, Markdown on disk. No external database required.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - docs
+stack:
+  - react
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1225
+  forks: 102
+  openIssues: 38
+  pushedAt: 2026-11-13T21:30:59Z
+  createdAt: 2025-03-25T21:24:11Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - CSS
+    - Shell
+    - JavaScript
+    - Makefile
+  latestRelease:
+    tag: v0.14.2
+    publishedAt: 2026-10-22T13:31:37Z
+  defaultBranch: main
+  headSha: 0a3af6365fc10e9be5efecef3882f403cde764ef
+  isTemplate: false
+  topics:
+    - go
+    - markdown
+    - wiki
+    - self-hosted
+    - docker
+    - file-based
+    - knowledge-base
+    - react
+    - runbooks
+    - single-binary
+    - sqlite
+    - documentation
+    - flat-file
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 11.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:25.465Z

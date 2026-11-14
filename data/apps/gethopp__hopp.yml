@@ -1,0 +1,84 @@
+id: gethopp__hopp
+name: hopp
+owner: gethopp
+repo: gethopp/hopp
+url: https://github.com/gethopp/hopp
+homepage: https://www.gethopp.app
+description: The best OSS remote pair programming app.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories: []
+stack:
+  - tauri
+  - rust
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 739
+  forks: 62
+  openIssues: 44
+  pushedAt: 2026-11-09T17:28:37Z
+  createdAt: 2025-07-27T11:07:40Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Go
+    - HTML
+    - CSS
+    - WGSL
+  latestRelease:
+    tag: v1.0.33
+    publishedAt: 2026-10-17T07:11:10Z
+  defaultBranch: main
+  headSha: d0fbeba888b38c8b896e75db45a15dd3be18404a
+  isTemplate: false
+  topics:
+    - golang
+    - oss
+    - rust
+    - tailwindcss
+    - tauri
+    - typescript
+    - webrtc
+    - multi-cursor
+    - pair-programming
+    - remote-control
+    - screen-sharing
+    - self-hosted
+    - postgresql
+    - posthog
+    - shadcn-ui
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 9.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:03.999Z

@@ -1,0 +1,74 @@
+id: ustoppble__overclick
+name: overclick
+owner: ustoppble
+repo: ustoppble/overclick
+url: https://github.com/ustoppble/overclick
+homepage: null
+description: The open source task board where AI agents do the work. Self-hosted, MCP-native, zero data collection.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - ai
+stack:
+  - nextjs
+  - react
+  - drizzle
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 119
+  forks: 19
+  openIssues: 2
+  pushedAt: 2026-11-11T07:35:35Z
+  createdAt: 2026-08-14T22:10:35Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - HTML
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.6.2
+    publishedAt: 2026-11-04T23:34:00Z
+  defaultBranch: main
+  headSha: acd51283a69aa7e073b2ec69685910be74ef021d
+  isTemplate: false
+  topics:
+    - agents
+    - ai-agents
+    - kanban
+    - mcp
+    - self-hosted
+    - task-management
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:31.483Z

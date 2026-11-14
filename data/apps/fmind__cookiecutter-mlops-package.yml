@@ -1,0 +1,68 @@
+id: fmind__cookiecutter-mlops-package
+name: cookiecutter-mlops-package
+owner: fmind
+repo: fmind/cookiecutter-mlops-package
+url: https://github.com/fmind/cookiecutter-mlops-package
+homepage: https://mlops-coding-course.fmind.dev/
+description: Start building and deploying Python packages and Docker images for MLOps tasks.
+kind: template
+platforms:
+  - web
+categories:
+  - productivity
+  - ai
+  - media
+  - education
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 444
+  forks: 56
+  openIssues: 0
+  pushedAt: 2026-11-02T20:26:36Z
+  createdAt: 2024-07-28T16:02:10Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v6.1.1
+    publishedAt: 2026-10-12T19:15:22Z
+  defaultBranch: main
+  headSha: 5fc699079ca7612dbb9c717929352e2583cf5eb7
+  isTemplate: false
+  topics:
+    - best-practices
+    - cookiecutter
+    - mlops
+    - python
+    - template
+    - machine-learning
+    - mlflow
+    - uv
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 7.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:45:14.625Z

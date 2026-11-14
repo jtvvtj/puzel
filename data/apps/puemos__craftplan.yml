@@ -1,0 +1,68 @@
+id: puemos__craftplan
+name: craftplan
+owner: puemos
+repo: puemos/craftplan
+url: https://github.com/puemos/craftplan
+homepage: https://puemos.github.io/craftplan/
+description: Self-hosted software for managing artisanal D2C micro-businesses
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm-erp
+stack:
+  - phoenix
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1157
+  forks: 68
+  openIssues: 3
+  pushedAt: 2026-11-01T19:08:11Z
+  createdAt: 2024-12-24T10:20:00Z
+  primaryLanguage: Elixir
+  languages:
+    - Elixir
+    - JavaScript
+    - Typst
+    - Python
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.7.7
+    publishedAt: 2026-10-29T07:36:44Z
+  defaultBranch: main
+  headSha: 9688ab958552e67b31cf34acdf22fc52628dc0e2
+  isTemplate: false
+  topics:
+    - artisanal
+    - d2c
+    - erp
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:52.753Z

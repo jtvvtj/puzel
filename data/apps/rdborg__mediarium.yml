@@ -1,0 +1,82 @@
+id: rdborg__mediarium
+name: Mediarium
+owner: rdborg
+repo: rdborg/Mediarium
+url: https://github.com/rdborg/Mediarium
+homepage: https://mediarium.app
+description: "Self-hosted media manager for movies, TV, music, ebooks and audiobooks: search, download and organise, all in one Docker container."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - react
+  - go
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 319
+  forks: 30
+  openIssues: 22
+  pushedAt: 2026-11-13T18:29:05Z
+  createdAt: 2026-09-28T14:10:07Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v4.0.7
+    publishedAt: 2026-11-13T18:32:23Z
+  defaultBranch: main
+  headSha: e265166c1a4f99b5d615f11abee821a650f5e6da
+  isTemplate: false
+  topics:
+    - docker
+    - golang
+    - homelab
+    - media-manager
+    - radarr-alternative
+    - react
+    - self-hosted
+    - sonarr-alternative
+    - sqlite
+    - torrent
+    - usenet
+    - audiobooks
+    - ebooks
+    - jellyfin
+    - nas
+    - plex
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 6.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:19.847Z

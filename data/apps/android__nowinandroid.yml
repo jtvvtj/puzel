@@ -1,0 +1,61 @@
+id: android__nowinandroid
+name: nowinandroid
+owner: android
+repo: android/nowinandroid
+url: https://github.com/android/nowinandroid
+homepage: null
+description: A fully functional Android app built entirely with Kotlin and Jetpack Compose
+kind: example
+platforms:
+  - android
+categories: []
+stack:
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - top
+metrics:
+  stars: 22077
+  forks: 4717
+  openIssues: 178
+  pushedAt: 2026-11-13T21:17:08Z
+  createdAt: 2022-04-19T20:40:24Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Shell
+  latestRelease:
+    tag: 0.1.1
+    publishedAt: 2023-07-13T11:09:53Z
+  defaultBranch: main
+  headSha: 2982e63cb691ad49cd009aab43dc206fee6699c2
+  isTemplate: false
+  topics:
+    - android
+    - jetpack-compose
+    - kotlin
+    - sample
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 22
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:17.282Z

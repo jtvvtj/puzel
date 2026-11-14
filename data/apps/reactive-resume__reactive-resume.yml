@@ -1,0 +1,79 @@
+id: reactive-resume__reactive-resume
+name: reactive-resume
+owner: reactive-resume
+repo: reactive-resume/reactive-resume
+url: https://github.com/reactive-resume/reactive-resume
+homepage: https://rxresu.me
+description: A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try it out today!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - react
+  - postgres
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 45726
+  forks: 4956
+  openIssues: 6
+  pushedAt: 2026-11-13T20:36:33Z
+  createdAt: 2020-03-25T14:08:22Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - PLpgSQL
+    - Ruby
+    - Shell
+  latestRelease:
+    tag: v6.1.1
+    publishedAt: 2026-11-13T14:12:51Z
+  defaultBranch: main
+  headSha: bf77d6d6ab9715baca869691d4b92f3da1b6a970
+  isTemplate: false
+  topics:
+    - resume-builder
+    - react
+    - hacktoberfest
+    - self-hosted
+    - dsh-plugin
+    - ai
+    - javascript
+    - typescript
+    - agent-skills
+    - mcp-server
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 24.7
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:44.332Z

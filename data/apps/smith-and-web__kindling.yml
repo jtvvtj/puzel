@@ -1,0 +1,86 @@
+id: smith-and-web__kindling
+name: kindling
+owner: smith-and-web
+repo: smith-and-web/kindling
+url: https://github.com/smith-and-web/kindling
+homepage: https://kindlingwriter.com
+description: Free, open-source fiction writing software. Your outline stays visible while you draft. Import from Scrivener, Plottr, yWriter, or Obsidian. macOS, Windows & Linux.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - svelte
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 81
+  forks: 14
+  openIssues: 71
+  pushedAt: 2026-11-13T13:48:41Z
+  createdAt: 2026-01-12T19:34:09Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Svelte
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v1.4.0
+    publishedAt: 2026-11-09T20:00:40Z
+  defaultBranch: main
+  headSha: d956fc9b37b02ca0e201bbcaf8d015c47e71b439
+  isTemplate: false
+  topics:
+    - creative-writing
+    - desktop-application
+    - novel-writing
+    - open-source
+    - plotters
+    - rust-lang
+    - scrivener-alternative
+    - tauri-app
+    - writing-software
+    - writing-tools
+    - plottr
+    - fiction-writing
+    - nanowrimo
+    - rust
+    - writing-app
+    - epub
+    - local-first
+    - offline-first
+    - screenwriting
+    - svelte
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:57.536Z

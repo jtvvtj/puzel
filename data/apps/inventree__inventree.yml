@@ -1,0 +1,66 @@
+id: inventree__inventree
+name: InvenTree
+owner: inventree
+repo: inventree/InvenTree
+url: https://github.com/inventree/InvenTree
+homepage: https://docs.inventree.org
+description: Open Source Inventory Management System
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - django
+  - typescript
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 7854
+  forks: 1618
+  openIssues: 118
+  pushedAt: 2026-11-13T23:39:15Z
+  createdAt: 2017-03-23T01:44:10Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - HTML
+    - Shell
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: 1.7.2
+    publishedAt: 2026-11-12T21:48:53Z
+  defaultBranch: master
+  headSha: 5b5daa5b860f068e905567fe27c0905bfecd9a22
+  isTemplate: false
+  topics:
+    - django
+    - hacktoberfest
+    - python
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.3
+  scorecardDate: 2026-11-13T23:40:02Z
+  scorecardVulns: 4
+ci:
+  state: failure
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 18.3
+  recency: 20
+  scorecard: 12.5
+  ci: 2
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:53.630Z

@@ -1,0 +1,83 @@
+id: flagsmith__flagsmith
+name: flagsmith
+owner: Flagsmith
+repo: Flagsmith/flagsmith
+url: https://github.com/Flagsmith/flagsmith
+homepage: https://www.flagsmith.com
+description: Flagsmith is an open-source feature flag platform with remote config, experimentation, and self-hosted or cloud deployment options.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - typescript
+  - docker
+license: BSD-3-Clause
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 7217
+  forks: 607
+  openIssues: 603
+  pushedAt: 2026-11-13T22:45:54Z
+  createdAt: 2018-06-05T10:49:57Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - HTML
+    - Makefile
+  latestRelease:
+    tag: v2.291.0
+    publishedAt: 2026-11-13T18:42:13Z
+  defaultBranch: main
+  headSha: 910356deaa8102e065ef022a584d6b0c1dd8a7bf
+  isTemplate: false
+  topics:
+    - feature-flags
+    - continuous-integration
+    - remote-control
+    - ci
+    - cd
+    - feature-toggles
+    - feature-flag
+    - remote-config
+    - python
+    - feature-flagging
+    - feature-flaggers
+    - flagsmith
+    - react
+    - multivariate-testing
+    - docker
+    - feature-management
+    - self-hosted
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:09.511Z

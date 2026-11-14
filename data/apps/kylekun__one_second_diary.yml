@@ -1,0 +1,67 @@
+id: kylekun__one_second_diary
+name: one_second_diary
+owner: KyleKun
+repo: KyleKun/one_second_diary
+url: https://github.com/KyleKun/one_second_diary
+homepage: null
+description: Minimalist video diary app.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - media
+stack:
+  - flutter
+  - kotlin-android
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 416
+  forks: 81
+  openIssues: 30
+  pushedAt: 2026-10-24T18:46:47Z
+  createdAt: 2021-02-15T20:33:36Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Ruby
+    - Swift
+    - Kotlin
+    - Objective-C
+  latestRelease:
+    tag: v1.7.5
+    publishedAt: 2026-10-24T19:01:17Z
+  defaultBranch: main
+  headSha: 991fa9113c0cc2e65200a6db12cb7ea5d069015a
+  isTemplate: false
+  topics:
+    - diary
+    - flutter
+    - android
+    - flutter-app
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 7.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:22.643Z

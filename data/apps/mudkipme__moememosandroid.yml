@@ -1,0 +1,68 @@
+id: mudkipme__moememosandroid
+name: MoeMemosAndroid
+owner: mudkipme
+repo: mudkipme/MoeMemosAndroid
+url: https://github.com/mudkipme/MoeMemosAndroid
+homepage: https://memos.moe
+description: An app to help you capture thoughts and ideas
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - docs
+stack:
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1239
+  forks: 151
+  openIssues: 100
+  pushedAt: 2026-11-09T08:16:05Z
+  createdAt: 2022-10-12T15:12:56Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Just
+  latestRelease:
+    tag: 2.1.0
+    publishedAt: 2026-11-09T08:12:12Z
+  defaultBranch: main
+  headSha: f50452d6209c8dd1481f1fc2782ecc30efb8cdd1
+  isTemplate: false
+  topics:
+    - android-application
+    - jetpack-compose
+    - kotlin-android
+    - memo
+    - note-taking
+    - self-hosted
+    - f-droid
+    - fdroid
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 11.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:48.667Z

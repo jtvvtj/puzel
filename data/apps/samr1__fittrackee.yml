@@ -1,0 +1,79 @@
+id: samr1__fittrackee
+name: FitTrackee
+owner: SamR1
+repo: SamR1/FitTrackee
+url: https://github.com/SamR1/FitTrackee
+homepage: https://docs.fittrackee.org
+description: "Self-hosted outdoor activity tracker :bicyclist: [mirror of codeberg repository: https://codeberg.org/FitTrackee/FitTrackee]"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - health
+stack:
+  - vue
+  - flask
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1178
+  forks: 74
+  openIssues: 0
+  pushedAt: 2026-11-04T22:53:33Z
+  createdAt: 2017-04-02T18:08:29Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Vue
+    - TypeScript
+    - HTML
+    - SCSS
+    - CSS
+  latestRelease:
+    tag: v1.3.8
+    publishedAt: 2026-11-01T22:52:08Z
+  defaultBranch: main
+  headSha: 2129e443363a231c936fc339a44cd533acc7e4cb
+  isTemplate: false
+  topics:
+    - self-hosted
+    - activity-tracker
+    - outdoor-activities
+    - workout-tracker
+    - workouts
+    - gpx
+    - python
+    - flask
+    - vue3
+    - chartjs
+    - leaflet
+    - gpxpy
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:00.492Z

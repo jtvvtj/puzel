@@ -1,0 +1,84 @@
+id: diced__zipline
+name: zipline
+owner: diced
+repo: diced/zipline
+url: https://github.com/diced/zipline
+homepage: https://zipline.diced.sh
+description: A ShareX/file upload server that is easy to use, packed with features, and with an easy setup!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+  - files
+stack:
+  - react
+  - fastify
+  - drizzle
+  - postgres
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3503
+  forks: 261
+  openIssues: 6
+  pushedAt: 2026-11-08T22:45:54Z
+  createdAt: 2020-04-22T04:29:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Nix
+    - Dockerfile
+    - CSS
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: v4.8.3
+    publishedAt: 2026-11-08T22:45:54Z
+  defaultBranch: trunk
+  headSha: 49b81a290dfa59906c4d2a69f729460fc6357134
+  isTemplate: false
+  topics:
+    - zipline
+    - sharex
+    - file-upload
+    - gallery
+    - reactjs
+    - screenshot
+    - sharex-server
+    - file-sharing
+    - docker
+    - sharex-uploader
+    - file-server
+    - file-uploader
+    - mantine
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 15.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:20.827Z

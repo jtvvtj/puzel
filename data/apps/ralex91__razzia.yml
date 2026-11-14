@@ -1,0 +1,73 @@
+id: ralex91__razzia
+name: Razzia
+owner: Ralex91
+repo: Ralex91/Razzia
+url: https://github.com/Ralex91/Razzia
+homepage: https://razzia.app
+description: A self-hosted, open-source quiz platform for smaller events.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - forms
+  - education
+  - games
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1118
+  forks: 77
+  openIssues: 28
+  pushedAt: 2026-11-13T14:46:49Z
+  createdAt: 2024-01-31T19:06:59Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Dockerfile
+    - HTML
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: 4.0.2
+    publishedAt: 2026-10-28T14:45:22Z
+  defaultBranch: main
+  headSha: 8345663f7f47a8d466964fcf5b642cc7a4ed90fb
+  isTemplate: false
+  topics:
+    - self-hosted
+    - learning
+    - quizz
+    - game
+    - survey
+    - trivia
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:44.332Z

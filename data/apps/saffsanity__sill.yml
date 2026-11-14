@@ -1,0 +1,78 @@
+id: saffsanity__sill
+name: sill
+owner: Saffsanity
+repo: Saffsanity/sill
+url: https://github.com/Saffsanity/sill
+homepage: https://getsill.app
+description: Any window from your Mac, live on your iPhone or iPad. Touch, Apple Pencil, trackpad and keys. Free, open source, no servers.
+kind: app
+platforms:
+  - ios
+categories:
+  - media
+stack:
+  - swiftui
+license: Apache-2.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 4875
+  forks: 301
+  openIssues: 82
+  pushedAt: 2026-11-13T05:14:45Z
+  createdAt: 2026-09-22T08:06:15Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Python
+    - Shell
+    - HTML
+    - Objective-C
+    - CSS
+  latestRelease:
+    tag: v0.6.1
+    publishedAt: 2026-11-11T21:55:49Z
+  defaultBranch: main
+  headSha: bf69067fe60348bfcf3d617086a8589fbdf8dbb6
+  isTemplate: false
+  topics:
+    - apple-pencil
+    - hevc
+    - ios
+    - ipad
+    - ipados
+    - iphone
+    - iphone-duo
+    - macos
+    - menu-bar
+    - remote-desktop
+    - screen-sharing
+    - screencapturekit
+    - swift
+    - swiftui
+    - tailscale
+    - videotoolbox
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 16.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:58.247Z

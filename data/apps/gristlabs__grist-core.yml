@@ -1,0 +1,68 @@
+id: gristlabs__grist-core
+name: grist-core
+owner: gristlabs
+repo: gristlabs/grist-core
+url: https://github.com/gristlabs/grist-core
+homepage: https://www.getgrist.com
+description: Grist is the evolution of spreadsheets.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - express
+  - postgres
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 12092
+  forks: 685
+  openIssues: 641
+  pushedAt: 2026-11-13T06:09:38Z
+  createdAt: 2020-05-22T06:16:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v1.7.22
+    publishedAt: 2026-10-29T15:57:26Z
+  defaultBranch: main
+  headSha: a3c557ac1bc4bd55b9b9d4333842bec255586ff4
+  isTemplate: false
+  topics:
+    - awesome
+    - database
+    - spreadsheet
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 19.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:40.196Z

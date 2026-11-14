@@ -1,0 +1,78 @@
+id: timintech__minecraft-server-proxmox
+name: minecraft-server-Proxmox
+owner: TimInTech
+repo: TimInTech/minecraft-server-Proxmox
+url: https://github.com/TimInTech/minecraft-server-Proxmox
+homepage: https://timintech.github.io/minecraft-server-Proxmox/
+description: Automated Minecraft Java/Bedrock server on Proxmox (VM/LXC) — PaperMC Fill v3 API, auto-update, backups, SHA256/MIME validation. Debian/Ubuntu.
+kind: template
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 138
+  forks: 17
+  openIssues: 0
+  pushedAt: 2026-10-29T22:50:42Z
+  createdAt: 2023-09-22T15:02:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v3.0.0
+    publishedAt: 2026-06-08T16:25:41Z
+  defaultBranch: main
+  headSha: 32ab0e51b5371c99fb5643b111a593ebf248e105
+  isTemplate: true
+  topics:
+    - debian
+    - minecraft
+    - minecraft-server
+    - bedrock-server
+    - linux
+    - ubuntu
+    - vm
+    - lxc
+    - automation
+    - java
+    - papermc
+    - proxmox
+    - proxmox-lxc
+    - bash
+    - homelab
+    - self-hosted
+    - systemd
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:04.825Z

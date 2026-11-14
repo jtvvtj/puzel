@@ -1,0 +1,74 @@
+id: tryghost__ghost
+name: Ghost
+owner: TryGhost
+repo: TryGhost/Ghost
+url: https://github.com/TryGhost/Ghost
+homepage: https://ghost.org
+description: Independent technology for modern publishing, memberships, subscriptions and newsletters.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - blog-cms
+  - email
+stack:
+  - typescript
+license: MIT
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 55810
+  forks: 12135
+  openIssues: 35
+  pushedAt: 2026-11-13T23:57:38Z
+  createdAt: 2013-05-04T11:09:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Handlebars
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v6.77.0
+    publishedAt: 2026-11-11T21:54:20Z
+  defaultBranch: main
+  headSha: dc3a4bb142ef76d6dbe04b673904132470d24dfe
+  isTemplate: false
+  topics:
+    - journalism
+    - publishing
+    - blogging
+    - javascript
+    - web-application
+    - cms
+    - nodejs
+    - ghost
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 93
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.662Z

@@ -1,0 +1,68 @@
+id: redimp__otterwiki
+name: otterwiki
+owner: redimp
+repo: redimp/otterwiki
+url: https://github.com/redimp/otterwiki
+homepage: https://otterwiki.com
+description: A minimalistic wiki powered by python, markdown and git.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - devtools
+stack:
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1581
+  forks: 137
+  openIssues: 48
+  pushedAt: 2026-11-08T18:39:32Z
+  createdAt: 2018-07-04T21:21:40Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Jinja
+    - HTML
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v2.26.3
+    publishedAt: 2026-11-05T22:34:20Z
+  defaultBranch: main
+  headSha: 99c8ee93ccb337ad3434457755dd9632808a68d3
+  isTemplate: false
+  topics:
+    - markdown
+    - wiki
+    - git
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:19.459Z

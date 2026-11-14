@@ -1,0 +1,71 @@
+id: degoog-org__degoog
+name: degoog
+owner: degoog-org
+repo: degoog-org/degoog
+url: https://github.com/degoog-org/degoog
+homepage: https://degoog-org.github.io/docs/
+description: Search engine aggregator with a comprehensive plugin/extension system
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - hono
+  - postgres
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2545
+  forks: 111
+  openIssues: 17
+  pushedAt: 2026-11-13T19:41:44Z
+  createdAt: 2026-03-04T19:51:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - HTML
+    - Python
+    - PHP
+    - JavaScript
+  latestRelease:
+    tag: 1.1.1
+    publishedAt: 2026-10-25T14:11:15Z
+  defaultBranch: main
+  headSha: cf012d9b639b9d5d874560ab69b31e02d29a6bb4
+  isTemplate: false
+  topics:
+    - aggregator
+    - degoogle
+    - degoogle-your-life
+    - degoogling
+    - search-engine
+    - selfhosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 14.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:55.477Z

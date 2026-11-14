@@ -1,0 +1,89 @@
+id: firsttris__haben
+name: haben
+owner: firsttris
+repo: firsttris/haben
+url: https://github.com/firsttris/haben
+homepage: https://haben.app/
+description: "Selbst gehostete Buchhaltung für Freiberufler, Selbstständige, Kleinunternehmer, GmbH und UG: E-Rechnung (ZUGFeRD, XRechnung), Belege, Bankabgleich, EÜR oder Bilanz, E-Bilanz und Steuererklärungen an ELSTER. Für die GoBD gebaut, DATEV-Export. Open-Source-Alternative zu Lexware Office (lexoffice) und sevDesk. Docker-Image für den eigenen Server."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+  - finance
+stack:
+  - react
+  - drizzle
+  - postgres
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 488
+  forks: 47
+  openIssues: 124
+  pushedAt: 2026-11-14T00:57:35Z
+  createdAt: 2026-10-02T00:15:12Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PLpgSQL
+    - CSS
+    - Typst
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.8.2
+    publishedAt: 2026-11-13T09:05:56Z
+  defaultBranch: main
+  headSha: 802785ee25dcaa76b8c384d721c0e9dd8104b7b1
+  isTemplate: false
+  topics:
+    - accounting
+    - bookkeeping
+    - buchhaltung
+    - buchhaltungssoftware
+    - datev
+    - docker
+    - e-rechnung
+    - elster
+    - euer
+    - freelancer
+    - gobd
+    - invoicing
+    - rechnungen
+    - self-hosted
+    - typescript
+    - ustva
+    - xrechnung
+    - zugferd
+    - lexoffice-alternative
+    - sevdesk-alternative
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: pending
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 8.2
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 8
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:48.613Z

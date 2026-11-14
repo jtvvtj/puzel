@@ -1,0 +1,89 @@
+id: richardr1126__openreader
+name: openreader
+owner: richardr1126
+repo: richardr1126/openreader
+url: https://github.com/richardr1126/openreader
+homepage: https://openreader.richardr.dev
+description: An open-source read-along document reader server with high-quality TTS options, synchronized highlighting, and audiobook export for EPUB, PDF, DOCX, TXT, and MD.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - nextjs
+  - react
+  - drizzle
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 578
+  forks: 81
+  openIssues: 1
+  pushedAt: 2026-11-13T05:13:08Z
+  createdAt: 2025-01-18T07:36:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+    - Python
+  latestRelease:
+    tag: v5.4.1
+    publishedAt: 2026-10-30T16:18:54Z
+  defaultBranch: main
+  headSha: 3a51c93f9aa25d5d8f34755a96eaa0c2306a9e61
+  isTemplate: false
+  topics:
+    - kokoro-tts
+    - openai-api
+    - pdf
+    - text-to-speech
+    - epub
+    - epub-reader
+    - pdf-reader
+    - tts
+    - markdown-reader
+    - txt-files
+    - orpheus-tts
+    - kitten-tts
+    - document
+    - gpt-4o-mini-tts
+    - open-ai
+    - open-ai-tts
+    - replicate-api
+    - replicate-ai
+    - supertonic
+    - tts-mcp
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:00.138Z

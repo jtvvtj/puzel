@@ -1,0 +1,70 @@
+id: soulteary__flare
+name: flare
+owner: soulteary
+repo: soulteary/flare
+url: https://github.com/soulteary/flare
+homepage: https://soulteary.com/2022/02/23/building-a-personal-bookmark-navigation-app-from-scratch-flare.html
+description: Lightweight self-hosted bookmark dashboard and start page in Go, with no database dependency and optional offline mode, weather, editor, and login.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+stack:
+  - go
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 176
+  forks: 50
+  openIssues: 9
+  pushedAt: 2026-11-13T21:20:52Z
+  createdAt: 2022-02-18T16:11:56Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - JavaScript
+    - Python
+    - CSS
+    - Shell
+  latestRelease:
+    tag: 0.6.15
+    publishedAt: 2026-11-13T18:19:15Z
+  defaultBranch: main
+  headSha: 2ddd068e866476d0b2189e269e134935730cdd8a
+  isTemplate: false
+  topics:
+    - self-hosted
+    - bookmarks
+    - start-page
+    - dashboard
+    - docker
+    - golang
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 4.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:55.566Z

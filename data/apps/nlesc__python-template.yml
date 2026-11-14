@@ -1,0 +1,65 @@
+id: nlesc__python-template
+name: python-template
+owner: NLeSC
+repo: NLeSC/python-template
+url: https://github.com/NLeSC/python-template
+homepage: https://research-software-directory.org/software/nlesc-python-template
+description: Netherlands eScience Center Python Template
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack: []
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 243
+  forks: 86
+  openIssues: 96
+  pushedAt: 2026-10-29T10:52:15Z
+  createdAt: 2016-09-20T11:18:42Z
+  primaryLanguage: Jinja
+  languages:
+    - Jinja
+    - Python
+    - Shell
+  latestRelease:
+    tag: 0.6.1
+    publishedAt: 2024-09-03T09:01:36Z
+  defaultBranch: main
+  headSha: f1836674700cc3415fec545565fa15a7be6f24c8
+  isTemplate: false
+  topics:
+    - python
+    - template
+    - copier-python
+    - copier-template
+    - research-software
+    - copier
+    - boilerplate
+    - python-template
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 5.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:46:44.035Z

@@ -1,0 +1,65 @@
+id: lingarr-translate__lingarr
+name: lingarr
+owner: lingarr-translate
+repo: lingarr-translate/lingarr
+url: https://github.com/lingarr-translate/lingarr
+homepage: null
+description: Lingarr is an application that supports both local and SaaS translation services to translate subtitle files into a specified target language. With automated translation options, Lingarr simplifies translating subtitles.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+stack:
+  - vue
+  - dotnet
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 908
+  forks: 81
+  openIssues: 4
+  pushedAt: 2026-11-08T09:07:13Z
+  createdAt: 2023-12-20T14:57:14Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - Vue
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: 1.4.1
+    publishedAt: 2026-10-23T11:00:18Z
+  defaultBranch: main
+  headSha: 8f49d5f4cbe8993fd440e7b56ebc8ce085a82423
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:49.706Z

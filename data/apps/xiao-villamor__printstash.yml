@@ -1,0 +1,71 @@
+id: xiao-villamor__printstash
+name: PrintStash
+owner: xiao-villamor
+repo: xiao-villamor/PrintStash
+url: https://github.com/xiao-villamor/PrintStash
+homepage: null
+description: Self-hosted asset management for 3D printing files, slicer metadata, and printer workflows.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - fastapi
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 247
+  forks: 27
+  openIssues: 7
+  pushedAt: 2026-11-13T14:51:55Z
+  createdAt: 2026-05-21T21:15:32Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.15.1
+    publishedAt: 2026-10-29T19:46:29Z
+  defaultBranch: main
+  headSha: d0056cb1e8859d29cdb5441487d1f0a5f3c8bdad
+  isTemplate: false
+  topics:
+    - 3d-printing
+    - fastapi
+    - gcode
+    - klipper
+    - moonraker
+    - orcaslicer
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 5.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:55.907Z

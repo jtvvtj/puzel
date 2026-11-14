@@ -1,0 +1,86 @@
+id: vxcontrol__pentagi
+name: pentagi
+owner: vxcontrol
+repo: vxcontrol/pentagi
+url: https://github.com/vxcontrol/pentagi
+homepage: https://pentagi.com
+description: Fully autonomous AI Agents system capable of performing complex penetration testing tasks
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - ai
+stack:
+  - react
+  - go
+  - graphql
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 34115
+  forks: 5371
+  openIssues: 32
+  pushedAt: 2026-11-13T23:40:49Z
+  createdAt: 2025-01-06T22:22:48Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Go Template
+    - Shell
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v2.2.0
+    publishedAt: 2026-10-05T06:59:50Z
+  defaultBranch: main
+  headSha: cffed9485aa1cca70762cd08a57ac62a80406258
+  isTemplate: false
+  topics:
+    - ai-agents
+    - ai-security-tool
+    - autonomous-agents
+    - golang
+    - graphql
+    - multi-agent-system
+    - penetration-testing-tools
+    - react
+    - security-automation
+    - security-testing
+    - security-tools
+    - anthropic
+    - gpt
+    - offensive-security
+    - open-source
+    - openai
+    - penetration-testing
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 23.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:41.053Z

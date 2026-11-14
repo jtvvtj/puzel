@@ -1,0 +1,74 @@
+id: screentinker__screentinker
+name: screentinker
+owner: screentinker
+repo: screentinker/screentinker
+url: https://github.com/screentinker/screentinker
+homepage: https://screentinker.com
+description: Open-source digital signage management software. Control content on TVs, displays, and kiosks from anywhere.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 260
+  forks: 74
+  openIssues: 1
+  pushedAt: 2026-11-13T16:41:04Z
+  createdAt: 2026-04-08T17:16:53Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - Kotlin
+    - Python
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v3.2.0
+    publishedAt: 2026-11-12T23:47:20Z
+  defaultBranch: main
+  headSha: 6be9b3b3faacf383cef7c8f74ed43de48a420e1e
+  isTemplate: false
+  topics:
+    - android-tv
+    - cms
+    - digital-signage
+    - fire-tv
+    - kiosk
+    - nodejs
+    - open-source
+    - raspberry-pi
+    - self-hosted
+    - signage
+    - sqlite
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:49.083Z

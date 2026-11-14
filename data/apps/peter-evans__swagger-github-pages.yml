@@ -1,0 +1,58 @@
+id: peter-evans__swagger-github-pages
+name: swagger-github-pages
+owner: peter-evans
+repo: peter-evans/swagger-github-pages
+url: https://github.com/peter-evans/swagger-github-pages
+homepage: null
+description: How to host Swagger API documentation with GitHub Pages
+kind: template
+platforms:
+  - web
+categories:
+  - docs
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 523
+  forks: 146
+  openIssues: 0
+  pushedAt: 2026-11-02T11:43:25Z
+  createdAt: 2018-05-02T08:21:52Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+  latestRelease: null
+  defaultBranch: master
+  headSha: c71f69d746f188a689c4df4ff5198d18e6686921
+  isTemplate: true
+  topics:
+    - swagger
+    - swagger-ui
+    - github-pages
+    - api-documentation
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:57.143Z

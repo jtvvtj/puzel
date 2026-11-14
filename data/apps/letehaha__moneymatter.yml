@@ -1,0 +1,77 @@
+id: letehaha__moneymatter
+name: moneymatter
+owner: letehaha
+repo: letehaha/moneymatter
+url: https://github.com/letehaha/moneymatter
+homepage: https://moneymatter.app
+description: Open-source, self-hosted budget tracker and personal finance app. Bank sync, multi-currency, investments, and a built-in MCP server for Claude and ChatGPT.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - finance
+stack:
+  - vue
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 238
+  forks: 92
+  openIssues: 15
+  pushedAt: 2026-11-13T23:22:31Z
+  createdAt: 2025-02-19T20:20:53Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - Astro
+    - MDX
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v0.33.15
+    publishedAt: 2026-11-11T17:25:33Z
+  defaultBranch: dev
+  headSha: a460aa35d0cea03df0d90620dfca6842d2ce4d16
+  isTemplate: false
+  topics:
+    - budget
+    - budget-tracker
+    - expense-tracker
+    - money-management
+    - personal-finance
+    - self-hosted
+    - budgeting
+    - docker
+    - investment-tracking
+    - mcp-server
+    - open-source
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:59.982Z

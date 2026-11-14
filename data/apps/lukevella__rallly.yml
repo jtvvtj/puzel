@@ -1,0 +1,85 @@
+id: lukevella__rallly
+name: rallly
+owner: lukevella
+repo: lukevella/rallly
+url: https://github.com/lukevella/rallly
+homepage: https://rallly.co
+description: Rallly is an open-source scheduling and collaboration tool designed to make organizing events and meetings easier.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - auth
+  - email
+stack:
+  - nextjs
+  - react
+  - hono
+  - trpc
+  - prisma
+  - postgres
+  - tailwind
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5358
+  forks: 591
+  openIssues: 4
+  pushedAt: 2026-11-13T20:20:59Z
+  createdAt: 2015-01-27T17:01:38Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+    - PLpgSQL
+    - Shell
+  latestRelease:
+    tag: v4.17.0
+    publishedAt: 2026-11-11T15:56:10Z
+  defaultBranch: main
+  headSha: a7f829b4d9d1e458e87f11b841951e9a67b821f8
+  isTemplate: false
+  topics:
+    - i18next
+    - next-auth
+    - nextjs
+    - postgresql
+    - prisma
+    - react-email
+    - t3-stack
+    - tailwindcss
+    - trpc
+    - turborepo
+    - typescript
+    - zod
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 16.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:24.666Z

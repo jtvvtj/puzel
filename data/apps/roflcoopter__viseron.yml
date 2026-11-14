@@ -1,0 +1,84 @@
+id: roflcoopter__viseron
+name: viseron
+owner: roflcoopter
+repo: roflcoopter/viseron
+url: https://github.com/roflcoopter/viseron
+homepage: null
+description: Self-hosted, local only NVR and AI Computer Vision software.  With features such as object detection, motion detection, face recognition and more, it gives you the power to keep an eye on your home, office or any other place you want to monitor.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3719
+  forks: 465
+  openIssues: 44
+  pushedAt: 2026-11-11T20:21:46Z
+  createdAt: 2020-08-30T15:34:00Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v3.7.0
+    publishedAt: 2026-09-17T14:16:16Z
+  defaultBranch: dev
+  headSha: 04640a097a17e27b72041ee17514ee3f86c7e478
+  isTemplate: false
+  topics:
+    - nvr
+    - network-video-capture
+    - network-video-recorder
+    - tensorflow
+    - darknet
+    - yolo
+    - hardware-acceleration
+    - object-detection
+    - motion-detection
+    - cuda
+    - surveillance
+    - rtsp
+    - ip-camera
+    - viseron
+    - coral
+    - edgetpu
+    - google-coral
+    - hacktoberfest
+    - face-recognition
+    - license-plate-recognition
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:46.671Z

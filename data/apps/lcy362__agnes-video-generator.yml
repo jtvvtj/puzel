@@ -1,0 +1,80 @@
+id: lcy362__agnes-video-generator
+name: agnes-video-generator
+owner: lcy362
+repo: lcy362/agnes-video-generator
+url: https://github.com/lcy362/agnes-video-generator
+homepage: https://video.lichuanyang.top
+description: Open-source, self-hosted AI video generator — completely free. Text to multi-scene video with narration, subtitles, and digital anchor via Web UI, powered by Agnes AI.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - vue
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 706
+  forks: 245
+  openIssues: 0
+  pushedAt: 2026-11-12T12:06:52Z
+  createdAt: 2026-06-12T11:10:15Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Vue
+    - TypeScript
+    - CSS
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v8.1.1
+    publishedAt: 2026-11-12T12:12:47Z
+  defaultBranch: master
+  headSha: 801c748678efca965bc0691b476ea794de79d73b
+  isTemplate: false
+  topics:
+    - agnes
+    - ai-video-generator
+    - image-to-video
+    - text-to-video
+    - video-generator
+    - free-ai-software
+    - free-ai-video
+    - ai-video-maker
+    - free-video-generator
+    - open-source-video
+    - self-hosted
+    - text-to-video-api
+    - agnes-video
+    - shortvideo
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:24.384Z

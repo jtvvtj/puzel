@@ -1,0 +1,68 @@
+id: inbjo__mirrorproxy
+name: MirrorProxy
+owner: inbjo
+repo: inbjo/MirrorProxy
+url: https://github.com/inbjo/MirrorProxy
+homepage: https://sina.dev
+description: All-in-one mirror acceleration,The project uses an adapter-based proxy core and already ships adapters for GitHub, Docker/OCI, Composer, npm, PyPI, Cargo, Go modules, major language repositories, developer-tool distribution services, and operating system mirrors.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rust
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 318
+  forks: 31
+  openIssues: 0
+  pushedAt: 2026-11-13T16:05:56Z
+  createdAt: 2026-07-15T05:51:24Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - CSS
+    - Shell
+    - Python
+    - JavaScript
+  latestRelease:
+    tag: v1.7.3
+    publishedAt: 2026-11-06T02:09:22Z
+  defaultBranch: main
+  headSha: 82ff3ba91944b97879aefcd69298e4d9ea66d01d
+  isTemplate: false
+  topics:
+    - mirror
+    - proxy
+    - rust
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:25.702Z

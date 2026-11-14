@@ -1,0 +1,74 @@
+id: dreeveapp__dreeve
+name: dreeve
+owner: dreeveapp
+repo: dreeveapp/dreeve
+url: https://github.com/dreeveapp/dreeve
+homepage: https://dreeve.app
+description: Dreeve is a self-hosted, open-source dashboard for your sports and fitness data
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - health
+stack:
+  - symfony
+  - tailwind
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2214
+  forks: 149
+  openIssues: 2
+  pushedAt: 2026-11-13T15:53:08Z
+  createdAt: 2024-12-10T10:14:46Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Twig
+    - CSS
+    - JavaScript
+    - Go
+    - Dockerfile
+  latestRelease:
+    tag: v5.8.2
+    publishedAt: 2026-11-08T13:01:43Z
+  defaultBranch: master
+  headSha: 7c37594e0c79a4ddb92fd360b50776bb432238a6
+  isTemplate: false
+  topics:
+    - self-hosted
+    - statistics
+    - strava
+    - fitness
+    - health
+    - open-source
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 13.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:50.810Z

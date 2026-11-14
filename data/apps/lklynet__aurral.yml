@@ -1,0 +1,81 @@
+id: lklynet__aurral
+name: aurral
+owner: lklynet
+repo: lklynet/aurral
+url: https://github.com/lklynet/aurral
+homepage: https://aurral.org
+description: Find new music, get it, and play it, all on your own server.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - react
+  - hono
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1951
+  forks: 105
+  openIssues: 9
+  pushedAt: 2026-11-14T00:04:28Z
+  createdAt: 2026-01-15T20:27:08Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v2.13.0
+    publishedAt: 2026-11-03T15:22:19Z
+  defaultBranch: main
+  headSha: cf0fd19b40b00ef752eeb85be72895e6e2d2021e
+  isTemplate: false
+  topics:
+    - lastfm
+    - lidarr
+    - music
+    - musicbrainz
+    - docker
+    - jellyfin
+    - music-discovery
+    - navidrome
+    - plex
+    - self-hosted
+    - soulseek
+    - spotify
+    - subsonic
+    - yt-dlp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.1
+  scorecardDate: 2026-11-09T13:58:13Z
+  scorecardVulns: 7
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 12.1
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:28.808Z

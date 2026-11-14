@@ -1,0 +1,70 @@
+id: rss-bridge__rss-bridge
+name: rss-bridge
+owner: RSS-Bridge
+repo: RSS-Bridge/rss-bridge
+url: https://github.com/RSS-Bridge/rss-bridge
+homepage: https://rss-bridge.org/bridge01/
+description: The RSS feed for websites missing it
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: Unlicense
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 9345
+  forks: 1259
+  openIssues: 282
+  pushedAt: 2026-11-13T02:08:44Z
+  createdAt: 2013-08-06T21:55:13Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - Dockerfile
+    - Shell
+    - Hack
+  latestRelease:
+    tag: 2025-08-05
+    publishedAt: 2025-08-05T17:52:31Z
+  defaultBranch: master
+  headSha: e5acb640c4936ffa9b16af1fed608523e87ac4b7
+  isTemplate: false
+  topics:
+    - php
+    - rss-bridge
+    - unlicense
+    - atom-feed
+    - rss-feed
+    - json-feed
+    - hacktoberfest
+    - rss
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:35.258Z

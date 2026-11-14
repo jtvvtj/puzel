@@ -1,0 +1,67 @@
+id: stringer-rss__stringer
+name: stringer
+owner: stringer-rss
+repo: stringer-rss/stringer
+url: https://github.com/stringer-rss/stringer
+homepage: null
+description: A self-hosted, anti-social RSS reader.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rails
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4125
+  forks: 389
+  openIssues: 24
+  pushedAt: 2026-11-12T17:14:14Z
+  createdAt: 2013-04-06T04:51:27Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - HTML
+    - TypeScript
+    - CSS
+    - Dockerfile
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 17d0e9ac2c9504cc3eee65a6265d73176ce62928
+  isTemplate: false
+  topics:
+    - rss
+    - rss-reader
+    - ruby
+    - feed-reader
+    - feedjira
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 16
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.713Z

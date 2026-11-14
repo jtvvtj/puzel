@@ -1,0 +1,77 @@
+id: open-net-worth-ai__open-net-worth
+name: open-net-worth
+owner: open-net-worth-ai
+repo: open-net-worth-ai/open-net-worth
+url: https://github.com/open-net-worth-ai/open-net-worth
+homepage: https://opennetworth.ai
+description: Self-hosted alternative to Claude and ChatGPT Personal Finance. An AI agent that manages your budget and investments, and can place trades.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - finance
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 450
+  forks: 54
+  openIssues: 23
+  pushedAt: 2026-11-13T22:25:04Z
+  createdAt: 2026-10-15T14:27:55Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: 0.1.49
+    publishedAt: 2026-11-13T09:42:16Z
+  defaultBranch: main
+  headSha: 68543014972712b995a79a54a0209e84a0b3b60d
+  isTemplate: false
+  topics:
+    - ai-agent
+    - budgeting
+    - envelope-budgeting
+    - investment-tracker
+    - local-first
+    - mcp
+    - net-worth
+    - personal-finance
+    - self-hosted
+    - ynab-alternative
+    - agentic-trader
+    - agentic-trading-team
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:54.158Z

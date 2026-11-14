@@ -1,0 +1,80 @@
+id: danileau__prettypleaseprint
+name: prettypleaseprint
+owner: danileau
+repo: danileau/prettypleaseprint
+url: https://github.com/danileau/prettypleaseprint
+homepage: null
+description: Self-hosted, invite-only 3D print requests for a small office - upload a model, follow it through the print stages.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - nextjs
+  - react
+  - prisma
+  - postgres
+  - tailwind
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 87
+  forks: 16
+  openIssues: 6
+  pushedAt: 2026-11-09T04:15:05Z
+  createdAt: 2026-08-23T09:44:41Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - JavaScript
+    - HTML
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v0.4.0
+    publishedAt: 2026-11-04T22:45:11Z
+  defaultBranch: main
+  headSha: 2320791a0738498d00e8f91f64a29d89b3697b06
+  isTemplate: false
+  topics:
+    - 3d-printing
+    - 3d-printer
+    - agpl
+    - docker
+    - homelab
+    - nextjs
+    - postgresql
+    - print-queue
+    - prisma
+    - self-hosted
+    - selfhosted
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:52.489Z

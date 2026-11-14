@@ -1,0 +1,88 @@
+id: hoppscotch__hoppscotch
+name: hoppscotch
+owner: hoppscotch
+repo: hoppscotch/hoppscotch
+url: https://github.com/hoppscotch/hoppscotch
+homepage: https://hoppscotch.io
+description: Open-Source API Development Ecosystem • https://hoppscotch.io • Offline, On-Prem & Cloud • Web, Desktop & CLI • Open-Source Alternative to Postman, Insomnia
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - devtools
+stack:
+  - vue
+  - firebase
+  - graphql
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 80801
+  forks: 6238
+  openIssues: 607
+  pushedAt: 2026-11-05T08:16:25Z
+  createdAt: 2019-08-21T13:15:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - Rust
+    - JavaScript
+    - SCSS
+    - Handlebars
+  latestRelease:
+    tag: 2026.10.1
+    publishedAt: 2026-11-05T08:15:08Z
+  defaultBranch: main
+  headSha: 55908a76a1d0555c9bbb5d74244c14173df95b06
+  isTemplate: false
+  topics:
+    - api
+    - api-client
+    - api-rest
+    - pwa
+    - api-testing
+    - vue
+    - vuejs
+    - tools
+    - testing-tools
+    - testing
+    - graphql
+    - websocket
+    - developer-tools
+    - spa
+    - http-client
+    - rest-api
+    - rest
+    - http
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.9
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 94
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 8.9
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.841Z

@@ -1,0 +1,77 @@
+id: kkkkhazix__aihot
+name: AIHOT
+owner: KKKKhazix
+repo: KKKKhazix/AIHOT
+url: https://github.com/KKKKhazix/AIHOT
+homepage: https://aihot.news
+description: 一个自己找热点、自己写日报的网站框架。把信源和精选标准换成你的，它就是你的行业热点站。
+kind: template
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - remix
+  - react
+  - postgres
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 10624
+  forks: 2471
+  openIssues: 1
+  pushedAt: 2026-11-13T21:13:53Z
+  createdAt: 2026-09-28T23:40:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - PLpgSQL
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 11da55cca2ee7b21d37ed432efe9362cce3b7b05
+  isTemplate: true
+  topics:
+    - ai
+    - llm
+    - mcp
+    - news-aggregator
+    - rss
+    - self-hosted
+    - content-curation
+    - typescript
+    - chinese
+    - daily-digest
+    - docker-compose
+    - postgresql
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 19.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:45.406Z

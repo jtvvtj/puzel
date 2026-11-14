@@ -1,0 +1,77 @@
+id: triggerdotdev__trigger.dev
+name: trigger.dev
+owner: triggerdotdev
+repo: triggerdotdev/trigger.dev
+url: https://github.com/triggerdotdev/trigger.dev
+homepage: https://trigger.dev/changelog
+description: Trigger.dev – build and deploy durable AI agents and workflows
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - nextjs
+  - typescript
+  - react
+license: Apache-2.0
+sources:
+  - top
+metrics:
+  stars: 16761
+  forks: 1535
+  openIssues: 202
+  pushedAt: 2026-11-13T17:42:02Z
+  createdAt: 2022-11-30T14:59:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - PLpgSQL
+    - ANTLR
+  latestRelease:
+    tag: v4.8.5
+    publishedAt: 2026-11-12T00:38:09Z
+  defaultBranch: main
+  headSha: 2fbd5c7cf4e9c8e19b88e2b72a7133795611e33d
+  isTemplate: false
+  topics:
+    - automation
+    - orchestration
+    - scheduler
+    - background-jobs
+    - nextjs
+    - serverless
+    - ai
+    - ai-agents
+    - mcp
+    - mcp-server
+    - workflow-automation
+    - workflows
+    - ai-agent-framework
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 21
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.663Z

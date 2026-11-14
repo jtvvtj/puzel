@@ -1,0 +1,89 @@
+id: clawboo__clawboo
+name: clawboo
+owner: clawboo
+repo: clawboo/clawboo
+url: https://github.com/clawboo/clawboo
+homepage: https://www.claw.boo
+description: An open-source studio for teams of AI agents, from marketing squads to dev teams to research crews. Deploy a team, then watch them delegate and collaborate live. Self-hosted, one command.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - express
+  - drizzle
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 171
+  forks: 45
+  openIssues: 1
+  pushedAt: 2026-11-14T00:36:35Z
+  createdAt: 2026-02-18T01:10:30Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Astro
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: clawboo@0.6.0
+    publishedAt: 2026-11-04T19:02:07Z
+  defaultBranch: main
+  headSha: 5f3a5ab5acbc4c81e086d2c860f2d4719c7a6a30
+  isTemplate: false
+  topics:
+    - agent-framework
+    - agent-harness
+    - agent-orchestration
+    - agentic-ai
+    - agents
+    - ai
+    - ai-agents
+    - autonomous-agents
+    - claude
+    - developer-tools
+    - llm
+    - llm-agents
+    - multi-agent
+    - nodejs
+    - open-source
+    - openclaw
+    - react
+    - self-hosted
+    - typescript
+    - clawboo
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 4.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:27.013Z

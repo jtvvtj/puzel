@@ -1,0 +1,73 @@
+id: tntcrafthim__piik
+name: Piik
+owner: TNTcraftHIM
+repo: TNTcraftHIM/Piik
+url: https://github.com/TNTcraftHIM/Piik
+homepage: https://piik.tv
+description: Free, open-source screen sharing for private live streams with friends. Watch together in a browser or self-host Piik. 免费开源的私密屏幕共享，支持游戏直播、一起看电影与自部署。
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - react
+  - go
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4256
+  forks: 275
+  openIssues: 10
+  pushedAt: 2026-11-14T00:32:40Z
+  createdAt: 2026-08-18T05:34:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - C++
+    - JavaScript
+    - CSS
+    - C
+  latestRelease:
+    tag: v2.6.3
+    publishedAt: 2026-11-13T04:06:33Z
+  defaultBranch: main
+  headSha: 03b1d73ddf6e965ace34bf1e8b91d1db84529fe9
+  isTemplate: false
+  topics:
+    - p2p
+    - screen-sharing
+    - self-hosted
+    - webrtc
+    - live-streaming
+    - private-streaming
+    - watch-together
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 16.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:07.147Z

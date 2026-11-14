@@ -1,0 +1,75 @@
+id: alexanderwanyoike__the0
+name: the0
+owner: alexanderwanyoike
+repo: alexanderwanyoike/the0
+url: https://github.com/alexanderwanyoike/the0
+homepage: https://the0.app
+description: Open Source Algorithmic Trading Engine
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finance
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 437
+  forks: 63
+  openIssues: 7
+  pushedAt: 2026-11-10T13:34:10Z
+  createdAt: 2025-08-04T18:04:55Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - HTML
+    - C++
+    - Rust
+    - Haskell
+  latestRelease:
+    tag: v1.24.1
+    publishedAt: 2026-11-10T13:35:14Z
+  defaultBranch: dev
+  headSha: b77e30d42e89b8e47ca372c3db9f41f27daf2140
+  isTemplate: false
+  topics:
+    - algorithmic-trading
+    - quantitative-finance
+    - bots
+    - docker
+    - kubernetes
+    - quant
+    - self-hosted
+    - trading
+    - trading-bot
+    - trading-platform
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 7.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:54.703Z

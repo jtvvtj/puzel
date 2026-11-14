@@ -1,0 +1,78 @@
+id: ferraridamiano__converternow
+name: ConverterNOW
+owner: ferraridamiano
+repo: ferraridamiano/ConverterNOW
+url: https://github.com/ferraridamiano/ConverterNOW
+homepage: https://converter-now.web.app
+description: "The Unit Converter app: easy, immediate and multi-platform"
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - flutter
+  - kotlin-android
+  - firebase
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 631
+  forks: 80
+  openIssues: 40
+  pushedAt: 2026-11-12T20:05:39Z
+  createdAt: 2020-05-31T15:34:01Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - C++
+    - CMake
+    - Inno Setup
+    - HTML
+    - Kotlin
+  latestRelease:
+    tag: v4.6.3
+    publishedAt: 2026-08-19T12:02:36Z
+  defaultBranch: master
+  headSha: b5257700d1c1ef336e4760f1dd0a4330cdd93c0f
+  isTemplate: false
+  topics:
+    - flutter
+    - flutter-app
+    - material-design
+    - android
+    - webapp
+    - dart
+    - cross-platform
+    - converter-app
+    - conversion
+    - currencies-conversions
+    - converter
+    - linux-app
+    - unit-converter
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:20.884Z

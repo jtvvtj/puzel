@@ -1,0 +1,75 @@
+id: swapnildahiphale__opensre
+name: OpenSRE
+owner: swapnildahiphale
+repo: swapnildahiphale/OpenSRE
+url: https://github.com/swapnildahiphale/OpenSRE
+homepage: https://opensre.in
+description: OpenSRE — the memory-first AI SRE. Self-hosted incident investigation with episodic memory, knowledge graph, web console, Slack & Teams. opensre.in
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 180
+  forks: 53
+  openIssues: 17
+  pushedAt: 2026-11-12T06:54:21Z
+  createdAt: 2026-03-28T18:57:28Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - Makefile
+    - JavaScript
+    - Cypher
+  latestRelease:
+    tag: v1.2.8
+    publishedAt: 2026-10-12T06:01:19Z
+  defaultBranch: main
+  headSha: 9c40cc23f6e9912217b5e980443f5747b271b96d
+  isTemplate: false
+  topics:
+    - ai-sre
+    - site-reliability-engineering
+    - ai-agent
+    - devops
+    - episodic-memory
+    - incident-investigation
+    - incident-response
+    - knowledge-graph
+    - sre-agent
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:51.677Z

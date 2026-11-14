@@ -1,0 +1,78 @@
+id: artsy__eigen
+name: eigen
+owner: artsy
+repo: artsy/eigen
+url: https://github.com/artsy/eigen
+homepage: null
+description: The Art World in Your Pocket or Your Trendy Tech Company's Tote, Artsy's mobile app.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - ecommerce
+stack:
+  - react-native
+  - expo
+  - react
+  - swiftui
+  - kotlin-android
+  - graphql
+  - typescript
+license: MIT
+sources:
+  - awesome-react-native
+  - open-source-ios-apps
+metrics:
+  stars: 3790
+  forks: 593
+  openIssues: 3
+  pushedAt: 2026-11-13T22:46:51Z
+  createdAt: 2015-01-22T21:52:39Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Objective-C
+    - Swift
+    - Shell
+    - Ruby
+    - JavaScript
+  latestRelease:
+    tag: ios-9.22.0-2026.11.05.09-submission
+    publishedAt: 2026-11-05T11:14:08Z
+  defaultBranch: main
+  headSha: 487463c1bcfca5e918af4526cefa6eda4242dd81
+  isTemplate: false
+  topics:
+    - objective-c
+    - swift
+    - app-store
+    - app
+    - react-native
+    - ios
+    - android
+    - art
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 15.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:20.828Z

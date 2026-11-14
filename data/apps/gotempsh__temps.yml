@@ -1,0 +1,88 @@
+id: gotempsh__temps
+name: temps
+owner: gotempsh
+repo: gotempsh/temps
+url: https://github.com/gotempsh/temps
+homepage: https://temps.sh/docs
+description: AI-native open-source alternative to Vercel + Sentry + PostHog + Pingdom + Resend + E2B. 440+ CLI operations with drop-in skills for Claude Code, Codex & OpenCode — deployments, analytics, session replay, error tracking, OpenTelemetry, email, sandboxes & AI gateway in one self-hosted Rust binary.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - analytics
+  - ai
+  - email
+stack:
+  - rust
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 913
+  forks: 81
+  openIssues: 14
+  pushedAt: 2026-11-13T21:37:46Z
+  createdAt: 2025-10-21T10:30:44Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Python
+    - Shell
+    - JavaScript
+    - MDX
+  latestRelease:
+    tag: v0.0.8
+    publishedAt: 2026-03-31T08:31:30Z
+  defaultBranch: main
+  headSha: 8fbd4ab3a5ba39d696370b63c4e8a36579bd2c2e
+  isTemplate: false
+  topics:
+    - analytics
+    - ci-cd
+    - deployment-platform
+    - devops
+    - docker
+    - error-tracking
+    - monitoring
+    - open-source
+    - paas
+    - rust
+    - self-hosted
+    - session-replay
+    - coolify-alternative
+    - posthog-alternative
+    - sentry-alternative
+    - vercel-alternative
+    - ai-agents
+    - ai-gateway
+    - claude-code
+    - opentelemetry
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:09.603Z

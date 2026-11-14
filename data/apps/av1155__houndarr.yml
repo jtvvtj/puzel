@@ -1,0 +1,75 @@
+id: av1155__houndarr
+name: houndarr
+owner: av1155
+repo: av1155/houndarr
+url: https://github.com/av1155/houndarr
+homepage: https://av1155.github.io/houndarr/
+description: Self-hosted *arr companion for controlled missing, cutoff, and upgrade searches.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - fastapi
+  - tailwind
+  - typescript
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 312
+  forks: 4
+  openIssues: 11
+  pushedAt: 2026-11-13T13:30:24Z
+  createdAt: 2026-03-12T04:03:17Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - CSS
+    - Shell
+    - TypeScript
+  latestRelease:
+    tag: v1.13.3
+    publishedAt: 2026-09-19T15:36:13Z
+  defaultBranch: main
+  headSha: 63757328be55c1fdc4b77e6a54b36a8de693d231
+  isTemplate: false
+  topics:
+    - docker
+    - fastapi
+    - htmx
+    - media-automation
+    - python
+    - radarr
+    - self-hosted
+    - sonarr
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 6.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:03.999Z

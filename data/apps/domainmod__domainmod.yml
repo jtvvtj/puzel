@@ -1,0 +1,74 @@
+id: domainmod__domainmod
+name: domainmod
+owner: domainmod
+repo: domainmod/domainmod
+url: https://github.com/domainmod/domainmod
+homepage: https://domainmod.org
+description: DomainMOD is an open source application written in PHP & MySQL used to manage your domains and other internet assets in a central location. DomainMOD also includes a Data Warehouse framework that allows you to import your web server data so that you can view, export, and report on your live data.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack: []
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 604
+  forks: 119
+  openIssues: 5
+  pushedAt: 2026-11-14T00:57:55Z
+  createdAt: 2013-03-19T03:20:19Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v4.24.02
+    publishedAt: 2026-11-11T00:06:59Z
+  defaultBranch: master
+  headSha: e39185150c8f2ad356b6f673888bc898cd79ef42
+  isTemplate: false
+  topics:
+    - php
+    - mysql
+    - domains
+    - whm
+    - cpanel
+    - data-warehouse
+    - hacktoberfest
+    - mariadb
+    - ai-code-rating
+    - dns
+    - domain-management
+    - domain-manager
+    - domainmod
+    - open-source
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 9
+  recency: 20
+  scorecard: 7.1
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:37.248Z

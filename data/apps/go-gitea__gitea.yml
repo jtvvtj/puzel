@@ -1,0 +1,91 @@
+id: go-gitea__gitea
+name: gitea
+owner: go-gitea
+repo: go-gitea/gitea
+url: https://github.com/go-gitea/gitea
+homepage: https://gitea.com
+description: Git with a cup of tea! Painless self-hosted all-in-one software development service, including Git hosting, code review, team collaboration, package registry and CI/CD
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - devtools
+stack:
+  - vue
+  - go
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - top
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 59079
+  forks: 7391
+  openIssues: 1918
+  pushedAt: 2026-11-13T23:09:44Z
+  createdAt: 2016-11-01T02:13:26Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Handlebars
+    - TypeScript
+    - CSS
+    - Vue
+    - JavaScript
+  latestRelease:
+    tag: v28.3.0
+    publishedAt: 2026-11-01T09:55:07Z
+  defaultBranch: main
+  headSha: 97554a02e5f66ea514caf96f371c04d571876c78
+  isTemplate: false
+  topics:
+    - gitea
+    - golang
+    - devops
+    - git
+    - gitlab
+    - github
+    - go
+    - hacktoberfest
+    - git-gui
+    - git-server
+    - docker-registry-v2
+    - github-actions
+    - maven-server
+    - npm-registry
+    - vue
+    - bitbucket
+    - cicd
+    - typescript
+    - self-hosted
+    - git-lfs
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 7.1
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 96
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 10.6
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.841Z

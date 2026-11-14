@@ -1,0 +1,79 @@
+id: eikek__docspell
+name: docspell
+owner: eikek
+repo: eikek/docspell
+url: https://github.com/eikek/docspell
+homepage: https://docspell.org
+description: Assist in organizing your piles of documents, resulting from scanners, e-mails and other sources with miminal effort.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2352
+  forks: 186
+  openIssues: 217
+  pushedAt: 2026-11-11T11:50:33Z
+  createdAt: 2019-07-16T20:34:57Z
+  primaryLanguage: Elm
+  languages:
+    - Elm
+    - Scala
+    - Nix
+    - Java
+    - Rich Text Format
+    - Shell
+  latestRelease:
+    tag: v0.43.0
+    publishedAt: 2025-03-15T15:27:59Z
+  defaultBranch: master
+  headSha: 751b0b834617c1f3d21fb738f4778e444ef316b0
+  isTemplate: false
+  topics:
+    - ocr
+    - stanford-corenlp
+    - personal-document-system
+    - scala
+    - elm
+    - pdf
+    - document-management
+    - dms
+    - docspell
+    - edms
+    - document-management-system
+    - nlp
+    - spa
+    - document
+    - self-hosted
+    - webapp
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 13.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:43.041Z

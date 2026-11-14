@@ -1,0 +1,67 @@
+id: zerebos__ghostty-config
+name: ghostty-config
+owner: zerebos
+repo: zerebos/ghostty-config
+url: https://github.com/zerebos/ghostty-config
+homepage: http://ghostty.zerebos.com/
+description: A beautiful config generator for Ghostty terminal.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 4333
+  forks: 85
+  openIssues: 5
+  pushedAt: 2026-11-07T04:18:03Z
+  createdAt: 2024-08-26T05:40:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: 136e88e8f8eed0fddf31e8ec1a69ef97fce9f767
+  isTemplate: false
+  topics:
+    - configuration-management
+    - ghostty
+    - terminal-config
+    - config
+    - svelte
+    - terminal
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 16.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:52.819Z

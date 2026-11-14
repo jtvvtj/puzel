@@ -1,0 +1,63 @@
+id: yiisoft__yii2-app-basic
+name: yii2-app-basic
+owner: yiisoft
+repo: yiisoft/yii2-app-basic
+url: https://github.com/yiisoft/yii2-app-basic
+homepage: http://www.yiiframework.com
+description: Yii 2.0 Basic Application Template
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 675
+  forks: 774
+  openIssues: 0
+  pushedAt: 2026-11-02T01:35:52Z
+  createdAt: 2013-10-02T03:20:06Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - CSS
+    - Shell
+    - JavaScript
+    - Awk
+    - Batchfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 7f1be647a7c9f09771823bc945b8b46bc4ecb906
+  isTemplate: true
+  topics:
+    - yii
+    - yii2
+    - project-template
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 6
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:02.002Z

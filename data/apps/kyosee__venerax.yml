@@ -1,0 +1,73 @@
+id: kyosee__venerax
+name: VeneraX
+owner: Kyosee
+repo: Kyosee/VeneraX
+url: https://github.com/Kyosee/VeneraX
+homepage: https://github.com/Kyosee/venera/releases
+description: 基于 Venera 增强的跨平台漫画阅读器，支持 AI 翻译、鸿蒙系统及更多扩展功能。 | An enhanced, cross-platform comic reader based on Venera, featuring AI translation, HarmonyOS support, and more.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - ai
+stack:
+  - flutter
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 870
+  forks: 37
+  openIssues: 20
+  pushedAt: 2026-11-13T14:55:50Z
+  createdAt: 2026-05-11T02:07:56Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - JavaScript
+    - Kotlin
+    - Swift
+    - C++
+    - Python
+  latestRelease:
+    tag: v2.3.12
+    publishedAt: 2026-11-08T08:15:56Z
+  defaultBranch: master
+  headSha: f87d6aeae21a003ea78e8d1aaa7b93685e6a168f
+  isTemplate: false
+  topics:
+    - comic
+    - cross-platform
+    - dart
+    - flutter
+    - flutter-app
+    - offline-first
+    - webdav
+    - comic-reader
+    - manga
+    - manga-reader
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 10.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:20.884Z

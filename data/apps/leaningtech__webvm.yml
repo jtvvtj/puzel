@@ -1,0 +1,75 @@
+id: leaningtech__webvm
+name: webvm
+owner: leaningtech
+repo: leaningtech/webvm
+url: https://github.com/leaningtech/webvm
+homepage: https://webvm.io
+description: Virtual Machine for the Web
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - tailwind
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 17473
+  forks: 3359
+  openIssues: 12
+  pushedAt: 2026-11-02T12:47:28Z
+  createdAt: 2022-01-31T20:45:58Z
+  primaryLanguage: Svelte
+  languages:
+    - Svelte
+    - JavaScript
+    - CSS
+    - HTML
+    - TypeScript
+  latestRelease:
+    tag: ext2_image
+    publishedAt: 2023-05-16T13:17:38Z
+  defaultBranch: main
+  headSha: 667a02d79a3b91a48ed7bee8dca3693c33ef95a2
+  isTemplate: false
+  topics:
+    - cheerp
+    - cheerpx
+    - cpp
+    - tailscale
+    - vm
+    - wasm
+    - webassembly
+    - xterm-js
+    - repl
+    - lwip
+    - webvm
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 21.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.7
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:17.225Z

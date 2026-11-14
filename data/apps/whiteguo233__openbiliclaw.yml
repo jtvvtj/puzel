@@ -1,0 +1,84 @@
+id: whiteguo233__openbiliclaw
+name: OpenBiliClaw
+owner: whiteguo233
+repo: whiteguo233/OpenBiliClaw
+url: https://github.com/whiteguo233/OpenBiliClaw
+homepage: https://whiteguo233.github.io/OpenBiliClaw/
+description: "本地私有、开源的自进化跨平台 AI 内容发现 Agent：先理解你，再主动从 B站、小红书、抖音、YouTube、X、知乎、Reddit、微博等平台与开放 Web 寻找内容。（支持 deepseek harness 插件） | Local-first open-source cross-platform AI content discovery agent: understands you, then proactively finds content across Bilibili, Xiaohongshu, Douyin, YouTube, X, Zhihu, Reddit, Weibo and the open web.（support deepseek harness plugin）"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3750
+  forks: 202
+  openIssues: 19
+  pushedAt: 2026-11-13T18:52:52Z
+  createdAt: 2026-03-07T13:46:10Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+  latestRelease:
+    tag: openbiliclaw-v0.3.238
+    publishedAt: 2026-11-13T18:52:53Z
+  defaultBranch: main
+  headSha: 1d2a8c986d30b5eabd359e19acb4530faf099bd3
+  isTemplate: false
+  topics:
+    - ai-agent
+    - bilibili
+    - content-discovery
+    - llm
+    - privacy-first
+    - recommendation-system
+    - cross-platform
+    - xiaohongshu
+    - chrome-extension
+    - douyin
+    - local-first
+    - personal-ai
+    - python
+    - self-hosted
+    - typescript
+    - youtube
+    - zhihu
+    - dsh-plugin
+    - dsh
+    - deepseek-harness
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:06.652Z

@@ -9,7 +9,7 @@ import type { DiscoveredFile, EnrichedFile, ScorecardEntry } from '../src/cache-
 import { buildEntry, readEntry, readTop, scoreInputOf, writeEntry } from '../src/entry'
 import { repoId } from '../src/github'
 import { DATA_DIR, P, log, readJson, writeJson } from '../src/paths'
-import type { SourceName } from '../src/schema'
+import type { AppEntry, SourceName } from '../src/schema'
 import { exclusionReason } from '../src/score'
 
 function main() {
@@ -36,6 +36,8 @@ function main() {
   const keep = new Set<string>()
   const now = new Date()
   let written = 0
+  let yaml = 0
+  const scored: AppEntry[] = []
   for (const [canon, m] of merged) {
     const e = enr.repos[canon]!
     const id = repoId(e.full)
@@ -52,8 +54,13 @@ function main() {
     }
     const prev = readEntry(id)
     const entry = buildEntry({ e, sources: [...m.sources], tags: [...m.tags], sc: sc[canon], prev, top: t, now })
-    writeEntry(entry)
-    keep.add(`${id}.yml`)
+    scored.push(entry)
+    // YAML versionado solo para lo que vale la pena revisar: T1+, top curado o verificado.
+    if (entry.tier !== 'T0' || entry.top || entry.verify) {
+      writeEntry(entry)
+      keep.add(`${id}.yml`)
+      yaml++
+    }
     written++
   }
 
@@ -64,9 +71,10 @@ function main() {
     rmSync(join(DATA_DIR, f))
     removed++
   }
-  const partial = { discovered: Object.keys(disc.repos).length, enriched: Object.keys(enr.repos).length, notFound: enr.notFound.length, excluded, indexed: written }
+  writeJson(P.scored, scored)
+  const partial = { yaml, discovered: Object.keys(disc.repos).length, enriched: Object.keys(enr.repos).length, notFound: enr.notFound.length, excluded, indexed: written }
   writeJson(P.stats, partial, true)
-  log(`✔ score: ${written} entradas escritas, ${removed} obsoletas borradas`)
+  log(`✔ score: ${written} entradas (${yaml} YAML T1+/top), ${removed} obsoletas borradas`)
   log('  excluidos:', JSON.stringify(excluded))
 }
 

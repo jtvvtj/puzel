@@ -1,0 +1,65 @@
+id: logiclabs-ou__openarchiver
+name: OpenArchiver
+owner: LogicLabs-OU
+repo: LogicLabs-OU/OpenArchiver
+url: https://github.com/LogicLabs-OU/OpenArchiver
+homepage: https://openarchiver.com
+description: An open-source platform for legally compliant email archiving.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack:
+  - svelte
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2476
+  forks: 163
+  openIssues: 189
+  pushedAt: 2026-10-24T15:15:15Z
+  createdAt: 2025-07-10T10:30:55Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - CSS
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v0.6.2
+    publishedAt: 2026-10-24T15:15:15Z
+  defaultBranch: main
+  headSha: 1903f17ef46296d41265ea4769086e32b13d9af9
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 14.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:09.199Z

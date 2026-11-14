@@ -1,0 +1,80 @@
+id: autobrr__qui
+name: qui
+owner: autobrr
+repo: autobrr/qui
+url: https://github.com/autobrr/qui
+homepage: https://getqui.com
+description: "A fast, single-binary qBittorrent web UI: manage multiple instances, automate torrent workflows, and cross-seed across trackers."
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - typescript
+  - docker
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 4788
+  forks: 185
+  openIssues: 120
+  pushedAt: 2026-11-14T01:01:53Z
+  createdAt: 2025-08-04T12:28:27Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Python
+    - Makefile
+  latestRelease:
+    tag: v1.35.0
+    publishedAt: 2026-11-01T21:47:26Z
+  defaultBranch: develop
+  headSha: 18bceb3f52fc06ed3b7c244fc56de7557c68fc7b
+  isTemplate: false
+  topics:
+    - go
+    - golang
+    - libtorrent
+    - qbit
+    - qbittorrent
+    - cross-seed
+    - cross-seeding
+    - workflows
+    - autobrr
+    - docker
+    - qbittorrent-webui
+    - radarr
+    - self-hosted
+    - sonarr
+    - torrent
+    - web-ui
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 16.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:01.014Z

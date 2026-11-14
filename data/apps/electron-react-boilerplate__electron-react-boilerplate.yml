@@ -1,0 +1,72 @@
+id: electron-react-boilerplate__electron-react-boilerplate
+name: electron-react-boilerplate
+owner: electron-react-boilerplate
+repo: electron-react-boilerplate/electron-react-boilerplate
+url: https://github.com/electron-react-boilerplate/electron-react-boilerplate
+homepage: https://electron-react-boilerplate.js.org/
+description: A Foundation for Scalable Cross-Platform Apps
+kind: boilerplate
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-electron
+  - github-search
+metrics:
+  stars: 24250
+  forks: 3948
+  openIssues: 4
+  pushedAt: 2026-10-30T03:05:55Z
+  createdAt: 2015-05-18T09:54:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v4.6.0
+    publishedAt: 2022-05-15T02:03:18Z
+  defaultBranch: main
+  headSha: e5b8242d8b21a4290c3a1f18ae3b64167e9de04a
+  isTemplate: true
+  topics:
+    - electron
+    - boilerplate
+    - react
+    - webpack
+    - babel
+    - eslint
+    - typescript
+    - javascript
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.7
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 22.4
+  recency: 20
+  scorecard: 5.6
+  ci: 2
+  license: 10
+  forks: 4.8
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:35:02.119Z

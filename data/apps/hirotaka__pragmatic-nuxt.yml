@@ -1,0 +1,74 @@
+id: hirotaka__pragmatic-nuxt
+name: pragmatic-nuxt
+owner: hirotaka
+repo: hirotaka/pragmatic-nuxt
+url: https://github.com/hirotaka/pragmatic-nuxt
+homepage: https://bulletproof-nuxt.stackhacker.io
+description: A collection of practical Nuxt showcases exploring different approaches to full-stack web development.
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - nuxt
+  - vue
+  - drizzle
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 170
+  forks: 15
+  openIssues: 9
+  pushedAt: 2026-11-13T23:04:22Z
+  createdAt: 2022-09-11T08:31:51Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - CSS
+    - JavaScript
+    - Handlebars
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: 9b0afb803c8934fa003036b26b2aa844d154c476
+  isTemplate: false
+  topics:
+    - architecture
+    - best-practices
+    - boilerplate
+    - cloudflare-pages
+    - drizzle-orm
+    - nuxt
+    - nuxt3
+    - tailwindcss
+    - typescript
+    - vue
+    - vuejs
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:02.801Z

@@ -1,0 +1,82 @@
+id: liberusoftware__project-boilerplate-laravel-filament
+name: project-boilerplate-laravel-filament
+owner: liberusoftware
+repo: liberusoftware/project-boilerplate-laravel-filament
+url: https://github.com/liberusoftware/project-boilerplate-laravel-filament
+homepage: https://www.liberusoftware.com
+description: Laravel 13, PHP 8.5, Filament 5 and Livewire 4 SaaS boilerplate application with Jetstream and Sociallite
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - saas
+stack:
+  - laravel
+  - tailwind
+  - vite
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 209
+  forks: 53
+  openIssues: 1
+  pushedAt: 2026-11-13T14:18:03Z
+  createdAt: 2024-02-04T14:36:08Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - Python
+    - Shell
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v5.0.5
+    publishedAt: 2026-11-06T01:30:31Z
+  defaultBranch: main
+  headSha: da03ae1ed3f7c0a7dc2be30809b8cdfb6bef540d
+  isTemplate: true
+  topics:
+    - boilerplate
+    - boilerplate-template
+    - docker
+    - filament
+    - filamentphp
+    - jetstream
+    - laravel
+    - laravel11
+    - livewire
+    - livewire3
+    - php
+    - php8
+    - php83
+    - tailwind
+    - tailwindcss
+    - laravel12
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:00.222Z

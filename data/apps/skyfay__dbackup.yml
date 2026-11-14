@@ -1,0 +1,93 @@
+id: skyfay__dbackup
+name: DBackup
+owner: Skyfay
+repo: Skyfay/DBackup
+url: https://github.com/Skyfay/DBackup
+homepage: https://dbackup.app
+description: Self-hosted backup automation for databases and files. Supports MySQL, PostgreSQL, MongoDB, MSSQL, Redis, Valkey, MariaDB, SQLite & Firebird, plus full directory backups with incremental snapshots. Encrypts and compresses to S3, FTP, SFTP, WebDAV, SMB, Dropbox, Google Drive & more, with retention policies and web-based restores.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - files
+stack:
+  - nextjs
+  - react
+  - prisma
+  - postgres
+  - mongodb
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 454
+  forks: 41
+  openIssues: 20
+  pushedAt: 2026-11-13T20:51:39Z
+  createdAt: 2023-08-27T11:13:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - MDX
+    - Dockerfile
+  latestRelease:
+    tag: v4.0.2
+    publishedAt: 2026-10-12T11:54:04Z
+  defaultBranch: main
+  headSha: 42a636ced453462d545218f8931b02b8e656152e
+  isTemplate: false
+  topics:
+    - backup
+    - database
+    - open-source
+    - mongodb
+    - mysql
+    - postgresql
+    - database-backup
+    - nextjs
+    - shadcn-ui
+    - self-hosted
+    - automation
+    - dashboard
+    - devops
+    - docker
+    - recovery
+    - backups
+    - cloud-storage
+    - s3
+    - databases
+    - database-backups
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:53.033Z

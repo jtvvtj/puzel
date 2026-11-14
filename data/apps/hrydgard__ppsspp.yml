@@ -1,0 +1,66 @@
+id: hrydgard__ppsspp
+name: ppsspp
+owner: hrydgard
+repo: hrydgard/ppsspp
+url: https://github.com/hrydgard/ppsspp
+homepage: https://www.ppsspp.org
+description: A PSP emulator for Android, Windows, Mac, Linux and iOS, written in C++. Want to contribute? Join us on Discord at https://discord.gg/5NJB6dD or just send pull requests / issues.
+kind: app
+platforms:
+  - android
+categories:
+  - chat
+stack:
+  - kotlin-android
+  - docker
+license: NOASSERTION
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 14896
+  forks: 2755
+  openIssues: 917
+  pushedAt: 2026-11-13T07:31:49Z
+  createdAt: 2012-11-01T08:41:48Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - Objective-C++
+    - Shell
+    - Python
+    - Java
+  latestRelease:
+    tag: v1.20.4
+    publishedAt: 2026-05-16T12:35:08Z
+  defaultBranch: master
+  headSha: 1aebad2c651ff9d0684ee335e43aceff8fc7e3ec
+  isTemplate: false
+  topics:
+    - ppsspp
+    - emulators
+    - psp
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 20.6
+  recency: 20
+  scorecard: 6.1
+  ci: 10
+  license: 3
+  forks: 4.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:38:25.574Z

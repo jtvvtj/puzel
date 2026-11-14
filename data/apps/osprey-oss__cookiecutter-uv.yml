@@ -1,0 +1,63 @@
+id: osprey-oss__cookiecutter-uv
+name: cookiecutter-uv
+owner: osprey-oss
+repo: osprey-oss/cookiecutter-uv
+url: https://github.com/osprey-oss/cookiecutter-uv
+homepage: https://osprey-oss.github.io/cookiecutter-uv
+description: A modern cookiecutter template for Python projects that use uv for dependency management
+kind: template
+platforms:
+  - web
+categories: []
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1341
+  forks: 189
+  openIssues: 11
+  pushedAt: 2026-10-10T14:59:01Z
+  createdAt: 2024-09-02T06:29:56Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: 0.0.12
+    publishedAt: 2026-04-10T12:11:22Z
+  defaultBranch: main
+  headSha: d7123d2885830bcabfe3f2d9e1b1e57b840d7874
+  isTemplate: false
+  topics:
+    - cookiecutter
+    - cookiecutter-python
+    - python
+    - template
+    - uv
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11.9
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:36.708Z

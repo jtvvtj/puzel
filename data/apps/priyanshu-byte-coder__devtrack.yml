@@ -1,0 +1,90 @@
+id: priyanshu-byte-coder__devtrack
+name: devtrack
+owner: Priyanshu-byte-coder
+repo: Priyanshu-byte-coder/devtrack
+url: https://github.com/Priyanshu-byte-coder/devtrack
+homepage: https://devtrack.live
+description: Open-source developer productivity dashboard - GitHub stats, PR metrics, streaks & goals.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - productivity
+  - analytics
+  - devtools
+stack:
+  - nextjs
+  - react
+  - supabase
+  - postgres
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 309
+  forks: 437
+  openIssues: 31
+  pushedAt: 2026-11-13T12:48:29Z
+  createdAt: 2026-05-10T05:30:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - PLpgSQL
+    - CSS
+    - Dockerfile
+    - Python
+  latestRelease:
+    tag: v0.2.0
+    publishedAt: 2026-06-09T20:03:05Z
+  defaultBranch: main
+  headSha: 2a5c51614fbac606c8bbb046a0cd697969b093da
+  isTemplate: false
+  topics:
+    - dashboard
+    - developer-tools
+    - nextjs
+    - open-source
+    - postgresql
+    - productivity
+    - typescript
+    - github-stats
+    - supabase
+    - tailwindcss
+    - vercel
+    - analytics
+    - github-api
+    - hacktoberfest
+    - react
+    - coding-streak
+    - github-activity
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 6.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:29.478Z

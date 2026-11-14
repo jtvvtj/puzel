@@ -1,0 +1,84 @@
+id: lobehub__lobehub
+name: lobehub
+owner: lobehub
+repo: lobehub/lobehub
+url: https://github.com/lobehub/lobehub
+homepage: https://lobehub.com
+description: 🤯 LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better every week.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - ai
+stack:
+  - nextjs
+  - react
+  - hono
+  - trpc
+  - drizzle
+  - postgres
+  - stripe
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 85391
+  forks: 16292
+  openIssues: 468
+  pushedAt: 2026-11-14T00:04:10Z
+  createdAt: 2023-05-21T07:19:12Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - HTML
+    - PLpgSQL
+    - Python
+  latestRelease:
+    tag: v2.3.3
+    publishedAt: 2026-11-12T12:59:33Z
+  defaultBranch: canary
+  headSha: cb7aa3ef86b207ecab7ff8beb7a837cf5a6214ee
+  isTemplate: false
+  topics:
+    - agent
+    - mcp
+    - agent-harness
+    - agent-collaboration
+    - skills
+    - loop-engineering
+    - proactive-agent
+    - super-agent
+    - personal-assistant
+    - task-management
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:26:57.992Z

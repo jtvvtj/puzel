@@ -1,0 +1,72 @@
+id: michaing__dietpi
+name: DietPi
+owner: MichaIng
+repo: MichaIng/DietPi
+url: https://github.com/MichaIng/DietPi
+homepage: https://dietpi.com/
+description: Lightweight justice for your single-board computer!
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6403
+  forks: 569
+  openIssues: 324
+  pushedAt: 2026-11-13T22:22:18Z
+  createdAt: 2015-03-14T15:58:28Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Awk
+    - Batchfile
+  latestRelease:
+    tag: v10.8
+    publishedAt: 2026-10-21T22:00:17Z
+  defaultBranch: dev
+  headSha: 15fc863a3c456957301bb3fb3d5d46c7e903e8b2
+  isTemplate: false
+  topics:
+    - dietpi
+    - sbc
+    - raspberrypi
+    - odroid
+    - debian
+    - lightweight
+    - optimization
+    - nanopi
+    - pine64
+    - bash
+    - shell
+    - risc-v
+    - orangepi
+    - radxa
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 17.6
+  recency: 20
+  scorecard: 10.1
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:40.521Z

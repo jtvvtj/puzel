@@ -1,0 +1,77 @@
+id: pocketpaw__pocketpaw
+name: pocketpaw
+owner: pocketpaw
+repo: pocketpaw/pocketpaw
+url: https://github.com/pocketpaw/pocketpaw
+homepage: http://pocketpaw.xyz/
+description: Your AI agent in 30 seconds. Not 30 hours. Self-hosted, open-source personal AI with desktop installer, multi-agent Command Center(Deep Work), and 7-layer security. Anthropic, OpenAI, or Ollama.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - ai
+stack:
+  - svelte
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 927
+  forks: 333
+  openIssues: 79
+  pushedAt: 2026-11-13T16:36:37Z
+  createdAt: 2026-02-02T19:48:57Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Svelte
+    - HTML
+    - TypeScript
+    - Rust
+  latestRelease:
+    tag: v0.4.18
+    publishedAt: 2026-04-29T07:20:12Z
+  defaultBranch: main
+  headSha: eaf24c21bd356ec906a7f505f227b465b7d20983
+  isTemplate: false
+  topics:
+    - ai-agents
+    - cli
+    - jarvis-assistant
+    - multi-agent-systems
+    - ollama
+    - open-source
+    - personal-assistant
+    - python
+    - security
+    - self-hosted
+    - telegram-bot-ai-assistant
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:09.603Z

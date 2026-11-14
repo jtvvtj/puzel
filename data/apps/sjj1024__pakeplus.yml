@@ -1,0 +1,74 @@
+id: sjj1024__pakeplus
+name: PakePlus
+owner: Sjj1024
+repo: Sjj1024/PakePlus
+url: https://github.com/Sjj1024/PakePlus
+homepage: https://pakeplus.com
+description: Turn any webpage/HTML/Vue/React and so on into desktop and mobile app under 5M with easy in few minutes. 轻松将任意网站/HTML/Vue/React等项目构建为轻量级(小于5M)多端桌面应用和手机应用仅需几分钟. https://ppofficial.netlify.app
+kind: template
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - vue
+  - tauri
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 15973
+  forks: 7941
+  openIssues: 11
+  pushedAt: 2026-09-01T11:27:47Z
+  createdAt: 2024-09-10T13:12:25Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - Rust
+    - JavaScript
+    - Shell
+    - TypeScript
+    - Python
+  latestRelease:
+    tag: PakePlus-v2.2.8
+    publishedAt: 2026-06-15T13:22:45Z
+  defaultBranch: main
+  headSha: a66e498605af6a708d3b0b1b2368c49d47f83cdd
+  isTemplate: true
+  topics:
+    - rust
+    - tauri
+    - tauri2
+    - vue3
+    - webapp
+    - pake
+    - pakeplus
+    - pacbao
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 20.9
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:52.386Z

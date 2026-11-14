@@ -1,0 +1,68 @@
+id: ranchero-software__netnewswire
+name: NetNewsWire
+owner: Ranchero-Software
+repo: Ranchero-Software/NetNewsWire
+url: https://github.com/Ranchero-Software/NetNewsWire
+homepage: https://netnewswire.com/
+description: RSS reader for macOS and iOS.
+kind: app
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: MIT
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 10530
+  forks: 790
+  openIssues: 594
+  pushedAt: 2026-11-12T22:00:41Z
+  createdAt: 2017-05-21T17:59:23Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - HTML
+    - CSS
+    - Objective-C
+    - Shell
+    - Python
+  latestRelease:
+    tag: mac-7.2.1
+    publishedAt: 2026-10-20T16:59:23Z
+  defaultBranch: main
+  headSha: 7908c801bf7c97fa7cca9ef78cf51b33fb853e6a
+  isTemplate: false
+  topics:
+    - feed-reader
+    - rss-reader
+    - macos
+    - json-feed
+    - rss
+    - rss-feed-reader
+    - ios
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 19.4
+  recency: 20
+  scorecard: 7.2
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:19.147Z

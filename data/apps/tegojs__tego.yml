@@ -1,0 +1,79 @@
+id: tegojs__tego
+name: tego
+owner: tegojs
+repo: tegojs/tego
+url: https://github.com/tegojs/tego
+homepage: https://tachybase.org
+description: Tego is a pluggable Node.js framework for building customizable development platforms. It enables developers to create their own no-code/low-code systems or event-driven applications, while the core focuses on stability and environment adaptability.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - devtools
+  - crm-erp
+stack:
+  - react
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1107
+  forks: 115
+  openIssues: 3
+  pushedAt: 2026-09-24T09:29:22Z
+  createdAt: 2024-10-15T03:52:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - PEG.js
+    - CSS
+    - Go Template
+    - AppleScript
+  latestRelease:
+    tag: v1.6.24
+    publishedAt: 2026-09-24T09:38:18Z
+  defaultBranch: main
+  headSha: 246f18a7a4744c90bda7e5c1dc81e38f9208c88d
+  isTemplate: false
+  topics:
+    - admin-dashboard
+    - crud
+    - internal-tools
+    - nodejs
+    - self-hosted
+    - workflows
+    - approval
+    - crm
+    - erp
+    - low-code
+    - low-code-development
+    - low-code-development-platform
+    - low-code-platform
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 11.2
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:54.537Z

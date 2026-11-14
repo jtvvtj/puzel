@@ -1,0 +1,86 @@
+id: openops-cloud__openops
+name: openops
+owner: openops-cloud
+repo: openops-cloud/openops
+url: https://github.com/openops-cloud/openops
+homepage: https://www.openops.com
+description: The batteries-included, No-Code FinOps automation platform, with the AI you trust.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - fastify
+  - postgres
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1083
+  forks: 187
+  openIssues: 3
+  pushedAt: 2026-11-13T11:35:28Z
+  createdAt: 2025-03-09T23:54:23Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - HTML
+    - Shell
+  latestRelease:
+    tag: 0.7.1
+    publishedAt: 2026-09-24T15:38:25Z
+  defaultBranch: main
+  headSha: 7ef0a9b1d0f9786b7fe2992495dea40c86be019b
+  isTemplate: false
+  topics:
+    - cloud-optimization
+    - finops
+    - cloud-governance
+    - enterprise-automation
+    - low-code
+    - no-code
+    - self-hosted
+    - workflow-automation
+    - workflow-engine
+    - openops
+    - finops-automation
+    - ai-agent
+    - ai-agents
+    - mcp-server
+    - mcp-servers
+    - mcp-tools
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 11.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:57.334Z

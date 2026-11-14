@@ -1,0 +1,80 @@
+id: nocodb__nocodb
+name: nocodb
+owner: nocodb
+repo: nocodb/nocodb
+url: https://github.com/nocodb/nocodb
+homepage: https://nocodb.com
+description: 🔥 🔥 🔥 A Free & Self-hostable Airtable Alternative
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - postgres
+  - typescript
+  - kubernetes
+license: NOASSERTION
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 65522
+  forks: 5138
+  openIssues: 351
+  pushedAt: 2026-11-13T18:51:15Z
+  createdAt: 2017-10-29T18:51:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - PLpgSQL
+    - SCSS
+    - CSS
+  latestRelease:
+    tag: 2026.10.1
+    publishedAt: 2026-10-29T11:19:16Z
+  defaultBranch: develop
+  headSha: 65c3537cb32f0200f5e8af78c409af182a08e0b5
+  isTemplate: false
+  topics:
+    - automatic-api
+    - airtable
+    - no-code
+    - no-code-database
+    - postgresql
+    - sqlite
+    - airtable-alternative
+    - low-code
+    - spreadsheet
+    - rest-api
+    - restful-api
+    - swagger
+    - hacktoberfest
+    - no-code-platform
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6.1
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 87
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.663Z

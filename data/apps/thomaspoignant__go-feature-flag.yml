@@ -1,0 +1,80 @@
+id: thomaspoignant__go-feature-flag
+name: go-feature-flag
+owner: thomaspoignant
+repo: thomaspoignant/go-feature-flag
+url: https://github.com/thomaspoignant/go-feature-flag
+homepage: https://gofeatureflag.org/
+description: GO Feature Flag is a simple, complete and lightweight self-hosted cloud native feature flag solution 100% Open Source — built on OpenFeature 🎛️
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2143
+  forks: 231
+  openIssues: 17
+  pushedAt: 2026-11-13T17:39:54Z
+  createdAt: 2020-12-11T13:19:17Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Python
+    - Kotlin
+    - CSS
+    - Java
+  latestRelease:
+    tag: v1.58.1
+    publishedAt: 2026-11-09T10:13:29Z
+  defaultBranch: main
+  headSha: d88b2a36177898570d2b3500fcc2b287734b07b6
+  isTemplate: false
+  topics:
+    - feature-flags
+    - feature-toggles
+    - feature-flag
+    - feature-toggle
+    - feature-toggling
+    - continuous-delivery
+    - continuous-deployment
+    - continuous-testing
+    - variants
+    - toggles
+    - experiments
+    - beginner-friendly
+    - help-wanted
+    - golang-library
+    - experimentation
+    - go-feature-flag
+    - open-feature
+    - openfeature
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.8
+  scorecardDate: 2026-11-13T17:35:43Z
+  scorecardVulns: 0
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 13.6
+  recency: 20
+  scorecard: 11.7
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:34.456Z

@@ -1,0 +1,74 @@
+id: azure__agent-app-ingestion
+name: agent-app-ingestion
+owner: Azure
+repo: Azure/agent-app-ingestion
+url: https://github.com/Azure/agent-app-ingestion
+homepage: https://aka.ms/agentlz
+description: Data ingestion service for the Agent Landing Zone. Processes PDFs, images, spreadsheets, transcripts and SharePoint content into grounding knowledge for agents, with smart chunking and multimodal embeddings.
+kind: template
+platforms:
+  - web
+categories:
+  - ai
+  - media
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 187
+  forks: 102
+  openIssues: 1
+  pushedAt: 2026-11-07T00:34:27Z
+  createdAt: 2023-06-27T14:32:35Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - PowerShell
+    - Shell
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v3.1.4
+    publishedAt: 2026-10-30T15:40:27Z
+  defaultBranch: main
+  headSha: 9f4b06dd7e12fe1acfba6c5bdbde961de4613088
+  isTemplate: true
+  topics:
+    - agent-landing-zone
+    - ai-agents
+    - azure
+    - azure-ai-search
+    - microsoft-foundry
+    - rag
+    - document-ingestion
+    - generative-ai
+    - python
+    - sharepoint
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 4.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:24.187Z

@@ -1,0 +1,90 @@
+id: countly__countly-server
+name: countly-server
+owner: Countly
+repo: Countly/countly-server
+url: https://github.com/Countly/countly-server
+homepage: https://countly.com
+description: Countly is a privacy-first, AI-powered analytics and engagement platform for understanding and optimizing customer journeys across digital applications, from desktop and mobile to IoT and connected environments.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - ai
+  - forms
+  - iot
+stack:
+  - express
+  - mongodb
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5930
+  forks: 984
+  openIssues: 0
+  pushedAt: 2026-11-13T17:14:27Z
+  createdAt: 2012-05-28T18:48:40Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+    - SCSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 25.03.59
+    publishedAt: 2026-11-13T18:24:05Z
+  defaultBranch: master
+  headSha: 950a13c55ad03bbd1334c598a9bd099da17a2e71
+  isTemplate: false
+  topics:
+    - web-analytics
+    - dashboard
+    - mobile-analytics
+    - analytics
+    - push-notifications
+    - insights
+    - tracking
+    - crash-analytics
+    - data-ownership
+    - data-privacy
+    - feature-flags
+    - gdpr
+    - remote-configuration
+    - user-feedback
+    - coppa
+    - hipaa
+    - ai
+    - customer-engagement
+    - digital-analytics
+    - user-journeys
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 17.3
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 3
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:29.807Z

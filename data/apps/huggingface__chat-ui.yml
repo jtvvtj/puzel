@@ -1,0 +1,78 @@
+id: huggingface__chat-ui
+name: chat-ui
+owner: huggingface
+repo: huggingface/chat-ui
+url: https://github.com/huggingface/chat-ui
+homepage: https://huggingface.co/chat
+description: The open source codebase powering HuggingChat
+kind: app
+platforms:
+  - web
+categories:
+  - chat
+  - ai
+stack:
+  - sveltekit
+  - svelte
+  - mongodb
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 11033
+  forks: 1716
+  openIssues: 209
+  pushedAt: 2026-11-13T20:35:54Z
+  createdAt: 2023-02-17T15:31:50Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - Python
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v0.10.0
+    publishedAt: 2026-05-11T10:02:29Z
+  defaultBranch: main
+  headSha: 4e0a95b6a6c80d04d788f1bbad72a1e4713413b9
+  isTemplate: false
+  topics:
+    - chatgpt
+    - huggingface
+    - sveltekit
+    - hacktoberfest
+    - llm
+    - svelte
+    - svelte-kit
+    - tailwindcss
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 19.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:17.225Z

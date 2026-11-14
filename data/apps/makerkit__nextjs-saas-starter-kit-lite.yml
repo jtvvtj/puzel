@@ -1,0 +1,69 @@
+id: makerkit__nextjs-saas-starter-kit-lite
+name: nextjs-saas-starter-kit-lite
+owner: makerkit
+repo: makerkit/nextjs-saas-starter-kit-lite
+url: https://github.com/makerkit/nextjs-saas-starter-kit-lite
+homepage: https://makerkit.dev
+description: Lite version of the Makerkit SaaS Starter Kit based on Next.js and Supabase
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - saas
+stack:
+  - nextjs
+  - react
+  - supabase
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 466
+  forks: 170
+  openIssues: 2
+  pushedAt: 2026-10-15T14:43:58Z
+  createdAt: 2024-12-19T00:22:49Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - CSS
+    - JavaScript
+    - PLpgSQL
+    - Handlebars
+  latestRelease: null
+  defaultBranch: main
+  headSha: 9ff430df9c58516add0136bd01ed800ce551675e
+  isTemplate: true
+  topics:
+    - nextjs-boilerplate
+    - nextjs-starter
+    - saas-boilerplate
+    - saas-template
+    - supabase
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:55.500Z

@@ -1,0 +1,84 @@
+id: 19-84__redd-archiver
+name: redd-archiver
+owner: 19-84
+repo: 19-84/redd-archiver
+url: https://github.com/19-84/redd-archiver
+homepage: https://online-archives.github.io/redd-archiver-example/
+description: A PostgreSQL-backed archive generator that creates browsable HTML archives from link aggregator platforms including Reddit, Voat, and Ruqqus.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack:
+  - postgres
+  - docker
+license: Unlicense
+sources:
+  - github-search
+metrics:
+  stars: 351
+  forks: 21
+  openIssues: 0
+  pushedAt: 2026-11-09T08:29:33Z
+  createdAt: 2025-12-28T00:59:28Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - CSS
+    - Shell
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v1.1.0
+    publishedAt: 2026-06-14T19:41:20Z
+  defaultBranch: main
+  headSha: 91d096ef932f51d2b513c529fdfb1645056072bd
+  isTemplate: false
+  topics:
+    - archival
+    - archive
+    - data-preservation
+    - docker
+    - full-text-search
+    - html-generator
+    - link-aggregator
+    - mcp-server
+    - postgresql
+    - privacy
+    - pushshift
+    - python3
+    - reddit
+    - reddit-api
+    - research-tool
+    - ruqqus
+    - self-hosted
+    - static-site-generator
+    - tor
+    - voat
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 7.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:15.208Z

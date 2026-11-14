@@ -1,0 +1,68 @@
+id: skills__secure-code-game
+name: secure-code-game
+owner: skills
+repo: skills/secure-code-game
+url: https://github.com/skills/secure-code-game
+homepage: https://gh.io/scg
+description: Learn to code securely while having fun through our popular open source in-editor experience, designed for developers, students, and anyone curious about security. Get started for free in under 2 minutes, playing right from your browser.
+kind: template
+platforms:
+  - web
+categories:
+  - ai
+  - education
+  - games
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2860
+  forks: 399
+  openIssues: 0
+  pushedAt: 2026-11-01T05:53:29Z
+  createdAt: 2023-03-21T15:35:53Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - Python
+    - Go
+    - C
+  latestRelease: null
+  defaultBranch: main
+  headSha: 7c9b71b7c77ff713e0bde9d5a0c279894de7cdca
+  isTemplate: true
+  topics:
+    - code-security
+    - ai
+    - ai-security
+    - coding-training
+    - cybersecurity
+    - online-course
+    - secure-coding
+    - security-training
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:08:57.772Z

@@ -1,0 +1,80 @@
+id: agent-fm__agentfm-core
+name: agentfm-core
+owner: Agent-FM
+repo: Agent-FM/agentfm-core
+url: https://github.com/Agent-FM/agentfm-core
+homepage: https://agentfm.net
+description: Run your AI agents on machines you already own, as one private P2P mesh. OpenAI-compatible, sandboxed with Podman, signed reputation, no cloud.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+stack:
+  - electron
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 139
+  forks: 20
+  openIssues: 0
+  pushedAt: 2026-11-08T00:44:28Z
+  createdAt: 2026-04-11T17:16:34Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Go
+    - TypeScript
+    - Python
+    - CSS
+    - HTML
+  latestRelease:
+    tag: AgentFMV1.3.0
+    publishedAt: 2026-07-09T13:39:08Z
+  defaultBranch: main
+  headSha: f2bb563ac9ff8dde37ae4425242581536bbf4fae
+  isTemplate: false
+  topics:
+    - agents
+    - decentralized
+    - generative-ai
+    - go
+    - gpu
+    - llm
+    - p2p
+    - python
+    - ai-agents
+    - distributed-computing
+    - electron
+    - libp2p
+    - openai-api
+    - podman
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 3.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:04.824Z

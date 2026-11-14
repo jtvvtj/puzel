@@ -1,0 +1,75 @@
+id: mguessan__davmail
+name: davmail
+owner: mguessan
+repo: mguessan/davmail
+url: https://github.com/mguessan/davmail
+homepage: https://davmail.sourceforge.net
+description: DavMail POP/IMAP/SMTP/CalDAV/CardDAV/LDAP Exchange and Office 365 Gateway - Synced with main subversion repository at
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - ai
+  - email
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 775
+  forks: 122
+  openIssues: 44
+  pushedAt: 2026-11-11T17:29:38Z
+  createdAt: 2018-06-13T21:26:19Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Shell
+    - C++
+    - NSIS
+    - Objective-C++
+    - Makefile
+  latestRelease: null
+  defaultBranch: master
+  headSha: e88deb4d2a36db741ff710508f090a7dc31dbcbe
+  isTemplate: false
+  topics:
+    - exchange-server
+    - imap
+    - pop3
+    - ldap
+    - caldav
+    - carddav
+    - smtp
+    - gateway
+    - office-365
+    - exchange
+    - outlook
+    - sourceforge
+    - office365
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 9.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:40.521Z

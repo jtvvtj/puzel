@@ -1,0 +1,86 @@
+id: devswha__ovis
+name: ovis
+owner: devswha
+repo: devswha/ovis
+url: https://github.com/devswha/ovis
+homepage: https://ovis.sh
+description: "Ovis (formerly herdr web UI): free, open-source browser and phone client for herdr. Chat and live terminal for Claude Code, Codex and every agent pane, remote PCs over SSH, web push alerts"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - react
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2052
+  forks: 286
+  openIssues: 133
+  pushedAt: 2026-11-14T00:28:58Z
+  createdAt: 2026-09-17T18:52:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - HTML
+    - Shell
+    - Java
+    - Swift
+  latestRelease:
+    tag: v0.5.3
+    publishedAt: 2026-11-11T18:37:52Z
+  defaultBranch: main
+  headSha: 15b325e0ee0c0c446628a381c2cd11a6a09c19b6
+  isTemplate: false
+  topics:
+    - bun
+    - herdr
+    - pwa
+    - react
+    - terminal
+    - xterm
+    - herdr-plugin
+    - claude-code
+    - codex
+    - coding-agents
+    - mobile
+    - agentic-coding
+    - ai-agents
+    - opencode
+    - ovis
+    - push-notifications
+    - remote-access
+    - self-hosted
+    - tailscale
+    - web-terminal
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 13.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:27.422Z

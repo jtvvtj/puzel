@@ -1,0 +1,77 @@
+id: frappe__helpdesk
+name: helpdesk
+owner: frappe
+repo: frappe/helpdesk
+url: https://github.com/frappe/helpdesk
+homepage: https://frappe.io/helpdesk
+description: Modern, Streamlined, Free and Open Source Customer Service Software
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm-erp
+stack:
+  - vue
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3500
+  forks: 1017
+  openIssues: 150
+  pushedAt: 2026-11-13T08:51:46Z
+  createdAt: 2021-10-21T08:09:51Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - Python
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v16.1.0
+    publishedAt: 2026-11-04T19:33:52Z
+  defaultBranch: develop
+  headSha: 0a4df35dfb5698ed4357bd29786d1073cb62240d
+  isTemplate: false
+  topics:
+    - frappe
+    - helpdesk
+    - ticketing
+    - python
+    - javascript
+    - typescript
+    - vue3
+    - foss
+    - issue-tracker
+    - customer-support
+    - helpscout
+    - zendesk
+    - ticketing-system
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 15.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:09.513Z

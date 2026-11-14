@@ -1,0 +1,80 @@
+id: groundedcoreai__nexusdesk
+name: nexusdesk
+owner: GroundedCoreAI
+repo: GroundedCoreAI/nexusdesk
+url: https://github.com/GroundedCoreAI/nexusdesk
+homepage: https://groundedcoreai.github.io/nexusdesk/
+description: Open-source, self-hosted, extensible Agent platform built around ReAct and Harness engineering, with AI customer support as its first complete reference application.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - chat
+  - ai
+  - crm-erp
+stack:
+  - fastapi
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 198
+  forks: 3
+  openIssues: 46
+  pushedAt: 2026-11-13T16:02:40Z
+  createdAt: 2026-09-23T02:11:34Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - PowerShell
+  latestRelease:
+    tag: v0.3.0
+    publishedAt: 2026-11-02T01:32:59Z
+  defaultBranch: integration
+  headSha: 3969258b81e0f2f7136e935acf98e1e0f1a62225
+  isTemplate: false
+  topics:
+    - ai-agent
+    - customer-service
+    - customer-support
+    - fastapi
+    - helpdesk
+    - knowledge-base
+    - langgraph
+    - live-chat
+    - llm
+    - rag
+    - self-hosted
+    - ticketing-system
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:32.043Z

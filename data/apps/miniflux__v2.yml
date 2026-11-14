@@ -1,0 +1,74 @@
+id: miniflux__v2
+name: v2
+owner: miniflux
+repo: miniflux/v2
+url: https://github.com/miniflux/v2
+homepage: https://miniflux.app
+description: Minimalist and opinionated feed reader
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - postgres
+license: Apache-2.0
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 9932
+  forks: 968
+  openIssues: 268
+  pushedAt: 2026-11-12T04:53:11Z
+  createdAt: 2017-11-20T05:07:17Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - JavaScript
+    - CSS
+    - Roff
+    - Bru
+  latestRelease:
+    tag: 2.3.5
+    publishedAt: 2026-11-02T04:29:21Z
+  defaultBranch: main
+  headSha: fb043227ef6ad98569c848e8cdade0d237dab87e
+  isTemplate: false
+  topics:
+    - feed
+    - rss
+    - atom
+    - jsonfeed
+    - rdf
+    - opml
+    - go
+    - golang
+    - postgresql
+    - letsencrypt
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 89
+scoreBreakdown:
+  stars: 19.2
+  recency: 20
+  scorecard: 11.3
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:52.225Z

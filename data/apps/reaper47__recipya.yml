@@ -1,0 +1,68 @@
+id: reaper47__recipya
+name: recipya
+owner: reaper47
+repo: reaper47/recipya
+url: https://github.com/reaper47/recipya
+homepage: https://old.recipya.ca
+description: A clean, simple and powerful recipe manager your whole family will enjoy.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 413
+  forks: 25
+  openIssues: 67
+  pushedAt: 2026-11-02T07:37:26Z
+  createdAt: 2021-05-18T22:21:36Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - templ
+    - CSS
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v1.2.2
+    publishedAt: 2024-12-20T03:48:12Z
+  defaultBranch: main
+  headSha: f8d13a0e9627ca374a01c54de24646adff4bd04e
+  isTemplate: false
+  topics:
+    - recipes
+    - food
+    - recipe-manager
+    - self-hosting
+    - docker
+    - go
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 7.6
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:44.333Z

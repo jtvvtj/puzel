@@ -1,0 +1,79 @@
+id: openrundev__openrun
+name: openrun
+owner: openrundev
+repo: openrundev/openrun
+url: https://github.com/openrundev/openrun
+homepage: https://openrun.dev/
+description: Deployment platform for teams to deploy internal tools. Deploy web apps declaratively, on a single-node or on Kubernetes, with OIDC/SAML auth and RBAC.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - auth
+stack:
+  - go
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 997
+  forks: 36
+  openIssues: 0
+  pushedAt: 2026-11-13T21:07:04Z
+  createdAt: 2023-04-13T18:29:51Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - HTML
+    - HCL
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v1.2611.130
+    publishedAt: 2026-11-13T18:58:01Z
+  defaultBranch: main
+  headSha: 5fdf58091cc5926efffab47341d50046da432c99
+  isTemplate: false
+  topics:
+    - golang
+    - htmx
+    - starlark
+    - devops-tools
+    - self-hosted
+    - containers
+    - docker
+    - appserver
+    - internal-tools
+    - kubernetes
+    - kubernetes-deployment
+    - deployment
+    - openrun
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 10.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:02.706Z

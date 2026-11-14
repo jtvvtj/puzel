@@ -1,0 +1,78 @@
+id: dasdigitalemomentum__searxncrawl
+name: searxNcrawl
+owner: DasDigitaleMomentum
+repo: DasDigitaleMomentum/searxNcrawl
+url: https://github.com/DasDigitaleMomentum/searxNcrawl
+homepage: https://www.searxncrawl.io
+description: Open-source MCP server that gives AI agents web search (SearXNG) and clean Markdown crawling of pages, whole sites and logged-in areas. Self-hosted, no API key. Firecrawl-compatible API planned.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 190
+  forks: 25
+  openIssues: 2
+  pushedAt: 2026-11-13T23:15:25Z
+  createdAt: 2026-01-09T16:45:54Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.33.2
+    publishedAt: 2026-11-05T13:04:09Z
+  defaultBranch: main
+  headSha: e955cb0cadc05df8889ece4e2442af8ee58baa2b
+  isTemplate: false
+  topics:
+    - crawl4ai
+    - llm-tools
+    - mcp
+    - mcp-server
+    - python
+    - searxng
+    - web-crawler
+    - web-search
+    - ai-agents
+    - crawler
+    - firecrawl-alternative
+    - llm
+    - markdown
+    - model-context-protocol
+    - playwright
+    - rag
+    - self-hosted
+    - web-scraping
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 4.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:44.477Z

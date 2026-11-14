@@ -1,0 +1,74 @@
+id: noskillish__bankmcp
+name: bankmcp
+owner: noskillish
+repo: noskillish/bankmcp
+url: https://github.com/noskillish/bankmcp
+homepage: https://bankmcp.dk/
+description: "BankMCP™: your AI can now read your bank. Self-hosted, read-only MCP server for your own bank accounts via open banking (Enable Banking). Standard MCP; tested with Claude and Ollama."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - finance
+stack:
+  - express
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 322
+  forks: 58
+  openIssues: 4
+  pushedAt: 2026-10-22T12:56:47Z
+  createdAt: 2026-09-07T09:06:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Dockerfile
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.1.15
+    publishedAt: 2026-09-28T16:38:18Z
+  defaultBranch: main
+  headSha: 12b2a8a30b7c8b7d46dd1d0dd44cebde2f89be6a
+  isTemplate: false
+  topics:
+    - claude
+    - enable-banking
+    - mcp
+    - open-banking
+    - personal-finance
+    - psd2
+    - self-hosted
+    - chatgpt
+    - mcp-server
+    - ollama
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 6.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:21.890Z

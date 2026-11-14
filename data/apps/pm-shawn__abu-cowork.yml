@@ -1,0 +1,89 @@
+id: pm-shawn__abu-cowork
+name: Abu-Cowork
+owner: PM-Shawn
+repo: PM-Shawn/Abu-Cowork
+url: https://github.com/PM-Shawn/Abu-Cowork
+homepage: https://abuwork.com
+description: "Open-source AI office assistant for your desktop: describe the result or file you want in one sentence, and Abu plans and does the rest. Local-first, with Claude, OpenAI, DeepSeek and Ollama."
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+  - ai
+stack:
+  - react
+  - electron
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 422
+  forks: 100
+  openIssues: 51
+  pushedAt: 2026-11-13T15:14:50Z
+  createdAt: 2026-03-09T16:43:59Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Rust
+    - Python
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v0.61.0
+    publishedAt: 2026-11-01T06:58:46Z
+  defaultBranch: main
+  headSha: 7e6d17126241cd6d89b1df0f60e7f98c144377ad
+  isTemplate: false
+  topics:
+    - ai-agent
+    - ai-assistant
+    - automation
+    - desktop-app
+    - llm
+    - local-first
+    - mcp
+    - privacy
+    - react
+    - typescript
+    - productivity
+    - agent-framework
+    - agentic-ai
+    - desktop-automation
+    - ai-office-assistant
+    - claude-cowork
+    - deepseek
+    - office-automation
+    - ollama
+    - open-source-alternative
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 7.7
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:20.751Z

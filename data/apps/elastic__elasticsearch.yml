@@ -1,0 +1,67 @@
+id: elastic__elasticsearch
+name: elasticsearch
+owner: elastic
+repo: elastic/elasticsearch
+url: https://github.com/elastic/elasticsearch
+homepage: https://www.elastic.co/products/elasticsearch
+description: Free and Open Source, Distributed, RESTful Search Engine
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories: []
+stack:
+  - kotlin-android
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 78683
+  forks: 26243
+  openIssues: 4905
+  pushedAt: 2026-11-14T00:11:52Z
+  createdAt: 2010-02-08T13:20:56Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - C++
+    - Groovy
+    - StringTemplate
+    - TypeScript
+    - Shell
+  latestRelease:
+    tag: v9.5.6
+    publishedAt: 2026-11-02T13:55:02Z
+  defaultBranch: main
+  headSha: 46cd4d6b4a5303557a2d7585abc137ffd4cb2519
+  isTemplate: false
+  topics:
+    - elasticsearch
+    - java
+    - search-engine
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 87
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:50.810Z

@@ -1,0 +1,77 @@
+id: chenbin3625__opensync
+name: OpenSync
+owner: chenbin3625
+repo: chenbin3625/OpenSync
+url: https://github.com/chenbin3625/OpenSync
+homepage: https://opensync.u1n1.com/
+description: AList/OpenList sync automation for fnOS, NAS and Docker | Cloud Sync-style backup, mirror and migration
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 68
+  forks: 7
+  openIssues: 1
+  pushedAt: 2026-11-08T12:35:57Z
+  createdAt: 2026-06-03T09:16:39Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v1.16.3
+    publishedAt: 2026-11-08T12:36:26Z
+  defaultBranch: main
+  headSha: b5520968d18351b3775f67f0727b19bea490f23c
+  isTemplate: false
+  topics:
+    - alist
+    - backup
+    - docker
+    - openlist
+    - self-hosted
+    - backup-automation
+    - cloud-sync
+    - file-sync
+    - fnos
+    - fnos-app
+    - fnos-nas
+    - webdav
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 1.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:48.571Z

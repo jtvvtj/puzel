@@ -1,0 +1,79 @@
+id: itsdnns__docsight
+name: docsight
+owner: itsDNNS
+repo: itsDNNS/docsight
+url: https://github.com/itsDNNS/docsight
+homepage: https://itsdnns.github.io/docsight/
+description: Self-hosted DOCSIS evidence system for proving cable signal problems and bad ISP performance. Tracks incidents, signal health, and complaint-ready exports.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - health
+  - iot
+stack:
+  - flask
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 291
+  forks: 24
+  openIssues: 0
+  pushedAt: 2026-11-13T05:34:21Z
+  createdAt: 2026-02-09T09:32:02Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - PowerShell
+    - C
+  latestRelease:
+    tag: v2026-11-02.1
+    publishedAt: 2026-11-02T21:42:17Z
+  defaultBranch: main
+  headSha: cbde8edc7b942bff4696623c1e97be74ea879490
+  isTemplate: false
+  topics:
+    - cable-modem
+    - docker
+    - docsis
+    - fritzbox
+    - home-assistant
+    - monitoring
+    - mqtt
+    - flask
+    - homelab
+    - internet-monitoring
+    - network-monitoring
+    - self-hosted
+    - speedtest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 6.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:38.369Z

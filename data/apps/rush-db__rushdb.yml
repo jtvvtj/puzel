@@ -1,0 +1,86 @@
+id: rush-db__rushdb
+name: rushdb
+owner: rush-db
+repo: rush-db/rushdb
+url: https://github.com/rush-db/rushdb
+homepage: https://rushdb.com
+description: "RushDB is a self-describing, graph-native database that helps AI agents reason over data with confidence: progressively introspect what's queryable—without guesswork."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - rust
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 342
+  forks: 29
+  openIssues: 15
+  pushedAt: 2026-11-13T20:00:11Z
+  createdAt: 2024-12-15T09:12:00Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Shell
+    - Java
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v3.0.10
+    publishedAt: 2026-11-13T18:56:53Z
+  defaultBranch: main
+  headSha: f1d2c12050bc5b779ab3a1607cd53ef82985055a
+  isTemplate: false
+  topics:
+    - database
+    - docker
+    - self-hosted
+    - graph-database
+    - cloud
+    - ai
+    - ai-agents
+    - ai-memory
+    - embeddings
+    - mcp
+    - rag
+    - semantic-search
+    - vector-search
+    - analytics
+    - cypher
+    - gremlin
+    - llm
+    - property-graph
+    - rust
+    - sql
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:16.705Z

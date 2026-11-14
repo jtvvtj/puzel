@@ -1,0 +1,71 @@
+id: safebucket__safebucket
+name: safebucket
+owner: safebucket
+repo: safebucket/safebucket
+url: https://github.com/safebucket/safebucket
+homepage: https://docs.safebucket.io
+description: On-prem file sharing made simple, fast and safe.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - files
+stack:
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 996
+  forks: 41
+  openIssues: 23
+  pushedAt: 2026-11-12T23:16:59Z
+  createdAt: 2024-10-04T08:09:23Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - HCL
+    - CSS
+    - HTML
+    - PLpgSQL
+  latestRelease:
+    tag: v0.8.1
+    publishedAt: 2026-11-05T18:18:45Z
+  defaultBranch: main
+  headSha: 947e1da6a1becee0e6ede728924bdbd2e95b611b
+  isTemplate: false
+  topics:
+    - file-sharing
+    - golang
+    - self-hosted
+    - storj
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 10.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:18.016Z

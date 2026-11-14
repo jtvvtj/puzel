@@ -1,0 +1,83 @@
+id: vercel__next-forge
+name: next-forge
+owner: vercel
+repo: vercel/next-forge
+url: https://github.com/vercel/next-forge
+homepage: https://www.next-forge.com/
+description: Production-grade Turborepo template for Next.js apps.
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - prisma
+  - tailwind
+  - stripe
+  - typescript
+license: MIT
+sources:
+  - top
+  - curated
+  - github-search
+metrics:
+  stars: 7774
+  forks: 735
+  openIssues: 17
+  pushedAt: 2026-05-28T14:33:12Z
+  createdAt: 2023-01-02T04:19:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+    - HTML
+    - Handlebars
+  latestRelease:
+    tag: v6.0.2
+    publishedAt: 2026-03-20T15:05:35Z
+  defaultBranch: main
+  headSha: f189de79ceef7c1ef69f61f12e272f99b4cdb699
+  isTemplate: true
+  topics:
+    - nextjs
+    - prisma
+    - react
+    - tailwindcss
+    - typescript
+    - boilerplate
+    - clerk
+    - betterstack
+    - dark-mode
+    - feature-flags
+    - neon
+    - posthog
+    - sentry
+    - seo
+    - stripe
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 18.3
+  recency: 12
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:52.227Z

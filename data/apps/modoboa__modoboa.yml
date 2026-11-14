@@ -1,0 +1,78 @@
+id: modoboa__modoboa
+name: modoboa
+owner: modoboa
+repo: modoboa/modoboa
+url: https://github.com/modoboa/modoboa
+homepage: https://modoboa.org
+description: Mail hosting made simple
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack:
+  - vue
+  - django
+  - docker
+license: ISC
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3543
+  forks: 490
+  openIssues: 34
+  pushedAt: 2026-11-13T15:29:25Z
+  createdAt: 2013-04-16T09:43:55Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Vue
+    - JavaScript
+    - HTML
+    - SCSS
+    - Go Template
+  latestRelease:
+    tag: 2.13.0
+    publishedAt: 2026-11-13T15:30:02Z
+  defaultBranch: master
+  headSha: 6673ef0bef8abb4f737d7af41c9ac7b9a76872b0
+  isTemplate: false
+  topics:
+    - javascript
+    - email
+    - django
+    - postfix
+    - dovecot
+    - hosting
+    - modoboa
+    - python3
+    - vuejs
+    - rspamd
+    - vuejs3
+    - vuetify
+    - mailserver
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.6
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 15.4
+  recency: 20
+  scorecard: 8.4
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:08.810Z

@@ -1,0 +1,99 @@
+id: appwrite__appwrite
+name: appwrite
+owner: appwrite
+repo: appwrite/appwrite
+url: https://github.com/appwrite/appwrite
+homepage: https://appwrite.io
+description: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories:
+  - chat
+  - ai
+  - auth
+stack:
+  - nextjs
+  - react-native
+  - react
+  - flutter
+  - swiftui
+  - kotlin-android
+  - rust
+  - supabase
+  - firebase
+  - typescript
+  - docker
+license: BSD-3-Clause
+sources:
+  - top
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 58078
+  forks: 5873
+  openIssues: 281
+  pushedAt: 2026-11-14T00:04:13Z
+  createdAt: 2019-04-08T16:36:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PHP
+    - C
+    - Rust
+    - CSS
+    - Shell
+  latestRelease:
+    tag: 2.7.2
+    publishedAt: 2026-11-12T14:24:39Z
+  defaultBranch: main
+  headSha: 8d5559c74e9d8ef336713cabfb9b512fdb86c5b1
+  isTemplate: false
+  topics:
+    - appwrite
+    - docker
+    - backend-as-a-service
+    - javascript
+    - flutter
+    - backend
+    - firebase
+    - self-hosted
+    - selfhosted
+    - android
+    - ios
+    - swift
+    - web
+    - nextjs
+    - react
+    - reactnative
+    - react-native
+    - hosting
+    - supabase
+    - firewall
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.662Z

@@ -1,0 +1,79 @@
+id: giuseppe99barchetta__suggestarr
+name: SuggestArr
+owner: giuseppe99barchetta
+repo: giuseppe99barchetta/SuggestArr
+url: https://github.com/giuseppe99barchetta/SuggestArr
+homepage: https://giuseppe99barchetta.github.io/SuggestArr/
+description: Effortlessly request recommended movies, TV shows and anime to Jellyseer/Overseer based on your recently watched content on Jellyfin, Plex or Emby—let SuggestArr handle it all automatically, keeping your library fresh with new and exciting content!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - vue
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1390
+  forks: 44
+  openIssues: 5
+  pushedAt: 2026-11-13T10:39:35Z
+  createdAt: 2024-10-14T09:51:40Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Vue
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v3.4.0
+    publishedAt: 2026-11-09T16:28:19Z
+  defaultBranch: main
+  headSha: 8a63fcf40c5efe9b05240202f4cc7751a637284e
+  isTemplate: false
+  topics:
+    - jellyfin
+    - jellyseerr
+    - self-hosted
+    - tmdb
+    - automation
+    - docker
+    - media-automation
+    - open-source
+    - emby
+    - ombi
+    - overseerr
+    - plex
+    - llm
+    - openai
+    - trakt
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:43.299Z

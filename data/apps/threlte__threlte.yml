@@ -1,0 +1,68 @@
+id: threlte__threlte
+name: threlte
+owner: threlte
+repo: threlte/threlte
+url: https://github.com/threlte/threlte
+homepage: https://threlte.xyz
+description: 3D framework for Svelte
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - svelte
+  - typescript
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 3363
+  forks: 173
+  openIssues: 50
+  pushedAt: 2026-11-02T21:07:04Z
+  createdAt: 2022-01-15T16:30:32Z
+  primaryLanguage: Svelte
+  languages:
+    - Svelte
+    - TypeScript
+    - MDX
+    - JavaScript
+    - Astro
+    - CSS
+  latestRelease:
+    tag: "@threlte/core@8.7.0"
+    publishedAt: 2026-11-02T21:05:18Z
+  defaultBranch: main
+  headSha: 7dbbdaa4bfb140105f8ee5ed0d3284a4578cd90b
+  isTemplate: false
+  topics:
+    - svelte
+    - threejs
+    - 3d
+    - rapier
+    - theatrejs
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:52.820Z

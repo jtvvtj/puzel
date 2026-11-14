@@ -1,0 +1,83 @@
+id: openemr__openemr
+name: openemr
+owner: openemr
+repo: openemr/openemr
+url: https://github.com/openemr/openemr
+homepage: https://open-emr.org/
+description: The most popular open source electronic health records and medical practice management solution.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm-erp
+  - health
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5600
+  forks: 3132
+  openIssues: 934
+  pushedAt: 2026-11-13T20:12:44Z
+  createdAt: 2010-05-21T19:54:08Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - HTML
+    - XSLT
+    - Twig
+    - Shell
+  latestRelease:
+    tag: v8_5_0
+    publishedAt: 2026-10-27T18:44:31Z
+  defaultBranch: master
+  headSha: d67af18a00e5b170560d0b9f88808fca64a3808b
+  isTemplate: false
+  topics:
+    - openemr
+    - practice-management
+    - emr
+    - ehr
+    - php
+    - linux
+    - windows
+    - osx
+    - healthcare
+    - hit
+    - medical
+    - health
+    - sponsors
+    - international
+    - proprietary-counterparts
+    - medical-informatics
+    - medical-information
+    - medical-records
+    - fhir
+    - global-health
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.8
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 17.1
+  recency: 20
+  scorecard: 7.2
+  ci: 2
+  license: 8
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:00.138Z

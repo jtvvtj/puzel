@@ -1,0 +1,87 @@
+id: ifer47__markeron
+name: markeron
+owner: ifer47
+repo: ifer47/markeron
+url: https://github.com/ifer47/markeron
+homepage: https://markeron.cn/
+description: Lightweight (~1.5 MB) open-source screen annotation with click-through mode and keyboard-first shortcuts. For demos, teaching, meetings & screen recording. Windows, macOS.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+  - design
+stack:
+  - vue
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-vue
+  - github-search
+metrics:
+  stars: 1214
+  forks: 81
+  openIssues: 12
+  pushedAt: 2026-11-13T15:21:41Z
+  createdAt: 2026-03-17T04:46:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - Rust
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v2.18.0
+    publishedAt: 2026-11-13T12:28:11Z
+  defaultBranch: master
+  headSha: db63ce8e45a5f359f1a064531a91fa8eebe0c3c8
+  isTemplate: false
+  topics:
+    - canvas
+    - screen-annotation
+    - vite
+    - tailwindcss
+    - tauri
+    - tauri-app
+    - vue3-typescript
+    - desktop-app
+    - typescript
+    - vue3
+    - drawing
+    - macos
+    - productivity
+    - rust
+    - vue
+    - whiteboard
+    - windows
+    - desktop-annotation
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:11.710Z

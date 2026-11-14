@@ -1,0 +1,86 @@
+id: langfuse__langfuse
+name: langfuse
+owner: langfuse
+repo: langfuse/langfuse
+url: https://github.com/langfuse/langfuse
+homepage: https://langfuse.com
+description: "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 37399
+  forks: 4229
+  openIssues: 334
+  pushedAt: 2026-11-13T22:55:15Z
+  createdAt: 2023-05-18T17:47:09Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - Shell
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v4.80.0
+    publishedAt: 2026-11-13T10:32:14Z
+  defaultBranch: main
+  headSha: 48a31810e1c6e6a4a589b1eacc5eecc7960c9b87
+  isTemplate: false
+  topics:
+    - analytics
+    - llm
+    - llmops
+    - large-language-models
+    - openai
+    - self-hosted
+    - monitoring
+    - observability
+    - open-source
+    - langchain
+    - llama-index
+    - evaluation
+    - prompt-engineering
+    - prompt-management
+    - playground
+    - llm-evaluation
+    - llm-observability
+    - ai-gateway
+    - gateway
+    - llm-gateway
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 23.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:25.464Z

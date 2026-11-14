@@ -1,0 +1,63 @@
+id: greenelab__lab-website-template
+name: lab-website-template
+owner: greenelab
+repo: greenelab/lab-website-template
+url: https://github.com/greenelab/lab-website-template
+homepage: https://greenelab.github.io/lab-website-template/
+description: An easy-to-use, flexible website template for labs. https://doi.org/10.5281/zenodo.17228741
+kind: template
+platforms:
+  - web
+categories: []
+stack: []
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 582
+  forks: 451
+  openIssues: 6
+  pushedAt: 2026-11-11T16:18:06Z
+  createdAt: 2020-09-18T16:57:31Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - SCSS
+    - Python
+    - JavaScript
+    - Ruby
+    - Shell
+  latestRelease:
+    tag: v1.4.1
+    publishedAt: 2026-11-11T16:17:14Z
+  defaultBranch: main
+  headSha: ecabbbd9d4453a4e9d6ad7994afadbaff2c5227a
+  isTemplate: true
+  topics:
+    - website
+    - lab
+    - template
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 8.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:55.687Z

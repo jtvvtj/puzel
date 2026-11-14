@@ -1,0 +1,66 @@
+id: holoviz__param
+name: param
+owner: holoviz
+repo: holoviz/param
+url: https://github.com/holoviz/param
+homepage: https://param.holoviz.org
+description: Declarative parameters for robust Python classes and a rich API for reactive programming
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack: []
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 523
+  forks: 89
+  openIssues: 157
+  pushedAt: 2026-11-14T00:33:45Z
+  createdAt: 2012-05-01T11:51:08Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: v2.4.2
+    publishedAt: 2026-09-03T11:01:44Z
+  defaultBranch: main
+  headSha: 118c7498fd7848f81759256c338e33c248e76b01
+  isTemplate: false
+  topics:
+    - param
+    - parameters
+    - bounds-checking
+    - ui
+    - gui
+    - attributes
+    - boilerplate
+    - class
+    - oop
+    - python
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 7
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 8.5
+  recency: 20
+  scorecard: 10.5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:42.470Z

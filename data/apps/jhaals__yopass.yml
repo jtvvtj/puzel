@@ -1,0 +1,72 @@
+id: jhaals__yopass
+name: yopass
+owner: jhaals
+repo: jhaals/yopass
+url: https://github.com/jhaals/yopass
+homepage: https://yopass.se
+description: Secure sharing of secrets, passwords and files
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - go
+  - rust
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3240
+  forks: 448
+  openIssues: 1
+  pushedAt: 2026-11-13T14:49:35Z
+  createdAt: 2014-01-18T14:54:55Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Go
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 16.1.0
+    publishedAt: 2026-11-07T12:24:03Z
+  defaultBranch: master
+  headSha: b92383e6a3920ee14a7b7f898c0ab34e81e45a01
+  isTemplate: false
+  topics:
+    - password-share
+    - encryption-decryption
+    - file-upload
+    - onetimelink
+    - onetimesecret
+    - secret-sharing
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 15.1
+  recency: 20
+  scorecard: 7.4
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:29.374Z

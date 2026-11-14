@@ -1,0 +1,77 @@
+id: tailadmin__free-react-tailwind-admin-dashboard
+name: free-react-tailwind-admin-dashboard
+owner: TailAdmin
+repo: TailAdmin/free-react-tailwind-admin-dashboard
+url: https://github.com/TailAdmin/free-react-tailwind-admin-dashboard
+homepage: https://tailadmin.com/react
+description: Free React Tailwind CSS Admin Dashboard Template - TailAdmin is a free and open-source admin dashboard template built on React and Tailwind CSS, providing developers with everything they need to create a comprehensive, back-end, dashboard, or admin panel solution for upcoming web projects.
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - react
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1302
+  forks: 546
+  openIssues: 0
+  pushedAt: 2026-10-29T06:25:26Z
+  createdAt: 2023-03-13T08:46:40Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - CSS
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: df1e9f37e56e0bf83030e8063f5353da2e0ecf18
+  isTemplate: false
+  topics:
+    - admin
+    - admin-dashboard
+    - admin-template
+    - dashboard
+    - react
+    - react-dashboard
+    - react-tailwind-css
+    - react-template
+    - tailwind-template
+    - admin-ui
+    - backend
+    - charts
+    - graph
+    - react-components
+    - tailwind
+    - tailwind-dashboard
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:10.874Z

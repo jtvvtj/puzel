@@ -1,0 +1,67 @@
+id: karlomikus__bar-assistant
+name: bar-assistant
+owner: karlomikus
+repo: karlomikus/bar-assistant
+url: https://github.com/karlomikus/bar-assistant
+homepage: https://barassistant.app
+description: Bar assistant is a all-in-one solution for managing your home bar
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - laravel
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1119
+  forks: 58
+  openIssues: 9
+  pushedAt: 2026-11-08T14:09:51Z
+  createdAt: 2022-10-03T16:30:46Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - Dockerfile
+  latestRelease:
+    tag: v6.11.1
+    publishedAt: 2026-11-08T14:09:51Z
+  defaultBranch: develop
+  headSha: 3751e788769cc91718ed74b5564cf4251645d124
+  isTemplate: false
+  topics:
+    - api
+    - cocktails
+    - php
+    - rest
+    - bar
+    - home
+    - recipes
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:51.251Z

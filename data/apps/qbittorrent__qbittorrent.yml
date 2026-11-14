@@ -1,0 +1,67 @@
+id: qbittorrent__qbittorrent
+name: qBittorrent
+owner: qbittorrent
+repo: qbittorrent/qBittorrent
+url: https://github.com/qbittorrent/qBittorrent
+homepage: https://www.qbittorrent.org
+description: qBittorrent BitTorrent client
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 41590
+  forks: 4986
+  openIssues: 2619
+  pushedAt: 2026-11-11T09:29:32Z
+  createdAt: 2012-02-04T09:37:46Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - JavaScript
+    - HTML
+    - Python
+    - CSS
+    - CMake
+  latestRelease:
+    tag: release-5.3.0
+    publishedAt: 2026-10-20T12:57:33Z
+  defaultBranch: master
+  headSha: d56ce79c99dfffcf43954b81142bc8e7cb81a429
+  isTemplate: false
+  topics:
+    - c-plus-plus
+    - bittorrent
+    - torrent
+    - crossplatform
+    - bittorrent-client
+    - torrent-client
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 89
+scoreBreakdown:
+  stars: 24.3
+  recency: 20
+  scorecard: 11.9
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:24.666Z

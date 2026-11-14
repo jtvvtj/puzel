@@ -1,0 +1,76 @@
+id: rociiu__talorys
+name: talorys
+owner: rociiu
+repo: rociiu/talorys
+url: https://github.com/rociiu/talorys
+homepage: https://rociiu.github.io/talorys/
+description: "Your personal AI agent in your own Cloudflare account. Chat, memory, tasks, notes and scheduled reminders, deployed with one command: npx create-talorys@latest. Free-tier friendly, single-user, no telemetry."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - chat
+  - productivity
+  - ai
+stack:
+  - react
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1468
+  forks: 147
+  openIssues: 5
+  pushedAt: 2026-11-13T00:11:59Z
+  createdAt: 2026-10-10T09:46:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: create-talorys@0.1.7
+    publishedAt: 2026-10-19T00:20:20Z
+  defaultBranch: main
+  headSha: 39f0276648cb2a6866bee0bc15d1a7bc2e68cc6c
+  isTemplate: false
+  topics:
+    - ai-agent
+    - cloudflare
+    - cloudflare-workers
+    - durable-objects
+    - personal-assistant
+    - react
+    - self-hosted
+    - typescript
+    - workers-ai
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 12.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:42.150Z

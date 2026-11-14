@@ -1,0 +1,79 @@
+id: andrewdryga__emisar
+name: emisar
+owner: AndrewDryga
+repo: AndrewDryga/emisar
+url: https://github.com/AndrewDryga/emisar
+homepage: https://emisar.dev/
+description: Let AI agents investigate and operate infrastructure through declared actions, bounded by policy and host-side checks. Approvals when required, with an audit trail.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - phoenix
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 375
+  forks: 28
+  openIssues: 0
+  pushedAt: 2026-11-13T09:10:21Z
+  createdAt: 2026-05-19T01:21:19Z
+  primaryLanguage: Elixir
+  languages:
+    - Elixir
+    - Go
+    - HTML
+    - Shell
+    - HCL
+    - JavaScript
+  latestRelease:
+    tag: v0.59.0
+    publishedAt: 2026-11-10T23:28:37Z
+  defaultBranch: main
+  headSha: d5c5a639168317fd3a536cc5b2d395f2ab2c5012
+  isTemplate: false
+  topics:
+    - ai
+    - devops
+    - elixir
+    - go
+    - security
+    - infrastructure
+    - mcp
+    - ai-agents
+    - devsecops
+    - infosec
+    - infra
+    - mcp-server
+    - policy-as-code
+    - remote-execution
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 7.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:08.729Z

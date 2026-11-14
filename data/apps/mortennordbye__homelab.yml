@@ -1,0 +1,72 @@
+id: mortennordbye__homelab
+name: homelab
+owner: mortennordbye
+repo: mortennordbye/homelab
+url: https://github.com/mortennordbye/homelab
+homepage: https://blog.nordbye.it
+description: GitOps-managed homelab using Kubernetes (Talos), ArgoCD, and Terraform for infrastructure as code.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 352
+  forks: 16
+  openIssues: 1
+  pushedAt: 2026-11-13T21:39:20Z
+  createdAt: 2025-03-06T19:29:47Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HCL
+    - Python
+    - CSS
+    - MDX
+    - JavaScript
+  latestRelease:
+    tag: portfolio-v1-retirement
+    publishedAt: 2026-05-22T15:56:30Z
+  defaultBranch: main
+  headSha: 8644fcd156d19370cdc7dd0ea66c39ebb34887fc
+  isTemplate: false
+  topics:
+    - argocd
+    - automation
+    - homelab
+    - kubernetes
+    - cert-manager
+    - cilium
+    - hugo
+    - self-hosted
+    - terraform
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 7.8
+  scorecardDate: 2026-11-09T11:05:12Z
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 7.1
+  recency: 20
+  scorecard: 11.7
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:15.208Z

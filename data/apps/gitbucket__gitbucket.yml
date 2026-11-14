@@ -1,0 +1,67 @@
+id: gitbucket__gitbucket
+name: gitbucket
+owner: gitbucket
+repo: gitbucket/gitbucket
+url: https://github.com/gitbucket/gitbucket
+homepage: https://gitbucket.github.io/
+description: A Git platform powered by Scala with easy installation, high extensibility & GitHub API compatibility
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - devtools
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 9420
+  forks: 1263
+  openIssues: 298
+  pushedAt: 2026-11-06T23:57:25Z
+  createdAt: 2013-04-10T16:41:35Z
+  primaryLanguage: Scala
+  languages:
+    - Scala
+    - HTML
+    - JavaScript
+    - Shell
+    - CSS
+    - Batchfile
+  latestRelease:
+    tag: 4.48.0
+    publishedAt: 2026-09-20T07:42:02Z
+  defaultBranch: master
+  headSha: 9801682cd14210e560c45899c1e281fbcc53ca64
+  isTemplate: false
+  topics:
+    - scala
+    - gitbucket
+    - git
+    - scalatra
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.4
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 19
+  recency: 20
+  scorecard: 6.6
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:34.456Z

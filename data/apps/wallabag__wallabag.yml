@@ -1,0 +1,71 @@
+id: wallabag__wallabag
+name: wallabag
+owner: wallabag
+repo: wallabag/wallabag
+url: https://github.com/wallabag/wallabag
+homepage: https://wallabag.org
+description: "wallabag is a self hostable application for saving web pages: Save and classify articles. Read them later. Freely."
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - symfony
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 13058
+  forks: 914
+  openIssues: 725
+  pushedAt: 2026-11-13T22:42:34Z
+  createdAt: 2013-04-03T12:21:14Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Twig
+    - SCSS
+    - JavaScript
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: 2.6.17
+    publishedAt: 2026-11-13T19:52:06Z
+  defaultBranch: master
+  headSha: 8c1a24a6ee4e0956cb9d40009159d62e4ac47b3c
+  isTemplate: false
+  topics:
+    - wallabag
+    - php
+    - read-it-later
+    - self-hosted
+    - symfony
+    - symfony-application
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 87
+scoreBreakdown:
+  stars: 20.1
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:52.982Z

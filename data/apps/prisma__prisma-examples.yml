@@ -1,0 +1,69 @@
+id: prisma__prisma-examples
+name: prisma-examples
+owner: prisma
+repo: prisma/prisma-examples
+url: https://github.com/prisma/prisma-examples
+homepage: https://www.prisma.io/docs/
+description: 🚀 Ready-to-run Prisma example projects
+kind: example
+platforms:
+  - web
+categories: []
+stack:
+  - vue
+  - prisma
+  - graphql
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 6652
+  forks: 1470
+  openIssues: 2
+  pushedAt: 2026-11-13T12:50:00Z
+  createdAt: 2018-08-15T15:56:33Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Vue
+    - Astro
+    - HTML
+  latestRelease: null
+  defaultBranch: latest
+  headSha: 45d6bf6193c66bc869240df90c75b2e4b45d008f
+  isTemplate: false
+  topics:
+    - prisma
+    - examples
+    - boilerplate
+    - graphql
+    - typescript
+    - nodejs
+    - prisma-client
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 17.7
+  recency: 20
+  scorecard: 8.9
+  ci: 2
+  license: 10
+  forks: 4.1
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:28.190Z

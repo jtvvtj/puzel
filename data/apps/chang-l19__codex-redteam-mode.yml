@@ -1,0 +1,63 @@
+id: chang-l19__codex-redteam-mode
+name: codex-redteam-mode
+owner: chAng-L19
+repo: chAng-L19/codex-redteam-mode
+url: https://github.com/chAng-L19/codex-redteam-mode
+homepage: null
+description: 针对于红队攻击思维做出的red team模式(破限项目，封号概不负责）##可自行适配其他Agent。项目问题请提issue
+kind: template
+platforms:
+  - web
+categories:
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1135
+  forks: 143
+  openIssues: 1
+  pushedAt: 2026-10-09T01:59:58Z
+  createdAt: 2026-05-06T08:53:51Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: v2.1.0
+    publishedAt: 2026-08-04T08:09:26Z
+  defaultBranch: main
+  headSha: cd8db548fd379d67fe6ec74e382ce7c101ca603f
+  isTemplate: true
+  topics:
+    - ai
+    - ai-hacking
+    - penetration-testing
+    - red-team
+    - hacking-tool
+    - redteam
+    - redteam-tools
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 11.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:03.216Z

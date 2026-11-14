@@ -1,0 +1,73 @@
+id: hitobito__hitobito
+name: hitobito
+owner: hitobito
+repo: hitobito/hitobito
+url: https://github.com/hitobito/hitobito
+homepage: https://hitobito.com
+description: A web application to manage complex group hierarchies with members, events and a lot more.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rails
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 485
+  forks: 139
+  openIssues: 311
+  pushedAt: 2026-11-13T16:55:08Z
+  createdAt: 2013-07-30T12:33:41Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - Haml
+    - SCSS
+    - JavaScript
+    - CoffeeScript
+    - Shell
+  latestRelease:
+    tag: 2.10.0
+    publishedAt: 2026-07-07T13:51:41Z
+  defaultBranch: master
+  headSha: 4ede47eef7b7291027183af2e163d94033b6247f
+  isTemplate: false
+  topics:
+    - hitobito
+    - wagons
+    - community
+    - membership-management
+    - ruby
+    - complex-group-hierarchies
+    - hacktoberfest
+    - club-management
+    - event-management
+    - user-management
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.4
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 8.2
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 8
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:44.614Z

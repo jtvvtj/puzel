@@ -1,0 +1,80 @@
+id: nasirkhan__laravel-starter
+name: laravel-starter
+owner: nasirkhan
+repo: nasirkhan/laravel-starter
+url: https://github.com/nasirkhan/laravel-starter
+homepage: https://laravel.nasirkhn.com
+description: A CMS like modular starter application project built with Laravel 13.x. and Livewire
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - dashboard
+  - blog-cms
+stack:
+  - laravel
+  - tailwind
+  - vite
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1398
+  forks: 462
+  openIssues: 1
+  pushedAt: 2026-11-10T09:56:56Z
+  createdAt: 2017-10-03T10:23:56Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - JavaScript
+    - CSS
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v13.15.0
+    publishedAt: 2026-11-08T06:46:12Z
+  defaultBranch: main
+  headSha: bf6f52877fd0c48f1b31de89c4d3cf48128edae3
+  isTemplate: true
+  topics:
+    - laravel
+    - laravel-starter
+    - laravel-boilerplate
+    - laravel-admin-panel
+    - dashboard
+    - starter-kit
+    - starter-template
+    - coreui-laravel
+    - hacktoberfest
+    - php-starter
+    - starter-project
+    - admin-dashboard
+    - laravel-livewire
+    - livewire-crud
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.9
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 12.1
+  recency: 20
+  scorecard: 5.9
+  ci: 2
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:27.831Z

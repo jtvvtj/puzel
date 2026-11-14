@@ -1,0 +1,74 @@
+id: wolffcatskyy__crowdsec-blocklist-import
+name: crowdsec-blocklist-import
+owner: wolffcatskyy
+repo: wolffcatskyy/crowdsec-blocklist-import
+url: https://github.com/wolffcatskyy/crowdsec-blocklist-import
+homepage: https://wolffcatskyy.dev
+description: 10-20x more blocks for your CrowdSec bouncers — 120k+ IPs from 32 free threat feeds
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 392
+  forks: 17
+  openIssues: 4
+  pushedAt: 2026-10-30T14:52:30Z
+  createdAt: 2026-01-25T22:07:14Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Go Template
+    - Dockerfile
+  latestRelease:
+    tag: v3.9.0
+    publishedAt: 2026-10-13T01:25:31Z
+  defaultBranch: main
+  headSha: 47ec9193ff9007aed10b51046fa2512b18b2ebe7
+  isTemplate: false
+  topics:
+    - blocklist
+    - crowdsec
+    - cybersecurity
+    - docker
+    - firewall
+    - ip-blocklist
+    - security
+    - threat-feeds
+    - threat-intelligence
+    - tor-exit-nodes
+    - crowdsec-blocklist
+    - homelab
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 7.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:05.193Z

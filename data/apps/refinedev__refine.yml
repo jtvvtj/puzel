@@ -1,0 +1,89 @@
+id: refinedev__refine
+name: refine
+owner: refinedev
+repo: refinedev/refine
+url: https://github.com/refinedev/refine
+homepage: https://refine.dev
+description: A React Framework for building  internal tools, admin panels, dashboards & B2B apps with unmatched flexibility.
+kind: example
+platforms:
+  - web
+categories:
+  - dashboard
+  - blog-cms
+  - devtools
+stack:
+  - nextjs
+  - react
+  - nestjs
+  - graphql
+  - typescript
+license: MIT
+sources:
+  - top
+  - official-examples
+metrics:
+  stars: 36035
+  forks: 3279
+  openIssues: 28
+  pushedAt: 2026-09-10T12:56:35Z
+  createdAt: 2021-01-20T12:01:32Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Handlebars
+    - Shell
+  latestRelease:
+    tag: "@refinedev/core@5.0.12"
+    publishedAt: 2026-04-02T16:44:33Z
+  defaultBranch: main
+  headSha: 2352eb5b6539e2f39ad9aef652279ad1dcf2c467
+  isTemplate: false
+  topics:
+    - react
+    - typescript
+    - admin
+    - admin-ui
+    - ant-design
+    - react-framework
+    - frontend-framework
+    - graphql
+    - nestjs
+    - nextjs
+    - react-hooks
+    - headless
+    - javascript
+    - low-code
+    - crud
+    - internal-tools
+    - developer-tools
+    - hacktoberfest
+    - good-first-issue
+    - open-source-project
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 23.8
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:52.226Z

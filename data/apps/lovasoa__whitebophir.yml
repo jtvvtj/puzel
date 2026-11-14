@@ -1,0 +1,72 @@
+id: lovasoa__whitebophir
+name: whitebophir
+owner: lovasoa
+repo: lovasoa/whitebophir
+url: https://github.com/lovasoa/whitebophir
+homepage: https://wbo.ophir.dev
+description: Online collaborative Whiteboard that is simple, free, easy to use and  to deploy
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - design
+  - education
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2683
+  forks: 488
+  openIssues: 94
+  pushedAt: 2026-11-13T14:57:14Z
+  createdAt: 2013-08-27T17:35:17Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - CSS
+    - HTML
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v2.18.35
+    publishedAt: 2026-11-12T12:47:04Z
+  defaultBranch: master
+  headSha: 47299dd5b9769e5952a36b425d61d2028103e4b5
+  isTemplate: false
+  topics:
+    - collaborative
+    - javascript
+    - whiteboard
+    - teaching
+    - education
+    - draw
+    - art
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.4
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 14.4
+  recency: 20
+  scorecard: 6.6
+  ci: 0
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:52.984Z

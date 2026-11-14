@@ -1,0 +1,81 @@
+id: chrisvel__tududi
+name: tududi
+owner: chrisvel
+repo: chrisvel/tududi
+url: https://github.com/chrisvel/tududi
+homepage: https://tududi.com/
+description: A calm, open system for organizing life and work. Tasks, projects, notes, areas, and smart workflows - self-hosted or hosted.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - productivity
+stack:
+  - react
+  - express
+  - postgres
+  - tailwind
+  - stripe
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3549
+  forks: 290
+  openIssues: 10
+  pushedAt: 2026-11-13T16:05:16Z
+  createdAt: 2023-11-13T09:23:23Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - EJS
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v2.1.0
+    publishedAt: 2026-11-06T15:57:18Z
+  defaultBranch: main
+  headSha: 13e475bfb560a23969483841fb1b147bc7c23aea
+  isTemplate: false
+  topics:
+    - project-management
+    - todo
+    - get-things-done
+    - gtd
+    - gtd-applications
+    - gtd-management
+    - react
+    - reactjs
+    - task-management
+    - expressjs
+    - nodejs
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 15.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:44.619Z

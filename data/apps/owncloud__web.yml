@@ -1,0 +1,76 @@
+id: owncloud__web
+name: web
+owner: owncloud
+repo: owncloud/web
+url: https://github.com/owncloud/web
+homepage: https://owncloud.dev/clients/web/
+description: ":dragon_face: Next generation frontend for ownCloud Infinite Scale"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - vue
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 568
+  forks: 205
+  openIssues: 0
+  pushedAt: 2026-11-13T13:22:58Z
+  createdAt: 2018-02-16T16:05:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - SCSS
+    - Shell
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v12.3.4
+    publishedAt: 2026-11-09T18:05:57Z
+  defaultBranch: master
+  headSha: b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3
+  isTemplate: false
+  topics:
+    - typescript
+    - vue
+    - frontend
+    - owncloud
+    - file-sync
+    - infinite-scale
+    - ocis
+    - owncloud-web
+    - self-hosted
+    - spa
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 8.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:38.913Z

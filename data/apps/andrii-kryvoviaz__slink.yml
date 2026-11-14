@@ -1,0 +1,83 @@
+id: andrii-kryvoviaz__slink
+name: slink
+owner: andrii-kryvoviaz
+repo: andrii-kryvoviaz/slink
+url: https://github.com/andrii-kryvoviaz/slink
+homepage: https://docs.slinkapp.io
+description: Self-hosted image hosting and sharing platform with private links, collections, S3/SMB storage, OIDC SSO and ShareX support.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+  - auth
+stack:
+  - svelte
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1620
+  forks: 48
+  openIssues: 25
+  pushedAt: 2026-11-06T23:15:23Z
+  createdAt: 2023-11-06T22:22:08Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - Svelte
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v1.14.6
+    publishedAt: 2026-11-06T23:30:21Z
+  defaultBranch: main
+  headSha: aefc97065c20c543299d23b7315551c979705378
+  isTemplate: false
+  topics:
+    - gallery
+    - self-hosted
+    - docker
+    - homelab
+    - image-hosting
+    - image-sharing
+    - image-upload
+    - imgur-alternative
+    - oidc
+    - photo-sharing
+    - s3
+    - screenshot
+    - selfhosted
+    - sharex
+    - sso
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 12.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.943Z

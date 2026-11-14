@@ -1,0 +1,69 @@
+id: instructure__canvas-lms
+name: canvas-lms
+owner: instructure
+repo: instructure/canvas-lms
+url: https://github.com/instructure/canvas-lms
+homepage: https://github.com/instructure/canvas-lms/wiki
+description: The open LMS by Instructure, Inc.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - design
+  - education
+stack:
+  - react
+  - rails
+  - graphql
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6915
+  forks: 3063
+  openIssues: 426
+  pushedAt: 2026-11-10T13:44:26Z
+  createdAt: 2011-02-01T00:08:40Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - TypeScript
+    - JavaScript
+    - HTML
+    - SCSS
+    - Handlebars
+  latestRelease: null
+  defaultBranch: master
+  headSha: 1c9f0bb8013ed69c4f2efe11fd483025469b7e6c
+  isTemplate: false
+  topics:
+    - instructure
+    - canvas-lms
+    - gerrit-mirror
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6.1
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 17.8
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 8
+  forks: 4.6
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:55.265Z

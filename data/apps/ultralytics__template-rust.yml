@@ -1,0 +1,70 @@
+id: ultralytics__template-rust
+name: template-rust
+owner: ultralytics
+repo: ultralytics/template-rust
+url: https://github.com/ultralytics/template-rust
+homepage: https://crates.io/crates/ultralytics-template-rust
+description: Ultralytics Rust project template with library and CLI examples, tests, benchmarks, rustfmt, clippy, coverage, dependency checks, and crates.io publishing.
+kind: example
+platforms:
+  - cli
+categories:
+  - blog-cms
+stack:
+  - rust
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 76
+  forks: 2
+  openIssues: 0
+  pushedAt: 2026-11-04T00:24:19Z
+  createdAt: 2025-11-26T20:34:34Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+  latestRelease:
+    tag: v0.0.6
+    publishedAt: 2026-06-10T23:37:44Z
+  defaultBranch: main
+  headSha: 6f74bfdad086716dcf01e89cca916565e5655704
+  isTemplate: true
+  topics:
+    - rust
+    - ultralytics
+    - benchmarking
+    - cargo
+    - cli
+    - clippy
+    - code-coverage
+    - crates-io
+    - github-actions
+    - project-template
+    - rust-library
+    - rustfmt
+    - testing
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 1.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:12:12.257Z

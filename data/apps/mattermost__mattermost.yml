@@ -1,0 +1,73 @@
+id: mattermost__mattermost
+name: mattermost
+owner: mattermost
+repo: mattermost/mattermost
+url: https://github.com/mattermost/mattermost
+homepage: https://mattermost.com
+description: Mattermost is an open source platform for secure collaboration across the entire software development lifecycle..
+kind: app
+platforms:
+  - ios
+  - android
+  - server
+categories: []
+stack:
+  - react-native
+  - react
+  - typescript
+license: NOASSERTION
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 39606
+  forks: 9109
+  openIssues: 628
+  pushedAt: 2026-11-13T23:29:13Z
+  createdAt: 2015-06-15T06:50:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - JavaScript
+    - SCSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v12.0.2
+    publishedAt: 2026-11-04T07:44:19Z
+  defaultBranch: master
+  headSha: c95090ed63c4dcc07c1914d8b90490504280e673
+  isTemplate: false
+  topics:
+    - collaboration
+    - mattermost
+    - golang
+    - react-native
+    - hacktoberfest
+    - monorepo
+    - react
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.2
+  scorecardDate: 2026-11-13T06:45:46Z
+  scorecardVulns: 0
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 24.2
+  recency: 20
+  scorecard: 10.8
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.917Z

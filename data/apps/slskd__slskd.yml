@@ -1,0 +1,67 @@
+id: slskd__slskd
+name: slskd
+owner: slskd
+repo: slskd/slskd
+url: https://github.com/slskd/slskd
+homepage: https://slskd.org
+description: A modern client-server application for the Soulseek file sharing network.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - dotnet
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4283
+  forks: 195
+  openIssues: 182
+  pushedAt: 2026-11-13T01:00:02Z
+  createdAt: 2020-12-30T18:22:48Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - JavaScript
+    - Shell
+    - CSS
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: 0.26.2
+    publishedAt: 2026-10-23T04:00:02Z
+  defaultBranch: master
+  headSha: 2622c9b698fa27ebfcc7239b75334cac96b7e88a
+  isTemplate: false
+  topics:
+    - soulseek
+    - soulseek-network
+    - soulseek-web
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 16.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.943Z

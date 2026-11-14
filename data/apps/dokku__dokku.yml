@@ -1,0 +1,74 @@
+id: dokku__dokku
+name: dokku
+owner: dokku
+repo: dokku/dokku
+url: https://github.com/dokku/dokku
+homepage: https://dokku.com
+description: A docker-powered PaaS that helps you build and manage the lifecycle of applications
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 32227
+  forks: 2097
+  openIssues: 22
+  pushedAt: 2026-11-14T00:25:30Z
+  createdAt: 2013-06-08T10:26:57Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Go
+    - Makefile
+    - Python
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v0.38.34
+    publishedAt: 2026-10-30T02:34:44Z
+  defaultBranch: master
+  headSha: b39ff6c3f92193f0b8c936a555eeaf8342a59b40
+  isTemplate: false
+  topics:
+    - dokku
+    - paas
+    - heroku
+    - docker
+    - kubernetes
+    - nomad
+    - containers
+    - buildpack
+    - devops
+    - self-hosted
+    - selfhosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 23.4
+  recency: 20
+  scorecard: 8.4
+  ci: 2
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:41.053Z

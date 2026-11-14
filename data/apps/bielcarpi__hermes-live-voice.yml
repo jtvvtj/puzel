@@ -1,0 +1,86 @@
+id: bielcarpi__hermes-live-voice
+name: hermes-live-voice
+owner: bielcarpi
+repo: bielcarpi/hermes-live-voice
+url: https://github.com/bielcarpi/hermes-live-voice
+homepage: https://www.npmjs.com/package/hermes-live-voice
+description: Self-hosted realtime voice gateway for Hermes Agent. Keep talking while Hermes runs background tasks through local, Gemini Live, and OpenAI Realtime adapters.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - productivity
+  - ai
+  - media
+stack:
+  - react
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 88
+  forks: 15
+  openIssues: 0
+  pushedAt: 2026-11-03T20:15:58Z
+  createdAt: 2026-06-23T08:33:29Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v1.2.0
+    publishedAt: 2026-10-07T07:13:08Z
+  defaultBranch: main
+  headSha: f896178b7b0e11b2fd1fbc19359d34cb8faa3385
+  isTemplate: false
+  topics:
+    - gemini-live
+    - hermes-agent
+    - hermes-plugin
+    - openai-realtime
+    - realtime-voice
+    - self-hosted
+    - typescript
+    - browser-sdk
+    - background-tasks
+    - realtime-audio
+    - full-duplex
+    - local-voice
+    - speech-to-speech
+    - task-supervision
+    - huggingface
+    - local-ai
+    - voice-agent
+    - hermes-dashboard
+    - voice-assistant
+    - websocket
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.8
+  scorecardDate: 2026-11-10T13:38:20Z
+  scorecardVulns: 7
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 2
+  recency: 20
+  scorecard: 10.2
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:50.397Z

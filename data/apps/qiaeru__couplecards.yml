@@ -1,0 +1,67 @@
+id: qiaeru__couplecards
+name: couplecards
+owner: qiaeru
+repo: qiaeru/couplecards
+url: https://github.com/qiaeru/couplecards
+homepage: https://couplecards.qiaeru.com
+description: A self-hosted web app that lets couples draw activity cards to break the routine and spice up their daily lives.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - fastify
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 67
+  forks: 1
+  openIssues: 0
+  pushedAt: 2026-11-07T10:41:57Z
+  createdAt: 2026-04-23T19:17:58Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v1.17.1
+    publishedAt: 2026-10-23T13:59:24Z
+  defaultBranch: main
+  headSha: da2fc110b0b89b8c94399a60d67af602d0d03133
+  isTemplate: false
+  topics:
+    - couples
+    - docker
+    - docker-compose
+    - fastify
+    - pwa
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 1.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:54.329Z

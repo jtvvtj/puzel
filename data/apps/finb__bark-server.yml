@@ -1,0 +1,65 @@
+id: finb__bark-server
+name: bark-server
+owner: Finb
+repo: Finb/bark-server
+url: https://github.com/Finb/bark-server
+homepage: https://bark.day.app
+description: Backend of Bark
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3708
+  forks: 610
+  openIssues: 3
+  pushedAt: 2026-11-06T01:38:25Z
+  createdAt: 2018-06-26T10:29:28Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Go Template
+    - Dockerfile
+    - Lua
+    - Shell
+    - Procfile
+  latestRelease:
+    tag: v2.4.0
+    publishedAt: 2026-11-06T02:02:27Z
+  defaultBranch: master
+  headSha: a365aa9ddc9362495efffb3db4358b7c12beb963
+  isTemplate: false
+  topics:
+    - push-notifications
+    - self-hosted
+    - tools
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:06.652Z

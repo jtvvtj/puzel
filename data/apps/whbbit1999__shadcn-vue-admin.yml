@@ -1,0 +1,78 @@
+id: whbbit1999__shadcn-vue-admin
+name: shadcn-vue-admin
+owner: Whbbit1999
+repo: Whbbit1999/shadcn-vue-admin
+url: https://github.com/Whbbit1999/shadcn-vue-admin
+homepage: https://shadcn-vue-admin.netlify.app/
+description: Admin Dashboard UI crafted with Shadcn-vue, Vue3 and Vite. Built with responsiveness and accessibility in mind.管理面板 UI 采用 Shadcn-vue、Vue3 和 Vite 精心打造。构建时充分考虑了响应能力和可访问性。
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+  - forms
+stack:
+  - vue
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 496
+  forks: 78
+  openIssues: 0
+  pushedAt: 2026-11-13T02:22:09Z
+  createdAt: 2024-12-12T12:34:51Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - TypeScript
+    - CSS
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: v3.0.0
+    publishedAt: 2026-11-13T02:22:41Z
+  defaultBranch: main
+  headSha: 1e3ca91128248140df47f34df614de59a49d5cac
+  isTemplate: true
+  topics:
+    - eslint
+    - pinia
+    - shadcn-vue
+    - tailwindcss
+    - typescript
+    - vite
+    - vue
+    - mit-license
+    - vue-router
+    - tanstack-form
+    - tanstack-query
+    - tanstack-table
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:09:44.636Z

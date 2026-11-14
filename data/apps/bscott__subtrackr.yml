@@ -1,0 +1,74 @@
+id: bscott__subtrackr
+name: subtrackr
+owner: bscott
+repo: bscott/subtrackr
+url: https://github.com/bscott/subtrackr
+homepage: https://subtrackr.xyz/
+description: Self-hosted Subscription Tracker
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - finance
+stack:
+  - go
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 489
+  forks: 30
+  openIssues: 1
+  pushedAt: 2026-11-13T06:12:28Z
+  createdAt: 2025-06-21T03:03:04Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.7.0
+    publishedAt: 2026-11-07T06:17:28Z
+  defaultBranch: main
+  headSha: 7f27f2de60854de7d7ad2884a5bc0092d087e6d5
+  isTemplate: false
+  topics:
+    - go
+    - htmx
+    - selfhosted
+    - tracking
+    - finance
+    - finance-management
+    - homelab
+    - subscription
+    - vibecoding
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:01.764Z

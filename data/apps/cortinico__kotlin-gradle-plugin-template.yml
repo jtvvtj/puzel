@@ -1,0 +1,72 @@
+id: cortinico__kotlin-gradle-plugin-template
+name: kotlin-gradle-plugin-template
+owner: cortinico
+repo: cortinico/kotlin-gradle-plugin-template
+url: https://github.com/cortinico/kotlin-gradle-plugin-template
+homepage: null
+description: 🐘 A template to let you started with custom Gradle Plugins + Kotlin in a few seconds
+kind: template
+platforms:
+  - android
+categories: []
+stack:
+  - kotlin-android
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 523
+  forks: 36
+  openIssues: 1
+  pushedAt: 2026-11-11T20:17:52Z
+  createdAt: 2020-04-12T16:00:25Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+  latestRelease: null
+  defaultBranch: main
+  headSha: fc2885915f0e3258a6dd18c51278e975536d8d10
+  isTemplate: true
+  topics:
+    - gradle
+    - gradle-plugin
+    - gradle-plugin-kotlin
+    - gradle-plugin-development
+    - gradle-plugins
+    - gradle-portal
+    - kotlin
+    - kotlin-dsl
+    - kotlin-gradle
+    - gradle-compositebuild
+    - gradle-composite
+    - github-actions
+    - github-actions-gradle
+    - github-templates
+    - github-template
+    - template
+    - templates
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:45:05.893Z

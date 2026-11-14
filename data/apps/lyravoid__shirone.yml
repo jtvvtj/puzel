@@ -1,0 +1,66 @@
+id: lyravoid__shirone
+name: Shirone
+owner: LyraVoid
+repo: LyraVoid/Shirone
+url: https://github.com/LyraVoid/Shirone
+homepage: https://shirone.mysqil.com
+description: An expressive, anime-inspired blog theme built on Material 3 Expressive, Astro 7, and Svelte 5
+kind: template
+platforms:
+  - web
+categories:
+  - blog-cms
+  - analytics
+stack:
+  - astro
+  - sveltekit
+  - svelte
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 445
+  forks: 197
+  openIssues: 0
+  pushedAt: 2026-11-13T14:48:05Z
+  createdAt: 2026-08-10T21:03:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Svelte
+    - Astro
+    - CSS
+    - Stylus
+  latestRelease: null
+  defaultBranch: main
+  headSha: ab978f122de0d552f7302f6ccf88489402263c6a
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 7.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:39.025Z

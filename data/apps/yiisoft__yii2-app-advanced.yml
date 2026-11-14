@@ -1,0 +1,63 @@
+id: yiisoft__yii2-app-advanced
+name: yii2-app-advanced
+owner: yiisoft
+repo: yiisoft/yii2-app-advanced
+url: https://github.com/yiisoft/yii2-app-advanced
+homepage: http://www.yiiframework.com
+description: Yii 2.0 Advanced Application Template
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 1664
+  forks: 1248
+  openIssues: 3
+  pushedAt: 2026-11-13T09:23:42Z
+  createdAt: 2013-10-02T03:18:28Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - CSS
+    - Shell
+    - Awk
+    - JavaScript
+    - Batchfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 03ecfa38891e6fb4225c25ac5c110db09b4a3694
+  isTemplate: true
+  topics:
+    - yii
+    - yii2
+    - project-template
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 3.9
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 5.9
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:00.057Z

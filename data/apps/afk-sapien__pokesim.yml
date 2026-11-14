@@ -1,0 +1,67 @@
+id: afk-sapien__pokesim
+name: PokeSim
+owner: afk-sapien
+repo: afk-sapien/PokeSim
+url: https://github.com/afk-sapien/PokeSim
+homepage: https://github.com/afk-sapien/PokeSim/releases/latest
+description: Self-hosted Pokémon Red/Blue/Yellow and Gold/Silver/Crystal adventures that play themselves. Watch, collect and trade in your browser.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 63
+  forks: 1
+  openIssues: 4
+  pushedAt: 2026-11-13T23:50:39Z
+  createdAt: 2026-09-10T19:52:09Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - Rust
+  latestRelease:
+    tag: v0.7.0
+    publishedAt: 2026-11-13T06:02:44Z
+  defaultBranch: main
+  headSha: 21a1f09a4473101a1f0e22d45f9ed6027bc27c5c
+  isTemplate: false
+  topics:
+    - docker
+    - gameboy
+    - pokemon
+    - python
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:15.197Z

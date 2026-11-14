@@ -1,0 +1,78 @@
+id: codedthemes__berry-free-react-admin-template
+name: berry-free-react-admin-template
+owner: codedthemes
+repo: codedthemes/berry-free-react-admin-template
+url: https://github.com/codedthemes/berry-free-react-admin-template
+homepage: https://berrydashboard.com/free/
+description: Berry free react material-ui admin template for easing and faster web development.
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - remix
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2192
+  forks: 973
+  openIssues: 1
+  pushedAt: 2026-11-05T04:33:40Z
+  createdAt: 2021-05-02T05:32:38Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - SCSS
+    - HTML
+  latestRelease:
+    tag: v51.0
+    publishedAt: 2025-12-02T05:59:22Z
+  defaultBranch: main
+  headSha: c5709e34ceb162eb2b46ad55f16464aa8b0794b3
+  isTemplate: false
+  topics:
+    - berry-react-template
+    - material-ui
+    - reactjs
+    - react
+    - javascript-applications
+    - material-design
+    - material-theme
+    - freeadmintemplate
+    - dashboard-templates
+    - react-dashboard
+    - hacktoberfest
+    - react-remix
+    - remix
+    - remix-run
+    - react-template
+    - react-theme
+    - react-19
+    - mui-v7
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 13.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:10.874Z

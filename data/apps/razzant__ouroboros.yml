@@ -1,0 +1,84 @@
+id: razzant__ouroboros
+name: ouroboros
+owner: razzant
+repo: razzant/ouroboros
+url: https://github.com/razzant/ouroboros
+homepage: https://ouroboros-agent.ai/
+description: Ouroboros — self-creating AI agent. Born Feb 16, 2026.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1654
+  forks: 696
+  openIssues: 267
+  pushedAt: 2026-11-14T00:55:18Z
+  createdAt: 2026-02-11T22:02:13Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - Java
+  latestRelease:
+    tag: v7.10.0
+    publishedAt: 2026-11-08T02:02:58Z
+  defaultBranch: main
+  headSha: 87a7b730cf9f3c06ad709855fde9f2ad08a4efa4
+  isTemplate: false
+  topics:
+    - ai-agent
+    - autonomous-agent
+    - coding-agent
+    - computer-use
+    - desktop-agent
+    - developer-tools
+    - digital-being
+    - general-purpose-agent
+    - local-llm
+    - multi-agent-systems
+    - open-source-ai
+    - persistent-memory
+    - self-evolving-ai
+    - self-modifying-ai
+    - background-consciousness
+    - agentic-ai
+    - ai-agents
+    - llm
+    - mcp
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.9
+  scorecardDate: 2026-11-13T15:30:36Z
+  scorecardVulns: 0
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 5.9
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:34.580Z

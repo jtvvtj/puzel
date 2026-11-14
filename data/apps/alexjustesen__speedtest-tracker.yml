@@ -1,0 +1,75 @@
+id: alexjustesen__speedtest-tracker
+name: speedtest-tracker
+owner: alexjustesen
+repo: alexjustesen/speedtest-tracker
+url: https://github.com/alexjustesen/speedtest-tracker
+homepage: https://speedtest-tracker.dev/
+description: Speedtest Tracker is a self-hosted application that monitors the performance and uptime of your internet connection.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+stack:
+  - laravel
+  - tailwind
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6085
+  forks: 251
+  openIssues: 33
+  pushedAt: 2026-11-13T22:41:21Z
+  createdAt: 2022-09-11T13:39:20Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - Dockerfile
+    - CSS
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v1.15.1
+    publishedAt: 2026-10-22T10:50:26Z
+  defaultBranch: 1.x
+  headSha: 3ee5a587da5af686898ce4d4d124eb80a906be38
+  isTemplate: false
+  topics:
+    - docker
+    - laravel
+    - speedtest
+    - tracker
+    - speedtest-cli
+    - hacktoberfest
+    - dashboard
+    - tracking
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 17.4
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:28.843Z

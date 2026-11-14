@@ -1,0 +1,72 @@
+id: btcpay-monero__btcpayserver-monero-plugin
+name: btcpayserver-monero-plugin
+owner: btcpay-monero
+repo: btcpay-monero/btcpayserver-monero-plugin
+url: https://github.com/btcpay-monero/btcpayserver-monero-plugin
+homepage: https://btcpay.host/
+description: This plugin extends BTCPay Server to enable users to receive payments via Monero.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finance
+stack:
+  - dotnet
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 64
+  forks: 23
+  openIssues: 5
+  pushedAt: 2026-11-08T19:31:13Z
+  createdAt: 2025-01-08T09:27:58Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v1.4.0
+    publishedAt: 2026-10-12T14:15:51Z
+  defaultBranch: master
+  headSha: dc273d2391e23891d5721ddf49a75bd68cf62ede
+  isTemplate: false
+  topics:
+    - btcpay
+    - btcpayserver
+    - monero
+    - plugin
+    - xmr
+    - monero-payment-gateway
+    - monero-plugin
+    - selfhosted
+    - point-of-sale
+    - monero-payment-processor
+    - crowdfunding
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 0.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:17.943Z

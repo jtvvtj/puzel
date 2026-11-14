@@ -1,0 +1,83 @@
+id: websoft9__websoft9
+name: websoft9
+owner: Websoft9
+repo: Websoft9/websoft9
+url: https://github.com/Websoft9/websoft9
+homepage: https://www.websoft9.com
+description: Applications self-hosting and DevOps platform for running open source, web-based linux Panel of lite PaaS
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2131
+  forks: 321
+  openIssues: 63
+  pushedAt: 2026-11-13T06:30:32Z
+  createdAt: 2020-12-18T01:29:26Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - CSS
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: 2.4.5
+    publishedAt: 2026-11-13T03:00:48Z
+  defaultBranch: main
+  headSha: 2cc4b430bedc1470a6a251d6a5eacdc20f50b8b1
+  isTemplate: false
+  topics:
+    - cockpit-project
+    - docker
+    - docker-compose
+    - paas
+    - portainer
+    - appstore
+    - linux-gui
+    - marketplace
+    - opensource
+    - panel
+    - gui
+    - iaas
+    - web-based
+    - cicd
+    - cloud-native
+    - kubernetes
+    - devops
+    - linux
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 13.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:52.984Z

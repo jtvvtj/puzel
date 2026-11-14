@@ -1,0 +1,85 @@
+id: 291-group__lan-sheriff
+name: LAN-Sheriff
+owner: 291-Group
+repo: 291-Group/LAN-Sheriff
+url: https://github.com/291-Group/LAN-Sheriff
+homepage: https://LANSheriff.com
+description: LAN Sheriff watches which servers your network talks to. Self-hosted, no account. Observes only; blocks nothing. Built by 291 Group.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - dashboard
+  - analytics
+stack:
+  - go
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 163
+  forks: 16
+  openIssues: 1
+  pushedAt: 2026-11-10T16:04:00Z
+  createdAt: 2026-07-28T18:32:52Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - CSS
+    - Shell
+    - JavaScript
+    - Makefile
+  latestRelease:
+    tag: v1.0.2
+    publishedAt: 2026-10-19T17:55:41Z
+  defaultBranch: main
+  headSha: 585eb4e4d49058280fd43477b812f00a54b09626
+  isTemplate: false
+  topics:
+    - cli
+    - device-discovery
+    - golang
+    - homelab
+    - internet-of-things
+    - lan
+    - network-discovery
+    - network-map
+    - network-monitoring
+    - security
+    - self-hosted
+    - selfhosted
+    - web-dashboard
+    - dns
+    - packet-capture
+    - privacy
+    - raspberry-pi
+    - traffic-analysis
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 4.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:33.910Z

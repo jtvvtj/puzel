@@ -1,0 +1,81 @@
+id: bifrost0x__webssh
+name: webssh
+owner: bifrost0x
+repo: bifrost0x/webssh
+url: https://github.com/bifrost0x/webssh
+homepage: https://getwebssh.com
+description: Security-focused, self-hosted SSH and SFTP workspace for homelabs and teams - multi-user, passkeys, OIDC, encrypted keys, backups, and offline-ready.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+  - auth
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 331
+  forks: 41
+  openIssues: 0
+  pushedAt: 2026-11-13T17:29:13Z
+  createdAt: 2026-01-24T10:38:45Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - CSS
+    - HTML
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v3.0.0
+    publishedAt: 2026-11-08T12:34:20Z
+  defaultBranch: main
+  headSha: 4f6f73c32f8d9eb6f42450bb487d2a981d00ca23
+  isTemplate: false
+  topics:
+    - docker
+    - homelab
+    - self-hosted
+    - sftp
+    - ssh
+    - terminal
+    - web-terminal
+    - webssh
+    - offline-first
+    - openid-connect
+    - passkeys
+    - security
+    - tailscale
+    - remote-access
+    - remote-administrative-tool
+    - remote-execution
+    - remote-work
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 6.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:20.664Z

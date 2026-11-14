@@ -1,0 +1,73 @@
+id: pelican__wings
+name: wings
+owner: pelican
+repo: pelican/wings
+url: https://github.com/pelican/wings
+homepage: null
+description: "Pelican's server control daemon: runs each game server in its own Docker container."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - games
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 329
+  forks: 81
+  openIssues: 18
+  pushedAt: 2026-11-13T19:09:07Z
+  createdAt: 2024-03-29T01:46:09Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Nix
+    - Makefile
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v1.0.0-rc.2
+    publishedAt: 2026-11-12T00:19:25Z
+  defaultBranch: main
+  headSha: cbce59e131e91331800bbaf47dca698bae7e18b5
+  isTemplate: false
+  topics:
+    - docker
+    - game-panel
+    - game-server-hosting
+    - game-servers
+    - go
+    - golang
+    - pelican
+    - pterodactyl
+    - self-hosted
+    - selfhosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 6.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:20.665Z

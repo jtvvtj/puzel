@@ -1,0 +1,64 @@
+id: icflorescu__trpc-sveltekit
+name: trpc-sveltekit
+owner: icflorescu
+repo: icflorescu/trpc-sveltekit
+url: https://github.com/icflorescu/trpc-sveltekit
+homepage: https://icflorescu.github.io/trpc-sveltekit
+description: End-to-end typesafe APIs with tRPC.io for your SvelteKit applications.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - trpc
+  - typescript
+license: ISC
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 835
+  forks: 43
+  openIssues: 0
+  pushedAt: 2026-11-09T22:49:21Z
+  createdAt: 2022-02-10T18:36:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+  latestRelease:
+    tag: v4.0.0
+    publishedAt: 2026-11-09T21:59:37Z
+  defaultBranch: main
+  headSha: 69735e10faa31e201318fb729a567551301ad26d
+  isTemplate: false
+  topics:
+    - trpc
+    - svelte
+    - sveltekit
+    - sveltekit-adapter
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:52.821Z

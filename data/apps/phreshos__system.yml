@@ -1,0 +1,69 @@
+id: phreshos__system
+name: system
+owner: PhreshOS
+repo: PhreshOS/system
+url: https://github.com/PhreshOS/system
+homepage: https://phreshos.com/
+description: An open-source, self-hosted system for apps built with web technologies.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - hono
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 311
+  forks: 38
+  openIssues: 0
+  pushedAt: 2026-10-15T07:41:22Z
+  createdAt: 2026-08-18T15:16:06Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.8.6
+    publishedAt: 2026-10-15T07:42:13Z
+  defaultBranch: main
+  headSha: d0224818bd824e0579cd9cf5b1b9bdb28b9ccaf0
+  isTemplate: false
+  topics:
+    - self-hosted
+    - web-desktop
+    - web-os
+    - desktop-environment
+    - phreshos
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:26.595Z

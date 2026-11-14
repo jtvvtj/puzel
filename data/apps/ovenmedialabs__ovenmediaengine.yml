@@ -1,0 +1,83 @@
+id: ovenmedialabs__ovenmediaengine
+name: OvenMediaEngine
+owner: OvenMediaLabs
+repo: OvenMediaLabs/OvenMediaEngine
+url: https://github.com/OvenMediaLabs/OvenMediaEngine
+homepage: https://ovenmedia.com
+description: "OvenMediaEngine (OME) is a Sub-Second Latency Live Streaming Server with Large-Scale and High-Definition. #WebRTC #LLHLS"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3305
+  forks: 1151
+  openIssues: 11
+  pushedAt: 2026-11-13T15:49:46Z
+  createdAt: 2018-06-29T20:50:46Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - CMake
+    - C
+    - Shell
+    - Go
+    - Dockerfile
+  latestRelease:
+    tag: v0.21.0
+    publishedAt: 2026-08-13T08:54:14Z
+  defaultBranch: master
+  headSha: a1404505c4d8cb1b970f6fc35b33713ec45fcf15
+  isTemplate: false
+  topics:
+    - webrtc
+    - ultra-low-latency
+    - rtmp
+    - streaming-server
+    - rtmp-to-webrtc
+    - streaming
+    - broadcasting
+    - ome
+    - low-latency
+    - cmaf
+    - sub-second-latency
+    - hls
+    - ovenmediaengine
+    - lldash
+    - large-scale-streaming
+    - live-streaming-server
+    - llhls
+    - low-latency-dash
+    - low-latency-hls
+    - low-latency-http
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:19.459Z

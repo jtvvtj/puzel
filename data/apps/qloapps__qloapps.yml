@@ -1,0 +1,83 @@
+id: qloapps__qloapps
+name: QloApps
+owner: Qloapps
+repo: Qloapps/QloApps
+url: https://github.com/Qloapps/QloApps
+homepage: https://qloapps.com
+description: QloApps is a Free and Open-source hotel management and reservation system to take a hotel business online. QloApps offers a Property Management System (PMS), a Booking Engine, and an attractive Hotel Website. Elevate hotel operations with QloApps to streamline processes and provide an enhanced experience for both hoteliers and guests.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - productivity
+stack: []
+license: OSL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 14486
+  forks: 841
+  openIssues: 106
+  pushedAt: 2026-11-06T08:53:32Z
+  createdAt: 2015-11-02T17:16:28Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Smarty
+    - JavaScript
+    - CSS
+    - SCSS
+    - HTML
+  latestRelease:
+    tag: v1.8.0
+    publishedAt: 2026-11-06T08:53:33Z
+  defaultBranch: develop
+  headSha: e502b63f83a3b1d9d40caea4993a5fe817b96396
+  isTemplate: false
+  topics:
+    - booking-engine
+    - booking-website
+    - central-management
+    - central-reservation-system
+    - cms
+    - desk-booking
+    - hotel-booking-app
+    - hotel-booking-website
+    - hotel-management-system
+    - hotel-reservation-system
+    - hotel-website
+    - online-booking-management
+    - pms
+    - property-management
+    - property-management-software
+    - property-management-system
+    - qloapps
+    - software
+    - staff-management
+    - hotelcommerce
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 20.5
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:24.666Z

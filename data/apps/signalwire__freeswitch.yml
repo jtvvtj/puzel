@@ -1,0 +1,71 @@
+id: signalwire__freeswitch
+name: freeswitch
+owner: signalwire
+repo: signalwire/freeswitch
+url: https://github.com/signalwire/freeswitch
+homepage: https://freeswitch.com/#getting-started
+description: FreeSWITCH is a Software Defined Telecom Stack enabling the digital transformation from proprietary telecom switches to a versatile software implementation that runs on any commodity hardware. From a Raspberry PI to a multi-core server, FreeSWITCH can unlock the telecommunications potential of any device.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - iot
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5305
+  forks: 1912
+  openIssues: 901
+  pushedAt: 2026-11-13T14:27:42Z
+  createdAt: 2018-10-24T15:30:09Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C++
+    - C#
+    - JavaScript
+    - Assembly
+    - Makefile
+  latestRelease:
+    tag: v1.11.3
+    publishedAt: 2026-08-28T22:27:30Z
+  defaultBranch: master
+  headSha: 0dd016319f673f4c34cd57c9466a37b96fa76a40
+  isTemplate: false
+  topics:
+    - freeswitch
+    - signalwire
+    - open-source
+    - source-code
+    - voip
+    - webrtc
+    - telephony
+    - sip
+    - iot
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 16.9
+  recency: 20
+  scorecard: 8.9
+  ci: 10
+  license: 3
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:15.399Z

@@ -1,0 +1,90 @@
+id: libre-webui__libre-webui
+name: libre-webui
+owner: libre-webui
+repo: libre-webui/libre-webui
+url: https://github.com/libre-webui/libre-webui
+homepage: https://librewebui.org
+description: A local-first workspace for chat, private knowledge, artifacts, and isolated model-driven work. Self-hosted. Provider-flexible. Apache 2.0.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - electron
+  - express
+  - postgres
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 103
+  forks: 12
+  openIssues: 0
+  pushedAt: 2026-11-12T22:25:21Z
+  createdAt: 2025-05-19T15:16:10Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.43.0
+    publishedAt: 2026-10-26T21:23:29Z
+  defaultBranch: main
+  headSha: 9025418711a2d352133957b2c1f56d549f545228
+  isTemplate: false
+  topics:
+    - ollama
+    - self-hosted
+    - webui
+    - chat-interface
+    - llm
+    - local-ai
+    - open-source
+    - privacy-first
+    - ai
+    - foss
+    - ai-agents
+    - apache-2
+    - desktop-app
+    - docker
+    - electron
+    - homelab
+    - local-llm
+    - mcp
+    - rag
+    - sandbox
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:58:00.664Z

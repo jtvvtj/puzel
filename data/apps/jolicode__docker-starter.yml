@@ -1,0 +1,64 @@
+id: jolicode__docker-starter
+name: docker-starter
+owner: jolicode
+repo: jolicode/docker-starter
+url: https://github.com/jolicode/docker-starter
+homepage: null
+description: 🏗️ A skeleton to start a new web project with PHP, Docker and Castor
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 358
+  forks: 34
+  openIssues: 1
+  pushedAt: 2026-11-12T20:33:24Z
+  createdAt: 2019-07-08T12:44:51Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v3.11.0
+    publishedAt: 2023-06-26T08:29:23Z
+  defaultBranch: main
+  headSha: 39f5bef26b92fc693f167f80ed4f0638572b707b
+  isTemplate: true
+  topics:
+    - docker
+    - docker-compose
+    - github-template
+    - php
+    - hacktoberfest
+    - castor
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 7.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:04.063Z

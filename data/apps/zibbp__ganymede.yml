@@ -1,0 +1,78 @@
+id: zibbp__ganymede
+name: ganymede
+owner: Zibbp
+repo: Zibbp/ganymede
+url: https://github.com/Zibbp/ganymede
+homepage: https://github.com/Zibbp/ganymede
+description: Twitch VOD and Live Stream archiving platform. Includes a rendered and real-time chat for each archive.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - media
+  - auth
+stack:
+  - go
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1027
+  forks: 66
+  openIssues: 55
+  pushedAt: 2026-11-12T23:47:47Z
+  createdAt: 2022-06-22T20:11:27Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - CSS
+    - Dockerfile
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v5.0.2
+    publishedAt: 2026-11-03T00:51:46Z
+  defaultBranch: main
+  headSha: f4a02dea160c97207d741624ff063c9d68e69d47
+  isTemplate: false
+  topics:
+    - archive
+    - archived
+    - chat
+    - streaming
+    - twitch
+    - vod
+    - selfhosted
+    - stream
+    - video
+    - oauth2
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 10.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:15.400Z

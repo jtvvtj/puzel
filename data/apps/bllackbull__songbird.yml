@@ -1,0 +1,73 @@
+id: bllackbull__songbird
+name: Songbird
+owner: bllackbull
+repo: bllackbull/Songbird
+url: https://github.com/bllackbull/Songbird
+homepage: https://chat.songbird.website
+description: A secure, lightweight and self-hostable chat platform.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 135
+  forks: 25
+  openIssues: 6
+  pushedAt: 2026-11-10T13:42:00Z
+  createdAt: 2026-02-08T18:03:01Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+    - CSS
+    - Dockerfile
+    - TypeScript
+    - HTML
+  latestRelease:
+    tag: v0.13.2
+    publishedAt: 2026-10-27T16:04:05Z
+  defaultBranch: main
+  headSha: 0bcf9c3c9a9b4816f1bf0eec31c78262fed08f1e
+  isTemplate: false
+  topics:
+    - chat-application
+    - self-hosted
+    - chat
+    - chatapp
+    - secure
+    - caas
+    - iaas
+    - paas
+    - messenger
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 3.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:07.744Z

@@ -1,0 +1,79 @@
+id: migueldeicaza__swiftterm
+name: SwiftTerm
+owner: migueldeicaza
+repo: migueldeicaza/SwiftTerm
+url: https://github.com/migueldeicaza/SwiftTerm
+homepage: null
+description: Xterm/VT100 Terminal emulator library in Swift with AppKit, UIKit, WebAssembly, Web, headless frontends.
+kind: app
+platforms:
+  - ios
+categories:
+  - blog-cms
+stack:
+  - swiftui
+  - typescript
+license: MIT
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 1764
+  forks: 548
+  openIssues: 54
+  pushedAt: 2026-11-13T14:06:22Z
+  createdAt: 2019-03-27T02:52:33Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - JavaScript
+    - TypeScript
+    - Python
+    - Shell
+    - Metal
+  latestRelease:
+    tag: v1.99.3
+    publishedAt: 2026-11-06T19:51:03Z
+  defaultBranch: main
+  headSha: d4f52faaae413b2e69c728ad79cd225cdbebc042
+  isTemplate: false
+  topics:
+    - macos
+    - ios
+    - swift
+    - xterm-256color
+    - xterm
+    - uikit
+    - appkit
+    - vt100
+    - sixel
+    - imgcat
+    - terminal-engine
+    - ssh-connection
+    - ghostty
+    - kitty-graphics
+    - swift-embedded
+    - wasm
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.7
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 12.9
+  recency: 20
+  scorecard: 8.6
+  ci: 2
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:58.247Z

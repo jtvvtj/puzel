@@ -1,0 +1,70 @@
+id: coder__code-server
+name: code-server
+owner: coder
+repo: coder/code-server
+url: https://github.com/coder/code-server
+homepage: https://coder.com
+description: VS Code in the browser
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - express
+  - typescript
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 79853
+  forks: 6943
+  openIssues: 144
+  pushedAt: 2026-11-13T03:28:27Z
+  createdAt: 2019-02-27T16:50:41Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - HTML
+    - CSS
+    - HCL
+    - JavaScript
+  latestRelease:
+    tag: v4.145.2
+    publishedAt: 2026-11-07T01:28:11Z
+  defaultBranch: main
+  headSha: dda09f22fa51926c6c9c8a9fc26a6ad00759b2dc
+  isTemplate: false
+  topics:
+    - vscode
+    - vscode-remote
+    - ide
+    - remote-work
+    - development-environment
+    - dev-tools
+    - browser-ide
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:04.804Z

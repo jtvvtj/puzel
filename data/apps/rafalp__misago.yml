@@ -1,0 +1,70 @@
+id: rafalp__misago
+name: Misago
+owner: rafalp
+repo: rafalp/Misago
+url: https://github.com/rafalp/Misago
+homepage: http://misago-project.org
+description: Misago is fully featured modern forum application that is fast, scalable and responsive.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack:
+  - django
+  - docker
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2780
+  forks: 557
+  openIssues: 172
+  pushedAt: 2026-11-12T20:38:13Z
+  createdAt: 2012-06-22T14:24:02Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - Less
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: 0.39.6
+    publishedAt: 2026-06-19T18:40:11Z
+  defaultBranch: main
+  headSha: 4a37d19d3d9f74064c75cdda6856350b2daea5df
+  isTemplate: false
+  topics:
+    - forums
+    - forum
+    - django
+    - python
+    - docker
+    - htmx
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:08.810Z

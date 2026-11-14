@@ -1,0 +1,81 @@
+id: wardpearce__paaster
+name: paaster
+owner: WardPearce
+repo: WardPearce/paaster
+url: https://github.com/WardPearce/paaster
+homepage: https://paaster.io
+description: Paaster is a secure and user-friendly pastebin application that prioritizes privacy and simplicity. With end-to-end encryption and paste history, Paaster ensures that your pasted code remains confidential and accessible.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - files
+stack:
+  - svelte
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 569
+  forks: 28
+  openIssues: 2
+  pushedAt: 2026-11-14T00:20:17Z
+  createdAt: 2022-03-04T00:33:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - CSS
+    - JavaScript
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v3.6.2
+    publishedAt: 2026-10-21T22:54:51Z
+  defaultBranch: main
+  headSha: e9f5601000977302af52fde5a958cb33a181b243
+  isTemplate: false
+  topics:
+    - pastebin
+    - paaster
+    - e2ee
+    - paste
+    - store
+    - python
+    - docker
+    - s3
+    - b2
+    - drive
+    - rclone
+    - end-to-end-encryption
+    - privacy
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 8.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:42.715Z

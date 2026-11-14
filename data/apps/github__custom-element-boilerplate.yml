@@ -1,0 +1,58 @@
+id: github__custom-element-boilerplate
+name: custom-element-boilerplate
+owner: github
+repo: github/custom-element-boilerplate
+url: https://github.com/github/custom-element-boilerplate
+homepage: null
+description: Boilerplate for creating a custom element.
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 178
+  forks: 24
+  openIssues: 0
+  pushedAt: 2026-10-15T20:16:31Z
+  createdAt: 2018-06-25T18:52:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Dockerfile
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 4792a3ef7b3c30cd2f79d9362f9463a5468712a2
+  isTemplate: true
+  topics:
+    - web-components
+    - custom-elements
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.6
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 4.6
+  recency: 20
+  scorecard: 11.4
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:07:05.512Z

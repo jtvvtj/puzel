@@ -1,0 +1,70 @@
+id: 9001__copyparty
+name: copyparty
+owner: "9001"
+repo: 9001/copyparty
+url: https://github.com/9001/copyparty
+homepage: null
+description: Portable file server with accelerated resumable uploads, dedup, WebDAV, SFTP, FTP, TFTP, zeroconf, media indexer, thumbnails++ all in one file
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack: []
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 47351
+  forks: 1925
+  openIssues: 238
+  pushedAt: 2026-10-21T05:09:01Z
+  createdAt: 2019-05-26T15:28:33Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Shell
+    - CSS
+    - HTML
+    - Nix
+  latestRelease:
+    tag: v1.20.26
+    publishedAt: 2026-10-14T23:43:28Z
+  defaultBranch: hovudstraum
+  headSha: 1af7efeca858dcfa29f797d7ae93f22eb2fdecf0
+  isTemplate: false
+  topics:
+    - nas-frontend
+    - file-sharing
+    - file-server
+    - file-upload-server
+    - webdav-server
+    - ftp-server
+    - copyparty
+    - tftp-server
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 24.8
+  recency: 20
+  scorecard: 5.4
+  ci: 0
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:04.804Z

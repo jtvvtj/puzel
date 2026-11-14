@@ -1,0 +1,83 @@
+id: erudika__para
+name: para
+owner: Erudika
+repo: Erudika/para
+url: https://github.com/Erudika/para
+homepage: https://paraio.org
+description: Multitenant backend server for building web and mobile apps rapidly. The backend for busy developers. (self-hosted or hosted)
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+stack:
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 576
+  forks: 156
+  openIssues: 3
+  pushedAt: 2026-11-10T14:45:36Z
+  createdAt: 2014-03-09T22:31:26Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - HTML
+    - Shell
+    - Mustache
+    - Dockerfile
+  latestRelease:
+    tag: 1.57.0
+    publishedAt: 2026-10-09T09:43:44Z
+  defaultBranch: master
+  headSha: aadec55d6a661b525af2c0f257a059be25546dbf
+  isTemplate: false
+  topics:
+    - backend
+    - api-server
+    - json-api
+    - baas
+    - para
+    - java
+    - rest-api
+    - backend-as-a-service
+    - backend-server
+    - backend-service
+    - modular
+    - search-engine
+    - standalone-server
+    - back-end
+    - self-hosted
+    - backend-api
+    - rapid-prototyping
+    - serverless
+    - api
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 8.8
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:42.715Z

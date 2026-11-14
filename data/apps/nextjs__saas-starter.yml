@@ -1,0 +1,69 @@
+id: nextjs__saas-starter
+name: saas-starter
+owner: nextjs
+repo: nextjs/saas-starter
+url: https://github.com/nextjs/saas-starter
+homepage: https://next-saas-start.vercel.app
+description: Get started quickly with Next.js, Postgres, Stripe, and shadcn/ui.
+kind: template
+platforms:
+  - web
+categories:
+  - saas
+stack:
+  - nextjs
+  - react
+  - drizzle
+  - postgres
+  - tailwind
+  - shadcn
+  - stripe
+  - typescript
+license: MIT
+sources:
+  - top
+  - curated
+metrics:
+  stars: 16252
+  forks: 2748
+  openIssues: 23
+  pushedAt: 2025-12-11T22:35:37Z
+  createdAt: 2024-09-10T00:18:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 6e33e58b1e553a41fe22e6b941a7229a002de361
+  isTemplate: false
+  topics:
+    - nextjs
+    - postgres
+    - shadcn-ui
+    - stripe
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 58
+scoreBreakdown:
+  stars: 20.9
+  recency: 7
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: true
+updatedAt: 2026-11-14T00:22:52.227Z

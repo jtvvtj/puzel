@@ -1,0 +1,78 @@
+id: wppconnect-team__wppconnect-manager
+name: wppconnect-manager
+owner: wppconnect-team
+repo: wppconnect-team/wppconnect-manager
+url: https://github.com/wppconnect-team/wppconnect-manager
+homepage: https://github.com/wppconnect-team/wppconnect-manager#readme
+description: "Self-hosted web workspace for WPPConnect Server: manage sessions, QR pairing, chats, contacts, groups and media. React and TypeScript, with English/Portuguese and light/dark themes."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+stack:
+  - react
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 244
+  forks: 85
+  openIssues: 0
+  pushedAt: 2026-11-08T03:27:08Z
+  createdAt: 2021-03-18T19:37:12Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Dockerfile
+    - HTML
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-09-07T05:40:24Z
+  defaultBranch: main
+  headSha: a217fb8c696753158c70c3e8aa4ef2092b3d2015
+  isTemplate: false
+  topics:
+    - wppconnect-frontend
+    - wppconnect
+    - whatsapp
+    - whatsapp-web
+    - whatsapp-api
+    - chat
+    - docker
+    - react
+    - self-hosted
+    - session-management
+    - typescript
+    - wppconnect-manager
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 5.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:57.524Z

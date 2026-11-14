@@ -1,0 +1,86 @@
+id: linwooddev__butterfly
+name: Butterfly
+owner: LinwoodDev
+repo: LinwoodDev/Butterfly
+url: https://github.com/LinwoodDev/Butterfly
+homepage: https://butterfly.linwood.dev
+description: 🎨 Powerful, minimalistic, cross-platform, opensource note-taking app
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - docs
+  - productivity
+  - design
+stack:
+  - flutter
+  - kotlin-android
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 2100
+  forks: 160
+  openIssues: 58
+  pushedAt: 2026-11-12T19:38:26Z
+  createdAt: 2020-12-21T08:47:28Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - C++
+    - CMake
+    - HTML
+    - Inno Setup
+    - Java
+  latestRelease:
+    tag: v2.6.2
+    publishedAt: 2026-10-28T09:35:39Z
+  defaultBranch: develop
+  headSha: 7bd25d9a90c67703e8700e8243b01f7ddf502ddc
+  isTemplate: false
+  topics:
+    - flutter
+    - app
+    - notes-app
+    - android
+    - linux
+    - windows
+    - opensource
+    - customizable
+    - web
+    - dart
+    - drawing
+    - cross-platform
+    - note
+    - notes
+    - onenote
+    - dartlang
+    - note-taking
+    - writing
+    - productivity
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:40.540Z

@@ -1,0 +1,83 @@
+id: bardesss__arr-mcp
+name: arr-mcp
+owner: bardesss
+repo: bardesss/arr-mcp
+url: https://github.com/bardesss/arr-mcp
+homepage: null
+description: "One MCP server for the whole self-hosted media stack: Radarr, Sonarr, Whisparr, Lidarr, Prowlarr, Bazarr, Jellyfin, Plex, Seerr, SABnzbd, NZBGet, Transmission, qBittorrent, Profilarr, Cleanuparr, Reclaimerr, Dispatcharr, Shelfmark and Grimmory."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - hono
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 141
+  forks: 15
+  openIssues: 8
+  pushedAt: 2026-11-13T14:42:11Z
+  createdAt: 2026-08-04T13:01:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v1.84.0
+    publishedAt: 2026-11-12T06:42:56Z
+  defaultBranch: main
+  headSha: 9adb82acb11f09183ad4f72a91c8cd370d9957ea
+  isTemplate: false
+  topics:
+    - jellyfin
+    - mcp
+    - mcp-server
+    - prowlarr
+    - radarr
+    - sabnzbd
+    - seerr
+    - sonarr
+    - transmission
+    - plex
+    - qbittorrent
+    - lidarr
+    - arr
+    - ebooks
+    - homelab
+    - media-server
+    - model-context-protocol
+    - self-hosted
+    - selfhosted
+    - servarr
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 3.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:56.854Z

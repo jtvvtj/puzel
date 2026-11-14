@@ -1,0 +1,69 @@
+id: smp46__pingvin-share-x
+name: pingvin-share-x
+owner: smp46
+repo: smp46/pingvin-share-x
+url: https://github.com/smp46/pingvin-share-x
+homepage: https://smp46.github.io/pingvin-share-x/
+description: Pingvin Share X is a secure and easy self-hosted file sharing platform.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - files
+stack:
+  - typescript
+  - docker
+license: BSD-2-Clause
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 577
+  forks: 66
+  openIssues: 43
+  pushedAt: 2026-11-10T22:13:16Z
+  createdAt: 2025-09-16T01:39:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v2.1.1
+    publishedAt: 2026-11-06T22:45:17Z
+  defaultBranch: main
+  headSha: 452874ce7111c490042e29f531c307ec5a2d3574
+  isTemplate: false
+  topics:
+    - docker
+    - fileshare
+    - fork
+    - self-hosted
+    - share
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 8.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:51.978Z

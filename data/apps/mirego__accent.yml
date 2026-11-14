@@ -1,0 +1,71 @@
+id: mirego__accent
+name: accent
+owner: mirego
+repo: mirego/accent
+url: https://github.com/mirego/accent
+homepage: https://www.accent.reviews
+description: The first developer-oriented translation tool. True asynchronous flow between translators and your team.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - phoenix
+  - graphql
+  - typescript
+  - docker
+license: BSD-3-Clause
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1494
+  forks: 120
+  openIssues: 18
+  pushedAt: 2026-10-16T17:46:21Z
+  createdAt: 2018-03-20T00:42:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Elixir
+    - CSS
+    - JavaScript
+    - HTML
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: d0bda12d64b9d9cb45102dccf07990296639cf35
+  isTemplate: false
+  topics:
+    - elixir
+    - elixir-phoenix
+    - absinthe
+    - emberjs
+    - graphql
+    - ecto
+    - i18n
+    - accent
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 12.3
+  recency: 20
+  scorecard: 8.4
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:25.489Z

@@ -1,0 +1,83 @@
+id: globaleaks__globaleaks-whistleblowing-software
+name: globaleaks-whistleblowing-software
+owner: globaleaks
+repo: globaleaks/globaleaks-whistleblowing-software
+url: https://github.com/globaleaks/globaleaks-whistleblowing-software
+homepage: https://globaleaks.org
+description: GlobaLeaks is a free and open-source whistleblowing software enabling anyone to easily set up and maintain a secure reporting platform.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - angular
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1527
+  forks: 355
+  openIssues: 607
+  pushedAt: 2026-11-12T09:36:15Z
+  createdAt: 2012-08-30T18:07:46Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - HTML
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v5.0.101
+    publishedAt: 2026-10-28T17:54:03Z
+  defaultBranch: stable
+  headSha: 715257257da07919c420e65dc5d92b0720f9f6e6
+  isTemplate: false
+  topics:
+    - digital-human-rights
+    - anonymity
+    - security
+    - python
+    - twisted
+    - sqlalchemy
+    - tor
+    - libsodium
+    - open-source
+    - privacy
+    - angular
+    - digital-public-goods
+    - accessibility
+    - anticorruption
+    - debian
+    - free-software
+    - typescript
+    - whistleblowing
+    - bootstrap
+    - dompurify
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.4
+  scorecardDate: 2026-11-12T21:35:36Z
+  scorecardVulns: 0
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 12.4
+  recency: 20
+  scorecard: 11.1
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:34.456Z

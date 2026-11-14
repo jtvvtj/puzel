@@ -1,0 +1,61 @@
+id: tastejs__todomvc
+name: todomvc
+owner: tastejs
+repo: tastejs/todomvc
+url: https://github.com/tastejs/todomvc
+homepage: http://todomvc.com
+description: Helping you select a JavaScript framework - Todo apps for React.js, Angular, Vue and many more
+kind: example
+platforms:
+  - web
+categories:
+  - productivity
+stack:
+  - express
+license: NOASSERTION
+sources:
+  - top
+  - todomvc
+metrics:
+  stars: 28973
+  forks: 13695
+  openIssues: 21
+  pushedAt: 2026-06-06T23:35:53Z
+  createdAt: 2011-06-03T19:56:33Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+  latestRelease:
+    tag: 2.0.0
+    publishedAt: 2026-06-06T23:31:55Z
+  defaultBranch: master
+  headSha: ff43b02e59dfa604386bb382034b2cd07c2bcd8a
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 23
+  recency: 12
+  scorecard: 4.5
+  ci: 0
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: true
+updatedAt: 2026-11-14T00:23:17.280Z

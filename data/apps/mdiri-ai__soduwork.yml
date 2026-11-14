@@ -1,0 +1,85 @@
+id: mdiri-ai__soduwork
+name: SoduWork
+owner: mdiri-ai
+repo: mdiri-ai/SoduWork
+url: https://github.com/mdiri-ai/SoduWork
+homepage: https://www.soduwork.ai
+description: The AI-native engine for teams and their agents. Multi-harness, multi-agent, self-hosted.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+stack:
+  - electron
+  - fastapi
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 673
+  forks: 117
+  openIssues: 11
+  pushedAt: 2026-11-14T00:30:31Z
+  createdAt: 2026-10-29T02:43:14Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - CSS
+    - HTML
+    - Shell
+    - NSIS
+  latestRelease:
+    tag: v1.13.15
+    publishedAt: 2026-11-13T08:16:56Z
+  defaultBranch: main
+  headSha: 2cc9393cc7b03d14621be91939bf11318818e0f8
+  isTemplate: false
+  topics:
+    - agent-harness
+    - agent-orchestration
+    - agent-workflows
+    - ai-agents
+    - ai-workflows
+    - anti-slop
+    - harness
+    - human-in-the-loop
+    - multi-agent
+    - claude-code
+    - codex
+    - deepseek
+    - electron
+    - fastapi
+    - mcp
+    - opencode
+    - plugin-system
+    - self-hosted
+    - team-collaboration
+    - llm
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:28.219Z

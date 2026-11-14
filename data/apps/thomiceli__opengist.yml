@@ -1,0 +1,79 @@
+id: thomiceli__opengist
+name: opengist
+owner: thomiceli
+repo: thomiceli/opengist
+url: https://github.com/thomiceli/opengist
+homepage: https://opengist.io
+description: Self-hosted pastebin powered by Git, open-source alternative to Github Gist.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+stack:
+  - go
+  - tailwind
+  - typescript
+  - vite
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 3414
+  forks: 204
+  openIssues: 51
+  pushedAt: 2026-11-06T23:24:33Z
+  createdAt: 2023-04-10T20:58:35Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - Makefile
+    - Go Template
+    - Dockerfile
+  latestRelease:
+    tag: v1.15.3
+    publishedAt: 2026-10-21T11:31:50Z
+  defaultBranch: master
+  headSha: 2acf3dae87f9c3d536e0a870787941bbd06d0b46
+  isTemplate: false
+  topics:
+    - docker
+    - gist
+    - golang
+    - typescript
+    - go
+    - git
+    - opengist
+    - pastebin
+    - pastebin-service
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 15.3
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:00.138Z

@@ -1,0 +1,84 @@
+id: getlago__lago
+name: lago
+owner: getlago
+repo: getlago/lago
+url: https://github.com/getlago/lago
+homepage: https://www.getlago.com
+description: Open Source Metering and Usage Based Billing API ⭐️ Consumption tracking, Subscription management, Pricing iterations, Payment orchestration & Revenue analytics
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - analytics
+  - finance
+stack:
+  - react
+  - go
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 10834
+  forks: 787
+  openIssues: 11
+  pushedAt: 2026-11-13T08:15:26Z
+  createdAt: 2022-02-28T09:22:45Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Dockerfile
+    - Procfile
+  latestRelease:
+    tag: v1.57.0
+    publishedAt: 2026-11-05T14:46:30Z
+  defaultBranch: main
+  headSha: 63d2ddfcf3c6085e1286b4aa7101339ae6ddcac6
+  isTemplate: false
+  topics:
+    - billing
+    - fintech
+    - invoices
+    - payments
+    - usage-based-billing
+    - subscriptions
+    - metering
+    - pricing
+    - analytics
+    - open-source
+    - pricing-data-science
+    - self-hosted
+    - clickhouse
+    - react
+    - ruby
+    - go
+    - events
+    - ingestion
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 19.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:25.464Z

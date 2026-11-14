@@ -1,0 +1,95 @@
+id: melgarafael__deskcommcrm
+name: DeskcommCRM
+owner: melgarafael
+repo: melgarafael/DeskcommCRM
+url: https://github.com/melgarafael/DeskcommCRM
+homepage: https://deskcomm.com.br
+description: Open-source AI sales OS — self-hosted CRM with native AI agents + WhatsApp (WAHA). Open alternative to Kommo, Octadesk & Intercom for any business that sells by chat. MCP-ready, multi-tenant, LGPD.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - ecommerce
+  - chat
+  - ai
+  - crm-erp
+stack:
+  - nextjs
+  - react
+  - supabase
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 5404
+  forks: 1554
+  openIssues: 378
+  pushedAt: 2026-11-14T00:41:30Z
+  createdAt: 2026-04-28T20:00:33Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PLpgSQL
+    - Shell
+    - JavaScript
+    - Python
+    - CSS
+  latestRelease:
+    tag: v1.110.0
+    publishedAt: 2026-11-13T19:40:18Z
+  defaultBranch: main
+  headSha: df25973096875affdd4682845a0e55c07468bf5e
+  isTemplate: false
+  topics:
+    - ai
+    - crm
+    - lgpd
+    - nextjs
+    - nuvemshop
+    - rag
+    - supabase
+    - waha
+    - whatsapp
+    - ai-agents
+    - chatbot
+    - customer-support
+    - mcp
+    - open-source
+    - sales-automation
+    - self-hosted
+    - whatsapp-api
+    - open-source-crm
+    - whatsapp-crm
+    - kommo-alternative
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: pending
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 16.9
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:00.900Z

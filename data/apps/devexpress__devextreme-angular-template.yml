@@ -1,0 +1,67 @@
+id: devexpress__devextreme-angular-template
+name: devextreme-angular-template
+owner: DevExpress
+repo: DevExpress/devextreme-angular-template
+url: https://github.com/DevExpress/devextreme-angular-template
+homepage: https://js.devexpress.com/
+description: Responsive Application Layout Templates​ based on DevExtreme Angular Components
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - angular
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 120
+  forks: 46
+  openIssues: 12
+  pushedAt: 2026-11-12T03:04:51Z
+  createdAt: 2018-07-06T08:15:36Z
+  primaryLanguage: CSS
+  languages:
+    - CSS
+    - HTML
+    - TypeScript
+    - SCSS
+  latestRelease: null
+  defaultBranch: master
+  headSha: ea4267c7c0b65d570aa6a33e8524060f9c560b01
+  isTemplate: false
+  topics:
+    - devextreme
+    - angular
+    - template
+    - layout
+    - angular-admin-template
+    - angular-starter
+    - angular-application-template
+    - angular-layout-example
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:50:31.013Z

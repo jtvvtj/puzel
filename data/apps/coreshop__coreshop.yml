@@ -1,0 +1,75 @@
+id: coreshop__coreshop
+name: CoreShop
+owner: coreshop
+repo: coreshop/CoreShop
+url: https://github.com/coreshop/CoreShop
+homepage: http://www.coreshop.com
+description: CoreShop - Pimcore enhanced eCommerce
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+stack:
+  - react
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 292
+  forks: 168
+  openIssues: 18
+  pushedAt: 2026-11-11T09:03:31Z
+  createdAt: 2015-03-17T08:26:39Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - Gherkin
+    - Twig
+    - JavaScript
+    - SCSS
+  latestRelease:
+    tag: 2026.2.3
+    publishedAt: 2026-11-11T08:55:40Z
+  defaultBranch: 2026.x
+  headSha: 0b12374d7478b17dddba872f99b0ef156879635e
+  isTemplate: false
+  topics:
+    - ecommerce
+    - ecommerce-platform
+    - pimcore
+    - pimcore-ecommerce
+    - shop
+    - commerce
+    - e-commerce
+    - commerce-engine
+    - pimcore-plugin
+    - coreshop
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 6.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:04.804Z

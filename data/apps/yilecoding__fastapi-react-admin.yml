@@ -1,0 +1,91 @@
+id: yilecoding__fastapi-react-admin
+name: fastapi-react-admin
+owner: yilecoding
+repo: yilecoding/fastapi-react-admin
+url: https://github.com/yilecoding/fastapi-react-admin
+homepage: https://fra.wubunan.com
+description: Admin foundation on FastAPI + React 19 + shadcn/ui — row-level permissions, multi-tab that keeps state, approval workflow, permission-bound AI assistant, open API, S3 resumable uploads; PostgreSQL / SQL Server / MySQL
+kind: template
+platforms:
+  - web
+  - desktop
+categories:
+  - dashboard
+  - ai
+stack:
+  - react
+  - electron
+  - fastapi
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 207
+  forks: 127
+  openIssues: 16
+  pushedAt: 2026-11-13T14:23:21Z
+  createdAt: 2026-08-21T21:30:30Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - MDX
+    - JavaScript
+    - Astro
+    - CSS
+  latestRelease:
+    tag: v1.1.0
+    publishedAt: 2026-11-10T09:56:03Z
+  defaultBranch: main
+  headSha: 60359978026a0252bfb1b01599e313efdbf72a75
+  isTemplate: false
+  topics:
+    - admin-dashboard
+    - admin-template
+    - fastapi
+    - i18n
+    - monorepo
+    - playwright
+    - rbac
+    - react
+    - react19
+    - shadcn-ui
+    - sqlserver
+    - tailwindcss
+    - tanstack-query
+    - tanstack-router
+    - typescript
+    - ai-agent
+    - approval-workflow
+    - electron
+    - mcp
+    - postgresql
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:29.993Z

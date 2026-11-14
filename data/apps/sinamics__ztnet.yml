@@ -1,0 +1,79 @@
+id: sinamics__ztnet
+name: ztnet
+owner: sinamics
+repo: sinamics/ztnet
+url: https://github.com/sinamics/ztnet
+homepage: https://ztnet.network
+description: ZTNET - ZeroTier Web UI for Private Controllers with Multiuser and Organization Support.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - nextjs
+  - react
+  - trpc
+  - prisma
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1272
+  forks: 129
+  openIssues: 12
+  pushedAt: 2026-11-02T20:24:32Z
+  createdAt: 2023-03-26T20:26:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - JavaScript
+    - Go
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v0.8.7
+    publishedAt: 2026-11-02T17:52:57Z
+  defaultBranch: main
+  headSha: a326c9e436224da385f25b9f25365abf5e9ded8b
+  isTemplate: false
+  topics:
+    - tailwindcss
+    - zerotier
+    - zerotier-controller
+    - ztnet
+    - networking
+    - self-hosted
+    - web-ui
+    - zerotier-one
+    - nextjs14
+    - organization
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 11.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:47.660Z

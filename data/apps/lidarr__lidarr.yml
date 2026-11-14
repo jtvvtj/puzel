@@ -1,0 +1,69 @@
+id: lidarr__lidarr
+name: Lidarr
+owner: Lidarr
+repo: Lidarr/Lidarr
+url: https://github.com/Lidarr/Lidarr
+homepage: http://lidarr.audio/
+description: Looks and smells like Sonarr but made for music.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - react
+  - dotnet
+  - typescript
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5823
+  forks: 404
+  openIssues: 1060
+  pushedAt: 2026-11-08T16:01:11Z
+  createdAt: 2017-05-06T14:25:41Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - JavaScript
+    - TypeScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v3.1.6.5079
+    publishedAt: 2026-10-26T01:51:41Z
+  defaultBranch: develop
+  headSha: 28ab333eafa138a72319e4cd149c965e5a5af3b7
+  isTemplate: false
+  topics:
+    - hacktoberfest
+    - music
+    - nzb
+    - torrent
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 17.2
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:49.706Z

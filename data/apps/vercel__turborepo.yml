@@ -1,0 +1,68 @@
+id: vercel__turborepo
+name: turborepo
+owner: vercel
+repo: vercel/turborepo
+url: https://github.com/vercel/turborepo
+homepage: https://turborepo.dev
+description: The build system for coding agents.
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - rust
+  - typescript
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 31337
+  forks: 2492
+  openIssues: 5
+  pushedAt: 2026-11-13T22:07:45Z
+  createdAt: 2021-10-05T17:37:11Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - MDX
+    - JavaScript
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v2.11.11
+    publishedAt: 2026-11-11T18:30:22Z
+  defaultBranch: main
+  headSha: b7571c4e4b9fab26acfba1b2e0e6f87aefc3559f
+  isTemplate: false
+  topics:
+    - monorepo
+    - javascript
+    - typescript
+    - build-tool
+    - build-system
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 23.3
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:01.285Z

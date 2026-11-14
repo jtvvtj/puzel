@@ -1,0 +1,76 @@
+id: rubiin__ultimate-nest
+name: ultimate-nest
+owner: rubiin
+repo: rubiin/ultimate-nest
+url: https://github.com/rubiin/ultimate-nest
+homepage: null
+description: Starter template with blog clone as project
+kind: template
+platforms:
+  - web
+categories:
+  - blog-cms
+  - analytics
+stack:
+  - vue
+  - nestjs
+  - firebase
+  - postgres
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 437
+  forks: 56
+  openIssues: 1
+  pushedAt: 2026-11-12T11:59:27Z
+  createdAt: 2021-01-16T13:58:35Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - Shell
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v2.10.0
+    publishedAt: 2026-10-24T14:29:02Z
+  defaultBranch: master
+  headSha: ead55832b615d5b52af21b3e481abb6b5e1af21d
+  isTemplate: true
+  topics:
+    - vue
+    - nestjs
+    - nestjs-backend
+    - postgresql
+    - jwt
+    - mikroorm
+    - typescript
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 7.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:39.026Z

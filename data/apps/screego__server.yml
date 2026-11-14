@@ -1,0 +1,70 @@
+id: screego__server
+name: server
+owner: screego
+repo: screego/server
+url: https://github.com/screego/server
+homepage: https://app.screego.net
+description: screen sharing for developers https://screego.net/
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 10751
+  forks: 740
+  openIssues: 17
+  pushedAt: 2026-10-25T18:36:58Z
+  createdAt: 2020-07-16T18:46:51Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - HTML
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v1.12.6
+    publishedAt: 2026-09-27T11:38:58Z
+  defaultBranch: master
+  headSha: 324e98abbd9c61cfa01c94e7df904fa834e41925
+  isTemplate: false
+  topics:
+    - webrtc
+    - screensharing-tool
+    - privacy
+    - selfhosted
+    - docker
+    - go
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.5
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 19.4
+  recency: 20
+  scorecard: 6.8
+  ci: 10
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:18.017Z

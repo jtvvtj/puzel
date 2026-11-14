@@ -1,0 +1,87 @@
+id: baiibayu__srouter
+name: srouter
+owner: baiibayu
+repo: baiibayu/srouter
+url: https://github.com/baiibayu/srouter
+homepage: https://github.com/baiibayu/srouter
+description: Never hit rate limits again. One OpenAI-compatible endpoint for 60+ providers & 1,200+ models — smart auto-fallback, prompt compression, 60-language dashboard. Plug into Claude Code, Cursor, Codex & more. Free, open-source, self-hosted.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - dashboard
+  - ai
+stack:
+  - electron
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 64
+  forks: 11
+  openIssues: 3
+  pushedAt: 2026-11-09T14:15:12Z
+  createdAt: 2026-10-12T19:46:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.2.1
+    publishedAt: 2026-11-09T14:15:25Z
+  defaultBranch: main
+  headSha: 587402a1e3d5394250a0a6b2c267c5f2904e73ab
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agents
+    - ai-gateway
+    - api-gateway
+    - claude-code
+    - codex
+    - cursor
+    - docker
+    - electron
+    - free
+    - i18n
+    - llm
+    - llm-router
+    - nodejs
+    - open-source
+    - openai-compatible
+    - prompt-compression
+    - rate-limit
+    - self-hosted
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 0.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:05.562Z

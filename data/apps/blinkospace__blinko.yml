@@ -1,0 +1,79 @@
+id: blinkospace__blinko
+name: blinko
+owner: blinkospace
+repo: blinkospace/blinko
+url: https://github.com/blinkospace/blinko
+homepage: https://blinko.space
+description: An open-source, self-hosted personal AI note tool prioritizing privacy, built using TypeScript .
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - ai
+stack:
+  - nextjs
+  - react
+  - prisma
+  - postgres
+  - typescript
+  - docker
+  - kubernetes
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 11205
+  forks: 804
+  openIssues: 402
+  pushedAt: 2026-11-05T06:11:07Z
+  createdAt: 2024-10-23T10:04:59Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - Kotlin
+    - Shell
+  latestRelease:
+    tag: 1.8.9
+    publishedAt: 2026-11-05T02:51:35Z
+  defaultBranch: main
+  headSha: a1c71e67f653f88aabee93c6e5dc433ef5780d18
+  isTemplate: false
+  topics:
+    - markdown
+    - memos
+    - nextjs
+    - notebook
+    - openai
+    - self-hosted
+    - postgres
+    - react
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 19.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:44.798Z

@@ -1,0 +1,72 @@
+id: babybuddy__babybuddy
+name: babybuddy
+owner: babybuddy
+repo: babybuddy/babybuddy
+url: https://github.com/babybuddy/babybuddy
+homepage: http://docs.baby-buddy.net/
+description: "A :baby: buddy to help caregivers track sleep, feedings, diaper changes, tummy time and more to learn about and predict baby's needs without (as much) guess work."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+stack:
+  - django
+license: BSD-2-Clause
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2945
+  forks: 420
+  openIssues: 108
+  pushedAt: 2026-11-11T12:08:42Z
+  createdAt: 2017-10-22T20:02:57Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - SCSS
+    - HCL
+    - Shell
+  latestRelease:
+    tag: v2.11.0
+    publishedAt: 2026-09-19T16:20:56Z
+  defaultBranch: master
+  headSha: 376bb9456c96c37dd1813ad5b9fe86f4cc582dd7
+  isTemplate: false
+  topics:
+    - baby
+    - parents
+    - tracker
+    - self-hosted
+    - python
+    - django
+    - dashboard
+    - parenting
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:35.615Z

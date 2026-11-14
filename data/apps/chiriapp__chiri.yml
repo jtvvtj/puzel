@@ -1,0 +1,78 @@
+id: chiriapp__chiri
+name: chiri
+owner: chiriapp
+repo: chiriapp/chiri
+url: https://github.com/chiriapp/chiri
+homepage: null
+description: 🍃 Cross-platform CalDAV task management app.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+  - files
+stack:
+  - react
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: Zlib
+sources:
+  - github-search
+metrics:
+  stars: 413
+  forks: 15
+  openIssues: 25
+  pushedAt: 2026-11-13T01:04:32Z
+  createdAt: 2025-12-27T20:52:41Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Nix
+    - Objective-C
+    - Shell
+    - CSS
+  latestRelease:
+    tag: app-v1.0.0
+    publishedAt: 2026-08-13T18:36:48Z
+  defaultBranch: master
+  headSha: 6d119b311990ed07e121ada0bb78e48fb10a845e
+  isTemplate: false
+  topics:
+    - caldav
+    - caldav-client
+    - icalendar
+    - task-manager
+    - vtodo
+    - task-management
+    - tauri
+    - tauri-app
+    - nextcloud
+    - todo
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 7.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:46.893Z

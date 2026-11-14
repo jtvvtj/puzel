@@ -1,0 +1,67 @@
+id: contentful__template-marketing-webapp-nextjs
+name: template-marketing-webapp-nextjs
+owner: contentful
+repo: contentful/template-marketing-webapp-nextjs
+url: https://github.com/contentful/template-marketing-webapp-nextjs
+homepage: https://marketing-site.templates.contentful.com/?referrer=github
+description: Next.js marketing website starter template
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - graphql
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 121
+  forks: 105
+  openIssues: 5
+  pushedAt: 2026-11-11T22:21:37Z
+  createdAt: 2022-09-14T09:29:47Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 3678b8ef164347b2eac2569c2a5cbdab5df87a5a
+  isTemplate: true
+  topics:
+    - graphql
+    - nextjs
+    - typescript
+    - contentful
+    - marketing-website
+    - react
+    - starter-templates
+    - material-ui
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:07:21.053Z

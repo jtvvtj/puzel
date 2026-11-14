@@ -1,0 +1,65 @@
+id: nuxt-ui-templates__dashboard
+name: dashboard
+owner: nuxt-ui-templates
+repo: nuxt-ui-templates/dashboard
+url: https://github.com/nuxt-ui-templates/dashboard
+homepage: https://dashboard-template.nuxt.dev
+description: Nuxt Dashboard Template made with Nuxt UI.
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - nuxt
+  - vue
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1119
+  forks: 363
+  openIssues: 13
+  pushedAt: 2026-11-11T17:54:12Z
+  createdAt: 2024-01-11T14:12:22Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - TypeScript
+    - JavaScript
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 5fe43b8cc033a35a79e2c8432c64f70ab7ab1ef9
+  isTemplate: true
+  topics:
+    - dashboard
+    - nuxt
+    - nuxt-ui
+    - vue
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:09:40.749Z

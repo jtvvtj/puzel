@@ -1,0 +1,81 @@
+id: wavelog__wavelog
+name: wavelog
+owner: wavelog
+repo: wavelog/wavelog
+url: https://github.com/wavelog/wavelog
+homepage: https://www.wavelog.org
+description: Webbased Amateur Radio Logging Software - Log your contacts from everywhere!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 591
+  forks: 143
+  openIssues: 24
+  pushedAt: 2026-11-13T08:45:38Z
+  createdAt: 2024-01-15T15:37:48Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 3.2.5
+    publishedAt: 2026-11-07T08:26:53Z
+  defaultBranch: master
+  headSha: ca2ed3d4fdf2420a05fe2a0cb8b701e896669f71
+  isTemplate: false
+  topics:
+    - adif
+    - analytics
+    - clublog
+    - eqsl
+    - ham-radio
+    - hamradio
+    - hamradio-application
+    - hamradio-logbook
+    - logbook
+    - logging
+    - lotw
+    - qrzcom
+    - web
+    - webapp
+    - cabrillo
+    - self-hosted
+    - web-based-logger
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 8.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:52.984Z

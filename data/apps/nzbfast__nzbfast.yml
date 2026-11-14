@@ -1,0 +1,78 @@
+id: nzbfast__nzbfast
+name: nzbfast
+owner: nzbfast
+repo: nzbfast/nzbfast
+url: https://github.com/nzbfast/nzbfast
+homepage: https://nzbfast.github.io/nzbfast/
+description: "The fast Usenet downloader. One self-contained executable: line-rate downloads, one-pass verify and extract, poster wall, built-in indexer. Speaks the SABnzbd and NZBGet APIs, so Sonarr, Radarr, nzb360 and LunaSea connect unmodified"
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rust
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 157
+  forks: 6
+  openIssues: 9
+  pushedAt: 2026-11-13T05:46:40Z
+  createdAt: 2026-07-21T04:59:50Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - HTML
+    - Swift
+    - C#
+    - Shell
+    - Python
+  latestRelease:
+    tag: v1.10.0
+    publishedAt: 2026-11-10T15:59:22Z
+  defaultBranch: main
+  headSha: 7d00418f0b5fe2a645995c4aa82c8db2fd98876a
+  isTemplate: false
+  topics:
+    - cross-platform
+    - docker
+    - indexer
+    - newznab
+    - nntp
+    - nzb
+    - par2
+    - radarr
+    - reed-solomon
+    - rust
+    - self-hosted
+    - single-binary
+    - sonarr
+    - usenet
+    - yenc
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.4
+  scorecardDate: 2026-11-11T14:37:16Z
+  scorecardVulns: 3
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.1
+  recency: 20
+  scorecard: 11.1
+  ci: 10
+  license: 8
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -7
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:37.747Z

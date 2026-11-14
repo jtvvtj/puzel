@@ -1,0 +1,76 @@
+id: zoidsh__meru
+name: meru
+owner: zoidsh
+repo: zoidsh/meru
+url: https://github.com/zoidsh/meru
+homepage: https://meru.so
+description: ":postbox: Gmail desktop app for macOS, Windows & Linux (formerly Gmail Desktop)"
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - email
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - awesome-electron
+metrics:
+  stars: 1045
+  forks: 110
+  openIssues: 3
+  pushedAt: 2026-11-14T00:23:25Z
+  createdAt: 2016-04-25T14:14:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Objective-C++
+    - CSS
+    - JavaScript
+    - HTML
+    - NSIS
+  latestRelease:
+    tag: v3.64.2
+    publishedAt: 2026-11-05T17:12:41Z
+  defaultBranch: main
+  headSha: 76da8af289d567a5cdeb41ef8435c69191170ffd
+  isTemplate: false
+  topics:
+    - gmail
+    - electron
+    - macos
+    - windows
+    - linux
+    - app
+    - email
+    - gmail-desktop
+    - ubuntu
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 11
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:27.411Z

@@ -1,0 +1,77 @@
+id: onlyoffice__documentserver
+name: DocumentServer
+owner: ONLYOFFICE
+repo: ONLYOFFICE/DocumentServer
+url: https://github.com/ONLYOFFICE/DocumentServer
+homepage: https://www.onlyoffice.com/see-it-in-action
+description: "ONLYOFFICE Docs is a free collaborative online office suite comprising viewers and editors for texts, spreadsheets and presentations, forms and PDF, fully compatible with Office Open XML formats: .docx, .xlsx, .pptx and enabling collaborative editing in real time."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - forms
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 7127
+  forks: 1333
+  openIssues: 1137
+  pushedAt: 2026-11-13T11:49:08Z
+  createdAt: 2014-07-05T18:06:30Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+  latestRelease:
+    tag: v10.0.0
+    publishedAt: 2026-10-12T15:01:39Z
+  defaultBranch: master
+  headSha: 9d8ece172a2375d88b7170719d4e698155b66a10
+  isTemplate: false
+  topics:
+    - onlyoffice
+    - office
+    - word
+    - excel
+    - spreadsheet
+    - presentation
+    - docx
+    - xlsx
+    - pptx
+    - doc
+    - xls
+    - ppt
+    - collaboration
+    - collaborative
+    - odt
+    - ods
+    - odp
+    - node
+    - node-js
+    - nodejs
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 17.9
+  recency: 20
+  scorecard: 5.7
+  ci: 10
+  license: 8
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:09.198Z

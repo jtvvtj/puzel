@@ -1,0 +1,85 @@
+id: strapi__strapi
+name: strapi
+owner: strapi
+repo: strapi/strapi
+url: https://github.com/strapi/strapi
+homepage: https://strapi.io
+description: 🚀 Strapi is the leading open-source headless CMS. It’s 100% JavaScript/TypeScript, fully customizable, and developer-first.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - blog-cms
+stack:
+  - graphql
+  - typescript
+license: NOASSERTION
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 73483
+  forks: 10024
+  openIssues: 235
+  pushedAt: 2026-11-13T17:45:45Z
+  createdAt: 2015-09-30T15:34:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Handlebars
+    - Shell
+    - MDX
+    - HTML
+  latestRelease:
+    tag: v5.62.0
+    publishedAt: 2026-11-12T16:27:26Z
+  defaultBranch: develop
+  headSha: 6ed1be0fd1a0d37f25a0e0a74ecac2bebb9f14f3
+  isTemplate: false
+  topics:
+    - strapi
+    - nodejs
+    - api
+    - dashboard
+    - javascript
+    - graphql
+    - rest
+    - cms
+    - headless-cms
+    - jamstack
+    - customizable
+    - hacktoberfest
+    - mysql
+    - content-management
+    - cms-framework
+    - content-management-system
+    - typescript
+    - no-code
+    - posgresql
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 89
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 10.5
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.662Z

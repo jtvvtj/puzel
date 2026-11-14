@@ -1,0 +1,70 @@
+id: haraka__haraka
+name: Haraka
+owner: haraka
+repo: haraka/Haraka
+url: https://github.com/haraka/Haraka
+homepage: https://haraka.github.io
+description: A fast, highly extensible, and event driven SMTP server
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - email
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5636
+  forks: 719
+  openIssues: 0
+  pushedAt: 2026-11-12T14:55:01Z
+  createdAt: 2011-03-10T17:00:20Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+    - HTML
+    - Dockerfile
+    - Perl
+  latestRelease:
+    tag: v3.4.0
+    publishedAt: 2026-11-05T03:49:17Z
+  defaultBranch: master
+  headSha: cb3f762c71811b37b49ddb0f66a05b536847e89e
+  isTemplate: false
+  topics:
+    - smtp
+    - mta
+    - javascript
+    - spf
+    - dkim
+    - nodejs
+    - haraka
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.8
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 17.1
+  recency: 20
+  scorecard: 10.2
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:44.614Z

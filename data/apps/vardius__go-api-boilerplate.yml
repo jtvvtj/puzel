@@ -1,0 +1,85 @@
+id: vardius__go-api-boilerplate
+name: go-api-boilerplate
+owner: vardius
+repo: vardius/go-api-boilerplate
+url: https://github.com/vardius/go-api-boilerplate
+homepage: https://vardius.github.io/go-api-boilerplate/
+description: Go Server/API boilerplate using best practices DDD CQRS ES gRPC
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - auth
+stack:
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 968
+  forks: 138
+  openIssues: 0
+  pushedAt: 2026-11-13T02:09:37Z
+  createdAt: 2017-10-14T00:50:41Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - MDX
+    - CSS
+    - Astro
+    - JavaScript
+  latestRelease:
+    tag: v1.1.0
+    publishedAt: 2026-10-25T02:02:47Z
+  defaultBranch: master
+  headSha: ab346afd4740c3f83cd50e4760b25c20d1e619aa
+  isTemplate: true
+  topics:
+    - api
+    - restful
+    - ddd
+    - cqrs
+    - event-sourcing
+    - boilerplate
+    - starter-kit
+    - rpc
+    - grpc
+    - docker
+    - kubernetes
+    - helm-charts
+    - golang
+    - microservices
+    - oauth2
+    - best-practices
+    - connectrpc
+    - openapi
+    - showcase
+    - no-showcase
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 10.7
+  recency: 20
+  scorecard: 9.9
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:35.231Z

@@ -1,0 +1,72 @@
+id: go-shiori__shiori
+name: shiori
+owner: go-shiori
+repo: go-shiori/shiori
+url: https://github.com/go-shiori/shiori
+homepage: null
+description: Simple bookmark manager built with Go
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories: []
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 11862
+  forks: 645
+  openIssues: 91
+  pushedAt: 2026-10-26T17:20:27Z
+  createdAt: 2018-01-23T13:57:11Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Vue
+    - TypeScript
+    - Less
+    - HTML
+  latestRelease:
+    tag: v1.8.0
+    publishedAt: 2025-09-26T15:52:29Z
+  defaultBranch: master
+  headSha: aebb4021a56048eed4c8feb325399be5f46e5470
+  isTemplate: false
+  topics:
+    - go
+    - golang
+    - command-line
+    - bookmark-manager
+    - web-interface
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.4
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 19.8
+  recency: 20
+  scorecard: 6.6
+  ci: 2
+  license: 10
+  forks: 3.5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:53.912Z

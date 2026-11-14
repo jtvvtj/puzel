@@ -1,0 +1,85 @@
+id: api-platform__api-platform
+name: api-platform
+owner: api-platform
+repo: api-platform/api-platform
+url: https://github.com/api-platform/api-platform
+homepage: https://api-platform.com
+description: 🕸️ Create REST and GraphQL APIs, scaffold Jamstack webapps, stream changes in real-time.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - symfony
+  - graphql
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 9201
+  forks: 967
+  openIssues: 4
+  pushedAt: 2026-11-09T06:40:44Z
+  createdAt: 2015-03-06T21:46:05Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - Blade
+    - JavaScript
+    - Makefile
+    - HTML
+  latestRelease:
+    tag: v10.0.4
+    publishedAt: 2026-06-14T09:13:17Z
+  defaultBranch: main
+  headSha: fa951e6b2fc161306bf195891429b9ba7a769ae4
+  isTemplate: true
+  topics:
+    - api
+    - framework
+    - rest
+    - graphql
+    - json-ld
+    - hydra-api
+    - hypermedia-api
+    - hypermedia-client
+    - symfony
+    - symfony-bundle
+    - react
+    - php
+    - graphql-server
+    - vulcain
+    - mercure
+    - openapi
+    - jamstack
+    - nextjs
+    - api-platform
+    - frankenphp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 7.2
+  ci: 2
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:00.057Z

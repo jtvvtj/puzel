@@ -1,0 +1,76 @@
+id: thobiasn__tori-cli
+name: tori-cli
+owner: thobiasn
+repo: thobiasn/tori-cli
+url: https://github.com/thobiasn/tori-cli
+homepage: https://toricli.sh/
+description: Docker server monitoring without the stack. Metrics, logs, and alerts from your terminal. Single binary, zero exposed ports, SSH-only.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - analytics
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 320
+  forks: 13
+  openIssues: 1
+  pushedAt: 2026-11-10T16:53:59Z
+  createdAt: 2026-02-10T07:42:38Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v0.3.4
+    publishedAt: 2026-06-27T09:59:36Z
+  defaultBranch: main
+  headSha: 176038a1d4b136a436eec41e6119ce32b5fb8a70
+  isTemplate: false
+  topics:
+    - alerting
+    - cli
+    - devops
+    - docker
+    - docker-monitoring
+    - golang
+    - monitoring
+    - self-hosted
+    - server-monitoring
+    - tui
+    - prometheus-alternative
+    - remote-monitoring
+    - vps-monitor
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 6.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:19.847Z

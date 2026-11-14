@@ -1,0 +1,75 @@
+id: go-vikunja__vikunja
+name: vikunja
+owner: go-vikunja
+repo: go-vikunja/vikunja
+url: https://github.com/go-vikunja/vikunja
+homepage: https://vikunja.io
+description: The task manager you actually own.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 6042
+  forks: 831
+  openIssues: 189
+  pushedAt: 2026-11-14T00:06:11Z
+  createdAt: 2018-11-28T19:52:27Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Vue
+    - JavaScript
+    - SCSS
+    - Smarty
+  latestRelease:
+    tag: v2.8.0
+    publishedAt: 2026-11-05T20:44:21Z
+  defaultBranch: main
+  headSha: 293264397571be437c9bc9a32b4c492bd566dbc2
+  isTemplate: false
+  topics:
+    - golang
+    - todo
+    - todolist
+    - api
+    - todoapp
+    - self-hosted
+    - project-management
+    - vuejs
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 17.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:46.671Z

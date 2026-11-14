@@ -1,0 +1,80 @@
+id: shopnex-ai__shopnex
+name: shopnex
+owner: shopnex-ai
+repo: shopnex-ai/shopnex
+url: https://github.com/shopnex-ai/shopnex
+homepage: https://shopnex.ai
+description: Open-source Shopify alternative – self-hosted ecommerce with Liquid themes, admin dashboard and app SDK
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ecommerce
+  - blog-cms
+stack:
+  - astro
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 369
+  forks: 57
+  openIssues: 16
+  pushedAt: 2026-11-13T16:01:28Z
+  createdAt: 2025-03-14T13:45:04Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Liquid
+    - MDX
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.15.0
+    publishedAt: 2026-11-12T12:12:25Z
+  defaultBranch: main
+  headSha: 2651acc42b2d2a84eb7cf9e30032f615724cbf11
+  isTemplate: false
+  topics:
+    - ecommerce
+    - shopify
+    - headless
+    - liquid
+    - ecommerce-platform
+    - shopify-alternative
+    - dropshipping
+    - astro
+    - e-commerce
+    - multi-tenant
+    - open-source
+    - self-hosted
+    - storefront
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 7.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:10.887Z

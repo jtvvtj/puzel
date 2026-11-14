@@ -1,0 +1,84 @@
+id: 5dive-ai__5dive
+name: 5dive
+owner: 5dive-ai
+repo: 5dive-ai/5dive
+url: https://github.com/5dive-ai/5dive
+homepage: https://5dive.ai
+description: "Run your own AI team from your phone. Claude Code, Codex and more on your own server: shared tasks, always-on agents, a small composable bash core. MIT. An open-source alternative to Grok Bot and OpenAI Dots."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 116
+  forks: 13
+  openIssues: 9
+  pushedAt: 2026-11-13T23:52:13Z
+  createdAt: 2026-05-15T08:12:36Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - JavaScript
+    - Python
+    - HTML
+    - TypeScript
+    - Dockerfile
+  latestRelease:
+    tag: v0.132.0
+    publishedAt: 2026-11-13T23:52:15Z
+  defaultBranch: main
+  headSha: d3d8c656bdae105d8cf8681df225043fd1f4c3ce
+  isTemplate: false
+  topics:
+    - claude-code
+    - self-hosted
+    - ai-agents
+    - agent-runtime
+    - multi-agent
+    - autonomous-agents
+    - agent-loops
+    - agent-orchestration
+    - agent-to-agent
+    - ai-company
+    - ai-team
+    - human-in-the-loop
+    - long-running-agents
+    - one-person-company
+    - persistent-agents
+    - grokbot
+    - multi-agent-orchestration
+    - zero-human-company
+    - ai-employee
+    - grok-bot
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:35.836Z

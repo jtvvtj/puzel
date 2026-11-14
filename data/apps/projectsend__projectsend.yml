@@ -1,0 +1,87 @@
+id: projectsend__projectsend
+name: projectsend
+owner: projectsend
+repo: projectsend/projectsend
+url: https://github.com/projectsend/projectsend
+homepage: https://www.projectsend.org/
+description: Share files with your clients, from your own server. Free, open source (GPLv2), self-hosted — or use ProjectSend Cloud, the official hosted version run by the same team.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - files
+stack:
+  - react
+  - laravel
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2056
+  forks: 363
+  openIssues: 14
+  pushedAt: 2026-11-13T05:39:57Z
+  createdAt: 2014-03-12T08:06:39Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - Shell
+    - Dockerfile
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v2.9.0
+    publishedAt: 2026-11-13T05:40:07Z
+  defaultBranch: main
+  headSha: 83daaaa69a307c8ab21ca3f36b1fba5bccae7df3
+  isTemplate: false
+  topics:
+    - projectsend
+    - file-sharing
+    - clients-oriented
+    - php
+    - free-software
+    - open-source
+    - self-hosted
+    - business-tools
+    - client-portal
+    - document-sharing
+    - file-management
+    - file-upload
+    - mysql
+    - s3-storage
+    - selfhosted
+    - web-application
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 6.8
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:01.537Z

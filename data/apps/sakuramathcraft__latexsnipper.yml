@@ -1,0 +1,75 @@
+id: sakuramathcraft__latexsnipper
+name: LaTeXSnipper
+owner: SakuraMathcraft
+repo: SakuraMathcraft/LaTeXSnipper
+url: https://github.com/SakuraMathcraft/LaTeXSnipper
+homepage: https://latexsnipper.interknot.dpdns.org/
+description: Formula Recognition & Office Editing | Handwriting & PDF to LaTeX/Markdown | Secure API Integrations.
+kind: template
+platforms:
+  - web
+categories:
+  - media
+  - education
+stack: []
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1106
+  forks: 59
+  openIssues: 0
+  pushedAt: 2026-11-13T04:25:15Z
+  createdAt: 2025-10-01T06:54:46Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C#
+    - JavaScript
+    - Typst
+    - Inno Setup
+    - PowerShell
+  latestRelease:
+    tag: v3.3.0-LTS
+    publishedAt: 2026-11-11T05:19:44Z
+  defaultBranch: main
+  headSha: 87093d6afae64f3b9f3ec748511e1585016481c6
+  isTemplate: true
+  topics:
+    - deep-learning
+    - pytorch
+    - im2latex
+    - image2text
+    - latex-ocr
+    - pdf-to-markdown
+    - transformer
+    - autoencoder
+    - mathematics
+    - onnxruntime
+    - math-ocr
+    - ocr-python
+    - pdf2markdown
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:03.216Z

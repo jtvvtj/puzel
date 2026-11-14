@@ -1,0 +1,84 @@
+id: rootprint__rootprint
+name: rootprint
+owner: rootprint
+repo: rootprint/rootprint
+url: https://github.com/rootprint/rootprint
+homepage: https://rootprint.io
+description: Open-source, self-hosted logs and traces with full-text search directly on S3-compatible object storage.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - sveltekit
+  - svelte
+  - hono
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 444
+  forks: 19
+  openIssues: 5
+  pushedAt: 2026-11-12T13:51:48Z
+  createdAt: 2026-03-06T21:09:08Z
+  primaryLanguage: Svelte
+  languages:
+    - Svelte
+    - TypeScript
+    - Bru
+    - CSS
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v0.4.7
+    publishedAt: 2026-11-12T13:53:36Z
+  defaultBranch: main
+  headSha: 2824a46d28afdceea5355d2c62abbf72e9bbd734
+  isTemplate: false
+  topics:
+    - hono
+    - log-management
+    - logging
+    - observability
+    - opentelemetry
+    - quickwit
+    - self-hosted
+    - svelte
+    - sveltekit
+    - tracing
+    - full-text-search
+    - log-search
+    - object-storage
+    - s3
+    - traces
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 7.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:54.158Z

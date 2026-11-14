@@ -1,0 +1,72 @@
+id: coreui__coreui-free-angular-admin-template
+name: coreui-free-angular-admin-template
+owner: coreui
+repo: coreui/coreui-free-angular-admin-template
+url: https://github.com/coreui/coreui-free-angular-admin-template
+homepage: https://coreui.io/product/free-angular-admin-template/
+description: CoreUI for Angular 22 free admin template based on Bootstrap 5
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - angular
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1827
+  forks: 1271
+  openIssues: 0
+  pushedAt: 2026-11-13T14:55:24Z
+  createdAt: 2017-08-15T09:28:40Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - TypeScript
+    - SCSS
+  latestRelease:
+    tag: 5.7.43
+    publishedAt: 2026-11-13T14:55:33Z
+  defaultBranch: main
+  headSha: ff237396da9a285f0ad2b9839b5713ca4a535d23
+  isTemplate: false
+  topics:
+    - bootstrap
+    - angular
+    - angular-cli
+    - admin-dashboard
+    - admin
+    - admin-panel
+    - dashboard
+    - dashboard-templates
+    - bootstrap-5
+    - template
+    - scss
+    - admin-template
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 13
+  recency: 20
+  scorecard: 6.3
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:10.712Z

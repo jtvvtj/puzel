@@ -1,0 +1,80 @@
+id: devdock-ai__claude-unlimited
+name: claude-unlimited
+owner: DevDock-AI
+repo: DevDock-AI/claude-unlimited
+url: https://github.com/DevDock-AI/claude-unlimited
+homepage: https://github.com/DevDock-AI/claude-unlimited#readme
+description: Rotate Claude and GPT subscriptions and API keys seamlessly inside the Claude Code CLI — switch on usage limits without interrupting your session, all from a local dashboard. 100% local.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - saas
+  - dashboard
+  - devtools
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 346
+  forks: 48
+  openIssues: 0
+  pushedAt: 2026-11-12T18:22:30Z
+  createdAt: 2026-08-21T16:16:37Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Swift
+    - HTML
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v1.6.0
+    publishedAt: 2026-11-12T18:25:52Z
+  defaultBranch: main
+  headSha: 6e85837d6a5e815362631bbd448f05b807257503
+  isTemplate: false
+  topics:
+    - ai-tools
+    - anthropic
+    - chatgpt
+    - claude
+    - claude-code
+    - codex
+    - dashboard
+    - developer-tools
+    - llm
+    - openai
+    - proxy
+    - python
+    - rate-limiting
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:14.019Z

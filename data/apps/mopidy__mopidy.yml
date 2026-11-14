@@ -1,0 +1,64 @@
+id: mopidy__mopidy
+name: mopidy
+owner: mopidy
+repo: mopidy/mopidy
+url: https://github.com/mopidy/mopidy
+homepage: https://mopidy.com
+description: Mopidy is an extensible music server written in Python
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 8611
+  forks: 731
+  openIssues: 154
+  pushedAt: 2026-11-02T22:19:38Z
+  createdAt: 2009-12-23T14:25:36Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - CSS
+    - Roff
+    - Shell
+  latestRelease:
+    tag: v4.0.5
+    publishedAt: 2026-10-16T10:46:27Z
+  defaultBranch: main
+  headSha: a314faaafc048879072e191a88d579abb1098d46
+  isTemplate: false
+  topics:
+    - python
+    - mopidy
+    - music-player
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 18.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:03.179Z

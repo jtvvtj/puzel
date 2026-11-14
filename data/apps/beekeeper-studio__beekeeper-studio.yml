@@ -1,0 +1,86 @@
+id: beekeeper-studio__beekeeper-studio
+name: beekeeper-studio
+owner: beekeeper-studio
+repo: beekeeper-studio/beekeeper-studio
+url: https://github.com/beekeeper-studio/beekeeper-studio
+homepage: https://www.beekeeperstudio.io
+description: Modern and easy to use database GUI & SQL client for MySQL, Postgres, SQLite, SQL Server, ClickHouse, and more. Linux, MacOS, and Windows.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - vue
+  - electron
+  - postgres
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-electron
+metrics:
+  stars: 23891
+  forks: 1679
+  openIssues: 1158
+  pushedAt: 2026-11-13T21:40:20Z
+  createdAt: 2019-07-23T18:12:33Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - SCSS
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v6.2.2
+    publishedAt: 2026-11-06T20:31:12Z
+  defaultBranch: master
+  headSha: 0bb8bdbd2fa9ca933fc39d83502ac6c484ffe18d
+  isTemplate: false
+  topics:
+    - sql
+    - windows-app
+    - mac-app
+    - linux-app
+    - electron
+    - mysql
+    - sql-server
+    - sqlite
+    - postgresql
+    - cockroachdb
+    - firebird
+    - mariadb
+    - mssql
+    - datagrip-alternative
+    - dbeaver-alternative
+    - database-client
+    - database-gui
+    - database-management
+    - postgres
+    - sql-editor
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 22.3
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 3
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:38.339Z

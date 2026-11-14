@@ -1,0 +1,77 @@
+id: monoscope-tech__monoscope
+name: monoscope
+owner: monoscope-tech
+repo: monoscope-tech/monoscope
+url: https://github.com/monoscope-tech/monoscope
+homepage: https://monoscopehq.com
+description: Monoscope lets you ingest and explore your logs, traces and metrics. We store these in S3 compatible buckets. Query in natural language via LLMs.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - analytics
+  - ai
+stack:
+  - tailwind
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2102
+  forks: 92
+  openIssues: 13
+  pushedAt: 2026-11-14T00:55:28Z
+  createdAt: 2022-01-07T18:46:04Z
+  primaryLanguage: Haskell
+  languages:
+    - Haskell
+    - HTML
+    - TypeScript
+    - PLpgSQL
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.6.31
+    publishedAt: 2026-10-10T22:15:08Z
+  defaultBranch: master
+  headSha: 4f5a39a0785c15ae220ca9789e482f2d3d71d32a
+  isTemplate: false
+  topics:
+    - haskell
+    - logs
+    - metrics
+    - monitoring
+    - observability
+    - opentelemetry
+    - s3
+    - self-hosted
+    - timescaledb
+    - tracing
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:24.511Z

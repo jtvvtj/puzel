@@ -1,0 +1,71 @@
+id: iv-org__invidious
+name: invidious
+owner: iv-org
+repo: iv-org/invidious
+url: https://github.com/iv-org/invidious
+homepage: https://invidious.io
+description: Invidious is an alternative front-end to YouTube
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 25985
+  forks: 2912
+  openIssues: 386
+  pushedAt: 2026-11-13T23:11:56Z
+  createdAt: 2018-02-07T00:43:42Z
+  primaryLanguage: Crystal
+  languages:
+    - Crystal
+    - HTML
+    - JavaScript
+    - CSS
+    - Python
+    - Shell
+  latestRelease:
+    tag: v2.20261113.0
+    publishedAt: 2026-11-13T23:11:28Z
+  defaultBranch: master
+  headSha: 85ac5468241f037c7d82e53f3bea5897e8e1ca9b
+  isTemplate: false
+  topics:
+    - invidious
+    - watch
+    - agplv3
+    - youtube
+    - video
+    - youtube-video
+    - libre
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 22.6
+  recency: 20
+  scorecard: 7.5
+  ci: 2
+  license: 8
+  forks: 4.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:53.630Z

@@ -1,0 +1,84 @@
+id: flipt-io__flipt
+name: flipt
+owner: flipt-io
+repo: flipt-io/flipt
+url: https://github.com/flipt-io/flipt
+homepage: https://flipt.io
+description: Enterprise-ready, Git native feature management solution
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - devtools
+stack:
+  - react
+  - go
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4948
+  forks: 320
+  openIssues: 37
+  pushedAt: 2026-11-13T22:16:45Z
+  createdAt: 2016-11-05T00:09:07Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - CUE
+    - Shell
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v2.14.1
+    publishedAt: 2026-10-23T02:55:24Z
+  defaultBranch: v2
+  headSha: c21ce15b8d302f1c385e677424433e056a7dde23
+  isTemplate: false
+  topics:
+    - go
+    - feature-flags
+    - golang
+    - continuous-delivery
+    - feature-toggles
+    - grpc
+    - react
+    - devops
+    - devtools
+    - observability
+    - opentelemetry
+    - typescript
+    - gitops
+    - grpc-gateway
+    - cloudnative
+    - hacktoberfest
+    - redux
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.8
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 16.6
+  recency: 20
+  scorecard: 10.2
+  ci: 2
+  license: 3
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:09.512Z

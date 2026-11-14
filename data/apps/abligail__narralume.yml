@@ -1,0 +1,76 @@
+id: abligail__narralume
+name: narralume
+owner: abligail
+repo: abligail/narralume
+url: https://github.com/abligail/narralume
+homepage: https://app.narralume.me
+description: Open-source AI-assisted writing studio for long-form fiction. 故事设定、正文版本、AI 协作、审稿与交付一体化的长篇小说写作工具。
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - forms
+stack:
+  - react
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 128
+  forks: 33
+  openIssues: 4
+  pushedAt: 2026-10-22T17:23:12Z
+  createdAt: 2026-08-20T16:16:58Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - PowerShell
+    - JavaScript
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.2.0
+    publishedAt: 2026-08-21T17:09:32Z
+  defaultBranch: main
+  headSha: f9f3f7f0d4a79fde23519b8d7817927a558450ee
+  isTemplate: false
+  topics:
+    - ai-writing
+    - novel-writing
+    - novel-writing-assistant
+    - creative-writing
+    - llm
+    - long-form-writing
+    - self-hosted
+    - storytelling
+    - writing-tool
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:14.253Z

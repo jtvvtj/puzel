@@ -1,0 +1,64 @@
+id: mastodon__mastodon-android
+name: mastodon-android
+owner: mastodon
+repo: mastodon/mastodon-android
+url: https://github.com/mastodon/mastodon-android
+homepage: https://app.joinmastodon.org/android
+description: Official Android app for Mastodon
+kind: app
+platforms:
+  - android
+categories:
+  - social
+  - productivity
+stack:
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - top
+metrics:
+  stars: 2079
+  forks: 339
+  openIssues: 400
+  pushedAt: 2026-11-13T04:20:58Z
+  createdAt: 2022-01-14T10:44:03Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - AIDL
+    - Ruby
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v2.13.7
+    publishedAt: 2026-11-11T14:24:16Z
+  defaultBranch: master
+  headSha: 9ae49ec403719a8894903e011a9ad71c91c71c0d
+  isTemplate: false
+  topics:
+    - android
+    - mastodon
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:17.282Z

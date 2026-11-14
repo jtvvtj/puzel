@@ -1,0 +1,84 @@
+id: neptunehub__audiomuse-ai
+name: AudioMuse-AI
+owner: NeptuneHub
+repo: NeptuneHub/AudioMuse-AI
+url: https://github.com/NeptuneHub/AudioMuse-AI
+homepage: https://neptunehub.github.io/AudioMuse-AI/
+description: "AudioMuse-AI uses sonic analysis to rediscover forgotten songs, uncover hidden connections in your music library, and generate intelligent playlists for Navidrome, Jellyfin, LMS, Lyrion, Emby and Plex: no metadata or external services required."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+  - education
+stack:
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2945
+  forks: 171
+  openIssues: 9
+  pushedAt: 2026-11-13T16:25:46Z
+  createdAt: 2025-05-24T08:12:12Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - CSS
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v3.7.1
+    publishedAt: 2026-11-05T12:23:11Z
+  defaultBranch: main
+  headSha: 78ba4921903d376f7372dbd1470bdbeb351818d7
+  isTemplate: false
+  topics:
+    - jellyfin
+    - playlist
+    - docker
+    - k3s
+    - kubernetes
+    - llm
+    - librosa
+    - navidrome
+    - sonic-analysis
+    - jellyfin-plugin
+    - onnx
+    - clap
+    - emby
+    - lyrion
+    - smart-playlists
+    - music
+    - self-hosted
+    - plex
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:14.779Z

@@ -1,0 +1,74 @@
+id: rainbow-me__rainbow
+name: rainbow
+owner: rainbow-me
+repo: rainbow-me/rainbow
+url: https://github.com/rainbow-me/rainbow
+homepage: https://rainbow.me
+description: 🌈‒ the Ethereum wallet that lives in your pocket
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - finance
+stack:
+  - react-native
+  - expo
+  - react
+  - graphql
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - top
+  - open-source-ios-apps
+metrics:
+  stars: 4402
+  forks: 768
+  openIssues: 2
+  pushedAt: 2026-11-13T21:00:43Z
+  createdAt: 2019-03-20T16:46:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Swift
+    - Objective-C
+    - Java
+    - Shell
+  latestRelease:
+    tag: v2.0.48
+    publishedAt: 2026-11-09T05:36:39Z
+  defaultBranch: develop
+  headSha: f9797f7f77f49e5ad5ae61e0890a7f17184591ba
+  isTemplate: false
+  topics:
+    - react-native
+    - ethereum
+    - rainbow
+    - defi
+    - ethereum-wallet
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 7.4
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 16.2
+  recency: 20
+  scorecard: 11.1
+  ci: 2
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:17.282Z

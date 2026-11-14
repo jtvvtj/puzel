@@ -1,0 +1,61 @@
+id: langchain-ai__langchain-nextjs-template
+name: langchain-nextjs-template
+owner: langchain-ai
+repo: langchain-ai/langchain-nextjs-template
+url: https://github.com/langchain-ai/langchain-nextjs-template
+homepage: https://langchain-nextjs-template.vercel.app
+description: LangChain + Next.js starter template
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - supabase
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2550
+  forks: 572
+  openIssues: 23
+  pushedAt: 2026-11-10T05:32:33Z
+  createdAt: 2023-07-28T23:20:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 07f6fa1287f03be0d8e79871ba29850159a9245f
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:09.823Z

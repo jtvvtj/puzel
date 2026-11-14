@@ -1,0 +1,73 @@
+id: zeabur-oss__zeabur
+name: zeabur
+owner: zeabur-oss
+repo: zeabur-oss/zeabur
+url: https://github.com/zeabur-oss/zeabur
+homepage: https://oss.zeabur.com/zeabur
+description: Self-hosted PaaS on your own Kubernetes.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rust
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 679
+  forks: 113
+  openIssues: 69
+  pushedAt: 2026-11-13T18:51:36Z
+  createdAt: 2026-10-24T07:25:39Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Shell
+    - Nix
+    - CSS
+    - Go Template
+  latestRelease:
+    tag: v0.2.0
+    publishedAt: 2026-11-08T08:25:18Z
+  defaultBranch: main
+  headSha: 030d833a5fb1be6fd6108cacff5adb97ca68e6a2
+  isTemplate: false
+  topics:
+    - databases
+    - deployment
+    - docker-compose
+    - internal-developer-platform
+    - kubernetes
+    - paas
+    - self-hosted
+    - zeabur
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:27.261Z

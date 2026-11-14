@@ -1,0 +1,67 @@
+id: kavinsood__yaos
+name: yaos
+owner: kavinsood
+repo: kavinsood/yaos
+url: https://github.com/kavinsood/yaos
+homepage: https://yaos.dev
+description: A zero-terminal, real-time sync engine powered by your own Cloudflare Worker.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+license: 0BSD
+sources:
+  - github-search
+metrics:
+  stars: 1077
+  forks: 104
+  openIssues: 2
+  pushedAt: 2026-11-07T22:24:35Z
+  createdAt: 2026-02-16T15:39:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: 2.1.1
+    publishedAt: 2026-08-27T19:50:25Z
+  defaultBranch: main
+  headSha: 154e87dd3252de759525957863cbbdbcb5352e02
+  isTemplate: false
+  topics:
+    - cloudflare-workers
+    - crdt
+    - obsidian
+    - obsidian-plugin
+    - real-time
+    - self-hosted
+    - sync
+    - yjs
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:57.335Z

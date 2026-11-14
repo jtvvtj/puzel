@@ -1,0 +1,81 @@
+id: glanceapp__glance
+name: glance
+owner: glanceapp
+repo: glanceapp/glance
+url: https://github.com/glanceapp/glance
+homepage: null
+description: A self-hosted dashboard that puts all your feeds in one place
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - landing
+  - analytics
+stack:
+  - go
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 38177
+  forks: 1523
+  openIssues: 225
+  pushedAt: 2026-11-07T15:59:44Z
+  createdAt: 2024-04-27T18:55:38Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - JavaScript
+    - CSS
+    - Go Template
+    - Dockerfile
+  latestRelease:
+    tag: v0.8.8
+    publishedAt: 2026-11-07T15:59:45Z
+  defaultBranch: main
+  headSha: 53aec7f392ca72143870dcb45526ec7c80a68f32
+  isTemplate: false
+  topics:
+    - dashboard
+    - homepage
+    - rss
+    - self-hosted
+    - docker
+    - feed-reader
+    - aggregator
+    - startpage
+    - reddit
+    - youtube
+    - go
+    - monitoring
+    - rss-reader
+    - homelab
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 24
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:34.456Z

@@ -1,0 +1,89 @@
+id: hyscaler__hycanvas
+name: HyCanvas
+owner: hyscaler
+repo: hyscaler/HyCanvas
+url: https://github.com/hyscaler/HyCanvas
+homepage: https://hycanvas.com
+description: "Open-source Canva alternative you can self-host: graphics, slides, video, whiteboards and docs. AGPL-3.0."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+  - design
+stack:
+  - nextjs
+  - react
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 285
+  forks: 47
+  openIssues: 3
+  pushedAt: 2026-11-13T09:34:29Z
+  createdAt: 2026-06-21T12:55:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - JavaScript
+    - PLpgSQL
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.3.21
+    publishedAt: 2026-11-13T09:37:35Z
+  defaultBranch: development
+  headSha: f9d6ddb10e7ad403c4d285b04db846cddf0cdd7b
+  isTemplate: false
+  topics:
+    - design-editor
+    - design-tool
+    - graphic-design
+    - presentations
+    - self-hosted
+    - whiteboard
+    - collaboration
+    - generative-ai
+    - golang
+    - image-editor
+    - nextjs
+    - open-source
+    - react
+    - typescript
+    - video-editor
+    - canva-alternative
+    - agpl
+    - docker
+    - mcp-server
+    - alternative-to-canva
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 6.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:37.727Z

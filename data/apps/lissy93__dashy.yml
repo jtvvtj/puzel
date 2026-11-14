@@ -1,0 +1,84 @@
+id: lissy93__dashy
+name: dashy
+owner: lissy93
+repo: lissy93/dashy
+url: https://github.com/lissy93/dashy
+homepage: https://dashy.to
+description: 🚀 A self-hostable personal dashboard built for you. Includes status-checking, widgets, themes, icon packs, a UI editor and tons more!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - landing
+  - productivity
+stack:
+  - vue
+  - express
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - awesome-vue
+  - github-search
+metrics:
+  stars: 26995
+  forks: 1966
+  openIssues: 15
+  pushedAt: 2026-11-13T21:34:56Z
+  createdAt: 2021-02-28T10:35:44Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - JavaScript
+    - SCSS
+    - HTML
+    - CSS
+    - Shell
+  latestRelease:
+    tag: 4.9.0
+    publishedAt: 2026-10-23T13:13:23Z
+  defaultBranch: master
+  headSha: fc204e45fae4b0857cdaace68142d4f9f4a3ccd6
+  isTemplate: false
+  topics:
+    - dashboard
+    - self-hosted
+    - vue
+    - docker
+    - startpage
+    - homepage
+    - homelab
+    - nodejs
+    - awesome
+    - mit
+    - organization
+    - productivity
+    - pwa
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 87
+scoreBreakdown:
+  stars: 22.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:40.521Z

@@ -1,0 +1,74 @@
+id: duckbugio__flock
+name: flock
+owner: duckbugio
+repo: duckbugio/flock
+url: https://github.com/duckbugio/flock
+homepage: https://roost.duckbug.io
+description: Autonomous AI dev-team bot
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - go
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 495
+  forks: 6
+  openIssues: 0
+  pushedAt: 2026-11-09T14:55:19Z
+  createdAt: 2026-06-08T15:48:15Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Dockerfile
+    - Go Template
+    - Jinja
+    - JavaScript
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: ffd5c4715a3134bec5df024adcf95c3c5f4d83fe
+  isTemplate: false
+  topics:
+    - ai-agent
+    - anthropic
+    - autonomous-agents
+    - chatbot
+    - claude
+    - claude-code
+    - code-review
+    - golang
+    - llm
+    - self-hosted
+    - telegram-bot
+    - vk-bot
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:46.439Z

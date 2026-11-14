@@ -1,0 +1,73 @@
+id: devilcoolyue__agentbox
+name: agentbox
+owner: devilcoolyue
+repo: devilcoolyue/agentbox
+url: https://github.com/devilcoolyue/agentbox
+homepage: null
+description: Self-hosted browser workspace for Claude Code and Codex CLI, with Docker sessions, terminal, files, Git, and usage tracking.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 272
+  forks: 11
+  openIssues: 0
+  pushedAt: 2026-11-13T10:05:02Z
+  createdAt: 2026-09-28T03:32:41Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - TypeScript
+    - Python
+    - CSS
+    - Rust
+  latestRelease:
+    tag: v0.1.20
+    publishedAt: 2026-11-12T10:15:57Z
+  defaultBranch: main
+  headSha: 73b26b3da2b3e98afb7aae5a5281e0f618c448dc
+  isTemplate: false
+  topics:
+    - ai-coding
+    - claude-code
+    - codex
+    - docker
+    - golang
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 6.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:43.833Z

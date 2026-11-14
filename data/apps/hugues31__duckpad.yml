@@ -1,0 +1,73 @@
+id: hugues31__duckpad
+name: duckpad
+owner: hugues31
+repo: hugues31/duckpad
+url: https://github.com/hugues31/duckpad
+homepage: https://hugues31.github.io/duckpad/
+description: The data transformation tool the open-source community deserves.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 319
+  forks: 10
+  openIssues: 0
+  pushedAt: 2026-11-13T23:21:49Z
+  createdAt: 2026-10-25T07:57:16Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - Astro
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.22.0
+    publishedAt: 2026-11-13T23:40:08Z
+  defaultBranch: main
+  headSha: ee428998bd8010c96fd318121393ba9e126ffe09
+  isTemplate: false
+  topics:
+    - data-engineering
+    - duckdb
+    - data-lineage
+    - data-pipeline
+    - data-preparation
+    - etl
+    - low-code
+    - python
+    - self-hosted
+    - sql
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 6.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:25.702Z

@@ -1,0 +1,81 @@
+id: bigsk1__voice-chat-ai
+name: voice-chat-ai
+owner: bigsk1
+repo: bigsk1/voice-chat-ai
+url: https://github.com/bigsk1/voice-chat-ai
+homepage: null
+description: 🎙️ Speak with AI - Run locally using Ollama, OpenAI, Anthropic or xAI - Speech uses SparkTTS, OpenAI, ElevenLabs, Kokoro, xAI and more
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - fastapi
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 470
+  forks: 111
+  openIssues: 0
+  pushedAt: 2026-11-02T01:16:06Z
+  createdAt: 2024-06-13T20:47:30Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.4.1
+    publishedAt: 2026-09-25T03:56:19Z
+  defaultBranch: main
+  headSha: 409e87f79b47ea1dbbd566aa686356d6db8f1d1c
+  isTemplate: false
+  topics:
+    - ai-voice
+    - ollama
+    - selfhosted
+    - tts
+    - ai-speech
+    - whisper-ai
+    - elevenlabs-api
+    - fastapi
+    - xai
+    - anthropic-claude
+    - ai-voice-agent
+    - conversational-ai
+    - voice-ai
+    - webrtc
+    - typecast
+    - xai-tts
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:01.764Z

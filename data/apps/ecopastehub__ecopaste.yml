@@ -1,0 +1,78 @@
+id: ecopastehub__ecopaste
+name: EcoPaste
+owner: EcoPasteHub
+repo: EcoPasteHub/EcoPaste
+url: https://github.com/EcoPasteHub/EcoPaste
+homepage: https://ecopaste.cn
+description: 🎉跨平台的剪贴板管理工具 | Cross-platform clipboard management tool
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 7585
+  forks: 413
+  openIssues: 130
+  pushedAt: 2026-11-14T00:59:34Z
+  createdAt: 2024-05-31T07:52:50Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Python
+    - JavaScript
+    - SCSS
+    - HTML
+  latestRelease:
+    tag: v1.1.0
+    publishedAt: 2026-07-22T03:23:25Z
+  defaultBranch: master
+  headSha: 5139d30b0f4c1309356a9b308c05092f1038bc9b
+  isTemplate: false
+  topics:
+    - macos
+    - tauri
+    - windows
+    - clipboard
+    - rust
+    - cross-platform
+    - linux
+    - clipboard-manager
+    - application
+    - desktop-app
+    - desktop-application
+    - tauri-app
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 18.2
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:38.764Z

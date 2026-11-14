@@ -1,0 +1,78 @@
+id: moltis-org__moltis
+name: moltis
+owner: moltis-org
+repo: moltis-org/moltis
+url: https://github.com/moltis-org/moltis
+homepage: https://moltis.org
+description: A secure persistent personal agent server in Rust. One binary, sandboxed execution, multi-provider LLMs, voice, memory, Telegram, WhatsApp, Discord, Teams, and MCP tools. Secure by design, runs on your hardware.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - rust
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2959
+  forks: 364
+  openIssues: 77
+  pushedAt: 2026-10-23T19:29:30Z
+  createdAt: 2026-01-29T19:36:31Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - HTML
+    - TypeScript
+    - JavaScript
+    - Swift
+    - TeX
+  latestRelease:
+    tag: "20261023.01"
+    publishedAt: 2026-10-23T19:29:03Z
+  defaultBranch: main
+  headSha: 8a12400dc10551dfb9a6b568414b91a343ef2d5d
+  isTemplate: false
+  topics:
+    - rust
+    - ai-agent
+    - ai-assistant
+    - llm
+    - mcp
+    - sandbox
+    - self-hosted
+    - single-binary
+    - telegram-bot
+    - voice-assistant
+    - clawdbot
+    - openclaw
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:14.779Z

@@ -1,0 +1,87 @@
+id: elkimek__get-based
+name: get-based
+owner: elkimek
+repo: elkimek/get-based
+url: https://github.com/elkimek/get-based
+homepage: https://getbased.health
+description: Private, local-first health intelligence for labs, 51 curated SNPs, wearables, light exposure, Biology Scores, optional AI, encrypted sync, sharing, and Agent Access.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ai
+  - health
+stack:
+  - svelte
+  - tailwind
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 164
+  forks: 34
+  openIssues: 2
+  pushedAt: 2026-11-13T05:54:12Z
+  createdAt: 2026-02-14T11:38:30Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - CSS
+    - HTML
+    - Shell
+    - Python
+  latestRelease:
+    tag: v1.27.0
+    publishedAt: 2026-11-02T08:29:24Z
+  defaultBranch: main
+  headSha: 2050237023444a68df2f53401720e8c276247625
+  isTemplate: false
+  topics:
+    - ai
+    - biomarkers
+    - blood-work
+    - evidence-based
+    - health
+    - local-first
+    - open-source
+    - pwa
+    - blood-test
+    - dashboard
+    - free
+    - health-dashboard
+    - lab-results
+    - pdf-import
+    - privacy-first
+    - self-hosted
+    - biomarker-tracking
+    - dna
+    - genetics
+    - snp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 4.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:32.978Z

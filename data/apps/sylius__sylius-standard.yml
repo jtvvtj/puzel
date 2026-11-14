@@ -1,0 +1,69 @@
+id: sylius__sylius-standard
+name: Sylius-Standard
+owner: Sylius
+repo: Sylius/Sylius-Standard
+url: https://github.com/Sylius/Sylius-Standard
+homepage: https://sylius.com
+description: Sylius app skeleton
+kind: template
+platforms:
+  - web
+categories:
+  - ecommerce
+stack:
+  - symfony
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 279
+  forks: 376
+  openIssues: 1
+  pushedAt: 2026-11-13T02:05:14Z
+  createdAt: 2013-09-08T13:43:34Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - Makefile
+    - Twig
+  latestRelease:
+    tag: v2.3.0
+    publishedAt: 2026-10-05T13:43:14Z
+  defaultBranch: "2.3"
+  headSha: 671e85c79727b5d093fd3ea3df58f8144293f372
+  isTemplate: true
+  topics:
+    - sylius
+    - php
+    - symfony-application
+    - symfony
+    - ecommerce
+    - ecommerce-platform
+    - ecommerce-framework
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 6.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:05.665Z

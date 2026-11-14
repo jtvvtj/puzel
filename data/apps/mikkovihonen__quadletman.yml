@@ -1,0 +1,71 @@
+id: mikkovihonen__quadletman
+name: quadletman
+owner: mikkovihonen
+repo: mikkovihonen/quadletman
+url: https://github.com/mikkovihonen/quadletman
+homepage: https://mikkovihonen.github.io/quadletman/
+description: Web application for managing rootless podman containers with quadlets and systemd
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - tailwind
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 70
+  forks: 1
+  openIssues: 26
+  pushedAt: 2026-11-02T02:57:36Z
+  createdAt: 2026-03-12T13:57:37Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - Shell
+    - CSS
+    - Jinja
+  latestRelease:
+    tag: v0.5.5-beta
+    publishedAt: 2026-04-13T13:04:47Z
+  defaultBranch: main
+  headSha: 7916fdd469990054bd7663f159b3ad6866c3c99d
+  isTemplate: false
+  topics:
+    - linux
+    - podman
+    - podman-systemd
+    - rootless-container
+    - rootless-podman
+    - systemd
+    - quadlet
+    - quadlets
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 1.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:42.681Z

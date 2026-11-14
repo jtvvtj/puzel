@@ -1,0 +1,92 @@
+id: ever-co__ever-gauzy
+name: ever-gauzy
+owner: ever-co
+repo: ever-co/ever-gauzy
+url: https://github.com/ever-co/ever-gauzy
+homepage: https://gauzy.co
+description: Ever® Gauzy™ - Open Business Management Platform (ERP/CRM/HRM/ATS/PM) - https://gauzy.co
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - saas
+  - productivity
+  - finance
+  - crm-erp
+stack:
+  - react
+  - angular
+  - electron
+  - nestjs
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 8813
+  forks: 1340
+  openIssues: 163
+  pushedAt: 2026-11-13T22:38:00Z
+  createdAt: 2019-06-02T09:47:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - HTML
+    - JavaScript
+    - Dockerfile
+    - Gherkin
+  latestRelease:
+    tag: v111.142.11
+    publishedAt: 2026-10-29T04:06:35Z
+  defaultBranch: develop
+  headSha: 9e8e3833b1fc7a5e5a8e6915668c6710bd5d855b
+  isTemplate: false
+  topics:
+    - hr
+    - salary
+    - accounting
+    - expenses
+    - billing
+    - productivity
+    - time-tracker
+    - team-management
+    - invoices
+    - invoicing
+    - bookkeeping
+    - payroll
+    - crm
+    - erp
+    - timetracking
+    - time-tracking
+    - crm-platform
+    - human-resources
+    - issue-tracker
+    - project-management
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: pending
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 18.7
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 8
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:04.266Z

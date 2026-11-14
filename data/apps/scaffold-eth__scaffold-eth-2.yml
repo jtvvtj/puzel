@@ -1,0 +1,75 @@
+id: scaffold-eth__scaffold-eth-2
+name: scaffold-eth-2
+owner: scaffold-eth
+repo: scaffold-eth/scaffold-eth-2
+url: https://github.com/scaffold-eth/scaffold-eth-2
+homepage: https://scaffoldeth.io
+description: Open source forkable Ethereum dev stack
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - tailwind
+  - typescript
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2070
+  forks: 1363
+  openIssues: 12
+  pushedAt: 2026-10-13T16:31:59Z
+  createdAt: 2022-09-19T14:19:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Solidity
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v0.0.37
+    publishedAt: 2024-04-16T16:04:45Z
+  defaultBranch: main
+  headSha: 87557d93c8c5c7c7c366002729f0fac8599f2fbb
+  isTemplate: true
+  topics:
+    - daisyui
+    - dapp
+    - ethereum
+    - ethersjs
+    - hardhat
+    - nextjs
+    - rainbowkit
+    - solidity
+    - starter-kit
+    - tailwindcss
+    - typescript
+    - wagmi
+    - viem
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 13.5
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:26.816Z

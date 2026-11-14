@@ -1,0 +1,88 @@
+id: askvalet__valet
+name: valet
+owner: askvalet
+repo: askvalet/valet
+url: https://github.com/askvalet/valet
+homepage: https://askvalet.dev
+description: Talk to your homelab. A self-hosted, open-source, AI-native homepage.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - landing
+  - ai
+  - iot
+stack:
+  - react
+  - hono
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 65
+  forks: 2
+  openIssues: 0
+  pushedAt: 2026-11-13T20:16:54Z
+  createdAt: 2026-10-29T23:03:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+    - Python
+    - Astro
+  latestRelease:
+    tag: v0.6.3
+    publishedAt: 2026-11-13T00:01:23Z
+  defaultBranch: master
+  headSha: 8082bc0eaf58742d007c7f5cdf6d858b12eb1a1b
+  isTemplate: false
+  topics:
+    - dashboard
+    - homelab
+    - homepage
+    - self-hosted
+    - ai-assistant
+    - docker
+    - home-assistant
+    - homelab-dashboard
+    - llm
+    - mcp
+    - ollama
+    - plex
+    - react
+    - selfhosted
+    - startpage
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:10.060Z

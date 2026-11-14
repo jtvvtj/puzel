@@ -1,0 +1,86 @@
+id: twentyhq__twenty
+name: twenty
+owner: twentyhq
+repo: twentyhq/twenty
+url: https://github.com/twentyhq/twenty
+homepage: https://twenty.com
+description: The open alternative to Salesforce, designed for AI.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - crm-erp
+stack:
+  - react
+  - nestjs
+  - graphql
+  - postgres
+  - typescript
+license: NOASSERTION
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 60898
+  forks: 10083
+  openIssues: 70
+  pushedAt: 2026-11-14T00:22:08Z
+  createdAt: 2022-12-01T13:04:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+    - Python
+    - SCSS
+  latestRelease:
+    tag: twenty/v2.58.0
+    publishedAt: 2026-11-13T15:31:27Z
+  defaultBranch: main
+  headSha: 1dd1c249ad213de6883be5296deb3bbba8420a22
+  isTemplate: false
+  topics:
+    - crm
+    - customer
+    - graphql
+    - marketing
+    - react
+    - sales
+    - typescript
+    - crm-system
+    - nestjs
+    - reactjs
+    - web
+    - monorepo
+    - open-source
+    - postgresql
+    - good-first-issue
+    - hacktoberfest
+    - javascript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: pending
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.915Z

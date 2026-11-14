@@ -1,0 +1,83 @@
+id: neosianexus__siteping
+name: SitePing
+owner: NeosiaNexus
+repo: NeosiaNexus/SitePing
+url: https://github.com/NeosiaNexus/SitePing
+homepage: https://siteping.dev
+description: "Open-source, self-hosted alternative to Marker.io: clients annotate your site, anchored to the DOM; your team triages in a React inbox. Widget, server, Prisma & Drizzle stores."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - forms
+stack:
+  - nextjs
+  - react
+  - prisma
+  - drizzle
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 89
+  forks: 26
+  openIssues: 51
+  pushedAt: 2026-11-12T20:00:28Z
+  createdAt: 2026-04-02T16:04:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: screenshot-storage-v0.2.2
+    publishedAt: 2026-11-09T01:29:20Z
+  defaultBranch: main
+  headSha: f637d4965a0d025f8ff63378e4dec7d0501c01ca
+  isTemplate: false
+  topics:
+    - annotation
+    - nextjs
+    - prisma
+    - shadow-dom
+    - typescript
+    - client-feedback
+    - feedback-widget
+    - visual-feedback
+    - bug-reporting
+    - bugherd-alternative
+    - drizzle
+    - marker-io-alternative
+    - open-source
+    - qa
+    - react
+    - self-hosted
+    - website-feedback
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 8.3
+  scorecardDate: 2026-11-12T20:00:31Z
+  scorecardVulns: 4
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 2.1
+  recency: 20
+  scorecard: 12.5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:44.426Z

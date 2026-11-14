@@ -1,0 +1,88 @@
+id: namesmt__starter-monorepo
+name: starter-monorepo
+owner: NamesMT
+repo: NamesMT/starter-monorepo
+url: https://github.com/NamesMT/starter-monorepo
+homepage: https://starter-monorepo.isthe.top
+description: Monorepo with 🤖 AI goodies | LLM Chat | 🔥Hono + OpenAPI & RPC, Nuxt, Convex, SST Ion, WorkOS AuthKit, Tanstack Query, Shadcn, UnoCSS, Spreadsheet I18n, Lingo.dev, grammY Telegram Bot
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - chat
+  - ai
+stack:
+  - nuxt
+  - vue
+  - hono
+  - shadcn
+  - typescript
+  - tailwind
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 190
+  forks: 13
+  openIssues: 9
+  pushedAt: 2026-10-27T16:18:59Z
+  createdAt: 2024-04-01T07:10:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - CSS
+    - JavaScript
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: v5.0.0
+    publishedAt: 2026-09-21T05:22:07Z
+  defaultBranch: main
+  headSha: 7e1e16d8c95df588be17abeb9a85f177ccf6c598
+  isTemplate: true
+  topics:
+    - boilerplate
+    - fullstack
+    - hono
+    - kinde
+    - nuxt
+    - rpc
+    - shadcn
+    - starter
+    - unocss
+    - vue
+    - tanstack-query
+    - arktype
+    - openapi
+    - scalar
+    - vue-query
+    - ai
+    - monorepo
+    - i18n
+    - convex
+    - llm
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:00.222Z

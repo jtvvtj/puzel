@@ -1,0 +1,79 @@
+id: avadsa25__codec
+name: codec
+owner: AVADSA25
+repo: AVADSA25/codec
+url: https://github.com/AVADSA25/codec
+homepage: https://opencodec.org/
+description: Open-Source Intelligent Command Layer
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 107
+  forks: 9
+  openIssues: 0
+  pushedAt: 2026-11-12T08:42:16Z
+  createdAt: 2026-03-24T16:24:14Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - Shell
+    - Swift
+    - CSS
+  latestRelease:
+    tag: v3.2.0
+    publishedAt: 2026-05-29T09:25:09Z
+  defaultBranch: main
+  headSha: 7eacc504dae089ceb019215afe1a5c0d95c2d22e
+  isTemplate: false
+  topics:
+    - llm-agent
+    - llm-agent-framework
+    - local-ai
+    - local-ai-agents
+    - local-ai-development
+    - local-ai-llm
+    - mac-os
+    - mlx
+    - open-source
+    - opensource-projects
+    - python-automation
+    - qwen
+    - self-hosted
+    - self-hosted-ai
+    - voice-assistant
+    - voice-assistant-ai
+    - voice-assistant-free
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:48.402Z

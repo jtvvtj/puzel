@@ -1,0 +1,75 @@
+id: mateusz-bak__openreads
+name: openreads
+owner: mateusz-bak
+repo: mateusz-bak/openreads
+url: https://github.com/mateusz-bak/openreads
+homepage: null
+description: A mobile books tracker written in Flutter that respects your privacy.
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - flutter
+  - kotlin-android
+license: GPL-2.0
+sources:
+  - awesome-flutter
+  - open-source-ios-apps
+  - github-search
+metrics:
+  stars: 1676
+  forks: 128
+  openIssues: 22
+  pushedAt: 2026-11-12T22:39:12Z
+  createdAt: 2021-04-20T19:16:47Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - CMake
+    - C++
+    - Ruby
+    - C
+    - Swift
+  latestRelease:
+    tag: v2.11.0
+    publishedAt: 2025-09-09T21:55:54Z
+  defaultBranch: master
+  headSha: 6ce6d2073bc8697eedfc4f36ae22212e983c8da5
+  isTemplate: false
+  topics:
+    - android
+    - books
+    - flutter
+    - mobile
+    - flutter-app
+    - flutter-apps
+    - open-source
+    - opensource
+    - openlibrary
+    - privacy
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:49.083Z

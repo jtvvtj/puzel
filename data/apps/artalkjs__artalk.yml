@@ -1,0 +1,92 @@
+id: artalkjs__artalk
+name: Artalk
+owner: ArtalkJS
+repo: ArtalkJS/Artalk
+url: https://github.com/ArtalkJS/Artalk
+homepage: https://artalk.js.org
+description: 🌌  Your Self-hosted Comment System. | 自托管评论系统
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - chat
+  - social
+  - analytics
+  - mobile-ui
+stack:
+  - react
+  - vue
+  - solid
+  - go
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2366
+  forks: 213
+  openIssues: 78
+  pushedAt: 2026-11-06T17:20:29Z
+  createdAt: 2018-10-02T09:53:12Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Vue
+    - SCSS
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: v2.10.1
+    publishedAt: 2026-10-25T15:33:33Z
+  defaultBranch: master
+  headSha: bc46a433bfe211d3b1af8a1ed8228b094b2d30f6
+  isTemplate: false
+  topics:
+    - comment-system
+    - blog
+    - self-hosted
+    - golang
+    - comments
+    - vanilla-js
+    - artalk
+    - commenting
+    - comments-widget
+    - components
+    - go
+    - messenger
+    - react
+    - solidjs
+    - telegram
+    - typescript
+    - ui-components
+    - vue
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 14
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:35.614Z

@@ -1,0 +1,84 @@
+id: enterpilot__gomodel
+name: GoModel
+owner: ENTERPILOT
+repo: ENTERPILOT/GoModel
+url: https://github.com/ENTERPILOT/GoModel
+homepage: https://gomodel.enterpilot.io/?utm_source=github_desc
+description: AI gateway / AI control plane / AI proxy written in Go. Unified OpenAI-compatible and Anthropic-compatible API for OpenAI, Anthropic, Gemini, Groq, xAI, Ollama, vLLM and more. A LiteLLM alternative with observability, guardrails, streaming, cost tracking, intelligent routing, sticky sessions, failover, real-time logs and usage tracking. Prod ready.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+  - media
+stack:
+  - svelte
+  - go
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1320
+  forks: 134
+  openIssues: 58
+  pushedAt: 2026-11-13T20:29:20Z
+  createdAt: 2025-12-05T21:26:31Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Svelte
+    - Shell
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v0.2.3
+    publishedAt: 2026-11-08T19:21:45Z
+  defaultBranch: main
+  headSha: b4a489647854e23e85cecad192e06aea9896064c
+  isTemplate: false
+  topics:
+    - proxy
+    - ai-gateway
+    - anthropic
+    - go
+    - golang
+    - groq
+    - llm
+    - llm-gateway
+    - observability
+    - ollama
+    - openai
+    - openai-compatible
+    - openai-compatible-api
+    - openai-compatible-proxy-server
+    - litellm-alternative
+    - litellm
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.9
+  scorecardDate: 2026-11-13T20:04:14Z
+  scorecardVulns: 8
+ci:
+  state: failure
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 10.4
+  ci: 2
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:40.196Z

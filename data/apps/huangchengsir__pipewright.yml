@@ -1,0 +1,75 @@
+id: huangchengsir__pipewright
+name: pipewright
+owner: huangchengsir
+repo: huangchengsir/pipewright
+url: https://github.com/huangchengsir/pipewright
+homepage: null
+description: Lightweight self-hosted CI/CD + deployment + ops platform in a single Go binary | 轻量自托管 CI/CD·部署·运维一体化平台,单二进制零依赖
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 160
+  forks: 38
+  openIssues: 2
+  pushedAt: 2026-11-12T05:47:12Z
+  createdAt: 2026-05-30T09:22:11Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Vue
+    - TSQL
+    - Python
+    - CSS
+  latestRelease:
+    tag: v2.3.0
+    publishedAt: 2026-11-12T05:53:58Z
+  defaultBranch: master
+  headSha: ecfe41a66a75f7bd050d0c26b9bd68144798a631
+  isTemplate: false
+  topics:
+    - ci-cd
+    - continuous-deployment
+    - deployment
+    - devops
+    - docker
+    - golang
+    - pipeline
+    - self-hosted
+    - vue3
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:34.367Z

@@ -1,0 +1,88 @@
+id: pelican__panel
+name: panel
+owner: pelican
+repo: pelican/panel
+url: https://github.com/pelican/panel
+homepage: https://pelican.dev
+description: Free, open source game server management panel built on Laravel and Docker.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - games
+stack:
+  - laravel
+  - tailwind
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2431
+  forks: 324
+  openIssues: 2
+  pushedAt: 2026-11-13T23:35:26Z
+  createdAt: 2024-03-19T08:25:11Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - CSS
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.0.0-rc.2
+    publishedAt: 2026-10-22T16:29:49Z
+  defaultBranch: main
+  headSha: 6095ceaf9e01810a58cfd1c80505292449c0569e
+  isTemplate: false
+  topics:
+    - laravel
+    - docker
+    - php
+    - free
+    - opensource
+    - server
+    - management
+    - admin
+    - panel
+    - game
+    - hacktoberfest
+    - egg
+    - pterodactyl
+    - filamentphp
+    - pelican
+    - game-panel
+    - game-server-hosting
+    - game-servers
+    - self-hosted
+    - selfhosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 14.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:42.716Z

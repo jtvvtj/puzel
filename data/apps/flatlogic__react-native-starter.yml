@@ -1,0 +1,72 @@
+id: flatlogic__react-native-starter
+name: react-native-starter
+owner: flatlogic
+repo: flatlogic/react-native-starter
+url: https://github.com/flatlogic/react-native-starter
+homepage: https://reactnativestarter.com
+description: 🚀A powerful react native starter template that bootstraps development of your mobile application
+kind: template
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - typescript
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2510
+  forks: 788
+  openIssues: 2
+  pushedAt: 2026-11-05T17:05:37Z
+  createdAt: 2018-07-24T13:17:22Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Ruby
+    - Objective-C
+    - Python
+    - Shell
+    - Kotlin
+  latestRelease:
+    tag: v4.0.1
+    publishedAt: 2025-01-27T12:03:04Z
+  defaultBranch: master
+  headSha: 43b29db47793b71d2ba08e63088487d185c60d0b
+  isTemplate: true
+  topics:
+    - react-native
+    - starter-kit
+    - template
+    - react-native-starter
+    - react-native-template
+    - redux
+    - expo
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 14.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:49.556Z

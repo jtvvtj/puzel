@@ -1,0 +1,81 @@
+id: treefrogframework__treefrog-framework
+name: treefrog-framework
+owner: treefrogframework
+repo: treefrogframework/treefrog-framework
+url: https://github.com/treefrogframework/treefrog-framework
+homepage: https://www.treefrogframework.org
+description: "TreeFrog Framework : High-speed C++ MVC Framework for Web Application"
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - postgres
+  - mongodb
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 1386
+  forks: 227
+  openIssues: 4
+  pushedAt: 2026-11-13T17:20:17Z
+  createdAt: 2012-12-08T13:17:01Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - JavaScript
+    - QMake
+    - Batchfile
+    - C
+    - HTML
+  latestRelease:
+    tag: v2.12.1
+    publishedAt: 2026-08-08T12:53:58Z
+  defaultBranch: master
+  headSha: 88b240163329d964d40a63d4277dce66210bc986
+  isTemplate: false
+  topics:
+    - websocket
+    - mongodb
+    - redis
+    - mysql
+    - postgresql
+    - json
+    - cbor
+    - orm
+    - webserver
+    - webapp
+    - cross-platform
+    - mvc
+    - cpp
+    - memcached
+    - web
+    - c-plus-plus
+    - template
+    - framework
+    - sql
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.3
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:36.708Z

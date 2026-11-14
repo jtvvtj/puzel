@@ -1,0 +1,86 @@
+id: cgoinglove__thursday-agent
+name: thursday-agent
+owner: cgoinglove
+repo: cgoinglove/thursday-agent
+url: https://github.com/cgoinglove/thursday-agent
+homepage: https://youtu.be/7XmsAtwQGjo
+description: Talk, and a team of bots does the work in a real browser, a shell and your files while she keeps talking. Open source, runs on your machine, on your ChatGPT plan or an OpenAI key. npx thursday-agent
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - drizzle
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 58
+  forks: 13
+  openIssues: 4
+  pushedAt: 2026-11-10T21:07:18Z
+  createdAt: 2026-09-08T01:36:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: thursday-agent-v0.31.0
+    publishedAt: 2026-10-28T01:05:40Z
+  defaultBranch: main
+  headSha: 12bbc84871eb8bf9a5bbd0304a8014d34c4ecc77
+  isTemplate: false
+  topics:
+    - ai-agent
+    - browser-automation
+    - local-first
+    - mcp
+    - nextjs
+    - personal-assistant
+    - self-hosted
+    - speech-to-speech
+    - typescript
+    - voice-agent
+    - voice-assistant
+    - anthropic
+    - claude
+    - openai
+    - agent-skills
+    - computer-use
+    - gpt-live
+    - mcp-client
+    - multi-agent
+    - chatgpt
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:39.573Z

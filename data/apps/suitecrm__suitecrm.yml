@@ -1,0 +1,79 @@
+id: suitecrm__suitecrm
+name: SuiteCRM
+owner: SuiteCRM
+repo: SuiteCRM/SuiteCRM
+url: https://github.com/SuiteCRM/SuiteCRM
+homepage: https://www.suitecrm.com
+description: SuiteCRM - Open source CRM for the world
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm-erp
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5864
+  forks: 2444
+  openIssues: 1102
+  pushedAt: 2026-11-04T22:20:41Z
+  createdAt: 2013-09-23T19:10:08Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - Smarty
+    - SCSS
+    - Go Template
+    - CSS
+  latestRelease:
+    tag: v7.15.2
+    publishedAt: 2026-07-31T13:37:50Z
+  defaultBranch: hotfix
+  headSha: be6191927d643872942a364bc5877493a6ae25a2
+  isTemplate: false
+  topics:
+    - crm
+    - php
+    - agplv3
+    - accounts
+    - contacts
+    - workflow
+    - reports
+    - leads
+    - quotes
+    - opportunities
+    - contracts
+    - cases
+    - portal
+    - documents
+    - multi-language-support
+    - multi-currency
+    - suitecrm
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 17.2
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.713Z

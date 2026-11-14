@@ -1,0 +1,69 @@
+id: zimengxiong__excalidash
+name: ExcaliDash
+owner: ZimengXiong
+repo: ZimengXiong/ExcaliDash
+url: https://github.com/ZimengXiong/ExcaliDash
+homepage: https://excalidash.xyz
+description: Self-hosted Excalidraw with Full Collaboration
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+  - docker
+license: LGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1792
+  forks: 193
+  openIssues: 72
+  pushedAt: 2026-11-12T01:09:22Z
+  createdAt: 2025-11-22T01:52:29Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v0.6.7
+    publishedAt: 2026-10-29T21:49:46Z
+  defaultBranch: main
+  headSha: 0f9be2d8649be7650e6bee2844739c584fa76c35
+  isTemplate: false
+  topics:
+    - excalidraw
+    - excalidraw-platform
+    - self-hosted
+    - selfhosted
+    - websocket
+    - excalidash
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 13
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:29.762Z

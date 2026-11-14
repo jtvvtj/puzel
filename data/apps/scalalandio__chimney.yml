@@ -1,0 +1,75 @@
+id: scalalandio__chimney
+name: chimney
+owner: scalalandio
+repo: scalalandio/chimney
+url: https://github.com/scalalandio/chimney
+homepage: https://chimney.readthedocs.io
+description: Scala library for boilerplate-free, type-safe data transformations
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack: []
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1257
+  forks: 113
+  openIssues: 5
+  pushedAt: 2026-11-13T19:32:19Z
+  createdAt: 2017-05-23T11:24:09Z
+  primaryLanguage: Scala
+  languages:
+    - Scala
+    - Java
+    - Shell
+  latestRelease:
+    tag: 2.1.0
+    publishedAt: 2026-10-04T16:12:09Z
+  defaultBranch: master
+  headSha: 13927bf95942b09f09324593415c3cb723ca4f22
+  isTemplate: false
+  topics:
+    - scala
+    - boilerplate
+    - generic-programming
+    - automatic-conversion
+    - auto-mapping
+    - data-rewriting
+    - scala-library
+    - conversion
+    - transformation
+    - derivation
+    - jvm
+    - metaprogramming
+    - scala-native
+    - scala3
+    - scalajs
+    - macros
+    - type-mapping
+    - contributors-welcome
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11.7
+  recency: 20
+  scorecard: 6.8
+  ci: 2
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:34.644Z

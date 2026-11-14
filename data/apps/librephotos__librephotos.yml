@@ -1,0 +1,78 @@
+id: librephotos__librephotos
+name: librephotos
+owner: LibrePhotos
+repo: LibrePhotos/librephotos
+url: https://github.com/LibrePhotos/librephotos
+homepage: https://docs.librephotos.com/
+description: A self-hosted open source photo management service.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories:
+  - ai
+  - media
+  - education
+stack:
+  - expo
+  - react
+  - django
+  - typescript
+  - react-native
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 8159
+  forks: 414
+  openIssues: 82
+  pushedAt: 2026-11-13T11:20:45Z
+  createdAt: 2020-11-11T23:08:19Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - JavaScript
+    - GLSL
+    - Shell
+  latestRelease:
+    tag: 1.6.0
+    publishedAt: 2026-11-09T12:43:57Z
+  defaultBranch: dev
+  headSha: 0d29919da2ba5554b6ff2d952954bdcfe5e27ae2
+  isTemplate: false
+  topics:
+    - selfhosted
+    - machine-learning
+    - python
+    - django
+    - photo-gallery
+    - photos
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 18.4
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:49.705Z

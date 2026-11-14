@@ -1,0 +1,88 @@
+id: jason5ng32__myip
+name: MyIP
+owner: jason5ng32
+repo: jason5ng32/MyIP
+url: https://github.com/jason5ng32/MyIP
+homepage: https://ipcheck.ing
+description: The best IP Toolbox. Check your IP address & geolocation, test IP for WebRTC and DNS IP leaks, run an IP quality check, browser fingerprint check, website availability check, network speed test, global latency test, MTR test, Whois search, and more.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - express
+  - firebase
+  - tailwind
+  - shadcn
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - awesome-vue
+metrics:
+  stars: 12364
+  forks: 1277
+  openIssues: 11
+  pushedAt: 2026-11-13T14:17:58Z
+  createdAt: 2023-11-22T14:46:07Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Vue
+    - HTML
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v8.1.0
+    publishedAt: 2026-11-08T09:45:44Z
+  defaultBranch: main
+  headSha: e204e4a2e86bd32ba1e6293edc167f5d1363840b
+  isTemplate: false
+  topics:
+    - dns
+    - ip
+    - ipinfo
+    - network
+    - webrtc
+    - leaks
+    - proxy
+    - whatismyip
+    - whatismyipaddress
+    - speedtest
+    - pingchecker
+    - censorship
+    - whois
+    - whois-lookup
+    - myip
+    - awesome
+    - security
+    - security-tools
+    - dnsleak
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 19.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:03.181Z

@@ -1,0 +1,82 @@
+id: lin-snow__ech0
+name: Ech0
+owner: lin-snow
+repo: lin-snow/Ech0
+url: https://github.com/lin-snow/Ech0
+homepage: https://Ech0.app
+description: Ech0 – An open-source, self-hosted lightweight publishing platform for personal idea sharing.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - social
+  - analytics
+stack:
+  - vue
+  - go
+  - typescript
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2094
+  forks: 162
+  openIssues: 2
+  pushedAt: 2026-11-11T10:17:26Z
+  createdAt: 2025-03-21T02:30:08Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - TypeScript
+    - HTML
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: v5.9.9
+    publishedAt: 2026-11-11T10:17:03Z
+  defaultBranch: main
+  headSha: ada950da67ef43c1a6446951f7d421bbbaae4812
+  isTemplate: false
+  topics:
+    - go
+    - markdown
+    - memo
+    - self-hosted
+    - social-network
+    - sqlite3
+    - vue
+    - ech0
+    - golang
+    - microblog
+    - notecard
+    - sqlite
+    - vue3
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:50.810Z

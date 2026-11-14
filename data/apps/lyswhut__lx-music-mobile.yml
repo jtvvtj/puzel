@@ -1,0 +1,68 @@
+id: lyswhut__lx-music-mobile
+name: lx-music-mobile
+owner: lyswhut
+repo: lyswhut/lx-music-mobile
+url: https://github.com/lyswhut/lx-music-mobile
+homepage: https://lyswhut.github.io/lx-music-doc/
+description: 一个基于 React native 开发的音乐软件
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - media
+stack:
+  - react-native
+  - react
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 19323
+  forks: 2237
+  openIssues: 801
+  pushedAt: 2026-11-10T04:48:03Z
+  createdAt: 2021-05-15T09:53:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Java
+    - Objective-C
+    - Ruby
+    - Objective-C++
+  latestRelease:
+    tag: v1.9.2
+    publishedAt: 2026-10-30T15:12:47Z
+  defaultBranch: master
+  headSha: 0669d1b6d419967822ff52ec06e50b9613bfd136
+  isTemplate: false
+  topics:
+    - javascript
+    - react-native-app
+    - music-player
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 21.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:59.381Z

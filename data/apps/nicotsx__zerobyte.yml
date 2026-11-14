@@ -1,0 +1,74 @@
+id: nicotsx__zerobyte
+name: zerobyte
+owner: nicotsx
+repo: nicotsx/zerobyte
+url: https://github.com/nicotsx/zerobyte
+homepage: https://zerobyte.app
+description: Backup automation for self-hosters. Built on top of restic
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - react
+  - hono
+  - drizzle
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 7359
+  forks: 191
+  openIssues: 110
+  pushedAt: 2026-11-13T18:54:33Z
+  createdAt: 2025-08-09T08:58:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - Shell
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v0.44.2
+    publishedAt: 2026-11-09T21:21:42Z
+  defaultBranch: main
+  headSha: 06d97255fa683dbdfdedb2ead5344c787c87f3a4
+  isTemplate: false
+  topics:
+    - backup
+    - backup-utility
+    - restic
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 7.7
+  scorecardDate: 2026-11-09T20:47:37Z
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 11.6
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:51.975Z

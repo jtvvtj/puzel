@@ -1,0 +1,76 @@
+id: searxng__searxng
+name: searxng
+owner: searxng
+repo: searxng/searxng
+url: https://github.com/searxng/searxng
+homepage: https://docs.searxng.org
+description: SearXNG is a free internet metasearch engine which aggregates results from various search services and databases. Users are neither tracked nor profiled.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 39529
+  forks: 3612
+  openIssues: 179
+  pushedAt: 2026-11-13T13:16:16Z
+  createdAt: 2021-04-12T15:18:15Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - HTML
+    - Less
+    - TypeScript
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 219b63b207c98b85471de5abab773e76432f1961
+  isTemplate: false
+  topics:
+    - metasearch
+    - search
+    - python
+    - searxng
+    - search-engine
+    - searx
+    - bing
+    - brave
+    - degoogle
+    - duckduckgo
+    - google
+    - privacy
+    - qwant
+    - startpage
+    - yahoo
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 24.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.8
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:18.017Z

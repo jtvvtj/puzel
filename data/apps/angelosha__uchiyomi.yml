@@ -1,0 +1,84 @@
+id: angelosha__uchiyomi
+name: uchiyomi
+owner: AngeloSha
+repo: AngeloSha/uchiyomi
+url: https://github.com/AngeloSha/uchiyomi
+homepage: https://uchiyomi.com
+description: Self-hosted manga server, reader and downloader for manga, manhwa and webtoons. Serves your library like Komga or Kavita, follows series and fetches new chapters like Mihon (Tachiyomi extensions, MangaDex). Webtoon-first PWA reader, offline, multi-user, one Docker Compose file. Free and open source. Think Sonarr for manga, with a reader.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - typescript
+  - docker
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 112
+  forks: 20
+  openIssues: 2
+  pushedAt: 2026-11-13T18:15:26Z
+  createdAt: 2026-06-23T10:40:19Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Swift
+    - Python
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v0.108.0
+    publishedAt: 2026-11-13T18:18:00Z
+  defaultBranch: main
+  headSha: a3d9630544920bace35a0ceadfee15d15b21def8
+  isTemplate: false
+  topics:
+    - cbz
+    - comics
+    - manga
+    - manga-reader
+    - manhwa
+    - media-server
+    - mihon
+    - pwa
+    - self-hosted
+    - tachiyomi
+    - webtoon
+    - anilist
+    - opds
+    - suwayomi
+    - comic-server
+    - manga-downloader
+    - manga-server
+    - komga
+    - manhwa-reader
+    - webtoon-reader
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 2.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:42.516Z

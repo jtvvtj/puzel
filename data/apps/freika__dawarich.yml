@@ -1,0 +1,72 @@
+id: freika__dawarich
+name: dawarich
+owner: Freika
+repo: Freika/dawarich
+url: https://github.com/Freika/dawarich
+homepage: https://dawarich.app?utm_source=github&utm_medium=project_description
+description: Your favorite self-hostable alternative to Google Timeline (Google Location History)
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rails
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 10945
+  forks: 422
+  openIssues: 55
+  pushedAt: 2026-11-09T22:38:44Z
+  createdAt: 2024-03-24T19:46:00Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+    - PLpgSQL
+  latestRelease:
+    tag: 1.22.0
+    publishedAt: 2026-11-07T21:50:08Z
+  defaultBranch: master
+  headSha: 0ac68e1835cf2a091907eb55f6287714c7206a6c
+  isTemplate: false
+  topics:
+    - google-maps
+    - maps
+    - self-hosted
+    - homelab
+    - owntracks
+    - gpslogger
+    - timeline
+    - memory
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 19.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:40.521Z

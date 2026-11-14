@@ -1,0 +1,68 @@
+id: idno__idno
+name: idno
+owner: idno
+repo: idno/idno
+url: https://github.com/idno/idno
+homepage: https://withknown.com/opensource
+description: A social publishing platform.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - social
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1127
+  forks: 197
+  openIssues: 138
+  pushedAt: 2026-11-14T00:24:51Z
+  createdAt: 2013-01-21T23:54:53Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - CSS
+    - SCSS
+    - JavaScript
+    - Hack
+    - Dockerfile
+  latestRelease:
+    tag: 1.6.4
+    publishedAt: 2026-03-01T04:29:08Z
+  defaultBranch: dev
+  headSha: e7c79dcf53b10cb34304f1a8affbf324478e181a
+  isTemplate: false
+  topics:
+    - php
+    - social-network
+    - cms
+    - cms-framework
+    - indieweb
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 11.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:48.915Z

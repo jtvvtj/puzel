@@ -1,0 +1,62 @@
+id: nuxt__movies
+name: movies
+owner: nuxt
+repo: nuxt/movies
+url: https://github.com/nuxt/movies
+homepage: https://movies.nuxt.space
+description: 🍿 A TMDB client built with Nuxt
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - nuxt
+  - vue
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2225
+  forks: 451
+  openIssues: 0
+  pushedAt: 2026-11-05T09:52:41Z
+  createdAt: 2022-05-13T10:52:12Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 61bd0d8b9a6d9522b47ded19d50f0dfe465acbe0
+  isTemplate: true
+  topics:
+    - movies
+    - tmdb
+    - nuxt
+    - nuxt-template
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 13.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:09.711Z

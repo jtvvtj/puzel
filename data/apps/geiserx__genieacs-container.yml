@@ -1,0 +1,80 @@
+id: geiserx__genieacs-container
+name: genieacs-container
+owner: GeiserX
+repo: GeiserX/genieacs-container
+url: https://github.com/GeiserX/genieacs-container
+homepage: https://geiser.cloud/how-to-deploy-genieacs/
+description: Original & most popular Helm Chart / Container for GenieACS
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+  - kubernetes
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 138
+  forks: 68
+  openIssues: 0
+  pushedAt: 2026-11-06T19:42:21Z
+  createdAt: 2019-03-27T22:56:34Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Go Template
+    - Dockerfile
+  latestRelease:
+    tag: v1.2.16.9
+    publishedAt: 2026-11-01T21:09:59Z
+  defaultBranch: main
+  headSha: a7233f7f6a7d503e492a2e924c858b3e7a23eb36
+  isTemplate: false
+  topics:
+    - docker
+    - genieacs
+    - acs
+    - broadband
+    - cpe
+    - cwmp
+    - device-management
+    - helm-chart
+    - isp
+    - kubernetes
+    - router-management
+    - self-hosted
+    - tr-069
+    - genieacs-deployment
+    - device-provisioning
+    - helm
+    - internet-service-provider
+    - network-management
+    - ont
+    - tr-181
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:04.825Z

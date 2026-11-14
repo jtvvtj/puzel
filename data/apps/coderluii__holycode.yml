@@ -1,0 +1,79 @@
+id: coderluii__holycode
+name: HolyCode
+owner: CoderLuii
+repo: CoderLuii/HolyCode
+url: https://github.com/CoderLuii/HolyCode
+homepage: https://holycode.cloud
+description: "AI coding workstation: OpenCode + Claude subscription support + 30+ tools + headless browser + multi-agent orchestration"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - blog-cms
+  - devtools
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 83
+  forks: 15
+  openIssues: 0
+  pushedAt: 2026-11-06T15:36:37Z
+  createdAt: 2026-04-09T02:34:21Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v1.3.0
+    publishedAt: 2026-11-06T15:36:39Z
+  defaultBranch: main
+  headSha: 7cfbb5cd486fd5a4e3f0c1d22e3aa56ed5695f3e
+  isTemplate: false
+  topics:
+    - ai
+    - ai-coding
+    - anthropic
+    - coding-agent
+    - container
+    - developer-tools
+    - devtools
+    - docker
+    - docker-compose
+    - gemini
+    - headless-browser
+    - openai
+    - opencode
+    - playwright
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 1.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:03.046Z

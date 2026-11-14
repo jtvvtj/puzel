@@ -1,0 +1,77 @@
+id: nextcloud__calendar
+name: calendar
+owner: nextcloud
+repo: nextcloud/calendar
+url: https://github.com/nextcloud/calendar
+homepage: https://apps.nextcloud.com/apps/calendar
+description: 📆 Calendar app for Nextcloud
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - files
+stack:
+  - vue
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1198
+  forks: 343
+  openIssues: 875
+  pushedAt: 2026-11-14T00:47:30Z
+  createdAt: 2016-09-16T08:03:10Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Vue
+    - PHP
+    - TypeScript
+    - SCSS
+    - CSS
+  latestRelease:
+    tag: v3.3.2
+    publishedAt: 2022-06-02T07:23:46Z
+  defaultBranch: main
+  headSha: c38d5348859cfd6fc4368d6f8b1f0812236c3822
+  isTemplate: false
+  topics:
+    - nextcloud
+    - calendar
+    - rfc-5545
+    - nextcloud-app
+    - calendars
+    - web
+    - caldav
+    - caldav-sharing
+    - webcal
+    - self-hosted
+    - nextcloud-calendar
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.8
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11.5
+  recency: 20
+  scorecard: 8.7
+  ci: 0
+  license: 8
+  forks: 3.1
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:51.882Z

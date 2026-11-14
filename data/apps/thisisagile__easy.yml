@@ -1,0 +1,63 @@
+id: thisisagile__easy
+name: easy
+owner: thisisagile
+repo: thisisagile/easy
+url: https://github.com/thisisagile/easy
+homepage: null
+description: Straightforward library for building domain-driven microservice architectures, implementing a simple evolutionary architecture.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 132
+  forks: 19
+  openIssues: 0
+  pushedAt: 2026-11-11T14:03:28Z
+  createdAt: 2020-10-31T11:58:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: v21.3.1
+    publishedAt: 2026-11-10T16:17:42Z
+  defaultBranch: main
+  headSha: f5063e78374496ef87f87d0123718a259cbbe4f4
+  isTemplate: true
+  topics:
+    - typescript
+    - microservices
+    - domain-driven-design
+    - validation
+    - entities
+    - evolutionary-architecture
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: 5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 3.5
+  recency: 20
+  scorecard: 7.5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:07:20.822Z

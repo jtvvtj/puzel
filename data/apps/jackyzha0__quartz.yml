@@ -1,0 +1,68 @@
+id: jackyzha0__quartz
+name: quartz
+owner: jackyzha0
+repo: jackyzha0/quartz
+url: https://github.com/jackyzha0/quartz
+homepage: https://quartz.jzhao.xyz
+description: 🌱 a fast, batteries-included static-site generator that transforms Markdown content into fully functional websites
+kind: template
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 13584
+  forks: 4139
+  openIssues: 51
+  pushedAt: 2026-11-10T20:00:00Z
+  createdAt: 2021-07-18T15:52:52Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v5.1.0
+    publishedAt: 2026-11-09T22:53:02Z
+  defaultBranch: v5
+  headSha: 7cfb0796165c848be5438117e9806802123bf676
+  isTemplate: true
+  topics:
+    - digital-garden
+    - obsidian-md
+    - obsidian
+    - networked-thought
+    - static-site-generator
+    - quartz-ssg
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 20.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:03.785Z

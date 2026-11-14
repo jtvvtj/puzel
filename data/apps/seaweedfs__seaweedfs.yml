@@ -1,0 +1,82 @@
+id: seaweedfs__seaweedfs
+name: seaweedfs
+owner: seaweedfs
+repo: seaweedfs/seaweedfs
+url: https://github.com/seaweedfs/seaweedfs
+homepage: https://seaweedfs.com
+description: SeaweedFS is a distributed storage system for object storage (S3), file systems, Iceberg table buckets, and Lance vector buckets, designed to handle billions of files with O(1) disk access and effortless horizontal scaling.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - go
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 36062
+  forks: 3117
+  openIssues: 640
+  pushedAt: 2026-11-14T00:14:24Z
+  createdAt: 2014-07-14T16:41:37Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Rust
+    - templ
+    - Java
+    - Shell
+    - Python
+  latestRelease:
+    tag: "4.53"
+    publishedAt: 2026-11-08T18:10:39Z
+  defaultBranch: master
+  headSha: 4fc41872e3b10ac6fe77e3205723e6e8e19654ca
+  isTemplate: false
+  topics:
+    - distributed-storage
+    - s3
+    - hdfs
+    - fuse
+    - distributed-file-system
+    - hadoop-hdfs
+    - posix
+    - tiered-file-system
+    - kubernetes
+    - object-storage
+    - s3-storage
+    - seaweedfs
+    - erasure-coding
+    - blob-storage
+    - cloud-drive
+    - lance
+    - lancedb
+    - vector-search
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: pending
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 23.8
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:53.911Z

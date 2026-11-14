@@ -1,0 +1,57 @@
+id: ergebnis__php-package-template
+name: php-package-template
+owner: ergebnis
+repo: ergebnis/php-package-template
+url: https://github.com/ergebnis/php-package-template
+homepage: null
+description: 📒 Provides a GitHub repository template for a composer package with GitHub Actions workflows using standard PHP development tools.
+kind: template
+platforms:
+  - web
+categories: []
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 310
+  forks: 22
+  openIssues: 0
+  pushedAt: 2026-11-12T09:42:49Z
+  createdAt: 2017-08-29T10:10:16Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Makefile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 10d05e9c73b1609cc882abeb5d79701ed51a5fb3
+  isTemplate: true
+  topics:
+    - php
+    - template
+    - package
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:46:34.887Z

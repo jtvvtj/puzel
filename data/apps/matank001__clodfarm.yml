@@ -1,0 +1,85 @@
+id: matank001__clodfarm
+name: clodfarm
+owner: matank001
+repo: matank001/clodfarm
+url: https://github.com/matank001/clodfarm
+homepage: https://towers.app
+description: "clodfarm (say it out loud): a farm of Claude Code agents. Plant a mission, they split it into sub-agents, open the work, and pace themselves on each account's real 5-hour and weekly usage. Steer it from the Claude app."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 221
+  forks: 61
+  openIssues: 0
+  pushedAt: 2026-10-23T07:45:05Z
+  createdAt: 2026-09-25T00:48:32Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - TypeScript
+  latestRelease:
+    tag: v1.13.0
+    publishedAt: 2026-10-11T18:54:00Z
+  defaultBranch: main
+  headSha: 2c839ec97382ad5f5df5b6810b3f2334a940869e
+  isTemplate: false
+  topics:
+    - agent-orchestration
+    - ai
+    - ai-agents
+    - anthropic
+    - automation
+    - autonomous-agents
+    - aws
+    - claude
+    - claude-code
+    - coding-agent
+    - devtools
+    - docker
+    - dynamodb
+    - llm
+    - multi-agent
+    - python
+    - rate-limiting
+    - remote-control
+    - self-hosted
+    - subagents
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:15.432Z

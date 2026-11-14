@@ -1,0 +1,76 @@
+id: livehelperchat__livehelperchat
+name: livehelperchat
+owner: LiveHelperChat
+repo: LiveHelperChat/livehelperchat
+url: https://github.com/LiveHelperChat/livehelperchat
+homepage: http://livehelperchat.com
+description: Live Helper Chat - live support for your website. Featuring web and mobile apps, Voice & Video & ScreenShare. Supports Telegram, Twilio (whatsapp), Facebook messenger including building a bot.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+  - media
+stack:
+  - svelte
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2258
+  forks: 741
+  openIssues: 136
+  pushedAt: 2026-11-12T15:27:36Z
+  createdAt: 2012-12-08T14:58:36Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - Svelte
+    - CSS
+    - Shell
+    - Hack
+  latestRelease:
+    tag: 5.00v
+    publishedAt: 2026-11-11T06:45:07Z
+  defaultBranch: master
+  headSha: 23c2172bb1b02ee21b9bf5e80bf5dbe804dc0f46
+  isTemplate: false
+  topics:
+    - live-support
+    - chat-application
+    - chat
+    - livehelp
+    - live-help
+    - screenshare
+    - audio-call
+    - video-call
+    - ai
+    - ai-chatbot
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5.6
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:57.992Z

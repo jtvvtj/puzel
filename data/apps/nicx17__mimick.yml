@@ -1,0 +1,82 @@
+id: nicx17__mimick
+name: mimick
+owner: nicx17
+repo: nicx17/mimick
+url: https://github.com/nicx17/mimick
+homepage: https://mimick.nicx.dev/
+description: Immich client for Linux — background sync, library browser, album sync, and search. Built with RUST and GTK4, Adwaitaa
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - rust
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 142
+  forks: 5
+  openIssues: 7
+  pushedAt: 2026-11-13T01:02:10Z
+  createdAt: 2026-03-03T10:43:30Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - HTML
+    - CSS
+    - Python
+    - Shell
+  latestRelease:
+    tag: v9.15.1
+    publishedAt: 2026-11-12T11:02:42Z
+  defaultBranch: main
+  headSha: 39b9316d939809ca8a8473505712be26e93d566c
+  isTemplate: false
+  topics:
+    - immich
+    - immich-api
+    - immich-integration
+    - immichsync
+    - archlinux
+    - gnome
+    - linux
+    - linux-app
+    - rust
+    - flatpak
+    - gtk4
+    - libadwaita
+    - media-sync
+    - photo-sync
+    - self-hosted
+    - system-tray
+    - fedora
+    - ubuntu
+    - kde
+    - mimick
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.7
+  scorecardDate: 2026-09-28T08:50:08Z
+  scorecardVulns: 7
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 3.8
+  recency: 20
+  scorecard: 11.6
+  ci: 10
+  license: 8
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:55.611Z

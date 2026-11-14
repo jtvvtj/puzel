@@ -1,0 +1,82 @@
+id: the-momentum__open-wearables
+name: open-wearables
+owner: the-momentum
+repo: the-momentum/open-wearables
+url: https://github.com/the-momentum/open-wearables
+homepage: https://docs.openwearables.io
+description: Self-hosted platform to unify wearable health data through one AI-ready API.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - health
+stack:
+  - svelte
+  - fastapi
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2791
+  forks: 543
+  openIssues: 96
+  pushedAt: 2026-11-12T17:27:54Z
+  createdAt: 2025-10-30T15:47:04Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Svelte
+    - MDX
+    - Shell
+    - CSS
+  latestRelease:
+    tag: 0.11.0
+    publishedAt: 2026-11-02T16:10:01Z
+  defaultBranch: main
+  headSha: 7ca121dd4e483ec2f397f141a326e2bc81a960bd
+  isTemplate: false
+  topics:
+    - wearables
+    - apple-health
+    - apple-watch
+    - fitness
+    - fitness-analysis
+    - fitness-api
+    - garmin
+    - health
+    - healthcare
+    - healthcare-ai
+    - python
+    - quantified-self
+    - self-hosted
+    - suunto
+    - fastapi
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 14.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:17.167Z

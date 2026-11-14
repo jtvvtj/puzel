@@ -1,0 +1,69 @@
+id: alexta69__metube
+name: metube
+owner: alexta69
+repo: alexta69/metube
+url: https://github.com/alexta69/metube
+homepage: null
+description: Self-hosted video downloader for YouTube and other sites (web UI for yt-dlp)
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 15258
+  forks: 1138
+  openIssues: 4
+  pushedAt: 2026-11-12T19:57:56Z
+  createdAt: 2019-11-29T17:24:51Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - HTML
+    - Sass
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: 2026.11.10
+    publishedAt: 2026-11-10T18:30:27Z
+  defaultBranch: master
+  headSha: 7594d26dc418ec0e24985d562e4f24e737e7c0fe
+  isTemplate: false
+  topics:
+    - youtube-dl
+    - self-hosted
+    - youtube
+    - yt-dlp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 20.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:41.851Z

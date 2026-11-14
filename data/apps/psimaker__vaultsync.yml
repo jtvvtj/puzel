@@ -1,0 +1,73 @@
+id: psimaker__vaultsync
+name: vaultsync
+owner: psimaker
+repo: psimaker/vaultsync
+url: https://github.com/psimaker/vaultsync
+homepage: https://vaultsync.eu
+description: Self-hosted Obsidian vault sync for iOS — powered by Syncthing.
+kind: app
+platforms:
+  - web
+  - ios
+  - server
+categories:
+  - docs
+stack:
+  - swiftui
+  - go
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 150
+  forks: 4
+  openIssues: 71
+  pushedAt: 2026-11-13T20:43:10Z
+  createdAt: 2026-04-06T15:38:12Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Swift
+    - Shell
+    - PowerShell
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v2.1.0
+    publishedAt: 2026-09-30T11:09:46Z
+  defaultBranch: main
+  headSha: 333bc771236aefbb42fdc1fc1ad92b752d90cb15
+  isTemplate: false
+  topics:
+    - homelab
+    - ios
+    - notes
+    - obsidian
+    - privacy
+    - self-hosted
+    - swift
+    - syncthing
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:51.906Z

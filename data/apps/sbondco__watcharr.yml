@@ -1,0 +1,89 @@
+id: sbondco__watcharr
+name: Watcharr
+owner: sbondCo
+repo: sbondCo/Watcharr
+url: https://github.com/sbondCo/Watcharr
+homepage: https://watcharr.app
+description: Open source, self-hostable watched list for all your content (movies, tv series, anime, games) with user authentication, modern and clean UI and a very simple setup.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - auth
+stack:
+  - sveltekit
+  - svelte
+  - go
+  - typescript
+  - vite
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1601
+  forks: 92
+  openIssues: 129
+  pushedAt: 2026-11-01T06:38:30Z
+  createdAt: 2023-03-05T12:45:38Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Svelte
+    - TypeScript
+    - SCSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v4.3.0
+    publishedAt: 2026-10-24T22:02:43Z
+  defaultBranch: dev
+  headSha: 86f4a681e811f444392f485823f39c9fcd164dd2
+  isTemplate: false
+  topics:
+    - go
+    - golang
+    - svelte
+    - sveltekit
+    - sqlite
+    - sqlite3
+    - list
+    - lists
+    - movies
+    - shows
+    - tv
+    - watched
+    - docker
+    - docker-compose
+    - self-hostable
+    - self-hosted
+    - watcharr
+    - series
+    - content
+    - games
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:52.984Z

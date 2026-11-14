@@ -1,0 +1,84 @@
+id: miroslavpejic85__mirotalk
+name: mirotalk
+owner: miroslavpejic85
+repo: miroslavpejic85/mirotalk
+url: https://github.com/miroslavpejic85/mirotalk
+homepage: https://p2p.mirotalk.com
+description: 🚀 Open-source, self-hosted P2P WebRTC video conferencing for fast, private real-time communication. Create browser-based meeting rooms with no downloads or time limits, plus screen sharing, chat, whiteboard, recording, and collaboration.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - media
+  - design
+stack:
+  - express
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4840
+  forks: 793
+  openIssues: 0
+  pushedAt: 2026-11-13T09:26:36Z
+  createdAt: 2021-01-01T21:31:15Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+    - PHP
+    - Python
+  latestRelease: null
+  defaultBranch: master
+  headSha: b09b6d7c10ff4461eeb328b782d5b78d44334ea8
+  isTemplate: false
+  topics:
+    - webrtc
+    - video-call
+    - video-chat
+    - video-conferencing
+    - webrtc-call
+    - webrtc-video
+    - screensharing
+    - meeting
+    - conferencing
+    - p2p
+    - decentralized
+    - html-css-javascript
+    - javascript
+    - mirotalk
+    - whiteboard
+    - peer-to-peer
+    - docker-image
+    - livechat
+    - collaboration
+    - web-rtc
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 16.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:08.810Z

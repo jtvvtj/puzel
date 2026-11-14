@@ -1,0 +1,82 @@
+id: securitybunker__databunker
+name: databunker
+owner: securitybunker
+repo: securitybunker/databunker
+url: https://github.com/securitybunker/databunker
+homepage: https://databunker.org/
+description: Secure Vault for Customer PII/PHI/PCI/KYC Records
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1499
+  forks: 102
+  openIssues: 2
+  pushedAt: 2026-11-13T13:26:40Z
+  createdAt: 2019-12-08T21:55:55Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - JavaScript
+    - Shell
+    - Go Template
+    - CSS
+  latestRelease: null
+  defaultBranch: master
+  headSha: 5875cb8b31cffc560189f99a4c27491553721f2f
+  isTemplate: false
+  topics:
+    - gdpr
+    - pii
+    - piidata
+    - security
+    - privacy
+    - privacy-by-design
+    - user-consent
+    - ccpa
+    - compliance
+    - legaltech
+    - anonymization
+    - data-anonymization
+    - database
+    - encryption
+    - vault
+    - tokenization
+    - application-server
+    - passportjs
+    - data-protection
+    - secure-storage
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.3
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:40.521Z

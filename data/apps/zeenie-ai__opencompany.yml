@@ -1,0 +1,78 @@
+id: zeenie-ai__opencompany
+name: OpenCompany
+owner: zeenie-ai
+repo: zeenie-ai/OpenCompany
+url: https://github.com/zeenie-ai/OpenCompany
+homepage: https://opencompany.sh/
+description: Self-improving AI Employees for everyone
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1092
+  forks: 170
+  openIssues: 0
+  pushedAt: 2026-11-13T15:58:21Z
+  createdAt: 2025-10-13T22:59:41Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+    - PowerShell
+  latestRelease:
+    tag: v0.3.2
+    publishedAt: 2026-11-12T09:36:36Z
+  defaultBranch: main
+  headSha: 83bbd1c100624ff937835c6b4537d6941491ad6f
+  isTemplate: false
+  topics:
+    - assistant
+    - own-your-data
+    - personal
+    - self-hosted
+    - co-employees
+    - autonomous-agents
+    - loop-agents
+    - company
+    - ai-agents
+    - grok-bot
+    - instinct
+    - muse
+    - ai-employee
+    - ai-employees
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:57.334Z

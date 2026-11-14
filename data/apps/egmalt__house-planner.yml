@@ -1,0 +1,85 @@
+id: egmalt__house-planner
+name: house-planner
+owner: egmalt
+repo: egmalt/house-planner
+url: https://github.com/egmalt/house-planner
+homepage: https://app.homedesignsai.pro
+description: "Self-hosted house planner: true-scale 2D floor plan, 3D, satellite map overlay, sewer, electrical, water and underfloor heating with calculations, priced bill of materials. React + PHP, no database. By the team behind homedesignsai.pro"
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 398
+  forks: 44
+  openIssues: 1
+  pushedAt: 2026-10-01T09:56:34Z
+  createdAt: 2026-10-01T09:24:59Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - PHP
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v0.1.0
+    publishedAt: 2026-10-01T09:29:38Z
+  defaultBranch: main
+  headSha: 5c91280da6c5cc84c1a534ef80ddafb64a6b5baa
+  isTemplate: false
+  topics:
+    - 3d
+    - architecture
+    - bill-of-materials
+    - cad
+    - construction
+    - electrical-design
+    - floor-plan
+    - floorplan-editor
+    - home-design
+    - konva
+    - maplibre
+    - php
+    - plumbing
+    - react
+    - react-three-fiber
+    - self-hosted
+    - threejs
+    - typescript
+    - underfloor-heating
+    - house-planner
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 7.5
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:00.825Z

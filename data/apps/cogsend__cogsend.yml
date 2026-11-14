@@ -1,0 +1,72 @@
+id: cogsend__cogsend
+name: cogsend
+owner: cogsend
+repo: cogsend/cogsend
+url: https://github.com/cogsend/cogsend
+homepage: https://cogsend.com
+description: Self-hosted social media scheduler. Write once, publish to any connected platform. Runs on your own Cloudflare account.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - drizzle
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 293
+  forks: 44
+  openIssues: 0
+  pushedAt: 2026-11-13T16:26:03Z
+  createdAt: 2026-09-22T01:41:32Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v1.31.0
+    publishedAt: 2026-11-11T11:51:38Z
+  defaultBranch: main
+  headSha: 331db3abeafcc501827e5f976a07f1727f315bec
+  isTemplate: false
+  topics:
+    - cloudflare-workers
+    - self-hosted
+    - social-media
+    - sveltekit
+    - social-media-scheduler
+    - instagram
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:34.723Z

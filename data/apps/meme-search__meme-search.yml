@@ -1,0 +1,74 @@
+id: meme-search__meme-search
+name: meme-search
+owner: meme-search
+repo: meme-search/meme-search
+url: https://github.com/meme-search/meme-search
+homepage: https://meme-search.neonwatty.com/
+description: The open source Meme Search Engine and Finder.  Free and built to self-host locally with Python, Ruby, and Docker.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - education
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 774
+  forks: 30
+  openIssues: 3
+  pushedAt: 2026-11-01T14:29:47Z
+  createdAt: 2024-06-08T22:08:51Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - HTML
+    - TypeScript
+    - Python
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v2.3.2
+    publishedAt: 2026-08-05T00:10:49Z
+  defaultBranch: main
+  headSha: 5d6ecb3021e7dc3041b84383c25a3429ccea1e2b
+  isTemplate: false
+  topics:
+    - machine-learning
+    - vector-database
+    - self-hosted
+    - docker
+    - ai
+    - meme
+    - semantic-search
+    - homelab
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 9.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:41.849Z

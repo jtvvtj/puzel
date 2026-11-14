@@ -1,0 +1,77 @@
+id: bredrumb__tomoribot
+name: TomoriBot
+owner: Bredrumb
+repo: Bredrumb/TomoriBot
+url: https://github.com/Bredrumb/TomoriBot
+homepage: https://docs.tomoribot.app
+description: A highly customizable personal AI assistant for Discord featuring smart agentic AI features such as memory, personas, tool usage, and more! ｜ 長期記憶やペルソナ、ツール連携を完備。 次世代の「自律型AIエージェント」Discordボット！
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 65
+  forks: 18
+  openIssues: 2
+  pushedAt: 2026-11-13T11:51:10Z
+  createdAt: 2023-07-06T08:22:44Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PLpgSQL
+    - Python
+    - Astro
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v0.8.1.70
+    publishedAt: 2026-11-07T10:21:27Z
+  defaultBranch: main
+  headSha: 031081140a6beebe859dbf4c3b894a60ad08469e
+  isTemplate: false
+  topics:
+    - agentic-ai
+    - ai-agent
+    - ai-assistant
+    - discord-bot
+    - llm
+    - mcp
+    - memory
+    - openai
+    - persona
+    - rag
+    - roleplay
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 0.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:06.255Z

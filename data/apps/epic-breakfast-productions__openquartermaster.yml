@@ -1,0 +1,62 @@
+id: epic-breakfast-productions__openquartermaster
+name: OpenQuarterMaster
+owner: Epic-Breakfast-Productions
+repo: Epic-Breakfast-Productions/OpenQuarterMaster
+url: https://github.com/Epic-Breakfast-Productions/OpenQuarterMaster
+homepage: https://openquartermaster.com
+description: Open Quartermaster is an open source inventory management system, designed to be simple to use yet powerful and extendable. The last inventory management system you will ever need!
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 78
+  forks: 12
+  openIssues: 151
+  pushedAt: 2026-11-12T20:06:29Z
+  createdAt: 2021-02-27T03:52:10Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - JavaScript
+    - HTML
+    - Python
+    - C++
+    - Shell
+  latestRelease:
+    tag: core-base+station-1.22.0
+    publishedAt: 2026-11-12T00:39:10Z
+  defaultBranch: main
+  headSha: f788b1ce23b50c2746f1696c16f897b3cf1c103a
+  isTemplate: false
+  topics:
+    - inventory-management
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 1.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:09.199Z

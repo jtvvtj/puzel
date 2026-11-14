@@ -1,0 +1,74 @@
+id: nuskooler__enigma-bbs
+name: enigma-bbs
+owner: NuSkooler
+repo: NuSkooler/enigma-bbs
+url: https://github.com/NuSkooler/enigma-bbs
+homepage: https://enigma-bbs.github.io
+description: ENiGMA½ BBS Software
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack: []
+license: BSD-2-Clause
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 676
+  forks: 130
+  openIssues: 28
+  pushedAt: 2026-11-13T20:26:32Z
+  createdAt: 2015-10-28T04:02:01Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - C
+    - Shell
+    - Python
+    - Astro
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 97c90c44fead17382b2f88377302558f80a9da3a
+  isTemplate: false
+  topics:
+    - bbs
+    - retro
+    - retrocomputing
+    - telnet
+    - ansi
+    - bulletin-board
+    - ascii
+    - terminal
+    - activitypub-server
+    - fidonet
+    - gopher
+    - nntp-server
+    - ssh
+    - ssh-server
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:04.265Z

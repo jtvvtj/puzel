@@ -1,0 +1,88 @@
+id: kolapsis__maintenant
+name: maintenant
+owner: kOlapsis
+repo: kOlapsis/maintenant
+url: https://github.com/kOlapsis/maintenant
+homepage: https://maintenant.dev
+description: Self-hosted monitoring for Docker, Kubernetes and uptime. Single Go binary, no agent config, live alerts. Drop a container, your stack is monitored.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 547
+  forks: 25
+  openIssues: 2
+  pushedAt: 2026-11-12T09:29:22Z
+  createdAt: 2026-02-28T18:19:30Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - TypeScript
+    - Shell
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v1.11.0
+    publishedAt: 2026-10-25T21:37:20Z
+  defaultBranch: main
+  headSha: 43af5e63884edc19a1df860fc5c8a422dea8d47c
+  isTemplate: false
+  topics:
+    - alerting
+    - container-monitoring
+    - devops
+    - docker
+    - golang
+    - heartbeat
+    - homelab
+    - kubernetes
+    - monitoring
+    - observability
+    - self-hosted
+    - sqlite
+    - ssl-monitoring
+    - status-page
+    - uptime-kuma-alternative
+    - uptime-monitoring
+    - vue
+    - docker-monitoring
+    - grafana-alternative
+    - prometheus-alternative
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:41.195Z

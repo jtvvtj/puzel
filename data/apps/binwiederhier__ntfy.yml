@@ -1,0 +1,70 @@
+id: binwiederhier__ntfy
+name: ntfy
+owner: binwiederhier
+repo: binwiederhier/ntfy
+url: https://github.com/binwiederhier/ntfy
+homepage: https://ntfy.sh
+description: Send push notifications to your phone or desktop using PUT/POST
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 35527
+  forks: 1715
+  openIssues: 328
+  pushedAt: 2026-11-13T22:19:32Z
+  createdAt: 2021-10-23T19:25:32Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Makefile
+    - Shell
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v2.37.2
+    publishedAt: 2026-11-04T01:45:20Z
+  defaultBranch: main
+  headSha: 9c29e255795e6783e0de08759a7f9c2e3c5a6b02
+  isTemplate: false
+  topics:
+    - rest-api
+    - pubsub
+    - notifications
+    - curl
+    - push-notifications
+    - ntfy
+    - ntfysh
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 23.8
+  recency: 20
+  scorecard: 6.9
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:00.809Z

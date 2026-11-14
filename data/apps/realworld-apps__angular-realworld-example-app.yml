@@ -1,0 +1,61 @@
+id: realworld-apps__angular-realworld-example-app
+name: angular-realworld-example-app
+owner: realworld-apps
+repo: realworld-apps/angular-realworld-example-app
+url: https://github.com/realworld-apps/angular-realworld-example-app
+homepage: null
+description: Exemplary real world application built with Angular
+kind: example
+platforms:
+  - web
+categories: []
+stack:
+  - angular
+  - typescript
+license: NOASSERTION
+sources:
+  - realworld
+metrics:
+  stars: 5653
+  forks: 3497
+  openIssues: 6
+  pushedAt: 2026-11-02T22:13:13Z
+  createdAt: 2016-09-22T19:46:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - CSS
+    - Shell
+  latestRelease:
+    tag: build-54
+    publishedAt: 2026-11-02T22:13:10Z
+  defaultBranch: main
+  headSha: d426ec804f7d035c374aa4a1b48ecdb05a03eb02
+  isTemplate: false
+  topics:
+    - angular
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 17.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:14.948Z

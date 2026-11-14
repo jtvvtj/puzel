@@ -1,0 +1,85 @@
+id: vesaias__jobnavigator
+name: JobNavigator
+owner: vesaias
+repo: vesaias/JobNavigator
+url: https://github.com/vesaias/JobNavigator
+homepage: https://vesaias.github.io/JobNavigator-demo
+description: "Self-hosted, multi-account job-hunt automation: scrape career pages and job boards, score jobs against your résumés with AI, tailor résumés and cover letters, auto-fill applications, track every application, get Telegram alerts. Chrome extension, five themes, in your Docker."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - fastapi
+  - postgres
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 186
+  forks: 56
+  openIssues: 0
+  pushedAt: 2026-11-06T14:44:19Z
+  createdAt: 2026-04-15T13:32:38Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - Jinja
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v3.1
+    publishedAt: 2026-10-27T13:31:05Z
+  defaultBranch: main
+  headSha: 623822529389d6919d86be07271e0ea94e20b514
+  isTemplate: false
+  topics:
+    - chrome-extension
+    - docker
+    - job-application-tracker
+    - job-search
+    - job-search-automation
+    - llm
+    - resume-builder
+    - self-hosted
+    - cover-letter
+    - resume-tailoring
+    - ai
+    - job-hunting
+    - linkedin
+    - resume
+    - fastapi
+    - playwright
+    - postgresql
+    - job-application
+    - ats
+    - job-tracker
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 4.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:45.064Z

@@ -1,0 +1,72 @@
+id: chamilo__chamilo-lms
+name: chamilo-lms
+owner: chamilo
+repo: chamilo/chamilo-lms
+url: https://github.com/chamilo/chamilo-lms
+homepage: https://chamilo.org
+description: Chamilo is a learning management system focused on ease of use and accessibility
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - education
+stack:
+  - vue
+  - symfony
+  - tailwind
+  - typescript
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1024
+  forks: 567
+  openIssues: 410
+  pushedAt: 2026-11-13T23:51:54Z
+  createdAt: 2013-03-29T17:31:19Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - Vue
+    - HTML
+    - Twig
+    - Gherkin
+  latestRelease:
+    tag: v3.0.2
+    publishedAt: 2026-11-03T22:44:03Z
+  defaultBranch: master
+  headSha: a7c54b591f4507373a8313bc849d8ed63ec308ab
+  isTemplate: false
+  topics:
+    - chamilo
+    - twig
+    - php
+    - elearning
+    - lms
+    - skills
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 2.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 10.9
+  recency: 20
+  scorecard: 4.2
+  ci: 2
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:55.266Z

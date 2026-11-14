@@ -1,0 +1,86 @@
+id: kareadita__kavita
+name: Kavita
+owner: Kareadita
+repo: Kareadita/Kavita
+url: https://github.com/Kareadita/Kavita
+homepage: http://www.kavitareader.com
+description: Kavita is a fast, feature rich, cross platform reading server. Built with the goal of being a full solution for all your reading needs. Setup your own server and share your reading collection with your friends and family.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - dotnet
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 12122
+  forks: 702
+  openIssues: 148
+  pushedAt: 2026-11-13T18:54:31Z
+  createdAt: 2020-12-12T22:23:54Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - TypeScript
+    - HTML
+    - SCSS
+    - COBOL
+    - Python
+  latestRelease:
+    tag: v0.9.1.4
+    publishedAt: 2026-09-02T21:07:38Z
+  defaultBranch: develop
+  headSha: a9cdf1cad9ae14f88a295c3a6fc7993f9823d59d
+  isTemplate: false
+  topics:
+    - manga
+    - self-hosted
+    - metadata
+    - media-server
+    - free
+    - cross-platform
+    - csharp
+    - ubooquity
+    - epub
+    - epub-reader
+    - cbz
+    - comics-reader
+    - comics
+    - linux
+    - windows
+    - pdf
+    - opds
+    - opds-feed
+    - comicinfo
+    - annotations
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 19.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:48.915Z

@@ -1,0 +1,66 @@
+id: dbeaver__cloudbeaver
+name: cloudbeaver
+owner: dbeaver
+repo: dbeaver/cloudbeaver
+url: https://github.com/dbeaver/cloudbeaver
+homepage: https://dbeaver.com/
+description: Cloud Database Manager
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5229
+  forks: 573
+  openIssues: 74
+  pushedAt: 2026-11-13T16:49:53Z
+  createdAt: 2020-04-09T16:39:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Java
+    - CSS
+    - JavaScript
+    - MDX
+    - HTML
+  latestRelease: null
+  defaultBranch: devel
+  headSha: 90b30f07dfa0741c418ba927ca20a84307043240
+  isTemplate: false
+  topics:
+    - webapp
+    - dbeaver
+    - databases
+    - database
+    - cloud-database-manager
+    - cloud
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 6.6
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:14.709Z

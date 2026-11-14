@@ -1,0 +1,64 @@
+id: nkanaev__yarr
+name: yarr
+owner: nkanaev
+repo: nkanaev/yarr
+url: https://github.com/nkanaev/yarr
+homepage: https://nkanaev.github.io/yarr/en/
+description: yet another rss reader
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - go
+  - typescript
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4097
+  forks: 303
+  openIssues: 4
+  pushedAt: 2026-11-11T22:20:20Z
+  createdAt: 2020-06-12T14:02:39Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Vue
+    - CSS
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: v2.9
+    publishedAt: 2026-09-07T09:35:31Z
+  defaultBranch: master
+  headSha: d82607d676768856a542fbfda6f2eb31aa90ffd2
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 5.9
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:29.374Z

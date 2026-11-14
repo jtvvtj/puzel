@@ -1,0 +1,65 @@
+id: shlinkio__shlink
+name: shlink
+owner: shlinkio
+repo: shlinkio/shlink
+url: https://github.com/shlinkio/shlink
+homepage: https://shlink.io
+description: The definitive self-hosted URL shortener
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5422
+  forks: 450
+  openIssues: 17
+  pushedAt: 2026-11-13T17:45:35Z
+  createdAt: 2016-04-08T18:44:25Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Dockerfile
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v5.1.8
+    publishedAt: 2026-10-21T18:25:11Z
+  defaultBranch: develop
+  headSha: 2aae1740043c3ab9c53f76467273883ac1a32be8
+  isTemplate: false
+  topics:
+    - php
+    - url-shortener
+    - rest-api
+    - mezzio
+    - laminas
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 17
+  recency: 20
+  scorecard: 6.9
+  ci: 2
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:53.914Z

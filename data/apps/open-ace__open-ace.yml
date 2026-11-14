@@ -1,0 +1,73 @@
+id: open-ace__open-ace
+name: open-ace
+owner: open-ace
+repo: open-ace/open-ace
+url: https://github.com/open-ace/open-ace
+homepage: https://www.open-ace.com
+description: Self-hosted enterprise AI workspace and governance platform
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 56
+  forks: 8
+  openIssues: 16
+  pushedAt: 2026-11-06T11:08:16Z
+  createdAt: 2026-03-20T12:13:31Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - CSS
+    - PowerShell
+    - HTML
+  latestRelease:
+    tag: v2.1.1
+    publishedAt: 2026-09-30T08:44:50Z
+  defaultBranch: main
+  headSha: 315dd741909c1a3725d6fb4c68affe19e680b5f2
+  isTemplate: false
+  topics:
+    - ai-governance
+    - ai-workspace
+    - claude-code
+    - enterprise-ai
+    - self-hosted
+    - codex-cli
+    - qwen-code
+    - zcode-app
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:50.371Z

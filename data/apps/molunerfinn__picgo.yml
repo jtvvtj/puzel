@@ -1,0 +1,87 @@
+id: molunerfinn__picgo
+name: PicGo
+owner: Molunerfinn
+repo: Molunerfinn/PicGo
+url: https://github.com/Molunerfinn/PicGo
+homepage: https://picgo.app/
+description: ":rocket: The Ultimate Image Uploader for Efficient Creators. Supports Obsidian, Typora, VS Code etc. and 60+ image hosting services  (S3, GitHub, Cloudflare R2, Imgur, Aliyun OSS...). Paste, upload, done."
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - vue
+  - electron
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 27491
+  forks: 2339
+  openIssues: 28
+  pushedAt: 2026-11-13T07:26:22Z
+  createdAt: 2017-12-12T08:39:44Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - AppleScript
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v3.0.4
+    publishedAt: 2026-11-13T07:49:40Z
+  defaultBranch: dev
+  headSha: dfdb991188fae25abe9d35fd97885086d0b5e173
+  isTemplate: false
+  topics:
+    - electron
+    - electron-app
+    - electron-vue
+    - vue
+    - qiniu
+    - tencent-cos
+    - github
+    - smms
+    - upyun
+    - weibo
+    - aliyun-oss
+    - imgur
+    - imgur-uploader
+    - cloudflare-r2
+    - image
+    - imageuploader
+    - s3-uploader
+    - dsh-plugin
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 22.8
+  recency: 20
+  scorecard: 5.3
+  ci: 10
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:07.802Z

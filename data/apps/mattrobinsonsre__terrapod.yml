@@ -1,0 +1,83 @@
+id: mattrobinsonsre__terrapod
+name: terrapod
+owner: mattrobinsonsre
+repo: mattrobinsonsre/terrapod
+url: https://github.com/mattrobinsonsre/terrapod
+homepage: null
+description: Self-hosted, open-source platform for OpenTofu, Terraform, Pulumi and Ansible — a Terraform Enterprise and Ansible Tower replacement, with Terragrunt support, OPA policy-as-code and label-based RBAC.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+  - kubernetes
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 267
+  forks: 24
+  openIssues: 7
+  pushedAt: 2026-11-13T17:45:46Z
+  createdAt: 2026-02-27T15:25:47Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Go
+    - TypeScript
+    - Shell
+    - JavaScript
+    - Go Template
+  latestRelease:
+    tag: v2.0.0-beta.5
+    publishedAt: 2026-11-13T15:33:56Z
+  defaultBranch: main
+  headSha: 08c4293ec6f92184af9b4467f0d7e012c0088810
+  isTemplate: false
+  topics:
+    - helm-chart
+    - infrastructure-as-code
+    - kubernetes
+    - oidc
+    - opentofu
+    - rbac
+    - self-hosted
+    - terraform
+    - terraform-cloud
+    - opa
+    - policy-as-code
+    - gitops
+    - tacos
+    - terraform-cloud-alternative
+    - terragrunt
+    - terraform-enterprise-alternative
+    - pulumi
+    - ansible
+    - ansible-tower
+    - awx
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 6.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:45.946Z

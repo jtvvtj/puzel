@@ -1,0 +1,85 @@
+id: guaardvark__guaardvark
+name: guaardvark
+owner: guaardvark
+repo: guaardvark/guaardvark
+url: https://github.com/guaardvark/guaardvark
+homepage: https://guaardvark.com
+description: "Self-hosted AI studio on your own GPU: chat with your files (RAG), screen and browser agents, coding swarms, LoRA training, an MCP server for Claude Code and Cursor, and local video, image, music and voice generation. No telemetry."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+  - media
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 320
+  forks: 61
+  openIssues: 12
+  pushedAt: 2026-11-13T15:06:08Z
+  createdAt: 2026-03-11T04:47:45Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Shell
+    - HTML
+    - CSS
+    - PLpgSQL
+  latestRelease:
+    tag: v3.5.2
+    publishedAt: 2026-11-13T04:14:38Z
+  defaultBranch: main
+  headSha: 1c31a063f5476dbfe8d16357f73ce1bbc5d5a78d
+  isTemplate: false
+  topics:
+    - ai-agents
+    - local-ai
+    - ollama
+    - self-hosted
+    - video-generation
+    - comfyui
+    - multi-agent
+    - rag
+    - mcp
+    - claude-code
+    - claude-code-plugin
+    - mcp-server
+    - computer-use
+    - image-generation
+    - local-first
+    - lora-training
+    - music-generation
+    - text-to-speech
+    - text-to-video
+    - voice-cloning
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 6.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:19.847Z

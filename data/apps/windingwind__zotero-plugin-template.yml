@@ -1,0 +1,66 @@
+id: windingwind__zotero-plugin-template
+name: zotero-plugin-template
+owner: windingwind
+repo: windingwind/zotero-plugin-template
+url: https://github.com/windingwind/zotero-plugin-template
+homepage: null
+description: A plugin template for Zotero.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 856
+  forks: 179
+  openIssues: 3
+  pushedAt: 2026-11-07T17:15:46Z
+  createdAt: 2022-08-19T18:42:12Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Fluent
+    - HTML
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v3.1.0
+    publishedAt: 2025-03-29T12:05:48Z
+  defaultBranch: main
+  headSha: 15f7538c854d5f9751a470bf846389f744f9e920
+  isTemplate: true
+  topics:
+    - addon
+    - template
+    - zotero
+    - zotero7
+    - plugin
+    - zotero-plugin
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:45.106Z

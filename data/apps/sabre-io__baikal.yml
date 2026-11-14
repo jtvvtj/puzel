@@ -1,0 +1,62 @@
+id: sabre-io__baikal
+name: Baikal
+owner: sabre-io
+repo: sabre-io/Baikal
+url: https://github.com/sabre-io/Baikal
+homepage: https://sabre.io/baikal/
+description: Baïkal is a Calendar+Contacts server
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3373
+  forks: 322
+  openIssues: 102
+  pushedAt: 2026-11-03T19:52:05Z
+  createdAt: 2012-02-27T20:22:55Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Python
+    - HTML
+    - Makefile
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: 0.13.0
+    publishedAt: 2026-10-19T19:02:31Z
+  defaultBranch: master
+  headSha: 0b46a92cf7fdf5943542421d440791a4ebaac86c
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 7.2
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:51.251Z

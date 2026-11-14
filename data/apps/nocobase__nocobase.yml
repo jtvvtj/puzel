@@ -1,0 +1,88 @@
+id: nocobase__nocobase
+name: nocobase
+owner: nocobase
+repo: nocobase/nocobase
+url: https://github.com/nocobase/nocobase
+homepage: https://www.nocobase.com
+description: NocoBase is the open-source platform for building, running, and evolving business systems with AI. Agents write the code and do the work, NocoBase provides the foundation and governance, and people make the decisions.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - devtools
+  - ai
+  - crm-erp
+stack:
+  - hono
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 24920
+  forks: 2957
+  openIssues: 70
+  pushedAt: 2026-11-13T19:13:54Z
+  createdAt: 2020-10-24T07:27:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v2.2.46
+    publishedAt: 2026-11-12T14:34:12Z
+  defaultBranch: v3-develop
+  headSha: 2d79f24347b38e9286ffc5eac0ba451d7dae2841
+  isTemplate: false
+  topics:
+    - no-code
+    - low-code
+    - internal-tools
+    - admin-dashboard
+    - crud
+    - workflows
+    - self-hosted
+    - crm
+    - erp
+    - ai-agent
+    - ai-agents
+    - agent-skills
+    - agentic-ai
+    - ai-governance
+    - claude-code
+    - codex
+    - opencode
+    - rbac
+    - vibe-coding
+    - workflow-engine
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 22.5
+  recency: 20
+  scorecard: 6.9
+  ci: 10
+  license: 3
+  forks: 4.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:43.395Z

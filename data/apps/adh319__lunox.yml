@@ -1,0 +1,72 @@
+id: adh319__lunox
+name: Lunox
+owner: adh319
+repo: adh319/Lunox
+url: https://github.com/adh319/Lunox
+homepage: https://adh319.github.io/Lunox/
+description: A simple yet powerful Discord music bot using the Lavalink client (Rainlink) and Discord.js v14.
+kind: template
+platforms:
+  - web
+categories:
+  - chat
+  - media
+stack:
+  - mongodb
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 207
+  forks: 84
+  openIssues: 1
+  pushedAt: 2026-10-20T11:43:28Z
+  createdAt: 2022-11-04T08:55:38Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: f9bb5038a43b2ef7ad8fe96f518045e0743788c3
+  isTemplate: true
+  topics:
+    - discord
+    - discord-bot
+    - discord-js
+    - discordjs-v14
+    - lavalink
+    - lavalink-musicbot
+    - lunox
+    - music-bot
+    - music-bot-discord
+    - poru
+    - discord-music-bot
+    - discord-music-bot-24-7
+    - rainlink
+    - ruvyrias
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:09:11.029Z

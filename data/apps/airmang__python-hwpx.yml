@@ -1,0 +1,69 @@
+id: airmang__python-hwpx
+name: python-hwpx
+owner: airmang
+repo: airmang/python-hwpx
+url: https://github.com/airmang/python-hwpx
+homepage: https://airmang.github.io/python-hwpx/
+description: "Pure Python HWPX automation: read, edit, generate, and validate documents without Hancom Office."
+kind: template
+platforms:
+  - web
+categories: []
+stack: []
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 123
+  forks: 42
+  openIssues: 13
+  pushedAt: 2026-11-13T12:42:08Z
+  createdAt: 2025-09-17T03:29:26Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v6.12.0
+    publishedAt: 2026-11-11T09:07:01Z
+  defaultBranch: main
+  headSha: 817cdb44d11154284d0ea20be3cf20491c11ed5e
+  isTemplate: false
+  topics:
+    - hancom
+    - hwp
+    - hwpx
+    - python
+    - document-automation
+    - office-documents
+    - opc
+    - owpml
+    - template
+    - text-extraction
+    - validation
+    - xml
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 3.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:50:28.245Z

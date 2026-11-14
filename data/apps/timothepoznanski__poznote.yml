@@ -1,0 +1,75 @@
+id: timothepoznanski__poznote
+name: Poznote
+owner: timothepoznanski
+repo: timothepoznanski/Poznote
+url: https://github.com/timothepoznanski/Poznote
+homepage: https://poznote.com
+description: Powerful note-taking without the hassle.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - docs
+  - productivity
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1037
+  forks: 52
+  openIssues: 8
+  pushedAt: 2026-11-13T22:11:08Z
+  createdAt: 2025-08-01T16:19:33Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - PHP
+    - CSS
+    - Python
+    - Shell
+    - HTML
+  latestRelease:
+    tag: 6.148.1
+    publishedAt: 2026-11-13T22:11:11Z
+  defaultBranch: main
+  headSha: 743740bc21edcc75426eff85996c308e37357626
+  isTemplate: false
+  topics:
+    - documentation
+    - note-taking
+    - self-hosted
+    - webapp
+    - free
+    - todolist
+    - docker
+    - notes
+    - tasks
+    - wiki
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:59.810Z

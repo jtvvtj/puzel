@@ -1,0 +1,85 @@
+id: roninoss__create-expo-stack
+name: create-expo-stack
+owner: roninoss
+repo: roninoss/create-expo-stack
+url: https://github.com/roninoss/create-expo-stack
+homepage: https://rn.new
+description: CLI tool to initialize a React Native application with Expo. Provides options to include Typescript, file-based routing via Expo Router, configuration based routing via pure React Navigation, styling via Nativewind, Restyle, Unistyles, StyleSheets, or Tamagui, and/or backend as a service such as Firebase and Supabase.
+kind: boilerplate
+platforms:
+  - ios
+  - android
+  - cli
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - supabase
+  - firebase
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2573
+  forks: 115
+  openIssues: 5
+  pushedAt: 2026-09-17T03:29:40Z
+  createdAt: 2023-06-13T03:06:45Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - EJS
+    - Astro
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: create-expo-stack@2.23.3
+    publishedAt: 2026-09-16T04:23:15Z
+  defaultBranch: main
+  headSha: 12dafda7620788e6fc6dca00cc035b9ab521de67
+  isTemplate: false
+  topics:
+    - boilerplate
+    - expo
+    - react-native
+    - expo-router
+    - expo-template
+    - nativewind
+    - react-native-template
+    - tailwindcss
+    - template
+    - templates
+    - typescript
+    - cli
+    - expo-cli
+    - tamagui
+    - firebase
+    - supabase
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 14.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:49.556Z

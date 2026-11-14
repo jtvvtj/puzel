@@ -1,0 +1,83 @@
+id: twinnydotdev__twinny
+name: twinny
+owner: twinnydotdev
+repo: twinnydotdev/twinny
+url: https://github.com/twinnydotdev/twinny
+homepage: https://twinny.dev
+description: Open-source AI coding assistant for VS Code. Coding agent, code completion, chat, edits and reviews with local or hosted models. Your models, your infrastructure.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - devtools
+  - ai
+stack:
+  - react
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3699
+  forks: 243
+  openIssues: 58
+  pushedAt: 2026-11-12T12:40:48Z
+  createdAt: 2023-08-21T14:10:35Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - Go Template
+  latestRelease:
+    tag: v4.0.20
+    publishedAt: 2026-09-22T10:32:33Z
+  defaultBranch: main
+  headSha: 48e5ee52e2c8690ff84680096625949c1fce55e3
+  isTemplate: false
+  topics:
+    - artificial-intelligence
+    - code-generation
+    - vscode-extension
+    - code-completion
+    - ollama
+    - code-chat
+    - llamacpp
+    - embeddings
+    - private-ai
+    - ai-coding-assistant
+    - code-review
+    - code-review-assistant
+    - developer-tools
+    - llm
+    - local-ai
+    - self-hosted
+    - self-hosted-ai
+    - self-hosted-llm
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:06.652Z

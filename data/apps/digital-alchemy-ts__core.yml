@@ -1,0 +1,64 @@
+id: digital-alchemy-ts__core
+name: core
+owner: Digital-Alchemy-TS
+repo: Digital-Alchemy-TS/core
+url: https://github.com/Digital-Alchemy-TS/core
+homepage: https://docs.digital-alchemy.app
+description: Application wiring, configuration, and boilerplate utilities
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 52
+  forks: 1
+  openIssues: 6
+  pushedAt: 2026-11-09T14:07:15Z
+  createdAt: 2024-01-01T16:34:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: v26.10.22
+    publishedAt: 2026-10-21T20:35:50Z
+  defaultBranch: main
+  headSha: 535fe7bbffee3246edf50386d6f8966527831eaf
+  isTemplate: false
+  topics:
+    - nodejs
+    - typescript
+    - boilerplate
+    - core
+    - automation
+    - digital-alchemy
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 0.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:26.816Z

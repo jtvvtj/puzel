@@ -1,0 +1,63 @@
+id: automattic__pocket-casts-ios
+name: pocket-casts-ios
+owner: Automattic
+repo: Automattic/pocket-casts-ios
+url: https://github.com/Automattic/pocket-casts-ios
+homepage: null
+description: Pocket Casts iOS app 🎧
+kind: app
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: MPL-2.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 1837
+  forks: 209
+  openIssues: 284
+  pushedAt: 2026-11-13T20:52:51Z
+  createdAt: 2022-07-11T12:49:45Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Ruby
+    - HTML
+    - C
+    - Objective-C
+    - Shell
+  latestRelease:
+    tag: "8.24"
+    publishedAt: 2026-11-09T12:18:15Z
+  defaultBranch: trunk
+  headSha: d67daea50e2cc724a6591bcb9892c0675cc60328
+  isTemplate: false
+  topics:
+    - pocket-casts
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 13
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:41.951Z

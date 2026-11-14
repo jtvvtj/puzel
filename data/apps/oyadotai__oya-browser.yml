@@ -1,0 +1,90 @@
+id: oyadotai__oya-browser
+name: oya-browser
+owner: OyadotAI
+repo: OyadotAI/oya-browser
+url: https://github.com/OyadotAI/oya-browser
+homepage: https://oyabrowser.com
+description: "HIPAA-compliant browser for AI agents: an AI browser on desktop, agentic browsers in the cloud, every action audited."
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - analytics
+  - ai
+  - health
+stack:
+  - electron
+  - rust
+  - typescript
+  - docker
+  - kubernetes
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 349
+  forks: 274
+  openIssues: 1
+  pushedAt: 2026-11-13T17:05:11Z
+  createdAt: 2026-03-15T02:55:58Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v1.0.239
+    publishedAt: 2026-11-13T17:05:12Z
+  defaultBranch: main
+  headSha: 0a901732d18b7d7da692cda5a07b85bc873a07b0
+  isTemplate: false
+  topics:
+    - ai-agents
+    - browser-automation
+    - browser-infrastructure
+    - mcp
+    - playwright
+    - web-automation
+    - ai-browser
+    - browser-use
+    - browser-agent
+    - claude-code
+    - codex
+    - mcp-server
+    - agentic-browser
+    - audit-log
+    - browserbase-alternative
+    - electron
+    - healthcare
+    - hipaa
+    - hipaa-compliance
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:14.018Z

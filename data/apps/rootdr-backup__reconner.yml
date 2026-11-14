@@ -1,0 +1,73 @@
+id: rootdr-backup__reconner
+name: Reconner
+owner: rootdr-backup
+repo: rootdr-backup/Reconner
+url: https://github.com/rootdr-backup/Reconner
+homepage: null
+description: Self-hosted bug-bounty platform — verification-first recon & DAST, continuous monitoring. Your data stays on your machine.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 134
+  forks: 25
+  openIssues: 4
+  pushedAt: 2026-11-09T21:23:07Z
+  createdAt: 2026-08-07T16:57:04Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Dockerfile
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v4.8.0
+    publishedAt: 2026-10-26T22:31:30Z
+  defaultBranch: main
+  headSha: 805e55354b6b00e3c273996467abe23aa9992531
+  isTemplate: false
+  topics:
+    - bug-bounty
+    - dast
+    - golang
+    - osint
+    - recon
+    - security
+    - self-hosted
+    - vulnerability-scanner
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:07.744Z

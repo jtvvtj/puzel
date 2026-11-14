@@ -1,0 +1,80 @@
+id: 99percentpeople__weblink
+name: weblink
+owner: 99percentpeople
+repo: 99percentpeople/weblink
+url: https://github.com/99percentpeople/weblink
+homepage: https://www.webl.ink
+description: Control your desktop from a browser, with P2P chat, file sharing, voice, video, and screen sharing powered by WebRTC.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - chat
+  - media
+  - files
+stack:
+  - solid
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 908
+  forks: 75
+  openIssues: 1
+  pushedAt: 2026-11-13T14:44:33Z
+  createdAt: 2024-08-16T10:49:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - CSS
+    - HTML
+    - C++
+  latestRelease:
+    tag: v1.3.7
+    publishedAt: 2026-11-09T02:09:43Z
+  defaultBranch: public
+  headSha: b87ab7922f62af8cf0acdf988bbc2a905634b3b5
+  isTemplate: false
+  topics:
+    - chat
+    - file-transfer
+    - p2p
+    - video-chat
+    - webapp
+    - webrtc
+    - pwa
+    - remote-desktop
+    - tauri-app
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:42.939Z

@@ -1,0 +1,82 @@
+id: organicmaps__organicmaps
+name: organicmaps
+owner: organicmaps
+repo: organicmaps/organicmaps
+url: https://github.com/organicmaps/organicmaps
+homepage: https://organicmaps.app
+description: 🍃 Organic Maps is a free Android & iOS offline maps app for more than 12M travelers, tourists, hikers, and cyclists. It uses crowd-sourced OpenStreetMap data and is developed with love by the community. No ads, no tracking, no data collection, no crapware. Please donate to support the development!
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - kotlin-android
+license: NOASSERTION
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 15962
+  forks: 1700
+  openIssues: 3222
+  pushedAt: 2026-11-13T23:12:38Z
+  createdAt: 2020-12-27T19:02:26Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Java
+    - C
+    - Swift
+    - HTML
+    - Objective-C++
+  latestRelease:
+    tag: 2026.11.11-39-android
+    publishedAt: 2026-11-11T22:19:00Z
+  defaultBranch: master
+  headSha: 9897ffaf05436322e61eb966e5e335feeafe0600
+  isTemplate: false
+  topics:
+    - ios
+    - android
+    - privacy
+    - cpp
+    - java
+    - objective-c
+    - maps
+    - mobile-app
+    - mobile
+    - offline-maps
+    - cyclists
+    - hikers
+    - travelers
+    - tourists
+    - offline
+    - app
+    - navigation
+    - routing
+    - openstreetmap
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: pending
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 20.9
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 3
+  forks: 4.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:33.427Z

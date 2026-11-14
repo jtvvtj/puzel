@@ -1,0 +1,77 @@
+id: magiksoft__aider-desk
+name: aider-desk
+owner: magiksoft
+repo: magiksoft/aider-desk
+url: https://github.com/magiksoft/aider-desk
+homepage: https://aiderdesk.dev
+description: Platform for AI-powered software engineers
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - electron
+  - express
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1471
+  forks: 136
+  openIssues: 29
+  pushedAt: 2026-11-13T22:10:54Z
+  createdAt: 2025-01-07T22:08:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Handlebars
+    - SCSS
+    - Python
+    - Tree-sitter Query
+  latestRelease:
+    tag: v0.91.0
+    publishedAt: 2026-11-08T19:48:37Z
+  defaultBranch: main
+  headSha: d95b5b9f773e9c440ce9705d737bf10e2762f1bf
+  isTemplate: false
+  topics:
+    - ai
+    - ai-coding
+    - ai-coding-tools
+    - ai-developer-tools
+    - ai-development
+    - coding
+    - electron-app
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 12.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:18.660Z

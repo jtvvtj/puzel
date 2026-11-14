@@ -1,0 +1,85 @@
+id: pug-sh__pug
+name: pug
+owner: pug-sh
+repo: pug-sh/pug
+url: https://github.com/pug-sh/pug
+homepage: https://pug.sh
+description: Open-source product analytics
+kind: app
+platforms:
+  - ios
+  - android
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - flutter
+  - go
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 110
+  forks: 14
+  openIssues: 0
+  pushedAt: 2026-11-13T13:36:14Z
+  createdAt: 2026-06-04T13:10:04Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - PLpgSQL
+    - Makefile
+    - templ
+    - Dockerfile
+  latestRelease:
+    tag: v0.0.55
+    publishedAt: 2026-11-10T03:38:41Z
+  defaultBranch: main
+  headSha: d2cb01ff3a35b4ec45932930395cce7500a24d43
+  isTemplate: false
+  topics:
+    - analytics
+    - clickhouse
+    - connectrpc
+    - nats
+    - dpdp
+    - gdpr
+    - google-analytics
+    - selfhosted
+    - web-analytics
+    - productanalytics
+    - mixpanel
+    - posthog
+    - ai
+    - assistant
+    - flutter
+    - flutter-analytics
+    - mcp
+    - self-hosted
+    - webanalytics
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 2.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:42.910Z

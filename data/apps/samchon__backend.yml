@@ -1,0 +1,56 @@
+id: samchon__backend
+name: backend
+owner: samchon
+repo: samchon/backend
+url: https://github.com/samchon/backend
+homepage: null
+description: A template repository for TypeScript backend server
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 713
+  forks: 79
+  openIssues: 0
+  pushedAt: 2026-10-19T09:47:34Z
+  createdAt: 2021-05-29T18:40:45Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+  latestRelease: null
+  defaultBranch: master
+  headSha: 52f7070a4ad43a60cfd59262ae89543331bce308
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:26.879Z

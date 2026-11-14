@@ -1,0 +1,76 @@
+id: splode__pomotroid
+name: pomotroid
+owner: Splode
+repo: Splode/pomotroid
+url: https://github.com/Splode/pomotroid
+homepage: https://pomotroid.app
+description: ":tomato: Simple and visually-pleasing Pomodoro timer"
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+stack:
+  - sveltekit
+  - svelte
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-electron
+metrics:
+  stars: 5611
+  forks: 494
+  openIssues: 113
+  pushedAt: 2026-10-09T22:44:23Z
+  createdAt: 2018-01-26T04:47:51Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Svelte
+    - TypeScript
+    - Python
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v1.7.1
+    publishedAt: 2026-05-11T16:59:27Z
+  defaultBranch: main
+  headSha: dda06e6bf412bebe5ef8668a4357c52d974dc874
+  isTemplate: false
+  topics:
+    - pomodoro
+    - pomodoro-timer
+    - productivity
+    - time-management
+    - pomodoro-technique
+    - rust
+    - svelte
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 17.1
+  recency: 16
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:27.410Z

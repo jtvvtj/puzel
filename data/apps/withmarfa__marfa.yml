@@ -1,0 +1,74 @@
+id: withmarfa__marfa
+name: marfa
+owner: withmarfa
+repo: withmarfa/marfa
+url: https://github.com/withmarfa/marfa
+homepage: docs.marfa.so
+description: A typed, self-hosted data layer for structured personal data, built to make that data usable anywhere.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - devtools
+stack:
+  - rust
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 150
+  forks: 8
+  openIssues: 131
+  pushedAt: 2026-11-14T00:52:59Z
+  createdAt: 2026-03-30T19:07:51Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Shell
+    - JavaScript
+    - Python
+    - HTML
+  latestRelease:
+    tag: v0.0.70
+    publishedAt: 2026-11-12T03:47:31Z
+  defaultBranch: main
+  headSha: 5aaceb1cbc8c490ef8779372add17000e4a3ae50
+  isTemplate: false
+  topics:
+    - api
+    - cli
+    - data-layer
+    - developer-tools
+    - personal-data
+    - rust
+    - self-hosted
+    - typed-data
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:46.034Z

@@ -1,0 +1,67 @@
+id: rootstrap__rails_api_base
+name: rails_api_base
+owner: rootstrap
+repo: rootstrap/rails_api_base
+url: https://github.com/rootstrap/rails_api_base
+homepage: https://rootstrap.com
+description: API boilerplate project for Ruby on Rails 8
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - rails
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 635
+  forks: 134
+  openIssues: 0
+  pushedAt: 2026-11-13T17:37:16Z
+  createdAt: 2016-10-10T19:07:58Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - HTML
+    - HCL
+    - Shell
+    - Dockerfile
+    - SCSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: cf432549d3d531b0451743fdd1235d32f5fbc5f1
+  isTemplate: true
+  topics:
+    - ruby
+    - ruby-on-rails
+    - rails-api
+    - boilerplate
+    - api
+    - api-boilerplate
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:40.494Z

@@ -1,0 +1,66 @@
+id: minorun365__html-share
+name: html-share
+owner: minorun365
+repo: minorun365/html-share
+url: https://github.com/minorun365/html-share
+homepage: null
+description: Claude Codeの生成結果、ぜんぶ見やすくまとめよう
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 118
+  forks: 8
+  openIssues: 0
+  pushedAt: 2026-11-13T07:48:03Z
+  createdAt: 2026-08-13T10:15:52Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - JavaScript
+    - Python
+    - CSS
+  latestRelease:
+    tag: v0.2.0
+    publishedAt: 2026-09-25T16:30:29Z
+  defaultBranch: main
+  headSha: 364d62ef76407213431693f18523fe8de732a632
+  isTemplate: false
+  topics:
+    - aws
+    - claude-code
+    - html
+    - mobile
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 3.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:32.985Z

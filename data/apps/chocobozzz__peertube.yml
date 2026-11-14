@@ -1,0 +1,72 @@
+id: chocobozzz__peertube
+name: PeerTube
+owner: Chocobozzz
+repo: Chocobozzz/PeerTube
+url: https://github.com/Chocobozzz/PeerTube
+homepage: https://joinpeertube.org/
+description: ActivityPub-federated video streaming platform using P2P directly in your web browser
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+  - media
+stack:
+  - angular
+  - express
+  - postgres
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 15405
+  forks: 1851
+  openIssues: 645
+  pushedAt: 2026-11-10T13:29:08Z
+  createdAt: 2015-10-29T22:09:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - SCSS
+    - Shell
+    - Handlebars
+    - JavaScript
+  latestRelease:
+    tag: v8.3.2
+    publishedAt: 2026-10-26T12:51:01Z
+  defaultBranch: develop
+  headSha: 53928dd6242afb8f0d5cdd48ac20b3608342ab24
+  isTemplate: false
+  topics:
+    - video
+    - decentralized
+    - p2p
+    - angular
+    - activitypub
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 20.7
+  recency: 20
+  scorecard: 11.7
+  ci: 10
+  license: 8
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:42.715Z

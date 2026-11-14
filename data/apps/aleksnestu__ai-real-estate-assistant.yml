@@ -1,0 +1,86 @@
+id: aleksnestu__ai-real-estate-assistant
+name: ai-real-estate-assistant
+owner: AleksNeStu
+repo: AleksNeStu/ai-real-estate-assistant
+url: https://github.com/AleksNeStu/ai-real-estate-assistant
+homepage: https://realty.kittray.com
+description: "Open-source AI real estate assistant: RAG + vector search over your own listings, 16 LLM providers, FastAPI + Next.js. Run it on your own server with Docker, or try the live demo."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - fastapi
+  - tailwind
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 323
+  forks: 119
+  openIssues: 0
+  pushedAt: 2026-11-14T00:08:05Z
+  createdAt: 2024-07-27T11:01:17Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - PowerShell
+    - JavaScript
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: v5.2.0
+    publishedAt: 2026-11-11T12:45:25Z
+  defaultBranch: dev
+  headSha: 989f389e4e1f74b3332488f23f023ea1e61dd79a
+  isTemplate: false
+  topics:
+    - chatbot
+    - rag
+    - fastapi
+    - llm
+    - nextjs
+    - python
+    - real-estate
+    - chromadb
+    - property-search
+    - typescript
+    - artificial-intelligence
+    - open-source
+    - vector-search
+    - ai-assistant
+    - docker
+    - langchain
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 6.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:21.890Z

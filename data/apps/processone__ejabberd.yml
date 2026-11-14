@@ -1,0 +1,80 @@
+id: processone__ejabberd
+name: ejabberd
+owner: processone
+repo: processone/ejabberd
+url: https://github.com/processone/ejabberd
+homepage: https://www.process-one.net/ejabberd/
+description: Robust, Ubiquitous and Massively Scalable Messaging Platform (XMPP, MQTT, SIP Server)
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - iot
+stack:
+  - phoenix
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6751
+  forks: 1554
+  openIssues: 210
+  pushedAt: 2026-11-10T14:43:20Z
+  createdAt: 2010-02-08T10:37:25Z
+  primaryLanguage: Erlang
+  languages:
+    - Erlang
+    - Shell
+    - Elixir
+    - TSQL
+    - HTML
+    - Perl
+  latestRelease:
+    tag: "26.09"
+    publishedAt: 2026-09-30T09:34:01Z
+  defaultBranch: master
+  headSha: b33f2cc64f32f3e43378faa86297dcacdeec58f2
+  isTemplate: false
+  topics:
+    - erlang
+    - xmpp
+    - jabber
+    - chat
+    - messaging
+    - sip
+    - voip
+    - iot
+    - pubsub
+    - groupchat
+    - stun
+    - turn
+    - ejabberd
+    - mqtt
+    - server
+    - matrix
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 17.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:50.810Z

@@ -1,0 +1,74 @@
+id: celo-org__celo-composer
+name: celo-composer
+owner: celo-org
+repo: celo-org/celo-composer
+url: https://github.com/celo-org/celo-composer
+homepage: null
+description: celo-composer is a starter project with all code needed to build, deploy, and upgrade a dapps on Celo.
+kind: template
+platforms:
+  - web
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - react
+  - angular
+  - flutter
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 189
+  forks: 189
+  openIssues: 9
+  pushedAt: 2026-10-26T14:19:07Z
+  createdAt: 2022-02-08T20:44:53Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Handlebars
+    - JavaScript
+    - CSS
+    - PLpgSQL
+    - Shell
+  latestRelease:
+    tag: v2.4.14
+    publishedAt: 2026-09-29T13:08:05Z
+  defaultBranch: main
+  headSha: 5dee024ca66c5e47496b53ce48af5f7dc78268cf
+  isTemplate: true
+  topics:
+    - angular
+    - blockchain
+    - dapp
+    - flutter
+    - react
+    - react-native
+    - web3
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 4.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:07:01.592Z

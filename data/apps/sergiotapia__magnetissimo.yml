@@ -1,0 +1,68 @@
+id: sergiotapia__magnetissimo
+name: magnetissimo
+owner: sergiotapia
+repo: sergiotapia/magnetissimo
+url: https://github.com/sergiotapia/magnetissimo
+homepage: https://discord.gg/PWYfybKfcw
+description: Web application that indexes all popular torrent sites, and saves it to the local database.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - phoenix
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3109
+  forks: 187
+  openIssues: 0
+  pushedAt: 2026-10-18T22:31:27Z
+  createdAt: 2016-07-22T13:50:35Z
+  primaryLanguage: Elixir
+  languages:
+    - Elixir
+    - CSS
+    - Dockerfile
+    - JavaScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v3.1.1
+    publishedAt: 2026-10-14T00:24:27Z
+  defaultBranch: master
+  headSha: 4ab21351dd5ffd752d44b7373aa32abd679ad6da
+  isTemplate: false
+  topics:
+    - self-hosted
+    - p2p
+    - search-engine
+    - torrent
+    - bittorrent
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:12.516Z

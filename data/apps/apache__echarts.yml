@@ -1,0 +1,70 @@
+id: apache__echarts
+name: echarts
+owner: apache
+repo: apache/echarts
+url: https://github.com/apache/echarts
+homepage: https://echarts.apache.org
+description: Apache ECharts is a powerful, interactive charting and data visualization library for browser
+kind: app
+platforms:
+  - web
+categories:
+  - design
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 67719
+  forks: 19943
+  openIssues: 1242
+  pushedAt: 2026-10-13T09:27:20Z
+  createdAt: 2013-04-03T03:18:59Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Go Template
+    - HTML
+    - Shell
+  latestRelease:
+    tag: 6.1.0
+    publishedAt: 2026-05-19T17:38:29Z
+  defaultBranch: master
+  headSha: 34f4d927eafe251f26f63afd3aeefa30f2feba30
+  isTemplate: false
+  topics:
+    - echarts
+    - data-visualization
+    - charts
+    - charting-library
+    - visualization
+    - apache
+    - data-viz
+    - canvas
+    - svg
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 25
+  recency: 16
+  scorecard: 9.3
+  ci: 0
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:59.282Z

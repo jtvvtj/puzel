@@ -1,0 +1,70 @@
+id: techsquidtv__cliparr
+name: Cliparr
+owner: TechSquidTV
+repo: TechSquidTV/Cliparr
+url: https://github.com/TechSquidTV/Cliparr
+homepage: https://cliparr.dev/
+description: Create clips from media on your personal media server
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 230
+  forks: 7
+  openIssues: 10
+  pushedAt: 2026-11-12T13:40:33Z
+  createdAt: 2026-04-14T04:54:43Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Astro
+    - MDX
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v3.1.2
+    publishedAt: 2026-11-12T02:06:10Z
+  defaultBranch: main
+  headSha: 5828bab5721078055034f4ed737bb875f6a27fe8
+  isTemplate: false
+  topics:
+    - jellyfin
+    - media-server
+    - plex
+    - self-hosted
+    - video-editing
+    - radarr
+    - sonarr
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:02.991Z

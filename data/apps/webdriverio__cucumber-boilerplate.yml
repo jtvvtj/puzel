@@ -1,0 +1,62 @@
+id: webdriverio__cucumber-boilerplate
+name: cucumber-boilerplate
+owner: webdriverio
+repo: webdriverio/cucumber-boilerplate
+url: https://github.com/webdriverio/cucumber-boilerplate
+homepage: http://webdriver.io
+description: Boilerplate project to run WebdriverIO tests with Cucumber
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 539
+  forks: 315
+  openIssues: 3
+  pushedAt: 2026-11-12T11:31:12Z
+  createdAt: 2014-11-26T16:57:45Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Gherkin
+    - HTML
+  latestRelease:
+    tag: v1.3.2
+    publishedAt: 2017-10-31T12:17:44Z
+  defaultBranch: main
+  headSha: 48d85478b6f43d3142e5e520576d838794a0bf67
+  isTemplate: false
+  topics:
+    - cucumber
+    - boilerplate
+    - webdriverio
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 3.4
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.6
+  recency: 20
+  scorecard: 5.1
+  ci: 2
+  license: 10
+  forks: 3
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:42.470Z

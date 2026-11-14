@@ -1,0 +1,88 @@
+id: dagucloud__dagu
+name: dagu
+owner: dagucloud
+repo: dagucloud/dagu
+url: https://github.com/dagucloud/dagu
+homepage: https://dagu.sh
+description: Self-hostable workflow orchestrator for teams whose main work isn't orchestration. Declarative YAML over your scripts, SSH commands, containers, etc; keep workflows separate from business logic. One binary, no database, runs on limited H/W resources. Alternative to Airflow / Cron / Job Scheduler.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 4600
+  forks: 402
+  openIssues: 166
+  pushedAt: 2026-11-14T00:20:12Z
+  createdAt: 2022-04-22T13:00:42Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - PowerShell
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v2.26.0
+    publishedAt: 2026-11-07T16:00:16Z
+  defaultBranch: main
+  headSha: fb5abb15b24db7fd3210de93cdb13954abcc82b9
+  isTemplate: false
+  topics:
+    - cron
+    - workflow-engine
+    - workflow-scheduler
+    - workflow-orchestration
+    - devops
+    - data-pipeline
+    - job-scheduler
+    - task-automation
+    - durable-execution
+    - human-in-the-loop
+    - mcp-server
+    - self-hosted
+    - ai-agents
+    - airflow-alternative
+    - dag
+    - llm
+    - agentic-workflows
+    - ai-workflows
+    - mcp
+    - mcp-gateway
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: pending
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 16.4
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:29.808Z

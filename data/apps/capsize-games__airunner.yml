@@ -1,0 +1,86 @@
+id: capsize-games__airunner
+name: airunner
+owner: Capsize-Games
+repo: Capsize-Games/airunner
+url: https://github.com/Capsize-Games/airunner
+homepage: https://airunner.art
+description: Offline inference engine for art, real-time voice conversations, LLM powered chatbots and automated workflows
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+  - media
+  - education
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1318
+  forks: 104
+  openIssues: 41
+  pushedAt: 2026-11-10T01:46:14Z
+  createdAt: 2023-03-21T19:14:03Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Shell
+    - Dockerfile
+    - Rust
+    - Rich Text Format
+  latestRelease:
+    tag: v6.1.11
+    publishedAt: 2026-11-10T01:29:14Z
+  defaultBranch: master
+  headSha: 4d601cf70b45d18f9ac3dc2221ad115fc507144b
+  isTemplate: false
+  topics:
+    - ai
+    - ai-art
+    - art
+    - asset-generator
+    - python
+    - stable-diffusion
+    - deep-learning
+    - image-generation
+    - text-to-image
+    - text-to-speech
+    - multimodal
+    - chatbot
+    - speech-to-text
+    - desktop-app
+    - privacy
+    - pyside6
+    - mistral
+    - text-to-speech-app
+    - self-hosted
+    - pygame
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:48.259Z

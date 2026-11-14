@@ -1,0 +1,79 @@
+id: robert-stackflow__cloudotp
+name: CloudOTP
+owner: Robert-Stackflow
+repo: Robert-Stackflow/CloudOTP
+url: https://github.com/Robert-Stackflow/CloudOTP
+homepage: https://otp.cloudchewie.com/
+description: An awesome two-factor authenticator based on Flutter, supports Android, Windows and Linux platforms, and supports multiple cloud backup methods such as Onedrive, Dropbox, WebDAV, S3Cloud, etc.基于 Flutter 的双因素验证器，支持Android、Windows和Linux平台，支持Onedrive、Dropbox、WebDAV、S3Cloud等多种云备份方式。
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - files
+stack:
+  - flutter
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 274
+  forks: 26
+  openIssues: 4
+  pushedAt: 2026-11-06T14:01:29Z
+  createdAt: 2023-11-03T13:31:18Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - C++
+    - Inno Setup
+    - CMake
+    - Swift
+    - Python
+  latestRelease:
+    tag: V4.1.0
+    publishedAt: 2026-09-29T15:07:59Z
+  defaultBranch: main
+  headSha: 0a1df5f57ed6f4e94ba762c5d770d7cc09fef96d
+  isTemplate: false
+  topics:
+    - 2fa
+    - 2fa-client
+    - 2fa-mobile
+    - 2fa-security
+    - 2factor
+    - 2fauth
+    - authenticator
+    - multiple-languages
+    - otp
+    - otp-applications
+    - otp-verification
+    - otpauth
+    - flutter
+    - flutter-app
+    - flutter-apps
+    - flutter-ui
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 6.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:23.471Z

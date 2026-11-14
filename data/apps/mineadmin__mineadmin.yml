@@ -1,0 +1,67 @@
+id: mineadmin__mineadmin
+name: MineAdmin
+owner: mineadmin
+repo: mineadmin/MineAdmin
+url: https://github.com/mineadmin/MineAdmin
+homepage: https://www.mineadmin.com
+description: 🎉🎉🎉 MineAdmin是基于Hyperf框架 和 Vue+Vite 开发的前后端分离权限管理系统，自适应多终端。特色：后端 crud 生成 + 前端低代码 json 化配置
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - vue
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1224
+  forks: 232
+  openIssues: 0
+  pushedAt: 2026-09-15T06:14:17Z
+  createdAt: 2012-05-07T03:20:25Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v3.2.0
+    publishedAt: 2026-07-20T01:53:29Z
+  defaultBranch: "3.2"
+  headSha: 955e2c7b245991cc00331745d8acc1fd38652a91
+  isTemplate: true
+  topics:
+    - admin
+    - hyperf
+    - php
+    - swoole
+    - vue
+    - element-plus
+    - swow
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 11.6
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:02.002Z

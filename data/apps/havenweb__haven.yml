@@ -1,0 +1,70 @@
+id: havenweb__haven
+name: haven
+owner: havenweb
+repo: havenweb/haven
+url: https://github.com/havenweb/haven
+homepage: https://havenweb.org
+description: Self-hostable private blogging
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - social
+stack:
+  - rails
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 820
+  forks: 50
+  openIssues: 16
+  pushedAt: 2026-11-13T16:35:11Z
+  createdAt: 2021-01-19T03:55:27Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - HTML
+    - Shell
+    - CSS
+    - SCSS
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: d6ac7957bd7a3c15f20eecb3013275bc40c70af8
+  isTemplate: false
+  topics:
+    - self-hosted
+    - social-network
+    - decentralized
+    - decentralized-web
+    - raspberry-pi
+    - haven
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:44.614Z

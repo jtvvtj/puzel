@@ -1,0 +1,66 @@
+id: katex__katex
+name: KaTeX
+owner: KaTeX
+repo: KaTeX/KaTeX
+url: https://github.com/KaTeX/KaTeX
+homepage: https://katex.org
+description: Fast math typesetting for the web.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 20519
+  forks: 1345
+  openIssues: 340
+  pushedAt: 2026-11-12T23:33:14Z
+  createdAt: 2013-07-05T09:01:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Perl
+    - HTML
+    - CSS
+    - SCSS
+  latestRelease:
+    tag: v0.19.1
+    publishedAt: 2026-10-23T20:38:31Z
+  defaultBranch: main
+  headSha: 9b2280dee4acb4da7d866dbaccad120b00949c27
+  isTemplate: false
+  topics:
+    - math
+    - math-typesetting
+    - latex
+    - javascript
+    - katex
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 21.8
+  recency: 20
+  scorecard: 6.5
+  ci: 0
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:59.283Z

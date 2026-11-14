@@ -1,0 +1,68 @@
+id: casvt__kapowarr
+name: Kapowarr
+owner: Casvt
+repo: Casvt/Kapowarr
+url: https://github.com/Casvt/Kapowarr
+homepage: https://casvt.github.io/Kapowarr/
+description: Kapowarr is a software to build and manage a comic book library, fitting in the *arr suite of software.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1114
+  forks: 79
+  openIssues: 36
+  pushedAt: 2026-11-10T18:14:41Z
+  createdAt: 2022-08-03T21:55:58Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: V1.3.2
+    publishedAt: 2026-09-14T11:47:04Z
+  defaultBranch: main
+  headSha: c191dda6617929c81292483a8cc07f631111dae2
+  isTemplate: false
+  topics:
+    - comic
+    - comic-downloader
+    - comicbook
+    - comics
+    - comics-downloader
+    - comicvine-api
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:14.928Z

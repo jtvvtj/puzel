@@ -1,0 +1,90 @@
+id: limatura__tessera
+name: tessera
+owner: Limatura
+repo: Limatura/tessera
+url: https://github.com/Limatura/tessera
+homepage: https://tessera-docs-three.vercel.app
+description: Self-hosted file and note sharing that cleans up after itself.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - docs
+  - ai
+  - files
+stack:
+  - react
+  - rust
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 81
+  forks: 3
+  openIssues: 9
+  pushedAt: 2026-11-13T19:41:13Z
+  createdAt: 2026-10-16T12:34:01Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Python
+    - Shell
+  latestRelease:
+    tag: v0.3.2
+    publishedAt: 2026-10-31T18:46:14Z
+  defaultBranch: main
+  headSha: 80abdac3aec7498a7f3b75fb7d48971dd578f7aa
+  isTemplate: false
+  topics:
+    - docker
+    - end-to-end-encryption
+    - file-sharing
+    - pastebin
+    - rust
+    - s3
+    - self-hosted
+    - cli
+    - file-transfer
+    - ratatui
+    - selfhosted
+    - tui
+    - wetransfer-alternative
+    - ai
+    - mcp
+    - mcp-client
+    - mcp-server
+    - mcp-servers
+    - mcp-tools
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 1.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:08.665Z

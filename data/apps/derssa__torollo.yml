@@ -1,0 +1,80 @@
+id: derssa__torollo
+name: Torollo
+owner: Derssa
+repo: Derssa/Torollo
+url: https://github.com/Derssa/Torollo
+homepage: torollo.app
+description: Torollo is an open-source interactive visual playground designed to learn system design and networking, all locally.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - education
+stack:
+  - express
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 448
+  forks: 48
+  openIssues: 2
+  pushedAt: 2026-09-24T20:29:27Z
+  createdAt: 2026-06-15T19:07:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v1.2.5
+    publishedAt: 2026-09-10T01:12:35Z
+  defaultBranch: main
+  headSha: a19485bf2428eba96de2d76a0d2be66dd9ef45d4
+  isTemplate: false
+  topics:
+    - developer-tools
+    - devops
+    - docker
+    - education
+    - interactive
+    - iptables
+    - learning-by-doing
+    - networking
+    - open-source
+    - playground
+    - self-hosted
+    - simulator
+    - system-design
+    - visualization
+    - vpc
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 7.9
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:54.158Z

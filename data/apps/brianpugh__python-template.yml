@@ -1,0 +1,70 @@
+id: brianpugh__python-template
+name: python-template
+owner: BrianPugh
+repo: BrianPugh/python-template
+url: https://github.com/BrianPugh/python-template
+homepage: null
+description: Python project and library template for clean, reliable, open-source projects.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 312
+  forks: 19
+  openIssues: 0
+  pushedAt: 2026-11-10T17:15:33Z
+  createdAt: 2022-05-12T15:52:36Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Cython
+    - Dockerfile
+    - C
+  latestRelease:
+    tag: poetry
+    publishedAt: 2025-10-13T14:37:32Z
+  defaultBranch: main
+  headSha: 724f20ad846420d60833d735e91e88707e51a6d9
+  isTemplate: true
+  topics:
+    - actions
+    - cookiecutter
+    - docker
+    - github
+    - library
+    - package
+    - pre-commit
+    - project
+    - pypi
+    - python
+    - template
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 6.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:46:34.887Z

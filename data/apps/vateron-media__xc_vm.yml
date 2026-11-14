@@ -1,0 +1,77 @@
+id: vateron-media__xc_vm
+name: XC_VM
+owner: Vateron-Media
+repo: Vateron-Media/XC_VM
+url: https://github.com/Vateron-Media/XC_VM
+homepage: null
+description: XC_VM - open, transparent, and community-first. IPTV backend tools with integrated runtime environment.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 98
+  forks: 84
+  openIssues: 13
+  pushedAt: 2026-11-08T17:19:12Z
+  createdAt: 2025-07-10T17:03:35Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - Python
+    - TypeScript
+    - Shell
+  latestRelease:
+    tag: 2.7.2
+    publishedAt: 2026-10-25T07:05:08Z
+  defaultBranch: main
+  headSha: f2703df5c920fdce93aa0df9a35f9cbd07807bb4
+  isTemplate: false
+  topics:
+    - iptv
+    - self-hosted
+    - xtreamcode
+    - iptv-panel
+    - xtream-codes
+    - streaming
+    - epg
+    - vod
+    - live-tv
+    - transcoding
+    - open-source
+    - media-server
+    - load-balancer
+    - iptv-management
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 2.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:58:12.295Z

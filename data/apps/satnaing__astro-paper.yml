@@ -1,0 +1,81 @@
+id: satnaing__astro-paper
+name: astro-paper
+owner: satnaing
+repo: satnaing/astro-paper
+url: https://github.com/satnaing/astro-paper
+homepage: https://astro-paper.pages.dev/
+description: A minimal, accessible and SEO-friendly Astro blog theme.
+kind: template
+platforms:
+  - web
+categories:
+  - blog-cms
+  - analytics
+stack:
+  - astro
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 5207
+  forks: 1127
+  openIssues: 0
+  pushedAt: 2026-11-13T03:23:42Z
+  createdAt: 2022-09-08T12:46:37Z
+  primaryLanguage: Astro
+  languages:
+    - Astro
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v7.1.0
+    publishedAt: 2026-11-06T02:18:24Z
+  defaultBranch: main
+  headSha: 832f645d604270cfe3a9d4465c4b4fbc50256b8f
+  isTemplate: true
+  topics:
+    - astro
+    - blog
+    - static-site
+    - tailwindcss
+    - theme
+    - typescript
+    - markdown
+    - a11y
+    - template
+    - accessibility
+    - astro-theme
+    - astro-themes
+    - jamstack
+    - ssg
+    - static-site-generator
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:16.037Z

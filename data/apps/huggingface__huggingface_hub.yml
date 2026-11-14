@@ -1,0 +1,68 @@
+id: huggingface__huggingface_hub
+name: huggingface_hub
+owner: huggingface
+repo: huggingface/huggingface_hub
+url: https://github.com/huggingface/huggingface_hub
+homepage: https://huggingface.co/docs/huggingface_hub
+description: The official CLI and Python client for the Hugging Face Hub.
+kind: app
+platforms:
+  - cli
+categories:
+  - ai
+  - education
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 4049
+  forks: 1338
+  openIssues: 123
+  pushedAt: 2026-11-13T16:24:22Z
+  createdAt: 2020-12-22T10:20:28Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - PowerShell
+    - Makefile
+  latestRelease:
+    tag: v2.4.0
+    publishedAt: 2026-10-29T14:56:07Z
+  defaultBranch: main
+  headSha: 2c61ae8c11eedb1b79e262dd9eb5e68962cac063
+  isTemplate: false
+  topics:
+    - model-hub
+    - machine-learning
+    - models
+    - natural-language-processing
+    - deep-learning
+    - pytorch
+    - pretrained-models
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 10.5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:59.282Z

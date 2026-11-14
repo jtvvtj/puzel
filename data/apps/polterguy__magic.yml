@@ -1,0 +1,82 @@
+id: polterguy__magic
+name: magic
+owner: polterguy
+repo: polterguy/magic
+url: https://github.com/polterguy/magic
+homepage: https://hyperlambda.dev
+description: Instant SECURE Full Stack Apps and AI Agents
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - dotnet
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1251
+  forks: 181
+  openIssues: 0
+  pushedAt: 2026-11-13T14:54:55Z
+  createdAt: 2019-03-16T04:57:01Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+    - Python
+  latestRelease:
+    tag: v24.4.21
+    publishedAt: 2026-11-10T09:39:26Z
+  defaultBranch: master
+  headSha: b4714b246c713943a576f40ca4067b0f64a398c7
+  isTemplate: false
+  topics:
+    - ai
+    - low-code
+    - no-code
+    - mcp
+    - mcp-server
+    - agentic-ai
+    - ai-agents
+    - backend
+    - code-generation
+    - crud-generator
+    - csharp
+    - dotnet
+    - hyperlambda
+    - llm
+    - rest-api
+    - self-hosted
+    - sql-server
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.7
+  scorecardDate: 2026-11-13T14:50:43Z
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 11.7
+  recency: 20
+  scorecard: 11.6
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:48.666Z

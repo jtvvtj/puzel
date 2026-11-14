@@ -1,0 +1,89 @@
+id: canonry__canonry
+name: canonry
+owner: Canonry
+repo: Canonry/canonry
+url: https://github.com/Canonry/canonry
+homepage: https://canonry.ai/open-source-platform
+description: Agent-first AI SEO (AEO/GEO) operating platform
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - analytics
+  - ai
+stack:
+  - react
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 209
+  forks: 42
+  openIssues: 40
+  pushedAt: 2026-11-13T23:41:21Z
+  createdAt: 2026-03-09T01:18:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - PHP
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v7.50.0
+    publishedAt: 2026-10-20T23:16:46Z
+  defaultBranch: main
+  headSha: 85caacb843ce0695d6d7c2409a9f010a67a31b88
+  isTemplate: false
+  topics:
+    - aeo
+    - seo-optimization
+    - answer-engine-optimization
+    - seo
+    - agent
+    - ai-search
+    - ai-visibility
+    - answer-engine-optimisation
+    - brand-monitoring
+    - cli
+    - generative-engine-optimization
+    - local-first
+    - mcp
+    - self-hosted
+    - sqlite
+    - google-analytics
+    - server-side-tracking
+    - web-analytics
+    - geo
+    - dataforseo
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:21.103Z

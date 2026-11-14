@@ -1,0 +1,75 @@
+id: macrimi__proxmenux
+name: ProxMenux
+owner: MacRimi
+repo: MacRimi/ProxMenux
+url: https://github.com/MacRimi/ProxMenux
+homepage: null
+description: Menu-driven Proxmox VE toolkit — post-install, backup/restore and a live web dashboard for the homelab.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ecommerce
+  - analytics
+  - files
+stack:
+  - typescript
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 3312
+  forks: 187
+  openIssues: 22
+  pushedAt: 2026-11-14T00:10:39Z
+  createdAt: 2024-12-20T17:25:58Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v1.2.8
+    publishedAt: 2026-11-02T07:25:47Z
+  defaultBranch: main
+  headSha: 5a7255fbd08e7ea32b16ee013d986bb030bce78e
+  isTemplate: false
+  topics:
+    - backup
+    - bash
+    - dashboard
+    - homelab
+    - monitoring
+    - proxmox
+    - proxmox-ve
+    - pwa
+    - self-hosted
+    - tui
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:11.778Z

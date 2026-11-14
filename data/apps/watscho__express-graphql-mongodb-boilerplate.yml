@@ -1,0 +1,82 @@
+id: watscho__express-graphql-mongodb-boilerplate
+name: express-graphql-mongodb-boilerplate
+owner: watscho
+repo: watscho/express-graphql-mongodb-boilerplate
+url: https://github.com/watscho/express-graphql-mongodb-boilerplate
+homepage: null
+description: A boilerplate for Node.js apps / GraphQL-API / Authentication from scratch - express, graphql - (graphql compose), mongodb (mongoose).
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - auth
+stack:
+  - express
+  - graphql
+  - mongodb
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 348
+  forks: 60
+  openIssues: 0
+  pushedAt: 2026-11-07T17:33:00Z
+  createdAt: 2019-10-10T08:08:30Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - EJS
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: dfeab1644dd91b0cd957a13efa2c0b7d3be22d8c
+  isTemplate: false
+  topics:
+    - express
+    - graphql
+    - mongodb
+    - boilerplate
+    - graphql-compose
+    - compose
+    - authentication
+    - authorization
+    - scratch
+    - verification
+    - redis
+    - docker
+    - docker-compose
+    - multi-language
+    - token
+    - token-blacklisting
+    - mongoose
+    - api
+    - node
+    - nodejs
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:49.114Z

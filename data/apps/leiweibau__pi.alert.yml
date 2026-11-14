@@ -1,0 +1,67 @@
+id: leiweibau__pi.alert
+name: Pi.Alert
+owner: leiweibau
+repo: leiweibau/Pi.Alert
+url: https://github.com/leiweibau/Pi.Alert
+homepage: https://leiweibau.net
+description: Scan the devices connected to your WIFI / LAN and alert you the connection of unknown devices. It also warns if a "always connected" device disconnects. In addition, it is possible to check web services for availability. For this purpose HTTP status codes and the response time of the service are evaluated.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1305
+  forks: 108
+  openIssues: 2
+  pushedAt: 2026-10-16T16:35:37Z
+  createdAt: 2022-05-20T10:02:57Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Python
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v2026-10-16
+    publishedAt: 2026-10-16T16:35:38Z
+  defaultBranch: main
+  headSha: 850e40a90871816161559e136e703cf68c1c994a
+  isTemplate: false
+  topics:
+    - arp-scan
+    - security
+    - self-hosted
+    - pi-hole
+    - pialert
+    - network-security
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:48.259Z

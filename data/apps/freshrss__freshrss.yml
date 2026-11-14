@@ -1,0 +1,71 @@
+id: freshrss__freshrss
+name: FreshRSS
+owner: FreshRSS
+repo: FreshRSS/FreshRSS
+url: https://github.com/FreshRSS/FreshRSS
+homepage: https://freshrss.org
+description: A free, self-hostable news aggregator…
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 16581
+  forks: 1347
+  openIssues: 573
+  pushedAt: 2026-11-13T16:58:53Z
+  createdAt: 2012-10-21T16:48:50Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - CSS
+    - HTML
+    - JavaScript
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: 1.30.4
+    publishedAt: 2026-10-21T20:45:47Z
+  defaultBranch: edge
+  headSha: f1c0dddae8d2ee5bb3e96711f2fc88ed24a3e462
+  isTemplate: false
+  topics:
+    - freshrss
+    - php
+    - feed
+    - rss
+    - rss-aggregator
+    - news-aggregator
+    - self-hosted
+    - rss-reader
+    - websub
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 89
+scoreBreakdown:
+  stars: 21
+  recency: 20
+  scorecard: 10.6
+  ci: 10
+  license: 8
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:15.399Z

@@ -1,0 +1,87 @@
+id: salmanshahriar__next-elite
+name: Next-Elite
+owner: salmanshahriar
+repo: salmanshahriar/Next-Elite
+url: https://github.com/salmanshahriar/Next-Elite
+homepage: https://nextelite.salmanshahriar.com
+description: "👑 Next.js Starter Kit, Boilerplate & Template for SaaS and Admin Dashboards. Frontend-focused & built for Developer Experience: Next.js 16.4 + TypeScript 7 + React 19.3, Tailwind v4, shadcn/ui, Better Auth, RBAC, i18n, SEO + PWA, Oxlint, Oxfmt, Vitest, Playwright, and more."
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - saas
+  - dashboard
+  - auth
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 132
+  forks: 34
+  openIssues: 0
+  pushedAt: 2026-11-13T13:28:48Z
+  createdAt: 2025-11-10T22:40:34Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v2.3.0
+    publishedAt: 2026-11-13T13:28:49Z
+  defaultBranch: main
+  headSha: f082d3c400e69eaf62ce61bfb18cfbb27179f84d
+  isTemplate: false
+  topics:
+    - nextjs-boilerplate
+    - nextjs-starter
+    - nextjs
+    - nextjs16
+    - frontend-boilerplate
+    - next-elite
+    - nextjs-template
+    - opensource
+    - reactjs
+    - tailwind
+    - starter-kit
+    - starter-project
+    - starter-template
+    - boilerplate
+    - boilerplate-template
+    - next-theme
+    - react-boilerplate
+    - typescript
+    - developer-experience
+    - nextelite
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:06.641Z

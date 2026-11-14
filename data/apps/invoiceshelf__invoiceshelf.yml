@@ -1,0 +1,67 @@
+id: invoiceshelf__invoiceshelf
+name: InvoiceShelf
+owner: InvoiceShelf
+repo: InvoiceShelf/InvoiceShelf
+url: https://github.com/InvoiceShelf/InvoiceShelf
+homepage: https://invoiceshelf.com
+description: Open Source Invoicing Solution for Individuals & Businesses
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finance
+stack:
+  - vue
+  - laravel
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1996
+  forks: 413
+  openIssues: 68
+  pushedAt: 2026-10-28T04:24:10Z
+  createdAt: 2024-01-26T23:09:28Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Vue
+    - TypeScript
+    - Blade
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: 2.4.7
+    publishedAt: 2026-10-21T20:58:13Z
+  defaultBranch: 3.x
+  headSha: c8d10f76891c4efdecb71c04b49109e8f67f8e7c
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:53.630Z

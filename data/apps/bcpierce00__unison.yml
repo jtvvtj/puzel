@@ -1,0 +1,62 @@
+id: bcpierce00__unison
+name: unison
+owner: bcpierce00
+repo: bcpierce00/unison
+url: https://github.com/bcpierce00/unison
+homepage: null
+description: Unison file synchronizer
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5580
+  forks: 279
+  openIssues: 93
+  pushedAt: 2026-09-20T17:36:12Z
+  createdAt: 2016-02-24T17:00:05Z
+  primaryLanguage: OCaml
+  languages:
+    - OCaml
+    - Objective-C
+    - C
+    - Python
+    - Standard ML
+    - Shell
+  latestRelease:
+    tag: v2.54.0
+    publishedAt: 2026-05-01T00:33:56Z
+  defaultBranch: master
+  headSha: 8772d26a2eb77cfd0cb6da81807e81f24f51044c
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 17.1
+  recency: 16
+  scorecard: 6.6
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:46.670Z

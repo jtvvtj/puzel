@@ -1,0 +1,85 @@
+id: tinykit-studio__tinykit
+name: tinykit
+owner: tinykit-studio
+repo: tinykit-studio/tinykit
+url: https://github.com/tinykit-studio/tinykit
+homepage: https://tinykit.studio
+description: Self-hosted Lovable/v0 alternative. Realtime database & storage included.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - devtools
+  - ai
+stack:
+  - sveltekit
+  - svelte
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 529
+  forks: 81
+  openIssues: 3
+  pushedAt: 2026-11-09T00:14:55Z
+  createdAt: 2025-12-10T07:22:56Z
+  primaryLanguage: Svelte
+  languages:
+    - Svelte
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.0.1
+    publishedAt: 2026-01-06T10:21:25Z
+  defaultBranch: main
+  headSha: b4aea2b575dbb149f2c4b9b01f8f0603d7c23da1
+  isTemplate: false
+  topics:
+    - agentic
+    - app-builder
+    - batteries-included
+    - crud
+    - internal-tools
+    - llm
+    - personal-tools
+    - pocketbase
+    - self-hosted
+    - svelte
+    - ai
+    - lovable
+    - replit
+    - v0
+    - cms
+    - design-system
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:42.240Z

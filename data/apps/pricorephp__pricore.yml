@@ -1,0 +1,72 @@
+id: pricorephp__pricore
+name: pricore
+owner: pricorephp
+repo: pricorephp/pricore
+url: https://github.com/pricorephp/pricore
+homepage: https://docs.pricore.dev
+description: Private Composer Registry for PHP Teams
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - laravel
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 160
+  forks: 22
+  openIssues: 2
+  pushedAt: 2026-11-12T18:56:51Z
+  createdAt: 2025-11-15T13:14:48Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - CSS
+    - Dockerfile
+    - Shell
+    - Blade
+  latestRelease:
+    tag: v0.61.1
+    publishedAt: 2026-11-12T19:01:56Z
+  defaultBranch: main
+  headSha: f5b3ae883b30d1f26bfed82c32454648df837c2f
+  isTemplate: false
+  topics:
+    - composer
+    - laravel
+    - php
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:34.367Z

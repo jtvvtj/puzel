@@ -1,0 +1,70 @@
+id: linode__apl-core
+name: apl-core
+owner: linode
+repo: linode/apl-core
+url: https://github.com/linode/apl-core
+homepage: https://techdocs.akamai.com/app-platform/docs/welcome
+description: App Platform for Linode Kubernetes Engine
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - express
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2255
+  forks: 185
+  openIssues: 36
+  pushedAt: 2026-11-14T00:44:27Z
+  createdAt: 2019-08-01T21:03:07Z
+  primaryLanguage: Go Template
+  languages:
+    - Go Template
+    - TypeScript
+    - Mustache
+    - Roff
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v6.4.4
+    publishedAt: 2026-11-02T21:22:49Z
+  defaultBranch: main
+  headSha: 64d9a4976b564970aa5ed7a046e58e68256aee01
+  isTemplate: false
+  topics:
+    - kubernetes
+    - developer-selfservice
+    - self-hosted
+    - gitops
+    - lke
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:22.357Z

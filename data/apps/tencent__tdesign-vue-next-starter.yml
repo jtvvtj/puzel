@@ -1,0 +1,68 @@
+id: tencent__tdesign-vue-next-starter
+name: tdesign-vue-next-starter
+owner: Tencent
+repo: Tencent/tdesign-vue-next-starter
+url: https://github.com/Tencent/tdesign-vue-next-starter
+homepage: https://tdesign.tencent.com/starter/vue-next/
+description: A starter-kit for TDesign Vue Next UI components
+kind: template
+platforms:
+  - web
+categories:
+  - mobile-ui
+stack:
+  - vue
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1040
+  forks: 246
+  openIssues: 49
+  pushedAt: 2026-11-01T21:33:17Z
+  createdAt: 2021-12-14T15:05:57Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - TypeScript
+    - Less
+    - JavaScript
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: 0.14.0
+    publishedAt: 2026-06-30T07:40:50Z
+  defaultBranch: develop
+  headSha: 5b8bb52a16472629d53d991c402489508bc10ba1
+  isTemplate: true
+  topics:
+    - tdesign
+    - vue3
+    - typescript
+    - pinia
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 11
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:09:44.636Z

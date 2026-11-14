@@ -1,0 +1,73 @@
+id: cxbdasheng__dnet
+name: dnet
+owner: cxbdasheng
+repo: cxbdasheng/dnet
+url: https://github.com/cxbdasheng/dnet
+homepage: null
+description: 一款轻量轻量级网络管理工具，支持 DDNS、动态 CDN、端口转发、反向代理、在线测速与自动证书管理。
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 192
+  forks: 29
+  openIssues: 1
+  pushedAt: 2026-11-13T08:07:57Z
+  createdAt: 2025-09-14T14:39:13Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - JavaScript
+    - Python
+    - Makefile
+    - CSS
+  latestRelease:
+    tag: v3.2.0
+    publishedAt: 2026-11-13T08:22:06Z
+  defaultBranch: main
+  headSha: 87e29996ad6ece8aea3ff981a1c5274685116d6b
+  isTemplate: false
+  topics:
+    - ddns
+    - acme
+    - cdn
+    - docker
+    - golang
+    - port-forwarding
+    - reverse-proxy
+    - self-hosted
+    - speedtest
+    - ssl
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 4.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:37.677Z

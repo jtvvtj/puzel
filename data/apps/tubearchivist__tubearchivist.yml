@@ -1,0 +1,71 @@
+id: tubearchivist__tubearchivist
+name: tubearchivist
+owner: tubearchivist
+repo: tubearchivist/tubearchivist
+url: https://github.com/tubearchivist/tubearchivist
+homepage: https://www.tubearchivist.com
+description: Your self hosted YouTube media server
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 8597
+  forks: 434
+  openIssues: 15
+  pushedAt: 2026-10-25T07:56:41Z
+  createdAt: 2021-09-05T17:16:18Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - Shell
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v0.6.0
+    publishedAt: 2026-10-25T08:00:35Z
+  defaultBranch: develop
+  headSha: 5a18613136122dd8fe83d43d95ea1b8af00d79eb
+  isTemplate: false
+  topics:
+    - youtube
+    - youtube-dl
+    - archive
+    - elasticsearch
+    - media-server
+    - download-manager
+    - download-videos
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 18.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:44.619Z

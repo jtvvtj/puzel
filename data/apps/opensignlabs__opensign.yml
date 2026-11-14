@@ -1,0 +1,86 @@
+id: opensignlabs__opensign
+name: OpenSign
+owner: OpenSignLabs
+repo: OpenSignLabs/OpenSign
+url: https://github.com/OpenSignLabs/OpenSign
+homepage: https://www.opensignlabs.com
+description: 🔥 The free & Open Source DocuSign alternative
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - mongodb
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 7258
+  forks: 857
+  openIssues: 136
+  pushedAt: 2026-11-13T14:55:45Z
+  createdAt: 2023-10-02T15:53:30Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - CSS
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v3.1.1
+    publishedAt: 2026-11-10T05:07:40Z
+  defaultBranch: staging
+  headSha: 6fa4c778028f4ec94519a7c5106bf865f6395bf0
+  isTemplate: false
+  topics:
+    - hacktoberfest
+    - javascript
+    - reactjs
+    - mongodb
+    - nodejs
+    - open-source
+    - digital-signature
+    - e-signature
+    - electronic-signature
+    - esign
+    - docusign-alternative
+    - docusign-free
+    - electronic-signatures
+    - esignature
+    - sign-pdf-files
+    - document-signing
+    - legaltech
+    - pdf-sign
+    - pdf-signature
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:00.138Z

@@ -1,0 +1,66 @@
+id: thunderbird__thunderbird-android
+name: thunderbird-android
+owner: thunderbird
+repo: thunderbird/thunderbird-android
+url: https://github.com/thunderbird/thunderbird-android
+homepage: https://thunderbird.net/mobile
+description: Thunderbird for Android – Open Source Email App for Android (fka K-9 Mail)
+kind: app
+platforms:
+  - android
+categories:
+  - email
+stack:
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - top
+metrics:
+  stars: 14216
+  forks: 2889
+  openIssues: 1071
+  pushedAt: 2026-11-12T13:41:43Z
+  createdAt: 2011-02-04T02:40:00Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Java
+    - Shell
+    - Python
+    - AIDL
+    - JavaScript
+  latestRelease:
+    tag: K9MAIL_25_0
+    publishedAt: 2026-11-10T21:23:23Z
+  defaultBranch: main
+  headSha: ac1f0e85f63c1b600ac443d1fb2d939bffff7de5
+  isTemplate: false
+  topics:
+    - android
+    - email
+    - communication
+    - mozilla
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.2
+  scorecardDate: 2026-11-12T13:41:58Z
+  scorecardVulns: 10
+ci:
+  state: success
+verify: null
+score: 91
+scoreBreakdown:
+  stars: 20.4
+  recency: 20
+  scorecard: 10.8
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:14.948Z

@@ -1,0 +1,78 @@
+id: goniszewski__grimoire
+name: grimoire
+owner: goniszewski
+repo: goniszewski/grimoire
+url: https://github.com/goniszewski/grimoire
+homepage: https://goniszewski.com/grimoire/
+description: Bookmark manager for the wizards 🧙
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2890
+  forks: 91
+  openIssues: 4
+  pushedAt: 2026-11-13T20:05:04Z
+  createdAt: 2023-06-22T14:41:17Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - CSS
+    - Ruby
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v1.3.1
+    publishedAt: 2026-11-06T15:21:15Z
+  defaultBranch: main
+  headSha: a116a4f0d4c4c285ecea9208425fef23aa75fb3f
+  isTemplate: false
+  topics:
+    - bookmarks
+    - self-hosted
+    - typescript
+    - docker
+    - bookmark-manager
+    - local-first
+    - personal-knowledge-management
+    - privacy
+    - reac
+    - read-it-later
+    - semantic-search
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:14.779Z

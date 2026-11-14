@@ -1,0 +1,88 @@
+id: juspay__hyperswitch
+name: hyperswitch
+owner: juspay
+repo: juspay/hyperswitch
+url: https://github.com/juspay/hyperswitch
+homepage: https://hyperswitch.io/
+description: Open source, composable payments platform | PCI compliant | SaaS and Self-host options | Enables connectivity to multiple payment, payout, fraud, vault and tokenization providers | Uplifts authorization with intelligent routing and revenue recovery | Reduce payment processing costs with cost observability | Reduces payment ops with reconciliation
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - analytics
+  - finance
+stack:
+  - rust
+  - stripe
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 45783
+  forks: 6678
+  openIssues: 0
+  pushedAt: 2026-11-13T21:05:00Z
+  createdAt: 2022-10-17T11:18:28Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - JavaScript
+    - MDX
+    - Shell
+    - HTML
+    - TypeScript
+  latestRelease:
+    tag: v1.129.0
+    publishedAt: 2026-11-02T14:20:46Z
+  defaultBranch: main
+  headSha: 8e75ce7cce0b462b37d76601ac264a7f603674cc
+  isTemplate: false
+  topics:
+    - payments
+    - rust
+    - orchestration
+    - hacktoberfest
+    - beginner-friendly
+    - featured
+    - high-performance
+    - open-source
+    - restful-api
+    - sdk
+    - works-with-react
+    - finance
+    - payment
+    - payment-gateway
+    - payment-integration
+    - payment-processing
+    - fintech
+    - payments-platform
+    - adyen
+    - stripe
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 24.7
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:03.999Z

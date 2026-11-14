@@ -1,0 +1,79 @@
+id: feder-cr__jev
+name: jev
+owner: feder-cr
+repo: feder-cr/jev
+url: https://github.com/feder-cr/jev
+homepage: https://huggingface.co/feder-cr/jev
+description: "jevos: an open-source alternative to Jev and Microsoft-Decision-1. Yes/no decisions, choices and scores with probabilities, on your laptop's CPU."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 962
+  forks: 147
+  openIssues: 4
+  pushedAt: 2026-10-18T16:09:35Z
+  createdAt: 2024-08-15T14:24:48Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - CMake
+  latestRelease:
+    tag: jevos-v5
+    publishedAt: 2026-10-16T23:53:22Z
+  defaultBranch: main
+  headSha: 2383312e05b4379aee3432140f44b06eaa53dddd
+  isTemplate: false
+  topics:
+    - llm
+    - cpu-inference
+    - decision-model
+    - llama-cpp
+    - yes-no
+    - classification
+    - edge-ai
+    - gguf
+    - jev
+    - llm-inference
+    - local-llm
+    - offline
+    - on-device-ai
+    - self-hosted
+    - ai
+    - local-ai
+    - open-source-alternative
+    - jev-alternative
+    - microsoft-decision-1
+    - microsoft-decision
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:05.097Z

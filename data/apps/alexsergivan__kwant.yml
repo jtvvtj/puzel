@@ -1,0 +1,86 @@
+id: alexsergivan__kwant
+name: kwant
+owner: alexsergivan
+repo: alexsergivan/kwant
+url: https://github.com/alexsergivan/kwant
+homepage: https://kwant.si
+description: "Your own team of AI bots in one self-hosted binary: spaces, every account you have, handoffs, approvals and routines. Open-source, self-hosted alternative to Grok Bot, Claude Duet and OpenAI dots. Rust + React."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - react
+  - rust
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 532
+  forks: 47
+  openIssues: 0
+  pushedAt: 2026-11-14T00:54:14Z
+  createdAt: 2026-10-22T18:41:24Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Python
+    - CSS
+  latestRelease:
+    tag: mac-v0.9.8
+    publishedAt: 2026-11-13T22:33:55Z
+  defaultBranch: main
+  headSha: a59a32bc1511f4198507e7f2b4590f7c2f7b9f5b
+  isTemplate: false
+  topics:
+    - ai-agents
+    - ai-assistant
+    - automation
+    - chatbot
+    - grok
+    - llm
+    - multi-agent
+    - rust
+    - self-hosted
+    - claude-duet
+    - openai-dots
+    - openbot
+    - ai-bot
+    - bot
+    - bots-team
+    - grok-bot
+    - grok-bot-alternative
+    - harness
+    - selfhosted-ai
+    - personal-agent
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: pending
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 8.6
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 8
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:45.206Z

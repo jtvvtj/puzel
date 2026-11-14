@@ -1,0 +1,71 @@
+id: seriousm4x__upsnap
+name: UpSnap
+owner: seriousm4x
+repo: seriousm4x/UpSnap
+url: https://github.com/seriousm4x/UpSnap
+homepage: null
+description: A simple wake on lan web app written with SvelteKit, Go and PocketBase.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6437
+  forks: 257
+  openIssues: 0
+  pushedAt: 2026-11-06T20:12:42Z
+  createdAt: 2020-11-16T09:27:18Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Svelte
+    - TypeScript
+    - JavaScript
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: 5.7.3
+    publishedAt: 2026-11-06T20:20:07Z
+  defaultBranch: master
+  headSha: 14b9e031d5a97728820fd978dac2fd78fc457005
+  isTemplate: false
+  topics:
+    - wakeonlan
+    - golang
+    - pocketbase
+    - sveltekit
+    - wol
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 17.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:46.670Z

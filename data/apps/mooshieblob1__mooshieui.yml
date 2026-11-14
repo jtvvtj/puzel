@@ -1,0 +1,87 @@
+id: mooshieblob1__mooshieui
+name: MooshieUI
+owner: Mooshieblob1
+repo: Mooshieblob1/MooshieUI
+url: https://github.com/Mooshieblob1/MooshieUI
+homepage: https://mooshieui.com
+description: A front-end UI for ComfyUI made for beginner level users.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - sveltekit
+  - svelte
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 224
+  forks: 22
+  openIssues: 3
+  pushedAt: 2026-11-13T20:35:01Z
+  createdAt: 2026-03-16T08:33:49Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Svelte
+    - Python
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v2.3.45
+    publishedAt: 2026-11-13T05:24:56Z
+  defaultBranch: main
+  headSha: 7067954fcae3b5fec9eb73941dd347d51ec76c6a
+  isTemplate: false
+  topics:
+    - ai-art
+    - comfyui
+    - desktop-app
+    - flux
+    - generative-ai
+    - image-generation
+    - inpainting
+    - rust
+    - sdxl
+    - self-hosted
+    - stable-diffusion
+    - svelte
+    - tailwindcss
+    - tauri
+    - text-to-image
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 5.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:08.513Z

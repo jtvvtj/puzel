@@ -1,0 +1,88 @@
+id: marcoscamara01__ecommerce-template
+name: ecommerce-template
+owner: MarcosCamara01
+repo: MarcosCamara01/ecommerce-template
+url: https://github.com/MarcosCamara01/ecommerce-template
+homepage: https://ecommerce-template-mpc.vercel.app
+description: An ecommerce template built with NextJS 16, TypeScript and TailwindCSS
+kind: template
+platforms:
+  - web
+categories:
+  - ecommerce
+  - auth
+stack:
+  - nextjs
+  - react
+  - supabase
+  - drizzle
+  - postgres
+  - mongodb
+  - tailwind
+  - shadcn
+  - stripe
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 245
+  forks: 83
+  openIssues: 0
+  pushedAt: 2026-11-13T02:17:18Z
+  createdAt: 2023-08-23T21:10:28Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - PLpgSQL
+    - Shell
+    - Batchfile
+    - CSS
+  latestRelease: null
+  defaultBranch: master
+  headSha: 37672c5dcc79be602ae41d6118a23ea11ddbb8a6
+  isTemplate: false
+  topics:
+    - css3
+    - mongodb
+    - next-auth
+    - nextjs
+    - stripe-api
+    - ecommerce
+    - ecommerce-application
+    - ecommerce-website
+    - nextjs-ecommerce
+    - nextjs-template
+    - react
+    - tailwind
+    - tailwindcss
+    - drizzle
+    - drizzle-orm
+    - supabase
+    - tanstack-query
+    - better-auth
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 5.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:04.180Z

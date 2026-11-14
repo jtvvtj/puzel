@@ -1,0 +1,71 @@
+id: openfoodfoundation__openfoodnetwork
+name: openfoodnetwork
+owner: openfoodfoundation
+repo: openfoodfoundation/openfoodnetwork
+url: https://github.com/openfoodfoundation/openfoodnetwork
+homepage: https://www.openfoodnetwork.org
+description: Connect suppliers, distributors and consumers to trade local produce.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rails
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1302
+  forks: 807
+  openIssues: 581
+  pushedAt: 2026-11-13T09:33:10Z
+  createdAt: 2012-10-17T07:56:23Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - Haml
+    - CoffeeScript
+    - SCSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v5.8.3
+    publishedAt: 2026-11-09T21:54:32Z
+  defaultBranch: master
+  headSha: 7ee3b527e9e5cfd25450938bec79cd54e3518798
+  isTemplate: false
+  topics:
+    - food
+    - ruby
+    - food-hubs
+    - rails
+    - farmers
+    - sustainable-consumption
+    - nonprofit
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:09.199Z

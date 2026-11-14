@@ -1,0 +1,80 @@
+id: brightbeanxyz__brightbean-studio
+name: brightbean-studio
+owner: brightbeanxyz
+repo: brightbeanxyz/brightbean-studio
+url: https://github.com/brightbeanxyz/brightbean-studio
+homepage: https://brightbean.xyz/studio/
+description: Open-source, self-hostable social media management platform. Schedule, publish, and manage content across 10+ platforms from a single dashboard. Free alternative to Buffer, Sendible, and SocialPilot.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - blog-cms
+  - productivity
+stack:
+  - django
+  - tailwind
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2642
+  forks: 578
+  openIssues: 27
+  pushedAt: 2026-10-25T11:02:51Z
+  createdAt: 2026-03-25T11:16:28Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - CSS
+    - JavaScript
+    - Makefile
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 1d11c52007a3f714979ff1b071d153e69a8c274a
+  isTemplate: false
+  topics:
+    - agpl
+    - buffer-alternative
+    - content-management
+    - django
+    - docker
+    - htmx
+    - multi-platform
+    - open-source
+    - python
+    - scheduling
+    - self-hosted
+    - social-media
+    - social-media-management
+    - social-media-scheduler
+    - tailwindcss
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 14.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:17.893Z

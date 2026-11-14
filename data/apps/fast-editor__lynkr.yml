@@ -1,0 +1,86 @@
+id: fast-editor__lynkr
+name: Lynkr
+owner: Fast-Editor
+repo: Fast-Editor/Lynkr
+url: https://github.com/Fast-Editor/Lynkr
+homepage: http://lynkrhq.com/
+description: Streamline your workflow with Lynkr, a CLI tool that acts as an HTTP proxy for efficient code interactions using Claude Code CLI.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - express
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 640
+  forks: 77
+  openIssues: 3
+  pushedAt: 2026-11-05T23:12:01Z
+  createdAt: 2025-12-03T22:50:02Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Rust
+    - Makefile
+    - HTML
+    - Python
+    - Shell
+  latestRelease:
+    tag: v9.6.0
+    publishedAt: 2026-06-23T08:52:38Z
+  defaultBranch: main
+  headSha: c5ff6fe38dbe311799612718f91c17fcce787c90
+  isTemplate: false
+  topics:
+    - claude
+    - claudecode
+    - databricks
+    - agents
+    - ai
+    - code-assistant
+    - code-generation
+    - developer-tools
+    - llm
+    - mcp
+    - llmops
+    - ai-gateway
+    - cursor
+    - llamacpp
+    - llm-gateway
+    - llm-proxy
+    - llm-router
+    - ollama
+    - prompt-caching
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:30.799Z

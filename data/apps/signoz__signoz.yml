@@ -1,0 +1,87 @@
+id: signoz__signoz
+name: signoz
+owner: SigNoz
+repo: SigNoz/signoz
+url: https://github.com/SigNoz/signoz
+homepage: https://signoz.io
+description: SigNoz is an open-source, OpenTelemetry-native observability platform for your team and their AI agents. Get logs, metrics, and traces in one tool with features like APM, distributed tracing, log management, infra monitoring, etc. Combined with SigNoz MCP and a native AI teammate (in SigNoz Cloud) it helps you build more resilient apps.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - nextjs
+  - react
+  - go
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 32625
+  forks: 2601
+  openIssues: 1157
+  pushedAt: 2026-11-13T23:43:56Z
+  createdAt: 2021-01-03T12:44:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - Python
+    - SCSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.150.0
+    publishedAt: 2026-11-13T13:47:26Z
+  defaultBranch: main
+  headSha: ca7daf8ea974b879379101c7f7d8cb420da6acc7
+  isTemplate: false
+  topics:
+    - observability
+    - application-monitoring
+    - opentelemetry
+    - distributed-tracing
+    - apm
+    - go
+    - monitoring
+    - react
+    - self-hosted
+    - typescript
+    - logs
+    - metrics
+    - open-source
+    - tracing
+    - reactjs
+    - nextjs
+    - jaeger
+    - log
+    - prometheus
+    - good-first-issue
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 23.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:41.053Z

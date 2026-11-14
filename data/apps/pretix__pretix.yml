@@ -1,0 +1,75 @@
+id: pretix__pretix
+name: pretix
+owner: pretix
+repo: pretix/pretix
+url: https://github.com/pretix/pretix
+homepage: https://pretix.eu
+description: Ticket shop application for conferences, festivals, concerts, tech events, shows, exhibitions, workshops, barcamps, etc.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+stack:
+  - vue
+  - django
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2569
+  forks: 677
+  openIssues: 99
+  pushedAt: 2026-11-13T15:43:20Z
+  createdAt: 2014-09-08T13:10:38Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - SCSS
+    - Vue
+    - TypeScript
+  latestRelease: null
+  defaultBranch: master
+  headSha: f346acb0d253482097b6227e2f15ba2b3045d2eb
+  isTemplate: false
+  topics:
+    - python
+    - django
+    - web
+    - tickets
+    - conferences
+    - events
+    - shop
+    - javascript
+    - html
+    - pretix
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.8
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 10.2
+  ci: 10
+  license: 3
+  forks: 3.6
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:01.537Z

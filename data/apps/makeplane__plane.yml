@@ -1,0 +1,91 @@
+id: makeplane__plane
+name: plane
+owner: makeplane
+repo: makeplane/plane
+url: https://github.com/makeplane/plane
+homepage: http://plane.so
+description: 🔥🔥🔥 Open-source Jira, Linear, Monday, and ClickUp alternative. Plane is a modern project management platform to manage tasks, sprints, docs, and triage.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack:
+  - remix
+  - react
+  - django
+  - postgres
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 62420
+  forks: 6396
+  openIssues: 752
+  pushedAt: 2026-11-13T13:05:26Z
+  createdAt: 2022-11-19T12:55:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - HTML
+    - Shell
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v1.4.3
+    publishedAt: 2026-10-28T19:36:28Z
+  defaultBranch: preview
+  headSha: 290383d7f92fa8995ea2adbd12442220b3b9b525
+  isTemplate: false
+  topics:
+    - django
+    - docker
+    - kanban
+    - project-management
+    - python
+    - react
+    - jira
+    - jira-alternative
+    - linear
+    - postgresql
+    - redis
+    - issue-tracker
+    - product-management
+    - work-management
+    - vite
+    - boards
+    - bug-tracker
+    - gantt
+    - project-planning
+    - typescipt
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.663Z

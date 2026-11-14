@@ -1,0 +1,75 @@
+id: curiouslearner__django-keel
+name: django-keel
+owner: CuriousLearner
+repo: CuriousLearner/django-keel
+url: https://github.com/CuriousLearner/django-keel
+homepage: https://django-keel.readthedocs.io/
+description: A versatile, production-ready Django project template for any use case  Build SaaS applications, API backends, web apps, or internal tools with one template.
+kind: template
+platforms:
+  - web
+categories:
+  - saas
+  - devtools
+stack:
+  - nextjs
+  - django
+  - kubernetes
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 382
+  forks: 31
+  openIssues: 3
+  pushedAt: 2026-11-09T12:06:20Z
+  createdAt: 2025-10-09T01:30:13Z
+  primaryLanguage: Jinja
+  languages:
+    - Jinja
+    - Python
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: f2695330d974beb62aaf0445eee767ad8fb1ff51
+  isTemplate: false
+  topics:
+    - django
+    - django-template
+    - ansible
+    - celery
+    - copier
+    - htmx
+    - kubernetes
+    - nextjs
+    - template
+    - temporal
+    - uv
+    - keel
+    - hacktoberfest
+    - hacktoberfest2025
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 7.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:45:41.390Z

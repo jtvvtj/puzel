@@ -1,0 +1,70 @@
+id: cupcakearmy__cryptgeon
+name: cryptgeon
+owner: cupcakearmy
+repo: cupcakearmy/cryptgeon
+url: https://github.com/cupcakearmy/cryptgeon
+homepage: https://cryptgeon.org/
+description: cryptgeon is a secure, open source note / file sharing service inspired by PrivNote written in rust & svelte.
+kind: app
+platforms:
+  - web
+categories:
+  - docs
+  - files
+stack:
+  - svelte
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 1577
+  forks: 167
+  openIssues: 11
+  pushedAt: 2026-10-20T19:20:46Z
+  createdAt: 2021-05-01T10:39:06Z
+  primaryLanguage: Svelte
+  languages:
+    - Svelte
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v2.9.3
+    publishedAt: 2026-06-25T20:02:05Z
+  defaultBranch: main
+  headSha: f6ea6376e18a91ac1b72aa44fcaeea34a207ee70
+  isTemplate: false
+  topics:
+    - private-notes
+    - privnote
+    - secure-notes
+    - note-sharing
+    - file-sharing
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:52.820Z

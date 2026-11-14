@@ -1,0 +1,69 @@
+id: grishy__any-sync-bundle
+name: any-sync-bundle
+owner: grishy
+repo: grishy/any-sync-bundle
+url: https://github.com/grishy/any-sync-bundle
+homepage: null
+description: "Anytype Bundle: Prepackaged All-in-One Self-Hosting"
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 698
+  forks: 31
+  openIssues: 2
+  pushedAt: 2026-11-09T16:45:23Z
+  createdAt: 2024-08-30T13:03:57Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Nix
+    - Dockerfile
+  latestRelease:
+    tag: v1.7.0-2026-10-12
+    publishedAt: 2026-10-16T17:17:46Z
+  defaultBranch: main
+  headSha: 8c73cad48f5d47ad4415462bd2d8e612d6960dbc
+  isTemplate: false
+  topics:
+    - docker
+    - golang
+    - self-hosted
+    - all-in-one
+    - freebsd
+    - linux
+    - macos
+    - anytype
+    - knowledge
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 9.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:24.384Z

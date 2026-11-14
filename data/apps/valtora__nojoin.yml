@@ -1,0 +1,84 @@
+id: valtora__nojoin
+name: Nojoin
+owner: Valtora
+repo: Valtora/Nojoin
+url: https://github.com/Valtora/Nojoin
+homepage: https://www.nojoin.co.uk
+description: Self-hosted meeting notes with no bot in the call. Records Meet, Teams and Zoom from the browser, transcribes on your own hardware, and lets Claude or ChatGPT read and edit your library over MCP.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - ai
+stack:
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 86
+  forks: 9
+  openIssues: 28
+  pushedAt: 2026-11-13T16:06:34Z
+  createdAt: 2025-11-23T15:50:22Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Astro
+    - Shell
+  latestRelease:
+    tag: v3.1.0
+    publishedAt: 2026-11-11T12:02:03Z
+  defaultBranch: main
+  headSha: 9308bd16a49414eda8394c75151d1c8ddcbe5f8f
+  isTemplate: false
+  topics:
+    - ai-notes
+    - meeting-assistant
+    - meeting-minutes
+    - meeting-notes
+    - meeting-recorder
+    - speech-to-text
+    - granola-alternative
+    - mcp
+    - mcp-server
+    - meeting-transcription
+    - note-taking
+    - ollama
+    - otter-alternative
+    - parakeet
+    - privacy
+    - self-hosted
+    - selfhosted
+    - speaker-diarization
+    - transcription
+    - whisper
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:57.033Z

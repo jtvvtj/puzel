@@ -1,0 +1,76 @@
+id: coder__coder
+name: coder
+owner: coder
+repo: coder/coder
+url: https://github.com/coder/coder
+homepage: https://coder.com
+description: Secure environments for developers and their agents
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 17378
+  forks: 1664
+  openIssues: 742
+  pushedAt: 2026-11-14T00:10:43Z
+  createdAt: 2021-12-22T06:08:52Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - PLpgSQL
+    - Go Template
+    - Makefile
+  latestRelease:
+    tag: v2.38.7
+    publishedAt: 2026-11-10T15:56:09Z
+  defaultBranch: main
+  headSha: 241ec8dfeafd1e01a26d18088d59fba6426682cc
+  isTemplate: false
+  topics:
+    - remote-development
+    - development-environment
+    - ide
+    - dev-tools
+    - vscode
+    - jetbrains
+    - terraform
+    - go
+    - golang
+    - agents
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.6
+  scorecardDate: 2026-11-14T00:00:55Z
+  scorecardVulns: 0
+ci:
+  state: failure
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 21.2
+  recency: 20
+  scorecard: 12.9
+  ci: 2
+  license: 8
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:04.804Z

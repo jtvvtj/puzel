@@ -1,0 +1,76 @@
+id: jsynowiec__node-typescript-boilerplate
+name: node-typescript-boilerplate
+owner: jsynowiec
+repo: jsynowiec/node-typescript-boilerplate
+url: https://github.com/jsynowiec/node-typescript-boilerplate
+homepage: null
+description: "Production-ready Node.js TypeScript boilerplate: ESM, Vitest, Oxlint, Oxfmt, GitHub Actions, pnpm, Mise, and AGENTS.md included."
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - express
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2963
+  forks: 567
+  openIssues: 0
+  pushedAt: 2026-10-30T16:54:45Z
+  createdAt: 2016-08-20T20:12:47Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 0275c7a4a98c6e07af74307eb895e232a9c08490
+  isTemplate: true
+  topics:
+    - typescript
+    - nodejs
+    - boilerplate
+    - project-template
+    - starter-template
+    - back-end
+    - serverless
+    - backend
+    - javascript
+    - express
+    - microservices
+    - node-typescript-boilerplate
+    - node-js
+    - nodejs-server
+    - typescript-boilerplate
+    - es-modules
+    - vitest
+    - oxfmt
+    - oxlint
+    - pnpm
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 6
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:29.534Z

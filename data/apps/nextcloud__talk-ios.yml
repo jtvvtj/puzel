@@ -1,0 +1,68 @@
+id: nextcloud__talk-ios
+name: talk-ios
+owner: nextcloud
+repo: nextcloud/talk-ios
+url: https://github.com/nextcloud/talk-ios
+homepage: null
+description: 📱😀 Video & audio calls through Nextcloud on iOS
+kind: app
+platforms:
+  - ios
+categories:
+  - media
+  - files
+stack:
+  - swiftui
+license: GPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 232
+  forks: 126
+  openIssues: 141
+  pushedAt: 2026-11-13T14:58:42Z
+  createdAt: 2017-07-04T09:37:03Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Objective-C
+    - Shell
+    - C
+    - Ruby
+  latestRelease:
+    tag: v25.0.2
+    publishedAt: 2026-09-24T14:59:50Z
+  defaultBranch: main
+  headSha: 17b67a060dc71fe45836884dfbeae1cf8d4cf059
+  isTemplate: false
+  topics:
+    - nextcloud
+    - nextcloud-talk
+    - video
+    - audio-calls
+    - open-source
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:19.147Z

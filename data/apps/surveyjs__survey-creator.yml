@@ -1,0 +1,87 @@
+id: surveyjs__survey-creator
+name: survey-creator
+owner: surveyjs
+repo: surveyjs/survey-creator
+url: https://github.com/surveyjs/survey-creator
+homepage: https://surveyjs.io/survey-creator/documentation/overview
+description: Embeddable JSON form builder for React, Angular, Vue, and plain JavaScript. Drag-and-drop UI, your backend.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - forms
+stack:
+  - react
+  - vue
+  - angular
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1287
+  forks: 463
+  openIssues: 271
+  pushedAt: 2026-11-13T18:45:28Z
+  createdAt: 2015-12-22T07:21:28Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - HTML
+    - Vue
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v3.2.5
+    publishedAt: 2026-11-11T14:01:36Z
+  defaultBranch: master
+  headSha: 2cba69fdb90e88b1a4cee3066d2093ea97c8c32f
+  isTemplate: false
+  topics:
+    - survey-builder
+    - form-builder
+    - form-schema
+    - drag-and-drop-form-builder
+    - angular-form-builder
+    - react-form-builder
+    - vue-form-builder
+    - dynamic-forms
+    - json-form-builder
+    - json-forms
+    - angular
+    - conditional-logic
+    - embeddable
+    - javascript
+    - low-code
+    - react
+    - self-hosted
+    - typescript
+    - vue
+    - white-label
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 8.7
+  ci: 10
+  license: 3
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:47.660Z

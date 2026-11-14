@@ -1,0 +1,86 @@
+id: sipcapture__homer
+name: homer
+owner: sipcapture
+repo: sipcapture/homer
+url: https://github.com/sipcapture/homer
+homepage: http://sipcapture.github.io/homer/
+description: HOMER - 100% Open-Source SIP, VoIP, RTC Packet Capture & Monitoring
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2032
+  forks: 296
+  openIssues: 0
+  pushedAt: 2026-11-11T18:33:33Z
+  createdAt: 2014-03-28T14:11:48Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - Lua
+  latestRelease:
+    tag: 11.0.367
+    publishedAt: 2026-10-20T21:32:36Z
+  defaultBranch: homer11
+  headSha: 0e79ef0e1e658796fff7c44e5b9f6fa158349e1c
+  isTemplate: false
+  topics:
+    - monitoring
+    - troubleshooting
+    - voip
+    - rtc
+    - pcap
+    - flow
+    - callflow
+    - cdr
+    - correlation
+    - capture-agent
+    - packet-capture
+    - packet-sniffer
+    - analytics
+    - webrtc
+    - encapsulation
+    - sip
+    - statistics
+    - opensips
+    - kamailio
+    - hep
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 13.4
+  recency: 20
+  scorecard: 8.4
+  ci: 10
+  license: 3
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.943Z

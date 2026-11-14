@@ -1,0 +1,66 @@
+id: yunohost__yunohost
+name: yunohost
+owner: YunoHost
+repo: YunoHost/yunohost
+url: https://github.com/YunoHost/yunohost
+homepage: https://yunohost.org
+description: YunoHost is an operating system aiming to simplify as much as possible the administration of a server. This repository corresponds to the core code, written mostly in Python and Bash.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2992
+  forks: 354
+  openIssues: 0
+  pushedAt: 2026-11-13T13:12:38Z
+  createdAt: 2014-05-16T11:29:11Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - C++
+    - BitBake
+    - Smarty
+    - HTML
+  latestRelease:
+    tag: debian/13.0.10
+    publishedAt: 2026-11-13T13:12:51Z
+  defaultBranch: dev
+  headSha: cae23c66198e61de7111bcf3a22d3333ecff9ad7
+  isTemplate: false
+  topics:
+    - yunohost
+    - python
+    - selfhosted
+    - self-hosted
+    - self-hosting
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:12.516Z

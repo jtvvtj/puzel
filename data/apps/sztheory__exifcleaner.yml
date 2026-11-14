@@ -1,0 +1,86 @@
+id: sztheory__exifcleaner
+name: exifcleaner
+owner: szTheory
+repo: szTheory/exifcleaner
+url: https://github.com/szTheory/exifcleaner
+homepage: https://exifcleaner.com
+description: Cross-platform desktop GUI app to clean image metadata
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-electron
+metrics:
+  stars: 2887
+  forks: 171
+  openIssues: 24
+  pushedAt: 2026-11-14T00:32:58Z
+  createdAt: 2019-12-05T05:08:18Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Perl
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v4.8.0
+    publishedAt: 2026-11-10T10:11:15Z
+  defaultBranch: master
+  headSha: ce5decb11b5cf1335e7b912bbe497f2fbc343d18
+  isTemplate: false
+  topics:
+    - exif
+    - exiftool
+    - electron
+    - javascript
+    - nodejs
+    - desktop-app
+    - macos
+    - windows
+    - linux
+    - parallel
+    - image-processing
+    - privacy
+    - security
+    - open-source
+    - gui
+    - dark-mode
+    - pdf
+    - video
+    - image
+    - concurrency
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 2.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 3.2
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:27.411Z

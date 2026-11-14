@@ -1,0 +1,56 @@
+id: microsoft__fluidexamples
+name: FluidExamples
+owner: microsoft
+repo: microsoft/FluidExamples
+url: https://github.com/microsoft/FluidExamples
+homepage: null
+description: Set of examples built on the Fluid Framework
+kind: example
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 281
+  forks: 101
+  openIssues: 0
+  pushedAt: 2026-11-11T07:38:54Z
+  createdAt: 2020-08-14T18:21:47Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: adad5064e0b26a5751bdf3185e57ad1be79b4010
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:46.826Z

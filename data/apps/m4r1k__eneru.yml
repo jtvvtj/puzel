@@ -1,0 +1,82 @@
+id: m4r1k__eneru
+name: Eneru
+owner: m4r1k
+repo: m4r1k/Eneru
+url: https://github.com/m4r1k/Eneru
+homepage: https://eneru.readthedocs.io
+description: "⚡ UPS monitoring and shutdown orchestration for NUT: multi-UPS policy, VM/container/remote shutdown, TUI, API, Prometheus, MQTT, Grafana, and persistent notifications."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 152
+  forks: 7
+  openIssues: 2
+  pushedAt: 2026-11-13T16:34:07Z
+  createdAt: 2025-10-21T22:05:40Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v6.2.0
+    publishedAt: 2026-09-27T16:49:40Z
+  defaultBranch: main
+  headSha: 80fb1ac269643644a31eabb8aea7044fadb24c96
+  isTemplate: false
+  topics:
+    - automation
+    - docker
+    - homelab
+    - infrastructure
+    - kvm
+    - libvirt
+    - linux
+    - monitoring
+    - nut
+    - power-management
+    - self-hosted
+    - ups
+    - proxmox
+    - vmware-esxi
+    - xcp-ng
+    - grafana
+    - mqtt
+    - prometheus
+    - observability
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:43.596Z

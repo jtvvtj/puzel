@@ -1,0 +1,72 @@
+id: slowlyo__owl-admin
+name: owl-admin
+owner: slowlyo
+repo: slowlyo/owl-admin
+url: https://github.com/slowlyo/owl-admin
+homepage: https://owladmin.com
+description: "🎈 Owl Admin : 基于 laravel 和 amis 开发的后台框架, 友好的组件使用体验, 可轻松实现复杂页面, 内置代码生成器, 让开发者快速搭建后台管理系统"
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - laravel
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 621
+  forks: 96
+  openIssues: 0
+  pushedAt: 2026-11-04T01:04:41Z
+  createdAt: 2022-12-20T02:19:32Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - Less
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v4.7.9
+    publishedAt: 2026-11-04T01:04:41Z
+  defaultBranch: master
+  headSha: 833c5b9feaed56acfd100020c0c63c2c12970494
+  isTemplate: false
+  topics:
+    - admin
+    - admin-dashboard
+    - amis
+    - laravel
+    - laravel-admin
+    - php
+    - crud-generator
+    - low-code
+    - restful-api
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 9.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:42.389Z

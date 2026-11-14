@@ -1,0 +1,79 @@
+id: razorpay__slashdocs
+name: slashdocs
+owner: razorpay
+repo: razorpay/slashdocs
+url: https://github.com/razorpay/slashdocs
+homepage: https://tryslashdocs.razorpay.com
+description: Give your agents the power to publish reviewable HTML documents. Self-hosted server + CLI + remote MCP; agents push, humans review with comments and versions.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 418
+  forks: 55
+  openIssues: 7
+  pushedAt: 2026-11-12T18:54:45Z
+  createdAt: 2026-06-04T08:03:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - HTML
+    - CSS
+    - Shell
+    - PLpgSQL
+  latestRelease:
+    tag: v0.4.1
+    publishedAt: 2026-10-28T05:00:19Z
+  defaultBranch: master
+  headSha: 6b22647b7d80a2c3175abeb15eeae61a8df3d7f5
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude-code
+    - code-review
+    - documents
+    - golang
+    - html
+    - mcp
+    - mcp-server
+    - react
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 7.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:57.902Z

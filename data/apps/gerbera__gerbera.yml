@@ -1,0 +1,83 @@
+id: gerbera__gerbera
+name: gerbera
+owner: gerbera
+repo: gerbera/gerbera
+url: https://github.com/gerbera/gerbera
+homepage: https://gerbera.io
+description: "UPnP Media Server for 2026: Stream your digital media through your home network and consume it on all kinds of UPnP supporting devices 📱💻📺"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1406
+  forks: 234
+  openIssues: 58
+  pushedAt: 2026-11-12T22:11:32Z
+  createdAt: 2014-08-09T13:17:53Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - JavaScript
+    - CMake
+    - HTML
+    - Shell
+    - C
+  latestRelease:
+    tag: v3.3.0
+    publishedAt: 2026-09-20T05:34:37Z
+  defaultBranch: master
+  headSha: 2b62098bea7776eeb2c70e66454dc73a5e5ae0de
+  isTemplate: false
+  topics:
+    - upnp
+    - mediaserver
+    - upnp-av
+    - cmake
+    - c-plus-plus
+    - gerbera
+    - flac
+    - inotify
+    - duktape
+    - libupnp
+    - web-ui
+    - m3u8
+    - javascript
+    - mp3
+    - ogg
+    - dlna
+    - dlna-server
+    - transcoding
+    - stream
+    - nfo
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 12.1
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 3
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:34.456Z

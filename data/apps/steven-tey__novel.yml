@@ -1,0 +1,70 @@
+id: steven-tey__novel
+name: novel
+owner: steven-tey
+repo: steven-tey/novel
+url: https://github.com/steven-tey/novel
+homepage: https://novel.sh
+description: Notion-style WYSIWYG editor with AI-powered autocompletion.
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+license: Apache-2.0
+sources:
+  - top
+metrics:
+  stars: 16465
+  forks: 1374
+  openIssues: 108
+  pushedAt: 2025-01-18T14:26:33Z
+  createdAt: 2023-03-21T21:14:33Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: novel@1.0.2
+    publishedAt: 2025-02-11T10:33:48Z
+  defaultBranch: main
+  headSha: fa95098e66476c466faebb8211baa5869c101a9c
+  isTemplate: false
+  topics:
+    - chatgpt
+    - notion
+    - openai
+    - prosemirror
+    - tiptap
+    - ai-sdk
+    - nextjs
+    - vercel
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 47
+scoreBreakdown:
+  stars: 21
+  recency: 0
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.1
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: true
+updatedAt: 2026-11-14T00:23:17.280Z

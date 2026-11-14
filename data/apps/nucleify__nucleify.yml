@@ -1,0 +1,68 @@
+id: nucleify__nucleify
+name: Nucleify
+owner: Nucleify
+repo: Nucleify/Nucleify
+url: https://github.com/Nucleify/Nucleify
+homepage: https://nucleify.io
+description: Yes - migrate any existing Next/Nuxt/Vue/React app as-is. npm i -g @nucleify/cli && nuc emit. No *.nuc.tsx rewrite. Seven frameworks.
+kind: template
+platforms:
+  - web
+  - cli
+categories: []
+stack:
+  - nextjs
+  - nuxt
+  - svelte
+  - react
+  - vue
+  - supabase
+  - typescript
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 171
+  forks: 1
+  openIssues: 0
+  pushedAt: 2026-11-12T10:23:49Z
+  createdAt: 2023-12-05T17:25:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - SCSS
+    - Shell
+    - Python
+    - Makefile
+  latestRelease:
+    tag: v1.1
+    publishedAt: 2026-05-22T06:54:17Z
+  defaultBranch: prod
+  headSha: cd39ac453fd292d27a20626ce8c198767b52b849
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:07:08.163Z

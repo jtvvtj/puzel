@@ -1,0 +1,61 @@
+id: laminas__laminas-mvc-skeleton
+name: laminas-mvc-skeleton
+owner: laminas
+repo: laminas/laminas-mvc-skeleton
+url: https://github.com/laminas/laminas-mvc-skeleton
+homepage: https://docs.laminas.dev/mvc/
+description: Skeleton application for creating laminas-mvc based projects.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 180
+  forks: 65
+  openIssues: 4
+  pushedAt: 2026-11-10T14:16:06Z
+  createdAt: 2020-01-02T18:52:55Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - HTML
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: 2.4.0
+    publishedAt: 2024-10-16T15:28:48Z
+  defaultBranch: 2.5.x
+  headSha: bd22f39ecfd8997ba0db5c1a253367bc0ba8edbd
+  isTemplate: true
+  topics:
+    - mvc
+    - skeleton-application
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 4.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:05.666Z

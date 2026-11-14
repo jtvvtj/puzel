@@ -1,0 +1,56 @@
+id: slack-samples__deno-starter-template
+name: deno-starter-template
+owner: slack-samples
+repo: slack-samples/deno-starter-template
+url: https://github.com/slack-samples/deno-starter-template
+homepage: null
+description: A template for building Slack apps with Deno
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 130
+  forks: 26
+  openIssues: 1
+  pushedAt: 2026-10-26T16:51:33Z
+  createdAt: 2022-05-09T21:14:45Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 72e196fef93627d0d5d01f03f10ce1cdcecb1883
+  isTemplate: true
+  topics:
+    - next-gen
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:07:20.823Z

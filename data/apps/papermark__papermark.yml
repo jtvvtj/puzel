@@ -1,0 +1,79 @@
+id: papermark__papermark
+name: papermark
+owner: papermark
+repo: papermark/papermark
+url: https://github.com/papermark/papermark
+homepage: https://www.papermark.com
+description: Papermark is the open-source DocSend alternative  and secure data rooms with built-in analytics and custom domains.
+kind: app
+platforms:
+  - web
+categories:
+  - analytics
+  - auth
+stack:
+  - nextjs
+  - react
+  - prisma
+  - postgres
+  - tailwind
+  - shadcn
+  - stripe
+  - typescript
+license: NOASSERTION
+sources:
+  - top
+metrics:
+  stars: 9360
+  forks: 1427
+  openIssues: 108
+  pushedAt: 2026-08-28T15:58:25Z
+  createdAt: 2023-05-29T20:00:15Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Python
+    - Shell
+  latestRelease:
+    tag: v0.22.0
+    publishedAt: 2025-12-06T12:44:04Z
+  defaultBranch: main
+  headSha: ed19717ec02a1ac79aecf5569159aa9d2d869312
+  isTemplate: false
+  topics:
+    - nextjs
+    - typescript
+    - dataroom
+    - next-auth
+    - open-source
+    - pdf
+    - postgresql
+    - prisma
+    - tailwindcss
+    - zod
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 18.9
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.916Z

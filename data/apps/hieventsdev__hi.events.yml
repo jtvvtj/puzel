@@ -1,0 +1,87 @@
+id: hieventsdev__hi.events
+name: Hi.Events
+owner: HiEventsDev
+repo: HiEventsDev/Hi.Events
+url: https://github.com/HiEventsDev/Hi.Events
+homepage: https://hi.events
+description: Open-source event management and ticket selling platform — perfect for concerts, conferences, and everything in between 🎟️  If you find this project helpful, please consider giving us a star ⭐️
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - productivity
+  - crm-erp
+stack:
+  - react
+  - laravel
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 4175
+  forks: 758
+  openIssues: 134
+  pushedAt: 2026-11-09T22:28:47Z
+  createdAt: 2023-10-24T05:46:29Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - SCSS
+    - JavaScript
+    - Blade
+    - HTML
+  latestRelease:
+    tag: v2.2.0
+    publishedAt: 2026-11-07T17:12:19Z
+  defaultBranch: develop
+  headSha: 2a3a5fe27ea1a0e0950a462ca8ce269234ebeafe
+  isTemplate: false
+  topics:
+    - event-management
+    - event-ticketing
+    - events
+    - ticket-selling
+    - ticketing-system
+    - eventbrite-alternative
+    - attendize-alternative
+    - tito-alternative
+    - self-hosted
+    - sell-tickets
+    - sell-tickets-online
+    - open-source
+    - event-registration
+    - laravel
+    - react
+    - tickettailor-alternative
+    - door-management
+    - event-check-in
+    - php
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 16
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:44.614Z

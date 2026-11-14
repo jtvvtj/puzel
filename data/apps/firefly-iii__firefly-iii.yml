@@ -1,0 +1,83 @@
+id: firefly-iii__firefly-iii
+name: firefly-iii
+owner: firefly-iii
+repo: firefly-iii/firefly-iii
+url: https://github.com/firefly-iii/firefly-iii
+homepage: https://firefly-iii.org/
+description: "Firefly III: a personal finances manager"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finance
+stack:
+  - laravel
+  - docker
+license: AGPL-3.0
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 25244
+  forks: 2418
+  openIssues: 192
+  pushedAt: 2026-11-13T23:47:22Z
+  createdAt: 2014-06-28T07:37:32Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - Blade
+    - CSS
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: v6.7.9
+    publishedAt: 2026-10-11T19:16:51Z
+  defaultBranch: main
+  headSha: d65e916130c91d8f13ca808ca088d225ddd9a939
+  isTemplate: false
+  topics:
+    - php
+    - money
+    - cash-flow
+    - budget
+    - php7
+    - finance
+    - financial
+    - budgeting
+    - credit-card
+    - docker
+    - linux
+    - expenses
+    - paycheck
+    - cashflow
+    - finances
+    - budgets
+    - accounting
+    - personal-finance
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.6
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 22.5
+  recency: 20
+  scorecard: 6.9
+  ci: 0
+  license: 8
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.842Z

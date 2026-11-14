@@ -1,0 +1,79 @@
+id: mastodon__mastodon
+name: mastodon
+owner: mastodon
+repo: mastodon/mastodon
+url: https://github.com/mastodon/mastodon
+homepage: https://joinmastodon.org
+description: Your self-hosted, globally interconnected microblogging community
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+  - productivity
+  - analytics
+stack:
+  - react
+  - rails
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 50598
+  forks: 7583
+  openIssues: 4395
+  pushedAt: 2026-11-13T22:37:00Z
+  createdAt: 2016-02-22T15:01:25Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - Haml
+    - Dockerfile
+  latestRelease:
+    tag: v4.7.5
+    publishedAt: 2026-11-03T15:28:59Z
+  defaultBranch: main
+  headSha: ff6ecfe7dfa9887f7ddbe0c7282cd29a99385598
+  isTemplate: false
+  topics:
+    - mastodon
+    - docker
+    - microblog
+    - activity-stream
+    - webfinger
+    - social-network
+    - activitypub
+    - fediverse
+    - social-web
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.917Z

@@ -1,0 +1,56 @@
+id: airbnb__horizoncalendar
+name: HorizonCalendar
+owner: airbnb
+repo: airbnb/HorizonCalendar
+url: https://github.com/airbnb/HorizonCalendar
+homepage: null
+description: A declarative, performant, iOS calendar UI component that supports use cases ranging from simple date pickers all the way up to fully-featured calendar apps.
+kind: app
+platforms:
+  - ios
+categories:
+  - productivity
+stack:
+  - swiftui
+license: Apache-2.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 3168
+  forks: 263
+  openIssues: 56
+  pushedAt: 2026-10-19T18:49:18Z
+  createdAt: 2020-06-17T01:06:23Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Ruby
+  latestRelease: null
+  defaultBranch: master
+  headSha: 6f8494b88c49cf82055a1d072a76a7f5e6fd5206
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 15
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:20.559Z

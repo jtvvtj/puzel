@@ -1,0 +1,73 @@
+id: advplyr__audiobookshelf
+name: audiobookshelf
+owner: advplyr
+repo: advplyr/audiobookshelf
+url: https://github.com/advplyr/audiobookshelf
+homepage: https://audiobookshelf.org
+description: Self-hosted audiobook and podcast server
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - vue
+  - express
+  - tailwind
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 14997
+  forks: 1257
+  openIssues: 1031
+  pushedAt: 2026-11-13T22:20:33Z
+  createdAt: 2021-08-17T22:00:40Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Vue
+    - CSS
+    - Shell
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v2.37.2
+    publishedAt: 2026-10-23T20:18:17Z
+  defaultBranch: master
+  headSha: c5e6e463e44de153006ea5aa739021d9a769e82b
+  isTemplate: false
+  topics:
+    - audiobookshelf
+    - audiobooks
+    - self-hosted
+    - audiobook-manager
+    - podcasts
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 20.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:35.615Z

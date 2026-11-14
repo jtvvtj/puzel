@@ -1,0 +1,91 @@
+id: neozi12__dispatchseo
+name: dispatchseo
+owner: NeoZi12
+repo: NeoZi12/dispatchseo
+url: https://github.com/NeoZi12/dispatchseo
+homepage: https://dispatchseo.com
+description: "Free SEO autopilot: researched articles published to your site. Hosted at dispatchseo.com (2 free articles per month), or self-host this repo and drive it with Claude Code, Codex or Cursor over MCP. Open source (AGPL)."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - analytics
+  - ai
+  - files
+stack:
+  - nextjs
+  - react
+  - supabase
+  - tailwind
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 98
+  forks: 16
+  openIssues: 6
+  pushedAt: 2026-11-13T11:17:34Z
+  createdAt: 2026-07-19T12:36:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - PLpgSQL
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v1.5.0
+    publishedAt: 2026-08-18T15:33:52Z
+  defaultBranch: main
+  headSha: db9637be4d02c1ed39911da3ba36704772896e70
+  isTemplate: false
+  topics:
+    - claude
+    - claude-code
+    - content-marketing
+    - mcp
+    - nextjs
+    - seo
+    - ai-seo
+    - open-source
+    - self-hosted
+    - seo-automation
+    - seo-tools
+    - codex
+    - coding-agent
+    - openai-codex
+    - ai-agent
+    - cursor
+    - mcp-server
+    - model-context-protocol
+    - blog-automation
+    - auto-blogging
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 2.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:58:12.295Z

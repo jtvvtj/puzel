@@ -1,0 +1,80 @@
+id: drakkar-software__octobot
+name: OctoBot
+owner: Drakkar-Software
+repo: Drakkar-Software/OctoBot
+url: https://github.com/Drakkar-Software/OctoBot
+homepage: https://www.octobot.cloud
+description: Free open source crypto trading bot to automate AI, Grid, DCA and TradingView strategies on Binance, Hyperliquid and 15+ exchanges, with a simple interface.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - finance
+stack:
+  - rust
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6939
+  forks: 1321
+  openIssues: 159
+  pushedAt: 2026-11-02T21:24:55Z
+  createdAt: 2018-02-23T23:13:05Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - HTML
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: 3.0.0-beta3
+    publishedAt: 2026-10-08T12:45:49Z
+  defaultBranch: master
+  headSha: c45fdc2c95c5bd3d649251fa90c327e2e8f86b00
+  isTemplate: false
+  topics:
+    - trading-bot
+    - python
+    - bitcoin
+    - ai-trading
+    - backtest
+    - binance-api
+    - coinbase-bot
+    - cryptocurrencies
+    - free
+    - hyperliquid-trading-bot
+    - paper-trading
+    - solana
+    - telegrambot
+    - tradingview-pinescript-signal-alert-bot
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 17.9
+  recency: 20
+  scorecard: 11.1
+  ci: 2
+  license: 8
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:00.809Z

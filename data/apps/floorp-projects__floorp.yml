@@ -1,0 +1,69 @@
+id: floorp-projects__floorp
+name: Floorp
+owner: Floorp-Projects
+repo: Floorp-Projects/Floorp
+url: https://github.com/Floorp-Projects/Floorp
+homepage: https://floorp.app
+description: All of source code of Floorp 12, the most Advanced and Fastest Firefox derivative 🦊
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - solid
+  - tailwind
+  - typescript
+  - vite
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 8492
+  forks: 286
+  openIssues: 91
+  pushedAt: 2026-11-13T22:48:00Z
+  createdAt: 2021-12-12T09:46:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Python
+    - JavaScript
+    - Objective-C++
+    - Rust
+  latestRelease:
+    tag: v12.21.2
+    publishedAt: 2026-11-13T04:14:02Z
+  defaultBranch: main
+  headSha: 9e6b24e5fd561250ab04a011b70ee0b1280b1adc
+  isTemplate: true
+  topics:
+    - firefox
+    - mozilla
+    - browser
+    - webbrowser
+    - gecko
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 18.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:04.484Z

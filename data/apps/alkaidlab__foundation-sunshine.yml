@@ -1,0 +1,83 @@
+id: alkaidlab__foundation-sunshine
+name: foundation-sunshine
+owner: AlkaidLab
+repo: AlkaidLab/foundation-sunshine
+url: https://github.com/AlkaidLab/foundation-sunshine
+homepage: https://www.alkaidlab.com
+description: "Sunshine fork: an enhanced sunshine, a self-hosted game streaming host for Moonlight with HDR10/HDR Vivid, virtual displays, advanced audio, optimized encoders, and a modern control panel."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+  - games
+stack:
+  - vue
+  - firebase
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 7931
+  forks: 231
+  openIssues: 65
+  pushedAt: 2026-11-13T18:35:58Z
+  createdAt: 2023-02-06T03:27:06Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Vue
+    - JavaScript
+    - C#
+    - CMake
+    - C
+  latestRelease:
+    tag: v2026.1031.121458.杂鱼
+    publishedAt: 2026-10-31T12:36:24Z
+  defaultBranch: master
+  headSha: 4ead3433964c3b1a5c8f267ade15391a41569435
+  isTemplate: false
+  topics:
+    - cloudgaming
+    - moonlight
+    - remote-desktop
+    - stream
+    - sunshine
+    - game-streaming
+    - rdp
+    - amf
+    - hdr
+    - moonlight-streaming
+    - remote
+    - remote-desktop-protocol
+    - self-hosted
+    - streaming
+    - virtual-display
+    - dolby-vision
+    - vivid
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 18.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:49.038Z

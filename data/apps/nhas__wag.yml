@@ -1,0 +1,83 @@
+id: nhas__wag
+name: wag
+owner: NHAS
+repo: NHAS/wag
+url: https://github.com/NHAS/wag
+homepage: null
+description: Simple Wireguard 2FA
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 738
+  forks: 56
+  openIssues: 13
+  pushedAt: 2026-11-13T23:58:30Z
+  createdAt: 2022-07-25T07:15:54Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v9.1.13
+    publishedAt: 2026-11-14T00:01:48Z
+  defaultBranch: main
+  headSha: 049eaa01273a9f465557a9727c38c260a0941b43
+  isTemplate: false
+  topics:
+    - 2fa
+    - mfa
+    - wireguard
+    - wireguard-admin
+    - firewall
+    - vpn
+    - management-portal
+    - ui
+    - network
+    - linux
+    - networking
+    - privacy
+    - security
+    - self-hosted
+    - virtual-network
+    - vpn-server
+    - wireguard-vpn
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 9.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:23.130Z

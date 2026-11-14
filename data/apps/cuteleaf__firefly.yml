@@ -1,0 +1,75 @@
+id: cuteleaf__firefly
+name: Firefly
+owner: CuteLeaf
+repo: CuteLeaf/Firefly
+url: https://github.com/CuteLeaf/Firefly
+homepage: https://firefly.cuteleaf.cn
+description: 🍀Firefly, fresh and aesthetic Astro blog theme template.
+kind: template
+platforms:
+  - web
+categories:
+  - blog-cms
+  - analytics
+stack:
+  - astro
+  - sveltekit
+  - svelte
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2450
+  forks: 1944
+  openIssues: 27
+  pushedAt: 2026-11-13T05:59:59Z
+  createdAt: 2025-10-11T12:36:10Z
+  primaryLanguage: Astro
+  languages:
+    - Astro
+    - TypeScript
+    - Svelte
+    - CSS
+    - JavaScript
+    - Stylus
+  latestRelease: null
+  defaultBranch: master
+  headSha: 994c0b8da0cb63f7a6190b4da88ecb08446575c4
+  isTemplate: true
+  topics:
+    - astro
+    - blog
+    - blog-theme
+    - firefly
+    - blog-template
+    - material-design
+    - tailwindcss
+    - astro-theme
+    - static
+    - static-site
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 14.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:41.011Z

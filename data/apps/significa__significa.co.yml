@@ -1,0 +1,70 @@
+id: significa__significa.co
+name: significa.co
+owner: significa
+repo: significa/significa.co
+url: https://github.com/significa/significa.co
+homepage: https://significa.co
+description: This is the repo with the source code for Significa's website. We are a digital design-led agency mainly focused on Product Development. This source is intended to show of our website and how we have built it.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 317
+  forks: 68
+  openIssues: 0
+  pushedAt: 2026-11-11T17:11:13Z
+  createdAt: 2019-01-03T17:08:35Z
+  primaryLanguage: Svelte
+  languages:
+    - Svelte
+    - TypeScript
+    - HTML
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v1.9.8
+    publishedAt: 2026-11-06T09:45:29Z
+  defaultBranch: main
+  headSha: 5cd3c6ee4da35562eef3c2cb365958a1f418f2ef
+  isTemplate: false
+  topics:
+    - agency-website
+    - significa
+    - sveltekit
+    - website
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 6.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:38.981Z

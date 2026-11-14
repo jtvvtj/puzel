@@ -1,0 +1,88 @@
+id: vcmf__dim0
+name: dim0
+owner: vcmf
+repo: vcmf/dim0
+url: https://github.com/vcmf/dim0
+homepage: https://dim0.net
+description: Open-source, real-time collaborative AI canvas - notes, mini-apps, and agents on one infinite board.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - productivity
+  - ai
+  - design
+stack:
+  - react
+  - fastapi
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 205
+  forks: 25
+  openIssues: 15
+  pushedAt: 2026-11-04T22:00:45Z
+  createdAt: 2026-03-20T19:42:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - Jinja
+    - CSS
+    - HTML
+    - Rust
+  latestRelease:
+    tag: v0.3.102
+    publishedAt: 2026-11-04T22:00:46Z
+  defaultBranch: main
+  headSha: de9d9523168eedbc4edbfb9111b863a8885a3335
+  isTemplate: false
+  topics:
+    - ai-agent
+    - canvas
+    - infinite-canvas
+    - knowledge-graph
+    - mindmap
+    - note-taking
+    - productivity
+    - qdrant
+    - rag
+    - react
+    - research-tool
+    - semantic-search
+    - whiteboard
+    - thinking-canvas
+    - generative-ui
+    - mini-apps
+    - real-time-collaboration
+    - self-hosted
+    - fastapi
+    - multiplayer
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:24.882Z

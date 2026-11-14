@@ -1,0 +1,86 @@
+id: afjcjsbx__picoclaw
+name: picoclaw
+owner: afjcjsbx
+repo: afjcjsbx/picoclaw
+url: https://github.com/afjcjsbx/picoclaw
+homepage: https://afjcjsbx.github.io/picoclaw/
+description: Ultra-lightweight, open-source, self-hosted personal AI assistant in Go for RISC-V, SBCs, and embedded systems. Active PicoClaw fork with WebUI, MCP, memory, multi-agent workflows, plugins, and chat apps.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+  - iot
+stack:
+  - go
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 50
+  forks: 15
+  openIssues: 15
+  pushedAt: 2026-11-13T22:17:59Z
+  createdAt: 2026-02-17T18:57:54Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Makefile
+    - Shell
+    - Python
+    - CSS
+  latestRelease:
+    tag: v0.5.4
+    publishedAt: 2026-11-08T09:51:41Z
+  defaultBranch: main
+  headSha: b3fe0b5617ea11c91530c189d3575c39230ad9ef
+  isTemplate: false
+  topics:
+    - ai-agent
+    - embedded
+    - golang
+    - low-resource
+    - mcp
+    - riscv
+    - sbc
+    - self-hosted
+    - workflow-automation
+    - arm
+    - llms
+    - openclaw
+    - agent
+    - ai
+    - edge-ai
+    - iot
+    - llm
+    - openai
+    - raspberry-pi
+    - telegram
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:15.123Z

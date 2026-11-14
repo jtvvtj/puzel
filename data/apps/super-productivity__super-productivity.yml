@@ -1,0 +1,91 @@
+id: super-productivity__super-productivity
+name: super-productivity
+owner: super-productivity
+repo: super-productivity/super-productivity
+url: https://github.com/super-productivity/super-productivity
+homepage: http://super-productivity.com?ref=github
+description: Super Productivity is an advanced todo list app with integrated Timeboxing and time tracking capabilities. It also comes with integrations for Jira, GitLab, GitHub and Open Project.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - desktop
+  - server
+categories:
+  - productivity
+stack:
+  - angular
+  - electron
+  - kotlin-android
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - open-source-ios-apps
+metrics:
+  stars: 23662
+  forks: 2292
+  openIssues: 989
+  pushedAt: 2026-11-13T20:05:16Z
+  createdAt: 2017-01-06T22:30:58Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Kotlin
+    - SCSS
+    - CSS
+  latestRelease:
+    tag: v20.0.0
+    publishedAt: 2026-11-06T21:02:15Z
+  defaultBranch: master
+  headSha: d35dfcede4a57c32aad9229fcfb29f3e360d0127
+  isTemplate: false
+  topics:
+    - task-manager
+    - linux
+    - macos
+    - time-tracker
+    - to-do-list
+    - productivity
+    - todo
+    - flowmodoro
+    - pomodoro
+    - pomodoro-timer
+    - android
+    - ios
+    - local-first
+    - open-source
+    - privacy
+    - windows
+    - habit-tracker
+    - issue-tracker
+    - time-tracking
+    - flowtime
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 87
+scoreBreakdown:
+  stars: 22.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.713Z

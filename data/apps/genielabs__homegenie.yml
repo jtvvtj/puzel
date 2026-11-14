@@ -1,0 +1,80 @@
+id: genielabs__homegenie
+name: HomeGenie
+owner: genielabs
+repo: genielabs/HomeGenie
+url: https://github.com/genielabs/HomeGenie
+homepage: https://homegenie.it
+description: "HomeGenie: The Programmable Intelligence with 100% Local Agentic AI."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - education
+  - iot
+stack: []
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 459
+  forks: 159
+  openIssues: 1
+  pushedAt: 2026-11-12T08:22:03Z
+  createdAt: 2014-02-21T22:55:33Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - C#
+    - CSS
+    - HTML
+    - Python
+    - Shell
+  latestRelease:
+    tag: v2.0.38
+    publishedAt: 2026-11-12T08:31:46Z
+  defaultBranch: master
+  headSha: 3804c2a88aee904858017c68019a3c800b5c797e
+  isTemplate: false
+  topics:
+    - zwave
+    - x10
+    - gpio
+    - knx
+    - smart-home
+    - zigbee
+    - automation
+    - building-automation
+    - machine-learning
+    - raspberrypi
+    - artificial-intelligence
+    - computer-vision
+    - iot
+    - open-source
+    - self-hosted
+    - home-automation
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 8
+  recency: 20
+  scorecard: 6.6
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:49.378Z

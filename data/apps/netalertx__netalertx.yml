@@ -1,0 +1,79 @@
+id: netalertx__netalertx
+name: NetAlertX
+owner: netalertx
+repo: netalertx/NetAlertX
+url: https://github.com/netalertx/NetAlertX
+homepage: https://netalertx.com
+description: Centralized network visibility and continuous asset discovery.  Monitor devices, detect change, and stay aware across distributed networks.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 7409
+  forks: 468
+  openIssues: 28
+  pushedAt: 2026-11-12T19:52:03Z
+  createdAt: 2021-12-23T04:35:53Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - PHP
+    - CSS
+    - Shell
+    - Hack
+  latestRelease:
+    tag: v26.10.28
+    publishedAt: 2026-10-28T13:36:32Z
+  defaultBranch: main
+  headSha: 85dec4ae6837d177c5fee203efb940ae6eb58255
+  isTemplate: false
+  topics:
+    - network-security
+    - selfhosted
+    - wifi-network
+    - wifi-security
+    - arp-scan
+    - security
+    - network-analysis
+    - networking
+    - ipam
+    - network-monitoring
+    - asset-management
+    - network-automation
+    - sysadmin
+    - dcim
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:51.735Z

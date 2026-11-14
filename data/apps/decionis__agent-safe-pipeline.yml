@@ -1,0 +1,86 @@
+id: decionis__agent-safe-pipeline
+name: agent-safe-pipeline
+owner: decionis
+repo: decionis/agent-safe-pipeline
+url: https://github.com/decionis/agent-safe-pipeline
+homepage: https://decionis.com/docs?utm_source=github&utm_medium=org_readme&utm_campaign=dev_discovery
+description: "Open-source gateway that puts authorization in front of every action your AI agents, workflows and pipelines take, before it commits: payments, trades, price changes, deployments and API calls run once on a single-use grant, wait for a person, or are refused, as Decionis decides, with chained evidence. Homebrew, Linux, Docker, Helm."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - finance
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 671
+  forks: 57
+  openIssues: 14
+  pushedAt: 2026-11-09T06:46:33Z
+  createdAt: 2026-08-13T21:36:19Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Go
+    - C#
+    - Rust
+    - Java
+  latestRelease:
+    tag: v0.5.0
+    publishedAt: 2026-10-27T15:14:39Z
+  defaultBranch: master
+  headSha: eed5299bb19510476735cc90fedca9aaae4dee4e
+  isTemplate: false
+  topics:
+    - ai-agents
+    - ai-governance
+    - authorization
+    - human-in-the-loop
+    - mcp
+    - policy-as-code
+    - execution-authority
+    - agent-security
+    - api-gateway
+    - audit-trail
+    - docker
+    - helm-chart
+    - kubernetes
+    - reverse-proxy
+    - aws
+    - azure
+    - istio
+    - on-premise
+    - self-hosted
+    - service-mesh
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.5
+  scorecardDate: 2026-11-08T19:49:43Z
+  scorecardVulns: 9
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 12.8
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:27.261Z

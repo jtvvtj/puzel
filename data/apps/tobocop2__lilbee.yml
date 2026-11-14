@@ -1,0 +1,83 @@
+id: tobocop2__lilbee
+name: lilbee
+owner: tobocop2
+repo: tobocop2/lilbee
+url: https://github.com/tobocop2/lilbee
+homepage: https://lilbee.sh
+description: A local model engine with a search engine and web crawler built in. Run your coding agents on your own GPUs, and get cited answers from your files, code, and the sites you crawl. One executable.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 70
+  forks: 9
+  openIssues: 33
+  pushedAt: 2026-11-13T22:26:23Z
+  createdAt: 2026-03-05T06:13:52Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - HTML
+    - JavaScript
+    - CSS
+    - Nix
+  latestRelease:
+    tag: v0.6.90b692
+    publishedAt: 2026-11-06T04:00:28Z
+  defaultBranch: main
+  headSha: bd79e9f635cd3653fe197a2dead0261740f1a7e9
+  isTemplate: false
+  topics:
+    - local-llm
+    - rag
+    - semantic-search
+    - tui
+    - gguf
+    - llama-cpp
+    - local-ai
+    - self-hosted
+    - lm-studio
+    - ollama
+    - ai-search-engine
+    - local-rag
+    - model-manager
+    - multi-gpu
+    - notebooklm-alternative
+    - chat-with-documents
+    - mcp-server
+    - private-ai
+    - local-first
+    - privacy
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:42.681Z

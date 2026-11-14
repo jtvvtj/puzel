@@ -1,0 +1,72 @@
+id: opensuse__osem
+name: osem
+owner: openSUSE
+repo: openSUSE/osem
+url: https://github.com/openSUSE/osem
+homepage: http://osem.io
+description: Open Source Event Manager. An event management tool tailored to Free and Open Source Software conferences.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rails
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 930
+  forks: 503
+  openIssues: 218
+  pushedAt: 2026-11-13T18:06:19Z
+  createdAt: 2012-09-22T07:40:18Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - Haml
+    - JavaScript
+    - SCSS
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v1.0
+    publishedAt: 2016-05-24T13:03:39Z
+  defaultBranch: master
+  headSha: 7956d156d60e6b98f9cc6f71c26f9505fe5b2930
+  isTemplate: false
+  topics:
+    - osem
+    - ruby
+    - conferences
+    - rails
+    - schedule
+    - events
+    - conference
+    - rails-application
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.7
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:19.459Z

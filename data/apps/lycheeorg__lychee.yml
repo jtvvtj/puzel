@@ -1,0 +1,78 @@
+id: lycheeorg__lychee
+name: Lychee
+owner: LycheeOrg
+repo: LycheeOrg/Lychee
+url: https://github.com/LycheeOrg/Lychee
+homepage: https://lycheeorg.dev
+description: A great looking and easy-to-use photo-management-system you can run on your server, to manage and share photos.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - vue
+  - laravel
+  - tailwind
+  - stripe
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4329
+  forks: 381
+  openIssues: 15
+  pushedAt: 2026-11-11T08:59:08Z
+  createdAt: 2018-08-08T07:19:08Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Vue
+    - TypeScript
+    - Blade
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v7.13.0
+    publishedAt: 2026-11-09T01:16:04Z
+  defaultBranch: master
+  headSha: d015d27396d7487a224ff05007150f2e4abf49d3
+  isTemplate: false
+  topics:
+    - photos
+    - photo-management
+    - gallery
+    - hacktoberfest
+    - photo-gallery
+    - photo-gallery-application
+    - php
+    - typescript
+    - vuejs
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.3
+  scorecardDate: 2026-11-10T23:54:03Z
+  scorecardVulns: 8
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 16.1
+  recency: 20
+  scorecard: 12.5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:59.754Z

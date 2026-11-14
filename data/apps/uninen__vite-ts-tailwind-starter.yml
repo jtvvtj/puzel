@@ -1,0 +1,66 @@
+id: uninen__vite-ts-tailwind-starter
+name: vite-ts-tailwind-starter
+owner: Uninen
+repo: Uninen/vite-ts-tailwind-starter
+url: https://github.com/Uninen/vite-ts-tailwind-starter
+homepage: https://vite-ts-tailwind-starter.vercel.app
+description: Opinionated Vite + Vue 3 + TypeScript + Tailwind CSS starter template w/ tests and CI.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - vue
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 473
+  forks: 83
+  openIssues: 1
+  pushedAt: 2026-11-13T18:06:10Z
+  createdAt: 2020-09-15T05:14:35Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - CSS
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: 4b2dcd4c56780bc72b14f2032999ca8685327e05
+  isTemplate: true
+  topics:
+    - vite
+    - vue
+    - tailwindcss
+    - typescript
+    - postcss
+    - cypress-io
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:35.086Z

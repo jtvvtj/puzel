@@ -1,0 +1,72 @@
+id: ant-design__ant-design-pro
+name: ant-design-pro
+owner: ant-design
+repo: ant-design/ant-design-pro
+url: https://github.com/ant-design/ant-design-pro
+homepage: https://pro.ant.design
+description: 👨🏻‍💻👩🏻‍💻 Use Ant Design like a Pro!
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - react
+  - express
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 38958
+  forks: 8245
+  openIssues: 52
+  pushedAt: 2026-11-13T16:19:14Z
+  createdAt: 2017-08-25T10:40:44Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Less
+  latestRelease:
+    tag: v6.0.3
+    publishedAt: 2026-08-17T03:37:34Z
+  defaultBranch: master
+  headSha: 42f2cb1d303380909ea04c73b5e60679d09c321a
+  isTemplate: true
+  topics:
+    - antd
+    - react
+    - enterprise
+    - boilerplate
+    - admin
+    - umi
+    - dashboard
+    - ant-design
+    - antv
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 24.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:28.189Z

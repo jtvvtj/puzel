@@ -1,0 +1,73 @@
+id: wealthfolio__wealthfolio
+name: wealthfolio
+owner: wealthfolio
+repo: wealthfolio/wealthfolio
+url: https://github.com/wealthfolio/wealthfolio
+homepage: https://wealthfolio.app
+description: A beautiful, private, local-first personal finance tracker. Investments, net worth, spending, and simulations.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - landing
+  - finance
+stack:
+  - tauri
+  - rust
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 9438
+  forks: 816
+  openIssues: 461
+  pushedAt: 2026-11-13T22:48:14Z
+  createdAt: 2024-05-27T14:44:18Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - HTML
+    - CSS
+    - JavaScript
+    - Kotlin
+  latestRelease:
+    tag: v3.13.0
+    publishedAt: 2026-11-11T19:57:32Z
+  defaultBranch: main
+  headSha: 66f3c2f03081b27ef612c61625cf52f266a37e9c
+  isTemplate: false
+  topics:
+    - macos-app
+    - portfolio-tracker
+    - tauri-app
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 19
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:47.965Z

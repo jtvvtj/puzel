@@ -1,0 +1,75 @@
+id: fox-in-the-box-ai__fox-in-the-box
+name: fox-in-the-box
+owner: fox-in-the-box-ai
+repo: fox-in-the-box-ai/fox-in-the-box
+url: https://github.com/fox-in-the-box-ai/fox-in-the-box
+homepage: https://foxinthebox.io
+description: "Fox in the Box: One-click Hermes Install — self-hosted AI assistant platform"
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+stack:
+  - electron
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 89
+  forks: 10
+  openIssues: 11
+  pushedAt: 2026-11-09T20:09:30Z
+  createdAt: 2026-04-29T10:24:27Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Shell
+    - TypeScript
+    - CSS
+    - PowerShell
+  latestRelease:
+    tag: v0.7.72
+    publishedAt: 2026-09-24T09:40:45Z
+  defaultBranch: main
+  headSha: b933b898afe2d7e08c7fce6bdd6d590e59ffeabd
+  isTemplate: false
+  topics:
+    - ai-assistant
+    - docker
+    - electron
+    - local-ai
+    - ollama
+    - open-source
+    - privacy
+    - self-hosted
+    - tailscale
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:44.426Z

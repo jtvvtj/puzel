@@ -1,0 +1,81 @@
+id: cmintey__wishlist
+name: wishlist
+owner: cmintey
+repo: cmintey/wishlist
+url: https://github.com/cmintey/wishlist
+homepage: null
+description: Wishlist is a self-hosted wishlist application that you can share with your friends and family. You no longer have to wonder what to get your family for the holidays, simply check their wishlist and claim any available item!
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - prisma
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 688
+  forks: 68
+  openIssues: 41
+  pushedAt: 2026-11-13T23:09:19Z
+  createdAt: 2022-11-23T22:54:59Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - CSS
+    - HTML
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v0.69.0
+    publishedAt: 2026-10-23T20:03:15Z
+  defaultBranch: main
+  headSha: ee56cb9635a96a594140a95d57bc3e37322a750b
+  isTemplate: false
+  topics:
+    - holidays
+    - self-hosted
+    - wish
+    - wishlist
+    - christmas
+    - family
+    - friends
+    - gift
+    - gifts
+    - holday
+    - registry
+    - selfhosted
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 9.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:56.950Z

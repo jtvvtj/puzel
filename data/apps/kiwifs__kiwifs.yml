@@ -1,0 +1,77 @@
+id: kiwifs__kiwifs
+name: kiwifs
+owner: kiwifs
+repo: kiwifs/kiwifs
+url: https://github.com/kiwifs/kiwifs
+homepage: https://docs.kiwifs.com
+description: Markdown filesystem for agents and teams.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - docs
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 877
+  forks: 281
+  openIssues: 8
+  pushedAt: 2026-11-13T18:41:32Z
+  createdAt: 2026-04-22T04:27:55Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Python
+    - CSS
+    - JavaScript
+    - MDX
+  latestRelease:
+    tag: v0.19.92
+    publishedAt: 2026-11-13T18:41:33Z
+  defaultBranch: main
+  headSha: 3af6a4592ad6a772ea0a54f20ce73434dbde3ff8
+  isTemplate: false
+  topics:
+    - ai-agents
+    - filesystem
+    - golang
+    - knowledge-base
+    - knowledge-graph
+    - llm-wiki
+    - markdown
+    - obsidian
+    - self-hosted
+    - wiki
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:13.534Z

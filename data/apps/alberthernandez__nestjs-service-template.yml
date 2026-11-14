@@ -1,0 +1,65 @@
+id: alberthernandez__nestjs-service-template
+name: nestjs-service-template
+owner: AlbertHernandez
+repo: AlbertHernandez/nestjs-service-template
+url: https://github.com/AlbertHernandez/nestjs-service-template
+homepage: github.com/AlbertHernandez/nestjs-service-template
+description: Template for new services based on NestJS with the Best Practices and Ready for Production
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - nestjs
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 475
+  forks: 85
+  openIssues: 0
+  pushedAt: 2026-11-13T03:03:38Z
+  createdAt: 2024-01-03T17:10:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - Dockerfile
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 74daaf0f42430483d9c47afcb31b9a596d22aa21
+  isTemplate: true
+  topics:
+    - nestjs
+    - nestjs-template
+    - template
+    - nodejs
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 8.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:45:05.894Z

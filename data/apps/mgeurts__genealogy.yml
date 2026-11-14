@@ -1,0 +1,80 @@
+id: mgeurts__genealogy
+name: genealogy
+owner: MGeurts
+repo: MGeurts/genealogy
+url: https://github.com/MGeurts/genealogy
+homepage: https://genealogy.kreaweb.be/
+description: Genealogy is a free and open-source family tree PHP application to record family members and their relationships, build with LARAVEL 13.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - laravel
+  - tailwind
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 373
+  forks: 118
+  openIssues: 0
+  pushedAt: 2026-11-11T12:17:06Z
+  createdAt: 2024-01-17T21:13:35Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - Hack
+    - CSS
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v6.4.3
+    publishedAt: 2026-11-11T12:18:25Z
+  defaultBranch: main
+  headSha: fbb7c5f3312612c6109913808297a3bcf3b14b8e
+  isTemplate: false
+  topics:
+    - tabler-icons
+    - tailwindcss
+    - jetstream
+    - livewire
+    - family-tree
+    - genealogy
+    - common-table-expression
+    - ancestry
+    - lineage
+    - parentage
+    - pedigree
+    - laravel
+    - php
+    - genealogy-application
+    - gedcom
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 7.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:15.400Z

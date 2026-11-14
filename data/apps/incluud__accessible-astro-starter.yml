@@ -1,0 +1,82 @@
+id: incluud__accessible-astro-starter
+name: accessible-astro-starter
+owner: incluud
+repo: incluud/accessible-astro-starter
+url: https://github.com/incluud/accessible-astro-starter
+homepage: https://starter.incluud.dev
+description: An Accessible, WCAG compliant Starter Theme for Astro 6+ including several accessibility features such as, better focus-outline, landmarks, semantics, interactive components and skip-link navigation. Ships with Tailwind 4, Prettier and ESLint support.
+kind: template
+platforms:
+  - web
+categories:
+  - blog-cms
+  - analytics
+stack:
+  - astro
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1192
+  forks: 208
+  openIssues: 8
+  pushedAt: 2026-10-15T19:30:36Z
+  createdAt: 2021-08-01T07:37:35Z
+  primaryLanguage: Astro
+  languages:
+    - Astro
+    - TypeScript
+    - MDX
+    - SCSS
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v6.0.2
+    publishedAt: 2026-10-15T19:30:36Z
+  defaultBranch: main
+  headSha: 3fc28ca1a2f91ec618a0f788ba392041d4855540
+  isTemplate: true
+  topics:
+    - javascript
+    - accessibility
+    - wcag
+    - astro
+    - blog
+    - darkmode
+    - dynamic-routes
+    - a11y
+    - template
+    - theme
+    - skip-links
+    - utility-classes
+    - prettier
+    - sass
+    - tailwindcss
+    - eslint
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:36.709Z

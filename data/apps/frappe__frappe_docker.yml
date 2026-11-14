@@ -1,0 +1,72 @@
+id: frappe__frappe_docker
+name: frappe_docker
+owner: frappe
+repo: frappe/frappe_docker
+url: https://github.com/frappe/frappe_docker
+homepage: https://frappe.github.io/frappe_docker/
+description: Docker environment for developing, deploying, and running Frappe applications (ERPNext and custom apps) in production and development
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm-erp
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2628
+  forks: 2788
+  openIssues: 8
+  pushedAt: 2026-11-13T11:29:22Z
+  createdAt: 2017-08-03T11:10:41Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+    - Shell
+    - HCL
+  latestRelease:
+    tag: v4.2.0
+    publishedAt: 2026-10-30T11:26:25Z
+  defaultBranch: main
+  headSha: 0ad1a1152f93b1285104bcd0a8059e036dc5bd3d
+  isTemplate: false
+  topics:
+    - frappe
+    - erpnext
+    - containers
+    - apps
+    - docker
+    - business-software
+    - docker-compose
+    - erp
+    - self-hosted
+    - crm
+    - hrms
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 6.8
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:17.893Z

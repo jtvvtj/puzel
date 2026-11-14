@@ -1,0 +1,79 @@
+id: osmantic__ods
+name: ODS
+owner: Osmantic
+repo: Osmantic/ODS
+url: https://github.com/Osmantic/ODS
+homepage: https://discord.gg/qGVygYada3
+description: "ODS V3 Pre-Release: Public testing and refinement ahead of the official V3 launch. Turn your PC, Mac, or Linux box into a private AI server."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 7826
+  forks: 1111
+  openIssues: 302
+  pushedAt: 2026-11-14T00:56:46Z
+  createdAt: 2026-02-09T13:14:58Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Shell
+    - PowerShell
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v3.0.0
+    publishedAt: 2026-09-24T13:20:25Z
+  defaultBranch: main
+  headSha: 282cd3f21fe00637257c8f653598d1571cad5ce4
+  isTemplate: false
+  topics:
+    - ai-agents
+    - llm
+    - self-hosted
+    - amd
+    - comfyui
+    - docker
+    - llama-cpp
+    - local-ai
+    - n8n
+    - nvidia
+    - open-webui
+    - rag
+    - speech-to-text
+    - strix-halo
+    - text-to-speech
+    - workflow-automation
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: pending
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 18.3
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:49.038Z

@@ -1,0 +1,84 @@
+id: calcom__cal.diy
+name: cal.diy
+owner: calcom
+repo: calcom/cal.diy
+url: https://github.com/calcom/cal.diy
+homepage: https://cal.diy
+description: Scheduling infrastructure for absolutely everyone.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - auth
+stack:
+  - nextjs
+  - react
+  - trpc
+  - prisma
+  - postgres
+  - tailwind
+  - stripe
+  - typescript
+  - docker
+license: MIT
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 50015
+  forks: 15634
+  openIssues: 1190
+  pushedAt: 2026-11-13T19:35:07Z
+  createdAt: 2021-03-22T13:47:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - HTML
+    - PLpgSQL
+    - MDX
+    - JavaScript
+  latestRelease:
+    tag: v6.2.0
+    publishedAt: 2026-03-01T23:49:01Z
+  defaultBranch: main
+  headSha: ae027bb70e694e2d2c44569f398d6cbcee0389b1
+  isTemplate: false
+  topics:
+    - open-source
+    - typescript
+    - nextjs
+    - next-auth
+    - postgresql
+    - prisma
+    - t3-stack
+    - tailwindcss
+    - trpc
+    - turborepo
+    - zod
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:55.264Z

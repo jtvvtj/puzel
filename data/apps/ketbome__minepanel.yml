@@ -1,0 +1,81 @@
+id: ketbome__minepanel
+name: minepanel
+owner: Ketbome
+repo: Ketbome/minepanel
+url: https://github.com/Ketbome/minepanel
+homepage: https://minepanel.ketbome.com/
+description: A modern Docker-based web panel for managing multiple Minecraft servers with ease.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 288
+  forks: 39
+  openIssues: 2
+  pushedAt: 2026-11-12T00:09:19Z
+  createdAt: 2025-05-20T17:59:52Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v1.13.43
+    publishedAt: 2026-11-12T00:09:29Z
+  defaultBranch: main
+  headSha: 610f224a57e30c92aa0fa029028c466153524cfb
+  isTemplate: false
+  topics:
+    - curseforge
+    - curseforge-api
+    - curseforge-mod
+    - minecraft
+    - minecraft-forge
+    - minecraft-mod
+    - minecraft-plugin
+    - minecraft-server
+    - open-source
+    - self-hosted
+    - minecraft-forge-mod
+    - minecraft-launcher
+    - minecraft-server-management
+    - minecraft-server-software
+    - minecraft-admin
+    - minecraft-panel
+    - web-panel
+    - bedrock
+    - bedrock-server
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 6.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:38.369Z

@@ -1,0 +1,69 @@
+id: nirui__sshwifty
+name: sshwifty
+owner: nirui
+repo: nirui/sshwifty
+url: https://github.com/nirui/sshwifty
+homepage: https://sshwifty-demo.nirui.org
+description: Web SSH & Telnet (WebSSH & WebTelnet client) 🔮
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - go
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3134
+  forks: 397
+  openIssues: 38
+  pushedAt: 2026-10-12T22:00:18Z
+  createdAt: 2019-08-07T03:43:18Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Go
+    - Vue
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 0.4.12-beta-release-prebuild
+    publishedAt: 2026-10-12T22:00:18Z
+  defaultBranch: master
+  headSha: 0da08fc8f59ae05f9a1033fdcfc1b9b02fbb1af9
+  isTemplate: false
+  topics:
+    - webssh
+    - webssh2
+    - webtelnet
+    - telnet
+    - ssh
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 15
+  recency: 16
+  scorecard: 5.6
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.712Z

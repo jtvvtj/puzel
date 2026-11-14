@@ -1,0 +1,75 @@
+id: anakin-inc__anakin
+name: anakin
+owner: Anakin-Inc
+repo: Anakin-Inc/anakin
+url: https://github.com/Anakin-Inc/anakin
+homepage: https://anakin.io
+description: "Open-source web scraping API. Turn any website into clean markdown or structured JSON. Anti-detect browser, proxy auto-selection, self-hosted. One command: make up"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 3864
+  forks: 160
+  openIssues: 28
+  pushedAt: 2026-08-18T18:06:07Z
+  createdAt: 2026-03-17T04:51:39Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Python
+    - Shell
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v0.1.1
+    publishedAt: 2026-03-23T06:39:21Z
+  defaultBranch: master
+  headSha: a842fc2f1fe5c22b80cd81e3f0760335ee21ed29
+  isTemplate: false
+  topics:
+    - ai
+    - anti-detect
+    - golang
+    - markdown
+    - open-source
+    - playwright
+    - scraper
+    - self-hosted
+    - web-crawler
+    - web-scraping
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 15.7
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:06.652Z

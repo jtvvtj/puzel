@@ -1,0 +1,84 @@
+id: minthcm__minthcm
+name: minthcm
+owner: minthcm
+repo: minthcm/minthcm
+url: https://github.com/minthcm/minthcm
+homepage: https://minthcm.org/
+description: Open-source HCM system for managing HR processes with AI agents. Full data ownership, MCP/A2A-native, no vendor lock-in.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - crm-erp
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 438
+  forks: 90
+  openIssues: 0
+  pushedAt: 2026-11-06T08:32:48Z
+  createdAt: 2019-06-17T20:47:11Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - Smarty
+    - SCSS
+    - Go Template
+  latestRelease:
+    tag: 4.3.6
+    publishedAt: 2026-11-06T08:33:52Z
+  defaultBranch: master
+  headSha: dfd253304f40c8fb038f8fad47b3fffbb1f04585
+  isTemplate: false
+  topics:
+    - hcm
+    - hr
+    - hrm
+    - human-capital
+    - human-capital-management
+    - human-capital-project
+    - human-resources
+    - offboarding
+    - recruitment
+    - time-management
+    - leave-management
+    - time-managment
+    - workforce-management
+    - workplace
+    - mcp
+    - mcp-server
+    - ai-agent
+    - onboarding
+    - open-source
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 7.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:08.810Z

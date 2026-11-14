@@ -1,0 +1,86 @@
+id: leomoon-studios__wiki-go
+name: wiki-go
+owner: leomoon-studios
+repo: leomoon-studios/wiki-go
+url: https://github.com/leomoon-studios/wiki-go
+homepage: https://wikigo.leomoon.com
+description: A modern, feature-rich, databaseless flat-file wiki platform built with Go.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - docs
+  - productivity
+stack:
+  - go
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 627
+  forks: 57
+  openIssues: 33
+  pushedAt: 2026-11-14T00:29:48Z
+  createdAt: 2025-04-04T19:57:29Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - CSS
+    - HTML
+    - Python
+    - Shell
+  latestRelease:
+    tag: v1.9.4
+    publishedAt: 2026-11-08T08:14:26Z
+  defaultBranch: master
+  headSha: 398d1d9bb583035891dca162dca81b22e6135dfa
+  isTemplate: false
+  topics:
+    - access-control
+    - collaboration
+    - docker
+    - documentation
+    - file-based-storage
+    - full-text-search
+    - golang
+    - kanban
+    - knowledge-base
+    - markdown
+    - mathjax
+    - mermaid
+    - no-database
+    - rest-api
+    - self-hosted
+    - version-history
+    - web-application
+    - wik
+    - flat-file-wiki
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:56.950Z

@@ -1,0 +1,79 @@
+id: hamzahamidi__ajsf
+name: ajsf
+owner: hamzahamidi
+repo: hamzahamidi/ajsf
+url: https://github.com/hamzahamidi/ajsf
+homepage: https://hamzahamidi.github.io/ajsf
+description: JSON Schema form builder for Angular, with Material, Bootstrap 3, Bootstrap 4, Bootstrap 5 and primeNG widgets
+kind: template
+platforms:
+  - web
+categories:
+  - forms
+stack:
+  - angular
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 361
+  forks: 177
+  openIssues: 1
+  pushedAt: 2026-11-08T00:02:48Z
+  createdAt: 2018-07-06T08:24:50Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - SCSS
+  latestRelease:
+    tag: v22.6.0
+    publishedAt: 2026-10-25T17:18:29Z
+  defaultBranch: main
+  headSha: 8b6a967452e46a0e8d42108e1312721e91b8eb4d
+  isTemplate: true
+  topics:
+    - angular
+    - angular-forms
+    - form-generator
+    - angular-material
+    - bootstrap4
+    - bootstrap3
+    - bootstrap
+    - json-schema
+    - json-schema-form
+    - ajsf
+    - material
+    - widgets
+    - dynamic-forms
+    - forms
+    - typescript
+    - bootstrap5
+    - primeng
+    - angular22
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.8
+  scorecardDate: 2026-11-09T13:57:56Z
+  scorecardVulns: 9
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 7.2
+  recency: 20
+  scorecard: 13.2
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:44.829Z

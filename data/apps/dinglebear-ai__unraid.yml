@@ -1,0 +1,83 @@
+id: dinglebear-ai__unraid
+name: unraid
+owner: dinglebear-ai
+repo: dinglebear-ai/unraid
+url: https://github.com/dinglebear-ai/unraid
+homepage: null
+description: Query, monitor, and manage Unraid servers via GraphQL API through MCP tools. Supports system info, Docker, VMs, array/parity, notifications, plugins, rclone, and live telemetry.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - rust
+  - graphql
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 153
+  forks: 39
+  openIssues: 6
+  pushedAt: 2026-11-08T04:07:55Z
+  createdAt: 2025-06-11T20:31:59Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Rust
+    - TypeScript
+    - Shell
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v2.10.3
+    publishedAt: 2026-10-20T04:31:31Z
+  defaultBranch: main
+  headSha: 8d7299fe713fce374a2565426f6394cfdb9a0668
+  isTemplate: false
+  topics:
+    - ai
+    - fastmcp
+    - llm
+    - mcp-server
+    - model-context-protocol
+    - python
+    - self-hosted
+    - claude-code
+    - claude-code-plugins
+    - codex
+    - docker
+    - gemini
+    - graphql
+    - homelab
+    - mcp
+    - nas
+    - unraid
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:43.499Z

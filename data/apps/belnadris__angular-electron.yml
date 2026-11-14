@@ -1,0 +1,72 @@
+id: belnadris__angular-electron
+name: angular-electron
+owner: belnadris
+repo: belnadris/angular-electron
+url: https://github.com/belnadris/angular-electron
+homepage: https://belnadris.github.io/angular-electron/
+description: "Ultra-fast bootstrapping with Angular and Electron :speedboat:"
+kind: template
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - angular
+  - electron
+  - typescript
+license: MIT
+sources:
+  - awesome-electron
+  - github-search
+metrics:
+  stars: 5708
+  forks: 1341
+  openIssues: 1
+  pushedAt: 2026-11-07T10:12:00Z
+  createdAt: 2017-04-02T11:15:28Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - HTML
+  latestRelease:
+    tag: 22.1.1
+    publishedAt: 2026-11-07T10:13:58Z
+  defaultBranch: main
+  headSha: 670658d307746f75b8ef1f0612ce53a0004b499e
+  isTemplate: true
+  topics:
+    - angular
+    - electron
+    - native-libraries
+    - sass
+    - hot-reload
+    - typescript
+    - desktop-app
+    - playwright
+    - vitest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 17.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:35:02.119Z

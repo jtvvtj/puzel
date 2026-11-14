@@ -1,0 +1,85 @@
+id: simonlin1212__vibe-astock
+name: vibe-astock
+owner: simonlin1212
+repo: simonlin1212/vibe-astock
+url: https://github.com/simonlin1212/vibe-astock
+homepage: null
+description: Vibe AStock：A 股短线复盘与跟踪工作台 · 盯盘异动、情绪复盘（连板天梯、题材轮动、明日验证）、AI 复盘与周报、交易日志、盘前提醒，182 个数据端点。支持 Claude Code、Codex、WorkBuddy 订阅或任意模型 API。 | A short-term trading review and tracking workbench for China A-shares.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ai
+stack:
+  - react
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1023
+  forks: 273
+  openIssues: 2
+  pushedAt: 2026-11-12T14:50:11Z
+  createdAt: 2026-07-29T23:40:47Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - CSS
+    - PowerShell
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v2.1.6
+    publishedAt: 2026-11-12T14:50:11Z
+  defaultBranch: main
+  headSha: 749ac5c3a0570b4c098e622e8e8ebcf2969e4b3d
+  isTemplate: false
+  topics:
+    - a-share
+    - ai-agent
+    - china-stock-market
+    - dashboard
+    - fintech
+    - llm
+    - market-sentiment
+    - python
+    - react
+    - self-hosted
+    - stock-market
+    - trading
+    - trading-dashboard
+    - typescript
+    - a-stock
+    - claude-code
+    - codex
+    - mcp
+    - trading-journal
+    - workbuddy
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 10.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:02.706Z

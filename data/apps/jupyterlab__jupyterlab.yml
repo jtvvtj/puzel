@@ -1,0 +1,64 @@
+id: jupyterlab__jupyterlab
+name: jupyterlab
+owner: jupyterlab
+repo: jupyterlab/jupyterlab
+url: https://github.com/jupyterlab/jupyterlab
+homepage: https://jupyterlab.readthedocs.io/
+description: JupyterLab computational environment.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+license: BSD-3-Clause
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 15401
+  forks: 4171
+  openIssues: 2358
+  pushedAt: 2026-11-13T22:46:22Z
+  createdAt: 2016-06-03T20:09:17Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - CSS
+    - JavaScript
+    - Jupyter Notebook
+    - Shell
+  latestRelease:
+    tag: v4.6.6
+    publishedAt: 2026-11-06T14:18:02Z
+  defaultBranch: main
+  headSha: 927b0828f881f34935aca060584e6a155dce2137
+  isTemplate: false
+  topics:
+    - jupyterlab
+    - jupyter
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.8
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 91
+scoreBreakdown:
+  stars: 20.7
+  recency: 20
+  scorecard: 10.2
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:14.928Z

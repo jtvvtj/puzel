@@ -1,0 +1,67 @@
+id: daya0576__beaverhabits
+name: beaverhabits
+owner: daya0576
+repo: daya0576/beaverhabits
+url: https://github.com/daya0576/beaverhabits
+homepage: https://beaverhabits.com/demo
+description: A self-hosted habit tracking app without "Goals"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack: []
+license: BSD-3-Clause
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1861
+  forks: 87
+  openIssues: 12
+  pushedAt: 2026-10-31T05:41:05Z
+  createdAt: 2024-03-11T14:54:02Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v0.10.0
+    publishedAt: 2026-07-26T07:24:58Z
+  defaultBranch: main
+  headSha: 78b4cee1945387eca6bd8fad09d4226261a9fdd1
+  isTemplate: false
+  topics:
+    - habit-tracker
+    - habits
+    - python
+    - streaks
+    - habit-tracking
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 13.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:51.251Z

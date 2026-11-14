@@ -1,0 +1,89 @@
+id: atalayalabs__oxicloud
+name: OxiCloud
+owner: AtalayaLabs
+repo: AtalayaLabs/OxiCloud
+url: https://github.com/AtalayaLabs/OxiCloud
+homepage: https://atalayalabs.github.io/OxiCloud/
+description: ☁️ Ultra-fast, secure & lightweight self-hosted cloud storage — your files, photos, calendars & contacts, all in one place. Built in Rust.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - media
+  - files
+stack:
+  - svelte
+  - rust
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3704
+  forks: 193
+  openIssues: 82
+  pushedAt: 2026-11-12T09:49:40Z
+  createdAt: 2025-02-26T10:36:04Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Hurl
+    - Svelte
+    - Shell
+    - PLpgSQL
+  latestRelease:
+    tag: v0.10.0
+    publishedAt: 2026-10-25T15:08:55Z
+  defaultBranch: main
+  headSha: 389e161bc6b94d720f50505e4e9c8219e56124d3
+  isTemplate: false
+  topics:
+    - cloud
+    - cloud-storage
+    - dropbox
+    - nextcloud
+    - owncloud
+    - privacy
+    - rust
+    - security
+    - file-share
+    - webdav
+    - file-sync
+    - file-upload
+    - onedrive
+    - open-source
+    - platform
+    - self-hosted
+    - nas
+    - rust-lang
+    - nextcloud-alternative
+    - own-your-data
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:06.652Z

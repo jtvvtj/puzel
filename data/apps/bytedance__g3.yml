@@ -1,0 +1,73 @@
+id: bytedance__g3
+name: g3
+owner: bytedance
+repo: bytedance/g3
+url: https://github.com/bytedance/g3
+homepage: null
+description: Enterprise-oriented Generic Proxy Solutions. Maintenance mode now, please switch to use [VEY](https://github.com/VEY-OSS/vey) for new development efforts
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rust
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 895
+  forks: 80
+  openIssues: 17
+  pushedAt: 2026-11-08T20:09:49Z
+  createdAt: 2023-04-11T06:46:53Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - Python
+    - Makefile
+    - Cap'n Proto
+    - Java
+  latestRelease:
+    tag: g3proxy-v1.12.4
+    publishedAt: 2026-07-26T08:07:33Z
+  defaultBranch: master
+  headSha: 85e35adeb0ed7aa52e207db5377fae6f307c2fd2
+  isTemplate: false
+  topics:
+    - http
+    - icap
+    - proxy
+    - rust
+    - socks
+    - tls
+    - audit
+    - mitm
+    - network
+    - security
+    - tlcp
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:15.399Z

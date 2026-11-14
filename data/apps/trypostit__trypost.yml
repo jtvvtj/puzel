@@ -1,0 +1,91 @@
+id: trypostit__trypost
+name: trypost
+owner: trypostit
+repo: trypostit/trypost
+url: https://github.com/trypostit/trypost
+homepage: https://trypost.it
+description: Open-source social media scheduler built for AI agents and the teams behind them. Create, schedule and publish posts to every network through MCP or the REST API, or write them yourself in a composer your team will love.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+  - productivity
+  - ai
+stack:
+  - vue
+  - laravel
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 861
+  forks: 222
+  openIssues: 48
+  pushedAt: 2026-11-14T01:01:02Z
+  createdAt: 2026-01-17T18:07:50Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Vue
+    - TypeScript
+    - Blade
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v2.0.1
+    publishedAt: 2026-11-01T16:19:25Z
+  defaultBranch: main
+  headSha: 1b06688dc25330474265759736305752ca11a62b
+  isTemplate: false
+  topics:
+    - laravel
+    - open-source
+    - social-media
+    - social-media-management
+    - facebook
+    - linkedin
+    - self-hosted
+    - social-media-scheduler
+    - threads
+    - tiktok
+    - vuejs
+    - youtube
+    - ai-agents
+    - bluesky
+    - instagram
+    - mastodon
+    - mcp-server
+    - x
+    - mcp
+    - rest-api
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 10.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:11.811Z

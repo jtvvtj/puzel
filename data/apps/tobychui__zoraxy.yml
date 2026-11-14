@@ -1,0 +1,77 @@
+id: tobychui__zoraxy
+name: zoraxy
+owner: tobychui
+repo: tobychui/zoraxy
+url: https://github.com/tobychui/zoraxy
+homepage: https://zoraxy.aroz.org
+description: A general purpose HTTP reverse proxy and forwarding tool. Now written in Go!
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5578
+  forks: 337
+  openIssues: 156
+  pushedAt: 2026-11-13T14:22:26Z
+  createdAt: 2022-11-01T02:52:21Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - Go
+    - CSS
+    - JavaScript
+    - Shell
+    - Python
+  latestRelease:
+    tag: v3.3.5
+    publishedAt: 2026-11-13T14:22:27Z
+  defaultBranch: main
+  headSha: d10dba99cf6183ef511f76a37dd5bc8063b33b45
+  isTemplate: false
+  topics:
+    - golang
+    - http-proxy
+    - port-forward
+    - proxy
+    - redirect
+    - reverse-proxy
+    - server
+    - subdomain
+    - tcp-proxy
+    - virtual-directory
+    - websocket-proxy
+    - cluster-gateway
+    - zoraxy
+    - homelab
+    - stream-proxy
+    - web-server
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 17.1
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:20.828Z

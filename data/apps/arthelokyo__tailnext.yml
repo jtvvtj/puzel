@@ -1,0 +1,82 @@
+id: arthelokyo__tailnext
+name: tailnext
+owner: arthelokyo
+repo: arthelokyo/tailnext
+url: https://github.com/arthelokyo/tailnext
+homepage: https://tailnext.vercel.app/
+description: "⭕️ TailNext: Free template using Next.js 14 app router and Tailwind CSS."
+kind: template
+platforms:
+  - web
+categories:
+  - landing
+  - blog-cms
+  - analytics
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 431
+  forks: 161
+  openIssues: 2
+  pushedAt: 2026-11-12T16:33:08Z
+  createdAt: 2022-09-04T07:39:29Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: bad459314c915bc1424045523a23360eee2aed6e
+  isTemplate: false
+  topics:
+    - astrowind
+    - javascript
+    - landing-page
+    - nextjs
+    - qwind
+    - reactjs
+    - tailwind
+    - tailwind-css-template
+    - tailwindcss
+    - theme
+    - tailnext
+    - react-template
+    - react-components
+    - landing
+    - nextjs-template
+    - blog
+    - next-boilerplate
+    - nextjs-13
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 7.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:59.831Z

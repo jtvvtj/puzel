@@ -1,0 +1,89 @@
+id: arpanghosh8453__open-dronelog
+name: open-dronelog
+owner: arpanghosh8453
+repo: arpanghosh8453/open-dronelog
+url: https://github.com/arpanghosh8453/open-dronelog
+homepage: https://www.opendronelog.com
+description: "Drone Log analyzer: A high-performance universal dashboard application for organizing and analyzing DJI/Litchi flight logs privately in one place. Supports plugin for custom flight log formats. Built with Tauri v2, DuckDB, and React."
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - dashboard
+  - analytics
+stack:
+  - react
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1589
+  forks: 218
+  openIssues: 32
+  pushedAt: 2026-11-13T09:35:15Z
+  createdAt: 2026-02-06T22:06:59Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 3.3.2
+    publishedAt: 2026-10-29T19:01:53Z
+  defaultBranch: main
+  headSha: 289d25ffaa6e8e40fe3cc2a9b2a728a3aed0d144
+  isTemplate: false
+  topics:
+    - dashboard
+    - data-analysis
+    - data-visualization
+    - desktop
+    - dji
+    - drone
+    - duckdb
+    - flight
+    - linux
+    - logs
+    - macos
+    - react
+    - statistics
+    - tauri
+    - uav
+    - windows
+    - database
+    - docker
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:35.561Z

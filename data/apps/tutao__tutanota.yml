@@ -1,0 +1,73 @@
+id: tutao__tutanota
+name: tutanota
+owner: tutao
+repo: tutao/tutanota
+url: https://github.com/tutao/tutanota
+homepage: https://tuta.com
+description: Tuta is an email service with a strong focus on security and privacy that lets you encrypt emails, contacts and calendar entries on all your devices.
+kind: app
+platforms:
+  - desktop
+categories:
+  - productivity
+  - email
+stack:
+  - electron
+  - express
+  - rust
+  - typescript
+license: GPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 8157
+  forks: 655
+  openIssues: 918
+  pushedAt: 2026-11-13T18:29:47Z
+  createdAt: 2014-07-28T14:14:45Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - C
+    - Rust
+    - JavaScript
+    - Kotlin
+    - Swift
+  latestRelease:
+    tag: tutanota-release-368.261110.0
+    publishedAt: 2026-11-10T13:17:39Z
+  defaultBranch: master
+  headSha: 5dba96493532804ebd5a541024aa217ca3b7874d
+  isTemplate: false
+  topics:
+    - javascript
+    - mithril
+    - encryption
+    - email
+    - tutanota
+    - security
+    - privacy
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 18.4
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:23.361Z

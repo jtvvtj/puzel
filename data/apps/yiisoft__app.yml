@@ -1,0 +1,62 @@
+id: yiisoft__app
+name: app
+owner: yiisoft
+repo: yiisoft/app
+url: https://github.com/yiisoft/app
+homepage: https://www.yiiframework.com/
+description: Yii3 web application template
+kind: template
+platforms:
+  - web
+categories: []
+stack: []
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 378
+  forks: 67
+  openIssues: 8
+  pushedAt: 2026-10-16T07:15:15Z
+  createdAt: 2020-05-26T22:11:38Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Makefile
+    - Dockerfile
+    - CSS
+    - Batchfile
+  latestRelease:
+    tag: 1.4.0
+    publishedAt: 2026-04-12T13:59:44Z
+  defaultBranch: master
+  headSha: fb0c8cb64782aa194b382feb26b4307ad23fde51
+  isTemplate: true
+  topics:
+    - yii3
+    - project-template
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 7.3
+  recency: 20
+  scorecard: 6.5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:04.063Z

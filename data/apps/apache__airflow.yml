@@ -1,0 +1,85 @@
+id: apache__airflow
+name: airflow
+owner: apache
+repo: apache/airflow
+url: https://github.com/apache/airflow
+homepage: https://airflow.apache.org/
+description: Apache Airflow - A platform to programmatically author, schedule, and monitor workflows
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - education
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 47472
+  forks: 18359
+  openIssues: 981
+  pushedAt: 2026-11-13T23:39:41Z
+  createdAt: 2015-04-13T18:04:58Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Go
+    - Kotlin
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: 3.4.0
+    publishedAt: 2026-11-06T13:08:22Z
+  defaultBranch: main
+  headSha: e30b8ff691c4e0eb1e048a77536ef9829d1b3db9
+  isTemplate: false
+  topics:
+    - airflow
+    - apache
+    - apache-airflow
+    - python
+    - scheduler
+    - workflow
+    - automation
+    - dag
+    - data-engineering
+    - data-integration
+    - data-orchestrator
+    - data-pipelines
+    - data-science
+    - elt
+    - etl
+    - machine-learning
+    - mlops
+    - orchestration
+    - workflow-engine
+    - workflow-orchestration
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 97
+scoreBreakdown:
+  stars: 24.8
+  recency: 20
+  scorecard: 11.7
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:26.596Z

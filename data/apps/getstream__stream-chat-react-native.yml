@@ -1,0 +1,75 @@
+id: getstream__stream-chat-react-native
+name: stream-chat-react-native
+owner: GetStream
+repo: GetStream/stream-chat-react-native
+url: https://github.com/GetStream/stream-chat-react-native
+homepage: https://getstream.io/chat/sdk/react-native/
+description: 💬 React-Native Chat SDK ➜ Stream Chat. Includes a tutorial on building your own chat app experience using React-Native, React-Navigation and Stream
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - chat
+stack:
+  - react-native
+  - typescript
+  - react
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1183
+  forks: 379
+  openIssues: 3
+  pushedAt: 2026-11-14T00:58:06Z
+  createdAt: 2019-03-28T08:50:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Swift
+    - Kotlin
+    - Shell
+    - Python
+  latestRelease:
+    tag: v10.1.0
+    publishedAt: 2026-11-12T21:22:45Z
+  defaultBranch: develop
+  headSha: 422b07d93a01cba3a5fb79b214462854e1606bb2
+  isTemplate: false
+  topics:
+    - react-native
+    - chat
+    - react-native-component
+    - react-native-chat
+    - chat-sdk
+    - react-native-app
+    - messaging-app
+    - chat-app
+    - chat-application
+    - chat-api
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:01.612Z

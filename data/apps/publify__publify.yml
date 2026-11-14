@@ -1,0 +1,66 @@
+id: publify__publify
+name: publify
+owner: publify
+repo: publify/publify
+url: https://github.com/publify/publify
+homepage: http://publify.github.io/
+description: A self hosted Web publishing platform on Rails.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - analytics
+stack:
+  - rails
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1854
+  forks: 3617
+  openIssues: 78
+  pushedAt: 2026-10-26T09:43:54Z
+  createdAt: 2008-10-23T14:45:23Z
+  primaryLanguage: Less
+  languages:
+    - Less
+    - Ruby
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v11.0.1
+    publishedAt: 2026-10-23T13:44:48Z
+  defaultBranch: master
+  headSha: aea9fdbbcb40cf67574d6cac71d1d04b39095998
+  isTemplate: false
+  topics:
+    - ruby
+    - rails
+    - hacktoberfest
+    - blog-engine
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5.8
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 13.1
+  recency: 20
+  scorecard: 8.7
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:24.666Z

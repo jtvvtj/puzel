@@ -1,0 +1,85 @@
+id: zackriya-solutions__meetily
+name: meetily
+owner: Zackriya-Solutions
+repo: Zackriya-Solutions/meetily
+url: https://github.com/Zackriya-Solutions/meetily
+homepage: https://meetily.ai
+description: Privacy-first AI meeting note taker for Windows and macOS. Free, open source (MIT). On-device Whisper/Parakeet transcription and speaker diarization, no meeting bot. Open-source alternative to Granola, Otter and Fireflies. https://meetily.ai
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - ai
+stack:
+  - rust
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 32686
+  forks: 3615
+  openIssues: 224
+  pushedAt: 2026-11-13T14:16:54Z
+  createdAt: 2024-12-26T12:52:14Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - C++
+    - PowerShell
+    - Shell
+    - Python
+  latestRelease:
+    tag: v0.4.1
+    publishedAt: 2026-09-12T06:15:42Z
+  defaultBranch: main
+  headSha: 9e50dc245157de376b1a9a5b8dcd78a9cde3f2e6
+  isTemplate: false
+  topics:
+    - meeting-minutes
+    - meeting-notes
+    - llm
+    - mac
+    - windows
+    - rust
+    - whisper
+    - whisper-cpp
+    - ai
+    - transcription
+    - privacy-tools
+    - self-hosted
+    - parakeet
+    - local-ai
+    - privacy-focused
+    - ai-meeting-assistant
+    - offline-first
+    - ollama
+    - speech-to-text
+    - sortformer
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: none
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 23.5
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:41.053Z

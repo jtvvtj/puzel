@@ -1,0 +1,72 @@
+id: josephgoksu__prime-nestjs
+name: prime-nestjs
+owner: josephgoksu
+repo: josephgoksu/prime-nestjs
+url: https://github.com/josephgoksu/prime-nestjs
+homepage: null
+description: Production-ready NestJS boilerplate featuring JWT authentication, TypeORM, RBAC, Swagger, and Docker support. Built for enterprise-grade Node.js applications
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - auth
+stack:
+  - nestjs
+  - postgres
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 494
+  forks: 87
+  openIssues: 2
+  pushedAt: 2026-11-07T14:04:50Z
+  createdAt: 2021-09-25T08:59:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 39c3ee5e9af8c260484f2e8f6fb7a998acebde7a
+  isTemplate: true
+  topics:
+    - nestjs
+    - nestjs-boilerplate
+    - nestjs-backend
+    - nestjs-postgres
+    - nestjs-best-practices
+    - nestjs-starter-template
+    - typescript
+    - typeorm
+    - nest
+    - nestjs-library
+    - nestjs-module
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.9
+  scorecardDate: 2024-03-19
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 8.9
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:35.085Z

@@ -1,0 +1,83 @@
+id: brocoders__nestjs-boilerplate
+name: nestjs-boilerplate
+owner: brocoders
+repo: brocoders/nestjs-boilerplate
+url: https://github.com/brocoders/nestjs-boilerplate
+homepage: https://nestjs-boilerplate-test.herokuapp.com/docs
+description: NestJS boilerplate. Auth, TypeORM, Mongoose, Postgres, MongoDB, Mailing, I18N, Docker.
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - auth
+stack:
+  - nestjs
+  - postgres
+  - mongodb
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4427
+  forks: 960
+  openIssues: 11
+  pushedAt: 2026-11-13T23:17:04Z
+  createdAt: 2020-08-23T18:47:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - EJS
+    - JavaScript
+    - Shell
+    - Dockerfile
+    - Handlebars
+  latestRelease: null
+  defaultBranch: main
+  headSha: 9620f159eefe38f47747d02ab162852367c5472c
+  isTemplate: true
+  topics:
+    - swagger
+    - database
+    - typeorm
+    - crud
+    - sign
+    - nestjs
+    - nestjs-boilerplate
+    - docker
+    - seed
+    - boilerplate
+    - typescript
+    - nodejs
+    - i18n
+    - auth
+    - e2e
+    - ci
+    - mailing
+    - mongodb
+    - mongoose
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 16.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:28.190Z

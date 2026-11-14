@@ -1,0 +1,61 @@
+id: janraasch__hugo-bearblog
+name: hugo-bearblog
+owner: janraasch
+repo: janraasch/hugo-bearblog
+url: https://github.com/janraasch/hugo-bearblog
+homepage: https://themes.gohugo.io/hugo-bearblog/
+description: 🧸 A Hugo theme based on »Bear Blog«. Free, no-nonsense, super-fast blogging. This theme now includes a dark color scheme to support dark mode 🦉 ⬛️!
+kind: template
+platforms:
+  - web
+categories:
+  - blog-cms
+  - analytics
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1525
+  forks: 337
+  openIssues: 5
+  pushedAt: 2026-10-07T19:41:20Z
+  createdAt: 2020-09-01T11:10:57Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+  latestRelease: null
+  defaultBranch: master
+  headSha: d6dcedcc75485062723e9f5e8f5d142518b6edef
+  isTemplate: true
+  topics:
+    - hugo
+    - hugo-theme
+    - blog
+    - theme
+    - dark-mode
+    - no-nonsense
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 12.4
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:56.075Z

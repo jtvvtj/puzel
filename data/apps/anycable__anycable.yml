@@ -1,0 +1,65 @@
+id: anycable__anycable
+name: anycable
+owner: anycable
+repo: anycable/anycable
+url: https://github.com/anycable/anycable
+homepage: https://anycable.io
+description: Realtime server for reliable two-way communication to power-up any backend
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2391
+  forks: 129
+  openIssues: 5
+  pushedAt: 2026-11-13T20:26:49Z
+  createdAt: 2016-09-03T09:50:11Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TLA
+    - Ruby
+    - JavaScript
+    - Makefile
+    - C
+  latestRelease:
+    tag: v1.6.21
+    publishedAt: 2026-11-13T20:26:49Z
+  defaultBranch: main
+  headSha: 26a1a703a54b870e42f5660c3d0785db2c602764
+  isTemplate: false
+  topics:
+    - websockets
+    - realtime
+    - sse
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 14
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:26.596Z

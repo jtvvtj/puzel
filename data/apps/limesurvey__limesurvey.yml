@@ -1,0 +1,72 @@
+id: limesurvey__limesurvey
+name: LimeSurvey
+owner: LimeSurvey
+repo: LimeSurvey/LimeSurvey
+url: https://github.com/LimeSurvey/LimeSurvey
+homepage: https://www.limesurvey.org
+description: 🔥 LimeSurvey – A powerful, open-source survey platform. A free alternative to SurveyMonkey, Typeform, Qualtrics, and Google Forms, making it simple to create online surveys and forms with unmatched flexibility.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - forms
+stack:
+  - react
+  - postgres
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3797
+  forks: 1127
+  openIssues: 0
+  pushedAt: 2026-11-13T19:12:08Z
+  createdAt: 2012-01-30T14:14:53Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - PHP
+    - CSS
+    - HTML
+    - SCSS
+    - Twig
+  latestRelease: null
+  defaultBranch: master
+  headSha: 53f60bdd9770860399b2678ea6ba8888363782b7
+  isTemplate: false
+  topics:
+    - survey
+    - limesurvey
+    - php
+    - javascript
+    - mysql
+    - postgres
+    - mssql
+    - html5
+    - responsive-design
+    - react
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 15.7
+  recency: 20
+  scorecard: 7.2
+  ci: 10
+  license: 3
+  forks: 3.9
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:49.706Z

@@ -1,0 +1,64 @@
+id: ys1231__movecertificate
+name: MoveCertificate
+owner: ys1231
+repo: ys1231/MoveCertificate
+url: https://github.com/ys1231/MoveCertificate
+homepage: https://github.com/ys1231/MoveCertificate
+description: 支持Android7-17移动证书，兼容magiskv20.4+/kernelsu/APatch, Support Android7-17, compatible with magiskv20.4+/kernelsu/APatch
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2018
+  forks: 192
+  openIssues: 0
+  pushedAt: 2026-11-01T10:06:01Z
+  createdAt: 2022-10-09T18:07:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Shell
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: v1.6.2
+    publishedAt: 2026-09-02T13:23:27Z
+  defaultBranch: main
+  headSha: 3e360b3062eef463a36c67e0758067d31475a179
+  isTemplate: true
+  topics:
+    - android14
+    - movecert
+    - movecertificate
+    - module
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:09.824Z

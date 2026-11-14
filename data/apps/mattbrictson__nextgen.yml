@@ -1,0 +1,66 @@
+id: mattbrictson__nextgen
+name: nextgen
+owner: mattbrictson
+repo: mattbrictson/nextgen
+url: https://github.com/mattbrictson/nextgen
+homepage: null
+description: Generate your next Rails app interactively! This template includes production-ready recommendations for testing, security, developer productivity, and modern frontends. Plus optional Vite support! ⚡️
+kind: template
+platforms:
+  - web
+categories:
+  - productivity
+stack:
+  - rails
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 387
+  forks: 16
+  openIssues: 2
+  pushedAt: 2026-11-13T02:03:57Z
+  createdAt: 2023-10-07T01:08:32Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.44.0
+    publishedAt: 2026-11-13T02:04:43Z
+  defaultBranch: main
+  headSha: 740e5ff3543e342beae3656828fe8bbe3ea78674
+  isTemplate: false
+  topics:
+    - rails
+    - starter
+    - template
+    - vite
+    - rails-generators
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 7.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:45:41.390Z

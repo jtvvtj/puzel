@@ -1,0 +1,85 @@
+id: ulsklyc__yuvomi
+name: yuvomi
+owner: ulsklyc
+repo: ulsklyc/yuvomi
+url: https://github.com/ulsklyc/yuvomi
+homepage: https://yuvomi.cloud/
+description: "One home instead of many subscriptions. Yuvomi is a self-hosted family planner: tasks, calendar, budget, meals, shopping, health and more in one PWA on your own server or NAS. Docker, Podman, TrueNAS, Umbrel, Unraid, Portainer, Home Assistant, YunoHost, Proxmox. No tracking, MIT."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - ecommerce
+  - productivity
+  - finance
+  - health
+stack:
+  - express
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2338
+  forks: 228
+  openIssues: 148
+  pushedAt: 2026-11-14T00:31:02Z
+  createdAt: 2026-03-24T12:46:14Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - TypeScript
+    - Dockerfile
+  latestRelease:
+    tag: v2.89.1
+    publishedAt: 2026-11-12T00:39:16Z
+  defaultBranch: main
+  headSha: aee847b3decae891bcbf2f7061a4962e2c85316f
+  isTemplate: false
+  topics:
+    - family
+    - pwa
+    - family-planner
+    - open-source
+    - selfhosted
+    - privacy-first
+    - selfhosted-apps
+    - planner-app
+    - docker
+    - calendar
+    - household
+    - meal-planning
+    - home-assistant
+    - proxmox
+    - yunohost
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+ci:
+  state: failure
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 13.9
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:58.405Z
