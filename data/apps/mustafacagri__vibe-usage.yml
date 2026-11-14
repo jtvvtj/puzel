@@ -1,0 +1,76 @@
+id: mustafacagri__vibe-usage
+name: vibe-usage
+owner: mustafacagri
+repo: mustafacagri/vibe-usage
+url: https://github.com/mustafacagri/vibe-usage
+homepage: https://www.npmjs.com/package/vibe-usage-cli
+description: See the quota left on Claude Code, Codex, Cursor and Antigravity, launch the tool that has room and hand a task over. Windows tray, macOS menu bar and CLI.
+kind: app
+platforms:
+  - desktop
+  - cli
+categories:
+  - productivity
+  - ai
+stack:
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 69
+  forks: 2
+  openIssues: 0
+  pushedAt: 2026-11-07T12:13:50Z
+  createdAt: 2026-10-16T10:25:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - HTML
+    - PowerShell
+  latestRelease:
+    tag: v0.2.8
+    publishedAt: 2026-10-27T09:27:03Z
+  defaultBranch: main
+  headSha: 9ec44e75be9486a4481c04b323e7abdfcc88000b
+  isTemplate: false
+  topics:
+    - ai-tools
+    - antigravity
+    - claude-code
+    - cli
+    - codex
+    - cursor
+    - electron
+    - menubar-app
+    - quota
+    - rate-limit
+    - tray-app
+    - usage-tracker
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 1.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:53:41.280Z

@@ -1,0 +1,84 @@
+id: silverstein__minutes
+name: minutes
+owner: silverstein
+repo: silverstein/minutes
+url: https://github.com/silverstein/minutes
+homepage: https://useminutes.app
+description: Open-source, local-first Granola/Otter alternative that Claude Code, Codex, Cursor, and any MCP client can query. Meetings, calls, and voice memos transcribed on-device into markdown you own.
+kind: app
+platforms:
+  - web
+categories:
+  - docs
+  - ai
+stack:
+  - rust
+  - typescript
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 1602
+  forks: 185
+  openIssues: 62
+  pushedAt: 2026-11-13T02:45:55Z
+  createdAt: 2026-03-18T06:11:04Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - HTML
+    - JavaScript
+    - Python
+    - Swift
+  latestRelease:
+    tag: v0.33.2
+    publishedAt: 2026-11-12T23:25:19Z
+  defaultBranch: main
+  headSha: 430021156f75ca0921e29490cde4ad46d3a066ce
+  isTemplate: false
+  topics:
+    - agent-skills
+    - meetings
+    - ai
+    - claude
+    - mcp
+    - meeting-notes
+    - privacy
+    - rust
+    - speech-to-text
+    - transcription
+    - voice-memo
+    - whisper
+    - parakeet
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 3
+    total: 36
+    deps: 1681
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -8
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:31.343Z

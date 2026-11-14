@@ -1,0 +1,71 @@
+id: christianlempa__boilerplates
+name: boilerplates
+owner: ChristianLempa
+repo: ChristianLempa/boilerplates
+url: https://github.com/ChristianLempa/boilerplates
+homepage: https://getboilerplates.app/
+description: Create reusable templates and turn them into configurable workloads for homelabs and self-hosted infrastructure. Free and Open-Source.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 8009
+  forks: 1812
+  openIssues: 10
+  pushedAt: 2026-08-31T12:11:20Z
+  createdAt: 2021-06-11T07:05:33Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jinja
+    - Shell
+    - Nix
+    - HTML
+  latestRelease:
+    tag: v0.2.1
+    publishedAt: 2026-06-02T07:14:26Z
+  defaultBranch: main
+  headSha: 02d85a2d55c0e455d4af9b5af00984430e4fe404
+  isTemplate: false
+  topics:
+    - ansible
+    - docker
+    - docker-compose
+    - kubernetes
+    - packer
+    - terraform
+    - bash
+    - docker-swarm
+    - python
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 18.4
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:44.552Z

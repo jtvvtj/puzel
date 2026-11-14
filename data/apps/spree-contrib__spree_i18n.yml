@@ -1,0 +1,65 @@
+id: spree-contrib__spree_i18n
+name: spree_i18n
+owner: spree-contrib
+repo: spree-contrib/spree_i18n
+url: https://github.com/spree-contrib/spree_i18n
+homepage: http://guides.spreecommerce.org
+description: I18n translation files for Spree Commerce.
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+stack:
+  - rails
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 354
+  forks: 748
+  openIssues: 36
+  pushedAt: 2026-10-07T13:54:30Z
+  createdAt: 2010-09-05T20:29:06Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+  latestRelease:
+    tag: v5.3.2
+    publishedAt: 2025-11-27T12:35:27Z
+  defaultBranch: main
+  headSha: 35a2e59c888f50a0a042b32e8e130927eadaf11e
+  isTemplate: false
+  topics:
+    - spree-commerce
+    - spree
+    - ecommerce
+    - i18n
+    - rails
+    - internationalization
+    - translation
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 3.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 7.1
+  recency: 16
+  scorecard: 4.8
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:05:10.429Z

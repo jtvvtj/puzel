@@ -1,0 +1,69 @@
+id: stackryze__freedomains
+name: FreeDomains
+owner: stackryze
+repo: stackryze/FreeDomains
+url: https://github.com/stackryze/FreeDomains
+homepage: https://domain.stackryze.com
+description: "Stackryze Domains: Free Domain for Everyone, Claim yours today."
+kind: app
+platforms:
+  - web
+categories:
+  - devtools
+stack:
+  - react
+  - tailwind
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 14592
+  forks: 299
+  openIssues: 9
+  pushedAt: 2026-11-13T10:03:36Z
+  createdAt: 2025-12-16T21:53:43Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 2ef23a775dfe06f5d4b1a80e9a28e62f45313827
+  isTemplate: false
+  topics:
+    - dns
+    - freedomain
+    - domain
+    - opensource
+    - developer-tools
+    - homelab
+    - hosting
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 20.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:16.402Z

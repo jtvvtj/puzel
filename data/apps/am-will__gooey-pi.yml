@@ -1,0 +1,77 @@
+id: am-will__gooey-pi
+name: gooey-pi
+owner: am-will
+repo: am-will/gooey-pi
+url: https://github.com/am-will/gooey-pi
+homepage: https://github.com/am-will/gooey-pi
+description: Desktop workspace for Pi, OMP, and Prime Agent
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 973
+  forks: 86
+  openIssues: 7
+  pushedAt: 2026-10-25T05:02:03Z
+  createdAt: 2026-08-06T03:02:41Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Python
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v1.1.21
+    publishedAt: 2026-10-25T05:19:55Z
+  defaultBranch: main
+  headSha: f63b9cfa707488880eeb9f47984fbf383e397322
+  isTemplate: false
+  topics:
+    - coding-agents
+    - developer-tools
+    - electron
+    - linux
+    - macos
+    - oh-my-pi
+    - pi
+    - prime-agent
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 10.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:23.184Z

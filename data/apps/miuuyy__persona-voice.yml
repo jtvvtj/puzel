@@ -1,0 +1,78 @@
+id: miuuyy__persona-voice
+name: persona-voice
+owner: miuuyy
+repo: miuuyy/persona-voice
+url: https://github.com/miuuyy/persona-voice
+homepage: null
+description: Custom output voices for ChatGPT, Codex, and Grok Bot — local and near real time.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 151
+  forks: 15
+  openIssues: 0
+  pushedAt: 2026-11-12T09:42:39Z
+  createdAt: 2026-08-20T19:20:25Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - C++
+    - Python
+    - Objective-C++
+    - CSS
+  latestRelease:
+    tag: v0.2.0
+    publishedAt: 2026-09-22T02:32:23Z
+  defaultBranch: main
+  headSha: 88f4719e50ffacdfa984586952e8da775d0ab310
+  isTemplate: false
+  topics:
+    - chatgpt
+    - codex
+    - electron
+    - local-ai
+    - macos
+    - openai
+    - seed-vc
+    - typescript
+    - voice-changer
+    - voice-conversion
+    - grok-bot
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:52:06.004Z

@@ -18,11 +18,12 @@ stack:
 license: MIT
 sources:
   - open-source-ios-apps
+  - awesome-react-native
 metrics:
-  stars: 126914
-  forks: 25492
-  openIssues: 764
-  pushedAt: 2026-11-13T19:37:38Z
+  stars: 126918
+  forks: 25490
+  openIssues: 762
+  pushedAt: 2026-11-14T08:22:19Z
   createdAt: 2015-01-09T18:10:16Z
   primaryLanguage: C++
   languages:
@@ -53,10 +54,17 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 53
+    total: 133
+    deps: 1302
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 80
+score: 70
 scoreBreakdown:
   stars: 25
   recency: 20
@@ -67,7 +75,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 0
   dependencyBot: 0
-  vulns: 0
+  vulns: -10
 tier: T1
 top: false
-updatedAt: 2026-11-14T00:43:24.024Z
+updatedAt: 2026-11-14T08:41:05.667Z

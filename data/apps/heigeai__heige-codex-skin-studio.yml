@@ -1,0 +1,76 @@
+id: heigeai__heige-codex-skin-studio
+name: heige-codex-skin-studio
+owner: HeiGeAi
+repo: HeiGeAi/heige-codex-skin-studio
+url: https://github.com/HeiGeAi/heige-codex-skin-studio
+homepage: https://www.heigeai.com/codexskin/
+description: 给 Codex Desktop 一键换肤：OpenAI Codex / ChatGPT 桌面端主题工具，CDP 注入零修改应用，13 套内置预设（Miku / 原神 / 鸣潮 / 火影 / 恋与深空 / 龙珠 / 财神）+ 自定义图片取色，支持 macOS 与 Windows | One-click theme & skin switcher for OpenAI Codex Desktop (macOS/Windows)
+kind: app
+platforms:
+  - desktop
+categories:
+  - devtools
+  - ai
+stack:
+  - electron
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 510
+  forks: 68
+  openIssues: 1
+  pushedAt: 2026-10-15T07:04:49Z
+  createdAt: 2026-07-15T10:24:07Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - PowerShell
+    - Swift
+    - Shell
+    - Batchfile
+  latestRelease:
+    tag: v5.5.18
+    publishedAt: 2026-09-22T07:18:40Z
+  defaultBranch: main
+  headSha: a6fa39849eaa9bf69699ab8ce1992ecf63fa675a
+  isTemplate: false
+  topics:
+    - agent-skill
+    - codex
+    - codex-desktop
+    - hatsune-miku
+    - macos
+    - theme
+    - electron
+    - skin
+    - anime
+    - chatgpt
+    - customization
+    - devtools-protocol
+    - theme-switcher
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.4
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:43.072Z

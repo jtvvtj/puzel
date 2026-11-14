@@ -1,0 +1,72 @@
+id: nolly-studio__cult-ui
+name: cult-ui
+owner: nolly-studio
+repo: nolly-studio/cult-ui
+url: https://github.com/nolly-studio/cult-ui
+homepage: https://www.cult-ui.com
+description: Animated components for design engineers. 150+ free shadcn/ui components, built with Tailwind CSS and Motion. MIT licensed.
+kind: app
+platforms:
+  - web
+categories:
+  - mobile-ui
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 7288
+  forks: 387
+  openIssues: 5
+  pushedAt: 2026-10-29T03:57:51Z
+  createdAt: 2024-05-28T04:57:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: d71b1428b811c2779d46ea41b7ef8c9f9c9991c2
+  isTemplate: false
+  topics:
+    - components
+    - design-engineering
+    - framer-motion
+    - nextjs
+    - react
+    - shadcn-ui
+    - tailwindcss
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:21.419Z

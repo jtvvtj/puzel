@@ -1,0 +1,74 @@
+id: lunarphp__lunar
+name: lunar
+owner: lunarphp
+repo: lunarphp/lunar
+url: https://github.com/lunarphp/lunar
+homepage: https://lunarphp.com
+description: An open-source package that brings the power of modern headless e-commerce functionality to Laravel.
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+  - blog-cms
+stack:
+  - laravel
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3773
+  forks: 517
+  openIssues: 32
+  pushedAt: 2026-11-13T13:38:18Z
+  createdAt: 2021-12-21T16:14:38Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: 1.5.0
+    publishedAt: 2026-08-26T14:50:23Z
+  defaultBranch: 1.x
+  headSha: b0ba83075cf70303aa133ea84a2f35ee24262194
+  isTemplate: false
+  topics:
+    - laravel
+    - ecommerce
+    - headless
+    - e-commerce
+    - php
+    - filamentphp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 2
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:04:50.840Z

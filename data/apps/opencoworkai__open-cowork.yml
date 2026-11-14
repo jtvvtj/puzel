@@ -1,0 +1,83 @@
+id: opencoworkai__open-cowork
+name: open-cowork
+owner: OpenCoworkAI
+repo: OpenCoworkAI/open-cowork
+url: https://github.com/OpenCoworkAI/open-cowork
+homepage: https://github.com/OpenCoworkAI/open-cowork
+description: Open-source AI agent desktop app for Windows & macOS. One-click install Claude Code, MCP tools, and Skills — with sandbox isolation, multi-model support, and Feishu/Slack integration.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-flutter
+  - github-search
+metrics:
+  stars: 2278
+  forks: 329
+  openIssues: 36
+  pushedAt: 2026-10-20T10:08:13Z
+  createdAt: 2026-01-13T16:43:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - JavaScript
+    - CSS
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v3.3.1
+    publishedAt: 2026-05-23T16:43:09Z
+  defaultBranch: main
+  headSha: e94ee2c50239e64ba0e18921e339d49b93dae31f
+  isTemplate: false
+  topics:
+    - ai-agent
+    - claude-code
+    - desktop-app
+    - anthropic
+    - open-cowork
+    - ai-coding
+    - ai-tools
+    - coding-agent
+    - computer-use
+    - electron
+    - mcp
+    - multi-model
+    - sandbox
+    - skills
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:41.298Z

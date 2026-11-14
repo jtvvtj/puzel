@@ -1,0 +1,73 @@
+id: supabase__supabase-csharp
+name: supabase-csharp
+owner: supabase
+repo: supabase/supabase-csharp
+url: https://github.com/supabase/supabase-csharp
+homepage: https://supabase.com/docs/reference/csharp
+description: A C#/.NET library for Supabase
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - dotnet
+  - supabase
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 710
+  forks: 114
+  openIssues: 54
+  pushedAt: 2026-11-11T16:49:33Z
+  createdAt: 2020-08-25T00:24:00Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - Shell
+    - Python
+    - TypeScript
+    - PLpgSQL
+  latestRelease:
+    tag: v8.11.0
+    publishedAt: 2026-11-11T06:54:11Z
+  defaultBranch: master
+  headSha: 0bda9b48515941adb9ec537725cc8b0b0fd24046
+  isTemplate: false
+  topics:
+    - supabase
+    - supabase-csharp
+    - postgrest
+    - csharp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 4
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 9.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:27.887Z

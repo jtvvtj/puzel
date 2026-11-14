@@ -1,0 +1,81 @@
+id: timintech__proxmox-manager
+name: proxmox-manager
+owner: TimInTech
+repo: TimInTech/proxmox-manager
+url: https://github.com/TimInTech/proxmox-manager
+homepage: https://timintech.github.io/proxmox-manager/
+description: Proxmox VM/CT Management Tool – A robust Bash TUI for managing Proxmox virtual machines and containers. Features include listing, status, start/stop/restart, snapshot management, console access, SPICE integration, and permission checks.
+kind: app
+platforms:
+  - web
+categories: []
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 95
+  forks: 5
+  openIssues: 0
+  pushedAt: 2026-11-14T03:08:08Z
+  createdAt: 2025-08-31T00:31:04Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Python
+    - Astro
+    - JavaScript
+  latestRelease:
+    tag: v2.14.0
+    publishedAt: 2026-10-28T04:05:06Z
+  defaultBranch: main
+  headSha: ed889e53d0fa2c8d4cd596337a77cb0dc83f75ed
+  isTemplate: false
+  topics:
+    - automation
+    - bash
+    - linux
+    - proxmox
+    - self-hosting
+    - shell
+    - snapshot
+    - spice
+    - tui
+    - virtualization
+    - vm
+    - bash-script
+    - homelab
+    - lxc
+    - proxmox-ve
+    - shell-script
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 266
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 2.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:35.449Z

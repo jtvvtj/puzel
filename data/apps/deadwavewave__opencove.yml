@@ -1,0 +1,83 @@
+id: deadwavewave__opencove
+name: opencove
+owner: DeadWaveWave
+repo: DeadWaveWave/opencove
+url: https://github.com/DeadWaveWave/opencove
+homepage: null
+description: Your infinite canvas workspace for agents, tasks, knowledge, and research. An infinite canvas for Claude Code, Codex, terminals, tasks, and notes.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - docs
+  - productivity
+  - ai
+  - design
+stack:
+  - react
+  - electron
+  - drizzle
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1651
+  forks: 152
+  openIssues: 16
+  pushedAt: 2026-11-14T08:48:07Z
+  createdAt: 2026-03-09T11:56:55Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - PowerShell
+    - Shell
+    - C#
+  latestRelease:
+    tag: v0.5.0
+    publishedAt: 2026-11-12T10:04:13Z
+  defaultBranch: main
+  headSha: 09e8a3f13482b444719f1ce0436b9874990d69be
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agents
+    - claude-code
+    - codex
+    - desktop-app
+    - electron
+    - infinite-canvas
+    - react
+    - typescript
+    - gemini
+    - agents
+    - canvas
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: pending
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:02.640Z

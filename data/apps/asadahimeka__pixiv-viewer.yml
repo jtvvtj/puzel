@@ -1,0 +1,71 @@
+id: asadahimeka__pixiv-viewer
+name: pixiv-viewer
+owner: asadahimeka
+repo: asadahimeka/pixiv-viewer
+url: https://github.com/asadahimeka/pixiv-viewer
+homepage: https://pixiv.pictures
+description: Yet Another Pixiv Illust&Novel Viewer. 又一个 Pixiv 阅览工具，提供 pixiv 的插画、动图、漫画和小说等作品的在线浏览，适配多端样式，提供多种浏览布局选择，支持 PWA 安装，支持自定义 API 与图床，支持 RefreshToken/OAuth/Cookie 方式登录。
+kind: app
+platforms:
+  - web
+categories:
+  - media
+  - auth
+stack:
+  - vue
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 927
+  forks: 28
+  openIssues: 22
+  pushedAt: 2026-10-16T09:20:06Z
+  createdAt: 2022-07-25T01:09:05Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Vue
+    - Stylus
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v1.37.6
+    publishedAt: 2026-10-01T13:15:44Z
+  defaultBranch: master
+  headSha: de15fa0dc4e25068c8dcb5dd8cd4b09019efabd7
+  isTemplate: false
+  topics:
+    - pixiv
+    - pixiv-client
+    - pixiv-illust
+    - pixiv-image
+    - pixiv-viewer
+    - pixiv-novel
+    - vue
+    - pwa
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:03.151Z

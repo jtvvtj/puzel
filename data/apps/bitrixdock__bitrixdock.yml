@@ -1,0 +1,64 @@
+id: bitrixdock__bitrixdock
+name: bitrixdock
+owner: bitrixdock
+repo: bitrixdock/bitrixdock
+url: https://github.com/bitrixdock/bitrixdock
+homepage: https://bitrixdock.github.io/bitrixdock/
+description: "BitrixDock - это готовое Docker окружение для Bitrix CMS :dart:"
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 618
+  forks: 252
+  openIssues: 14
+  pushedAt: 2026-10-30T19:18:48Z
+  createdAt: 2017-08-24T11:51:55Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Dockerfile
+    - Shell
+    - Makefile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 6c210d85094413b02d29cfb8431f45142c9c5a96
+  isTemplate: false
+  topics:
+    - bitrix
+    - bitrix-cms
+    - docker
+    - docker-compose
+    - bitrixdock
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 9.1
+  recency: 20
+  scorecard: 7.4
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:17.728Z

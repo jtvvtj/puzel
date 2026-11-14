@@ -1,0 +1,67 @@
+id: adnxy__rnsec
+name: rnsec
+owner: adnxy
+repo: adnxy/rnsec
+url: https://github.com/adnxy/rnsec
+homepage: https://www.rnsec.dev
+description: Lightweight & Fast Security Scanner for React Native & Expo
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - typescript
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 504
+  forks: 25
+  openIssues: 5
+  pushedAt: 2026-10-30T16:10:28Z
+  createdAt: 2025-12-24T22:20:19Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Kotlin
+  latestRelease:
+    tag: v1.4.0
+    publishedAt: 2026-10-23T12:06:54Z
+  defaultBranch: main
+  headSha: a04fff6eced9cddb34a91c6a87bd3f86463c45dd
+  isTemplate: false
+  topics:
+    - expo
+    - reactnative
+    - security
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:35.640Z

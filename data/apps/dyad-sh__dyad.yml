@@ -1,0 +1,97 @@
+id: dyad-sh__dyad
+name: dyad
+owner: dyad-sh
+repo: dyad-sh/dyad
+url: https://github.com/dyad-sh/dyad
+homepage: https://dyad.sh
+description: Local, open-source AI app builder for power users ✨ v0 / Lovable / Replit / Bolt alternative 🌟 Star if you like it!
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - electron
+  - drizzle
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - awesome-flutter
+metrics:
+  stars: 22294
+  forks: 2814
+  openIssues: 344
+  pushedAt: 2026-11-14T01:49:02Z
+  createdAt: 2025-04-11T06:33:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Python
+    - CSS
+    - C
+  latestRelease:
+    tag: v1.23.0
+    publishedAt: 2026-11-09T18:52:01Z
+  defaultBranch: main
+  headSha: a15e23340ff3f12c24c3f54d5aaf28eac0366ca3
+  isTemplate: false
+  topics:
+    - ai-app-builder
+    - bolt
+    - lovable
+    - v0
+    - anthropic
+    - artificial-intelligence
+    - deepseek
+    - gemini
+    - generative-ai
+    - github
+    - llm
+    - llms
+    - nextjs
+    - ollama
+    - openai
+    - qwen
+    - react
+    - typescript
+    - vercel
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 19
+    criticalUnfixed: 0
+    high: 161
+    total: 352
+    deps: 2392
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 22.1
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:55.037Z

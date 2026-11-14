@@ -1,0 +1,62 @@
+id: andrewyng__openworker
+name: openworker
+owner: andrewyng
+repo: andrewyng/openworker
+url: https://github.com/andrewyng/openworker
+homepage: http://openworker.com
+description: null
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 19145
+  forks: 2733
+  openIssues: 208
+  pushedAt: 2026-11-14T00:34:18Z
+  createdAt: 2026-07-20T01:52:32Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Rust
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.3.1
+    publishedAt: 2026-10-05T21:12:52Z
+  defaultBranch: main
+  headSha: ecb445490fc054d52b8ea610d97ba947f57033d2
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 21.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:41.298Z

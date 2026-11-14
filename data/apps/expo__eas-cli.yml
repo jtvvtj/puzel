@@ -1,0 +1,89 @@
+id: expo__eas-cli
+name: eas-cli
+owner: expo
+repo: expo/eas-cli
+url: https://github.com/expo/eas-cli
+homepage: https://docs.expo.dev/eas/
+description: The CLI for interacting with Expo Services. Build apps and agentic mobile workflows for Android, iOS, and web.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - cli
+categories:
+  - ai
+stack:
+  - react-native
+  - expo
+  - kotlin-android
+  - typescript
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1384
+  forks: 263
+  openIssues: 266
+  pushedAt: 2026-11-14T05:29:11Z
+  createdAt: 2020-08-12T17:05:04Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - C
+    - JavaScript
+    - Ruby
+    - Shell
+    - Swift
+  latestRelease:
+    tag: v27.10.0
+    publishedAt: 2026-11-13T22:59:12Z
+  defaultBranch: main
+  headSha: e34c0cb3f6ae21ab268411b597efff13f7720d6b
+  isTemplate: false
+  topics:
+    - cli
+    - android
+    - apps
+    - automation
+    - ci
+    - cicd
+    - cloud
+    - deployment
+    - expo
+    - hosting
+    - ios
+    - mobile
+    - react-native
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 6
+    criticalUnfixed: 0
+    high: 67
+    total: 140
+    deps: 2056
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:09.824Z

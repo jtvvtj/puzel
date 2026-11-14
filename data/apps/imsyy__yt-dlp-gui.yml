@@ -1,0 +1,80 @@
+id: imsyy__yt-dlp-gui
+name: yt-dlp-gui
+owner: imsyy
+repo: imsyy/yt-dlp-gui
+url: https://github.com/imsyy/yt-dlp-gui
+homepage: null
+description: A modern cross-platform GUI for yt-dlp. Download videos from YouTube, Bilibili, TikTok and 1000+ sites. Built with Tauri + Vue.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - vue
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 700
+  forks: 82
+  openIssues: 32
+  pushedAt: 2026-10-24T15:28:49Z
+  createdAt: 2026-03-04T09:58:40Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Vue
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-09-20T15:48:08Z
+  defaultBranch: master
+  headSha: e3cd1df342c1dd0f543b309cf305210a588a461c
+  isTemplate: false
+  topics:
+    - cross-platform
+    - desktop-app
+    - gui
+    - rust
+    - tauri
+    - video-downloader
+    - video-downloader-apps
+    - vue
+    - youtube
+    - youtube-downloader
+    - yt-dlp
+    - yt-dlp-gui
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:34.079Z

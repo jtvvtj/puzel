@@ -1,0 +1,76 @@
+id: speaches-ai__speaches
+name: speaches
+owner: speaches-ai
+repo: speaches-ai/speaches
+url: https://github.com/speaches-ai/speaches
+homepage: https://speaches.ai/
+description: null
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3763
+  forks: 466
+  openIssues: 110
+  pushedAt: 2026-11-14T05:31:39Z
+  createdAt: 2024-05-18T02:26:20Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+    - Nix
+    - Shell
+  latestRelease:
+    tag: v0.9.0-rc.3
+    publishedAt: 2025-12-27T18:55:06Z
+  defaultBranch: master
+  headSha: 993994f7984bf3fe9655b267448328cf66fccb42
+  isTemplate: false
+  topics:
+    - docker
+    - docker-compose
+    - faster-whisper
+    - openai-api
+    - openai-whisper-translation
+    - whisper
+    - whisper-ai
+    - openai-whisper
+    - transcription
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 8
+    criticalUnfixed: 0
+    high: 93
+    total: 346
+    deps: 237
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:53.563Z

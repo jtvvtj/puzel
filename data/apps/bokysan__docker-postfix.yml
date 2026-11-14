@@ -1,0 +1,84 @@
+id: bokysan__docker-postfix
+name: docker-postfix
+owner: bokysan
+repo: bokysan/docker-postfix
+url: https://github.com/bokysan/docker-postfix
+homepage: null
+description: Multi architecture simple SMTP server (postfix null relay) host for your Docker and Kubernetes containers. Based on Debian/Ubuntu/Alpine.
+kind: app
+platforms:
+  - web
+categories:
+  - chat
+  - media
+  - email
+stack:
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 822
+  forks: 174
+  openIssues: 16
+  pushedAt: 2026-11-04T09:15:53Z
+  createdAt: 2016-03-17T23:05:18Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Python
+    - Dockerfile
+    - Mustache
+    - BitBake
+  latestRelease:
+    tag: v5.2.1
+    publishedAt: 2026-11-02T06:54:12Z
+  defaultBranch: master
+  headSha: ee2526e5bb725af7f0baed787fc52630d4b19c48
+  isTemplate: false
+  topics:
+    - postfix
+    - postfix-docker
+    - mail
+    - mailserver
+    - smtp
+    - smtp-server
+    - postfix-relay
+    - docker-container
+    - docker-postfix
+    - docker
+    - docker-image
+    - docker-compose
+    - kubernetes
+    - postfix-server
+    - dkim
+    - relaying-messages
+    - dkim-keys
+    - postfix-configuration
+    - helm-chart
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 10.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:13.230Z

@@ -1,0 +1,83 @@
+id: aster-privacy__aster-mail
+name: Aster-Mail
+owner: Aster-Privacy
+repo: Aster-Privacy/Aster-Mail
+url: https://github.com/Aster-Privacy/Aster-Mail
+homepage: https://astermail.org
+description: Cross-platform encrypted email client for Aster
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - finance
+  - email
+stack:
+  - react
+  - tauri
+  - tailwind
+  - shadcn
+  - stripe
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 116
+  forks: 9
+  openIssues: 25
+  pushedAt: 2026-11-14T02:58:13Z
+  createdAt: 2026-01-25T21:47:51Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - Java
+    - Shell
+  latestRelease:
+    tag: v1.4.83
+    publishedAt: 2026-11-12T23:37:54Z
+  defaultBranch: main
+  headSha: 5fa69d51df47f953cef321b4fa847c10f65eeea5
+  isTemplate: false
+  topics:
+    - email
+    - encryption
+    - end-to-end-encryption
+    - privacy
+    - cryptography
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 11
+    deps: 1729
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:00.451Z

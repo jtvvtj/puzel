@@ -1,0 +1,79 @@
+id: electron__osx-sign
+name: osx-sign
+owner: electron
+repo: electron/osx-sign
+url: https://github.com/electron/osx-sign
+homepage: null
+description: Codesign Electron macOS apps
+kind: app
+platforms:
+  - desktop
+categories:
+  - ecommerce
+  - devtools
+stack:
+  - electron
+  - typescript
+  - vite
+license: BSD-2-Clause
+sources:
+  - github-search
+metrics:
+  stars: 635
+  forks: 114
+  openIssues: 19
+  pushedAt: 2026-11-02T01:35:37Z
+  createdAt: 2015-12-21T04:38:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v2.7.2
+    publishedAt: 2026-10-25T22:09:44Z
+  defaultBranch: main
+  headSha: ca7726ffb7da556a20ba95ab9c013049afdda6fb
+  isTemplate: false
+  topics:
+    - electron-osx-sign
+    - macos
+    - entitlements
+    - provisioning-profiles
+    - electron
+    - codesigning
+    - sandbox
+    - mac-app-store
+    - itunes-connect
+    - developer-tools
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 3
+    deps: 161
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:32.745Z

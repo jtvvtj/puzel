@@ -1,0 +1,79 @@
+id: aimeos__aimeos-laravel
+name: aimeos-laravel
+owner: aimeos
+repo: aimeos/aimeos-laravel
+url: https://github.com/aimeos/aimeos-laravel
+homepage: https://aimeos.org/Laravel
+description: "Laravel ecommerce package for ultra fast online shops, scalable marketplaces, complex B2B applications and #gigacommerce"
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+stack:
+  - vue
+  - laravel
+  - graphql
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 8713
+  forks: 1110
+  openIssues: 1
+  pushedAt: 2026-11-11T13:14:50Z
+  createdAt: 2015-03-02T13:23:26Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+  latestRelease: null
+  defaultBranch: master
+  headSha: d8426fb5f59a93a843818d3fd46c36812818e9c6
+  isTemplate: false
+  topics:
+    - aimeos
+    - laravel
+    - ecommerce
+    - e-commerce
+    - shop
+    - b2b
+    - marketplace
+    - php
+    - json-api
+    - laravel-package
+    - laravel-ecommerce
+    - laravel-application
+    - shop-application
+    - ecommerce-framework
+    - vuejs
+    - ecommerce-platform
+    - opensource
+    - multivendor-ecommerce
+    - multi-tenant
+    - graphql
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 18.7
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.9
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:04:50.839Z

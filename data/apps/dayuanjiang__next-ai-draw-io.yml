@@ -1,0 +1,93 @@
+id: dayuanjiang__next-ai-draw-io
+name: next-ai-draw-io
+owner: DayuanJiang
+repo: DayuanJiang/next-ai-draw-io
+url: https://github.com/DayuanJiang/next-ai-draw-io
+homepage: https://next-ai-drawio.jiang.jp/
+description: Draw and edit draw.io diagrams by chatting with an AI. Web app, desktop app, and an MCP server for Claude Code, Cursor, Codex and VS Code.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+  - design
+stack:
+  - nextjs
+  - react
+  - electron
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 36939
+  forks: 3834
+  openIssues: 26
+  pushedAt: 2026-11-14T00:15:17Z
+  createdAt: 2025-03-23T15:03:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Python
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v0.5.1
+    publishedAt: 2026-10-31T02:25:35Z
+  defaultBranch: main
+  headSha: 9534a668e3bd53f9c08aa5b8d2d77f409ccd09d4
+  isTemplate: false
+  topics:
+    - ai
+    - diagrams
+    - architecture-diagram
+    - claude-code
+    - diagram-generator
+    - draw-io
+    - drawio
+    - electron
+    - flowchart
+    - llm
+    - mcp
+    - mcp-server
+    - nextjs
+    - gemini-cli-extension
+    - deepseek-harness
+    - dsh-plugin
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 10
+    deps: 1180
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 23.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:42.418Z

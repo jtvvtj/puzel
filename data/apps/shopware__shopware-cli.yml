@@ -1,0 +1,80 @@
+id: shopware__shopware-cli
+name: shopware-cli
+owner: shopware
+repo: shopware/shopware-cli
+url: https://github.com/shopware/shopware-cli
+homepage: null
+description: CLI for Shopware Account and Shopware 6
+kind: app
+platforms:
+  - cli
+categories:
+  - ecommerce
+  - devtools
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 125
+  forks: 66
+  openIssues: 67
+  pushedAt: 2026-11-13T13:27:52Z
+  createdAt: 2022-01-09T20:18:10Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - PHP
+    - Go Template
+    - JavaScript
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: 0.20.0
+    publishedAt: 2026-11-11T09:25:16Z
+  defaultBranch: main
+  headSha: aad81a4999268c7ef68590793ded4b07a55d96ac
+  isTemplate: false
+  topics:
+    - hacktoberfest
+    - cli
+    - developer-tools
+    - ecommerce
+    - extensions
+    - golang
+    - php
+    - shopware
+    - shopware6
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 405
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 3.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:05:31.979Z

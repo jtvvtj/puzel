@@ -1,0 +1,76 @@
+id: netgoat-xyz__netgoat
+name: netgoat
+owner: netgoat-xyz
+repo: netgoat-xyz/netgoat
+url: https://github.com/netgoat-xyz/netgoat
+homepage: https://netgoat.app
+description: A Cloudflare alternative for local and cloud use, can be used ontop of cloudflare for cloudflares paid features, but for free!
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - go
+  - tailwind
+  - docker
+  - react
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 906
+  forks: 51
+  openIssues: 1
+  pushedAt: 2026-11-11T13:16:17Z
+  createdAt: 2025-07-01T02:02:32Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Python
+    - HTML
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 0.0.1-alpha.1
+    publishedAt: 2026-03-16T16:59:02Z
+  defaultBranch: main
+  headSha: 917a8b21cfce48dd4566db3adbdb13fc5ba21650
+  isTemplate: false
+  topics:
+    - cloudflare
+    - dns
+    - foss
+    - hackclub
+    - homelab
+    - javascript
+    - nameserver
+    - nextjs
+    - reverse-proxy
+    - tailwindcss
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:16.049Z

@@ -1,0 +1,95 @@
+id: dbgate__dbgate
+name: dbgate
+owner: dbgate
+repo: dbgate/dbgate
+url: https://github.com/dbgate/dbgate
+homepage: https://www.dbgate.io
+description: Database manager for MySQL, PostgreSQL, SQL Server, MongoDB, SQLite and others. Runs under Windows, Linux, Mac or as web application
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ecommerce
+stack:
+  - svelte
+  - electron
+  - postgres
+  - mongodb
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 7380
+  forks: 491
+  openIssues: 419
+  pushedAt: 2026-11-12T09:53:44Z
+  createdAt: 2019-12-24T14:55:59Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Svelte
+    - TypeScript
+    - CSS
+    - Shell
+    - Go Template
+  latestRelease:
+    tag: v7.3.6
+    publishedAt: 2026-11-12T09:57:52Z
+  defaultBranch: master
+  headSha: 5ff9a2876e49c8b3cd98acf5d213656fc1dfd406
+  isTemplate: false
+  topics:
+    - sql-server
+    - sql
+    - database-manager
+    - mysql
+    - postgresql
+    - mongodb
+    - sqlite
+    - electron
+    - database-gui
+    - cassandra
+    - clickhouse
+    - cockroachdb
+    - cosmosdb
+    - duckdb
+    - firebird
+    - firestore
+    - libsql
+    - mariadb
+    - oracle
+    - redis
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 16
+    criticalUnfixed: 0
+    high: 97
+    total: 196
+    deps: 2283
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 6.1
+  ci: 10
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:52.282Z

@@ -1,0 +1,76 @@
+id: sp-yduck__overlaysubs
+name: overlaysubs
+owner: sp-yduck
+repo: sp-yduck/overlaysubs
+url: https://github.com/sp-yduck/overlaysubs
+homepage: https://sp-yduck.github.io/overlaysubs/
+description: A desktop app that transcribes and translates any audio playing on your PC in real time and shows the result as an overlay of subtitles.
+kind: app
+platforms:
+  - desktop
+categories:
+  - media
+stack:
+  - tauri
+  - rust
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 65
+  forks: 8
+  openIssues: 7
+  pushedAt: 2026-11-13T20:55:13Z
+  createdAt: 2026-11-05T15:05:30Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - JavaScript
+    - Shell
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.8.0
+    publishedAt: 2026-11-13T12:45:07Z
+  defaultBranch: main
+  headSha: 07e8c8c301e8528abfb48b46ed65501ad4d9f659
+  isTemplate: false
+  topics:
+    - desktop-app
+    - japanese
+    - llama-cpp
+    - macos
+    - overlay
+    - plamo
+    - realtime-translation
+    - rust
+    - speech-recognition
+    - subtitles
+    - tauri
+    - whisper-cpp
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:49:52.574Z

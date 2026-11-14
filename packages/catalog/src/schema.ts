@@ -72,6 +72,11 @@ export const AppEntry = z.object({
     scorecardDate: z.string().nullable(),
     /** Puntaje del check "Vulnerabilities" de Scorecard (10 = sin vulnerabilidades conocidas). */
     scorecardVulns: z.number().nullable(),
+    /** OSV (SBOM de GitHub → querybatch): vulnerabilidades conocidas en versiones exactas de dependencias. */
+    osv: z
+      .object({ critical: z.number().int(), criticalUnfixed: z.number().int().optional(), high: z.number().int(), total: z.number().int(), deps: z.number().int(), date: z.string() })
+      .nullable()
+      .optional(),
   }),
   ci: z.object({ state: CiStateSchema }),
   verify: VerifyResult.nullable(),

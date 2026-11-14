@@ -1,0 +1,96 @@
+id: nobodywho-ooo__nobodywho
+name: nobodywho
+owner: nobodywho-ooo
+repo: nobodywho-ooo/nobodywho
+url: https://github.com/nobodywho-ooo/nobodywho
+homepage: https://nobodywho.ai
+description: NobodyWho is an inference engine that lets you run LLMs locally and efficiently on any device.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - ai
+stack:
+  - react-native
+  - expo
+  - flutter
+  - swiftui
+  - rust
+  - typescript
+  - react
+license: EUPL-1.2
+sources:
+  - github-search
+metrics:
+  stars: 1676
+  forks: 101
+  openIssues: 10
+  pushedAt: 2026-11-13T15:06:42Z
+  createdAt: 2024-09-03T12:53:14Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Dart
+    - Swift
+    - Kotlin
+    - TypeScript
+  latestRelease:
+    tag: nobodywho-swift-v6.0.0
+    publishedAt: 2026-10-29T14:59:10Z
+  defaultBranch: main
+  headSha: 3b56872dd84ddc92d52ab85947a767ee3e123611
+  isTemplate: false
+  topics:
+    - godot
+    - godot-engine
+    - godot-plugin
+    - godot4
+    - llm
+    - inference-engine
+    - python
+    - python-llm
+    - slm
+    - flutter
+    - on-device-ai
+    - ai
+    - react-native
+    - kotlin
+    - swift
+    - stt
+    - tts
+    - expo
+    - gguf
+    - local-llm
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 17
+    criticalUnfixed: 0
+    high: 154
+    total: 476
+    deps: 2744
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:09.824Z

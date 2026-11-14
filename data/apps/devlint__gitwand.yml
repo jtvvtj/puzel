@@ -1,0 +1,94 @@
+id: devlint__gitwand
+name: GitWand
+owner: devlint
+repo: devlint/GitWand
+url: https://github.com/devlint/GitWand
+homepage: https://gitwand.app
+description: "The Git client that actually resolves conflicts: 8 deterministic patterns auto-resolve the ones that were never decisions, full trace on the rest. Native (Tauri 2 + Rust), free, MIT."
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - vue
+  - tauri
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 198
+  forks: 13
+  openIssues: 1
+  pushedAt: 2026-11-12T23:27:15Z
+  createdAt: 2026-04-03T08:11:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - Rust
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v3.13.1
+    publishedAt: 2026-11-12T08:58:23Z
+  defaultBranch: main
+  headSha: 9b11164b0eba651fd9eed39eb54a23af34bf2468
+  isTemplate: false
+  topics:
+    - app
+    - cli
+    - diff
+    - git
+    - mcp
+    - merge
+    - tauri
+    - vue
+    - webapp
+    - claude
+    - codex
+    - gemini
+    - opencode
+    - ai
+    - conflict-resolution
+    - developer-tools
+    - git-client
+    - git-gui
+    - merge-conflicts
+    - rust
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 27
+    deps: 1286
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:46.896Z

@@ -1,0 +1,91 @@
+id: kenkaiii__roamies
+name: Roamies
+owner: KenKaiii
+repo: KenKaiii/Roamies
+url: https://github.com/KenKaiii/Roamies
+homepage: https://www.skool.com/raid
+description: Desktop creatures with an AI sidekick that lives on your screen. Talk to it, it remembers what you said you'd do, reminds you and points at things. Your choice of AI. Mac and Windows.
+kind: app
+platforms:
+  - ios
+  - desktop
+categories:
+  - ai
+stack:
+  - tauri
+  - swiftui
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 210
+  forks: 77
+  openIssues: 8
+  pushedAt: 2026-11-14T02:22:27Z
+  createdAt: 2026-10-28T19:27:45Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Rust
+    - Swift
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v0.1.37
+    publishedAt: 2026-11-13T00:31:30Z
+  defaultBranch: main
+  headSha: 2f6c2cf59e39217399b3386dd45c6524a6b7b772
+  isTemplate: false
+  topics:
+    - adhd
+    - agentic-ai
+    - ai
+    - ai-agent
+    - ai-assistant
+    - anthropic
+    - claude
+    - desktop-app
+    - desktop-pet
+    - gemini
+    - llm
+    - macos
+    - menu-bar
+    - openai
+    - pixel-art
+    - rust
+    - swift
+    - tauri
+    - voice-assistant
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 7
+    deps: 921
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:44.482Z

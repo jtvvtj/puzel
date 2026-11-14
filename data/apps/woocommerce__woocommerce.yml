@@ -17,6 +17,7 @@ stack:
 license: GPL-2.0
 sources:
   - awesome-selfhosted
+  - github-search
 metrics:
   stars: 10599
   forks: 10664
@@ -52,10 +53,17 @@ security:
   scorecard: 4
   scorecardDate: 2026-11-02
   scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 17
+    total: 56
+    deps: 4281
+    date: 2026-11-14
 ci:
   state: pending
 verify: null
-score: 79
+score: 69
 scoreBreakdown:
   stars: 19.4
   recency: 20
@@ -66,7 +74,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 5
-  vulns: 0
+  vulns: -10
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:32:56.950Z

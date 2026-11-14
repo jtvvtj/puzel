@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse as parseYaml, stringify as stringifyYaml } from 'yaml'
 import type { EnrichedRepo, ScorecardEntry } from './cache-types'
+import type { OsvRepoEntry } from './osv'
 import { repoId } from './github'
 import { DATA_DIR, P, writeText } from './paths'
 import { type AppEntry, AppEntry as AppEntrySchema, type SourceName, TopFile, type TopEntry } from './schema'
@@ -31,7 +32,7 @@ export function writeTop(t: TopFile): void {
   writeText(P.top, header + stringifyYaml(TopFile.parse(t), { lineWidth: 0 }))
 }
 
-export function scoreInputOf(e: EnrichedRepo, sc: ScorecardEntry | undefined): ScoreInput {
+export function scoreInputOf(e: EnrichedRepo, sc: ScorecardEntry | undefined, osv?: OsvRepoEntry | null): ScoreInput {
   return {
     stars: e.stars,
     forks: e.forks,
@@ -47,6 +48,10 @@ export function scoreInputOf(e: EnrichedRepo, sc: ScorecardEntry | undefined): S
     hasRelease: !!e.latestRelease,
     scorecard: sc?.score ?? null,
     scorecardVulns: sc?.vulns ?? null,
+    // Solo cuenta si hubo SBOM con versiones exactas (sin datos ≠ sin vulnerabilidades).
+    criticalVulns: osv?.sbom && osv.deps > 0 ? osv.critical : null,
+    criticalUnfixedVulns: osv?.sbom && osv.deps > 0 ? (osv.criticalUnfixed ?? 0) : null,
+    highVulns: osv?.sbom && osv.deps > 0 ? osv.high : null,
   }
 }
 
@@ -56,6 +61,7 @@ export function buildEntry(opts: {
   sources: SourceName[]
   tags?: string[]
   sc?: ScorecardEntry
+  osv?: OsvRepoEntry | null
   prev?: AppEntry | null
   top?: TopEntry
   now?: Date
@@ -78,7 +84,8 @@ export function buildEntry(opts: {
   const stack = detectStack(sig)
   let platforms = detectPlatforms(sig, stack)
   if (top?.platforms?.length) platforms = top.platforms
-  const { score, breakdown } = computeScore(scoreInputOf(e, sc), opts.now)
+  const osvOk = opts.osv?.sbom && opts.osv.deps > 0 ? opts.osv : null
+  const { score, breakdown } = computeScore(scoreInputOf(e, sc, opts.osv), opts.now)
   // Verify vigente: mismo SHA que el fijado en top.yml (si es top) o el registrado.
   const verify = prev?.verify && (!top?.sha || prev.verify.sha === top.sha) ? prev.verify : null
   const verifiedBuildOk = verify?.tier === 'T2'
@@ -117,6 +124,7 @@ export function buildEntry(opts: {
       scorecard: sc?.score ?? null,
       scorecardDate: sc?.date ?? null,
       scorecardVulns: sc?.vulns ?? null,
+      osv: osvOk ? { critical: osvOk.critical, criticalUnfixed: osvOk.criticalUnfixed ?? 0, high: osvOk.high, total: osvOk.total, deps: osvOk.deps, date: osvOk.fetchedAt.slice(0, 10) } : null,
     },
     ci: { state: e.ci },
     verify,

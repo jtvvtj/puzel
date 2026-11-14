@@ -1,0 +1,76 @@
+id: totec448-spec__chat-on-steroids
+name: chat-on-steroids
+owner: totec448-spec
+repo: totec448-spec/chat-on-steroids
+url: https://github.com/totec448-spec/chat-on-steroids
+homepage: null
+description: Cross-platform local MCP capabilities for ChatGPT with Chrome integration, Goal, Compact & Resume, and durable multi-agent workflows.
+kind: app
+platforms:
+  - desktop
+categories:
+  - chat
+  - ai
+stack:
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 5180
+  forks: 674
+  openIssues: 15
+  pushedAt: 2026-11-14T07:40:19Z
+  createdAt: 2026-08-22T14:16:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Swift
+    - Nix
+  latestRelease:
+    tag: v2.1.53
+    publishedAt: 2026-11-13T15:00:31Z
+  defaultBranch: main
+  headSha: 0a3d1adf3c9a928173d7591f0309f5d7e69dbe96
+  isTemplate: false
+  topics:
+    - automation
+    - chatgpt
+    - chrome-extension
+    - electron
+    - linux
+    - local-first
+    - macos
+    - mcp
+    - multi-agent
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: pending
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:46.107Z

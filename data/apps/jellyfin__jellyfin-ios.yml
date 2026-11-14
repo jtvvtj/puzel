@@ -18,6 +18,7 @@ stack:
 license: MPL-2.0
 sources:
   - top
+  - github-search
 metrics:
   stars: 623
   forks: 153
@@ -50,10 +51,17 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 91
+    total: 170
+    deps: 1540
+    date: 2026-11-14
 ci:
   state: failure
 verify: null
-score: 64
+score: 54
 scoreBreakdown:
   stars: 9.1
   recency: 20
@@ -64,7 +72,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 5
-  vulns: 0
-tier: T1
+  vulns: -10
+tier: T0
 top: true
 updatedAt: 2026-11-14T00:23:17.282Z

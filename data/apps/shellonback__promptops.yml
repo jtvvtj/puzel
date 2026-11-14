@@ -1,0 +1,84 @@
+id: shellonback__promptops
+name: promptops
+owner: shellonback
+repo: shellonback/promptops
+url: https://github.com/shellonback/promptops
+homepage: https://www.promptoperations.ai
+description: The best way to run CLI AI coding agents. Launch, orchestrate and monitor Claude Code, Codex, Gemini CLI and more in parallel — native desktop app.
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - angular
+  - tauri
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 70
+  forks: 6
+  openIssues: 1
+  pushedAt: 2026-11-14T08:00:23Z
+  createdAt: 2026-03-28T18:51:58Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - HTML
+    - JavaScript
+    - SCSS
+    - CSS
+  latestRelease:
+    tag: v2.2.3
+    publishedAt: 2026-11-01T23:28:51Z
+  defaultBranch: main
+  headSha: 34331d6808ddd736895e8fc486c1f592bf1d2181
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude-code
+    - codex
+    - coding-agents
+    - desktop-app
+    - developer-tools
+    - gemini-cli
+    - mcp
+    - promptops
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 16
+    deps: 1830
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 1.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:49:43.892Z

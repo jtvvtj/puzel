@@ -1,0 +1,77 @@
+id: automattic__studio
+name: studio
+owner: Automattic
+repo: Automattic/studio
+url: https://github.com/Automattic/studio
+homepage: https://wordpress.studio
+description: WordPress Studio, a free desktop app and CLI that helps developers streamline their local WordPress development workflow.
+kind: app
+platforms:
+  - desktop
+  - cli
+categories:
+  - ai
+stack:
+  - electron
+  - typescript
+  - vite
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 552
+  forks: 105
+  openIssues: 90
+  pushedAt: 2026-11-14T06:15:29Z
+  createdAt: 2024-04-22T07:31:17Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Ruby
+    - PHP
+    - Shell
+  latestRelease:
+    tag: v2.2.0
+    publishedAt: 2026-11-11T11:51:23Z
+  defaultBranch: trunk
+  headSha: 1b46b22843756c0c8f88af772517decdd7805238
+  isTemplate: false
+  topics:
+    - wordpress
+    - desktop
+    - electron
+    - agents
+    - cli
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 6
+    deps: 1776
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:32.804Z

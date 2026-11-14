@@ -1,0 +1,77 @@
+id: qwenlm__qwen-code
+name: qwen-code
+owner: QwenLM
+repo: QwenLM/qwen-code
+url: https://github.com/QwenLM/qwen-code
+homepage: https://qwenlm.github.io/qwen-code-docs/en/users/overview
+description: An open-source AI coding agent that lives in your terminal.
+kind: app
+platforms:
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 30133
+  forks: 3418
+  openIssues: 1769
+  pushedAt: 2026-11-14T08:29:40Z
+  createdAt: 2025-06-26T01:37:46Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Java
+    - JavaScript
+    - Rust
+    - C
+    - Python
+  latestRelease:
+    tag: sdk-typescript-v0.1.33
+    publishedAt: 2026-11-13T01:14:28Z
+  defaultBranch: main
+  headSha: 0ffaea08ba8ffd8ed5dd5b70bf778138fac8937e
+  isTemplate: false
+  topics:
+    - agentic
+    - ai
+    - ai-agent
+    - ai-coding
+    - cli
+    - coding-agent
+    - developer-tools
+    - llm
+    - mcp
+    - qwen
+    - terminal
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 23.2
+  recency: 20
+  scorecard: 6
+  ci: 2
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:00.451Z

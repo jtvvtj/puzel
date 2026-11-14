@@ -1,44 +1,45 @@
 {
-  "discovered": 9212,
-  "enriched": 9181,
-  "notFound": 3,
+  "discovered": 14383,
+  "enriched": 14322,
+  "notFound": 13,
   "excluded": {
-    "archived": 47,
-    "no-license": 1136,
-    "fork": 13,
-    "low-stars": 184,
-    "inactive": 421
+    "archived": 70,
+    "no-license": 1833,
+    "fork": 14,
+    "low-stars": 230,
+    "critical-vulns": 79,
+    "inactive": 491
   },
-  "indexed": 7380,
-  "yaml": 2379,
+  "indexed": 11605,
+  "yaml": 2648,
   "tiers": {
-    "T0": 5008,
-    "T1": 2372,
+    "T0": 8972,
+    "T1": 2633,
     "T2": 0,
     "T3": 0
   },
   "kinds": {
-    "app": 4663,
-    "example": 170,
-    "template": 2054,
-    "boilerplate": 493
+    "app": 8708,
+    "boilerplate": 515,
+    "template": 2152,
+    "example": 230
   },
   "bySource": {
-    "awesome-selfhosted": 1056,
+    "awesome-selfhosted": 1044,
     "top": 105,
-    "curated": 9,
-    "github-search": 6169,
-    "open-source-ios-apps": 269,
-    "awesome-electron": 52,
-    "awesome-saas-boilerplates": 18,
-    "awesome-nextjs": 12,
+    "github-search": 10465,
+    "awesome-saas-boilerplates": 33,
+    "awesome-flutter": 200,
     "awesome-sveltekit": 70,
     "awesome-vue": 58,
-    "awesome-react-native": 8,
-    "awesome-flutter": 16,
+    "curated": 9,
+    "open-source-ios-apps": 268,
+    "awesome-react-native": 43,
+    "awesome-electron": 52,
+    "awesome-nextjs": 12,
     "realworld": 35,
     "official-examples": 4,
-    "todomvc": 4,
-    "awesome-tauri": 11
+    "awesome-tauri": 11,
+    "todomvc": 4
   }
 }

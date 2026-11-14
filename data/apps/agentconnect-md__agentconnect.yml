@@ -1,0 +1,85 @@
+id: agentconnect-md__agentconnect
+name: agentconnect
+owner: agentconnect-md
+repo: agentconnect-md/agentconnect
+url: https://github.com/agentconnect-md/agentconnect
+homepage: https://www.agentconnect.md
+description: The open-source, multi-agent alternative to Claude Tag.  @ any agent, wherever work happens, they work alongside your team, learning as they go.
+kind: app
+platforms:
+  - web
+categories:
+  - devtools
+  - ai
+  - education
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 1530
+  forks: 82
+  openIssues: 43
+  pushedAt: 2026-11-14T08:40:38Z
+  createdAt: 2026-07-24T02:17:34Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Ruby
+    - CSS
+    - PLpgSQL
+    - Dockerfile
+  latestRelease:
+    tag: v2.13.0
+    publishedAt: 2026-11-10T22:18:12Z
+  defaultBranch: main
+  headSha: ccf7baa86dfb1dc2e87fbce6a701293f39e0a426
+  isTemplate: false
+  topics:
+    - ai-agent
+    - developer-tools
+    - agent-client-protocol
+    - multi-agent
+    - codereview
+    - slack
+    - typescript
+    - github
+    - claude-tag-alternative
+    - agent-sandbox
+    - kubernetes
+    - jev
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 4
+    total: 9
+    deps: 1930
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 12.4
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -4
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:55.037Z

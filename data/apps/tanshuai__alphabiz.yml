@@ -1,0 +1,82 @@
+id: tanshuai__alphabiz
+name: alphabiz
+owner: tanshuai
+repo: tanshuai/alphabiz
+url: https://github.com/tanshuai/alphabiz
+homepage: https://alpha.biz
+description: Web3 YouTube Alternative - fully decentralized media platform and blockchain-based marketplace
+kind: app
+platforms:
+  - desktop
+categories:
+  - ecommerce
+  - media
+  - finance
+stack:
+  - electron
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1217
+  forks: 382
+  openIssues: 1
+  pushedAt: 2026-10-27T01:03:01Z
+  createdAt: 2022-01-15T00:46:27Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+    - VBScript
+    - HTML
+  latestRelease:
+    tag: 0.4.0-beta.1
+    publishedAt: 2026-08-29T17:13:59Z
+  defaultBranch: main
+  headSha: cbfade24636fcc1f83b161f23006076a0b9918cd
+  isTemplate: false
+  topics:
+    - decentralized-applications
+    - video-player
+    - media-player
+    - downloader
+    - blockchain
+    - electron
+    - dapp
+    - web3
+    - decentralized
+    - decentralization
+    - youtube
+    - crypto
+    - cryptocurrency
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 7
+    criticalUnfixed: 0
+    high: 89
+    total: 224
+    deps: 1990
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:12.219Z

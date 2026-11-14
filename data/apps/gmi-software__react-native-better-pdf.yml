@@ -1,0 +1,81 @@
+id: gmi-software__react-native-better-pdf
+name: react-native-better-pdf
+owner: gmi-software
+repo: gmi-software/react-native-better-pdf
+url: https://github.com/gmi-software/react-native-better-pdf
+homepage: https://gmi.software/open-source
+description: Native, virtualized PDF viewer for React Native, built on Nitro Views
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - kotlin-android
+  - typescript
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 92
+  forks: 3
+  openIssues: 10
+  pushedAt: 2026-11-11T16:41:49Z
+  createdAt: 2026-09-30T19:12:56Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - TypeScript
+    - Swift
+    - JavaScript
+    - C++
+    - Shell
+  latestRelease:
+    tag: v1.1.0
+    publishedAt: 2026-10-19T12:10:51Z
+  defaultBranch: main
+  headSha: 70f87172990a5c3275707823e6c5b495c6a7e36f
+  isTemplate: false
+  topics:
+    - android
+    - expo
+    - fabric
+    - ios
+    - jsi
+    - new-architecture
+    - nitro-modules
+    - pdf
+    - pdf-reader
+    - pdf-viewer
+    - pdfkit
+    - pdfrenderer
+    - react-native
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 2.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:55.012Z

@@ -1,0 +1,75 @@
+id: lyswhut__lx-music-desktop
+name: lx-music-desktop
+owner: lyswhut
+repo: lyswhut/lx-music-desktop
+url: https://github.com/lyswhut/lx-music-desktop
+homepage: https://lyswhut.github.io/lx-music-doc/
+description: 一个基于 Electron 的音乐软件
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - vue
+  - electron
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 55337
+  forks: 7126
+  openIssues: 1279
+  pushedAt: 2026-11-13T01:39:25Z
+  createdAt: 2019-08-14T14:31:08Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Vue
+    - Less
+    - HTML
+  latestRelease:
+    tag: v2.12.6
+    publishedAt: 2026-09-19T02:23:52Z
+  defaultBranch: master
+  headSha: 323e4bac505da428adae8db6b58039fb2b36b86d
+  isTemplate: false
+  topics:
+    - music-player
+    - javascript
+    - electron
+    - vue
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.6
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 25
+    total: 61
+    deps: 1069
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5.4
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:42.418Z

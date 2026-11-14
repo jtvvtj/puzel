@@ -1,0 +1,89 @@
+id: openwhispr__openwhispr
+name: openwhispr
+owner: OpenWhispr
+repo: OpenWhispr/openwhispr
+url: https://github.com/OpenWhispr/openwhispr
+homepage: https://openwhispr.com
+description: Voice-to-text dictation app with local (Nvidia Parakeet/Whisper) and cloud models (BYOK). Privacy-first and available cross-platform.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 11534
+  forks: 1516
+  openIssues: 272
+  pushedAt: 2026-11-13T18:54:10Z
+  createdAt: 2025-06-19T00:58:14Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Swift
+    - C
+    - CSS
+    - Objective-C
+  latestRelease:
+    tag: v1.11.0
+    publishedAt: 2026-10-29T11:43:27Z
+  defaultBranch: main
+  headSha: f178fa9fc359a44f43d3e2929dc560198e8addb9
+  isTemplate: false
+  topics:
+    - ai
+    - open-source
+    - whisper
+    - anthropic
+    - cross-platform
+    - gemini
+    - groq
+    - linux
+    - macos
+    - openai
+    - speech-to-text
+    - transcribe
+    - windows
+    - nvidia
+    - parakeet
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 22
+    deps: 2004
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 19.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:41.298Z

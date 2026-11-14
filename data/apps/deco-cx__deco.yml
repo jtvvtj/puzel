@@ -1,0 +1,73 @@
+id: deco-cx__deco
+name: deco
+owner: deco-cx
+repo: deco-cx/deco
+url: https://github.com/deco-cx/deco
+homepage: https://deco.cx
+description: Git-based Visual CMS for Deno, </> htmx and Tailwind apps. Deploy on any Deno-compatible host.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - devtools
+stack:
+  - tailwind
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 851
+  forks: 54
+  openIssues: 14
+  pushedAt: 2026-11-14T00:29:30Z
+  createdAt: 2022-07-11T21:16:43Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+  latestRelease:
+    tag: 1.215.0
+    publishedAt: 2026-11-11T20:03:28Z
+  defaultBranch: main
+  headSha: 5c2a4f6fc03a90d7f42fc0e45ccdcb9aac68958f
+  isTemplate: false
+  topics:
+    - hacktoberfest
+    - deno
+    - fresh
+    - frontend
+    - platform
+    - preact
+    - tailwind
+    - tailwindcss
+    - typescript
+    - webflow
+    - wordpress
+    - cms
+    - htmx
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:48.287Z

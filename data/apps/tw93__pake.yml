@@ -1,0 +1,89 @@
+id: tw93__pake
+name: Pake
+owner: tw93
+repo: tw93/Pake
+url: https://github.com/tw93/Pake
+homepage: https://pake.run
+description: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
+kind: app
+platforms:
+  - desktop
+  - cli
+categories:
+  - ai
+stack:
+  - tauri
+  - rust
+  - typescript
+  - vite
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 63584
+  forks: 13002
+  openIssues: 3
+  pushedAt: 2026-11-13T03:12:48Z
+  createdAt: 2022-10-14T09:32:57Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Dockerfile
+    - TypeScript
+  latestRelease:
+    tag: V3.18.0
+    publishedAt: 2026-11-04T14:42:57Z
+  defaultBranch: main
+  headSha: be35fa3327fd2f2b73962abfae6ee7e2feb5f524
+  isTemplate: false
+  topics:
+    - rust
+    - tauri
+    - no-electron
+    - chatgpt
+    - youtube
+    - gemini
+    - claude
+    - desktop
+    - linux
+    - macos
+    - windows
+    - desktop-app
+    - electron-alternative
+    - nativefier
+    - webview
+    - cli
+    - web-to-desktop
+    - website-to-app
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 22
+    deps: 869
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:56.734Z

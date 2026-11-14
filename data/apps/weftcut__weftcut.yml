@@ -1,0 +1,92 @@
+id: weftcut__weftcut
+name: WeftCut
+owner: WeftCut
+repo: WeftCut/WeftCut
+url: https://github.com/WeftCut/WeftCut
+homepage: https://weftcut.com
+description: Free, open-source AI video editor for macOS, Windows and Linux — drive the whole timeline from any MCP client.
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+  - media
+  - files
+stack:
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 335
+  forks: 55
+  openIssues: 19
+  pushedAt: 2026-11-14T08:30:31Z
+  createdAt: 2026-05-22T13:57:08Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - CSS
+    - HTML
+    - Go
+  latestRelease:
+    tag: v0.7.1
+    publishedAt: 2026-11-11T06:54:50Z
+  defaultBranch: main
+  headSha: eb055d5f5132592e8496ac36dbc655e1f595ba9b
+  isTemplate: false
+  topics:
+    - ai-agent
+    - ai-video-editor
+    - claude
+    - cross-platform
+    - desktop-app
+    - electron
+    - ffmpeg
+    - llm
+    - mcp
+    - mcp-server
+    - model-context-protocol
+    - nle
+    - non-linear-editor
+    - pixijs
+    - rust
+    - typescript
+    - video
+    - video-editing
+    - video-editor
+    - webcodecs
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 25
+    deps: 1341
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 6.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:18.558Z

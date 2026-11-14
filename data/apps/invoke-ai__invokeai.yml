@@ -1,0 +1,83 @@
+id: invoke-ai__invokeai
+name: InvokeAI
+owner: invoke-ai
+repo: invoke-ai/InvokeAI
+url: https://github.com/invoke-ai/InvokeAI
+homepage: https://invoke-ai.github.io/InvokeAI/
+description: Invoke is a leading creative engine that uses image and video generation models to empower professionals, artists, and enthusiasts to generate and create visual media using the latest AI-driven technologies. The solution offers an industry-leading application interface, and serves as the foundation for multiple commercial products.
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+  - media
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 29087
+  forks: 3109
+  openIssues: 255
+  pushedAt: 2026-11-14T08:03:10Z
+  createdAt: 2022-08-17T01:04:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - JavaScript
+    - Shell
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v6.14.4
+    publishedAt: 2026-11-03T02:30:14Z
+  defaultBranch: main
+  headSha: 194a7cf5a027d774c5ee74d63a49e2194bb4277a
+  isTemplate: false
+  topics:
+    - ai-art
+    - artificial-intelligence
+    - generative-art
+    - image-generation
+    - img2img
+    - inpainting
+    - latent-diffusion
+    - linux
+    - macos
+    - outpainting
+    - txt2img
+    - windows
+    - stable-diffusion
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 31
+    deps: 2195
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 23
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:20.050Z

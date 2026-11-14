@@ -1,0 +1,92 @@
+id: sevensir888__codex-command-center
+name: codex-command-center
+owner: sevensir888
+repo: sevensir888/codex-command-center
+url: https://github.com/sevensir888/codex-command-center
+homepage: null
+description: A local desktop control center for organizing Codex projects, engineering tasks, sessions, Git changes, Skills, and MCP configuration.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+  - devtools
+  - ai
+stack:
+  - react
+  - tauri
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 192
+  forks: 2
+  openIssues: 0
+  pushedAt: 2026-11-12T02:58:59Z
+  createdAt: 2026-08-17T16:45:32Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v0.1.1
+    publishedAt: 2026-08-29T17:10:06Z
+  defaultBranch: main
+  headSha: 8aa9baa7bd088ca5e6a4ebf26d8257149a09fce1
+  isTemplate: false
+  topics:
+    - ai-coding
+    - codex
+    - codex-cli
+    - codex-desktop
+    - codex-github
+    - codex-skill
+    - coding-agents
+    - desktop-app
+    - developer-tools
+    - git
+    - local-first
+    - mcp
+    - openai-codex
+    - react
+    - rust
+    - tauri
+    - typescript
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 15
+    deps: 585
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 4.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:46.896Z

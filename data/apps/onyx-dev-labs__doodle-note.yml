@@ -1,0 +1,90 @@
+id: onyx-dev-labs__doodle-note
+name: doodle-note
+owner: Onyx-Dev-Labs
+repo: Onyx-Dev-Labs/doodle-note
+url: https://github.com/Onyx-Dev-Labs/doodle-note
+homepage: https://www.doodlenote.ai
+description: Privacy-first, local-first meeting capture and AI notes.
+kind: app
+platforms:
+  - web
+  - ios
+  - desktop
+categories:
+  - docs
+  - ai
+stack:
+  - nextjs
+  - react
+  - electron
+  - swiftui
+  - tailwind
+  - stripe
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 186
+  forks: 23
+  openIssues: 7
+  pushedAt: 2026-11-12T22:08:22Z
+  createdAt: 2026-07-04T18:39:47Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Swift
+    - JavaScript
+    - CSS
+    - Python
+    - PLpgSQL
+  latestRelease:
+    tag: v1.0.1
+    publishedAt: 2026-11-12T21:50:28Z
+  defaultBranch: main
+  headSha: 040ae864d9cc8b4e095df8991f01101e4b925e9f
+  isTemplate: false
+  topics:
+    - ai
+    - electron
+    - local-first
+    - macos
+    - mcp
+    - meeting-notes
+    - nextjs
+    - privacy
+    - swift
+    - transcription
+    - typescript
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 7
+    deps: 1109
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 4.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:46.315Z

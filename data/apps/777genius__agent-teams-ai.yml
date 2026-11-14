@@ -1,0 +1,101 @@
+id: 777genius__agent-teams-ai
+name: agent-teams-ai
+owner: 777genius
+repo: 777genius/agent-teams-ai
+url: https://github.com/777genius/agent-teams-ai
+homepage: https://agentteams.live
+description: You're the boss, agents are your team. They handle tasks on their own, message each other, and review each other's work. You just watch the kanban board and give high-level commands. Codex/Claude/OpenCode/Cursor/Grok/GitHub/Kiro/Z.AI/Xiaomi/MiniMax/Kimi(300+ models, 200+ LLM providers, free models no auth) Build your AI company with multiple teams
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - chat
+  - productivity
+  - devtools
+  - ai
+  - auth
+stack:
+  - react
+  - vue
+  - electron
+  - fastify
+  - drizzle
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2483
+  forks: 406
+  openIssues: 29
+  pushedAt: 2026-11-14T08:48:44Z
+  createdAt: 2026-02-21T08:14:44Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Vue
+    - CSS
+    - SCSS
+    - C++
+  latestRelease:
+    tag: v2.18.7
+    publishedAt: 2026-11-11T18:32:14Z
+  defaultBranch: main
+  headSha: 0d2aa52b65602aba5d96bd733983a8d3a9986cb9
+  isTemplate: false
+  topics:
+    - agent-teams
+    - claude
+    - claude-code
+    - ai-agents
+    - developer-tools
+    - electron
+    - llm
+    - typescript
+    - multi-agent
+    - codex
+    - openai
+    - opencode
+    - mcp-server
+    - agent-to-agent
+    - agent-orchestration
+    - coding-agent
+    - cursor
+    - github-copilot
+    - kiro
+    - multi-agent-systems
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 60
+    deps: 2644
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 14.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:54.646Z

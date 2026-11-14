@@ -1,6 +1,6 @@
 # CI de tgh: valida el registry, typecheck, tests y build en cada push/PR.
-# El smoke test (Playwright monta cada componente) es opcional y solo corre a mano (workflow_dispatch),
-# porque tarda y consume minutos de Actions del repo privado.
+# El smoke test (Playwright monta cada componente) y los e2e son opcionales y solo corren a mano
+# (workflow_dispatch), porque tardan y consumen minutos de Actions del repo privado.
 name: CI
 
 on:
@@ -17,6 +17,10 @@ on:
         description: 'Argumentos para el smoke (ej. "--lib magicui" o "--only untested")'
         type: string
         default: '--only untested'
+      e2e:
+        description: 'Correr también los e2e de Playwright (apps/studio/e2e)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -110,5 +114,35 @@ jobs:
         with:
           name: smoke-report
           path: apps/studio/smoke-report.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  e2e:
+    name: E2E (Playwright)
+    needs: check
+    if: github.event_name == 'workflow_dispatch' && inputs.e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Instalar Chromium de Playwright
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: E2E
+        run: pnpm --filter @tgh/studio e2e
+
+      - name: Subir reporte
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: apps/studio/playwright-report
           if-no-files-found: ignore
           retention-days: 7

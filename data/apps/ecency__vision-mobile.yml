@@ -1,0 +1,88 @@
+id: ecency__vision-mobile
+name: vision-mobile
+owner: ecency
+repo: ecency/vision-mobile
+url: https://github.com/ecency/vision-mobile
+homepage: https://ecency.com
+description: Ecency Mobile - reimagined social blogging, contribute and get rewarded (for Android and iOS)
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - blog-cms
+  - finance
+stack:
+  - react-native
+  - react
+  - kotlin-android
+license: MIT
+sources:
+  - awesome-react-native
+metrics:
+  stars: 262
+  forks: 76
+  openIssues: 8
+  pushedAt: 2026-11-14T07:30:25Z
+  createdAt: 2018-07-13T19:03:12Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Swift
+    - JavaScript
+    - Python
+    - Shell
+    - CSS
+  latestRelease:
+    tag: rn-3.5.11-final
+    publishedAt: 2026-10-31T06:00:53Z
+  defaultBranch: development
+  headSha: fbadd3f0cfc85549106bdf53a52822be2564f9d4
+  isTemplate: false
+  topics:
+    - esteem
+    - mobile
+    - blockchain
+    - ios
+    - android
+    - crypto
+    - epoint
+    - react-native
+    - rewarding
+    - social-media
+    - reward
+    - react
+    - ecency
+    - hive
+    - hiveio
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 132
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:40:59.580Z

@@ -1,0 +1,73 @@
+id: archivebox__electron-archivebox
+name: electron-archivebox
+owner: ArchiveBox
+repo: ArchiveBox/electron-archivebox
+url: https://github.com/ArchiveBox/electron-archivebox
+homepage: https://electron.archivebox.io/
+description: ⚛️ Windows & Linux ArchiveBox Desktop App (powered by Electron + Docker Desktop).
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 188
+  forks: 13
+  openIssues: 0
+  pushedAt: 2026-11-09T16:13:01Z
+  createdAt: 2020-11-23T06:30:22Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+    - Python
+  latestRelease:
+    tag: v1.13.152
+    publishedAt: 2026-10-27T15:13:50Z
+  defaultBranch: main
+  headSha: 8fe67de74fc67bed9a36e0ecaf252d8aa63451ed
+  isTemplate: false
+  topics:
+    - archivebox
+    - electron
+    - docker
+    - internet-archiving
+    - digipres
+    - web-archiving
+    - desktop
+    - desktop-electron
+    - macos
+    - windows
+    - linux
+    - gui
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:46.315Z

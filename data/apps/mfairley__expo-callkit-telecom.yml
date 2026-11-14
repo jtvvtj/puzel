@@ -1,0 +1,83 @@
+id: mfairley__expo-callkit-telecom
+name: expo-callkit-telecom
+owner: mfairley
+repo: mfairley/expo-callkit-telecom
+url: https://github.com/mfairley/expo-callkit-telecom
+homepage: https://expo-callkit-telecom.mfairley.com
+description: 📞 CallKit + Core-Telecom for React Native + Expo. A modern react-native-callkeep alternative.
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 58
+  forks: 17
+  openIssues: 7
+  pushedAt: 2026-10-30T21:39:20Z
+  createdAt: 2026-05-16T03:11:28Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - TypeScript
+    - Swift
+    - Objective-C
+    - JavaScript
+    - Ruby
+  latestRelease:
+    tag: v1.0.1
+    publishedAt: 2026-10-30T21:39:20Z
+  defaultBranch: main
+  headSha: 70a0eed4b3a0e5fc598cd0e4d9a3d304d43c1202
+  isTemplate: false
+  topics:
+    - callkit
+    - expo
+    - expo-module
+    - livekit
+    - pushkit
+    - react-native
+    - voip
+    - webrtc
+    - core-telecom
+    - fcm
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 2
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:21.029Z

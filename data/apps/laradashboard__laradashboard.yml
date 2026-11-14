@@ -1,0 +1,92 @@
+id: laradashboard__laradashboard
+name: laradashboard
+owner: laradashboard
+repo: laradashboard/laradashboard
+url: https://github.com/laradashboard/laradashboard
+homepage: https://laradashboard.com/
+description: ⚡ Lara Dashboard - CMS by Laravel - All In One solution to start your Laravel Application from Basic to Enterprise. Manages Users, Roles, Permissions, Modules, Settings, Translations, Contents, Monitoring and every actions of your Laravel application. Complete solution for Laravel application with Tailwind, Livewire, Rest API, Unit-Tests and more.
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - blog-cms
+  - analytics
+stack:
+  - react
+  - laravel
+  - tailwind
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 420
+  forks: 168
+  openIssues: 0
+  pushedAt: 2026-11-14T04:45:05Z
+  createdAt: 2020-07-24T17:48:11Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v1.5.2
+    publishedAt: 2026-11-08T17:18:56Z
+  defaultBranch: main
+  headSha: fc360f6131387091e84c8bc601f85a539031c36f
+  isTemplate: false
+  topics:
+    - laravel7x
+    - laravel9
+    - laravel-roles-permissions
+    - laravel11
+    - role-management
+    - admin-panel
+    - laravel
+    - laravel-admin-panel
+    - admin-panel-laravel
+    - laravel12
+    - settings
+    - logs
+    - modules
+    - tailwindcss
+    - cms
+    - laravelcms
+    - phpunit-tests
+    - phpstan
+    - mcp-server
+    - mcp-tools
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 513
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 7.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:04:53.950Z

@@ -1,0 +1,74 @@
+id: nativephp__desktop
+name: desktop
+owner: NativePHP
+repo: NativePHP/desktop
+url: https://github.com/NativePHP/desktop
+homepage: https://nativephp.com
+description: Create desktop applications with PHP
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - electron
+  - laravel
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 458
+  forks: 56
+  openIssues: 18
+  pushedAt: 2026-11-10T18:42:37Z
+  createdAt: 2025-09-24T10:04:49Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: 2.5.0
+    publishedAt: 2026-11-10T18:42:37Z
+  defaultBranch: main
+  headSha: 17c0416fa0e1bdf1f413e66a40db61359f5eadca
+  isTemplate: false
+  topics:
+    - desktop-apps
+    - electron
+    - laravel
+    - nativephp
+    - php
+    - nativephp-desktop
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 7
+    deps: 913
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:52.614Z

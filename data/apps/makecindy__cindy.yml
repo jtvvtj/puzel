@@ -1,0 +1,88 @@
+id: makecindy__cindy
+name: cindy
+owner: makecindy
+repo: makecindy/cindy
+url: https://github.com/makecindy/cindy
+homepage: https://cindy.app
+description: Consider it done. The open-source AI agent that works out of the box · 想到，就能做到。开源、开箱即用的 AI Agent。
+kind: app
+platforms:
+  - ios
+  - android
+  - desktop
+categories:
+  - ai
+stack:
+  - react-native
+  - react
+  - electron
+  - kotlin-android
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 10092
+  forks: 1264
+  openIssues: 2663
+  pushedAt: 2026-11-14T08:45:00Z
+  createdAt: 2026-07-22T17:49:34Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Rust
+    - Swift
+    - Python
+    - Kotlin
+  latestRelease:
+    tag: v0.1.136
+    publishedAt: 2026-11-13T03:10:16Z
+  defaultBranch: main
+  headSha: d6a4a5d277f1dfe6cd6f27765340b8ded3ff57e0
+  isTemplate: false
+  topics:
+    - agent
+    - ai-agent
+    - ai-assistant
+    - android
+    - claude-code
+    - codex
+    - electron
+    - ios
+    - llm
+    - macos
+    - react-native
+    - typescript
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 8
+    criticalUnfixed: 0
+    high: 80
+    total: 201
+    deps: 3065
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 19.2
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:45.566Z

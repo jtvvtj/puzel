@@ -1,0 +1,86 @@
+id: greenfield-inc__pane
+name: Pane
+owner: greenfield-inc
+repo: greenfield-inc/Pane
+url: https://github.com/greenfield-inc/Pane
+homepage: https://runpane.com/
+description: Terminal-first, open-source AI agent manager for any CLI agent (agent agnostic), any OS (mac, windows, linux). The Open-Source Agentic Development Environment for running multiple coding agents in parallel. Run locally or self-host Remote Pane to manage agents from desktop or phone. Simplify multi-agent orchestration with the runpane CLI.
+kind: app
+platforms:
+  - desktop
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - electron
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 627
+  forks: 238
+  openIssues: 172
+  pushedAt: 2026-11-14T07:49:25Z
+  createdAt: 2026-02-27T01:34:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v2.4.220
+    publishedAt: 2026-11-14T07:05:28Z
+  defaultBranch: main
+  headSha: 86009446745c48b88ef2c95b2ddde3c67d6eb78a
+  isTemplate: false
+  topics:
+    - agents
+    - ai
+    - agentic-ai
+    - claude-code
+    - cli
+    - codex
+    - coding-agents
+    - cursor-ai
+    - desktop
+    - developer
+    - electron
+    - git
+    - opencode
+    - orchestration
+    - terminal
+    - worktree-manager
+    - agent-manager
+    - aider
+    - parallel-agents
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:42.417Z

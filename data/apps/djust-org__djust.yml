@@ -1,0 +1,80 @@
+id: djust-org__djust
+name: djust
+owner: djust-org
+repo: djust-org/djust
+url: https://github.com/djust-org/djust
+homepage: https://djust.org
+description: Phoenix LiveView-style reactive server-side rendering for Django with Rust-powered performance
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - django
+  - rust
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 103
+  forks: 10
+  openIssues: 60
+  pushedAt: 2026-11-14T06:06:26Z
+  createdAt: 2026-01-16T14:49:01Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Rust
+    - HTML
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v1.3.3
+    publishedAt: 2026-11-11T19:09:40Z
+  defaultBranch: main
+  headSha: b53a786b656484fafa34811c66dc2a9eaf1cffab
+  isTemplate: false
+  topics:
+    - django
+    - htmx-alternative
+    - liveview
+    - pwa
+    - python
+    - reactive
+    - real-time
+    - rust
+    - server-side-rendering
+    - websocket
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 539
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:57:27.685Z

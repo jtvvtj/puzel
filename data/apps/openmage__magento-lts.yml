@@ -1,0 +1,79 @@
+id: openmage__magento-lts
+name: magento-lts
+owner: OpenMage
+repo: OpenMage/magento-lts
+url: https://github.com/OpenMage/magento-lts
+homepage: https://www.openmage.org
+description: Official OpenMage LTS codebase | Migrate easily from Magento Community Edition in minutes! Download the source code for free or contribute to OpenMage LTS | Security vulnerability patches, bug fixes, performance improvements and more.
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+  - ai
+stack: []
+license: OSL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 938
+  forks: 465
+  openIssues: 218
+  pushedAt: 2026-11-12T09:21:27Z
+  createdAt: 2014-10-17T14:23:00Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - HTML
+    - JavaScript
+    - CSS
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: v20.19.0
+    publishedAt: 2026-10-26T20:00:52Z
+  defaultBranch: main
+  headSha: 37d9711f9ff9fc40e225c968d728a2a187ae1734
+  isTemplate: false
+  topics:
+    - magento-1
+    - php
+    - ecommerce
+    - ecommerce-platform
+    - openmage
+    - hacktoberfest
+    - composer
+    - ecommerce-framework
+    - magento
+    - magento1
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 3
+    deps: 166
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 8.6
+  ci: 2
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:05:04.681Z

@@ -1,0 +1,80 @@
+id: mcmonkeyprojects__swarmui
+name: SwarmUI
+owner: mcmonkeyprojects
+repo: mcmonkeyprojects/SwarmUI
+url: https://github.com/mcmonkeyprojects/SwarmUI
+homepage: null
+description: SwarmUI (formerly StableSwarmUI), A Modular Stable Diffusion Web-User-Interface, with an emphasis on making powertools easily accessible, high performance, and extensibility.
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+  - media
+  - education
+stack:
+  - dotnet
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 4783
+  forks: 483
+  openIssues: 153
+  pushedAt: 2026-11-12T18:08:41Z
+  createdAt: 2024-06-21T06:24:53Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - JavaScript
+    - Python
+    - HTML
+    - CSS
+    - Shell
+  latestRelease:
+    tag: 0.9.8-Beta
+    publishedAt: 2026-02-06T16:54:03Z
+  defaultBranch: master
+  headSha: d347f3061ce9aa19e0d3950e5189415022de6659
+  isTemplate: false
+  topics:
+    - ai
+    - csharp
+    - image-generation
+    - javascript
+    - machine-learning
+    - ml
+    - python
+    - stable-diffusion
+    - comfyui
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 11
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 16.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:20.050Z

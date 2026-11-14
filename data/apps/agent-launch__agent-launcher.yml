@@ -1,0 +1,76 @@
+id: agent-launch__agent-launcher
+name: agent-launcher
+owner: agent-launch
+repo: agent-launch/agent-launcher
+url: https://github.com/agent-launch/agent-launcher
+homepage: null
+description: Configure and run existing coding-agent CLIs from one desktop app.
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 259
+  forks: 1
+  openIssues: 0
+  pushedAt: 2026-10-25T18:13:09Z
+  createdAt: 2026-09-10T22:07:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: e631d186f6ab5e88800c6c502b57fc09ff899d0e
+  isTemplate: false
+  topics:
+    - ai-agent
+    - claude-code
+    - cli
+    - codex
+    - cross-platform
+    - desktop-app
+    - developer-tools
+    - electron
+    - gemini-cli
+    - macos
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:26.171Z

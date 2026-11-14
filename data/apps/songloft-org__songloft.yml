@@ -1,0 +1,78 @@
+id: songloft-org__songloft
+name: songloft
+owner: songloft-org
+repo: songloft-org/songloft
+url: https://github.com/songloft-org/songloft
+homepage: https://songloft.hanxi.cc/
+description: 🎵 插件化、无广告的免费音乐服务器
+kind: app
+platforms:
+  - web
+categories:
+  - media
+  - iot
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2239
+  forks: 182
+  openIssues: 43
+  pushedAt: 2026-11-14T08:53:44Z
+  createdAt: 2026-02-06T07:20:42Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Shell
+    - CSS
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v2.13.9
+    publishedAt: 2026-11-04T23:06:19Z
+  defaultBranch: main
+  headSha: 3ad14b4a8aed4b82eb912366ff80212a2947c4b8
+  isTemplate: false
+  topics:
+    - docker
+    - docker-compose
+    - home-server
+    - music
+    - music-player
+    - music-server
+    - nas
+    - xiaomusic
+    - miot
+    - navidrome
+    - subsonic
+    - webdav
+    - songloft
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: pending
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:03.039Z

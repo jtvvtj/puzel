@@ -1,0 +1,78 @@
+id: myyangyunfan__dsh_desktop
+name: dsh_desktop
+owner: myYangyunfan
+repo: myYangyunfan/dsh_desktop
+url: https://github.com/myYangyunfan/dsh_desktop
+homepage: https://github.com/myYangyunfan/dsh_desktop/releases
+description: DeepSeek Harness (dsh) Windows desktop client - bundled Node.js + dsh CLI, one-click launch
+kind: app
+platforms:
+  - desktop
+  - cli
+categories:
+  - ai
+stack:
+  - electron
+  - tauri
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 751
+  forks: 50
+  openIssues: 13
+  pushedAt: 2026-11-14T08:13:28Z
+  createdAt: 2026-08-13T16:00:16Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Rust
+    - CSS
+    - Shell
+    - NSIS
+  latestRelease:
+    tag: v1.1.0
+    publishedAt: 2026-11-13T15:28:40Z
+  defaultBranch: main
+  headSha: d7bf0963fe918e29c0aee0f897db90953fbe96a3
+  isTemplate: false
+  topics:
+    - ai-agent
+    - deepseek
+    - desktop-app
+    - dsh
+    - electron
+    - windows
+    - cordis
+    - deepseek-harness
+    - desktop
+    - dsh-desktop
+    - dsh-plugin
+    - tauri
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:34.078Z

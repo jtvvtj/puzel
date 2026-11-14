@@ -1,0 +1,89 @@
+id: zettlr__zettlr
+name: Zettlr
+owner: Zettlr
+repo: Zettlr/Zettlr
+url: https://github.com/Zettlr/Zettlr
+homepage: https://www.zettlr.com
+description: Your One-Stop Publication Workbench
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+stack:
+  - vue
+  - electron
+  - typescript
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 13916
+  forks: 875
+  openIssues: 467
+  pushedAt: 2026-11-13T17:44:43Z
+  createdAt: 2017-12-26T18:34:19Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - Lua
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v4.10.0
+    publishedAt: 2026-11-13T16:40:54Z
+  defaultBranch: develop
+  headSha: bcf58ea048f3a1ed89c43a912bdf71a08fba47ec
+  isTemplate: false
+  topics:
+    - office
+    - productivity
+    - electron
+    - offline
+    - desktop
+    - markdown
+    - pdf
+    - html
+    - libreoffice
+    - docx
+    - zettlr
+    - macos
+    - pandoc
+    - languages
+    - linux
+    - windows
+    - nodejs
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 4
+    deps: 1478
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 20.4
+  recency: 20
+  scorecard: 6.1
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:45.565Z

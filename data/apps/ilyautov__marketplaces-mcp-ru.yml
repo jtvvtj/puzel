@@ -1,0 +1,83 @@
+id: ilyautov__marketplaces-mcp-ru
+name: marketplaces-mcp-ru
+owner: ilyautov
+repo: ilyautov/marketplaces-mcp-ru
+url: https://github.com/ilyautov/marketplaces-mcp-ru
+homepage: https://marketplaces-mcp-ru.aifrontier.tech/
+description: "MCP-сервер для кабинетов Wildberries, Ozon, Яндекс Маркета и Авито: продажи, заказы, остатки, цены, финансы, отзывы через API напрямую, без браузера. 1022 метода schema-driven, safety-гейт на запись. | MCP server for Wildberries, Ozon, Yandex Market and Avito seller APIs. Open-source MIT."
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 63
+  forks: 17
+  openIssues: 0
+  pushedAt: 2026-11-11T15:24:51Z
+  createdAt: 2026-06-23T22:39:55Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Dockerfile
+    - Batchfile
+    - Shell
+  latestRelease:
+    tag: v0.7.0
+    publishedAt: 2026-11-11T15:22:52Z
+  defaultBranch: main
+  headSha: 3ea07d28cf85f8af9f1c04ae6929d2c600a65cd4
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude
+    - claude-code
+    - cursor
+    - ecommerce
+    - marketplace
+    - mcp
+    - model-context-protocol
+    - ozon
+    - ozon-api
+    - ozon-seller
+    - russia
+    - seller-api
+    - wildberries
+    - wildberries-api
+    - avito
+    - avito-api
+    - yandex-market
+    - yandex-market-api
+    - gemini-cli-extension
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 0.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:35.626Z

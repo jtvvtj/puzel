@@ -21,6 +21,7 @@ stack:
 license: MIT
 sources:
   - awesome-selfhosted
+  - github-search
 metrics:
   stars: 3471
   forks: 1226
@@ -68,10 +69,17 @@ security:
   scorecard: 5.3
   scorecardDate: 2026-11-09
   scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 19
+    total: 55
+    deps: 2581
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 82
+score: 72
 scoreBreakdown:
   stars: 15.3
   recency: 20
@@ -82,7 +90,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 5
-  vulns: 0
+  vulns: -10
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:32:15.943Z

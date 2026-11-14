@@ -1,0 +1,92 @@
+id: bitjaru__styleseed
+name: styleseed
+owner: bitjaru
+repo: bitjaru/styleseed
+url: https://github.com/bitjaru/styleseed
+homepage: https://styleseed-demo.vercel.app
+description: Open-source design-method engine for Claude Code, Codex & Cursor. One agent skill with 22 internal workflows for fixed design judgment, multiple grammars, semantic palettes, reference compilation, and evidence-verified UI. MIT.
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1014
+  forks: 95
+  openIssues: 22
+  pushedAt: 2026-11-13T08:41:16Z
+  createdAt: 2026-04-07T02:32:20Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - CSS
+    - HTML
+    - Python
+  latestRelease:
+    tag: v5.0.0
+    publishedAt: 2026-09-30T07:07:51Z
+  defaultBranch: main
+  headSha: 222fa95b2ff44484c4c1a7bb6f6eea62e03babc4
+  isTemplate: false
+  topics:
+    - ai-coding
+    - claude-code
+    - design-system
+    - design-tokens
+    - react
+    - shadcn-ui
+    - tailwindcss
+    - vibe-coding
+    - ai-ui
+    - claude-skills
+    - cursor
+    - nextjs
+    - radix-ui
+    - typescript
+    - ai-design
+    - design-judgment
+    - ui-design
+    - agent-skills
+    - codex
+    - anti-slop
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 192
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 10.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:38.494Z

@@ -1,0 +1,69 @@
+id: fariszr__knocker
+name: knocker
+owner: FarisZR
+repo: FarisZR/knocker
+url: https://github.com/FarisZR/knocker
+homepage: https://knocker.fariszr.com
+description: Knocker, a knock based access control service for your homelab
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 136
+  forks: 2
+  openIssues: 3
+  pushedAt: 2026-11-13T20:38:58Z
+  createdAt: 2025-08-29T20:52:55Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2025-10-30T17:35:22Z
+  defaultBranch: main
+  headSha: 9225248359ce5e90e136df5675b45b05f0f51bf9
+  isTemplate: false
+  topics:
+    - gemini
+    - python
+    - firewalld
+    - homelab
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 27
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 3.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:26.364Z

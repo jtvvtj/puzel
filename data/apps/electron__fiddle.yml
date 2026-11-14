@@ -1,0 +1,74 @@
+id: electron__fiddle
+name: fiddle
+owner: electron
+repo: electron/fiddle
+url: https://github.com/electron/fiddle
+homepage: https://electronjs.org/fiddle
+description: ":electron: 🚀 The easiest way to get started with Electron"
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 7796
+  forks: 760
+  openIssues: 76
+  pushedAt: 2026-11-13T03:29:52Z
+  createdAt: 2018-06-07T10:52:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - C
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v0.39.0
+    publishedAt: 2026-04-08T20:47:23Z
+  defaultBranch: main
+  headSha: c2234e72c39ee9494cd9f305a84d164546bc6cc8
+  isTemplate: false
+  topics:
+    - electron
+    - javascript
+    - desktop
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.9
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 7
+    total: 19
+    deps: 527
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 18.3
+  recency: 20
+  scorecard: 10.4
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -7
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:52.280Z

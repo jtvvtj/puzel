@@ -1,0 +1,76 @@
+id: docdyhr__mcp-wordpress
+name: mcp-wordpress
+owner: docdyhr
+repo: docdyhr/mcp-wordpress
+url: https://github.com/docdyhr/mcp-wordpress
+homepage: null
+description: MCP Server to manage a Wordpress CMS system.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 114
+  forks: 17
+  openIssues: 0
+  pushedAt: 2026-11-10T18:28:20Z
+  createdAt: 2025-06-25T12:00:39Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Shell
+    - Python
+    - Dockerfile
+    - PHP
+  latestRelease:
+    tag: v4.2.6
+    publishedAt: 2026-11-09T12:55:30Z
+  defaultBranch: main
+  headSha: fff7b9a967475981b20abf2d59f66cec8aa0f170
+  isTemplate: false
+  topics:
+    - claude-ai
+    - cms
+    - mcp
+    - typescript
+    - wordpress
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 1030
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:07:33.744Z

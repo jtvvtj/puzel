@@ -18,6 +18,7 @@ stack:
 license: Apache-2.0
 sources:
   - awesome-selfhosted
+  - awesome-flutter
 metrics:
   stars: 12092
   forks: 685
@@ -48,10 +49,17 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 21
+    total: 80
+    deps: 1618
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 79
+score: 69
 scoreBreakdown:
   stars: 19.9
   recency: 20
@@ -62,7 +70,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 0
-  vulns: 0
+  vulns: -10
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:25:40.196Z

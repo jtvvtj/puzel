@@ -1,0 +1,76 @@
+id: finsys__dockhand
+name: dockhand
+owner: Finsys
+repo: Finsys/dockhand
+url: https://github.com/Finsys/dockhand
+homepage: https://dockhand.pro
+description: Dockhand - Docker management you will like.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - drizzle
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 7132
+  forks: 322
+  openIssues: 380
+  pushedAt: 2026-11-13T13:19:56Z
+  createdAt: 2025-12-28T20:12:44Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - CSS
+    - Shell
+    - Go
+    - JavaScript
+  latestRelease:
+    tag: v1.0.57
+    publishedAt: 2026-11-04T06:57:02Z
+  defaultBranch: main
+  headSha: c257f4654b48ebd01bfa29f954e3a62565fba6cb
+  isTemplate: false
+  topics:
+    - docker
+    - docker-compose
+    - dockerfile
+    - docker-management
+    - docker-management-tool
+    - dockerfiles
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:44.552Z

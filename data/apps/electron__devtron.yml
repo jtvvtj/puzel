@@ -1,0 +1,73 @@
+id: electron__devtron
+name: devtron
+owner: electron
+repo: electron/devtron
+url: https://github.com/electron/devtron
+homepage: null
+description: An Electron DevTools Extension
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1774
+  forks: 110
+  openIssues: 7
+  pushedAt: 2026-11-01T09:25:40Z
+  createdAt: 2016-02-12T22:57:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v2.1.1
+    publishedAt: 2025-11-18T07:07:54Z
+  defaultBranch: main
+  headSha: c73d916c80fce9108e9e692f4021f80667914522
+  isTemplate: false
+  topics:
+    - electron
+    - devtools
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 21
+    total: 68
+    deps: 794
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 12.9
+  recency: 20
+  scorecard: 10.5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:02.639Z

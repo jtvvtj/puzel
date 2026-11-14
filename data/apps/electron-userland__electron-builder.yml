@@ -1,0 +1,87 @@
+id: electron-userland__electron-builder
+name: electron-builder
+owner: electron-userland
+repo: electron-userland/electron-builder
+url: https://github.com/electron-userland/electron-builder
+homepage: https://www.electron.build
+description: A complete solution to package and build a ready for distribution Electron app with “auto update” support out of the box
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 14710
+  forks: 1899
+  openIssues: 15
+  pushedAt: 2026-11-13T17:13:35Z
+  createdAt: 2015-05-21T07:45:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - NSIS
+    - JavaScript
+    - Shell
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: electron-updater@6.8.12
+    publishedAt: 2026-10-26T12:33:30Z
+  defaultBranch: master
+  headSha: b5a4e64c2a0ce2fd2d2f1521a39efb0952e1ec94
+  isTemplate: false
+  topics:
+    - electron
+    - builder
+    - auto-update
+    - squirrel
+    - nsis
+    - macos
+    - linux
+    - deb
+    - rpm
+    - appx
+    - dmg
+    - pkg
+    - snap
+    - electron-builder
+    - distribution-electron
+    - electron-updater
+    - msi
+    - contributions-welcome
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: 6.6
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 4
+    total: 16
+    deps: 1881
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 20.6
+  recency: 20
+  scorecard: 9.9
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -4
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:45.565Z

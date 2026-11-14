@@ -1,0 +1,71 @@
+id: beingpax__voiceink
+name: VoiceInk
+owner: Beingpax
+repo: Beingpax/VoiceInk
+url: https://github.com/Beingpax/VoiceInk
+homepage: https://tryvoiceink.com
+description: The best open-source alternative to Superwhisper & Wispr Flow. Voice-to-text app for macOS with no subscription
+kind: app
+platforms:
+  - ios
+categories:
+  - saas
+stack:
+  - swiftui
+license: NOASSERTION
+sources:
+  - awesome-flutter
+metrics:
+  stars: 7121
+  forks: 1012
+  openIssues: 141
+  pushedAt: 2026-11-11T04:32:50Z
+  createdAt: 2024-10-20T15:11:17Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Shell
+    - Makefile
+    - HTML
+    - AppleScript
+  latestRelease:
+    tag: v2.27
+    publishedAt: 2026-11-11T04:32:49Z
+  defaultBranch: main
+  headSha: b5d1be9a7c7377dd059f37bb3e0f791b802d4001
+  isTemplate: false
+  topics:
+    - macos
+    - macos-app
+    - swift
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 18
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 17.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:41.299Z

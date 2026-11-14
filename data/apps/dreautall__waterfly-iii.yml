@@ -1,0 +1,76 @@
+id: dreautall__waterfly-iii
+name: waterfly-iii
+owner: dreautall
+repo: dreautall/waterfly-iii
+url: https://github.com/dreautall/waterfly-iii
+homepage: null
+description: Unofficial Android App for Firefly III, a free and open source personal finance manager.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - finance
+stack:
+  - flutter
+  - kotlin-android
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 738
+  forks: 69
+  openIssues: 26
+  pushedAt: 2026-11-12T21:08:29Z
+  createdAt: 2023-03-05T15:44:04Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Swift
+    - Ruby
+    - Kotlin
+    - Objective-C
+  latestRelease:
+    tag: v1.3.0
+    publishedAt: 2026-10-25T21:39:25Z
+  defaultBranch: master
+  headSha: 65fe198499628b2e97fa00c011c5fc2f710279e0
+  isTemplate: false
+  topics:
+    - android
+    - application
+    - firefly-iii
+    - fireflyiii
+    - flutter
+    - material-design-3
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 220
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 9.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:50.817Z

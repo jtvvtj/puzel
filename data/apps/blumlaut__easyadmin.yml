@@ -1,0 +1,73 @@
+id: blumlaut__easyadmin
+name: EasyAdmin
+owner: Blumlaut
+repo: Blumlaut/EasyAdmin
+url: https://github.com/Blumlaut/EasyAdmin
+homepage: https://easyadmin.readthedocs.io/
+description: Admin Menu for FiveM and RedM
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 207
+  forks: 162
+  openIssues: 5
+  pushedAt: 2026-11-12T07:18:33Z
+  createdAt: 2017-08-22T20:37:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Lua
+    - JavaScript
+    - CSS
+    - Python
+    - Shell
+  latestRelease:
+    tag: 8.0.0
+    publishedAt: 2026-10-12T16:58:01Z
+  defaultBranch: master
+  headSha: fbd8f15e9e37955078053ee33d5659399b4c7255
+  isTemplate: false
+  topics:
+    - fivem
+    - fivem-script
+    - admin-panel
+    - easyadmin
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 534
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:04:41.443Z

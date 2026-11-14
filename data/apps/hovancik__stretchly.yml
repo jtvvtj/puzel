@@ -1,0 +1,78 @@
+id: hovancik__stretchly
+name: stretchly
+owner: hovancik
+repo: hovancik/stretchly
+url: https://github.com/hovancik/stretchly
+homepage: https://hovancik.net/stretchly
+description: The break time reminder app
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - typescript
+  - docker
+license: BSD-2-Clause
+sources:
+  - github-search
+metrics:
+  stars: 6645
+  forks: 590
+  openIssues: 119
+  pushedAt: 2026-11-11T12:57:47Z
+  createdAt: 2016-07-10T19:01:00Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+    - NSIS
+    - Dockerfile
+    - TypeScript
+  latestRelease:
+    tag: v1.22.1
+    publishedAt: 2026-08-13T07:20:12Z
+  defaultBranch: trunk
+  headSha: 80d6ce42049ff454131634e504ab12bcfdd57f26
+  isTemplate: false
+  topics:
+    - electron
+    - macos
+    - linux
+    - reminder
+    - longer-breaks
+    - windows
+    - bsd
+    - breaks
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.4
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 4
+    total: 14
+    deps: 663
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 17.7
+  recency: 20
+  scorecard: 6.6
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -4
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:37.346Z

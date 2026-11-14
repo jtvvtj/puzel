@@ -1,0 +1,73 @@
+id: theorcdev__shadscan
+name: shadscan
+owner: TheOrcDev
+repo: TheOrcDev/shadscan
+url: https://github.com/TheOrcDev/shadscan
+homepage: https://shadscan.com
+description: Deterministic UI audits for shadcn apps, built for your terminal, your CI, and your AI agent.
+kind: app
+platforms:
+  - web
+  - cli
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - drizzle
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 561
+  forks: 14
+  openIssues: 7
+  pushedAt: 2026-11-10T14:24:03Z
+  createdAt: 2026-06-20T10:54:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - PLpgSQL
+    - CSS
+  latestRelease:
+    tag: v0.17.1
+    publishedAt: 2026-08-23T00:43:45Z
+  defaultBranch: main
+  headSha: dafe99045f444c7cc4981fb17fb6365ef269888b
+  isTemplate: false
+  topics:
+    - accessibility
+    - cli
+    - react
+    - shadcn-ui
+    - static-analysis
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:59:04.632Z

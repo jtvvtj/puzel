@@ -26,6 +26,8 @@ sources:
   - awesome-selfhosted
   - awesome-react-native
   - open-source-ios-apps
+  - awesome-flutter
+  - github-search
 metrics:
   stars: 57171
   forks: 6439
@@ -71,10 +73,17 @@ security:
   scorecard: 4.2
   scorecardDate: 2026-11-09
   scorecardVulns: null
+  osv:
+    critical: 31
+    criticalUnfixed: 0
+    high: 227
+    total: 551
+    deps: 6866
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 84
+score: 74
 scoreBreakdown:
   stars: 25
   recency: 20
@@ -85,7 +94,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 5
-  vulns: 0
+  vulns: -10
 tier: T1
 top: true
 updatedAt: 2026-11-14T00:22:41.917Z

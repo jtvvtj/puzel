@@ -1,0 +1,79 @@
+id: typo3-solr__ext-solr
+name: ext-solr
+owner: TYPO3-Solr
+repo: TYPO3-Solr/ext-solr
+url: https://github.com/TYPO3-Solr/ext-solr
+homepage: null
+description: A TYPO3 extension that integrates the Apache Solr search server with TYPO3 CMS. dkd Internet Service GmbH is developing the extension. Community contributions are welcome. See CONTRIBUTING.md for details.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack: []
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 146
+  forks: 279
+  openIssues: 403
+  pushedAt: 2026-11-11T07:54:02Z
+  createdAt: 2015-03-13T17:14:09Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - HTML
+    - Shell
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: 14.0.2
+    publishedAt: 2026-09-16T13:52:22Z
+  defaultBranch: main
+  headSha: ac3a9942eb65bb41ee737ebb4d2b61497e5dee65
+  isTemplate: false
+  topics:
+    - solr
+    - typo3-cms
+    - php
+    - search
+    - cms
+    - cms-extension
+    - typo3
+    - typo3-cms-extension
+    - ext
+    - backend
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 2
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:07:24.647Z

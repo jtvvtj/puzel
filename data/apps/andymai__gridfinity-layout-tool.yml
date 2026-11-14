@@ -1,0 +1,89 @@
+id: andymai__gridfinity-layout-tool
+name: gridfinity-layout-tool
+owner: andymai
+repo: andymai/gridfinity-layout-tool
+url: https://github.com/andymai/gridfinity-layout-tool
+homepage: https://gridfinitylayouttool.com
+description: A web app to plan drawer layouts with Gridfinity, a modular storage system that you 3D print. Design bins, and export baseplates as STL, STEP, or 3MF.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - react
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 544
+  forks: 48
+  openIssues: 3
+  pushedAt: 2026-11-14T02:52:41Z
+  createdAt: 2026-01-08T01:38:28Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - CSS
+    - HTML
+    - JavaScript
+    - Python
+  latestRelease:
+    tag: gridfinity-layout-tool-v4.543.0
+    publishedAt: 2026-11-14T02:52:42Z
+  defaultBranch: main
+  headSha: be73fa197774af05a9f7b4f1d7643473309a5969
+  isTemplate: false
+  topics:
+    - 3d-printing
+    - gridfinity
+    - open-source
+    - pwa
+    - react
+    - typescript
+    - drawer-organizer
+    - 3d-visualization
+    - parametric-design
+    - playwright
+    - stl-export
+    - tailwindcss
+    - threejs
+    - vercel
+    - vite
+    - vitest
+    - zustand
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 1261
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 8.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:27.309Z

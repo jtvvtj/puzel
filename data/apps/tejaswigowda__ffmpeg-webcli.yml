@@ -1,0 +1,78 @@
+id: tejaswigowda__ffmpeg-webcli
+name: ffmpeg-webCLI
+owner: tejaswigowda
+repo: tejaswigowda/ffmpeg-webCLI
+url: https://github.com/tejaswigowda/ffmpeg-webCLI
+homepage: https://tejaswigowda.com/ffmpeg-webCLI/
+description: A browser-based video editor powered by ffmpeg.wasm. No uploads, no servers -- all processing happens locally in your browser using WebAssembly.
+kind: app
+platforms:
+  - web
+categories:
+  - media
+stack: []
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1472
+  forks: 142
+  openIssues: 0
+  pushedAt: 2026-10-27T15:01:41Z
+  createdAt: 2026-05-30T22:31:34Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - TeX
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-06-23T04:51:03Z
+  defaultBranch: main
+  headSha: 6c4e731dcf70afc83bcd683e25b2247e267cb838
+  isTemplate: false
+  topics:
+    - audio-editor
+    - browser-based
+    - client-side
+    - ffmpeg-wasm
+    - javascript
+    - local-first
+    - media-processing
+    - offline-first
+    - open-source
+    - privacy-first
+    - progressive-web-app
+    - pwa
+    - video-editor
+    - video-processing
+    - wasm
+    - web-cli
+    - web-worker
+    - webassembly
+    - zero-upload
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:03.150Z

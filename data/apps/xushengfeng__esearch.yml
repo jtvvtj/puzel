@@ -1,0 +1,90 @@
+id: xushengfeng__esearch
+name: eSearch
+owner: xushengfeng
+repo: xushengfeng/eSearch
+url: https://github.com/xushengfeng/eSearch
+homepage: https://esearch-app.netlify.app/
+description: 截屏 离线OCR 搜索翻译 以图搜图 贴图 录屏 万向滚动截屏 屏幕翻译   Screenshot  Offline OCR   Search   Translate   Search for picture   Paste the picture on the screen   Screen recorder   Omnidirectional scrolling screenshot   Screen translator  支持Windows Linux macOS
+kind: app
+platforms:
+  - desktop
+categories:
+  - media
+stack:
+  - electron
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 7426
+  forks: 531
+  openIssues: 45
+  pushedAt: 2026-11-12T06:17:57Z
+  createdAt: 2021-10-06T01:06:58Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: 15.8.0
+    publishedAt: 2026-11-11T15:39:10Z
+  defaultBranch: master
+  headSha: 1b6ef913b0b82fb65d49230a8091b049d611a329
+  isTemplate: false
+  topics:
+    - screenshot
+    - screen-capture
+    - clipboard
+    - search
+    - ocr
+    - color-picker
+    - live-text
+    - cross-platform
+    - image-editing
+    - image-editor
+    - electron
+    - paddleocr
+    - search-photos
+    - screen-recorder
+    - linux
+    - macos
+    - windows
+    - translator
+    - translate
+    - recorder
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 625
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:52.282Z

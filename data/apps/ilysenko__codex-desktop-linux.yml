@@ -1,0 +1,84 @@
+id: ilysenko__codex-desktop-linux
+name: codex-desktop-linux
+owner: ilysenko
+repo: ilysenko/codex-desktop-linux
+url: https://github.com/ilysenko/codex-desktop-linux
+homepage: null
+description: Unofficial ChatGPT desktop app for Linux (formerly the Codex app), built locally from OpenAI’s official macOS app. Includes Chat, Work, and Codex. Packages for Debian/Ubuntu (.deb), Fedora/openSUSE (.rpm), Arch (pacman), Nix/NixOS, and AppImage, with Wayland and X11 support.
+kind: app
+platforms:
+  - desktop
+categories:
+  - chat
+  - ai
+  - media
+stack:
+  - electron
+  - rust
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3933
+  forks: 511
+  openIssues: 3
+  pushedAt: 2026-11-13T16:34:24Z
+  createdAt: 2026-02-05T07:57:25Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Rust
+    - Shell
+    - Python
+    - Nix
+    - Makefile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 952d165bb76227672078bc0310c7e18b2616d9d1
+  isTemplate: false
+  topics:
+    - ai-coding
+    - appimage
+    - archlinux
+    - codex
+    - codex-desktop
+    - debian
+    - desktop-app
+    - electron
+    - fedora
+    - linux
+    - nix
+    - nixos
+    - openai
+    - opensuse
+    - rpm
+    - ubuntu
+    - wayland
+    - x11
+    - chatgpt
+    - chatgpt-desktop
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 15.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:46.109Z

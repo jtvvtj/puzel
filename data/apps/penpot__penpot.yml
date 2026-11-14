@@ -16,6 +16,7 @@ license: MPL-2.0
 sources:
   - top
   - awesome-selfhosted
+  - awesome-flutter
 metrics:
   stars: 62334
   forks: 4409
@@ -50,10 +51,17 @@ security:
   scorecard: 5.7
   scorecardDate: 2026-11-09
   scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 33
+    total: 75
+    deps: 2094
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 94
+score: 84
 scoreBreakdown:
   stars: 25
   recency: 20
@@ -64,7 +72,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 5
-  vulns: 0
+  vulns: -10
 tier: T1
 top: true
 updatedAt: 2026-11-14T00:22:41.663Z

@@ -1,0 +1,90 @@
+id: harry0703__mangodisk
+name: MangoDisk
+owner: harry0703
+repo: harry0703/MangoDisk
+url: https://github.com/harry0703/MangoDisk
+homepage: https://mangodisk.app/
+description: Safety-first disk cleaner and space analyzer for macOS, Windows and Linux, with duplicate cleanup, app uninstall, startup management, system optimization, and maintenance.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - vue
+  - tauri
+  - rust
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - awesome-flutter
+  - github-search
+metrics:
+  stars: 5661
+  forks: 396
+  openIssues: 5
+  pushedAt: 2026-11-13T14:56:45Z
+  createdAt: 2026-08-01T03:00:29Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Vue
+    - CSS
+    - JavaScript
+    - C++
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-11-13T06:12:03Z
+  defaultBranch: main
+  headSha: d2a4fd6597524eb77b0687cfe1c9e6f533fae7c9
+  isTemplate: false
+  topics:
+    - app-uninstaller
+    - cache-cleaner
+    - desktop-app
+    - disk-cleaner
+    - disk-space-analyzer
+    - duplicate-files
+    - large-files
+    - macos
+    - rust
+    - tauri
+    - windows
+    - cross-platform
+    - disk-cleanup
+    - duplicate-finder
+    - treemap
+    - uninstaller
+    - startup-manager
+    - system-cleaner
+    - system-optimization
+    - linux
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 17.1
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:55.037Z

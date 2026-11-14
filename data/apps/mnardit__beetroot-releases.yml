@@ -1,0 +1,77 @@
+id: mnardit__beetroot-releases
+name: beetroot-releases
+owner: mnardit
+repo: mnardit/beetroot-releases
+url: https://github.com/mnardit/beetroot-releases
+homepage: https://max.nardit.com/beetroot
+description: Clipboard manager for Windows — AI transforms, OCR, fuzzy search, 8 themes
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+  - ai
+stack:
+  - react
+  - tauri
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 208
+  forks: 2
+  openIssues: 15
+  pushedAt: 2026-09-09T08:21:43Z
+  createdAt: 2026-02-09T03:36:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v1.6.7
+    publishedAt: 2026-09-09T07:15:02Z
+  defaultBranch: main
+  headSha: 8943b62d6f3243c4779b08959a6a23e617418f3a
+  isTemplate: false
+  topics:
+    - ai
+    - clipboard
+    - clipboard-manager
+    - desktop-app
+    - ocr
+    - productivity
+    - rust
+    - tauri
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5.2
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:44.482Z

@@ -18,6 +18,7 @@ stack:
 license: MIT
 sources:
   - awesome-selfhosted
+  - github-search
 metrics:
   stars: 1477
   forks: 338
@@ -61,6 +62,7 @@ security:
   scorecard: 4.6
   scorecardDate: 2026-11-09
   scorecardVulns: null
+  osv: null
 ci:
   state: success
 verify: null

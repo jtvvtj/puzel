@@ -1,0 +1,72 @@
+id: vite-pwa__vite-plugin-pwa
+name: vite-plugin-pwa
+owner: vite-pwa
+repo: vite-pwa/vite-plugin-pwa
+url: https://github.com/vite-pwa/vite-plugin-pwa
+homepage: https://vite-pwa-org.netlify.app/
+description: Zero-config PWA for Vite
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - svelte
+  - react
+  - vue
+  - solid
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4313
+  forks: 261
+  openIssues: 167
+  pushedAt: 2026-10-09T20:56:22Z
+  createdAt: 2020-08-25T06:11:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-10-03T14:11:36Z
+  defaultBranch: main
+  headSha: 355cf3dd283ca50da3ac4759501e9c3312a3da91
+  isTemplate: false
+  topics:
+    - vite-plugin
+    - vite
+    - pwa
+    - workbox
+    - vue
+    - svelte
+    - solidjs
+    - react
+    - preact
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 16.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:01.980Z

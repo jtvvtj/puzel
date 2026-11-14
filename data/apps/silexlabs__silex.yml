@@ -1,0 +1,91 @@
+id: silexlabs__silex
+name: Silex
+owner: silexlabs
+repo: silexlabs/Silex
+url: https://github.com/silexlabs/Silex
+homepage: https://www.silex.me
+description: Silex is an online tool for visually creating static sites with dynamic data. With the free/libre spirit of internet, together.
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - blog-cms
+  - devtools
+stack:
+  - vue
+  - express
+  - rust
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 3040
+  forks: 700
+  openIssues: 44
+  pushedAt: 2026-11-13T09:21:38Z
+  createdAt: 2013-09-29T10:22:10Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - HTML
+    - Vue
+    - SCSS
+  latestRelease:
+    tag: v3.10.0
+    publishedAt: 2026-11-13T09:43:03Z
+  defaultBranch: main
+  headSha: 1508b84a137579076764d816723edab96bad8287
+  isTemplate: false
+  topics:
+    - javascript
+    - website-builder
+    - nodejs
+    - webdesign
+    - design
+    - saas
+    - silex
+    - no-code
+    - nocode
+    - grapesjs
+    - visual
+    - visual-programming
+    - composable
+    - jamstack
+    - mcp
+    - mcp-server
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 6.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 15
+    total: 53
+    deps: 2684
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 10.2
+  ci: 10
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:43.977Z

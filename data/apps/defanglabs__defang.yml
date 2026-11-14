@@ -1,0 +1,80 @@
+id: defanglabs__defang
+name: defang
+owner: DefangLabs
+repo: DefangLabs/defang
+url: https://github.com/DefangLabs/defang
+homepage: https://defang.io
+description: Defang Deploy CLI. Develop Once, Deploy Anywhere. Take your app from Docker Compose to a secure and scalable deployment on your favorite cloud in minutes.
+kind: app
+platforms:
+  - cli
+categories: []
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 167
+  forks: 24
+  openIssues: 193
+  pushedAt: 2026-11-14T06:16:02Z
+  createdAt: 2023-06-18T06:15:46Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - Makefile
+    - Nix
+    - Dockerfile
+  latestRelease:
+    tag: v3.15.8
+    publishedAt: 2026-10-20T23:09:30Z
+  defaultBranch: main
+  headSha: 92be280e265d8151b718e9ee4bf2e941c596e002
+  isTemplate: false
+  topics:
+    - aws
+    - cloud
+    - compose
+    - docker-compose
+    - deploy
+    - deployment
+    - digitalocean
+    - gcp
+    - infrastructure-as-code
+    - docker
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 15
+    deps: 270
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:03:19.185Z

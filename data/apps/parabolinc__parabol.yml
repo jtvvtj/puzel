@@ -1,0 +1,85 @@
+id: parabolinc__parabol
+name: parabol
+owner: ParabolInc
+repo: ParabolInc/parabol
+url: https://github.com/ParabolInc/parabol
+homepage: https://www.parabol.co/
+description: Free online agile retrospective meeting tool
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - productivity
+stack:
+  - react
+  - graphql
+  - postgres
+  - tailwind
+  - stripe
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 2018
+  forks: 376
+  openIssues: 91
+  pushedAt: 2026-11-14T05:05:00Z
+  createdAt: 2015-12-21T17:16:49Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v15.32.1
+    publishedAt: 2026-11-14T01:40:08Z
+  defaultBranch: master
+  headSha: 35129ebcaefd3bde4ef8424e45566d1c63d9d676
+  isTemplate: false
+  topics:
+    - saas
+    - realtime
+    - kanban
+    - nodejs
+    - react
+    - graphql
+    - stripe
+    - redis
+    - agile
+    - retrospective
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 12
+    deps: 1986
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 13.4
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 3
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:28.914Z

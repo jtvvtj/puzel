@@ -1,0 +1,74 @@
+id: django-cms__django-cms
+name: django-cms
+owner: django-cms
+repo: django-cms/django-cms
+url: https://github.com/django-cms/django-cms
+homepage: http://www.django-cms.org
+description: The easy-to-use and developer-friendly enterprise CMS powered by Django
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - django
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 10680
+  forks: 3187
+  openIssues: 4
+  pushedAt: 2026-11-13T13:48:24Z
+  createdAt: 2009-03-05T10:14:18Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: 5.1.3
+    publishedAt: 2026-09-23T19:54:38Z
+  defaultBranch: main
+  headSha: e068ce1a9e82e623549b9d21b529194e8cf1ab10
+  isTemplate: false
+  topics:
+    - python
+    - django
+    - django-cms
+    - cms
+    - web
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 14
+    deps: 1058
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 19.4
+  recency: 20
+  scorecard: 10.5
+  ci: 2
+  license: 3
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:20.481Z

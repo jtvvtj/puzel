@@ -1,0 +1,73 @@
+id: khmyznikov__pwa-install
+name: pwa-install
+owner: khmyznikov
+repo: khmyznikov/pwa-install
+url: https://github.com/khmyznikov/pwa-install
+homepage: https://khmyznikov.com/pwa-install/
+description: Installation dialog for Progressive Web Application. Provides a more convenient user experience and fixes the lack of native dialogs in some browsers.
+kind: app
+platforms:
+  - web
+  - ios
+categories:
+  - analytics
+stack:
+  - react
+  - express
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 973
+  forks: 119
+  openIssues: 6
+  pushedAt: 2026-09-14T00:40:40Z
+  createdAt: 2020-11-08T13:49:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - JavaScript
+  latestRelease:
+    tag: v0.7.0
+    publishedAt: 2026-09-14T00:40:40Z
+  defaultBranch: main
+  headSha: ef1bd3ec440d711e3eaafb796914566817f976a6
+  isTemplate: false
+  topics:
+    - pwa
+    - lit-element
+    - typescript
+    - ios
+    - chrome
+    - safari
+    - react
+    - web-components
+    - component
+    - lit
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.1
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 10.7
+  recency: 16
+  scorecard: 6.1
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:03.151Z

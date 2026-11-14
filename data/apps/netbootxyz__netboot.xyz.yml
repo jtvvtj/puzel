@@ -1,0 +1,80 @@
+id: netbootxyz__netboot.xyz
+name: netboot.xyz
+owner: netbootxyz
+repo: netbootxyz/netboot.xyz
+url: https://github.com/netbootxyz/netboot.xyz
+homepage: https://netboot.xyz
+description: Your favorite operating systems in one place.  A network-based bootable operating system installer based on iPXE.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 12620
+  forks: 881
+  openIssues: 147
+  pushedAt: 2026-11-13T12:00:18Z
+  createdAt: 2015-08-30T17:11:23Z
+  primaryLanguage: Jinja
+  languages:
+    - Jinja
+    - Shell
+    - C
+    - Dockerfile
+  latestRelease:
+    tag: 3.0.3
+    publishedAt: 2026-08-29T03:36:01Z
+  defaultBranch: development
+  headSha: 34a6f32e8621ad0e5939bf1cc0438668a1f5406d
+  isTemplate: false
+  topics:
+    - ipxe
+    - netboot
+    - linux
+    - installer
+    - install
+    - boot
+    - provisioning
+    - pxe
+    - operating-systems
+    - tftp
+    - dhcp
+    - baremetal
+    - pxeboot
+    - liveos
+    - menu
+    - ansible
+    - docker
+    - netbootxyz
+    - homelab
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 20
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:16.402Z

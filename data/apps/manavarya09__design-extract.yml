@@ -1,0 +1,94 @@
+id: manavarya09__design-extract
+name: design-extract
+owner: Manavarya09
+repo: Manavarya09/design-extract
+url: https://github.com/Manavarya09/design-extract
+homepage: https://www.designlang.app
+description: Extract any website's complete design system with one command. DTCG tokens, semantic+primitive+composite, MCP server for Claude Code/Cursor/Windsurf, multi-platform emitters (iOS SwiftUI, Android Compose, Flutter, WordPress), Tailwind v4, Figma variables, shadcn/ui, CSS health audit, WCAG remediation, Chrome extension. MIT, Playwright, Node 20+.
+kind: app
+platforms:
+  - ios
+  - android
+  - cli
+categories:
+  - ai
+  - health
+stack:
+  - flutter
+  - tailwind
+  - shadcn
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 5083
+  forks: 422
+  openIssues: 17
+  pushedAt: 2026-11-13T00:59:00Z
+  createdAt: 2026-04-15T10:11:22Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - JavaScript
+    - CSS
+    - Swift
+    - Dart
+    - Kotlin
+  latestRelease:
+    tag: v13.3.2
+    publishedAt: 2026-09-23T12:57:32Z
+  defaultBranch: main
+  headSha: 461163d730c4648857452b6757bdcbb7c9f614c4
+  isTemplate: false
+  topics:
+    - ai
+    - claude-code-plugin
+    - cli
+    - css
+    - design-system
+    - design-tokens
+    - npx
+    - playwright
+    - tailwind
+    - web-scraping
+    - agent-skill
+    - skills-sh
+    - accessibility
+    - chrome-extension
+    - cursor
+    - design-to-code
+    - dtcg
+    - figma
+    - mcp-server
+    - shadcn-ui
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 7
+    deps: 480
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 16.7
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:29.577Z

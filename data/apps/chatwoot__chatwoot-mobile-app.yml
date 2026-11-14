@@ -22,6 +22,7 @@ stack:
 license: MIT
 sources:
   - open-source-ios-apps
+  - awesome-react-native
 metrics:
   stars: 1091
   forks: 564
@@ -54,10 +55,17 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 85
+    total: 169
+    deps: 1561
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 70
+score: 60
 scoreBreakdown:
   stars: 11.2
   recency: 20
@@ -68,7 +76,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 0
-  vulns: 0
+  vulns: -10
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:37:30.437Z

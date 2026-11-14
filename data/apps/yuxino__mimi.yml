@@ -1,0 +1,90 @@
+id: yuxino__mimi
+name: Mimi
+owner: yuxino
+repo: yuxino/Mimi
+url: https://github.com/yuxino/Mimi
+homepage: https://mimi.yuxino.cn
+description: 把电脑或麦克风声音转成实时翻译字幕。Live translated subtitles from computer or microphone audio.
+kind: app
+platforms:
+  - web
+  - android
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - tauri
+  - kotlin-android
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 875
+  forks: 54
+  openIssues: 0
+  pushedAt: 2026-11-14T08:34:24Z
+  createdAt: 2026-07-22T13:06:57Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Kotlin
+    - Python
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v1.7.1
+    publishedAt: 2026-11-14T01:56:15Z
+  defaultBranch: main
+  headSha: fe72dd4eb87e60bd7afbc04c95e18c35c8d9240f
+  isTemplate: false
+  topics:
+    - macos
+    - subtitles
+    - tauri
+    - audio-capture
+    - live-captions
+    - speech-recognition
+    - windows
+    - desktop-app
+    - live-translation
+    - system-audio
+    - real-time-translation
+    - speech-to-text
+    - subtitle-overlay
+    - android
+    - linux
+    - pipewire
+    - pulseaudio
+    - realtime-translator
+    - ubuntu
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:29.103Z

@@ -19,6 +19,7 @@ stack:
 license: MIT
 sources:
   - awesome-electron
+  - github-search
 metrics:
   stars: 2887
   forks: 171
@@ -66,10 +67,17 @@ security:
   scorecard: 2.1
   scorecardDate: 2026-11-09
   scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 55
+    total: 96
+    deps: 735
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 71
+score: 61
 scoreBreakdown:
   stars: 14.7
   recency: 20
@@ -80,7 +88,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 0
   dependencyBot: 5
-  vulns: 0
+  vulns: -10
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:34:27.411Z

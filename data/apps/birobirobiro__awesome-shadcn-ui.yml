@@ -1,0 +1,69 @@
+id: birobirobiro__awesome-shadcn-ui
+name: awesome-shadcn-ui
+owner: birobirobiro
+repo: birobirobiro/awesome-shadcn-ui
+url: https://github.com/birobirobiro/awesome-shadcn-ui
+homepage: https://awesomeshadcn.dev/
+description: A curated list of awesome things related to shadcn/ui.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 20812
+  forks: 1372
+  openIssues: 2
+  pushedAt: 2026-11-13T20:58:29Z
+  createdAt: 2024-02-05T19:48:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 1882b9c29002055bcf6f6fb520673b2a5ebf2e2a
+  isTemplate: false
+  topics:
+    - awesome
+    - awesome-list
+    - resources
+    - shadcn
+    - shadcn-ui
+    - list
+    - open-source
+    - shad
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 21.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:21.418Z

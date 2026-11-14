@@ -1,0 +1,84 @@
+id: singerdmx__flutter-quill
+name: flutter-quill
+owner: singerdmx
+repo: singerdmx/flutter-quill
+url: https://github.com/singerdmx/flutter-quill
+homepage: https://pub.dev/packages/flutter_quill
+description: Rich text editor for Flutter
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - flutter
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2917
+  forks: 1062
+  openIssues: 307
+  pushedAt: 2026-09-16T03:35:17Z
+  createdAt: 2020-12-14T09:17:10Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - C++
+    - CMake
+    - Swift
+    - C
+    - HTML
+  latestRelease:
+    tag: v11.6.0
+    publishedAt: 2026-09-16T03:36:13Z
+  defaultBranch: master
+  headSha: e880534f8750072c879fecd72ada72d0902bc5e8
+  isTemplate: false
+  topics:
+    - quill
+    - reactquill
+    - editor
+    - rich-text-editor
+    - wysiwyg-editor
+    - wysiwyg
+    - rich-text
+    - quilljs
+    - quill-delta
+    - dartlang
+    - flutter
+    - flutter-package
+    - flutter-apps
+    - flutter-examples
+    - flutter-widget
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 87
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 14.7
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:46.221Z

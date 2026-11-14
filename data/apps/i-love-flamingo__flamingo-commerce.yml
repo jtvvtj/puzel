@@ -1,0 +1,76 @@
+id: i-love-flamingo__flamingo-commerce
+name: flamingo-commerce
+owner: i-love-flamingo
+repo: i-love-flamingo/flamingo-commerce
+url: https://github.com/i-love-flamingo/flamingo-commerce
+homepage: https://www.flamingo.me/flamingo-commerce.html
+description: Flexible E-Commerce Framework on top of Flamingo. Used to build E-Commerce "Portals" and connect it with the help of individual Adapters to other services.
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+stack:
+  - go
+  - graphql
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 599
+  forks: 96
+  openIssues: 16
+  pushedAt: 2026-11-14T03:59:16Z
+  createdAt: 2019-04-02T15:11:57Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - sed
+    - Makefile
+  latestRelease:
+    tag: v3.14.0
+    publishedAt: 2026-10-14T20:24:05Z
+  defaultBranch: master
+  headSha: 867fb60aaf576a254c14fc325d1203bbf3fcb5bc
+  isTemplate: false
+  topics:
+    - framework
+    - golang
+    - commerce
+    - web-framework
+    - flamingo
+    - ecommerce
+    - hacktoberfest
+    - graphql
+    - go
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.3
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 15
+    deps: 167
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 9
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:05:04.681Z

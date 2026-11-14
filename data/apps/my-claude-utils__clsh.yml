@@ -1,0 +1,80 @@
+id: my-claude-utils__clsh
+name: clsh
+owner: my-claude-utils
+repo: my-claude-utils/clsh
+url: https://github.com/my-claude-utils/clsh
+homepage: https://clsh.dev
+description: Access your terminal and your AI agent from any device — phone, tablet, desktop.
+kind: app
+platforms:
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 528
+  forks: 54
+  openIssues: 2
+  pushedAt: 2026-06-20T10:42:05Z
+  createdAt: 2026-03-13T23:55:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v0.1.9
+    publishedAt: 2026-03-17T14:59:56Z
+  defaultBranch: main
+  headSha: 986b8b866f9d9203d5686ee46db36716c54c9e81
+  isTemplate: false
+  topics:
+    - claude-code
+    - developer-tools
+    - node-pty
+    - phone
+    - pwa
+    - remote-terminal
+    - terminal
+    - typescript
+    - websocket
+    - xterm
+    - cli
+    - open-source
+    - ssh
+    - ssh-client
+    - tmux
+    - ui
+    - ux
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 8.5
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:27.310Z

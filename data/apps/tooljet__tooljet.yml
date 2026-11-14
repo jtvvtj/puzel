@@ -23,6 +23,7 @@ sources:
   - top
   - awesome-selfhosted
   - github-search
+  - awesome-flutter
 metrics:
   stars: 41229
   forks: 5507
@@ -68,10 +69,17 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 16
+    total: 71
+    deps: 5361
+    date: 2026-11-14
 ci:
   state: failure
 verify: null
-score: 79
+score: 69
 scoreBreakdown:
   stars: 24.3
   recency: 20
@@ -82,7 +90,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 5
-  vulns: 0
+  vulns: -10
 tier: T1
 top: true
 updatedAt: 2026-11-14T00:22:41.663Z

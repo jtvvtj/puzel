@@ -1,0 +1,79 @@
+id: supabase__supabase-flutter
+name: supabase-flutter
+owner: supabase
+repo: supabase/supabase-flutter
+url: https://github.com/supabase/supabase-flutter
+homepage: https://supabase.com/
+description: Flutter integration for Supabase. These packages makes it simple for developers to build secure and scalable products.
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - flutter
+  - supabase
+  - postgres
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1046
+  forks: 313
+  openIssues: 5
+  pushedAt: 2026-11-13T16:46:06Z
+  createdAt: 2021-07-05T09:57:49Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Go Template
+    - C++
+    - CMake
+    - PLpgSQL
+    - Ruby
+  latestRelease:
+    tag: supabase_typegen-v0.9.0
+    publishedAt: 2026-11-11T14:05:02Z
+  defaultBranch: main
+  headSha: 4a83da701f9abc3f43fd1ce6c9ab8aa6c3173e11
+  isTemplate: false
+  topics:
+    - postgres
+    - websocket
+    - flutter
+    - mobile-development
+    - realtime
+    - database
+    - supabase
+    - dart
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 169
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 11
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:18.212Z

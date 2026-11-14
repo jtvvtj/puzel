@@ -1,0 +1,75 @@
+id: magicuidesign__magicui
+name: magicui
+owner: magicuidesign
+repo: magicuidesign/magicui
+url: https://github.com/magicuidesign/magicui
+homepage: https://magicui.design
+description: UI Library for Design Engineers. Animated components and effects you can copy and paste into your apps. Free. Open Source.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 23266
+  forks: 1252
+  openIssues: 0
+  pushedAt: 2026-11-13T14:33:41Z
+  createdAt: 2023-06-26T19:17:10Z
+  primaryLanguage: MDX
+  languages:
+    - MDX
+    - TypeScript
+    - CSS
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 6f7b531e77659855d4bc1bec8e20fdb0c8199b20
+  isTemplate: false
+  topics:
+    - framer-motion
+    - nextjs
+    - react
+    - tailwindcss
+    - typescript
+    - components
+    - shadcn-ui
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 4
+    total: 26
+    deps: 1139
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 22.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:21.417Z

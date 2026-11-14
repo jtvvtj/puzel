@@ -1,0 +1,73 @@
+id: open-dev-society__openstock
+name: OpenStock
+owner: Open-Dev-Society
+repo: Open-Dev-Society/OpenStock
+url: https://github.com/Open-Dev-Society/OpenStock
+homepage: https://openstock-ods.vercel.app
+description: OpenStock is an open-source alternative to expensive market platforms. Track real-time prices, set personalized alerts, and explore detailed company insights — built openly, for everyone, forever free.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - mongodb
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 21465
+  forks: 2680
+  openIssues: 7
+  pushedAt: 2026-11-09T19:21:59Z
+  createdAt: 2025-09-28T18:16:32Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v2026.11.09
+    publishedAt: 2026-11-09T17:59:05Z
+  defaultBranch: main
+  headSha: 116ec6be67f59a258305c6e854e066289f05ca60
+  isTemplate: false
+  topics:
+    - coderabbit
+    - inngest
+    - nextjs
+    - shadcn-ui
+    - stock-market
+    - tailwindcss
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 21.9
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:21.417Z

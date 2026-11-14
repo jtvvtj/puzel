@@ -1,0 +1,88 @@
+id: lenaxia__k8s-mechanic
+name: k8s-mechanic
+owner: lenaxia
+repo: lenaxia/k8s-mechanic
+url: https://github.com/lenaxia/k8s-mechanic
+homepage: null
+description: A K8s controller that watches your cluster for failures and opens pull requests on your GitOps repository with fixes. Security is a first class citizen, and it runs in-cluster with read-only RBAC, redacts secrets before they reach LLM, and requires human-in-the-loop. Formerly known as k8s-mendabot
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - go
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 60
+  forks: 1
+  openIssues: 2
+  pushedAt: 2026-11-12T20:10:30Z
+  createdAt: 2026-02-21T02:36:59Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Makefile
+    - Go Template
+  latestRelease:
+    tag: v0.4.4
+    publishedAt: 2026-03-03T06:13:04Z
+  defaultBranch: main
+  headSha: 8b102054ce77b225c9acdf636961f79055d64cd8
+  isTemplate: false
+  topics:
+    - agent
+    - automation
+    - devops
+    - gitops
+    - go
+    - helm
+    - homelab
+    - k8s-at-home
+    - kubernetes
+    - kubernetes-controller
+    - kubernetes-operator
+    - llm
+    - opencode
+    - self-hosted
+    - argocd
+    - cloud-native
+    - fluxcd
+    - operator
+    - remediation
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 4.6
+  scorecardDate: 2026-11-12T20:20:15Z
+  scorecardVulns: 3
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 7
+    deps: 73
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 0.7
+  recency: 20
+  scorecard: 6.9
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:28.452Z

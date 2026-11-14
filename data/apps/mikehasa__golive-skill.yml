@@ -1,0 +1,84 @@
+id: mikehasa__golive-skill
+name: golive-skill
+owner: mikehasa
+repo: mikehasa/golive-skill
+url: https://github.com/mikehasa/golive-skill
+homepage: https://trytofu.ai/
+description: "Take your agent-built product live: hosting, database, domain, email, payments — on your own accounts. Open-source Agent Skill + zero-dependency Node CLI: detect → plan → approve → apply → verify. No GoLive account, backend or telemetry."
+kind: app
+platforms:
+  - cli
+categories:
+  - devtools
+  - ai
+  - finance
+  - email
+stack:
+  - supabase
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1537
+  forks: 96
+  openIssues: 5
+  pushedAt: 2026-10-11T21:04:01Z
+  createdAt: 2026-09-23T13:37:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.1.0-alpha.9
+    publishedAt: 2026-10-11T19:31:37Z
+  defaultBranch: main
+  headSha: 8fd3d8e96844c79c500aabaf215d1267fcde08c5
+  isTemplate: false
+  topics:
+    - agent-skill
+    - agent-skills
+    - ai-agents
+    - claude-code
+    - cloudflare
+    - codex
+    - database
+    - deployment
+    - developer-tools
+    - devops
+    - dns
+    - godaddy
+    - hosting
+    - infrastructure
+    - neon
+    - netlify
+    - porkbun
+    - skills
+    - supabase
+    - vercel
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 12.4
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:18.211Z

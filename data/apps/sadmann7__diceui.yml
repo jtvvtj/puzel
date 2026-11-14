@@ -1,0 +1,82 @@
+id: sadmann7__diceui
+name: diceui
+owner: sadmann7
+repo: sadmann7/diceui
+url: https://github.com/sadmann7/diceui
+homepage: https://www.diceui.com
+description: Accessible shadcn/ui components built with React, TypeScript, and Tailwind CSS. Copy-paste ready, and customizable.
+kind: app
+platforms:
+  - web
+categories:
+  - mobile-ui
+stack:
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2112
+  forks: 90
+  openIssues: 25
+  pushedAt: 2026-11-13T21:03:44Z
+  createdAt: 2024-11-23T01:07:17Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+  latestRelease:
+    tag: "@diceui/listbox@1.0.2"
+    publishedAt: 2026-11-03T10:39:55Z
+  defaultBranch: main
+  headSha: 7a3e447887d4d47103b2c36b0bbd8acf07305123
+  isTemplate: false
+  topics:
+    - react
+    - ui
+    - wai-aria
+    - accessibility
+    - components
+    - data-table
+    - radix-ui
+    - shadcn-ui
+    - tailwindcss
+    - typescript
+    - ui-library
+    - base-ui
+    - data-grid
+    - tanstack-table
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 5
+    deps: 1299
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:31.586Z

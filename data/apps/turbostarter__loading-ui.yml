@@ -1,0 +1,71 @@
+id: turbostarter__loading-ui
+name: loading-ui
+owner: turbostarter
+repo: turbostarter/loading-ui
+url: https://github.com/turbostarter/loading-ui
+homepage: https://loading-ui.com
+description: Spinners, loaders and loading animations for modern web apps ⏳
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 548
+  forks: 27
+  openIssues: 0
+  pushedAt: 2026-11-02T17:52:16Z
+  createdAt: 2026-04-17T16:46:59Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 1b5348c6d9c0f335fba728ec5af05de8b2b40845
+  isTemplate: false
+  topics:
+    - components
+    - framer-motion
+    - nextjs
+    - react
+    - shadcn
+    - shadcn-ui
+    - tailwindcss
+    - typescript
+    - ui
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:59:04.632Z

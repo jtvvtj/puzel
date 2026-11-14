@@ -1,0 +1,77 @@
+id: matinsenpai__aether-gui
+name: Aether-GUI
+owner: MatinSenPai
+repo: MatinSenPai/Aether-GUI
+url: https://github.com/MatinSenPai/Aether-GUI
+homepage: null
+description: One-click desktop GUI for the Aether censorship-circumvention tunnel — Tauri v2, React 19, Rust
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1037
+  forks: 47
+  openIssues: 5
+  pushedAt: 2026-10-04T09:22:22Z
+  createdAt: 2026-07-14T20:13:18Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - CSS
+    - Shell
+    - PowerShell
+    - JavaScript
+  latestRelease:
+    tag: v0.8.0
+    publishedAt: 2026-10-04T09:52:10Z
+  defaultBranch: main
+  headSha: a90f01e45ecc078d806dbdbaaca30819e3574896
+  isTemplate: false
+  topics:
+    - anti-censorship
+    - censorship-circumvention
+    - desktop-app
+    - proxy
+    - react
+    - rust
+    - tauri
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 11
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:29.102Z

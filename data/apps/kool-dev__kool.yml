@@ -1,0 +1,74 @@
+id: kool-dev__kool
+name: kool
+owner: kool-dev
+repo: kool-dev/kool
+url: https://github.com/kool-dev/kool
+homepage: https://kool.dev
+description: "From local development to the cloud: web apps development with containers made easy."
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - go
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 727
+  forks: 52
+  openIssues: 1
+  pushedAt: 2026-11-13T14:29:33Z
+  createdAt: 2020-07-06T22:25:04Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - JavaScript
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: 3.9.0
+    publishedAt: 2026-11-13T14:29:33Z
+  defaultBranch: main
+  headSha: f102ae35c23dc8064b8297fba18ffd19c86ef4f0
+  isTemplate: false
+  topics:
+    - docker
+    - docker-compose
+    - development-environment
+    - golang
+    - kool
+    - cloud
+    - cloud-native
+    - containerization
+    - containers
+    - kubernetes
+    - local-development
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 9.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:13.231Z

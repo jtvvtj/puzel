@@ -1,0 +1,61 @@
+id: zachlatta__freeflow
+name: freeflow
+owner: zachlatta
+repo: zachlatta/freeflow
+url: https://github.com/zachlatta/freeflow
+homepage: https://freeflow.zachlatta.com
+description: Free & fast alternative to Wispr Flow
+kind: app
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 3094
+  forks: 321
+  openIssues: 37
+  pushedAt: 2026-11-09T08:14:19Z
+  createdAt: 2026-02-15T20:47:25Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - HTML
+    - Makefile
+    - Ruby
+    - Shell
+  latestRelease:
+    tag: v1.3.1
+    publishedAt: 2026-10-09T07:43:25Z
+  defaultBranch: main
+  headSha: 37786464bb2422c58313d7456fe7191d115d0d18
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:31.343Z

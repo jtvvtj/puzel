@@ -1,0 +1,83 @@
+id: edrlab__thorium-reader
+name: thorium-reader
+owner: edrlab
+repo: edrlab/thorium-reader
+url: https://github.com/edrlab/thorium-reader
+homepage: https://www.edrlab.org/software/thorium-reader/
+description: A cross platform desktop reading app, based on the Readium Desktop toolkit
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - typescript
+  - docker
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 2941
+  forks: 247
+  openIssues: 152
+  pushedAt: 2026-11-12T07:11:48Z
+  createdAt: 2017-03-20T10:57:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - HTML
+    - Shell
+    - C++
+  latestRelease:
+    tag: v3.5.1
+    publishedAt: 2026-09-02T17:50:14Z
+  defaultBranch: develop
+  headSha: 51808f1f21f01f0958350010332d73d39eb6dd37
+  isTemplate: false
+  topics:
+    - typescript
+    - electron
+    - reader
+    - epub-reader
+    - epub
+    - epub3
+    - lcp
+    - react
+    - redux
+    - opds
+    - opds-feed
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5.5
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 8
+    total: 24
+    deps: 1712
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -8
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:53.860Z

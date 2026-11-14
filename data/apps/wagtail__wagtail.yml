@@ -19,6 +19,7 @@ stack:
 license: BSD-3-Clause
 sources:
   - awesome-selfhosted
+  - github-search
 metrics:
   stars: 20727
   forks: 4746
@@ -51,10 +52,17 @@ security:
   scorecard: 6.9
   scorecardDate: 2026-10-26
   scorecardVulns: null
+  osv:
+    critical: 10
+    criticalUnfixed: 0
+    high: 74
+    total: 174
+    deps: 1445
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 87
+score: 77
 scoreBreakdown:
   stars: 21.8
   recency: 20
@@ -65,7 +73,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 0
-  vulns: 0
+  vulns: -10
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:32:52.982Z

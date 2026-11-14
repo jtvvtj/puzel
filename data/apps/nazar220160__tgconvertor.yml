@@ -1,0 +1,86 @@
+id: nazar220160__tgconvertor
+name: TGConvertor
+owner: nazar220160
+repo: nazar220160/TGConvertor
+url: https://github.com/nazar220160/TGConvertor
+homepage: https://nazar220160.github.io/TGConvertor/
+description: Convert Telegram sessions between Telethon, Pyrogram, Kurigram, GramJS and tdata. Offline Python API, CLI and a local browser converter with PWA support.
+kind: app
+platforms:
+  - cli
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 162
+  forks: 37
+  openIssues: 0
+  pushedAt: 2026-10-31T04:23:08Z
+  createdAt: 2022-11-23T23:22:18Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.3.0
+    publishedAt: 2026-10-03T11:18:45Z
+  defaultBranch: master
+  headSha: 354da28eb1bced91866ccc397c4e1704feb1d632
+  isTemplate: false
+  topics:
+    - tdata
+    - telethon
+    - pyrogram
+    - converter
+    - sessions
+    - telegram
+    - cli-tool
+    - convertor
+    - kurigram
+    - python
+    - python-library
+    - session-management
+    - telegram-api
+    - session-converter
+    - offline
+    - opentele2
+    - pwa
+    - webassembly
+    - gramjs
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 7
+    deps: 111
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 4.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:57:21.934Z

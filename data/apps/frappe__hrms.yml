@@ -16,6 +16,7 @@ stack:
 license: GPL-3.0
 sources:
   - awesome-selfhosted
+  - github-search
 metrics:
   stars: 9058
   forks: 2874
@@ -63,6 +64,7 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv: null
 ci:
   state: success
 verify: null

@@ -1,0 +1,84 @@
+id: reactive__data-client
+name: data-client
+owner: reactive
+repo: reactive/data-client
+url: https://github.com/reactive/data-client
+homepage: https://dataclient.io
+description: Async State Management without the Management. REST, GraphQL, SSE, Websockets
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2041
+  forks: 98
+  openIssues: 3
+  pushedAt: 2026-11-13T19:43:08Z
+  createdAt: 2019-02-15T03:37:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: "@data-client/react@0.18.2"
+    publishedAt: 2026-10-12T04:14:26Z
+  defaultBranch: master
+  headSha: f7af45aa6ae4b5ee5e7106b731e1f2b2b152533a
+  isTemplate: false
+  topics:
+    - react
+    - suspense
+    - typescript
+    - normalized
+    - normalizr
+    - fetch
+    - react-native
+    - reactive-programming
+    - sse-client
+    - state-management
+    - expo
+    - hooks
+    - rest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 4
+    deps: 3602
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 13.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:02.572Z

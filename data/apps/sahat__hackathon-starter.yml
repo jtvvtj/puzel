@@ -17,6 +17,7 @@ stack:
 license: MIT
 sources:
   - github-search
+  - awesome-saas-boilerplates
 metrics:
   stars: 35261
   forks: 8103
@@ -49,6 +50,7 @@ security:
   scorecard: 5.1
   scorecardDate: 2026-11-09
   scorecardVulns: null
+  osv: null
 ci:
   state: none
 verify: null

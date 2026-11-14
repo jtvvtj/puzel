@@ -1,0 +1,68 @@
+id: spree__spree-starter
+name: spree-starter
+owner: spree
+repo: spree/spree-starter
+url: https://github.com/spree/spree-starter
+homepage: https://spreecommerce.org
+description: "@spree application starter template"
+kind: template
+platforms:
+  - web
+categories:
+  - ecommerce
+stack:
+  - rails
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 402
+  forks: 256
+  openIssues: 1
+  pushedAt: 2026-11-13T16:23:05Z
+  createdAt: 2015-11-01T19:47:09Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - Dockerfile
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 78d14486547b4bbfaebd5c2f801c709fc09b4da6
+  isTemplate: false
+  topics:
+    - spree
+    - commerce
+    - ecommerce
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 257
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 7.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:05:10.428Z

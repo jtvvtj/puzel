@@ -5,7 +5,7 @@ repo: nextjs/saas-starter
 url: https://github.com/nextjs/saas-starter
 homepage: https://next-saas-start.vercel.app
 description: Get started quickly with Next.js, Postgres, Stripe, and shadcn/ui.
-kind: template
+kind: boilerplate
 platforms:
   - web
 categories:
@@ -23,6 +23,8 @@ license: MIT
 sources:
   - top
   - curated
+  - awesome-saas-boilerplates
+  - github-search
 metrics:
   stars: 16252
   forks: 2748
@@ -49,10 +51,17 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 24
+    total: 39
+    deps: 289
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 58
+score: 48
 scoreBreakdown:
   stars: 20.9
   recency: 7
@@ -63,7 +72,7 @@ scoreBreakdown:
   releases: 0
   securityPolicy: 0
   dependencyBot: 0
-  vulns: 0
+  vulns: -10
 tier: T0
 top: true
 updatedAt: 2026-11-14T00:22:52.227Z

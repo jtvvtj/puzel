@@ -421,3 +421,15 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
     log: logLines.join('\n').slice(-4000),
   }
 }
+
+// ───────────────────────── tandas rotativas ─────────────────────────
+/**
+ * Elige `n` ids para verificar en esta tanda: primero los nunca verificados (en el orden dado),
+ * luego los de verificación más antigua. Así la Action semanal recorre el top sin gastar minutos de más.
+ */
+export function pickRotation(items: { id: string; verifiedAt: string | null }[], n: number): string[] {
+  if (!(n > 0)) return []
+  const never = items.filter((i) => !i.verifiedAt)
+  const old = items.filter((i) => i.verifiedAt).sort((a, b) => a.verifiedAt!.localeCompare(b.verifiedAt!))
+  return [...never, ...old].slice(0, n).map((i) => i.id)
+}

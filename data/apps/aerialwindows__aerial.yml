@@ -1,0 +1,75 @@
+id: aerialwindows__aerial
+name: Aerial
+owner: AerialWindows
+repo: AerialWindows/Aerial
+url: https://github.com/AerialWindows/Aerial
+homepage: null
+description: Apple TV screen saver for Windows
+kind: app
+platforms:
+  - desktop
+categories:
+  - media
+stack:
+  - electron
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 864
+  forks: 43
+  openIssues: 10
+  pushedAt: 2026-10-28T17:47:38Z
+  createdAt: 2020-03-12T17:49:44Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - Python
+    - PowerShell
+    - HTML
+    - NSIS
+  latestRelease:
+    tag: v2.0.2
+    publishedAt: 2026-10-28T17:52:27Z
+  defaultBranch: master
+  headSha: d1e22ccadef947f198ce4c9a02bcb2c597cb8257
+  isTemplate: false
+  topics:
+    - screen-saver
+    - electron
+    - video
+    - aerial
+    - apple-tv
+    - screensaver
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 309
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:23.186Z

@@ -1,0 +1,93 @@
+id: sallyn0225__eidolon-sc
+name: eidolon-sc
+owner: Sallyn0225
+repo: Sallyn0225/eidolon-sc
+url: https://github.com/Sallyn0225/eidolon-sc
+homepage: http://283ai.hmhnk.top
+description: 和《偶像大师 闪耀色彩》偶像实时语音/文字对话的 AI 分身：日语原声 + 中文字幕、回忆原作剧情、跨角色共享记忆；支持 Google/GitHub 登录与自带密钥，Docker Compose 一键部署（参考 LAPLACE Eidolon）
+kind: app
+platforms:
+  - web
+categories:
+  - chat
+  - ai
+stack:
+  - nextjs
+  - react
+  - fastapi
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 430
+  forks: 90
+  openIssues: 4
+  pushedAt: 2026-11-14T07:24:33Z
+  createdAt: 2026-09-25T12:59:15Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.5.3
+    publishedAt: 2026-11-10T17:51:06Z
+  defaultBranch: main
+  headSha: 5875cdfffbf0d2660edcfb4e26e19392e0208037
+  isTemplate: false
+  topics:
+    - ai-companion
+    - character-ai
+    - fastapi
+    - idolmaster
+    - llm
+    - nextjs
+    - pipecat
+    - python
+    - rag
+    - realtime-voice
+    - roleplay
+    - speech-to-text
+    - text-to-speech
+    - typescript
+    - voice-chat
+    - webrtc
+    - docker-compose
+    - react
+    - shinycolors
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 12
+    deps: 685
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 7.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:22.119Z

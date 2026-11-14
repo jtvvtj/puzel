@@ -24,6 +24,7 @@ stack:
 license: AGPL-3.0
 sources:
   - open-source-ios-apps
+  - github-search
 metrics:
   stars: 1835
   forks: 175
@@ -63,6 +64,7 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv: null
 ci:
   state: success
 verify: null

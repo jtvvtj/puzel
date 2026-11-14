@@ -1,0 +1,70 @@
+id: sherifabdlnaby__elastdocker
+name: elastdocker
+owner: sherifabdlnaby
+repo: sherifabdlnaby/elastdocker
+url: https://github.com/sherifabdlnaby/elastdocker
+homepage: https://towardsdatascience.com/running-securing-and-deploying-elastic-stack-on-docker-f1a8ebf1dc5b
+description: 🐳  Elastic Stack (ELK) v9+ on Docker with Compose. Pre-configured out of the box to enable Logging, Metrics, APM, Alerting, ML, and SIEM features. Up with a Single Command.
+kind: template
+platforms:
+  - web
+categories:
+  - analytics
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2068
+  forks: 338
+  openIssues: 3
+  pushedAt: 2026-11-09T00:17:55Z
+  createdAt: 2019-09-07T23:32:23Z
+  primaryLanguage: Dockerfile
+  languages:
+    - Dockerfile
+    - Pkl
+    - Shell
+  latestRelease:
+    tag: v4.1.0
+    publishedAt: 2026-06-21T04:02:08Z
+  defaultBranch: main
+  headSha: a55186747351f72da389cf9fca74b0c2b99132aa
+  isTemplate: true
+  topics:
+    - elk
+    - elk-stack
+    - elasticstack
+    - docker
+    - docker-compose
+    - elasticsearch
+    - siem
+    - observability
+    - kibana
+    - logstash
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:03.039Z

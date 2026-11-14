@@ -1,0 +1,87 @@
+id: mohoulabi__react-brackets
+name: react-brackets
+owner: MohOulabi
+repo: MohOulabi/react-brackets
+url: https://github.com/MohOulabi/react-brackets
+homepage: https://react-brackets.oulabi.dev
+description: "Tournament brackets for React and React Native. Single and double elimination, round robin and Swiss: headless on the web, swiped and zoomed on the UI thread on iOS and Android."
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+categories:
+  - blog-cms
+stack:
+  - react-native
+  - expo
+  - react
+  - kotlin-android
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 152
+  forks: 67
+  openIssues: 0
+  pushedAt: 2026-11-14T08:04:29Z
+  createdAt: 2020-09-14T07:44:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-11-09T15:57:37Z
+  defaultBranch: main
+  headSha: 45e95236f8672b3e5cc2b8a42fe71f85c0321985
+  isTemplate: false
+  topics:
+    - react
+    - tournaments
+    - brackets
+    - bracket
+    - double-elimination
+    - headless
+    - react-component
+    - round-robin
+    - swiss
+    - tournament
+    - typescript
+    - android
+    - esports
+    - expo
+    - ios
+    - react-native
+    - reanimated
+    - tournament-bracket
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:45.223Z

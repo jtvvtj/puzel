@@ -1,0 +1,59 @@
+id: android__architecture-samples
+name: architecture-samples
+owner: android
+repo: android/architecture-samples
+url: https://github.com/android/architecture-samples
+homepage: null
+description: A collection of samples to discuss and showcase different architectural tools and patterns for Android apps.
+kind: example
+platforms:
+  - android
+categories: []
+stack:
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - awesome-saas-boilerplates
+metrics:
+  stars: 45900
+  forks: 11847
+  openIssues: 152
+  pushedAt: 2026-11-14T00:27:54Z
+  createdAt: 2016-02-05T13:42:07Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+  latestRelease: null
+  defaultBranch: main
+  headSha: ee66e1526b84c026615df032c705842b7d2a521f
+  isTemplate: false
+  topics:
+    - android-architecture
+    - android
+    - samples
+    - sample
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: 3.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 24.7
+  recency: 20
+  scorecard: 5.6
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:20.050Z

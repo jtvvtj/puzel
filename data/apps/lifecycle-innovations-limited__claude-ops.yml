@@ -1,0 +1,92 @@
+id: lifecycle-innovations-limited__claude-ops
+name: claude-ops
+owner: Lifecycle-Innovations-Limited
+repo: Lifecycle-Innovations-Limited/claude-ops
+url: https://github.com/Lifecycle-Innovations-Limited/claude-ops
+homepage: https://github.com/Lifecycle-Innovations-Limited/claude-ops/wiki
+description: Business operating system for Claude Code — 57 skills, 21 agents, smart daemon. Unified inbox (WhatsApp/Email/Slack/Telegram), autonomous PR merge, full-AWS monitoring, revenue (Stripe+RevenueCat), e-commerce (Shopify), marketing (Klaviyo/Meta/GA4), voice (Bland/ElevenLabs), APM (Datadog/NewRelic/OTEL), YOLO mode.
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+  - analytics
+  - ai
+  - email
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 553
+  forks: 63
+  openIssues: 3
+  pushedAt: 2026-11-14T02:32:53Z
+  createdAt: 2026-04-11T13:34:59Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Python
+    - JavaScript
+    - TypeScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v3.12.1
+    publishedAt: 2026-11-02T16:12:53Z
+  defaultBranch: main
+  headSha: 2cfcc0da2f77f8114d61f83c3a5a8b54c8cfd905
+  isTemplate: false
+  topics:
+    - ai-agent
+    - business-operations
+    - claude-code
+    - claude-code-plugin
+    - devops
+    - ai-automation
+    - anthropic
+    - aws
+    - claude
+    - inbox-zero
+    - mcp
+    - morning-briefing
+    - pr-automation
+    - terminal
+    - agent-teams
+    - autonomous-agent
+    - ecommerce
+    - klaviyo
+    - marketing
+    - shopify
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 6
+    deps: 246
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:05:04.681Z

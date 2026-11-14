@@ -1,0 +1,85 @@
+id: hishamsanjag__keepfin
+name: keepfin
+owner: HishamSanjag
+repo: HishamSanjag/keepfin
+url: https://github.com/HishamSanjag/keepfin
+homepage: https://keepfin.hishamsanjag.com
+description: Keep your media. A free, open-source downloader and library for Windows and Android.
+kind: app
+platforms:
+  - web
+  - android
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - electron
+  - kotlin-android
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 51
+  forks: 3
+  openIssues: 7
+  pushedAt: 2026-11-13T14:08:19Z
+  createdAt: 2026-11-05T09:57:50Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - NSIS
+  latestRelease:
+    tag: v1.1.1
+    publishedAt: 2026-11-13T14:27:36Z
+  defaultBranch: main
+  headSha: 45442a3a937f8df6c6de71aae2d58d03f7930f9d
+  isTemplate: false
+  topics:
+    - android
+    - electron
+    - jetpack-compose
+    - kotlin
+    - media-library
+    - music-downloader
+    - open-source
+    - playlist-downloader
+    - video-downloader
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.2
+  scorecardDate: 2026-11-13T13:56:59Z
+  scorecardVulns: 8
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 639
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 0.1
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:28.865Z

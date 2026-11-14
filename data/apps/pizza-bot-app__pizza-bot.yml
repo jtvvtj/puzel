@@ -1,0 +1,85 @@
+id: pizza-bot-app__pizza-bot
+name: pizza-bot
+owner: pizza-bot-app
+repo: pizza-bot-app/pizza-bot
+url: https://github.com/pizza-bot-app/pizza-bot
+homepage: https://github.com/pizza-bot-app/pizza-bot/releases
+description: A local-first inbox for long-running AI agents, built with DeepAgents and LangGraph.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 559
+  forks: 61
+  openIssues: 18
+  pushedAt: 2026-11-13T15:50:19Z
+  createdAt: 2026-06-26T20:10:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v1.3.0
+    publishedAt: 2026-11-10T22:44:57Z
+  defaultBranch: main
+  headSha: 7268cf14a509c37951b58e152d6688fe326ba4a3
+  isTemplate: false
+  topics:
+    - agentic-ai
+    - ai-agents
+    - amazon-bedrock
+    - deepagents
+    - electron
+    - human-in-the-loop
+    - langgraph
+    - local-first
+    - mcp
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 11
+    deps: 1102
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:32.804Z

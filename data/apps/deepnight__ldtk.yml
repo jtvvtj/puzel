@@ -1,0 +1,69 @@
+id: deepnight__ldtk
+name: ldtk
+owner: deepnight
+repo: deepnight/ldtk
+url: https://github.com/deepnight/ldtk
+homepage: https://ldtk.io
+description: Modern, lightweight and efficient 2D level editor
+kind: app
+platforms:
+  - desktop
+categories:
+  - games
+stack:
+  - electron
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4929
+  forks: 325
+  openIssues: 376
+  pushedAt: 2026-11-05T18:22:31Z
+  createdAt: 2020-05-29T09:39:23Z
+  primaryLanguage: Haxe
+  languages:
+    - Haxe
+    - SCSS
+    - HTML
+    - JavaScript
+    - CSS
+    - Game Maker Language
+  latestRelease:
+    tag: v1.5.3
+    publishedAt: 2024-01-15T15:18:29Z
+  defaultBranch: master
+  headSha: 2b7b5512f2f88fa281cb6492debbb26ead7838d4
+  isTemplate: false
+  topics:
+    - level-editor
+    - 2d
+    - game-development
+    - haxe
+    - haxe-libs
+    - electron
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 16.6
+  recency: 20
+  scorecard: 4.4
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:46.107Z

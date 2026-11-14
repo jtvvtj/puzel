@@ -1,0 +1,79 @@
+id: hiram-wong__zyfun
+name: zyfun
+owner: Hiram-Wong
+repo: Hiram-Wong/zyfun
+url: https://github.com/Hiram-Wong/zyfun
+homepage: null
+description: 跨平台桌面端视频资源播放器,免费高颜值.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - vue
+  - electron
+  - fastify
+  - drizzle
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 9138
+  forks: 1113
+  openIssues: 16
+  pushedAt: 2026-06-25T14:11:54Z
+  createdAt: 2023-02-06T10:41:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Vue
+    - Less
+    - Rust
+    - Python
+  latestRelease:
+    tag: v3.4.7
+    publishedAt: 2026-06-07T10:02:25Z
+  defaultBranch: main
+  headSha: ffba0e2c8b72a9d40e7484fb3053dc4922934950
+  isTemplate: false
+  topics:
+    - electron
+    - tdesign
+    - vite
+    - vue3
+    - zyplayer
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 8
+    criticalUnfixed: 0
+    high: 100
+    total: 212
+    deps: 2207
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 18.8
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:52.280Z

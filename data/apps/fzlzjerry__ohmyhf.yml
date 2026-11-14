@@ -1,0 +1,70 @@
+id: fzlzjerry__ohmyhf
+name: ohmyhf
+owner: fzlzjerry
+repo: fzlzjerry/ohmyhf
+url: https://github.com/fzlzjerry/ohmyhf
+homepage: https://ohmyhf.com/
+description: Unofficial cross-platform desktop client for the Hugging Face Hub
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 111
+  forks: 8
+  openIssues: 0
+  pushedAt: 2026-11-09T12:39:10Z
+  createdAt: 2026-07-09T13:31:38Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v0.0.20
+    publishedAt: 2026-10-04T16:54:31Z
+  defaultBranch: main
+  headSha: aa09d98044178c989b6614784f8b9c984daffa85
+  isTemplate: false
+  topics:
+    - desktop-app
+    - electron
+    - hugging-face
+    - huggingface
+    - huggingface-hub
+    - linux
+    - macos
+    - model-browser
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:52:25.807Z

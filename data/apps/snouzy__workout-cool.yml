@@ -1,0 +1,89 @@
+id: snouzy__workout-cool
+name: workout-cool
+owner: Snouzy
+repo: Snouzy/workout-cool
+url: https://github.com/Snouzy/workout-cool
+homepage: https://workout.cool
+description: 🏋 Modern open-source fitness coaching platform. Create workout plans, track progress, and access a comprehensive exercise database.
+kind: app
+platforms:
+  - web
+categories:
+  - health
+stack:
+  - nextjs
+  - react
+  - prisma
+  - postgres
+  - tailwind
+  - shadcn
+  - stripe
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 8686
+  forks: 767
+  openIssues: 47
+  pushedAt: 2026-11-02T22:02:20Z
+  createdAt: 2025-06-11T13:19:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+    - PLpgSQL
+    - Makefile
+  latestRelease:
+    tag: v1.3.2
+    publishedAt: 2025-12-07T20:09:04Z
+  defaultBranch: main
+  headSha: d52f9f62d2a5fcbb78d67a95dc8763f9a34dbf9e
+  isTemplate: false
+  topics:
+    - coach
+    - exercise
+    - feature-sliced-design
+    - fitness
+    - gym
+    - health
+    - nextjs
+    - open-source
+    - postgresql
+    - prisma
+    - radix-ui
+    - react
+    - shadcn-ui
+    - tailwindcss
+    - training
+    - typescript
+    - webapp
+    - workout
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 18.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:21.419Z

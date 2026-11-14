@@ -21,6 +21,7 @@ license: MIT
 sources:
   - top
   - awesome-react-native
+  - awesome-flutter
 metrics:
   stars: 2422
   forks: 1482
@@ -53,10 +54,17 @@ security:
   scorecard: 6.6
   scorecardDate: 2026-11-09
   scorecardVulns: null
+  osv:
+    critical: 8
+    criticalUnfixed: 0
+    high: 109
+    total: 225
+    deps: 1993
+    date: 2026-11-14
 ci:
   state: failure
 verify: null
-score: 75
+score: 65
 scoreBreakdown:
   stars: 14
   recency: 20
@@ -67,7 +75,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 5
-  vulns: 0
+  vulns: -10
 tier: T1
 top: true
 updatedAt: 2026-11-14T00:23:17.281Z

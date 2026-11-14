@@ -1,0 +1,61 @@
+id: zammad__zammad-docker-compose
+name: zammad-docker-compose
+owner: zammad
+repo: zammad/zammad-docker-compose
+url: https://github.com/zammad/zammad-docker-compose
+homepage: https://hub.docker.com/r/zammad/zammad-docker-compose/
+description: Zammad Docker images for docker-compose & Kubernetes
+kind: app
+platforms:
+  - web
+categories:
+  - media
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 395
+  forks: 349
+  openIssues: 1
+  pushedAt: 2026-11-11T06:20:12Z
+  createdAt: 2017-01-08T11:48:48Z
+  primaryLanguage: null
+  languages: []
+  latestRelease:
+    tag: v17.5.7
+    publishedAt: 2026-11-11T06:20:13Z
+  defaultBranch: master
+  headSha: e209905d5e2e9b53ee646d0f5b3542b7a56a104f
+  isTemplate: false
+  topics:
+    - docker
+    - ruby
+    - zammad
+    - docker-compose
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 7.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:27.303Z

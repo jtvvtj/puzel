@@ -1,0 +1,66 @@
+id: crazy-max__docker-flarum
+name: docker-flarum
+owner: crazy-max
+repo: crazy-max/docker-flarum
+url: https://github.com/crazy-max/docker-flarum
+homepage: null
+description: Flarum Docker image
+kind: app
+platforms:
+  - web
+categories:
+  - media
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 256
+  forks: 50
+  openIssues: 1
+  pushedAt: 2026-11-09T09:02:15Z
+  createdAt: 2019-11-26T18:58:05Z
+  primaryLanguage: Dockerfile
+  languages:
+    - Dockerfile
+    - Shell
+    - HCL
+  latestRelease:
+    tag: 2.0.2-r0
+    publishedAt: 2026-10-25T17:23:57Z
+  defaultBranch: master
+  headSha: 815947006e7a5b46295b7b335ed4f4003ea3a17c
+  isTemplate: false
+  topics:
+    - flarum
+    - docker
+    - docker-compose
+    - alpine-linux
+    - nginx
+    - traefik
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 5.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:36.212Z

@@ -1,0 +1,88 @@
+id: f0rr0__react-native-rating
+name: react-native-rating
+owner: f0rr0
+repo: f0rr0/react-native-rating
+url: https://github.com/f0rr0/react-native-rating
+homepage: https://www.npmjs.com/package/react-native-rating
+description: ⭐ Accessible react native rating component
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 92
+  forks: 7
+  openIssues: 0
+  pushedAt: 2026-10-19T06:44:11Z
+  createdAt: 2017-06-04T11:53:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Pkl
+  latestRelease:
+    tag: v4.0.0
+    publishedAt: 2026-07-28T04:36:38Z
+  defaultBranch: master
+  headSha: a103d7ee33aeda7b8c63adac63231cdd80a9c8de
+  isTemplate: false
+  topics:
+    - react-native
+    - android
+    - ios
+    - accessibility
+    - emoji-rating
+    - expo
+    - likert
+    - nps
+    - rating
+    - rating-input
+    - react-native-web
+    - rtl
+    - slider
+    - star-rating
+    - typescript
+    - fractional-rating
+    - half-stars
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 22
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 2.2
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 10
+  forks: 0.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:55.011Z

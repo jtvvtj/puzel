@@ -1,0 +1,74 @@
+id: opencraft-app__opencraft
+name: opencraft
+owner: opencraft-app
+repo: opencraft-app/opencraft
+url: https://github.com/opencraft-app/opencraft
+homepage: null
+description: TypeScript agent workbench for Web, Electron and Expo with pluggable execution hosts and managed Web updates
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - desktop
+categories:
+  - ai
+stack:
+  - expo
+  - react
+  - electron
+  - typescript
+  - react-native
+license: MIT-0
+sources:
+  - github-search
+metrics:
+  stars: 241
+  forks: 1
+  openIssues: 0
+  pushedAt: 2026-11-14T07:15:43Z
+  createdAt: 2026-10-27T09:44:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - TLA
+    - Python
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 0e3516bccb7604deede11d9356b4789e4578f660
+  isTemplate: false
+  topics:
+    - agent-workbench
+    - ai-agents
+    - codex
+    - electron
+    - react
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:36.403Z

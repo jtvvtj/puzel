@@ -1,0 +1,81 @@
+id: educlopez__smoothui
+name: smoothui
+owner: educlopez
+repo: educlopez/smoothui
+url: https://github.com/educlopez/smoothui
+homepage: https://smoothui.dev
+description: SmoothUI is a collection of beautifully designed components with smooth animations built with React, Tailwind CSS, Shadcn/ui and Motion
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1055
+  forks: 64
+  openIssues: 0
+  pushedAt: 2026-11-10T18:54:23Z
+  createdAt: 2024-07-03T15:32:46Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - Ruby
+    - JavaScript
+  latestRelease:
+    tag: v4.0.0
+    publishedAt: 2026-10-15T10:35:27Z
+  defaultBranch: main
+  headSha: e4b0b44a5c640ec217800eb664db18879822cd6c
+  isTemplate: false
+  topics:
+    - animation
+    - framer-motion
+    - nextjs
+    - react
+    - tailwindcss
+    - motion
+    - components
+    - shadcn
+    - shadcn-ui
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 1267
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 11
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:38.494Z

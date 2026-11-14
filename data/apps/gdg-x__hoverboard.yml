@@ -1,0 +1,80 @@
+id: gdg-x__hoverboard
+name: hoverboard
+owner: gdg-x
+repo: gdg-x/hoverboard
+url: https://github.com/gdg-x/hoverboard
+homepage: https://hoverboard-master.web.app
+description: Conference website template
+kind: template
+platforms:
+  - web
+categories:
+  - ecommerce
+stack:
+  - firebase
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1160
+  forks: 1086
+  openIssues: 13
+  pushedAt: 2026-11-14T04:30:03Z
+  createdAt: 2015-07-17T21:00:52Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Astro
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v3.0.0
+    publishedAt: 2020-02-24T05:20:33Z
+  defaultBranch: main
+  headSha: 51af4e14943167d48ff5017251cf94c5e7e2b34e
+  isTemplate: false
+  topics:
+    - hoverboard
+    - gdg
+    - firebase
+    - service-worker
+    - material-design
+    - redux
+    - firestore
+    - pwa
+    - hacktoberfest
+    - conference-management
+    - lit-element
+    - web-components
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 5
+    total: 18
+    deps: 1851
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.9
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -5
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:03.150Z

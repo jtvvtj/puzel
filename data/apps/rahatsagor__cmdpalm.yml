@@ -1,0 +1,92 @@
+id: rahatsagor__cmdpalm
+name: CmdPalm
+owner: rahatsagor
+repo: rahatsagor/CmdPalm
+url: https://github.com/rahatsagor/CmdPalm
+homepage: https://cmdpalm.app
+description: Turn your iPhone, iPad or Android phone into a trackpad, keyboard, Stream Deck-style button deck and voice typer for your Mac. No phone app, no account, local network only.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+categories: []
+stack:
+  - vue
+  - swiftui
+  - kotlin-android
+  - rust
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 200
+  forks: 9
+  openIssues: 4
+  pushedAt: 2026-11-13T20:08:25Z
+  createdAt: 2026-10-09T05:51:01Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Vue
+    - Swift
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.8.1
+    publishedAt: 2026-11-13T15:44:11Z
+  defaultBranch: main
+  headSha: c0fd14e7f6217b6c86d3004dd50293a7520f83a5
+  isTemplate: false
+  topics:
+    - keyboard
+    - macos
+    - menu-bar-app
+    - remote-control
+    - rust
+    - stream-deck
+    - swift
+    - trackpad
+    - vue
+    - android
+    - apple-silicon
+    - ipad
+    - iphone
+    - local-first
+    - macropad
+    - pwa
+    - remote-mouse
+    - voice-typing
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 174
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:57:06.943Z

@@ -1,0 +1,90 @@
+id: wuisabel-gif__memwhale
+name: MemWhale
+owner: wuisabel-gif
+repo: wuisabel-gif/MemWhale
+url: https://github.com/wuisabel-gif/MemWhale
+homepage: https://wuisabel-gif.github.io/MemWhale/
+description: Persistent, local memory for developers and their coding agents. Records commands, output, errors, and the fixes that worked into SQLite and serves them over MCP.
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 145
+  forks: 31
+  openIssues: 18
+  pushedAt: 2026-11-13T22:23:29Z
+  createdAt: 2026-06-17T18:47:53Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - JavaScript
+    - Python
+    - TypeScript
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v0.27.0
+    publishedAt: 2026-11-13T22:22:23Z
+  defaultBranch: main
+  headSha: c69077c6929be8a577db117b5d4d106b6fdd8cbe
+  isTemplate: false
+  topics:
+    - cli
+    - command-line
+    - debugging
+    - developer-tools
+    - jetson
+    - local-first
+    - memory
+    - react
+    - robotics
+    - rust
+    - sqlite
+    - tauri
+    - terminal
+    - typescript
+    - ai-agents
+    - mcp
+    - model-context-protocol
+    - agent-memory
+    - claude-code
+    - mcp-server
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 3.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:48:03.128Z

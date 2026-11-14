@@ -1,0 +1,91 @@
+id: statamic__cms
+name: cms
+owner: statamic
+repo: statamic/cms
+url: https://github.com/statamic/cms
+homepage: https://statamic.com
+description: The core Laravel CMS Composer package
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - vue
+  - laravel
+  - graphql
+  - tailwind
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 4918
+  forks: 653
+  openIssues: 118
+  pushedAt: 2026-11-13T19:54:40Z
+  createdAt: 2017-11-21T14:56:36Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Vue
+    - JavaScript
+    - TypeScript
+    - CSS
+    - MDX
+  latestRelease:
+    tag: v6.42.0
+    publishedAt: 2026-11-13T19:28:49Z
+  defaultBranch: 6.x
+  headSha: 6da51d8e7850f8eba4f6f4bae012e19c610a1744
+  isTemplate: false
+  topics:
+    - statamic
+    - cms
+    - laravel
+    - laravel-package
+    - composer-package
+    - flat-file-cms
+    - laravel-cms
+    - php
+    - vuejs
+    - headless
+    - api-rest
+    - ssg
+    - graphql
+    - flatfilecms
+    - flatfile
+    - content-management-system
+    - php8
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.2
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 6
+    deps: 710
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 16.6
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 3
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:28.297Z

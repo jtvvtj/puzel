@@ -1,0 +1,76 @@
+id: dnnsoftware__dnn.platform
+name: Dnn.Platform
+owner: dnnsoftware
+repo: dnnsoftware/Dnn.Platform
+url: https://github.com/dnnsoftware/Dnn.Platform
+homepage: https://dnncommunity.org/
+description: DNN (formerly DotNetNuke) is the leading open source web content management platform (CMS) in the Microsoft ecosystem.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - dotnet
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1140
+  forks: 793
+  openIssues: 327
+  pushedAt: 2026-11-13T22:22:38Z
+  createdAt: 2013-08-13T22:58:08Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - JavaScript
+    - CSS
+    - Less
+    - HTML
+    - Visual Basic .NET
+  latestRelease:
+    tag: v10.4.1
+    publishedAt: 2026-10-28T01:00:31Z
+  defaultBranch: develop
+  headSha: c0c51960868f755bd9f118efff428c3ee519fcd5
+  isTemplate: false
+  topics:
+    - dnn
+    - dnncms
+    - dotnetnuke
+    - dnn-platform
+    - microsoft-ecosystem
+    - cms
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.8
+  scorecardDate: 2026-11-10T20:42:47Z
+  scorecardVulns: 0
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 13
+    total: 34
+    deps: 2104
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.3
+  recency: 20
+  scorecard: 11.7
+  ci: 2
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:46.091Z

@@ -1,0 +1,95 @@
+id: nimbalyst__nimbalyst
+name: nimbalyst
+owner: nimbalyst
+repo: nimbalyst/nimbalyst
+url: https://github.com/nimbalyst/nimbalyst
+homepage: https://nimbalyst.com/
+description: Nimbalyst - The open-source visual workspace for Claude Code, Codex, and OpenCode. Run multiple coding agents in parallel, edit their work visually in markdown, mockups, and diagrams, and track tasks. Free, MIT-licensed desktop app for macOS, Windows, Linux, with mobile companion for iOS and Android.
+kind: app
+platforms:
+  - web
+  - android
+  - desktop
+categories:
+  - productivity
+  - devtools
+  - ai
+  - design
+stack:
+  - react
+  - electron
+  - express
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2071
+  forks: 342
+  openIssues: 765
+  pushedAt: 2026-11-14T08:39:18Z
+  createdAt: 2025-10-30T21:28:59Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Swift
+    - Kotlin
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.83.0
+    publishedAt: 2026-11-10T00:50:53Z
+  defaultBranch: main
+  headSha: dc5a0ef938cf495a0667d797f871d09d0c44246f
+  isTemplate: false
+  topics:
+    - ide
+    - wysiwyg-editor
+    - agentic-ai
+    - ai-agents
+    - claude-code
+    - codex
+    - coding-agent
+    - developer-tools
+    - markdown-editor
+    - mcp
+    - multi-agent-systems
+    - opencode
+    - agentic-ide
+    - ai-coding-assistant
+    - electron
+    - kanban
+    - worktree-manager
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 17
+    total: 66
+    deps: 1825
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:54.647Z

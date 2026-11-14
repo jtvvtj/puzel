@@ -1,0 +1,88 @@
+id: portainer__portainer
+name: portainer
+owner: portainer
+repo: portainer/portainer
+url: https://github.com/portainer/portainer
+homepage: https://www.portainer.io
+description: Making Docker and Kubernetes management easy.
+kind: app
+platforms:
+  - web
+categories:
+  - media
+stack:
+  - react
+  - go
+  - tailwind
+  - typescript
+  - vite
+  - docker
+  - kubernetes
+license: Zlib
+sources:
+  - github-search
+metrics:
+  stars: 38828
+  forks: 2941
+  openIssues: 722
+  pushedAt: 2026-11-12T13:01:22Z
+  createdAt: 2016-05-19T20:15:28Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - JavaScript
+    - HTML
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: 2.45.3
+    publishedAt: 2026-10-21T23:20:29Z
+  defaultBranch: release/2.45
+  headSha: 66c22cf97b3afb4a3968753f7a70ac1924ec4ef0
+  isTemplate: false
+  topics:
+    - docker
+    - docker-swarm
+    - ui
+    - docker-deployment
+    - docker-compose
+    - docker-container
+    - docker-image
+    - portainer
+    - docker-ui
+    - dockerfile
+    - moby
+    - hacktoberfest
+    - kubernetes
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.2
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 63
+    total: 182
+    deps: 2198
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 24.1
+  recency: 20
+  scorecard: 7.8
+  ci: 0
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:44.552Z

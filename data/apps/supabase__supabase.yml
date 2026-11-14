@@ -24,6 +24,8 @@ license: Apache-2.0
 sources:
   - top
   - curated
+  - awesome-flutter
+  - github-search
 metrics:
   stars: 114990
   forks: 15127
@@ -70,10 +72,17 @@ security:
   scorecard: 7.1
   scorecardDate: 2026-11-09
   scorecardVulns: null
+  osv:
+    critical: 16
+    criticalUnfixed: 0
+    high: 84
+    total: 302
+    deps: 3705
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 96
+score: 86
 scoreBreakdown:
   stars: 25
   recency: 20
@@ -84,7 +93,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 5
-  vulns: 0
+  vulns: -10
 tier: T1
 top: true
 updatedAt: 2026-11-14T00:22:41.662Z

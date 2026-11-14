@@ -1,0 +1,88 @@
+id: blueberrycongee__lumina-note
+name: Lumina-Note
+owner: blueberrycongee
+repo: blueberrycongee/Lumina-Note
+url: https://github.com/blueberrycongee/Lumina-Note
+homepage: null
+description: Lumina Note - A modern Markdown note-taking app with live preview, bidirectional links, and AI assistant
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - blog-cms
+  - docs
+  - ai
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 913
+  forks: 93
+  openIssues: 24
+  pushedAt: 2026-08-13T17:57:38Z
+  createdAt: 2025-11-28T12:34:30Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Rust
+    - CSS
+    - Kotlin
+    - Swift
+  latestRelease:
+    tag: v1.4.11
+    publishedAt: 2026-06-01T11:35:32Z
+  defaultBranch: main
+  headSha: df9fbf321263e23123ac1ae88fd3f843b9dddddb
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agents
+    - markdown
+    - note-taking
+    - react
+    - typescript
+    - desktop-app
+    - knowledge-graph
+    - local-first
+    - pdf-reader
+    - second-brain
+    - semantic-search
+    - own-your-data
+    - codemirror
+    - electron
+    - llm
+    - obsidian-alternative
+    - wikilinks
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 10.5
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:23.185Z

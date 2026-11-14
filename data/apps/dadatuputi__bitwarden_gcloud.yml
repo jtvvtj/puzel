@@ -1,0 +1,63 @@
+id: dadatuputi__bitwarden_gcloud
+name: bitwarden_gcloud
+owner: dadatuputi
+repo: dadatuputi/bitwarden_gcloud
+url: https://github.com/dadatuputi/bitwarden_gcloud
+homepage: https://brd.la/2020/self-host-bitwarden-on-google-cloud/
+description: Bitwarden installation optimized for Google Cloud's 'always free' e2-micro compute instance
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 382
+  forks: 82
+  openIssues: 0
+  pushedAt: 2026-11-08T22:14:56Z
+  createdAt: 2020-05-05T01:08:50Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+  latestRelease:
+    tag: v3.1.0
+    publishedAt: 2026-11-06T15:57:44Z
+  defaultBranch: master
+  headSha: f811f0f6d5caae04841fc505b81bec76ddc82ed5
+  isTemplate: false
+  topics:
+    - bitwarden
+    - bitwarden-rs
+    - cloud
+    - docker
+    - docker-compose
+    - gcloud
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 7.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:27.303Z

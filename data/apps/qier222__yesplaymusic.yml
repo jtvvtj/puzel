@@ -19,6 +19,7 @@ stack:
 license: MIT
 sources:
   - awesome-vue
+  - github-search
 metrics:
   stars: 33632
   forks: 4674
@@ -64,6 +65,7 @@ security:
   scorecard: 4.1
   scorecardDate: 2026-10-26
   scorecardVulns: null
+  osv: null
 ci:
   state: failure
 verify: null

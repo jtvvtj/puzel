@@ -26,6 +26,16 @@ export const SOURCES = [
   'top',
 ] as const
 
+/** Solo estos tiers se pueden mostrar como "verificado" (T2 = compila en sandbox + escáneres limpios; T3 = además revisión manual). */
+export const VERIFIED_TIERS = ['T2', 'T3'] as const
+/** Etiquetas en español para la UI. T0/T1 NO son verificaciones: son índice y filtro automático por puntaje. */
+export const TIER_LABELS: Record<(typeof TIERS)[number], { label: string; hint: string; verified: boolean }> = {
+  T0: { label: 'Indexado', hint: 'Pasa las exclusiones duras (licencia, actividad, ≥50★); sin más garantías.', verified: false },
+  T1: { label: 'Filtrado', hint: 'Puntaje ≥ 60 (estrellas, recencia, Scorecard, CI, licencia, vulnerabilidades). Automático, no verificado.', verified: false },
+  T2: { label: 'Verificado (compila)', hint: 'Clonado en SHA fijo, instala y compila en sandbox; osv-scanner y gitleaks sin hallazgos bloqueantes.', verified: true },
+  T3: { label: 'Verificado (revisado)', hint: 'T2 + revisión manual del código.', verified: true },
+}
+
 export type Kind = (typeof KINDS)[number]
 export type Platform = (typeof PLATFORMS)[number]
 export type Tier = (typeof TIERS)[number]
@@ -76,7 +86,11 @@ export interface IndexRow {
   /** nota del top curado (español) */
   n?: string
   ci: CiState
-  sec: { pol: 0 | 1; bot: 'dependabot' | 'renovate' | 'none'; ssf: number | null }
+  /**
+   * seguridad: política, bot de dependencias, OpenSSF Scorecard y (opcional, agregado en fase A)
+   * `osv` = [críticas, altas] según OSV sobre el SBOM de GitHub; ausente/null = sin datos.
+   */
+  sec: { pol: 0 | 1; bot: 'dependabot' | 'renovate' | 'none'; ssf: number | null; osv?: [number, number] | null }
   /** verificación T2: ok, fecha, gestor, SHA (10) */
   v: { ok: boolean; at: string; pm: string; sha: string } | null
   /** SHA fijado para clonar (top.yml) o HEAD registrado (10 primeros) */
@@ -105,4 +119,37 @@ export interface IndexFile {
   generatedAt: string
   stats: CatalogStats
   rows: IndexRow[]
+}
+
+/**
+ * data/apps/examples.json — ejemplos oficiales dentro de monorepos (vercel/next.js/examples,
+ * expo/examples, supabase/supabase/examples). Archivo APARTE de index.json (no cambia su formato v2):
+ * cada fila es una carpeta, no un repo, así que no tiene score/tier propios (hereda licencia del repo).
+ * Se clona con sparse-checkout si hace falta; no son "verificados".
+ */
+export interface ExampleRow {
+  /** `<owner>__<repo>--<ruta-slug>` */
+  id: string
+  /** owner/repo del monorepo */
+  r: string
+  /** ruta dentro del repo */
+  path: string
+  /** nombre de la carpeta */
+  n: string
+  /** URL a la carpeta en GitHub */
+  u: string
+  /** licencia SPDX del monorepo */
+  l: string | null
+  /** stack aproximado (por nombre) */
+  s: string[]
+  /** fecha de descubrimiento (YYYY-MM-DD) */
+  at: string
+}
+
+export interface ExamplesFile {
+  v: 1
+  generatedAt: string
+  /** cantidad por monorepo */
+  perRepo: Record<string, number>
+  rows: ExampleRow[]
 }

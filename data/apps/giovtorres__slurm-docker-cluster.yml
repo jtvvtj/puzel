@@ -1,0 +1,73 @@
+id: giovtorres__slurm-docker-cluster
+name: slurm-docker-cluster
+owner: giovtorres
+repo: giovtorres/slurm-docker-cluster
+url: https://github.com/giovtorres/slurm-docker-cluster
+homepage: null
+description: A Slurm cluster using docker-compose
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 558
+  forks: 276
+  openIssues: 1
+  pushedAt: 2026-10-19T01:27:57Z
+  createdAt: 2017-09-11T19:21:32Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Dockerfile
+    - Makefile
+    - Lua
+  latestRelease:
+    tag: 3.0.2
+    publishedAt: 2026-10-19T01:27:57Z
+  defaultBranch: main
+  headSha: 9001503b42e7277c7ff45c08aeecdb6427474d68
+  isTemplate: false
+  topics:
+    - hpc
+    - slurm
+    - slurm-cluster
+    - docker-compose
+    - apptainer
+    - elasticsearch
+    - kibana
+    - docker
+    - cuda
+    - gpu
+    - nvidia
+    - rocky-linux
+    - lmod
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:17.728Z

@@ -1,0 +1,76 @@
+id: phucvinh57__biopass
+name: biopass
+owner: phucvinh57
+repo: phucvinh57/biopass
+url: https://github.com/phucvinh57/biopass
+homepage: null
+description: An alternative to Windows Hello/Howdy
+kind: app
+platforms:
+  - desktop
+categories:
+  - auth
+stack:
+  - tauri
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 603
+  forks: 29
+  openIssues: 15
+  pushedAt: 2026-11-13T03:16:18Z
+  createdAt: 2024-11-17T12:41:31Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - TypeScript
+    - Rust
+    - CMake
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: 1.5.1
+    publishedAt: 2026-11-03T04:19:43Z
+  defaultBranch: main
+  headSha: 2c866318047ed310c9d87b86720295aeed1c19a4
+  isTemplate: false
+  topics:
+    - pam
+    - tauri
+    - antispoofing
+    - cpp
+    - face-authentication
+    - fingerprint-authentication
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 8
+    deps: 526
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:38.092Z

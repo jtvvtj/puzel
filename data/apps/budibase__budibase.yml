@@ -19,6 +19,7 @@ stack:
 license: NOASSERTION
 sources:
   - awesome-selfhosted
+  - awesome-flutter
 metrics:
   stars: 28414
   forks: 2238
@@ -65,10 +66,17 @@ security:
   scorecard: 6.1
   scorecardDate: 2022-08-15
   scorecardVulns: 10
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 17
+    total: 66
+    deps: 3017
+    date: 2026-11-14
 ci:
   state: success
 verify: null
-score: 85
+score: 75
 scoreBreakdown:
   stars: 23
   recency: 20
@@ -79,7 +87,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 5
   dependencyBot: 5
-  vulns: -0
+  vulns: -10
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:23:44.800Z

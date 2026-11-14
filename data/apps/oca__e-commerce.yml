@@ -1,0 +1,65 @@
+id: oca__e-commerce
+name: e-commerce
+owner: OCA
+repo: OCA/e-commerce
+url: https://github.com/OCA/e-commerce
+homepage: null
+description: Odoo E-Commerce server automation addons
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+  - crm-erp
+stack: []
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 209
+  forks: 592
+  openIssues: 9
+  pushedAt: 2026-11-13T18:46:30Z
+  createdAt: 2014-06-16T17:06:27Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - Python
+    - JavaScript
+    - SCSS
+  latestRelease: null
+  defaultBranch: "19.0"
+  headSha: bc054813a674e461778a2224564f59f05a8956e7
+  isTemplate: false
+  topics:
+    - ecommerce
+    - erp
+    - hacktoberfest
+    - odoo
+    - python
+    - shop
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 8
+  forks: 3.5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:05:20.284Z

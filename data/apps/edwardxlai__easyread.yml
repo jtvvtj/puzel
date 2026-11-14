@@ -1,0 +1,78 @@
+id: edwardxlai__easyread
+name: easyread
+owner: Edwardxlai
+repo: Edwardxlai/easyread
+url: https://github.com/Edwardxlai/easyread
+homepage: https://edwardxlai.github.io/easyread/
+description: 把英文论文读成舒服的中文：本地 PDF 论文翻译、原文对照、边读边问 AI、文献管理。Read English papers in comfortable Chinese.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1174
+  forks: 101
+  openIssues: 7
+  pushedAt: 2026-11-10T06:05:40Z
+  createdAt: 2026-09-30T12:52:24Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - TypeScript
+    - CSS
+    - SCSS
+    - HTML
+  latestRelease:
+    tag: v1.4.7
+    publishedAt: 2026-11-07T10:50:51Z
+  defaultBranch: main
+  headSha: 3cd21f5e5a87a6d71268a2fbdbfb527a42e1f516
+  isTemplate: false
+  topics:
+    - academic
+    - arxiv
+    - chinese
+    - claude-code
+    - codex
+    - electron
+    - llm
+    - paper-reading
+    - pdf-translator
+    - reference-manager
+    - research-tool
+    - translation
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:12.221Z

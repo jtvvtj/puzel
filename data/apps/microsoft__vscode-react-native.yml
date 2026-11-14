@@ -1,0 +1,76 @@
+id: microsoft__vscode-react-native
+name: vscode-react-native
+owner: microsoft
+repo: microsoft/vscode-react-native
+url: https://github.com/microsoft/vscode-react-native
+homepage: https://marketplace.visualstudio.com/items?itemName=vsmobile.vscode-react-native
+description: VSCode extension for React Native - supports debugging and editor integration
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - typescript
+  - react
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 2733
+  forks: 304
+  openIssues: 14
+  pushedAt: 2026-11-13T05:59:28Z
+  createdAt: 2016-01-20T21:10:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Ruby
+    - Shell
+    - Batchfile
+  latestRelease:
+    tag: 1.14.2
+    publishedAt: 2026-10-10T06:36:17Z
+  defaultBranch: master
+  headSha: 78fa7d36666a803c55c297136328409831236681
+  isTemplate: false
+  topics:
+    - vscode
+    - extension
+    - react-native
+    - expo
+    - debugger
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 6
+    deps: 1139
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 9
+  ci: 2
+  license: 3
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:02.572Z

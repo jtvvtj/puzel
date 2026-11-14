@@ -1,0 +1,74 @@
+id: rip-comm__sossoldi
+name: sossoldi
+owner: RIP-Comm
+repo: RIP-Comm/sossoldi
+url: https://github.com/RIP-Comm/sossoldi
+homepage: https://rip-comm.github.io/sossoldi/
+description: '"Sossoldi" is a wealth management / personal finance / Net Worth tracking app, made with Flutter.'
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - finance
+stack:
+  - flutter
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 1417
+  forks: 217
+  openIssues: 26
+  pushedAt: 2026-11-06T18:38:16Z
+  createdAt: 2022-09-05T16:26:53Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Python
+    - C++
+    - CMake
+    - Swift
+    - Ruby
+  latestRelease:
+    tag: 1.0.0
+    publishedAt: 2026-08-20T20:59:47Z
+  defaultBranch: main
+  headSha: 2e0c2aed593ebd198e77d39e8a1249e9adc13c24
+  isTemplate: false
+  topics:
+    - dart
+    - flutter
+    - personal-finance
+    - wealth-management
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 5
+    total: 19
+    deps: 227
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 12.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -5
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:50.817Z

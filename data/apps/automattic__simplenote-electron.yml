@@ -46,10 +46,17 @@ security:
   scorecard: 5
   scorecardDate: 2026-10-19
   scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 24
+    total: 72
+    deps: 1594
+    date: 2026-11-14
 ci:
   state: pending
 verify: null
-score: 72
+score: 62
 scoreBreakdown:
   stars: 16.9
   recency: 20
@@ -60,7 +67,7 @@ scoreBreakdown:
   releases: 5
   securityPolicy: 0
   dependencyBot: 5
-  vulns: 0
+  vulns: -10
 tier: T1
 top: false
 updatedAt: 2026-11-14T00:35:42.131Z

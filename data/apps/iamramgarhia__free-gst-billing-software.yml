@@ -1,0 +1,93 @@
+id: iamramgarhia__free-gst-billing-software
+name: Free-GST-Billing-Software
+owner: IamRamgarhia
+repo: IamRamgarhia/Free-GST-Billing-Software
+url: https://github.com/IamRamgarhia/Free-GST-Billing-Software
+homepage: https://dicecodes.com/free-gst-software-documentation/
+description: "Free invoice builder & GST billing software for India. Make GST invoices, quotations, bills of supply and credit notes as PDF; GSTR-1/3B reports. Free invoice maker for shops, freelancers & small businesses. Free Tally alternative: open source, 100% offline, no signup, no limits."
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - docs
+  - finance
+stack:
+  - react
+  - express
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 502
+  forks: 211
+  openIssues: 41
+  pushedAt: 2026-11-14T05:01:17Z
+  createdAt: 2026-03-15T08:37:48Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - PowerShell
+    - Shell
+    - HTML
+    - Inno Setup
+  latestRelease:
+    tag: v1.10.84
+    publishedAt: 2026-11-07T10:48:27Z
+  defaultBranch: main
+  headSha: 2547d5199bce784f1991602b084919adb8bdec9f
+  isTemplate: false
+  topics:
+    - gst
+    - billing-software-open-source
+    - gst-billing
+    - hsn-code
+    - india
+    - invoice-generator
+    - multi-currency
+    - offline
+    - pwa
+    - tax-invoice
+    - free-gst-software
+    - gstr-1
+    - gstr-3b
+    - accounting-software
+    - billing-software
+    - free-invoice
+    - invoice-builder
+    - invoice-maker
+    - small-business
+    - tally-alternative
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 622
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:27.310Z

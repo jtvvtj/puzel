@@ -1,0 +1,91 @@
+id: webiny__webiny-js
+name: webiny-js
+owner: webiny
+repo: webiny/webiny-js
+url: https://github.com/webiny/webiny-js
+homepage: https://www.webiny.com
+description: Open-source, self-hosted CMS platform on AWS serverless (Lambda, DynamoDB, S3). TypeScript framework with multi-tenancy, lifecycle hooks, GraphQL API, and AI-assisted development via MCP server. Built for developers at large organizations.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - ai
+stack:
+  - nextjs
+  - react
+  - graphql
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 8054
+  forks: 683
+  openIssues: 344
+  pushedAt: 2026-11-13T21:05:45Z
+  createdAt: 2018-01-09T13:09:44Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - MDX
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v6.5.1
+    publishedAt: 2026-10-28T10:41:36Z
+  defaultBranch: next
+  headSha: 294c58035ba3042666834f57f98127d5ebd9ebbd
+  isTemplate: false
+  topics:
+    - graphql
+    - react
+    - serverless
+    - nodejs
+    - cms
+    - typescript
+    - lambda
+    - lambda-functions
+    - serverless-architectures
+    - headless-cms
+    - aws
+    - aws-lambda
+    - ai-assisted-development
+    - mcp
+    - multi-tenant
+    - nextjs
+    - open-source
+    - white-label
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.3
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 6
+    deps: 2318
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 18.4
+  recency: 20
+  scorecard: 9.5
+  ci: 2
+  license: 3
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:28.296Z

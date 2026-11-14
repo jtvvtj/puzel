@@ -1,0 +1,75 @@
+id: classicpress__classicpress
+name: ClassicPress
+owner: ClassicPress
+repo: ClassicPress/ClassicPress
+url: https://github.com/ClassicPress/ClassicPress
+homepage: https://www.classicpress.net
+description: The CMS for Creators. Stable. Lightweight. Instantly Familiar. Forked from WordPress.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack: []
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 865
+  forks: 133
+  openIssues: 19
+  pushedAt: 2026-11-14T09:06:30Z
+  createdAt: 2018-08-29T10:02:51Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - SCSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: 2.7.4+dev
+    publishedAt: 2026-10-21T15:50:36Z
+  defaultBranch: develop
+  headSha: 26ae9bd9306f01956f621788f3590799179134f0
+  isTemplate: false
+  topics:
+    - php
+    - classicpress
+    - blogging
+    - cms
+    - cms-framework
+    - website-development
+    - wordpress
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 46
+    total: 98
+    deps: 960
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.3
+  recency: 20
+  scorecard: 9.8
+  ci: 6
+  license: 8
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:48.286Z

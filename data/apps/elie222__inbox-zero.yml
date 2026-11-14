@@ -1,0 +1,97 @@
+id: elie222__inbox-zero
+name: inbox-zero
+owner: elie222
+repo: elie222/inbox-zero
+url: https://github.com/elie222/inbox-zero
+homepage: https://getinboxzero.com
+description: The world's best AI personal assistant for email. Open source app to help you reach inbox zero fast.
+kind: app
+platforms:
+  - web
+categories:
+  - productivity
+  - ai
+  - email
+stack:
+  - nextjs
+  - react
+  - prisma
+  - postgres
+  - tailwind
+  - shadcn
+  - stripe
+  - typescript
+  - docker
+  - kubernetes
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 13019
+  forks: 1672
+  openIssues: 100
+  pushedAt: 2026-11-13T22:35:44Z
+  createdAt: 2023-07-12T15:34:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - PLpgSQL
+    - Bluespec
+    - CSS
+  latestRelease:
+    tag: desktop-v0.1.26
+    publishedAt: 2026-11-12T11:49:12Z
+  defaultBranch: main
+  headSha: 93fd893e96fb72bb3f3364ab447b5412691e5514
+  isTemplate: false
+  topics:
+    - ai
+    - email
+    - nextjs
+    - openai
+    - prisma
+    - productivity
+    - tailwind
+    - typescript
+    - turborepo
+    - shadcn-ui
+    - upstash
+    - gmail
+    - loops
+    - postgresql
+    - posthog
+    - resend
+    - tinybird
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 8
+    total: 17
+    deps: 2644
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 20.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -8
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:43:26.737Z

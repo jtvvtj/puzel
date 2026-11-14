@@ -1,0 +1,66 @@
+id: phprs-cms__kaletacms
+name: kaletacms
+owner: phprs-cms
+repo: phprs-cms/kaletacms
+url: https://github.com/phprs-cms/kaletacms
+homepage: https://kaletacms.com
+description: Kaleta – an open-source CMS for business websites with a visual page builder, a token design system and Claude over MCP
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack: []
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 127
+  forks: 6
+  openIssues: 1
+  pushedAt: 2026-11-13T08:28:31Z
+  createdAt: 2026-09-24T16:08:57Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Shell
+    - JavaScript
+    - CSS
+    - HTML
+    - Python
+  latestRelease:
+    tag: v3.40.0
+    publishedAt: 2026-11-12T21:15:51Z
+  defaultBranch: main
+  headSha: 5d8d5832c0eec0b4a08c8976e4226c2737579072
+  isTemplate: false
+  topics:
+    - cms
+    - mcp
+    - page-builder
+    - php
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 3.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:07:28.734Z

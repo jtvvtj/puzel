@@ -1,0 +1,86 @@
+id: foss42__apidash
+name: apidash
+owner: foss42
+repo: foss42/apidash
+url: https://github.com/foss42/apidash
+homepage: https://apidash.dev
+description: API Dash is a beautiful AI-powered open-source cross-platform (Desktop & Mobile) API Client built using Flutter which can help you easily create & customize your HTTP & GraphQL API requests, visually inspect responses and generate API integration code. A lightweight alternative to postman/insomnia.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - devtools
+  - ai
+stack:
+  - flutter
+  - graphql
+license: Apache-2.0
+sources:
+  - awesome-flutter
+  - github-search
+metrics:
+  stars: 2964
+  forks: 1061
+  openIssues: 124
+  pushedAt: 2026-10-24T06:57:01Z
+  createdAt: 2023-03-04T05:04:36Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Shell
+  latestRelease:
+    tag: v0.3.0
+    publishedAt: 2023-11-29T12:07:18Z
+  defaultBranch: main
+  headSha: f9f8b61615f18304c640d0c0f2d98a9924c196a9
+  isTemplate: false
+  topics:
+    - api
+    - api-client
+    - flutter
+    - dart
+    - http-client
+    - http-requests
+    - developer-tools
+    - flutter-apps
+    - flutter-desktop
+    - postman
+    - api-testing
+    - rest-api
+    - server-sent-events
+    - websocket
+    - graphql
+    - graphql-api
+    - graphql-client
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8
+  scorecardDate: 2026-11-01T05:31:53Z
+  scorecardVulns: 10
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 304
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 12
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:50.817Z

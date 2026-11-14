@@ -1,0 +1,86 @@
+id: timhartmann7__omnyssh
+name: omnyssh
+owner: timhartmann7
+repo: timhartmann7/omnyssh
+url: https://github.com/timhartmann7/omnyssh
+homepage: null
+description: Fast, open-source SSH client and server manager for macOS, Windows and Linux. Desktop GUI and terminal TUI with a live metrics dashboard, tabbed terminal, SFTP file manager, port forwarding, one-click SSH keys and snippets. Built in Rust.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - dashboard
+  - analytics
+stack:
+  - svelte
+  - tauri
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1311
+  forks: 75
+  openIssues: 35
+  pushedAt: 2026-10-09T08:23:10Z
+  createdAt: 2026-04-19T05:02:19Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Svelte
+    - Shell
+    - CSS
+    - Nix
+  latestRelease:
+    tag: v1.1.5
+    publishedAt: 2026-10-09T08:31:50Z
+  defaultBranch: main
+  headSha: 06caf7e2391a9477c8fdfee3c61c5271b0c08e9c
+  isTemplate: false
+  topics:
+    - rust
+    - sftp
+    - ssh
+    - ssh-client
+    - ssh-manager
+    - terminal
+    - tui
+    - cross-platform
+    - desktop-app
+    - devops
+    - gui
+    - homelab
+    - port-forwarding
+    - server-monitoring
+    - sftp-client
+    - ssh-tunnel
+    - sysadmin
+    - tauri
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 11.8
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:24.187Z

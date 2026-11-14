@@ -1,0 +1,96 @@
+id: onlook-dev__onlook
+name: onlook
+owner: onlook-dev
+repo: onlook-dev/onlook
+url: https://github.com/onlook-dev/onlook
+homepage: https://onlook.com
+description: "The Developer Tool for Visual Engineers • An Open-Source AI-First Design tool • Visually build, style, and edit your code with AI • World's best, top-most agent recommended #1 Developer tool for Designers and Visual Engineers to design with Real Code."
+kind: app
+platforms:
+  - web
+categories:
+  - devtools
+  - ai
+  - design
+stack:
+  - nextjs
+  - react
+  - supabase
+  - tailwind
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 27204
+  forks: 2145
+  openIssues: 310
+  pushedAt: 2026-10-21T20:42:29Z
+  createdAt: 2024-06-25T19:16:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - PLpgSQL
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v0.2.32
+    publishedAt: 2025-07-17T18:36:21Z
+  defaultBranch: main
+  headSha: 423e2e924366419e418ee049093872d535eea41a
+  isTemplate: false
+  topics:
+    - react
+    - typescript
+    - tailwindcss
+    - nextjs
+    - design
+    - frontend
+    - ui
+    - figma
+    - cursor
+    - ide
+    - design-to-code
+    - vibe-coding
+    - supabase
+    - ai
+    - vibecoding
+    - claude-code
+    - codex
+    - design-system
+    - design-tool
+    - visual-engineering
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 18
+    total: 48
+    deps: 29
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 22.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.4
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:02.684Z

@@ -1,0 +1,95 @@
+id: builderio__builder
+name: builder
+owner: BuilderIO
+repo: BuilderIO/builder
+url: https://github.com/BuilderIO/builder
+homepage: https://builder.io
+description: Visual Development for React, Vue, Svelte, Qwik, and more
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+categories:
+  - landing
+  - blog-cms
+  - devtools
+  - ai
+stack:
+  - nextjs
+  - svelte
+  - react-native
+  - react
+  - vue
+  - angular
+  - qwik
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 8892
+  forks: 1170
+  openIssues: 69
+  pushedAt: 2026-11-13T09:30:43Z
+  createdAt: 2019-01-30T23:06:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Vue
+    - Svelte
+    - CSS
+    - Kotlin
+  latestRelease:
+    tag: "@builder.io/sdk-vue@5.4.4"
+    publishedAt: 2026-11-12T10:22:05Z
+  defaultBranch: main
+  headSha: 4f46c3a252db5a0cca85e8879ef3a31055a7a0d8
+  isTemplate: false
+  topics:
+    - react
+    - webcomponents
+    - wysiwyg
+    - frontend
+    - angular
+    - vue
+    - shopify
+    - next-js
+    - landing-pages
+    - page-builder
+    - drag-drop
+    - builder
+    - headless
+    - cms
+    - headless-cms
+    - react-native
+    - gatsby
+    - pwa
+    - nocode
+    - qwik
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 87
+scoreBreakdown:
+  stars: 18.8
+  recency: 20
+  scorecard: 9.3
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:55.435Z

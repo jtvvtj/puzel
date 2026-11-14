@@ -1,0 +1,83 @@
+id: runzhliu__deepseek-harness-docker
+name: deepseek-harness-docker
+owner: runzhliu
+repo: runzhliu/deepseek-harness-docker
+url: https://github.com/runzhliu/deepseek-harness-docker
+homepage: null
+description: Community Docker and Kubernetes packaging for DeepSeek Harness (@deepseek-ai/dsh), with a hardened image, Compose stack, Helm chart, Web UI, and headless CLI.
+kind: app
+platforms:
+  - cli
+categories:
+  - blog-cms
+  - ai
+  - media
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 172
+  forks: 22
+  openIssues: 2
+  pushedAt: 2026-11-13T09:23:58Z
+  createdAt: 2026-08-13T15:41:41Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+    - Dockerfile
+    - Makefile
+    - TypeScript
+    - Go Template
+  latestRelease:
+    tag: image-v0.1.5-alpha.2-r1
+    publishedAt: 2026-09-10T01:54:43Z
+  defaultBranch: main
+  headSha: 52b155d941d0a1fea75d494638d784d3edcd165a
+  isTemplate: false
+  topics:
+    - agent-runtime
+    - ai-agents
+    - cli
+    - deepseek
+    - deepseek-ai
+    - deepseek-harness
+    - docker
+    - docker-compose
+    - docker-image
+    - dockerfile
+    - dsh
+    - dsh-plugin
+    - helm
+    - kubernetes
+    - llm
+    - host-self
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 4.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:55.050Z

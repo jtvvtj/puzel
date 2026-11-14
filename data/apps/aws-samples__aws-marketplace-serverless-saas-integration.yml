@@ -1,0 +1,72 @@
+id: aws-samples__aws-marketplace-serverless-saas-integration
+name: aws-marketplace-serverless-saas-integration
+owner: aws-samples
+repo: aws-samples/aws-marketplace-serverless-saas-integration
+url: https://github.com/aws-samples/aws-marketplace-serverless-saas-integration
+homepage: null
+description: Example of serverless integration for SaaS products listed on the AWS Marketplace.
+kind: example
+platforms:
+  - web
+categories:
+  - saas
+  - ecommerce
+stack: []
+license: MIT-0
+sources:
+  - github-search
+metrics:
+  stars: 156
+  forks: 88
+  openIssues: 28
+  pushedAt: 2026-11-11T21:50:34Z
+  createdAt: 2020-07-16T12:51:45Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Jupyter Notebook
+    - Python
+    - Shell
+  latestRelease:
+    tag: sns-topic-integration
+    publishedAt: 2026-04-08T11:08:42Z
+  defaultBranch: master
+  headSha: 3a55024746906e521eb8df669e917435df22ab25
+  isTemplate: false
+  topics:
+    - aws
+    - marketplace
+    - saas
+    - serverless
+    - aws-marketplace
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 3
+    deps: 122
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:54.266Z

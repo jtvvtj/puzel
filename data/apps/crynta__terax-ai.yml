@@ -1,0 +1,81 @@
+id: crynta__terax-ai
+name: terax-ai
+owner: crynta
+repo: crynta/terax-ai
+url: https://github.com/crynta/terax-ai
+homepage: https://terax.app
+description: Lightweight (7MB) terminal-first AI-native development environment
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 9473
+  forks: 1063
+  openIssues: 283
+  pushedAt: 2026-11-12T23:24:56Z
+  createdAt: 2026-04-21T18:33:12Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Python
+    - Zig
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.9.0
+    publishedAt: 2026-10-16T11:55:46Z
+  defaultBranch: main
+  headSha: f7bee29d8690aa0afe37ed8b4c94daeb5b0211ad
+  isTemplate: false
+  topics:
+    - ai
+    - code-editor
+    - linux
+    - macos
+    - rust
+    - tauri
+    - terminal
+    - windows
+    - reactjs
+    - agents
+    - libghostty
+    - webgpu
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 19
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:57.504Z

@@ -1,0 +1,97 @@
+id: miguelmedeiros__ghostly
+name: ghostly
+owner: MiguelMedeiros
+repo: MiguelMedeiros/ghostly
+url: https://github.com/MiguelMedeiros/ghostly
+homepage: https://ghostly.tools
+description: End-to-end encrypted, peer-to-peer messenger with a built-in wallet and verifiable identities. No server, no account.
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - chat
+  - finance
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 67
+  forks: 12
+  openIssues: 2
+  pushedAt: 2026-11-14T08:46:39Z
+  createdAt: 2026-02-22T01:53:44Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - CSS
+    - Kotlin
+    - HTML
+  latestRelease:
+    tag: v1.11.3
+    publishedAt: 2026-11-13T15:08:33Z
+  defaultBranch: dev
+  headSha: 3f13b4a6f2945ff9f68af240bf1a570df1cda691
+  isTemplate: false
+  topics:
+    - chat
+    - dht
+    - encrypted
+    - p2p
+    - pkarr
+    - privacy
+    - react
+    - rust
+    - tauri
+    - webrtc
+    - bitcoin
+    - cashu
+    - cli
+    - end-to-end-encryption
+    - iroh
+    - lightning
+    - messenger
+    - nostr
+    - peer-to-peer
+    - wallet
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 11
+    deps: 2408
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 1.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:49:52.573Z

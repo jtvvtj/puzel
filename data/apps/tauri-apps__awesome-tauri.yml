@@ -1,0 +1,57 @@
+id: tauri-apps__awesome-tauri
+name: awesome-tauri
+owner: tauri-apps
+repo: tauri-apps/awesome-tauri
+url: https://github.com/tauri-apps/awesome-tauri
+homepage: null
+description: 🚀 Awesome Tauri Apps, Plugins and Resources
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - tauri
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 8176
+  forks: 739
+  openIssues: 0
+  pushedAt: 2026-08-24T10:14:22Z
+  createdAt: 2022-01-22T16:25:58Z
+  primaryLanguage: null
+  languages: []
+  latestRelease: null
+  defaultBranch: dev
+  headSha: a68d51963d5aea5e1cf2149cce4ac752166e2587
+  isTemplate: false
+  topics:
+    - awesome
+    - awesome-list
+    - tauri
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 18.4
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:57.505Z

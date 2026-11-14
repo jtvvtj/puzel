@@ -6,6 +6,7 @@
 import { readdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import type { DiscoveredFile, EnrichedFile, ScorecardEntry } from '../src/cache-types'
+import type { OsvCache } from '../src/osv'
 import { buildEntry, readEntry, readTop, scoreInputOf, writeEntry } from '../src/entry'
 import { repoId } from '../src/github'
 import { DATA_DIR, P, log, readJson, writeJson } from '../src/paths'
@@ -17,6 +18,7 @@ function main() {
   const enr = readJson<EnrichedFile | null>(P.enriched, null)
   if (!disc || !enr) throw new Error('Faltan .cache/discovered.json o .cache/enriched.json (corre discover + enrich).')
   const sc = readJson<Record<string, ScorecardEntry>>(P.scorecard, {})
+  const osv = readJson<OsvCache>(P.osv, { repos: {}, vulns: {} }).repos
   const top = readTop()
   const topById = new Map(top.apps.map((t) => [t.id, t]))
 
@@ -42,7 +44,7 @@ function main() {
     const e = enr.repos[canon]!
     const id = repoId(e.full)
     const t = topById.get(id)
-    const reason = exclusionReason(scoreInputOf(e, sc[canon]), now)
+    const reason = exclusionReason(scoreInputOf(e, sc[canon], osv[canon]), now)
     // El top curado se indexa siempre que no esté archivado/sin licencia (se marca igual).
     if (reason && !(t && reason !== 'archived' && reason !== 'no-license')) {
       excluded[reason] = (excluded[reason] ?? 0) + 1
@@ -53,7 +55,7 @@ function main() {
       continue
     }
     const prev = readEntry(id)
-    const entry = buildEntry({ e, sources: [...m.sources], tags: [...m.tags], sc: sc[canon], prev, top: t, now })
+    const entry = buildEntry({ e, sources: [...m.sources], tags: [...m.tags], sc: sc[canon], osv: osv[canon], prev, top: t, now })
     scored.push(entry)
     // YAML versionado solo para lo que vale la pena revisar: T1+, top curado o verificado.
     if (entry.tier !== 'T0' || entry.top || entry.verify) {

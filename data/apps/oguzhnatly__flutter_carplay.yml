@@ -1,0 +1,88 @@
+id: oguzhnatly__flutter_carplay
+name: flutter_carplay
+owner: oguzhnatly
+repo: oguzhnatly/flutter_carplay
+url: https://github.com/oguzhnatly/flutter_carplay
+homepage: https://pub.dev/packages/flutter_carplay
+description: 🚗 Apple CarPlay and Android Auto for Flutter Apps. Aims to make it safe to use apps made with Flutter in the car by integrating with CarPlay and Android Auto.
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - flutter
+  - swiftui
+  - kotlin-android
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 529
+  forks: 121
+  openIssues: 5
+  pushedAt: 2026-10-06T15:28:07Z
+  createdAt: 2021-08-28T09:38:50Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Swift
+    - Kotlin
+    - Ruby
+    - Objective-C
+  latestRelease:
+    tag: v1.7.1
+    publishedAt: 2026-10-06T15:28:10Z
+  defaultBranch: master
+  headSha: f17ca900b80eba669f0e10a17cad660eb65fe7d0
+  isTemplate: false
+  topics:
+    - flutter
+    - flutter-package
+    - flutter-plugin
+    - flutter-apps
+    - dart
+    - dart-package
+    - apple
+    - carplay
+    - ios
+    - ios-swift
+    - ios14
+    - swift
+    - swift5
+    - googleflutter
+    - android
+    - android-auto
+    - android-automotive
+    - android-automotive-os
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 45
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 8.5
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:30.093Z

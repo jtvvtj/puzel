@@ -1,0 +1,78 @@
+id: chthollyphile__folia-major
+name: folia-major
+owner: chthollyphile
+repo: chthollyphile/folia-major
+url: https://github.com/chthollyphile/folia-major
+homepage: https://folia-site.cielaniska.top/
+description: 专注于绚丽的歌词动画效果的本地音乐/navidrome/第三方多平台在线音乐播放器 A multi-platform music player for local files, Navidrome, and online streaming services, featuring stunning animated lyrics.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+  - media
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 12588
+  forks: 1380
+  openIssues: 77
+  pushedAt: 2026-11-14T02:23:47Z
+  createdAt: 2025-11-28T11:58:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - C++
+    - Rust
+  latestRelease:
+    tag: v0.7.28
+    publishedAt: 2026-11-11T16:00:51Z
+  defaultBranch: main
+  headSha: 77d52a3168ab2608174d2e5ad6d51b7bc8befd11
+  isTemplate: false
+  topics:
+    - ai
+    - music
+    - player
+    - pwa
+    - react
+    - typescript
+    - vercel-deployment
+    - music-player
+    - navidrome-client
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 20
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:55.435Z

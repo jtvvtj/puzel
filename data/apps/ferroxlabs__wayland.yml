@@ -1,0 +1,79 @@
+id: ferroxlabs__wayland
+name: wayland
+owner: FerroxLabs
+repo: FerroxLabs/wayland
+url: https://github.com/FerroxLabs/wayland
+homepage: https://getwayland.com
+description: Wayland - The AI Agent That Perceives. Reasons. Acts. Evolves.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - express
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 619
+  forks: 113
+  openIssues: 79
+  pushedAt: 2026-11-13T13:26:01Z
+  createdAt: 2026-06-05T17:38:22Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - Rust
+    - Python
+  latestRelease:
+    tag: v0.13.2
+    publishedAt: 2026-09-22T13:01:06Z
+  defaultBranch: main
+  headSha: 4c030c7b01c241df7b6e3535635a970f10d781af
+  isTemplate: false
+  topics:
+    - acp
+    - agent-orchestration
+    - ai-agent
+    - claude-code
+    - desktop-app
+    - electron
+    - llm
+    - local-first
+    - mcp
+    - rust
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 9.1
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:42.417Z

@@ -1,0 +1,76 @@
+id: moekoemusic__moekoemusic
+name: MoeKoeMusic
+owner: MoeKoeMusic
+repo: MoeKoeMusic/MoeKoeMusic
+url: https://github.com/MoeKoeMusic/MoeKoeMusic
+homepage: https://Music.MoeKoe.cn
+description: "一款开源简洁高颜值的酷狗第三方客户端 An open-source, concise, and aesthetically pleasing third-party client for KuGou that supports  Windows / macOS / Linux / Web :electron:"
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - vue
+  - electron
+  - express
+  - vite
+  - docker
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 7167
+  forks: 452
+  openIssues: 5
+  pushedAt: 2026-11-10T06:30:33Z
+  createdAt: 2024-11-02T06:22:01Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - JavaScript
+    - SCSS
+    - HTML
+    - Dockerfile
+    - NSIS
+  latestRelease:
+    tag: v1.7.2
+    publishedAt: 2026-11-08T04:00:26Z
+  defaultBranch: main
+  headSha: b54826180ff6b11b5f2e9e7672ad33b11cfd92d4
+  isTemplate: false
+  topics:
+    - kugou
+    - music
+    - linux
+    - macos
+    - vue3
+    - windows
+    - moekoe
+    - electron
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:55.434Z

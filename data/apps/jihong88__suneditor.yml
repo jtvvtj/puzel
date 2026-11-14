@@ -1,0 +1,81 @@
+id: jihong88__suneditor
+name: suneditor
+owner: JiHong88
+repo: JiHong88/suneditor
+url: https://github.com/JiHong88/suneditor
+homepage: https://suneditor.com
+description: A modular WYSIWYG HTML editor with zero runtime dependencies. Everything included, enable only what you need.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2032
+  forks: 356
+  openIssues: 4
+  pushedAt: 2026-11-11T22:13:57Z
+  createdAt: 2017-04-13T09:07:41Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: 3.4.3
+    publishedAt: 2026-11-07T17:50:34Z
+  defaultBranch: master
+  headSha: d42985b25e5d5171cec05bbc1feecf50feb66d06
+  isTemplate: false
+  topics:
+    - rich-text-editor
+    - contenteditable
+    - html-editor
+    - editor
+    - no-dependencies
+    - vanilla-javascript
+    - cms
+    - javascript
+    - markdown
+    - richtext
+    - text-editor
+    - typescript
+    - wysiwyg
+    - wysiwyg-editor
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 4
+    deps: 1129
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 13.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:37.886Z

@@ -1,0 +1,78 @@
+id: veloxbase__veloxdb
+name: veloxdb
+owner: veloxbase
+repo: veloxbase/veloxdb
+url: https://github.com/veloxbase/veloxdb
+homepage: https://veloxdb.dev
+description: Database management, built for developers
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - dashboard
+stack:
+  - react
+  - tauri
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 924
+  forks: 64
+  openIssues: 6
+  pushedAt: 2026-10-27T12:02:24Z
+  createdAt: 2026-03-17T16:34:46Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: v0.4.1
+    publishedAt: 2026-10-18T00:21:48Z
+  defaultBranch: main
+  headSha: ed58ff79acba554dd56444e54f6cdca64dede246
+  isTemplate: false
+  topics:
+    - admin
+    - postgressql
+    - rust
+    - shadcn-ui
+    - tauri
+    - linux
+    - macos
+    - windows
+    - mysql
+    - sqlite
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:29.102Z

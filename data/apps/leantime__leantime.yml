@@ -17,6 +17,7 @@ stack:
 license: AGPL-3.0
 sources:
   - awesome-selfhosted
+  - awesome-flutter
 metrics:
   stars: 12099
   forks: 1181
@@ -64,6 +65,7 @@ security:
   scorecard: null
   scorecardDate: null
   scorecardVulns: null
+  osv: null
 ci:
   state: success
 verify: null

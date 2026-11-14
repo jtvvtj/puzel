@@ -1,0 +1,94 @@
+id: electerm__electerm
+name: electerm
+owner: electerm
+repo: electerm/electerm
+url: https://github.com/electerm/electerm
+homepage: https://electerm.org
+description: 📻Free and open-sourced terminal/ssh/sftp/ftp/telnet/serialport/RDP/VNC/Spice client(Linux, Mac, Windows, Android, HarmonyOS, iOS)
+kind: app
+platforms:
+  - web
+  - android
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - kotlin-android
+  - express
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 15626
+  forks: 1264
+  openIssues: 367
+  pushedAt: 2026-11-14T02:50:56Z
+  createdAt: 2017-10-07T09:54:11Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Stylus
+    - Shell
+    - Pug
+    - PowerShell
+  latestRelease:
+    tag: v5.10.0
+    publishedAt: 2026-11-10T00:43:27Z
+  defaultBranch: master
+  headSha: e25e213e472f54ad63642f257cf8456ba3116f5a
+  isTemplate: false
+  topics:
+    - electron
+    - electerm
+    - ssh
+    - sftp
+    - terminal
+    - linux-app
+    - macos-app
+    - open-source
+    - telnet
+    - serialport
+    - ftp
+    - rdp
+    - vnc
+    - ai
+    - mcp
+    - zmodem
+    - spice
+    - android
+    - harmonyos
+    - windows-app
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.1
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 16
+    total: 37
+    deps: 973
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 20.8
+  recency: 20
+  scorecard: 6.1
+  ci: 0
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:45.564Z

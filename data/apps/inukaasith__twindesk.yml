@@ -1,0 +1,93 @@
+id: inukaasith__twindesk
+name: TwinDesk
+owner: InukaAsith
+repo: InukaAsith/TwinDesk
+url: https://github.com/InukaAsith/TwinDesk
+homepage: https://twin-desk.vercel.app
+description: All your computers and your phone/iPhone, working as one desk. Screens, apps, files, clipboard, calls, texts, notifications, mouse and keyboard, shared between Mac, Windows, Linux , Android, Web and ios / ipados . Free and open source. No account, no cloud, and no shared network needed.
+kind: app
+platforms:
+  - ios
+  - android
+  - desktop
+categories:
+  - productivity
+  - files
+stack:
+  - electron
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 4037
+  forks: 313
+  openIssues: 24
+  pushedAt: 2026-11-14T08:13:15Z
+  createdAt: 2026-10-14T01:19:02Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Kotlin
+    - Swift
+    - C
+    - C#
+    - CSS
+  latestRelease:
+    tag: v3.0.0
+    publishedAt: 2026-11-09T18:13:14Z
+  defaultBranch: main
+  headSha: f1bc07771c42eec31e5c61f13b2447da6b0362d3
+  isTemplate: false
+  topics:
+    - linux
+    - macbook
+    - macos
+    - mouse-sharing
+    - productivity
+    - screen-sharing
+    - windows
+    - android
+    - connect
+    - electron
+    - kvm
+    - synergy-alternative
+    - kde-connect-alternative
+    - phone-link-alternative
+    - apple-ecosystem
+    - intel-unison-alternative
+    - ios
+    - ios-windows
+    - sidecar-alternative
+    - file-sharing
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 17
+    total: 34
+    deps: 709
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:46.109Z

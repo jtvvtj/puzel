@@ -1,0 +1,85 @@
+id: iskandaryv__meetingly-ai
+name: meetingly-ai
+owner: iskandaryv
+repo: iskandaryv/meetingly-ai
+url: https://github.com/iskandaryv/meetingly-ai
+homepage: https://meetinglyai.com
+description: "Open-source AI interview assistant and meeting copilot: live answers during Zoom, Google Meet and Teams calls, on-device transcription, hidden from screen sharing. Free Cluely, Interview Coder and Final Round AI alternative for Windows, macOS, Linux."
+kind: app
+platforms:
+  - desktop
+categories:
+  - docs
+  - ai
+stack:
+  - electron
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 655
+  forks: 31
+  openIssues: 5
+  pushedAt: 2026-11-13T07:41:24Z
+  createdAt: 2025-09-04T20:08:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Python
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v1.3.1
+    publishedAt: 2026-10-31T01:24:25Z
+  defaultBranch: main
+  headSha: fba3a2e43eb077a01409373553e44189d68d10b2
+  isTemplate: false
+  topics:
+    - cluely-alternative
+    - electron
+    - interview-assistant
+    - llm
+    - meeting-assistant
+    - ollama
+    - speech-to-text
+    - transcription
+    - ai-interview-assistant
+    - ai-meeting-assistant
+    - cluely
+    - cluely-clone
+    - coding-interview
+    - final-round-ai
+    - interview-coder
+    - interview-copilot
+    - meeting-notes
+    - open-source
+    - pluely
+    - parakeet-ai
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 9.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:32.745Z

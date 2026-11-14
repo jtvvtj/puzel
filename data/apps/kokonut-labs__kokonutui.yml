@@ -1,0 +1,77 @@
+id: kokonut-labs__kokonutui
+name: kokonutui
+owner: kokonut-labs
+repo: kokonut-labs/kokonutui
+url: https://github.com/kokonut-labs/kokonutui
+homepage: https://kokonutui.com
+description: Open-source collection of stunning Components built with Tailwind CSS, shadcn/ui and Motion to use on your websites
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2314
+  forks: 151
+  openIssues: 0
+  pushedAt: 2026-11-13T09:15:44Z
+  createdAt: 2024-11-01T15:37:10Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: d8162dfe2c052a796a74d217b1f06511f213e4e0
+  isTemplate: false
+  topics:
+    - components
+    - library
+    - nextjs
+    - tailwindcss
+    - framer-motion
+    - shadcn-ui
+    - react
+    - vercel
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 3
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 13.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:31.586Z

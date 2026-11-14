@@ -1,0 +1,78 @@
+id: coderluii__holyclaude
+name: HolyClaude
+owner: CoderLuii
+repo: CoderLuii/HolyClaude
+url: https://github.com/CoderLuii/HolyClaude
+homepage: https://holyclaude.coderluii.dev
+description: "AI coding workstation: Claude Code + web UI + 8 AI CLIs + headless browser + 50+ tools"
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - devtools
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2659
+  forks: 276
+  openIssues: 1
+  pushedAt: 2026-11-08T09:52:38Z
+  createdAt: 2026-03-22T01:03:18Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v1.6.9
+    publishedAt: 2026-11-06T08:49:40Z
+  defaultBranch: master
+  headSha: c87a6587d7ccdadd04a7b1c1d2dd1215c1d4e908
+  isTemplate: false
+  topics:
+    - ai
+    - ai-coding
+    - anthropic
+    - claude
+    - claude-code
+    - coding-agent
+    - container
+    - developer-tools
+    - devtools
+    - docker
+    - docker-compose
+    - gemini
+    - headless-browser
+    - openai
+    - playwright
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 14.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:53.563Z

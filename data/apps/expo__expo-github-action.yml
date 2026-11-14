@@ -1,0 +1,69 @@
+id: expo__expo-github-action
+name: expo-github-action
+owner: expo
+repo: expo/expo-github-action
+url: https://github.com/expo/expo-github-action
+homepage: null
+description: Expo GitHub Action makes it easy to automate EAS builds or updates
+kind: app
+platforms:
+  - ios
+  - android
+  - cli
+categories: []
+stack:
+  - expo
+  - typescript
+  - react-native
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1036
+  forks: 109
+  openIssues: 40
+  pushedAt: 2026-11-06T18:11:17Z
+  createdAt: 2018-12-15T13:52:53Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: 9.0.2
+    publishedAt: 2026-11-06T18:11:15Z
+  defaultBranch: main
+  headSha: 5273c2136bd09c2a341fe3340d3e767ce5a13015
+  isTemplate: false
+  topics:
+    - expo
+    - cli
+    - continuous-integration
+    - continuous-delivery
+    - github-actions
+    - actions
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.9
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11
+  recency: 20
+  scorecard: 5.9
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:09.825Z

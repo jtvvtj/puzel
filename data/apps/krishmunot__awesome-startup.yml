@@ -1,0 +1,74 @@
+id: krishmunot__awesome-startup
+name: awesome-startup
+owner: KrishMunot
+repo: KrishMunot/awesome-startup
+url: https://github.com/KrishMunot/awesome-startup
+homepage: null
+description: ":sunglasses: All the required resources to build your own startup"
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2402
+  forks: 324
+  openIssues: 4
+  pushedAt: 2026-08-26T21:03:38Z
+  createdAt: 2015-12-16T18:29:45Z
+  primaryLanguage: null
+  languages: []
+  latestRelease: null
+  defaultBranch: master
+  headSha: 7fdaf73d280ecc5d001ef152107600b6f6f4d4a9
+  isTemplate: false
+  topics:
+    - startup
+    - entrepreneurs
+    - engineering
+    - awesome
+    - awesome-list
+    - venture-capital
+    - free-software
+    - code
+    - startup-services
+    - hacktober
+    - hacktoberfest2020
+    - startups
+    - hacktoberfest
+    - ai
+    - ai-agents
+    - ai-tools
+    - discounts
+    - saas
+    - saas-platform
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 14
+  recency: 16
+  scorecard: 7.4
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:28.914Z

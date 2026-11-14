@@ -1,0 +1,79 @@
+id: robertg761__ha-desktop-widget
+name: HA-Desktop-Widget
+owner: Robertg761
+repo: Robertg761/HA-Desktop-Widget
+url: https://github.com/Robertg761/HA-Desktop-Widget
+homepage: hadesktopwidget.com
+description: Free, open-source Home Assistant desktop app and widget for Windows, macOS, and Linux. Control devices, view sensors, and pin entities to your desktop.
+kind: app
+platforms:
+  - desktop
+categories:
+  - dashboard
+  - iot
+stack:
+  - electron
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 103
+  forks: 7
+  openIssues: 0
+  pushedAt: 2026-11-14T02:55:58Z
+  createdAt: 2025-08-29T03:23:14Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - Python
+    - HTML
+    - QML
+    - PowerShell
+  latestRelease:
+    tag: v4.1.0
+    publishedAt: 2026-11-02T19:16:04Z
+  defaultBranch: main
+  headSha: a05e94c9126782ef6fa4347748e15c12e3608243
+  isTemplate: false
+  topics:
+    - dashboard
+    - desktop-app
+    - desktop-widget
+    - electron
+    - home-assistant
+    - home-automation
+    - iot
+    - linux
+    - macos
+    - rainmeter
+    - smart-home
+    - windows
+    - home-assistant-app
+    - home-assistant-desktop
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:52:50.958Z

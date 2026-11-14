@@ -1,0 +1,94 @@
+id: callstack__agent-device
+name: agent-device
+owner: callstack
+repo: callstack/agent-device
+url: https://github.com/callstack/agent-device
+homepage: https://agent-device.dev
+description: "Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on devices and simulators, locally or in the cloud."
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - cli
+categories:
+  - ai
+stack:
+  - react-native
+  - expo
+  - flutter
+  - typescript
+  - vite
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 5384
+  forks: 403
+  openIssues: 108
+  pushedAt: 2026-11-14T08:03:41Z
+  createdAt: 2026-01-30T18:41:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Swift
+    - Objective-C
+    - JavaScript
+    - Java
+    - Astro
+  latestRelease:
+    tag: v0.21.37
+    publishedAt: 2026-11-12T21:16:54Z
+  defaultBranch: main
+  headSha: d38e35e61193b2e7e10f46f433f86bbecf52c8d4
+  isTemplate: false
+  topics:
+    - agentic-ai
+    - agents
+    - automation
+    - mobile
+    - testing
+    - adb
+    - android-emulator
+    - e2e-testing
+    - expo
+    - ios-simulator
+    - mcp
+    - react-native
+    - xcuitest
+    - ai-agents
+    - flutter
+    - mobile-testing
+    - performance-optimization
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 9
+    deps: 1492
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 16.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:01.104Z

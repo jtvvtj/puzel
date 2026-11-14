@@ -1,0 +1,88 @@
+id: tiwe0__geochat
+name: GeoChat
+owner: tiwe0
+repo: tiwe0/GeoChat
+url: https://github.com/tiwe0/GeoChat
+homepage: https://chat-with-geogebra.com
+description: "Local-first AI math visualization desktop app: draw, analyze, and explain geometry with GeoGebra, Tauri, React, Bun, and native tool calling."
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+  - education
+stack:
+  - react
+  - tauri
+  - drizzle
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 127
+  forks: 39
+  openIssues: 1
+  pushedAt: 2026-11-05T14:15:57Z
+  createdAt: 2025-04-02T05:46:29Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - CSS
+    - Python
+    - Swift
+  latestRelease:
+    tag: v0.7.0
+    publishedAt: 2026-10-04T04:43:45Z
+  defaultBranch: master
+  headSha: 288b3b15be39312b2baf771eaf015f67b9f841a2
+  isTemplate: false
+  topics:
+    - geogebra
+    - llm
+    - ai-sdk
+    - artificial-intelligence
+    - bun
+    - desktop-app
+    - educational-software
+    - geometry
+    - local-first
+    - math
+    - math-education
+    - mathematics
+    - mcp
+    - react
+    - tauri
+    - tool-calling
+    - typescript
+    - visualization
+    - dsh-plugin
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:48:13.001Z
