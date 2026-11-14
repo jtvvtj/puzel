@@ -1,5 +1,5 @@
 /** Reglas compartidas (canvas + exportador) para nodos que vienen del registry. */
-import type { ManifestEntry } from './types'
+import type { ManifestEntry, ManifestLike } from './types'
 
 /** Prop interna que elige si un nodo se renderiza como componente (props editables) o como su demo. */
 export const VIEW_PROP = '_tghView'
@@ -60,3 +60,36 @@ export const slotKeys = (item: ManifestEntry) => Object.entries(item.props).filt
 
 /** Una licencia "restricted" (Commons Clause, no redistribuir…) en el item o su librería. */
 export const isRestricted = (item: ManifestEntry, libKind?: string) => item.source.licenseKind === 'restricted' || libKind === 'restricted'
+
+export type ExclusionInfo = { reason: 'restricted' | 'depends'; via?: string }
+
+/**
+ * Ids de items que hay que excluir cuando se pide "sin licencias restringidas": los restringidos
+ * (por item o por librería) y los que dependen de ellos vía `registryDependencies` (transitivo),
+ * porque sus imports quedarían rotos.
+ */
+export function restrictedClosure(manifest: ManifestLike): Map<string, ExclusionInfo> {
+  const libKind = new Map(manifest.libraries.map((l) => [l.library, l.licenseKind]))
+  const out = new Map<string, ExclusionInfo>()
+  for (const it of manifest.items) if (isRestricted(it, libKind.get(it.library))) out.set(it.id, { reason: 'restricted' })
+  let changed = true
+  while (changed) {
+    changed = false
+    for (const it of manifest.items) {
+      if (out.has(it.id)) continue
+      const via = it.registryDependencies.find((d) => out.has(d))
+      if (via) {
+        out.set(it.id, { reason: 'depends', via })
+        changed = true
+      }
+    }
+  }
+  return out
+}
+
+/** Texto del aviso cuando se excluye un item por licencia. */
+export function exclusionMessage(id: string, info: ExclusionInfo): string {
+  return info.reason === 'restricted'
+    ? `${id} tiene licencia restringida: se excluyó del proyecto exportado.`
+    : `${id} depende de ${info.via} (licencia restringida): se excluyó del proyecto exportado.`
+}

@@ -34,7 +34,7 @@ import { PRIMITIVES, PRIMITIVE_CATEGORY_LABELS, slugify, type ExportResult, type
 import frameCss from '@/lib/canvas/frame.css?inline'
 import { FrameDocContext } from '@/lib/canvas/frame-context'
 import { buildConfig, itemDefaultProps, sanitizeData } from '@/lib/canvas/config'
-import { buildProject, downloadBlob, pageSource } from '@/lib/canvas/export'
+import { buildProject, downloadBlob, pageSource, useExcludeRestricted } from '@/lib/canvas/export'
 import { items, itemsById, librariesById } from '@/lib/registry'
 import { Button, Dialog, MenuItem, Popover, toast } from '@/components/ui'
 import { CodeView } from '@/components/CodeView'
@@ -245,7 +245,7 @@ function HeaderActions() {
         <Code2 size={14} /> Código
       </Button>
       <ExportExpoButton getData={a.getData} projectName={slugify(a.projectName)} />
-      <Button size="sm" variant="primary" onClick={a.prepareExport} disabled={a.busy}>
+      <Button size="sm" variant="primary" onClick={a.prepareExport} disabled={a.busy} data-testid="canvas-export">
         <Download size={14} /> {a.busy ? 'Preparando…' : 'Exportar'}
       </Button>
     </div>
@@ -269,6 +269,9 @@ export function CanvasPage() {
   const [code, setCode] = useState<string | null>(null)
   const [exporting, setExporting] = useState<ExportResult | null>(null)
   const [busy, setBusy] = useState(false)
+  const [excludeRestricted, setExcludeRestricted] = useExcludeRestricted()
+  const excludeRef = useRef(excludeRestricted)
+  excludeRef.current = excludeRestricted
   const [projectsOpen, setProjectsOpen] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
   const started = useRef(false)
@@ -433,7 +436,7 @@ export function CanvasPage() {
       showCode: () => void pageSource(latest.current as unknown as PuckData).then((r) => setCode(r.code)),
       prepareExport: () => {
         setBusy(true)
-        buildProject(latest.current as unknown as PuckData, sessionRef.current?.name || 'mi-vista')
+        buildProject(latest.current as unknown as PuckData, sessionRef.current?.name || 'mi-vista', { excludeRestricted: excludeRef.current })
           .then(setExporting)
           .catch((e: unknown) => toast(`No se pudo exportar: ${(e as Error).message}`))
           .finally(() => setBusy(false))
@@ -502,7 +505,20 @@ export function CanvasPage() {
         )}
       </Dialog>
 
-      <ExportDialog result={exporting} onClose={() => setExporting(null)} />
+      <ExportDialog
+        result={exporting}
+        onClose={() => setExporting(null)}
+        excludeRestricted={excludeRestricted}
+        busy={busy}
+        onExcludeRestrictedChange={(v) => {
+          setExcludeRestricted(v)
+          setBusy(true)
+          buildProject(latest.current as unknown as PuckData, sessionRef.current?.name || 'mi-vista', { excludeRestricted: v })
+            .then(setExporting)
+            .catch((e: unknown) => toast(`No se pudo exportar: ${(e as Error).message}`))
+            .finally(() => setBusy(false))
+        }}
+      />
     </div>
   )
 }
