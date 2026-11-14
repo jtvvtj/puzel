@@ -3,21 +3,46 @@
   "title": "Flowbite · Contenedor interactivo",
   "description": "Contenedor que reimplementa en React (sin el paquete flowbite) los comportamientos data-* de Flowbite: dropdown, collapse, modal, drawer, accordion, tabs, carousel, tooltip, popover, speed dial, dismiss, contador y copiar. Lo usan los ejemplos interactivos de la librería.",
   "library": "flowbite",
-  "categories": ["layout", "misc"],
-  "tags": ["flowbite", "interactivo", "dropdown", "modal", "tabs", "accordion"],
-  "platforms": ["web"],
+  "categories": [
+    "layout",
+    "misc"
+  ],
+  "tags": [
+    "flowbite",
+    "interactivo",
+    "dropdown",
+    "modal",
+    "tabs",
+    "accordion"
+  ],
+  "platforms": [
+    "web"
+  ],
   "runtime": "react",
   "exportName": "FlowbiteScope",
-  "files": ["flowbite-scope.tsx"],
+  "files": [
+    "flowbite-scope.tsx"
+  ],
   "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [],
   "props": {
-    "children": { "type": "slot", "label": "Contenido" },
-    "className": { "type": "text", "label": "Clases del contenedor", "default": "contents" }
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "className": {
+      "type": "text",
+      "label": "Clases del contenedor",
+      "default": "contents"
+    }
   },
   "defaultProps": {},
-  "preview": { "height": 320, "layout": "centered", "theme": "both" },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
   "source": {
     "url": "https://flowbite.com/docs/getting-started/javascript/",
     "repo": "https://github.com/themesberg/flowbite",
@@ -26,6 +51,6 @@
     "author": "Themesberg (Bergside Inc.)",
     "attribution": "Basado en la API data-* de Flowbite (MIT)"
   },
-  "status": "untested",
+  "status": "ok",
   "addedAt": "2026-11-14"
 }

@@ -56,7 +56,7 @@
     "licenseKind": "permissive",
     "author": "Ephraim Duncan"
   },
-  "status": "untested",
+  "status": "ok",
   "addedAt": "2026-11-13",
   "demo": "demo.tsx"
 }

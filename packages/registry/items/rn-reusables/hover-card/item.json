@@ -50,6 +50,6 @@
     "author": "Founded Labs (React Native Reusables)",
     "attribution": "Port a StyleSheet (sin NativeWind) de Founded Labs (React Native Reusables), licencia MIT."
   },
-  "status": "untested",
+  "status": "ok",
   "addedAt": "2026-11-14"
 }
