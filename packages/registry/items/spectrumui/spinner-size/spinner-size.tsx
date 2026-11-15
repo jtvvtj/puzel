@@ -4,9 +4,9 @@ import { Spinner } from "@reg/shadcn/spinner/spinner";
 const SpinnerSize = () => {
   return (
     <div className="flex items-center gap-3">
-      <Spinner size="small" />
-      <Spinner size="medium" />
-      <Spinner size="large" />
+      <Spinner className="size-4" />
+      <Spinner className="size-6" />
+      <Spinner className="size-8" />
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import { CursorTrail } from './demo';
+import { CursorTrail } from './cursor-trail';
 import { PawPrintIcon } from 'lucide-react';
 
 export function CursorTrailDemo() {

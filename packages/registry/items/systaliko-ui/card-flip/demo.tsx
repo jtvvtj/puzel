@@ -4,7 +4,7 @@ import {
   CardFlip,
   CardFlipBack,
   CardFlipFront,
-} from './demo';
+} from './card-flip';
 import { Button } from '@reg/systaliko-ui/badge/badge';
 export function CardFlipDemo() {
   return (

@@ -3,7 +3,7 @@ import {
   CircleCards,
   CircleCardsWrapper,
   CircleItem,
-} from './demo';
+} from './circle-cards';
 
 export function CircleCardsDemo() {
   return (

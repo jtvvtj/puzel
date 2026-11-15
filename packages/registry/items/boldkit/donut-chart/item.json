@@ -16,6 +16,7 @@
   "files": [
     "donut-chart.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "recharts"
   ],

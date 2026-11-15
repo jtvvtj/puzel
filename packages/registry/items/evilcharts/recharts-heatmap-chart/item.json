@@ -16,6 +16,7 @@
   "files": [
     "recharts-heatmap-chart.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion",
     "recharts"

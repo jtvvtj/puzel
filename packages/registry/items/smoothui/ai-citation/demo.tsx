@@ -13,7 +13,7 @@ const BrandMark = ({ domain }: { domain: string }) => (
     className="size-full object-cover"
     draggable={false}
     height={28}
-    src={`https://img.logo.dev/${domain}?token=${process.env.NEXT_PUBLIC_LOGO_DEV_TOKEN}&size=28&retina=true`}
+    src={`https://www.google.com/s2/favicons?domain=${domain}&sz=64`}
     width={28}
   />
 );

@@ -3,7 +3,7 @@ import {
   CheckboxField,
   CheckboxIcon,
   Label,
-} from './demo';
+} from './checkbox-field';
 
 export function CheckboxFieldDemo() {
   return (

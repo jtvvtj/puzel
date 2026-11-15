@@ -1,6 +1,6 @@
 'use client';
 import { Slider } from '@reg/systaliko-ui/slider/slider';
-import { SlidingNumber } from './demo';
+import { SlidingNumber } from './sliding-number';
 import React from 'react';
 
 export function SlidingNumberDemo() {

@@ -16,6 +16,7 @@
   "files": [
     "sidebar.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "class-variance-authority",
     "lucide-react"

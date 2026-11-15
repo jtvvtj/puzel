@@ -16,6 +16,7 @@
   "files": [
     "toggle-group.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "class-variance-authority",
     "radix-ui"

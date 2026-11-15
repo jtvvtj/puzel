@@ -6,7 +6,7 @@ import {
   CardCurtainRevealDescription,
   CardCurtainRevealFooter,
   CardCurtainRevealTitle,
-} from './demo';
+} from './card-curtain-reveal';
 import { ArrowUpRight } from 'lucide-react';
 
 export const CardCurtainRevealDemo = () => {

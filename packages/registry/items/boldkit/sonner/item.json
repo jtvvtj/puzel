@@ -16,6 +16,7 @@
     "sonner.tsx",
     "use-theme.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "sonner"
   ],

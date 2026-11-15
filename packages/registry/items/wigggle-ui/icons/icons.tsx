@@ -152,6 +152,13 @@ export const Icons = {
       />
     </svg>
   ),
+  // usado por sale-sm-01; faltaba en el set vendorizado (triángulo de Vercel)
+  Vercel: (props: IconProps) => (
+    <svg {...props} viewBox="0 0 76 65" fill="currentColor">
+      <title>Vercel</title>
+      <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" />
+    </svg>
+  ),
   VercelMagic: (props: IconProps) => (
     <svg
       {...props}

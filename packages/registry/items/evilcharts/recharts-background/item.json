@@ -16,6 +16,7 @@
   "files": [
     "recharts-background.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "recharts"
   ],

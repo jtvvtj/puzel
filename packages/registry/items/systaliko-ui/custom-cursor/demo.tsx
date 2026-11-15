@@ -3,7 +3,7 @@ import { Button } from '@reg/systaliko-ui/badge/badge';
 import {
   CustomCursor,
   CustomCursorProvider,
-} from './demo';
+} from './custom-cursor';
 import { MapPinIcon } from 'lucide-react';
 
 export function CustomCursorDemo() {

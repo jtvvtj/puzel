@@ -17,10 +17,13 @@
   "files": [
     "sidebar.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "shadcn/sidebar"
+  ],
   "props": {},
   "defaultProps": {},
   "preview": {

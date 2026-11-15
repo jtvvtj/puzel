@@ -1,6 +1,6 @@
 'use client';
 
-import { RatingStars } from './demo';
+import { RatingStars } from './rating-stars';
 
 export const RatingStarsDemo = () => {
   return <RatingStars rating={4.5} className="text-primary" />;

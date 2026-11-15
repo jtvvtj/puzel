@@ -16,6 +16,7 @@
   "files": [
     "dashboard-sm-01.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [
     "shadcn/label",

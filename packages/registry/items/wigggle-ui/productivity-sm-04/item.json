@@ -16,6 +16,7 @@
   "files": [
     "productivity-sm-04.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [
     "shadcn/label",

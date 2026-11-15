@@ -16,6 +16,7 @@
   "files": [
     "stock-sm-05.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [
     "shadcn/label",

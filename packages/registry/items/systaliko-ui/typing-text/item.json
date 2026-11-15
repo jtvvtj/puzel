@@ -15,20 +15,25 @@
   "files": [
     "typing-text.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [],
   "props": {
     "text": {
-      "type": "text"
+      "type": "text",
+      "default": "Diseña, prueba y publica tus componentes en minutos."
     },
     "speed": {
-      "type": "number"
+      "type": "number",
+      "default": 40
     },
     "startDelay": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "showCursor": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "defaultProps": {},

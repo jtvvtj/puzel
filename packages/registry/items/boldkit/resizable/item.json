@@ -15,6 +15,7 @@
   "files": [
     "resizable.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react",
     "react-resizable-panels"

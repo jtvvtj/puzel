@@ -17,6 +17,7 @@
   "files": [
     "icons.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [],
   "props": {},

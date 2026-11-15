@@ -4,7 +4,7 @@ import {
   SlideshowImageContainer,
   SlideshowImageWrap,
   SlideshowIndicator,
-} from './demo';
+} from './slideshow';
 import Image from './next-image';
 
 const slides = [

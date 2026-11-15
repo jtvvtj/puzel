@@ -15,6 +15,7 @@
   "files": [
     "ai-core.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

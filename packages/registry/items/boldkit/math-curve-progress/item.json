@@ -16,6 +16,7 @@
     "math-curve-progress.tsx",
     "math-curves.ts"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "class-variance-authority"
   ],
@@ -24,10 +25,12 @@
   ],
   "props": {
     "value": {
-      "type": "number"
+      "type": "number",
+      "default": 65
     },
     "showValue": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     },
     "trackColor": {
       "type": "color"
@@ -36,7 +39,8 @@
       "type": "color"
     },
     "strokeWidth": {
-      "type": "number"
+      "type": "number",
+      "default": 3
     }
   },
   "defaultProps": {},

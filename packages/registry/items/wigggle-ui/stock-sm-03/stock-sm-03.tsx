@@ -1,7 +1,11 @@
 import { EyeIcon, TriangleIcon } from "lucide-react";
 
 import { Label } from "@reg/shadcn/label/label";
-import { cn, truncate } from "@reg/lib/utils";
+import { cn } from "@reg/lib/utils";
+
+// helper de wigggle-ui (no existe en @reg/lib/utils)
+const truncate = (str: string, length = 16) =>
+  str.length > length ? `${str.slice(0, length)}...` : str;
 import {
   Widget,
   WidgetContent,
