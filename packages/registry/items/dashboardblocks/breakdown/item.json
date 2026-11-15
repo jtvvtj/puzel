@@ -13,7 +13,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "BREAKDOWN_OTHER_COLOR",
+  "exportName": "BreakdownBar",
   "files": [
     "breakdown.tsx",
     "format.ts",
@@ -26,7 +26,13 @@
     "dashboardblocks/chart-panel",
     "dashboardblocks/table"
   ],
-  "props": {},
+  "props": {
+    "animated": {
+      "type": "boolean",
+      "label": "Animada",
+      "default": true
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 460,
@@ -42,5 +48,6 @@
   },
   "status": "broken",
   "addedAt": "2026-11-14",
-  "smokeError": "InvalidCharacterError: Failed to execute 'createElement' on 'Document': The tag name provided ('color-mix(in oklab, var(--color-muted-foreground) 35%, transparent)') is not a valid name.\n\nThe above error occurred in the <color-mix(in oklab, var(--color-muted-foreground) 35%, transparent)> component."
+  "smokeError": "InvalidCharacterError: Failed to execute 'createElement' on 'Document': The tag name provided ('color-mix(in oklab, var(--color-muted-foreground) 35%, transparent)') is not a valid name.\n\nThe above error occurred in the <color-mix(in oklab, var(--color-muted-foreground) 35%, transparent)> component.",
+  "demo": "demo.tsx"
 }
