@@ -58,8 +58,7 @@
     "licenseKind": "permissive",
     "author": "LGLabGreg"
   },
-  "status": "broken",
+  "status": "ok",
   "addedAt": "2026-11-14",
-  "smokeError": "?\n\n?\n\n?\n TypeError: Cannot read properties of undefined (reading '0')\n    at CommandMenu (http://localhost:5612/@fs/ruta/al/proyecto/packages/registry/items/dashboardblocks/command-menu/command-menu.tsx:53:23)\n    at Object.react_stack_bottom_frame (http://localhost:5612/node_modules/.vite/deps/clien",
   "demo": "demo.tsx"
 }

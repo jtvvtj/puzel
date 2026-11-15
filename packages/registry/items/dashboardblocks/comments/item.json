@@ -41,8 +41,7 @@
     "licenseKind": "permissive",
     "author": "LGLabGreg"
   },
-  "status": "broken",
+  "status": "ok",
   "addedAt": "2026-11-14",
-  "smokeError": "TypeError: Cannot read properties of undefined (reading 'avatar')\n\nThe above error occurred in the <CommentAvatar> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'avatar",
   "demo": "demo.tsx"
 }

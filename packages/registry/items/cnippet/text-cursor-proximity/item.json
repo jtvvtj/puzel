@@ -55,7 +55,6 @@
     "licenseKind": "permissive",
     "author": "Deepak Negi"
   },
-  "status": "broken",
-  "addedAt": "2026-11-14",
-  "smokeError": "Cannot read properties of undefined (reading 'current')"
+  "status": "ok",
+  "addedAt": "2026-11-14"
 }

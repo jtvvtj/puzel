@@ -43,7 +43,6 @@
     "licenseKind": "permissive",
     "author": "BoldKit"
   },
-  "status": "broken",
-  "addedAt": "2026-11-14",
-  "smokeError": "Error: Missing prop `type` expected on `ToggleGroup`\n\nThe above error occurred in the <ForwardRef(ToggleGroup)> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n Error: Missing prop `type` expected on `ToggleGroup`\n    at Toggle"
+  "status": "ok",
+  "addedAt": "2026-11-14"
 }
