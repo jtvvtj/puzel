@@ -17,6 +17,7 @@
   "files": [
     "progress-circle.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [],
   "props": {

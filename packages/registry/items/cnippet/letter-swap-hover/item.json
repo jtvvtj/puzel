@@ -19,6 +19,7 @@
   "files": [
     "letter-swap-hover.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

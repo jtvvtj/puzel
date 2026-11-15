@@ -18,6 +18,7 @@
   "files": [
     "tracker.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [
     "cnippet/tooltip"

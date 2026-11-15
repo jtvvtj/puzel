@@ -17,6 +17,7 @@
   "files": [
     "text-scramble.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

@@ -17,6 +17,7 @@
   "files": [
     "splitting-text.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

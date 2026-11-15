@@ -17,6 +17,7 @@
   "files": [
     "encrypted-text.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

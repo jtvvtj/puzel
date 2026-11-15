@@ -15,6 +15,7 @@
   "files": [
     "badge.tsx"
   ],
+  "demo": "demo.tsx",
   "tailwindCss": "theme.css",
   "dependencies": [
     "@base-ui/react",

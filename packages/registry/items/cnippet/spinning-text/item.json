@@ -17,6 +17,7 @@
   "files": [
     "spinning-text.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

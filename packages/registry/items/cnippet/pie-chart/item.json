@@ -17,6 +17,7 @@
   "files": [
     "pie-chart.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [
     "cnippet/donut-chart"

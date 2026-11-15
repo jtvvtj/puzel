@@ -19,6 +19,7 @@
   "files": [
     "variable-font-hover.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

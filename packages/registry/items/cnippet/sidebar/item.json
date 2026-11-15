@@ -16,6 +16,7 @@
     "sidebar.tsx",
     "use-media-query.ts"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "@base-ui/react",
     "class-variance-authority",

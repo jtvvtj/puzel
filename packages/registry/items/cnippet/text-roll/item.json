@@ -17,6 +17,7 @@
   "files": [
     "text-roll.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

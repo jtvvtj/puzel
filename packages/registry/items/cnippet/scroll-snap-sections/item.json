@@ -18,6 +18,7 @@
   "files": [
     "scroll-snap-sections.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

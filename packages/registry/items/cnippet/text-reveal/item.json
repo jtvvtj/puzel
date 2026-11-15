@@ -19,6 +19,7 @@
   "files": [
     "text-reveal.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

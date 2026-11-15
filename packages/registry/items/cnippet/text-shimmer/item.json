@@ -19,6 +19,7 @@
   "files": [
     "text-shimmer.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

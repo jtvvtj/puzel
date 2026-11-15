@@ -18,6 +18,7 @@
   "files": [
     "text-morph.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

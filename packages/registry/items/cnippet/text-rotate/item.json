@@ -17,6 +17,7 @@
   "files": [
     "text-rotate.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],
