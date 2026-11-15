@@ -1,43 +1,20 @@
-'use client';
+// Variantes de animación (lib de systaliko-ui). El importer había copiado el demo en lugar de la lib.
+import type { Variants } from 'motion/react';
 
-import {
-  AnimationConfig,
-  AnimationSelector,
-  useSetAnimationConfig,
-} from './animation-config';
-import {
-  ANIMATION_VARIANTS,
-  animation_variants,
-} from './animation-variants';
-import { motion } from 'motion/react';
+export const ANIMATION_VARIANTS = {
+  left: { hidden: { x: -40, opacity: 0 }, visible: { x: 0, opacity: 1 } },
+  right: { hidden: { x: 40, opacity: 0 }, visible: { x: 0, opacity: 1 } },
+  top: { hidden: { y: -40, opacity: 0 }, visible: { y: 0, opacity: 1 } },
+  bottom: { hidden: { y: 40, opacity: 0 }, visible: { y: 0, opacity: 1 } },
+  z: { hidden: { scale: 0.6, opacity: 0 }, visible: { scale: 1, opacity: 1 } },
+  blur: { hidden: { filter: 'blur(10px)', opacity: 0 }, visible: { filter: 'blur(0px)', opacity: 1 } },
+  opacity: { hidden: { opacity: 0 }, visible: { opacity: 1 } },
+  rotateX: { hidden: { rotateX: 90, opacity: 0 }, visible: { rotateX: 0, opacity: 1 } },
+  rotateY: { hidden: { rotateY: 90, opacity: 0 }, visible: { rotateY: 0, opacity: 1 } },
+  rotateZ: { hidden: { rotateZ: 90, opacity: 0 }, visible: { rotateZ: 0, opacity: 1 } },
+} satisfies Record<string, Variants>;
 
-export const AnimationVariantsDemo = () => {
-  return (
-    <AnimationConfig>
-      <AnimationVariantsDemoContent />
-    </AnimationConfig>
-  );
-};
+export type AnimationVariantsT = keyof typeof ANIMATION_VARIANTS;
 
-const AnimationVariantsDemoContent = () => {
-  const { animation } = useSetAnimationConfig();
-  const animationVariants = animation_variants[animation || 'opacity'];
-
-  return (
-    <div className="flex h-80 flex-col justify-between gap-8">
-      <AnimationSelector />
-
-      <motion.h2
-        key={animation}
-        variants={animationVariants}
-        transition={{ duration: 0.3, delay: 0.2, ease: 'easeInOut' }}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: false }}
-        className="text-4xl tracking-tight font-bold"
-      >
-        Animation variants demo
-      </motion.h2>
-    </div>
-  );
-};
+/** alias con el nombre usado en los demos originales */
+export const animation_variants: Record<AnimationVariantsT, Variants> = ANIMATION_VARIANTS;

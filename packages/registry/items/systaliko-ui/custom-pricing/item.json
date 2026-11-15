@@ -16,6 +16,7 @@
     "custom-pricing.tsx",
     "custom-pricing-utils.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [],
   "props": {

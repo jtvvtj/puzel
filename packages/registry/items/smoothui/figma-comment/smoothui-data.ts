@@ -141,8 +141,11 @@ function processFullUrl(imagePath: string, transformations: string): string {
  */
 function buildLocalPathUrl(imagePath: string, transformations: string): string {
   const endpoint =
-    process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT ||
-    process.env.IMAGEKIT_URL_ENDPOINT ||
+    // en el navegador (Vite) no existe `process`
+    (typeof process !== "undefined"
+      ? process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT ||
+        process.env.IMAGEKIT_URL_ENDPOINT
+      : undefined) ||
     "https://ik.imagekit.io/16u211libb";
 
   const cleanPath = imagePath.startsWith("/") ? imagePath.slice(1) : imagePath;

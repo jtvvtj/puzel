@@ -15,6 +15,7 @@
   "files": [
     "drawer.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "vaul"
   ],

@@ -23,11 +23,13 @@ import { Separator } from "@reg/shadcn/separator/separator"
 import {
   Tooltip,
   TooltipContent,
+  TooltipProvider,
   TooltipTrigger,
 } from "@reg/shadcn/tooltip/tooltip"
 
 export default function InputGroupDemo() {
   return (
+    <TooltipProvider>
     <div className="grid w-full max-w-sm gap-6">
       <InputGroup>
         <InputGroupInput placeholder="Search..." />
@@ -98,5 +100,6 @@ export default function InputGroupDemo() {
         </InputGroupAddon>
       </InputGroup>
     </div>
+    </TooltipProvider>
   )
 }

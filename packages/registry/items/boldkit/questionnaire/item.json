@@ -15,6 +15,7 @@
   "files": [
     "questionnaire.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react"
   ],

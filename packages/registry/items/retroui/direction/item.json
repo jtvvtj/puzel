@@ -15,6 +15,7 @@
   "files": [
     "direction.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "@base-ui/react"
   ],

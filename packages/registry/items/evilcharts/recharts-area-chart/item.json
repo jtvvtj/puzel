@@ -15,6 +15,7 @@
   "files": [
     "recharts-area-chart.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion",
     "recharts"

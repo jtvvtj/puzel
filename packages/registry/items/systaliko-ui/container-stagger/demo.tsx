@@ -1,6 +1,6 @@
 'use client';
-import { ContainerStagger } from './demo';
-import { Badge } from '@reg/systaliko-ui/badge/badge';
+import { ContainerStagger } from './container-stagger';
+import { Badge } from '@reg/shadcn/badge/badge';
 import { Button } from '@reg/systaliko-ui/badge/badge';
 import { TRANSITIONS } from './transitions';
 import { ANIMATION_VARIANTS } from './animation-variants';

@@ -19,6 +19,7 @@
     "use-weather.ts",
     "weather-utils.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react"
   ],

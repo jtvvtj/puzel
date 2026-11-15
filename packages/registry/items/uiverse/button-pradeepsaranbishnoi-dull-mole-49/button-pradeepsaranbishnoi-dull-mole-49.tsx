@@ -28,7 +28,7 @@ export function ButtonPradeepsaranbishnoiDullMole49({ text = "Button", className
             <feTurbulence
               type="fractalNoise"
               baseFrequency="0.075"
-              numOctaves="0.3"
+              numOctaves="1"
               result="turbulence"
             />
             <feDisplacementMap

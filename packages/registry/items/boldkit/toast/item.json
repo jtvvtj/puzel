@@ -15,6 +15,7 @@
   "files": [
     "toast.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react",
     "radix-ui"

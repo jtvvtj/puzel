@@ -16,6 +16,7 @@
     "team-demo.tsx",
     "next-image.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [
     "systaliko-ui/scroll-animation"

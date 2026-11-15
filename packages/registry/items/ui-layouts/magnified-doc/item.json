@@ -15,6 +15,7 @@
   "files": [
     "magnified-doc.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "radix-ui"
   ],

@@ -15,6 +15,7 @@
   "files": [
     "sonner.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react",
     "next-themes",

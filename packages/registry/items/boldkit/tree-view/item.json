@@ -15,6 +15,7 @@
   "files": [
     "tree-view.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react"
   ],

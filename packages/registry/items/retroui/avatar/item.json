@@ -15,6 +15,7 @@
   "files": [
     "avatar.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "@base-ui/react"
   ],

@@ -1,4 +1,5 @@
-{
+// branding.json original convertido a módulo TS (Vite no parsea JSON con extensión .tsx)
+const branding = {
   "brandName": "UIAble",
   "title": "Components to Complete Interfaces",
   "company": {
@@ -19,4 +20,6 @@
     "logoFab": "",
     "logoWatermark": ""
   }
-}
+} as const
+
+export default branding

@@ -17,6 +17,7 @@
     "dashboard-sm-05.tsx",
     "next-link.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react"
   ],

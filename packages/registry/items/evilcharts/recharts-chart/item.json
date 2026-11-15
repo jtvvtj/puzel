@@ -15,6 +15,7 @@
   "files": [
     "recharts-chart.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "recharts"
   ],

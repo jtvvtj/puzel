@@ -17,6 +17,7 @@
   "files": [
     "recharts-pie-chart.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion",
     "recharts"

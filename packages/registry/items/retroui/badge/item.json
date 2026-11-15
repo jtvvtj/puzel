@@ -15,6 +15,7 @@
   "files": [
     "badge.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "@base-ui/react",
     "class-variance-authority"
