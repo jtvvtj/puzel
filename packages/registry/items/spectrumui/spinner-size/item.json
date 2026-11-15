@@ -33,7 +33,6 @@
     "licenseKind": "permissive",
     "author": "Arihant Jain"
   },
-  "status": "broken",
-  "addedAt": "2026-11-13",
-  "smokeError": "Error: <svg> attribute width: Expected length, \"small\"."
+  "status": "ok",
+  "addedAt": "2026-11-13"
 }
