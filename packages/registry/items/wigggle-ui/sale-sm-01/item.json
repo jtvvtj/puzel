@@ -39,7 +39,6 @@
     "licenseKind": "permissive",
     "author": "wigggle-ui"
   },
-  "status": "broken",
-  "addedAt": "2026-11-14",
-  "smokeError": "Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.\n\nCheck the render method of `"
+  "status": "ok",
+  "addedAt": "2026-11-14"
 }

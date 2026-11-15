@@ -46,7 +46,6 @@
     "author": "alexmaracinaru",
     "attribution": "From Uiverse.io by alexmaracinaru"
   },
-  "status": "broken",
-  "addedAt": "2026-11-14",
-  "smokeError": "Error: <svg> attribute height: Unexpected end of attribute. Expected length, \"\"."
+  "status": "ok",
+  "addedAt": "2026-11-14"
 }

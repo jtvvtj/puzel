@@ -79,7 +79,6 @@
     "licenseKind": "permissive",
     "author": "Eduardo Calvo"
   },
-  "status": "broken",
-  "addedAt": "2026-11-13",
-  "smokeError": "ReferenceError: process is not defined\n\nThe above error occurred in the <HeroProduct> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n ReferenceError: process is not defined\n    at buildLocalPathUrl (http://localhost:5423/@fs/h"
+  "status": "ok",
+  "addedAt": "2026-11-13"
 }

@@ -54,8 +54,7 @@
     "licenseKind": "permissive",
     "author": "LGLabGreg"
   },
-  "status": "broken",
+  "status": "ok",
   "addedAt": "2026-11-14",
-  "smokeError": "TypeError: Cannot read properties of undefined (reading 'getTime')\n\nThe above error occurred in the <Spend1> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'getTime')\n  ",
   "demo": "demo.tsx"
 }

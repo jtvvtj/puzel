@@ -53,8 +53,7 @@
     "licenseKind": "permissive",
     "author": "LGLabGreg"
   },
-  "status": "broken",
+  "status": "ok",
   "addedAt": "2026-11-14",
-  "smokeError": "TypeError: reasons[reason] is not a function\n\nThe above error occurred in the <ErrorPages5> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: reasons[reason] is not a function\n    at ErrorPages5 (http://localhost:5612",
   "demo": "demo.tsx"
 }

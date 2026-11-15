@@ -49,7 +49,6 @@
     "licenseKind": "permissive",
     "author": "Youcef Benmessabih"
   },
-  "status": "broken",
-  "addedAt": "2026-11-14",
-  "smokeError": "Cannot read properties of undefined (reading 'slice')"
+  "status": "ok",
+  "addedAt": "2026-11-14"
 }

@@ -49,8 +49,7 @@
     "licenseKind": "permissive",
     "author": "LGLabGreg"
   },
-  "status": "broken",
+  "status": "ok",
   "addedAt": "2026-11-14",
-  "smokeError": "Failed to load resource: net::ERR_NETWORK_CHANGED",
   "demo": "demo.tsx"
 }

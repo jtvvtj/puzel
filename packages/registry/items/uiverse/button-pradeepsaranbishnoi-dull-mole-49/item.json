@@ -42,7 +42,6 @@
     "author": "Pradeepsaranbishnoi",
     "attribution": "From Uiverse.io by Pradeepsaranbishnoi"
   },
-  "status": "broken",
-  "addedAt": "2026-11-14",
-  "smokeError": "Error: <feTurbulence> attribute numOctaves: Expected integer, \"0.3\"."
+  "status": "ok",
+  "addedAt": "2026-11-14"
 }
