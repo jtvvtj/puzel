@@ -69,6 +69,8 @@ const NON_FATAL = [
 ]
 const IGNORE = [...NON_FATAL, /Download the React DevTools/, /\[vite\]/, /favicon/, /THREE\.WebGLRenderer: A WebGL context could not be created/, /WebGL/i, /GPU stall/, /ResizeObserver loop/]
 
+const TRANSIENT = /Invalid hook call|Outdated Optimize Dep|Failed to fetch dynamically imported module|error loading dynamically imported module/
+
 async function startServer(): Promise<{ url: string; proc?: ChildProcess }> {
   const given = one('--url')
   if (given) return { url: given.replace(/\/$/, '') }
@@ -174,7 +176,13 @@ let idx = 0
 async function worker() {
   while (idx < list.length) {
     const item = list[idx++]!
-    const errors = await test(browser, url, item)
+    let errors = await test(browser, url, item)
+    // Vite dev re-optimiza dependencias la primera vez que las ve y la página carga una 2ª copia de React:
+    // esos fallos son transitorios, así que reintentamos una vez con la caché ya caliente.
+    if (errors.some((e) => TRANSIENT.test(e))) {
+      await new Promise((r) => setTimeout(r, 3000))
+      errors = await test(browser, url, item)
+    }
     results.push({ id: item.id, errors })
     process.stdout.write(errors.length ? `✖ ${item.id}: ${errors[0]}\n` : `✔ ${item.id}\n`)
     if (write) {
