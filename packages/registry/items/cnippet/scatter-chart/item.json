@@ -47,7 +47,6 @@
     "licenseKind": "permissive",
     "author": "Deepak Negi"
   },
-  "status": "broken",
-  "addedAt": "2026-11-14",
-  "smokeError": "TypeError: data is not iterable\n\nThe above error occurred in the <ScatterChart> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: data is not iterable\n    at ScatterChart (http://localhost:5881/@fs/ruta/al/proyecto/pac"
+  "status": "ok",
+  "addedAt": "2026-11-14"
 }
