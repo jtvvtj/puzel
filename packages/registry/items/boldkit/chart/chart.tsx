@@ -1,7 +1,12 @@
 import * as React from 'react'
 import * as RechartsPrimitive from 'recharts'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { cn, sanitizeCssValue } from '@reg/lib/utils'
+import { cn } from '@reg/lib/utils'
+
+// En BoldKit vive en su utils; @reg/lib/utils solo trae cn. Quita caracteres que permitirían salir de la regla CSS.
+function sanitizeCssValue(value: string): string {
+  return String(value).replace(/[;{}<>\\\n\r]/g, '')
+}
 
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: '', dark: '.dark' } as const

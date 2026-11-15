@@ -11,7 +11,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "CHART_PALETTES",
+  "exportName": "ChartContainer",
   "files": [
     "chart.tsx"
   ],
@@ -20,12 +20,7 @@
     "recharts"
   ],
   "registryDependencies": [],
-  "props": {
-    "children": {
-      "type": "slot",
-      "label": "Contenido"
-    }
-  },
+  "props": {},
   "defaultProps": {},
   "preview": {
     "height": 340,
@@ -40,5 +35,6 @@
     "author": "BoldKit"
   },
   "status": "ok",
-  "addedAt": "2026-11-14"
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
 }
