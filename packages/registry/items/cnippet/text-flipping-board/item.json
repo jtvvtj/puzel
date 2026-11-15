@@ -18,6 +18,7 @@
   "files": [
     "text-flipping-board.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

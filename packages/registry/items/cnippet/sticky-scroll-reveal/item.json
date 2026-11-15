@@ -19,6 +19,7 @@
   "files": [
     "sticky-scroll-reveal.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

@@ -19,6 +19,7 @@
     "chart-utils.ts",
     "use-media-query.ts"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "recharts"
   ],

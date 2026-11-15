@@ -18,6 +18,7 @@
     "drilldown-chart.tsx",
     "chart-utils.ts"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react",
     "recharts"

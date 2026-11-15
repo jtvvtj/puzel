@@ -20,6 +20,7 @@
   "files": [
     "text-cursor-proximity.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

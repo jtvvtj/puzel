@@ -19,6 +19,7 @@
   "files": [
     "hero-parallax.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

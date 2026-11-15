@@ -18,6 +18,7 @@
     "funnel-chart.tsx",
     "chart-utils.ts"
   ],
+  "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [
     "cnippet/chart",

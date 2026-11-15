@@ -18,6 +18,7 @@
   "files": [
     "morphing-text.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

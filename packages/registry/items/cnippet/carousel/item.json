@@ -15,6 +15,7 @@
   "files": [
     "carousel.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "embla-carousel-react",
     "lucide-react"

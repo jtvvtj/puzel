@@ -18,6 +18,7 @@
   "files": [
     "text-shimmer-wave.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

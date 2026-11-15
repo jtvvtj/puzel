@@ -18,6 +18,7 @@
   "files": [
     "text-generate-effect.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

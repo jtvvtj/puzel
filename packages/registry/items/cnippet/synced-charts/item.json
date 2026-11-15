@@ -19,6 +19,7 @@
   "files": [
     "synced-charts.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [
     "cnippet/area-chart",
