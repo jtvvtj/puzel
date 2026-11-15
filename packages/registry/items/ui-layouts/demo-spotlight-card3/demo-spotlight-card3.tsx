@@ -68,10 +68,10 @@ export default function DemoSpotlightCard3() {
           }}
         ></div>
 
-        <div className="relative text-center z-10 sm:px-8 px-4 py-6 rounded-lg w-fit  bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/sub-grid_hnhyvi.png')] bg-cover   bg-black h-full mx-auto">
+        <div className="relative text-center z-10 sm:px-8 px-4 py-6 rounded-lg w-fit  bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PHBhdGggZD0iTTQwIDBIMFY0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iLjA4Ii8+PC9zdmc+')] bg-cover   bg-black h-full mx-auto">
           <>
             <Image
-              src={'https://res.cloudinary.com/dzl9yxixg/image/upload/statistic_ac1ivs.png'}
+              src={'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNjAwIDMwMCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2YzZjQ2Ij48cGF0aCBkPSJNNDAgMjYwSDU2ME00MCAyMDBINTYwTTQwIDE0MEg1NjBNNDAgODBINTYwIi8+PC9nPjxnIGZpbGw9IiM2MzY2ZjEiPjxyZWN0IHg9IjcwIiB5PSIxNzAiIHdpZHRoPSI0NCIgaGVpZ2h0PSI5MCIgcng9IjYiLz48cmVjdCB4PSIxNTAiIHk9IjEyMCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjE0MCIgcng9IjYiLz48cmVjdCB4PSIyMzAiIHk9IjE1MCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjExMCIgcng9IjYiLz48cmVjdCB4PSIzMTAiIHk9IjgwIiB3aWR0aD0iNDQiIGhlaWdodD0iMTgwIiByeD0iNiIvPjxyZWN0IHg9IjM5MCIgeT0iMTEwIiB3aWR0aD0iNDQiIGhlaWdodD0iMTUwIiByeD0iNiIvPjxyZWN0IHg9IjQ3MCIgeT0iNTAiIHdpZHRoPSI0NCIgaGVpZ2h0PSIyMTAiIHJ4PSI2IiBmaWxsPSIjYTViNGZjIi8+PC9nPjwvc3ZnPg=='}
               alt='grid'
               width={600}
               className='w-fit mx-auto '

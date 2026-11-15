@@ -39,10 +39,10 @@ export default function DemoSpotlightCard2() {
           }}
         />
 
-        <div className="relative text-center z-10 px-0 py-16 rounded-lg w-fit   bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/new-grid_ng16tf.png')] bg-cover  bg-black h-full mx-auto">
+        <div className="relative text-center z-10 px-0 py-16 rounded-lg w-fit   bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PHBhdGggZD0iTTQwIDBIMFY0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iLjA4Ii8+PC9zdmc+')] bg-cover  bg-black h-full mx-auto">
           <>
             <Image
-              src={'https://res.cloudinary.com/dzl9yxixg/image/upload/chat_se21ao.png'}
+              src={'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgNjAwIDM2MCI+PHJlY3QgeD0iNDAiIHk9IjMwIiB3aWR0aD0iMzMwIiBoZWlnaHQ9IjcwIiByeD0iMTgiIGZpbGw9IiMyNzI3MmEiLz48cmVjdCB4PSI2NCIgeT0iNTIiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjYTFhMWFhIi8+PHJlY3QgeD0iNjQiIHk9IjcyIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzcxNzE3YSIvPjxyZWN0IHg9IjIzMCIgeT0iMTMwIiB3aWR0aD0iMzMwIiBoZWlnaHQ9IjcwIiByeD0iMTgiIGZpbGw9IiM0ZjQ2ZTUiLz48cmVjdCB4PSIyNTQiIHk9IjE1MiIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNlMGU3ZmYiLz48cmVjdCB4PSIyNTQiIHk9IjE3MiIgd2lkdGg9IjE3MCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNjN2QyZmUiLz48cmVjdCB4PSI0MCIgeT0iMjMwIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjcwIiByeD0iMTgiIGZpbGw9IiMyNzI3MmEiLz48cmVjdCB4PSI2NCIgeT0iMjUyIiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI2ExYTFhYSIvPjxyZWN0IHg9IjY0IiB5PSIyNzIiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjNzE3MTdhIi8+PC9zdmc+'}
               alt='grid'
               width={600}
               className='mx-auto w-[85%]'
