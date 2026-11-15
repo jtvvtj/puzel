@@ -76,6 +76,7 @@ function Preview() {
     return { ...initialProps(item), ...sanitizeProps(item, parsed) }
   })
   const [resetKey, setResetKey] = useState(0)
+  const [loadError, setLoadError] = useState<string | null>(null)
   useIsolatedCss()
 
   useEffect(() => {
@@ -85,7 +86,11 @@ function Preview() {
       const comp = demo ?? (await loadComponent(item))
       setC(() => comp as ComponentType<Record<string, unknown>>)
     }
-    load().catch((e) => post({ type: 'tgh:error', id, message: String(e?.message ?? e) }))
+    load().catch((e) => {
+      const message = String(e?.message ?? e)
+      setLoadError(message)
+      post({ type: 'tgh:error', id, message })
+    })
     const onMsg = (e: MessageEvent<ToPreview>) => {
       if (e.origin !== location.origin || e.source !== window.parent) return
       const m = e.data
@@ -108,6 +113,14 @@ function Preview() {
   }, [C])
 
   if (!item) return <div className="p-4 font-mono text-sm">Componente no encontrado: {id}</div>
+  // sin esto un import roto (p. ej. un export que no existe) deja el preview en «cargando…» para siempre
+  if (loadError)
+    return (
+      <div className="m-4 rounded-md border border-red-500/40 bg-red-500/10 p-3 font-mono text-xs text-red-600 dark:text-red-400">
+        <b>Error al renderizar {id}</b>
+        <pre className="mt-1 whitespace-pre-wrap">{loadError}</pre>
+      </div>
+    )
   if (!C) return <div className="grid h-full place-items-center text-xs text-muted-foreground">cargando…</div>
 
   const layout = item.preview.layout
