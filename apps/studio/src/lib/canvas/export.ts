@@ -45,9 +45,10 @@ const EXCLUDE_KEY = 'tgh:export:excludeRestricted'
 
 export function readExcludeRestricted(): boolean {
   try {
-    return localStorage.getItem(EXCLUDE_KEY) === '1'
+    // por defecto se excluyen (solo se incluyen si el usuario lo desmarcó: '0')
+    return localStorage.getItem(EXCLUDE_KEY) !== '0'
   } catch {
-    return false
+    return true
   }
 }
 
