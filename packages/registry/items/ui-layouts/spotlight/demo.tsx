@@ -27,7 +27,7 @@ export default function SpotlightCard1() {
     {
       id: '22',
 
-      chart: '/star_tb9ivg.webp',
+      chart: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNjAwIDMwMCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJnIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmYWNjMTUiIHN0b3Atb3BhY2l0eT0iLjQ1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmFjYzE1IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIxNTAiIHI9IjE0MCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0zMDAgNjBsMjQgNTYgNjEgNS00NiA0MCAxNCA2MC01My0zMi01MyAzMiAxNC02MC00Ni00MCA2MS01eiIgZmlsbD0iI2ZkZTA0NyIvPjwvc3ZnPg==',
       className: 'grid xl:col-span-1 col-start-3 col-end-6',
     },
     {
