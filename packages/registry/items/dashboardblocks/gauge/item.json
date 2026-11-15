@@ -47,13 +47,16 @@
       ]
     },
     "label": {
-      "type": "text"
+      "type": "text",
+      "default": "Puntuación"
     },
     "max": {
-      "type": "number"
+      "type": "number",
+      "default": 100
     },
     "min": {
-      "type": "number"
+      "type": "number",
+      "default": 0
     },
     "origin": {
       "type": "number"
@@ -65,7 +68,8 @@
       "type": "number"
     },
     "value": {
-      "type": "number"
+      "type": "number",
+      "default": 72
     },
     "valueText": {
       "type": "text"
@@ -86,5 +90,6 @@
   },
   "status": "broken",
   "addedAt": "2026-11-14",
-  "smokeError": "Received NaN for the `strokeDashoffset` attribute. If this is expected, cast the value to a string. strokeDashoffset"
+  "smokeError": "Received NaN for the `strokeDashoffset` attribute. If this is expected, cast the value to a string. strokeDashoffset",
+  "demo": "demo.tsx"
 }
