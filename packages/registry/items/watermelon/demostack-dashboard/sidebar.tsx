@@ -28,7 +28,7 @@ import {
   SidebarMenuItem,
   SidebarTrigger,
   useSidebar,
-} from "./sidebar";
+} from "@reg/shadcn/sidebar/sidebar";
 import {
   adminNavigation,
   companies,

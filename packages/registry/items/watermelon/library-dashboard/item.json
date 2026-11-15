@@ -36,7 +36,8 @@
     "watermelon/chart",
     "watermelon/dropdown-menu",
     "watermelon/sheet",
-    "watermelon/tooltip"
+    "watermelon/tooltip",
+    "shadcn/sidebar"
   ],
   "props": {},
   "defaultProps": {},

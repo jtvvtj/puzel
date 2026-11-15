@@ -24,7 +24,7 @@ import {
   workspaceNavigation,
 } from "./data";
 import { useDashboardNavigation } from "./navigation";
-import { SidebarTrigger } from "./sidebar";
+import { SidebarTrigger } from "@reg/shadcn/sidebar/sidebar";
 
 const navigationItems = [...workspaceNavigation, ...adminNavigation];
 

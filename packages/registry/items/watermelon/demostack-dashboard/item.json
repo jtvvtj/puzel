@@ -34,7 +34,8 @@
     "watermelon/button",
     "watermelon/dropdown-menu",
     "watermelon/tabs",
-    "watermelon/tooltip"
+    "watermelon/tooltip",
+    "shadcn/sidebar"
   ],
   "props": {},
   "defaultProps": {},

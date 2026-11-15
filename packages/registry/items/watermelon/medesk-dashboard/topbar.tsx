@@ -7,7 +7,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@reg/shadcn/input-group/input-group";
-import { SidebarTrigger } from "./sidebar";
+import { SidebarTrigger } from "@reg/shadcn/sidebar/sidebar";
 import { navigationGroups } from "./data";
 
 export function DashboardTopbar() {

@@ -36,7 +36,8 @@
     "watermelon/avatar",
     "watermelon/button",
     "watermelon/dropdown-menu",
-    "watermelon/table"
+    "watermelon/table",
+    "shadcn/sidebar"
   ],
   "props": {},
   "defaultProps": {},
