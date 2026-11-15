@@ -15,6 +15,7 @@
   "files": [
     "x-post.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "class-variance-authority",
     "lucide-react",
@@ -22,12 +23,7 @@
     "zod"
   ],
   "registryDependencies": [],
-  "props": {
-    "children": {
-      "type": "slot",
-      "label": "Contenido"
-    }
-  },
+  "props": {},
   "defaultProps": {},
   "preview": {
     "height": 340,

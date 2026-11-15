@@ -11,15 +11,21 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "ColorSwatchSelector",
+  "exportName": "ColorSwatchSelectorRoot",
   "files": [
     "color-watch-selector.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "radix-ui"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 340,

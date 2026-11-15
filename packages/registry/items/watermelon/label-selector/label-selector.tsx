@@ -98,3 +98,4 @@ export const LabelSelector = {
 }
 
 export { labelSelectorItemVariants }
+export { LabelSelectorRoot, LabelSelectorLabel, LabelSelectorContent, LabelSelectorItem }

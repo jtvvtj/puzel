@@ -18,7 +18,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from './sidebar'
+} from '@reg/shadcn/sidebar/sidebar'
 import { Button } from '@reg/watermelon/button/button'
 import { currentUser, sidebarSections, type NavigationItem, type NavigationSection } from './data'
 import { cn } from '@reg/lib/utils'

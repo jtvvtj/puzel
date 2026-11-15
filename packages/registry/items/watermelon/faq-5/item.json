@@ -15,6 +15,7 @@
   "files": [
     "faq-5.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [
     "watermelon/accordion"

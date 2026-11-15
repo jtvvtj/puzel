@@ -79,3 +79,9 @@ export const ColorSwatchSelector = {
   Content: ColorSwatchSelectorContent,
   Item: ColorSwatchSelectorItem,
 }
+export {
+  ColorSwatchSelectorRoot,
+  ColorSwatchSelectorLabel,
+  ColorSwatchSelectorContent,
+  ColorSwatchSelectorItem,
+}

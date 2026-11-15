@@ -13,7 +13,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "DefaultCountries",
+  "exportName": "UniSwapDialog",
   "files": [
     "uniswap-dialog.tsx"
   ],

@@ -482,7 +482,7 @@ function DataTableBody() {
 
   React.useEffect(() => {
     if (hasWarnedRowKeyRef.current) return;
-    if (process.env.NODE_ENV !== "production" && !rowIdKey && data.length > 0) {
+    if (typeof process !== "undefined" && process.env?.NODE_ENV !== "production" && !rowIdKey && data.length > 0) {
       hasWarnedRowKeyRef.current = true;
       console.warn(
         "[DataTable] Missing `rowIdKey` prop. Using array index as React key can cause reconciliation issues when data reorders (focus traps, animation glitches, incorrect state preservation). " +

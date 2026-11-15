@@ -731,3 +731,4 @@ const Bento14 = () => {
 };
 
 export default Bento14;
+export { Bento14 };

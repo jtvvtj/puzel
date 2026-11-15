@@ -15,6 +15,7 @@
   "files": [
     "footer-30.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react",
     "motion"
