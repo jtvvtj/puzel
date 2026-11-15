@@ -11,16 +11,22 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "LabelSelector",
+  "exportName": "LabelSelectorRoot",
   "files": [
     "label-selector.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "class-variance-authority",
     "radix-ui"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 340,

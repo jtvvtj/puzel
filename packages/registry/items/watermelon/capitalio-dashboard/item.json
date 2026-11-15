@@ -25,25 +25,22 @@
     "sidebar.tsx",
     "topbar.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "@base-ui/react",
     "recharts"
   ],
   "registryDependencies": [
+    "shadcn/sidebar",
     "watermelon/avatar",
     "watermelon/button",
     "watermelon/dropdown-menu"
   ],
-  "props": {
-    "children": {
-      "type": "slot",
-      "label": "Contenido"
-    }
-  },
+  "props": {},
   "defaultProps": {},
   "preview": {
-    "height": 340,
-    "layout": "centered",
+    "height": 720,
+    "layout": "fill",
     "theme": "both"
   },
   "source": {

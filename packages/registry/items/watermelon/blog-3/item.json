@@ -15,6 +15,7 @@
   "files": [
     "blog-3.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react"
   ],

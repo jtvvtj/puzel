@@ -15,7 +15,10 @@
   "files": [
     "footer-2.tsx"
   ],
-  "dependencies": [],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
     "watermelon/button",
     "watermelon/input"

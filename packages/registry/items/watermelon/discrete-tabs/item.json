@@ -17,7 +17,8 @@
   ],
   "demo": "demo.tsx",
   "dependencies": [
-    "motion"
+    "motion",
+    "lucide-react"
   ],
   "registryDependencies": [],
   "props": {

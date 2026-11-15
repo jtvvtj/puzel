@@ -236,7 +236,7 @@ export function OptionList({
   onBeforeResponseAction,
   className,
 }: OptionListProps) {
-  if (process.env["NODE_ENV"] !== "production") {
+  if (typeof process !== "undefined" && process.env?.["NODE_ENV"] !== "production") {
     if (value !== undefined && defaultValue !== undefined) {
       console.warn(
         "[OptionList] Both `value` (controlled) and `defaultValue` (uncontrolled) were provided. `defaultValue` is ignored when `value` is set.",
