@@ -34,7 +34,8 @@
     "watermelon/button",
     "watermelon/collapsible",
     "watermelon/dropdown-menu",
-    "watermelon/sheet"
+    "watermelon/sheet",
+    "shadcn/sidebar"
   ],
   "props": {
     "children": {

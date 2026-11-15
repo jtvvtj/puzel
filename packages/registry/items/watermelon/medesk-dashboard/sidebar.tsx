@@ -40,7 +40,7 @@ import {
   SidebarMenuItem,
   SidebarRail,
   useSidebar,
-} from "./sidebar";
+} from "@reg/shadcn/sidebar/sidebar";
 import { currentUser, navigationGroups, type NavigationItem } from "./data";
 import { cn } from "@reg/lib/utils";
 

@@ -23,7 +23,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "./sidebar";
+} from "@reg/shadcn/sidebar/sidebar";
 import {
   currentUser,
   workspaceNavigation,

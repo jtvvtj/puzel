@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { DashboardSidebar } from './sidebar';
 import { DashboardTopbar } from './topbar';
-import { SidebarProvider } from './sidebar';
+import { SidebarProvider } from '@reg/shadcn/sidebar/sidebar';
 import { TooltipProvider } from '@reg/watermelon/tooltip/tooltip';
 import './dashboard.css';
 

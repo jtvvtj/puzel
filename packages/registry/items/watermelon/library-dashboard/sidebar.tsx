@@ -36,7 +36,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   useSidebar,
-} from './sidebar';
+} from '@reg/shadcn/sidebar/sidebar';
 import {
   Sheet,
   SheetContent,

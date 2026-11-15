@@ -25,7 +25,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@reg/watermelon/dropdown-menu/dropdown-menu';
-import { SidebarTrigger } from './sidebar';
+import { SidebarTrigger } from '@reg/shadcn/sidebar/sidebar';
 import { organizations, topNavNotifications } from './data';
 import { cn } from '@reg/lib/utils';
 
