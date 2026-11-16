@@ -1,0 +1,54 @@
+{
+  "name": "email-07",
+  "title": "Email 07",
+  "description": "A welcome email with the first step and its button on a dark panel, the steps after it, and who answers a reply.",
+  "library": "dashboardblocks",
+  "categories": [
+    "button",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Email7",
+  "files": [
+    "email-07.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/email"
+  ],
+  "props": {
+    "address": {
+      "type": "text"
+    },
+    "helpUrl": {
+      "type": "text"
+    },
+    "name": {
+      "type": "text"
+    },
+    "workspace": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
