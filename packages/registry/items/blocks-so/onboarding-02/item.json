@@ -1,0 +1,42 @@
+{
+  "name": "onboarding-02",
+  "title": "Onboarding Workspace Setup",
+  "description": "A onboarding workspace setup block.",
+  "library": "blocks-so",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "onboarding"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Onboarding02",
+  "files": [
+    "onboarding-02.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

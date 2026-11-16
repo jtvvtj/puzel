@@ -1,0 +1,44 @@
+{
+  "name": "command-menu-01",
+  "title": "Command Menu with Groups",
+  "description": "A command menu with groups block.",
+  "library": "blocks-so",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "command-menu"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CommandMenu01",
+  "files": [
+    "command-menu-01.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/command",
+    "shadcn/kbd"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

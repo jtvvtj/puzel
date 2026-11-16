@@ -1,0 +1,48 @@
+{
+  "name": "sidebar-04",
+  "title": "Sidebar Double-Sided Mail",
+  "description": "A sidebar double-sided mail block.",
+  "library": "blocks-so",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "sidebar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Page",
+  "files": [
+    "sidebar-04.tsx",
+    "app-sidebar.tsx",
+    "mail-context.tsx",
+    "nav-user.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar",
+    "shadcn/dropdown-menu",
+    "shadcn/sidebar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

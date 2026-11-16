@@ -1,0 +1,44 @@
+{
+  "name": "ai-02",
+  "title": "AI Chat with Model Selection",
+  "description": "A ai chat with model selection block.",
+  "library": "blocks-so",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "ai"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Ai02",
+  "files": [
+    "ai-02.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/select",
+    "shadcn/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
