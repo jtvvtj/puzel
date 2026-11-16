@@ -1,0 +1,72 @@
+{
+  "name": "snackbar",
+  "title": "Snackbar",
+  "description": "Snackbar MD3 con acción, anclado al borde inferior.",
+  "library": "rn-paper",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "material-design",
+    "md3"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "PaperSnackbar",
+  "files": [
+    "snackbar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "react-native-paper"
+  ],
+  "registryDependencies": [
+    "rn-paper/provider"
+  ],
+  "props": {
+    "message": {
+      "type": "text",
+      "label": "Mensaje",
+      "default": "Mensaje archivado"
+    },
+    "actionLabel": {
+      "type": "text",
+      "label": "Acción",
+      "default": "Deshacer"
+    },
+    "duration": {
+      "type": "number",
+      "label": "Duración (ms, 0 = fija)",
+      "default": 0,
+      "min": 0,
+      "max": 10000,
+      "step": 500
+    },
+    "visible": {
+      "type": "boolean",
+      "label": "Visible",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://callstack.github.io/react-native-paper/docs/components/Snackbar/",
+    "repo": "https://github.com/callstack/react-native-paper",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Callstack (React Native Paper)",
+    "attribution": "Usa el paquete npm react-native-paper de Callstack, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
