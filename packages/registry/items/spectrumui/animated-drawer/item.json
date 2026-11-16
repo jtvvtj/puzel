@@ -1,0 +1,43 @@
+{
+  "name": "animated-drawer",
+  "title": "Animated Drawer",
+  "description": "component for the Animated Drawer",
+  "library": "spectrumui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedDrawer",
+  "files": [
+    "animated-drawer.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "react-use-measure",
+    "vaul"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
