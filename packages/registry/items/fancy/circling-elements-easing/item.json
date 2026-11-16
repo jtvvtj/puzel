@@ -1,0 +1,44 @@
+{
+  "name": "circling-elements-easing",
+  "title": "Circling Elements Easing Demo",
+  "description": "Variante de Circling Elements (Fancy Components).",
+  "library": "fancy",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CirclingElementsDemo",
+  "files": [
+    "circling-elements-easing.tsx",
+    "demo-images.ts",
+    "next-image.tsx",
+    "use-screen-size.ts"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "fancy/circling-elements"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/circling-elements",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

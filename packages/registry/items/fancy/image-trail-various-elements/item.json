@@ -1,0 +1,43 @@
+{
+  "name": "image-trail-various-elements",
+  "title": "Image Trail Various Elements Demo",
+  "description": "Variante de Image Trail (Fancy Components).",
+  "library": "fancy",
+  "categories": [
+    "media",
+    "cursor"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ImageTrailVariousElementsDemo",
+  "files": [
+    "image-trail-various-elements.tsx",
+    "next-image.tsx"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "fancy/image-trail"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/image-trail",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
