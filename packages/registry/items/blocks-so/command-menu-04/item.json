@@ -1,0 +1,45 @@
+{
+  "name": "command-menu-04",
+  "title": "Command Menu with Global Search",
+  "description": "A command menu with global search block.",
+  "library": "blocks-so",
+  "categories": [
+    "input",
+    "menu"
+  ],
+  "tags": [
+    "command-menu"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CommandMenu04",
+  "files": [
+    "command-menu-04.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react",
+    "cmdk"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/command"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

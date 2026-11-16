@@ -1,0 +1,44 @@
+{
+  "name": "ai-01",
+  "title": "AI Chat with Voice Input",
+  "description": "A ai chat with voice input block.",
+  "library": "blocks-so",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "ai"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Ai01",
+  "files": [
+    "ai-01.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/dropdown-menu",
+    "shadcn/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
