@@ -1,0 +1,45 @@
+{
+  "name": "signup-02",
+  "title": "Registro 02",
+  "description": "Registro a dos columnas con imagen de portada.",
+  "library": "shadcn",
+  "categories": [
+    "auth",
+    "form"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Signup02",
+  "files": [
+    "signup-02.tsx",
+    "signup-form.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input",
+    "shadcn/label",
+    "shadcn/field"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 720,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks#signup-02",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

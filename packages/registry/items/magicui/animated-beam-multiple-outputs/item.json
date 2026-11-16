@@ -1,0 +1,43 @@
+{
+  "name": "animated-beam-multiple-outputs",
+  "title": "Animated Beam · multiple outputs",
+  "description": "Example showing animated beams with multiple output points.",
+  "library": "magicui",
+  "categories": [
+    "effect",
+    "feature"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "animated-beam"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedBeamMultipleOutputDemo",
+  "files": [
+    "animated-beam-multiple-outputs.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/animated-beam"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/animated-beam",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,93 @@
+id: eythaann__seelen-ui
+name: Seelen-UI
+owner: eythaann
+repo: eythaann/Seelen-UI
+url: https://github.com/eythaann/Seelen-UI
+homepage: null
+description: The Fully Customizable Desktop Environment for Windows 10/11.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+stack:
+  - svelte
+  - tauri
+  - express
+  - rust
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 18480
+  forks: 672
+  openIssues: 53
+  pushedAt: 2026-11-14T00:01:23Z
+  createdAt: 2024-02-16T18:03:35Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Svelte
+    - CSS
+    - SCSS
+    - NSIS
+  latestRelease:
+    tag: v2.8.10
+    publishedAt: 2026-10-22T14:07:23Z
+  defaultBranch: master
+  headSha: 260dd6ed5a26537b96850259c4a034f64dc1fd63
+  isTemplate: false
+  topics:
+    - desktop-application
+    - tiling-window-manager
+    - tools
+    - windows
+    - windows-11
+    - tauri
+    - tauri-app
+    - web
+    - web-technologies
+    - dock
+    - taskbar
+    - toolbar
+    - topbar
+    - finder
+    - multilanguage
+    - app-launcher
+    - wallpaper
+    - seelen-ui
+    - seelen
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 9
+    total: 66
+    deps: 1277
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 21.4
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:37.093Z

@@ -1,0 +1,42 @@
+{
+  "name": "spinner-1",
+  "title": "Basic spinner",
+  "description": "Particle de Spinner de coss ui.",
+  "library": "coss",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "spinner",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Spinner1",
+  "files": [
+    "p-spinner-1.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/spinner"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

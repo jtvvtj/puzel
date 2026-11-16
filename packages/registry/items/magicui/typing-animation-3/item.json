@@ -1,0 +1,42 @@
+{
+  "name": "typing-animation-3",
+  "title": "Typing Animation · variante 3",
+  "description": "Example showing custom typing and deleting speeds.",
+  "library": "magicui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "typing-animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Component",
+  "files": [
+    "typing-animation-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/typing-animation"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/typing-animation",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

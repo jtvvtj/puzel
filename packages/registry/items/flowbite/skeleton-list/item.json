@@ -1,0 +1,45 @@
+{
+  "name": "skeleton-list",
+  "title": "Esqueleto · List placeholder",
+  "description": "Ejemplo «List placeholder» del componente esqueleto de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "flowbite",
+    "skeleton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SkeletonList",
+  "files": [
+    "skeleton-list.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Loading..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/skeleton/#skeleton-list",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "echarts-tooltip",
+  "title": "Echarts Tooltip",
+  "description": "Componente Echarts Tooltip de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "chart",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "tooltipShell",
+  "files": [
+    "echarts-tooltip.tsx"
+  ],
+  "dependencies": [
+    "echarts"
+  ],
+  "registryDependencies": [
+    "evilcharts/echarts-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15",
+  "demo": "demo.tsx"
+}

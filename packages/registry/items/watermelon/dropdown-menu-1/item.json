@@ -1,0 +1,43 @@
+{
+  "name": "dropdown-menu-1",
+  "title": "Dropdown Menu 1",
+  "description": "Dropdown Menu 1. A menu that displays a list of actions or options when triggered, typically by a button or icon.",
+  "library": "watermelon",
+  "categories": [
+    "button",
+    "menu",
+    "icon"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DropdownMenu1",
+  "files": [
+    "dropdown-menu-1.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/dropdown-menu"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

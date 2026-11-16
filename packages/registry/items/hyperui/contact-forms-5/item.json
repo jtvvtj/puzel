@@ -1,0 +1,58 @@
+{
+  "name": "contact-forms-5",
+  "title": "Formulario de contacto: Side-by-side form with description",
+  "description": "Formulario de contacto de HyperUI (Contact Forms). Side-by-side form with description",
+  "library": "hyperui",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "contact-forms"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContactForms5",
+  "files": [
+    "contact-forms-5.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Get in touch"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sed voluptas delectus alias magni velit! Dicta corrupti dignissimos dolor consequatur illum tempore consectetur hic a cupiditate sunt quam, earum nisi aperiam."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/contact-forms",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

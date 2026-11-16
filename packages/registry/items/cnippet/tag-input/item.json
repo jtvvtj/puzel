@@ -1,0 +1,59 @@
+{
+  "name": "tag-input",
+  "title": "Tag Input",
+  "description": "Componente Tag Input de Cnippet UI.",
+  "library": "cnippet",
+  "categories": [
+    "input",
+    "badge"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TagInput",
+  "files": [
+    "tag-input.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "max": {
+      "type": "number"
+    },
+    "allowDuplicates": {
+      "type": "boolean"
+    },
+    "addOnBlur": {
+      "type": "boolean"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "default"
+      ]
+    },
+    "containerClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/tag-input",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,75 @@
+id: shikki841__inaudio
+name: inaudio
+owner: shikki841
+repo: shikki841/inaudio
+url: https://github.com/shikki841/inaudio
+homepage: null
+description: Offline dictation and read-aloud for the desktop.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+  - media
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 79
+  forks: 11
+  openIssues: 0
+  pushedAt: 2026-10-26T12:03:38Z
+  createdAt: 2026-09-30T17:31:06Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+    - NSIS
+  latestRelease:
+    tag: v1.14.1
+    publishedAt: 2026-10-26T12:04:18Z
+  defaultBranch: main
+  headSha: fef15231dda02e9d464b79879544575a81d165f5
+  isTemplate: false
+  topics:
+    - electron
+    - local-ai
+    - offline-first
+    - privacy
+    - speech-recognition
+    - live-transcription
+    - text-to-speech
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:53:32.512Z

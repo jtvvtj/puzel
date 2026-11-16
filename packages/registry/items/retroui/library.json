@@ -1,0 +1,9 @@
+{
+  "library": "retroui",
+  "title": "RetroUI",
+  "url": "https://retroui.dev",
+  "repo": "https://github.com/Logging-Studio/RetroUI",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Componentes estilo neobrutalista sobre Base UI."
+}

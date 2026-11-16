@@ -1,0 +1,48 @@
+{
+  "name": "neo-progress-bars-3",
+  "title": "Progreso neobrutalista: Status",
+  "description": "Progreso neobrutalista de HyperUI (Progress Bars). Status",
+  "library": "hyperui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "neobrutalism",
+    "progress-bars"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NeoProgressBars3",
+  "files": [
+    "neo-progress-bars-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Updating"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/neobrutalism/progress-bars",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "avatars-11",
+  "title": "Avatares 11",
+  "description": "Bloque «Avatares» de TailGrids (HTML + Tailwind, versión libre), convertido a React; la interactividad Alpine la aporta AlpineScope.",
+  "library": "tailgrids",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [
+    "tailgrids",
+    "avatars",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Avatars11",
+  "files": [
+    "avatars-11.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "tailgrids/alpine-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Devid Milinear"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/TailGrids/tailgrids/blob/legacy/core-components/avatars/avatars-11.html",
+    "repo": "https://github.com/TailGrids/tailgrids",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TailGrids"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

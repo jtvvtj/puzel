@@ -1,0 +1,51 @@
+{
+  "name": "tooltip-eduardojsc18-serious-seahorse-3",
+  "title": "Tooltip Serious Seahorse",
+  "description": "Tooltip de Uiverse.io creado por eduardojsc18. Etiquetas: tooltip, tailwind, tailwindcss, attr, data-tooltip, information.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "tailwind",
+    "tailwindcss",
+    "attr",
+    "data-tooltip",
+    "information"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TooltipEduardojsc18SeriousSeahorse3",
+  "files": [
+    "tooltip-eduardojsc18-serious-seahorse-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Tooltip me 👀"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/eduardojsc18/serious-seahorse-3",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "eduardojsc18",
+    "attribution": "From Uiverse.io by eduardojsc18"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

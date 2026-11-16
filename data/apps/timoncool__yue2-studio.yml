@@ -1,0 +1,81 @@
+id: timoncool__yue2-studio
+name: YuE2-Studio
+owner: timoncool
+repo: timoncool/YuE2-Studio
+url: https://github.com/timoncool/YuE2-Studio
+homepage: https://timoncool.github.io/YuE2-Studio/
+description: "Local AI song generator with an editable score — YuE2 on your GPU: full songs with vocals, sheet music, covers, exact replay. Native Windows app, no Python, installer with auto-update."
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+  - media
+stack:
+  - tauri
+  - rust
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2188
+  forks: 254
+  openIssues: 13
+  pushedAt: 2026-11-13T10:58:44Z
+  createdAt: 2026-09-22T23:06:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - CSS
+    - PowerShell
+    - HTML
+  latestRelease:
+    tag: v4.0.0
+    publishedAt: 2026-11-13T06:45:45Z
+  defaultBranch: main
+  headSha: 91093d93a34fe6845e12dbe8014266d9a8a9eeed
+  isTemplate: false
+  topics:
+    - abc-notation
+    - ai-music
+    - covers
+    - cuda
+    - ggml
+    - local-ai
+    - music-generation
+    - offline
+    - rust
+    - sheet-music
+    - tauri
+    - text-to-music
+    - vocals
+    - windows
+    - yue2
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 13.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:18.736Z

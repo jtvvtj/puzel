@@ -1,0 +1,82 @@
+id: 24eme__signaturepdf
+name: signaturepdf
+owner: 24eme
+repo: 24eme/signaturepdf
+url: https://github.com/24eme/signaturepdf
+homepage: https://pdf.24eme.fr
+description: Free open-source web software for signing PDF (alone or with others) and also organize pages, edit metadata and compress pdf
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 838
+  forks: 113
+  openIssues: 61
+  pushedAt: 2026-10-22T08:03:41Z
+  createdAt: 2021-05-03T22:31:55Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - PHP
+    - CSS
+    - Makefile
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.11.0
+    publishedAt: 2026-10-22T07:55:31Z
+  defaultBranch: master
+  headSha: f4b29411d3450ec3401f75b6144a75fde00432f9
+  isTemplate: false
+  topics:
+    - pdf
+    - signature
+    - pdf-sign
+    - pdf-signature
+    - pdf-signer
+    - php
+    - js
+    - pdf-compression
+    - pdf-compressor
+    - pdf-meta-editor
+    - pdf-merge
+    - pdf-metadata
+    - pdf-rotate
+    - pdf-extraction
+    - pdf-manipulation
+    - pdf-tools
+    - pdf-merger
+    - pdf-editor
+    - pdf-format
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 10.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.943Z

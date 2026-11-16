@@ -1,0 +1,81 @@
+id: alchemycms__alchemy_cms
+name: alchemy_cms
+owner: AlchemyCMS
+repo: AlchemyCMS/alchemy_cms
+url: https://github.com/AlchemyCMS/alchemy_cms
+homepage: https://www.alchemy-cms.com
+description: Alchemy is the Open Source Rails CMS framework for the component based web that can be used as classic server side rendered or headless CMS.
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - blog-cms
+stack:
+  - vue
+  - rails
+  - typescript
+  - vite
+  - docker
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 906
+  forks: 325
+  openIssues: 3
+  pushedAt: 2026-11-14T09:03:29Z
+  createdAt: 2011-04-07T10:37:01Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - JavaScript
+    - SCSS
+    - HTML
+    - TypeScript
+    - Vue
+  latestRelease:
+    tag: v8.4.4
+    publishedAt: 2026-11-13T15:50:24Z
+  defaultBranch: main
+  headSha: da79511ac1873197609dd9ebe6fccea8f8130054
+  isTemplate: false
+  topics:
+    - alchemy-cms
+    - ruby
+    - cms
+    - rails-engine
+    - content-management-system
+    - rails
+    - admin
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.6
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 583
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 6.9
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:46.091Z

@@ -1,0 +1,78 @@
+id: oldj__switchhosts
+name: SwitchHosts
+owner: oldj
+repo: oldj/SwitchHosts
+url: https://github.com/oldj/SwitchHosts
+homepage: https://switchhosts.app
+description: Switch hosts quickly!
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - tauri
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 27401
+  forks: 2689
+  openIssues: 395
+  pushedAt: 2026-11-11T03:19:52Z
+  createdAt: 2011-09-02T09:38:09Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - SCSS
+    - HTML
+  latestRelease:
+    tag: v5.0.3
+    publishedAt: 2026-10-20T14:03:04Z
+  defaultBranch: master
+  headSha: 74e8f18ada028e8445e484a79d3202288cb433ab
+  isTemplate: false
+  topics:
+    - electron
+    - hosts
+    - hostsfile
+    - hostseditor
+    - switchhosts
+    - switch-hosts
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 2
+    total: 20
+    deps: 902
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 22.8
+  recency: 20
+  scorecard: 6.6
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -7
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:42.418Z

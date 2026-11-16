@@ -1,0 +1,56 @@
+{
+  "name": "carousel",
+  "title": "Carousel",
+  "description": "A component for cycling through elements with smooth transitions.",
+  "library": "motion-primitives",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Carousel",
+  "files": [
+    "carousel.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "initialIndex": {
+      "type": "number",
+      "label": "Índice inicial",
+      "default": 0
+    },
+    "disableDrag": {
+      "type": "boolean",
+      "label": "Desactivar arrastre",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/carousel",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

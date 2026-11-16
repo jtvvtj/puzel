@@ -1,0 +1,45 @@
+{
+  "name": "image-card",
+  "title": "Imagen · Image card",
+  "description": "Ejemplo «Image card» del componente imagen de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "flowbite",
+    "images"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ImageCard",
+  "files": [
+    "image-card.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Do you want to get notified when a new component is added to Flowbite?"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/typography/images/#image-card",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

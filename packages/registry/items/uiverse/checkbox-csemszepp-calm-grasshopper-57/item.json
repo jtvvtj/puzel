@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-csemszepp-calm-grasshopper-57",
+  "title": "Checkbox Calm Grasshopper",
+  "description": "Checkbox de Uiverse.io creado por csemszepp. Etiquetas: checkbox, play, music player.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "play",
+    "music player"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxCsemszeppCalmGrasshopper57",
+  "files": [
+    "checkbox-csemszepp-calm-grasshopper-57.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/csemszepp/calm-grasshopper-57",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "csemszepp",
+    "attribution": "From Uiverse.io by csemszepp"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

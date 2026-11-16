@@ -1,0 +1,57 @@
+{
+  "name": "team1",
+  "title": "8-bit Team 1",
+  "description": "Team grid with pixel avatars and roles.",
+  "library": "8bitcn",
+  "categories": [
+    "avatar",
+    "layout"
+  ],
+  "tags": [
+    "team"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Team1",
+  "files": [
+    "team1.tsx",
+    "avatar.tsx",
+    "badge.tsx",
+    "card.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/card"
+  ],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "The people behind the pixels"
+    },
+    "title": {
+      "type": "text",
+      "default": "The Guild"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/team1",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "checkbox-cssbuttons-io-short-shrimp-54",
+  "title": "Checkbox Short Shrimp",
+  "description": "Checkbox de Uiverse.io creado por cssbuttons-io. Etiquetas: checkbox, squishy.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "squishy"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxCssbuttonsIoShortShrimp54",
+  "files": [
+    "checkbox-cssbuttons-io-short-shrimp-54.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/cssbuttons-io/short-shrimp-54",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "cssbuttons-io",
+    "attribution": "From Uiverse.io by cssbuttons-io"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

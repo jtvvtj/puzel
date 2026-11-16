@@ -1,0 +1,81 @@
+id: github-aws-runners__terraform-aws-github-runner
+name: terraform-aws-github-runner
+owner: github-aws-runners
+repo: github-aws-runners/terraform-aws-github-runner
+url: https://github.com/github-aws-runners/terraform-aws-github-runner
+homepage: https://github-aws-runners.github.io/terraform-aws-github-runner/
+description: Terraform module for scalable GitHub action runners on AWS
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3179
+  forks: 763
+  openIssues: 33
+  pushedAt: 2026-11-13T19:45:49Z
+  createdAt: 2020-04-24T09:22:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HCL
+    - Shell
+    - PowerShell
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v8.1.1
+    publishedAt: 2026-11-12T19:33:23Z
+  defaultBranch: main
+  headSha: f975153d6749b2ea2ddebc8d8cf5911196a1973a
+  isTemplate: false
+  topics:
+    - github
+    - github-actions
+    - terraform
+    - actions-runner
+    - serverless
+    - lambda
+    - aws
+    - scalable
+    - cicd
+    - self-hosted
+    - action-runner
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.3
+  scorecardDate: 2026-11-12T19:31:50Z
+  scorecardVulns: 0
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 18
+    deps: 897
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 15
+  recency: 20
+  scorecard: 12.5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:12.515Z

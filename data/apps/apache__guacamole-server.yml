@@ -1,0 +1,67 @@
+id: apache__guacamole-server
+name: guacamole-server
+owner: apache
+repo: apache/guacamole-server
+url: https://github.com/apache/guacamole-server
+homepage: https://guacamole.apache.org/
+description: The Apache Guacamole proxy daemon (guacd), C API (libguac), and protocol support.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4046
+  forks: 833
+  openIssues: 0
+  pushedAt: 2026-11-03T14:32:26Z
+  createdAt: 2016-03-22T07:00:06Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Makefile
+    - M4
+    - Shell
+    - Perl
+    - Roff
+  latestRelease: null
+  defaultBranch: main
+  headSha: bb1ba8ed1414ec6a239cea265d4e9c7e23b9c6a3
+  isTemplate: false
+  topics:
+    - guacamole
+    - c
+    - network-client
+    - java
+    - network-server
+    - javascript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 8.6
+  ci: 0
+  license: 10
+  forks: 3.7
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:40.197Z

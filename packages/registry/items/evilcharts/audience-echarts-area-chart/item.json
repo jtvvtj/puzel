@@ -1,0 +1,40 @@
+{
+  "name": "audience-echarts-area-chart",
+  "title": "Audience Echarts Area Chart",
+  "description": "Audience growth card with a multi-stop gradient line and faded wash",
+  "library": "evilcharts",
+  "categories": [
+    "background",
+    "chart",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsAudienceAreaChart",
+  "files": [
+    "audience-echarts-area-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/echarts-area-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

@@ -1,0 +1,85 @@
+id: jitsi__jitsi-meet
+name: jitsi-meet
+owner: jitsi
+repo: jitsi/jitsi-meet
+url: https://github.com/jitsi/jitsi-meet
+homepage: https://jitsi.org/meet
+description: Jitsi Meet - Secure, Simple and Scalable Video Conferences that you use as a standalone app or embed in your web application.
+kind: app
+platforms:
+  - ios
+  - android
+  - server
+categories:
+  - media
+stack:
+  - react-native
+  - react
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - open-source-ios-apps
+metrics:
+  stars: 30232
+  forks: 8127
+  openIssues: 89
+  pushedAt: 2026-11-14T00:18:39Z
+  createdAt: 2013-12-16T12:51:09Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Lua
+    - JavaScript
+    - Java
+    - Objective-C
+    - SCSS
+  latestRelease:
+    tag: stable/jitsi-meet_11248
+    publishedAt: 2026-09-14T13:07:11Z
+  defaultBranch: master
+  headSha: c5bf9948a5dab6f63d86508bfb93c1c4653060f2
+  isTemplate: false
+  topics:
+    - webrtc
+    - sfu
+    - video
+    - video-conferencing
+    - video-communication
+    - jitsi
+    - jitsi-meet
+    - scalable-video-conferences
+    - debian
+    - deep-video
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.6
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 60
+    total: 173
+    deps: 2437
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 23.2
+  recency: 20
+  scorecard: 8.4
+  ci: 0
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:14.927Z

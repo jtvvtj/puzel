@@ -1,0 +1,62 @@
+id: osmandapp__osmand
+name: OsmAnd
+owner: osmandapp
+repo: osmandapp/OsmAnd
+url: https://github.com/osmandapp/OsmAnd
+homepage: https://osmand.net
+description: OsmAnd
+kind: app
+platforms:
+  - android
+categories: []
+stack:
+  - kotlin-android
+license: NOASSERTION
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 6142
+  forks: 1265
+  openIssues: 3315
+  pushedAt: 2026-11-13T20:16:09Z
+  createdAt: 2011-01-15T19:59:44Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Kotlin
+    - AIDL
+    - Swift
+    - Python
+    - CSS
+  latestRelease:
+    tag: 2.0.0
+    publishedAt: 2019-10-15T09:45:30Z
+  defaultBranch: master
+  headSha: 928aa65251884441d0056a9527bc5e9514904de2
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5.1
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 17.4
+  recency: 20
+  scorecard: 7.7
+  ci: 10
+  license: 3
+  forks: 4
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:33.427Z

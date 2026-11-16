@@ -1,0 +1,81 @@
+id: bubbuild__bub
+name: bub
+owner: bubbuild
+repo: bubbuild/bub
+url: https://github.com/bubbuild/bub
+homepage: https://bub.build/
+description: Bub it. Build it. A tiny agent runtime, composable with plugins.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1703
+  forks: 170
+  openIssues: 0
+  pushedAt: 2026-11-12T05:47:58Z
+  createdAt: 2025-07-13T06:16:21Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - MDX
+    - Astro
+    - TypeScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: 0.6.1
+    publishedAt: 2026-11-04T04:02:20Z
+  defaultBranch: main
+  headSha: 9f1d4f28af06812e966c402befdbdbed87f94348
+  isTemplate: false
+  topics:
+    - python
+    - ai-agents
+    - agent-framework
+    - agent-skills
+    - cli
+    - context-engineering
+    - plugins
+    - self-hosted
+    - harness
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 106
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 12.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:32.610Z

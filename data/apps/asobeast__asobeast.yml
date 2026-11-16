@@ -1,0 +1,98 @@
+id: asobeast__asobeast
+name: asobeast
+owner: AsoBeast
+repo: AsoBeast/asobeast
+url: https://github.com/AsoBeast/asobeast
+homepage: https://asobeast.com
+description: Open-source ASO tool and keyword rank tracker for the Apple App Store and Google Play. Self-host with Docker or use the hosted service. Built-in MCP server.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories:
+  - ecommerce
+stack:
+  - nextjs
+  - react
+  - kotlin-android
+  - nestjs
+  - tailwind
+  - stripe
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 142
+  forks: 23
+  openIssues: 22
+  pushedAt: 2026-11-13T23:36:27Z
+  createdAt: 2026-08-24T12:44:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - PLpgSQL
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v1.16.0
+    publishedAt: 2026-11-07T15:18:43Z
+  defaultBranch: main
+  headSha: facf2ce543742fc38e0e4005ee2937ec290b0a13
+  isTemplate: false
+  topics:
+    - app-store
+    - app-store-optimization
+    - aso
+    - google-play
+    - keyword-tracking
+    - mcp
+    - nestjs
+    - nextjs
+    - self-hosted
+    - typescript
+    - android
+    - app-marketing
+    - ios
+    - keyword-research
+    - mcp-server
+    - mobile-marketing
+    - rank-tracker
+    - selfhosted
+    - aso-tools
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 8
+    deps: 1839
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 3.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:55.611Z

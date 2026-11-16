@@ -1,0 +1,71 @@
+{
+  "name": "schedule-empty",
+  "title": "Nothing Scheduled",
+  "description": "A day rail with a now marker where any hour opens an inline composer.",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScheduleEmpty",
+  "files": [
+    "schedule-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Schedule"
+    },
+    "dateLabel": {
+      "type": "text",
+      "default": "Thursday, 16 September"
+    },
+    "title": {
+      "type": "text",
+      "default": "Nothing scheduled today"
+    },
+    "description": {
+      "type": "text",
+      "default": "A clear day is a result, not a bug. Click any hour to put something in it, or let it stay clear."
+    },
+    "nowLabel": {
+      "type": "text",
+      "default": "11:20"
+    },
+    "nowAt": {
+      "type": "number",
+      "default": 11.33
+    },
+    "createLabel": {
+      "type": "text",
+      "default": "New event"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

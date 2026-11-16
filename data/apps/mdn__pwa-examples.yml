@@ -1,0 +1,59 @@
+id: mdn__pwa-examples
+name: pwa-examples
+owner: mdn
+repo: mdn/pwa-examples
+url: https://github.com/mdn/pwa-examples
+homepage: null
+description: Examples for progressive web apps.
+kind: example
+platforms:
+  - web
+categories: []
+stack: []
+license: CC0-1.0
+sources:
+  - github-search
+metrics:
+  stars: 1015
+  forks: 618
+  openIssues: 0
+  pushedAt: 2026-11-12T09:19:07Z
+  createdAt: 2018-01-16T11:43:05Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 8bb6c6f5e4672f0295f1a8ba749a3b6c1f780708
+  isTemplate: false
+  topics:
+    - examples
+    - progressive-web-app
+    - pwa
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 10.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:03.151Z

@@ -1,0 +1,52 @@
+{
+  "name": "switch-button",
+  "title": "Switch Button",
+  "description": "Light and dark theme toggle whose sun folds into a moon while the new theme spreads from the button as a circle.",
+  "library": "kokonut-ui",
+  "categories": [
+    "toggle",
+    "button"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchButton",
+  "files": [
+    "switch-button.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "default",
+        "lg"
+      ]
+    },
+    "showLabel": {
+      "type": "boolean"
+    },
+    "reveal": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/switch-button",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

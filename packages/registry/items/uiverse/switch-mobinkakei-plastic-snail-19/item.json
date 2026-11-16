@@ -1,0 +1,51 @@
+{
+  "name": "switch-mobinkakei-plastic-snail-19",
+  "title": "Interruptor Plastic Snail",
+  "description": "Interruptor de Uiverse.io creado por mobinkakei. Etiquetas: neumorphism, switch, on, off, bluetooth.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "switch",
+    "on",
+    "off",
+    "bluetooth"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchMobinkakeiPlasticSnail19",
+  "files": [
+    "switch-mobinkakei-plastic-snail-19.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Bluetooth"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mobinkakei/plastic-snail-19",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mobinkakei",
+    "attribution": "From Uiverse.io by mobinkakei"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

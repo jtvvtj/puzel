@@ -1,0 +1,41 @@
+{
+  "name": "confirm-pass-check",
+  "title": "Confirm Pass Check",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PasswordInput",
+  "files": [
+    "confirm-pass-check.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/hover-card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/confirm-pass-check",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

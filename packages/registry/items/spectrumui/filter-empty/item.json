@@ -1,0 +1,62 @@
+{
+  "name": "filter-empty",
+  "title": "No Matching Filters",
+  "description": "Filter chips you can drop one at a time, with the match count coming back as you do.",
+  "library": "spectrumui",
+  "categories": [
+    "badge"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FilterEmpty",
+  "files": [
+    "filter-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Payments"
+    },
+    "title": {
+      "type": "text",
+      "default": "No rows match these filters"
+    },
+    "description": {
+      "type": "text",
+      "default": "Four filters are narrowing this table at once. Drop one and see what comes back — the count updates as you go."
+    },
+    "total": {
+      "type": "number",
+      "default": 1284
+    },
+    "clearLabel": {
+      "type": "text",
+      "default": "Clear all filters"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

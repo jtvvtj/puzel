@@ -1,0 +1,53 @@
+{
+  "name": "scroll-index",
+  "title": "Scroll Index",
+  "description": "A section rail for long pages, with a tick per heading that you can hover, click or drag to scrub, built with React.",
+  "library": "kokonut-ui",
+  "categories": [
+    "text-animation",
+    "scroll",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollIndex",
+  "files": [
+    "scroll-index.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "selector": {
+      "type": "text"
+    },
+    "scroller": {
+      "type": "select",
+      "options": [
+        "self",
+        "window"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/scroll-index",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,94 @@
+id: level09__enferno
+name: enferno
+owner: level09
+repo: level09/enferno
+url: https://github.com/level09/enferno
+homepage: https://enferno.io
+description: "Lean Flask framework built for coding agents: Vue 3 + Vuetify with no build step, production-ready auth (2FA, passkeys, OAuth), AGENTS.md, an agent skill and a read-only MCP server. No webpack, no node_modules, just Python."
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - saas
+  - ai
+  - auth
+stack:
+  - vue
+  - flask
+  - postgres
+  - docker
+license: MIT
+sources:
+  - github-search
+  - awesome-saas-boilerplates
+metrics:
+  stars: 571
+  forks: 80
+  openIssues: 0
+  pushedAt: 2026-11-11T21:29:08Z
+  createdAt: 2014-07-09T12:57:38Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - Python
+    - JavaScript
+    - Shell
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v14.1.2
+    publishedAt: 2026-11-11T21:29:37Z
+  defaultBranch: master
+  headSha: 346661754b179be425ed62488bd2650620094468
+  isTemplate: false
+  topics:
+    - flask
+    - redis
+    - celery
+    - postgresql
+    - sqlalchemy
+    - python
+    - docker
+    - sqlite
+    - vuetify
+    - saas-boilerplate
+    - agents-md
+    - ai-agents
+    - claude-code
+    - mcp
+    - starter-kit
+    - two-factor-authentication
+    - vue3
+    - web-framework
+    - webauthn
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.2
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 2
+    deps: 116
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.8
+  recency: 20
+  scorecard: 6.3
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:31.314Z

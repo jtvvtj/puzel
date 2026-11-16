@@ -1,0 +1,85 @@
+id: xlollx__trackhop
+name: Trackhop
+owner: xlollx
+repo: xlollx/Trackhop
+url: https://github.com/xlollx/Trackhop
+homepage: https://trackhop.org
+description: "Free, open-source playlist sync for Android, Windows, macOS, Linux and Docker. Keeps playlists identical across Spotify, YouTube Music, Apple Music, Amazon Music, TIDAL, Deezer, LiveOne, Anghami, Navidrome, Jellyfin and Plex. Scheduled syncs, easy review of tracks not found. No Trackhop account or server: everything stays on your devices."
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - media
+stack:
+  - kotlin-android
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 224
+  forks: 8
+  openIssues: 5
+  pushedAt: 2026-11-13T23:42:30Z
+  createdAt: 2026-09-16T07:25:02Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Python
+    - Shell
+    - JavaScript
+    - PowerShell
+    - HTML
+  latestRelease:
+    tag: v1.16.3
+    publishedAt: 2026-11-12T06:06:51Z
+  defaultBranch: main
+  headSha: 71224112c593070cff026ba20781f03bf2af3365
+  isTemplate: false
+  topics:
+    - amazon-music
+    - android
+    - f-droid
+    - music-library
+    - music-playlists
+    - playlist
+    - playlist-management
+    - playlist-manager
+    - playlist-sync
+    - playlists
+    - spotify
+    - spotify-playlist
+    - youtube-music
+    - youtube-music-playlist
+    - liveone
+    - apple-music
+    - jellyfin
+    - kotlin
+    - navidrome
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 5.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:08.500Z

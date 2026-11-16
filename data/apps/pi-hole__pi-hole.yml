@@ -1,0 +1,71 @@
+id: pi-hole__pi-hole
+name: pi-hole
+owner: pi-hole
+repo: pi-hole/pi-hole
+url: https://github.com/pi-hole/pi-hole
+homepage: https://pi-hole.net
+description: A black hole for Internet advertisements
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 61959
+  forks: 3386
+  openIssues: 22
+  pushedAt: 2026-11-13T18:05:21Z
+  createdAt: 2014-06-08T15:02:55Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Dockerfile
+    - Roff
+  latestRelease:
+    tag: v6.6
+    publishedAt: 2026-11-11T19:20:58Z
+  defaultBranch: master
+  headSha: f7c0220e63e753c664a1ec08d42d6b647b86005d
+  isTemplate: false
+  topics:
+    - pi-hole
+    - ad-blocker
+    - shell
+    - blocker
+    - raspberry-pi
+    - cloud
+    - dnsmasq
+    - dhcp
+    - dhcp-server
+    - dns-server
+    - dashboard
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 9.5
+  ci: 2
+  license: 3
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:51.978Z

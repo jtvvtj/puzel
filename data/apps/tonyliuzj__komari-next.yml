@@ -1,0 +1,71 @@
+id: tonyliuzj__komari-next
+name: komari-next
+owner: tonyliuzj
+repo: tonyliuzj/komari-next
+url: https://github.com/tonyliuzj/komari-next
+homepage: https://komari.probe.name
+description: Komari-Next is a modern frontend for the Komari monitoring project. It is built with Next.js, TypeScript, Tailwind CSS and Shadcn UI and packaged as a static site that can be used as a Komari theme.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - analytics
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 461
+  forks: 42
+  openIssues: 0
+  pushedAt: 2026-10-19T09:52:08Z
+  createdAt: 2025-12-20T20:10:38Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: 1.4.20
+    publishedAt: 2026-10-19T09:52:08Z
+  defaultBranch: main
+  headSha: 2fa9f93a9093beb2f998eda15b2e20a08970c395
+  isTemplate: false
+  topics:
+    - komari-theme
+    - nextjs
+    - shadcn
+    - shadcn-ui
+    - komari
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:48.805Z

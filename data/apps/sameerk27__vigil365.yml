@@ -1,0 +1,80 @@
+id: sameerk27__vigil365
+name: vigil365
+owner: sameerk27
+repo: sameerk27/vigil365
+url: https://github.com/sameerk27/vigil365
+homepage: null
+description: Self-hosted Microsoft 365 security operations dashboard — aggregates Defender XDR, Entra ID Protection, Intune, Compliance and more into one place.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+stack:
+  - react
+  - dotnet
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 285
+  forks: 72
+  openIssues: 1
+  pushedAt: 2026-11-08T18:51:16Z
+  createdAt: 2026-06-16T16:20:50Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - TypeScript
+    - CSS
+    - PowerShell
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.2.0
+    publishedAt: 2026-11-08T18:51:16Z
+  defaultBranch: master
+  headSha: 1996a14a93fde9e881387480238f5a728f6b5d72
+  isTemplate: false
+  topics:
+    - azure
+    - cybersecurity
+    - defender
+    - dotnet
+    - entra-id
+    - graph-api
+    - intune
+    - microsoft-365
+    - msp
+    - open-source
+    - react
+    - security-dashboard
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:37.727Z

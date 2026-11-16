@@ -1,0 +1,46 @@
+{
+  "name": "radio-ayman-ashine-wicked-liger-39",
+  "title": "Radio Wicked Liger",
+  "description": "Radio de Uiverse.io creado por ayman-ashine.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadioAymanAshineWickedLiger39",
+  "files": [
+    "radio-ayman-ashine-wicked-liger-39.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Please select your gender"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ayman-ashine/wicked-liger-39",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ayman-ashine",
+    "attribution": "From Uiverse.io by ayman-ashine"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

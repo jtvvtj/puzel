@@ -1,0 +1,81 @@
+id: oqtane__oqtane.framework
+name: oqtane.framework
+owner: oqtane
+repo: oqtane/oqtane.framework
+url: https://github.com/oqtane/oqtane.framework
+homepage: http://www.oqtane.org
+description: Oqtane is an open-source developer productivity platform for building modern .NET applications and websites that run on Web, Desktop and Mobile.
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - blog-cms
+  - productivity
+stack:
+  - dotnet
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2262
+  forks: 638
+  openIssues: 26
+  pushedAt: 2026-11-13T14:15:14Z
+  createdAt: 2019-05-05T00:00:27Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - Batchfile
+  latestRelease:
+    tag: v10.3.1
+    publishedAt: 2026-11-04T20:48:17Z
+  defaultBranch: dev
+  headSha: ac638225ab5d488a65290d805b3ce7c401eeb846
+  isTemplate: false
+  topics:
+    - blazor
+    - cms
+    - maui
+    - webassembly
+    - aspnetcore
+    - c-sharp
+    - framework
+    - modular
+    - multi-tenant
+    - saas
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.8
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 47
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5.7
+  ci: 0
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:28.914Z

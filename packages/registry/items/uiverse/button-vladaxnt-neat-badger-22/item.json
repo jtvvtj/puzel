@@ -1,0 +1,53 @@
+{
+  "name": "button-vladaxnt-neat-badger-22",
+  "title": "Botón Neat Badger",
+  "description": "Botón de Uiverse.io creado por vladaxnt. Etiquetas: button, hover, active, message, shadow, rotate, click effect.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "hover",
+    "active",
+    "message",
+    "shadow",
+    "rotate",
+    "click effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonVladaxntNeatBadger22",
+  "files": [
+    "button-vladaxnt-neat-badger-22.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vladaxnt/neat-badger-22",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vladaxnt",
+    "attribution": "From Uiverse.io by vladaxnt"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

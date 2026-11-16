@@ -1,0 +1,78 @@
+id: claabs__epicgames-freegames-node
+name: epicgames-freegames-node
+owner: claabs
+repo: claabs/epicgames-freegames-node
+url: https://github.com/claabs/epicgames-freegames-node
+homepage: https://hub.docker.com/r/charlocharlie/epicgames-freegames
+description: Automatically login and find available free games the Epic Games Store. Sends you a prepopulated checkout link so you can complete the checkout after logging in. Supports multiple accounts, login sessions, and scheduled runs.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+stack:
+  - express
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1927
+  forks: 122
+  openIssues: 26
+  pushedAt: 2026-11-12T04:22:45Z
+  createdAt: 2020-02-19T04:47:47Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v6.0.0
+    publishedAt: 2026-10-25T19:37:13Z
+  defaultBranch: master
+  headSha: c65116a430640196d071a967f9d97f5562cef4ee
+  isTemplate: false
+  topics:
+    - epic-games
+    - free-games
+    - epic-games-client
+    - reverse-engineering
+    - docker
+    - epic-games-store
+    - epicgames-freegames-node
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 4
+    deps: 563
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 13.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:28.809Z

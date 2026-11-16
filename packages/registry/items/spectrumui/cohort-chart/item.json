@@ -1,0 +1,50 @@
+{
+  "name": "cohort-chart",
+  "title": "Cohort Retention",
+  "description": "The retention triangle: cohorts down, periods across, intensity by share retained, with a row and column crosshair and a period average.",
+  "library": "spectrumui",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CohortChart",
+  "files": [
+    "cohort-chart.tsx",
+    "chart-engine.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "period": {
+      "type": "text",
+      "default": "Month"
+    },
+    "label": {
+      "type": "text",
+      "default": "Signup cohort retention"
+    },
+    "hue": {
+      "type": "text",
+      "default": "var(--spectrum-series-1)"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

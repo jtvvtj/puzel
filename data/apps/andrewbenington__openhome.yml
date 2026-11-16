@@ -1,0 +1,78 @@
+id: andrewbenington__openhome
+name: OpenHome
+owner: andrewbenington
+repo: andrewbenington/OpenHome
+url: https://github.com/andrewbenington/OpenHome
+homepage: https://andrewbenington.github.io/OpenHome/
+description: Application for importing and transferring Pokémon between save files
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 545
+  forks: 36
+  openIssues: 130
+  pushedAt: 2026-11-14T04:48:58Z
+  createdAt: 2023-02-03T22:51:53Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Python
+    - CSS
+    - C#
+    - Makefile
+  latestRelease:
+    tag: v1.19.0
+    publishedAt: 2026-11-14T04:40:54Z
+  defaultBranch: main
+  headSha: b64539eb099311d010815d55c277f1a5022b63ea
+  isTemplate: false
+  topics:
+    - pokemon
+    - reactjs
+    - emulation
+    - save-files
+    - tauri
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 12
+    deps: 1489
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:38.093Z

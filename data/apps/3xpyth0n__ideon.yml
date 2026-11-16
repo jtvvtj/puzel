@@ -1,0 +1,87 @@
+id: 3xpyth0n__ideon
+name: ideon
+owner: 3xpyth0n
+repo: 3xpyth0n/ideon
+url: https://github.com/3xpyth0n/ideon
+homepage: https://www.theideon.com
+description: Your project is scattered across too many tools. Map the chaos on an infinite canvas where notes, files, TO-DOs (and more!) finally live together.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - productivity
+  - design
+stack:
+  - nextjs
+  - react
+  - postgres
+  - tailwind
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 680
+  forks: 35
+  openIssues: 8
+  pushedAt: 2026-11-04T20:06:54Z
+  createdAt: 2026-01-02T11:03:50Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.1.1
+    publishedAt: 2026-11-04T20:07:09Z
+  defaultBranch: main
+  headSha: 33a5489e3d5357499ee436c7760098fa9d5466a1
+  isTemplate: false
+  topics:
+    - brainstorming
+    - collaboration
+    - idea-management
+    - mental-space
+    - productivity
+    - knowledge-base
+    - pkm
+    - project-management
+    - visual-thinking
+    - visual-workspace
+    - whiteboard
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 1260
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:03.999Z

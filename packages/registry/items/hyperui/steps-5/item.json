@@ -1,0 +1,48 @@
+{
+  "name": "steps-5",
+  "title": "Pasos 5",
+  "description": "Pasos de HyperUI (Steps). Step indicator components for onboarding, progress tracking, and multi-step forms in web applications.",
+  "library": "hyperui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "steps"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Steps5",
+  "files": [
+    "steps-5.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Steps"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/steps",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

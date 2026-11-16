@@ -1,0 +1,58 @@
+{
+  "name": "animatedtimeline",
+  "title": "Animated Timeline",
+  "description": "The Animated Timeline component is an interactive, visually appealing timeline that responds to user interaction. Built with Framer Motion and React, this component highlights key events or milestones in a vertical timeline structure.When a user hovers over a specific timeline item, the associated circular dot and all previous dots in the sequence turn green, indicating progression. The dot size also enlarges slightly, enhancing the focus on the current event. The component offers a sleek and smooth animation experience, perfect for showcasing chronological steps, milestones, or achievements in an engaging and user-friendly manner.This component is highly customizable, allowing easy modifications to the timeline content and styling, making it suitable for diverse applications such as resumes, project timelines, or product roadmaps.",
+  "library": "animata",
+  "categories": [
+    "feedback",
+    "background",
+    "list"
+  ],
+  "tags": [
+    "animata",
+    "progress"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedTimelinePage",
+  "files": [
+    "animatedtimeline.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Timeline"
+    },
+    "containerClassName": {
+      "type": "text",
+      "label": "Container Class Name",
+      "default": ""
+    },
+    "initialActiveIndex": {
+      "type": "number",
+      "label": "Initial Active Index",
+      "default": -1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/progress/animatedtimeline",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (VishalKumar03__)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

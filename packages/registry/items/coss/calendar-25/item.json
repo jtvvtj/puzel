@@ -1,0 +1,50 @@
+{
+  "name": "calendar-25",
+  "title": "Calendar with 24-hour autocomplete time input",
+  "description": "Particle de Calendar de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "calendar",
+    "autocomplete",
+    "field",
+    "time",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Calendar25",
+  "files": [
+    "p-calendar-25.tsx"
+  ],
+  "dependencies": [
+    "date-fns",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/autocomplete",
+    "coss/calendar",
+    "coss/field"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,66 @@
+id: catppuccin__latex
+name: latex
+owner: catppuccin
+repo: catppuccin/latex
+url: https://github.com/catppuccin/latex
+homepage: https://www.ctan.org/pkg/catppuccinpalette
+description: ✨ Soothing pastel theme for LaTeX
+kind: template
+platforms:
+  - web
+categories: []
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 81
+  forks: 0
+  openIssues: 3
+  pushedAt: 2026-11-06T15:06:02Z
+  createdAt: 2024-02-14T00:32:14Z
+  primaryLanguage: TeX
+  languages:
+    - TeX
+    - Lua
+    - Makefile
+  latestRelease:
+    tag: v1.3.0
+    publishedAt: 2026-06-01T20:00:52Z
+  defaultBranch: main
+  headSha: 026db18633e63a436e62367c6e842cd8b221bebb
+  isTemplate: false
+  topics:
+    - catppuccin
+    - latex
+    - latex-template
+    - template
+    - tex
+    - theme
+    - latex-catppuccin
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:50:55.569Z

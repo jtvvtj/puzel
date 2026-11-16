@@ -1,0 +1,43 @@
+{
+  "name": "chart-radar-label-custom",
+  "title": "Gráfico de radar con etiquetas personalizadas",
+  "description": "Gráfico de radar con etiquetas personalizadas (Recharts) dentro de una tarjeta, con tema claro/oscuro.",
+  "library": "shadcn",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "chart",
+    "recharts",
+    "radar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartRadarLabelCustom",
+  "files": [
+    "chart-radar-label-custom.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/card",
+    "shadcn/chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/charts/radar#chart-radar-label-custom",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,78 @@
+id: sunshinestream__sunshine
+name: Sunshine
+owner: SunshineStream
+repo: SunshineStream/Sunshine
+url: https://github.com/SunshineStream/Sunshine
+homepage: https://sunshine.lizardbyte.dev
+description: Self-hosted game stream host for Moonlight.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+  - games
+stack:
+  - vue
+  - vite
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 43365
+  forks: 2384
+  openIssues: 107
+  pushedAt: 2026-11-14T00:19:45Z
+  createdAt: 2021-12-15T23:38:57Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Vue
+    - CMake
+    - Objective-C++
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v2026.914.233613
+    publishedAt: 2026-09-15T01:17:17Z
+  defaultBranch: master
+  headSha: 657f9b68bf0b2d34adf585b620775d19bb40d8a4
+  isTemplate: false
+  topics:
+    - game-streaming-server
+    - game-stream
+    - game-streaming
+    - remote-desktop
+    - moonlight
+    - geforce-experience
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 4
+    deps: 304
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 24.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.713Z

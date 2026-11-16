@@ -1,0 +1,79 @@
+id: arahim3__digup
+name: DigUp
+owner: ARahim3
+repo: ARahim3/DigUp
+url: https://github.com/ARahim3/DigUp
+homepage: https://digup.arahim.dev
+description: "Search your computer by what's in your files: photos, PDFs, documents, recordings, videos and code. On-device on Mac, Windows and Linux, built on Google DeepMind's EmbeddingGemma 2."
+kind: app
+platforms:
+  - ios
+  - desktop
+categories:
+  - media
+stack:
+  - tauri
+  - swiftui
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 6412
+  forks: 512
+  openIssues: 80
+  pushedAt: 2026-10-26T20:44:04Z
+  createdAt: 2026-10-08T20:37:51Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Rust
+    - JavaScript
+    - Python
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.6.2
+    publishedAt: 2026-10-21T18:32:07Z
+  defaultBranch: main
+  headSha: dc2651ad8299160bbe91e972f857e1a1599a8419
+  isTemplate: false
+  topics:
+    - embeddinggemma
+    - embeddings
+    - llama-cpp
+    - local-first
+    - macos
+    - menubar-app
+    - multimodal
+    - on-device
+    - semantic-search
+    - swift
+    - file-search
+    - linux
+    - tauri
+    - windows
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 17.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:57.505Z

@@ -1,0 +1,74 @@
+id: marswaveai__colamd
+name: ColaMD
+owner: marswaveai
+repo: marswaveai/ColaMD
+url: https://github.com/marswaveai/ColaMD
+homepage: http://colamd.com
+description: A free, elegant Markdown editor for macOS, Windows and Linux. Simple by design, always in sync with the file on disk.
+kind: app
+platforms:
+  - desktop
+categories:
+  - docs
+stack:
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1300
+  forks: 95
+  openIssues: 4
+  pushedAt: 2026-11-12T10:41:07Z
+  createdAt: 2026-03-29T01:07:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Swift
+    - HTML
+  latestRelease:
+    tag: v2.7.12
+    publishedAt: 2026-11-12T10:55:46Z
+  defaultBranch: main
+  headSha: 7c22490221d826bbd4b0232be2b9278aecfc44ae
+  isTemplate: false
+  topics:
+    - electron
+    - linux
+    - macos
+    - markdown
+    - markdown-editor
+    - notes
+    - open-source
+    - windows
+    - writing
+    - wysiwyg
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:12.219Z

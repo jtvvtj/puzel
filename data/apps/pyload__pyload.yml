@@ -1,0 +1,80 @@
+id: pyload__pyload
+name: pyload
+owner: pyload
+repo: pyload/pyload
+url: https://github.com/pyload/pyload
+homepage: https://pyload.net
+description: The free and open-source Download Manager written in pure Python
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3911
+  forks: 758
+  openIssues: 183
+  pushedAt: 2026-11-12T14:05:35Z
+  createdAt: 2013-02-10T13:12:02Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v0.4.x
+    publishedAt: 2026-01-01T00:31:29Z
+  defaultBranch: develop
+  headSha: 8bbb88f1155db3d251330e83cc34bf13697bd36f
+  isTemplate: false
+  topics:
+    - python
+    - downloadmanager
+    - downloader
+    - download
+    - jdownloader
+    - pyload
+    - headless
+    - qnap
+    - cyberlocker
+    - debrid
+    - linkdecrypter
+    - raspberry-pi
+    - ddl
+    - webui
+    - flashgot
+    - synology
+    - pypi
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.7
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 15.8
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 3
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:24.666Z

@@ -1,0 +1,81 @@
+id: hannah2227__douyin-favorite-mylike
+name: douyin-favorite-MyLike
+owner: Hannah2227
+repo: Hannah2227/douyin-favorite-MyLike
+url: https://github.com/Hannah2227/douyin-favorite-MyLike
+homepage: null
+description: 一个回看抖音喜欢与收藏的 Windows 桌面应用
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 756
+  forks: 44
+  openIssues: 23
+  pushedAt: 2026-11-10T10:31:30Z
+  createdAt: 2026-08-29T08:39:18Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - C#
+    - JavaScript
+    - CSS
+    - HTML
+    - NSIS
+  latestRelease:
+    tag: v2.0.6
+    publishedAt: 2026-11-10T10:32:32Z
+  defaultBranch: main
+  headSha: dc6074d8b7f2709b343b2b18fd59e5bb6fe49ce1
+  isTemplate: false
+  topics:
+    - douyin
+    - douyin-likes-tool
+    - favorite
+    - likes
+    - player-video
+    - react
+    - tools
+    - typescript
+    - electron
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 3
+    deps: 399
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 9.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:36.549Z

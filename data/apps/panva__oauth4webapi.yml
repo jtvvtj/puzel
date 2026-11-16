@@ -1,0 +1,86 @@
+id: panva__oauth4webapi
+name: oauth4webapi
+owner: panva
+repo: panva/oauth4webapi
+url: https://github.com/panva/oauth4webapi
+homepage: null
+description: Low-Level OAuth 2 / OpenID Connect Client API for JavaScript Runtimes
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - auth
+stack:
+  - nextjs
+  - electron
+  - typescript
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 805
+  forks: 74
+  openIssues: 0
+  pushedAt: 2026-11-12T08:06:16Z
+  createdAt: 2022-03-02T09:53:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v3.8.8
+    publishedAt: 2026-09-05T10:24:24Z
+  defaultBranch: main
+  headSha: 0fabcbc5928e710b3c7f81da53928a4d93560f36
+  isTemplate: false
+  topics:
+    - oauth2
+    - openid
+    - openid-connect
+    - oidc
+    - authentication
+    - authorization
+    - browser
+    - cloudflare-workers
+    - deno
+    - electron
+    - javascript
+    - nextjs
+    - node
+    - nodejs
+    - vercel-edge
+    - bun
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 19
+    deps: 389
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 10.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:36.549Z

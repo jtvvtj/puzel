@@ -1,0 +1,62 @@
+/*
+ * Marco de teléfono para los viewports móviles del canvas (CSS puro, sin imágenes).
+ * Puck usa CSS modules con hash (`_PuckCanvas-root_zw9iy_43`), así que se apunta por prefijo
+ * de clase. El marco se dibuja con box-shadow (no ocupa espacio: no altera el cálculo de zoom
+ * de Puck) y la "isla" con un pseudo-elemento que no captura clics.
+ */
+.tgh-canvas[data-device='phone'] [class*='_PuckCanvas-root_'] {
+  margin-top: 18px;
+  border-radius: 44px;
+  overflow: hidden;
+  outline: none;
+  box-shadow:
+    0 0 0 2px #3f3f46,
+    0 0 0 12px #18181b,
+    0 0 0 13px #52525b,
+    0 24px 60px 10px rgb(0 0 0 / 0.35);
+}
+
+.tgh-canvas[data-device='phone'] [class*='_PuckCanvas-root_']::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 5;
+  width: 96px;
+  height: 26px;
+  border-radius: 999px;
+  background: #0a0a0a;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* barra de inicio */
+.tgh-canvas[data-device='phone'] [class*='_PuckCanvas-root_']::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  z-index: 5;
+  width: 120px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgb(10 10 10 / 0.55);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.tgh-canvas[data-device='tablet'] [class*='_PuckCanvas-root_'] {
+  margin-top: 14px;
+  border-radius: 28px;
+  overflow: hidden;
+  outline: none;
+  box-shadow:
+    0 0 0 2px #3f3f46,
+    0 0 0 14px #18181b,
+    0 24px 60px 10px rgb(0 0 0 / 0.3);
+}
+
+.tgh-canvas[data-device='phone'] [class*='_PuckCanvas-inner_'],
+.tgh-canvas[data-device='tablet'] [class*='_PuckCanvas-inner_'] {
+  padding-bottom: 24px;
+}

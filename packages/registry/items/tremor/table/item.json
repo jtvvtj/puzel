@@ -1,0 +1,44 @@
+{
+  "name": "table",
+  "title": "Table",
+  "description": "Primitivas de tabla con cabecera, pie y scroll horizontal.",
+  "library": "tremor",
+  "categories": [
+    "table",
+    "dashboard"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Table",
+  "files": [
+    "table.tsx",
+    "tremor-utils.ts"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/ui/table",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

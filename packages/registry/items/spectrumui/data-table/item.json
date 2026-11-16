@@ -1,0 +1,95 @@
+{
+  "name": "data-table",
+  "title": "Data Table",
+  "description": "A typed data table with sorting, search and row selection, where rows glide into their new order.",
+  "library": "spectrumui",
+  "categories": [
+    "input",
+    "table"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DataTable",
+  "files": [
+    "data-table.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "caption": {
+      "type": "text"
+    },
+    "searchable": {
+      "type": "boolean",
+      "default": false
+    },
+    "searchPlaceholder": {
+      "type": "text",
+      "default": "Search"
+    },
+    "selectable": {
+      "type": "boolean",
+      "default": false
+    },
+    "pageSize": {
+      "type": "number"
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false
+    },
+    "skeletonRows": {
+      "type": "number",
+      "default": 5
+    },
+    "keyboardNavigation": {
+      "type": "boolean",
+      "default": true
+    },
+    "clipboard": {
+      "type": "boolean",
+      "default": true
+    },
+    "resizableColumns": {
+      "type": "boolean",
+      "default": false
+    },
+    "pinFirstColumn": {
+      "type": "boolean",
+      "default": false
+    },
+    "stickyHeader": {
+      "type": "boolean",
+      "default": false
+    },
+    "animate": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

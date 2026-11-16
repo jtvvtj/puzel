@@ -1,0 +1,41 @@
+{
+  "name": "scale-slider",
+  "title": "Scale Slider",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScaleSlider",
+  "files": [
+    "scale-slider.tsx",
+    "carousel.tsx"
+  ],
+  "dependencies": [
+    "embla-carousel-react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/scale-slider",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

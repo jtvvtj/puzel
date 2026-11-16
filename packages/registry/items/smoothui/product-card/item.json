@@ -1,0 +1,64 @@
+{
+  "name": "product-card",
+  "title": "Product Card",
+  "description": "Animated product card component for ecommerce",
+  "library": "smoothui",
+  "categories": [
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "product-card.tsx",
+    "products.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "badge": {
+      "type": "text"
+    },
+    "currency": {
+      "type": "text"
+    },
+    "image": {
+      "type": "text"
+    },
+    "originalPrice": {
+      "type": "number"
+    },
+    "price": {
+      "type": "number"
+    },
+    "rating": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/product-card",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

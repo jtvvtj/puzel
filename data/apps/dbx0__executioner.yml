@@ -1,0 +1,74 @@
+id: dbx0__executioner
+name: executioner
+owner: dbx0
+repo: dbx0/executioner
+url: https://github.com/dbx0/executioner
+homepage: https://github.com/dbx0/executioner/releases/latest
+description: The agentic pentesting environment that lives on your machine. AI agent teams, visual workflows and your own tools, 100% local.
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+stack:
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 140
+  forks: 32
+  openIssues: 0
+  pushedAt: 2026-11-14T02:16:25Z
+  createdAt: 2026-10-19T03:33:09Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+    - PowerShell
+    - HTML
+  latestRelease:
+    tag: v0.0.9
+    publishedAt: 2026-11-14T02:24:54Z
+  defaultBranch: main
+  headSha: fcdc32711a6f7ac1124dbf1cff361156f01b97bd
+  isTemplate: false
+  topics:
+    - ai-agents
+    - bug-bounty
+    - electron
+    - offensive-security
+    - pentesting
+    - recon
+    - red-team
+    - security
+    - typescript
+    - workflow-automation
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:52:06.652Z

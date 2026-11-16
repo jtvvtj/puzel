@@ -1,0 +1,59 @@
+{
+  "name": "game-team1",
+  "title": "8-bit game-team1",
+  "description": "Party grid with avatars and HP bars.",
+  "library": "8bitcn",
+  "categories": [
+    "avatar",
+    "layout"
+  ],
+  "tags": [
+    "game"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GameTeam1",
+  "files": [
+    "game-team1.tsx",
+    "avatar.tsx",
+    "badge.tsx",
+    "card.tsx",
+    "progress.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "8bitcn/player-profile-card",
+    "shadcn/badge",
+    "shadcn/card"
+  ],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "The squad that ships together, wins together"
+    },
+    "title": {
+      "type": "text",
+      "default": "Your Party"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/game-team1",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

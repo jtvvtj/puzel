@@ -1,0 +1,70 @@
+id: electron-vite__electron-vite-react
+name: electron-vite-react
+owner: electron-vite
+repo: electron-vite/electron-vite-react
+url: https://github.com/electron-vite/electron-vite-react
+homepage: https://electron-vite.github.io
+description: ":electron: Electron + Vite + React + Sass boilerplate."
+kind: boilerplate
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2437
+  forks: 325
+  openIssues: 0
+  pushedAt: 2026-09-01T06:28:18Z
+  createdAt: 2021-11-02T05:02:59Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v2.1.0
+    publishedAt: 2023-03-30T11:41:34Z
+  defaultBranch: main
+  headSha: 18d31d5dcfe6637aa1dd6699babcab1849c83f98
+  isTemplate: true
+  topics:
+    - vite
+    - electron
+    - react
+    - sass
+    - typescript
+    - nodejs
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 14.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:09.823Z

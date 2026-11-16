@@ -1,0 +1,92 @@
+id: jangviktor-web__nihaixia-app
+name: nihaixia-app
+owner: jangviktor-web
+repo: jangviktor-web/nihaixia-app
+url: https://github.com/jangviktor-web/nihaixia-app
+homepage: https://jangviktor-web.github.io/nihaixia-app/
+description: 倪海厦汉唐中医 AI 辅助诊断安卓客户端 · AI 讲义问答·六经辨证智能问诊、伤寒论 394 条、金匮 433 篇、322 首经方、465 味本草、408 穴位、1257 例倪师医案、本草讲稿 335 篇、针灸讲稿 72 篇｜可选「问倪师AI」：本地讲义检索 + 自配模型，默认关闭零联网；子午流注 / 灵龟八法 / 五运六气 / 小六壬 / 梅花易数 / 紫微斗数 / 易经 64 卦 / 八字四柱 / 周公解梦 / 小儿关煞 / 每日黄历 / 节气养生 / 玉匣记；离线优先、数据全本地、无需注册、无广告无内购无追踪，Flutter / Dart + Apache 2.0 开源免费。
+kind: template
+platforms:
+  - ios
+  - android
+categories:
+  - ai
+  - health
+stack:
+  - flutter
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 295
+  forks: 78
+  openIssues: 1
+  pushedAt: 2026-11-13T08:48:12Z
+  createdAt: 2026-05-28T16:00:12Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Python
+    - JavaScript
+    - HTML
+    - Shell
+    - Kotlin
+  latestRelease:
+    tag: v1.11.32
+    publishedAt: 2026-11-07T15:25:31Z
+  defaultBranch: main
+  headSha: 92c0d248c659c85bf3c6d513c2346ddace18b0d3
+  isTemplate: true
+  topics:
+    - android
+    - chinese-medicine
+    - flutter
+    - herbal-medicine
+    - jingfang
+    - meridian
+    - shanghan-lun
+    - six-meridian
+    - dart
+    - diagnosis
+    - offline-first
+    - traditional-chinese-medicine
+    - medical-cases
+    - ai
+    - llm
+    - openai-compatible
+    - rag
+    - tcm
+    - nihaisha
+    - nihaixia
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 92
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:09:55.012Z

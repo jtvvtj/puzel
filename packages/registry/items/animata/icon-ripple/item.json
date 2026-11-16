@@ -1,0 +1,64 @@
+{
+  "name": "icon-ripple",
+  "title": "Icon Ripple",
+  "description": "Create a ripple animation on an icon",
+  "library": "animata",
+  "categories": [
+    "icon",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "icon"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "IconRipple",
+  "files": [
+    "icon-ripple.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "iconSize": {
+      "type": "number",
+      "label": "Icon Size",
+      "default": 24
+    },
+    "iconColor": {
+      "type": "color",
+      "label": "Color del ícono",
+      "default": "#ddd"
+    },
+    "borderColor": {
+      "type": "color",
+      "label": "Color del borde",
+      "default": "#ddd"
+    },
+    "inset": {
+      "type": "text",
+      "label": "Inset",
+      "default": "10px"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/icon/icon-ripple",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (AashishKatila)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

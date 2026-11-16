@@ -1,0 +1,42 @@
+{
+  "name": "report",
+  "title": "Report",
+  "description": "Export-card skeleton with a CSV badge and uniform data rows.",
+  "library": "animata",
+  "categories": [
+    "loader",
+    "badge",
+    "card"
+  ],
+  "tags": [
+    "animata",
+    "skeleton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Report",
+  "files": [
+    "report.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/skeleton/report",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

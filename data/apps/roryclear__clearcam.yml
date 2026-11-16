@@ -1,0 +1,68 @@
+id: roryclear__clearcam
+name: clearcam
+owner: roryclear
+repo: roryclear/clearcam
+url: https://github.com/roryclear/clearcam
+homepage: https://clearcam.org
+description: Add object detection, tracking, mobile notifications, and search to any security camera.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack: []
+license: GPL-3.0
+sources:
+  - open-source-ios-apps
+  - github-search
+metrics:
+  stars: 2576
+  forks: 255
+  openIssues: 0
+  pushedAt: 2026-11-06T11:33:17Z
+  createdAt: 2025-01-04T19:32:55Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: 0.2.8
+    publishedAt: 2026-08-31T23:11:26Z
+  defaultBranch: main
+  headSha: 553be39ba6f20ce055a7418ed54636b32059b4ad
+  isTemplate: false
+  topics:
+    - object-detection
+    - tinygrad
+    - selfhosted
+    - nvr
+    - rtsp
+    - yolov9
+    - cctv
+    - clip
+    - ai
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:58.148Z

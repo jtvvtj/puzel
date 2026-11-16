@@ -1,0 +1,50 @@
+{
+  "name": "button-seyed-mohsen-mousavi-cuddly-newt-70",
+  "title": "Botón Cuddly Newt",
+  "description": "Botón de Uiverse.io creado por seyed-mohsen-mousavi. Etiquetas: button, hover, shadow, hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "hover",
+    "shadow",
+    "hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonSeyedMohsenMousaviCuddlyNewt70",
+  "files": [
+    "button-seyed-mohsen-mousavi-cuddly-newt-70.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/seyed-mohsen-mousavi/cuddly-newt-70",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "seyed-mohsen-mousavi",
+    "attribution": "From Uiverse.io by seyed-mohsen-mousavi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

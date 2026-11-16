@@ -1,0 +1,58 @@
+{
+  "name": "skeleton-reveal",
+  "title": "Skeleton Reveal",
+  "description": "A skeleton that pulses while loading, then cross-fades and un-blurs into the real content.",
+  "library": "spectrumui",
+  "categories": [
+    "loader",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SkeletonReveal",
+  "files": [
+    "skeleton-reveal.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "loading": {
+      "type": "boolean"
+    },
+    "pulseCount": {
+      "type": "number",
+      "default": 1
+    },
+    "pulseDuration": {
+      "type": "number",
+      "default": 1000
+    },
+    "revealDuration": {
+      "type": "number",
+      "default": 400
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

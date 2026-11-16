@@ -1,0 +1,6 @@
+/* Tokens de styles/globals.css de Animata (MIT) que usa este item; animaciones con prefijo anm- */
+@theme {
+  --ease-slow: cubic-bezier(0.405, 0, 0.025, 1);
+
+}
+

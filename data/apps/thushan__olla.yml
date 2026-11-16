@@ -1,0 +1,87 @@
+id: thushan__olla
+name: olla
+owner: thushan
+repo: thushan/olla
+url: https://github.com/thushan/olla
+homepage: https://tensorfoundry.io/products/olla
+description: High-performance lightweight proxy and load balancer for LLM infrastructure. Intelligent routing, automatic failover and unified model discovery across local and remote inference backends.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - svelte
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 338
+  forks: 63
+  openIssues: 23
+  pushedAt: 2026-11-06T15:04:09Z
+  createdAt: 2025-05-23T11:40:13Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Python
+    - Shell
+    - Svelte
+    - CSS
+  latestRelease:
+    tag: v0.1.0
+    publishedAt: 2026-11-01T00:19:39Z
+  defaultBranch: main
+  headSha: 3c873eb55809310f9533272a13502ce0d77233a3
+  isTemplate: false
+  topics:
+    - ai
+    - llm-inference
+    - lmstudio
+    - ollama
+    - proxy
+    - vllm
+    - golang
+    - llamacpp
+    - llm-proxy
+    - llm-router
+    - llm-routing
+    - self-hosted
+    - self-hosted-ai
+    - amd
+    - intel
+    - llama-cpp
+    - mlx
+    - nvidia
+    - sglang
+    - local-ai
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 6.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:16.705Z

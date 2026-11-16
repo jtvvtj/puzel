@@ -1,0 +1,37 @@
+{
+  "name": "ascii-shapes",
+  "title": "ASCII Shapes",
+  "description": "7 animated ASCII art components (Spiral, Rose, Wave, Vortex, Pulse, Matrix, Grid) with 5 character sets, 4 sizes, and SSR-safe static mode",
+  "library": "boldkit",
+  "categories": [
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AsciiSpiral",
+  "files": [
+    "ascii-shapes.tsx",
+    "motion-core.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/ascii-shapes",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "animated-card-stack",
+  "title": "Animated Card Stack",
+  "description": "Stacked cards that expand on hover",
+  "library": "uitripled",
+  "categories": [
+    "card",
+    "effect",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedCardStack",
+  "files": [
+    "animated-card-stack.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

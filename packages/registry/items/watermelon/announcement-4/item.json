@@ -1,0 +1,41 @@
+{
+  "name": "announcement-4",
+  "title": "Announcement 4",
+  "description": "Componente Announcement 4 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Announcement4",
+  "files": [
+    "announcement-4.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

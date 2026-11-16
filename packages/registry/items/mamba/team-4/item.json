@@ -1,0 +1,52 @@
+{
+  "name": "team-4",
+  "title": "Equipo 4",
+  "description": "Equipo de Mamba UI (componente team4), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "feature"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "team"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Team4",
+  "files": [
+    "team-4.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Meet our team"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "At a assumenda quas cum earum ut itaque commodi saepe rem aspernatur quam natus quis nihil quod, hic explicabo doloribus magnam neque, exercitationem eius sunt!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/team",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

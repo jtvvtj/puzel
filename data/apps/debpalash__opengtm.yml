@@ -1,0 +1,82 @@
+id: debpalash__opengtm
+name: OpenGTM
+owner: debpalash
+repo: debpalash/OpenGTM
+url: https://github.com/debpalash/OpenGTM
+homepage: https://opengtm.palash.dev
+description: Open-source, self-hosted alternative to Clay.com for lead sourcing, enrichment waterfalls, AI research, buying signals, and outbound automation.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - react
+  - fastapi
+  - go
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 109
+  forks: 36
+  openIssues: 9
+  pushedAt: 2026-11-13T09:42:53Z
+  createdAt: 2026-08-24T10:16:32Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Python
+    - PLpgSQL
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v3.0.0
+    publishedAt: 2026-09-24T18:13:55Z
+  defaultBranch: main
+  headSha: 8fe9de19f3c85f6e83b4f17334d271e728983fa8
+  isTemplate: false
+  topics:
+    - clay-alternative
+    - gtm
+    - gtm-engineering
+    - ai-agents
+    - byok
+    - fastapi
+    - lead-enrichment
+    - mcp
+    - open-source
+    - react
+    - sales-automation
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 2.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:50.295Z

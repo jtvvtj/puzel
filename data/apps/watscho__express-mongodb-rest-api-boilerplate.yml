@@ -1,0 +1,87 @@
+id: watscho__express-mongodb-rest-api-boilerplate
+name: express-mongodb-rest-api-boilerplate
+owner: watscho
+repo: watscho/express-mongodb-rest-api-boilerplate
+url: https://github.com/watscho/express-mongodb-rest-api-boilerplate
+homepage: null
+description: A boilerplate for Node.js apps / Rest API / Authentication from scratch - express, mongodb (mongoose). Typescript
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - auth
+stack:
+  - express
+  - mongodb
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 650
+  forks: 87
+  openIssues: 0
+  pushedAt: 2026-11-04T14:58:21Z
+  createdAt: 2019-12-18T18:52:33Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - EJS
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 0ed1f89bc3e2f1a86b1b3f57f8569fa0405aa3d7
+  isTemplate: false
+  topics:
+    - express
+    - mongodb
+    - boilerplate
+    - authentication
+    - authorization
+    - scratch
+    - verification
+    - redis
+    - docker
+    - docker-compose
+    - multilanguage
+    - token-blacklisting
+    - api
+    - nodejs
+    - node
+    - express-js
+    - jwt
+    - jwt-authentication
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 421
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 9.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:40.494Z

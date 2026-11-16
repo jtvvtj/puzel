@@ -1,0 +1,41 @@
+{
+  "name": "radiogroup-12",
+  "title": "Radiogroup 12",
+  "description": "Componente Radiogroup 12 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadioGroup12",
+  "files": [
+    "radiogroup-12.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/label",
+    "watermelon/radio-group"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

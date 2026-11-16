@@ -1,0 +1,82 @@
+id: thelounge__thelounge
+name: thelounge
+owner: thelounge
+repo: thelounge/thelounge
+url: https://github.com/thelounge/thelounge
+homepage: https://thelounge.chat
+description: 💬  ‎ Modern, responsive, cross-platform, self-hosted web IRC client
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+stack:
+  - vue
+  - express
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6372
+  forks: 791
+  openIssues: 253
+  pushedAt: 2026-11-11T13:37:56Z
+  createdAt: 2016-02-09T03:16:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - CSS
+    - JavaScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v4.5.2
+    publishedAt: 2026-07-12T01:19:30Z
+  defaultBranch: master
+  headSha: 70db8bcb6faf98e9c2a09018e26c28ae3eaa0b09
+  isTemplate: false
+  topics:
+    - irc
+    - javascript
+    - web
+    - ircv3
+    - chat
+    - thelounge
+    - nodejs
+    - vuejs
+    - irc-client
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 52
+    total: 127
+    deps: 921
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 17.5
+  recency: 20
+  scorecard: 9.3
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:38.837Z

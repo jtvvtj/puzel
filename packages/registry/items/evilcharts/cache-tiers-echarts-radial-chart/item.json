@@ -1,0 +1,40 @@
+{
+  "name": "cache-tiers-echarts-radial-chart",
+  "title": "Cache Tiers Echarts Radial Chart",
+  "description": "Semi-circle multi-ring gauge with a stat grid and a share legend",
+  "library": "evilcharts",
+  "categories": [
+    "chart",
+    "dashboard",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsCacheTiersRadialChart",
+  "files": [
+    "cache-tiers-echarts-radial-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/echarts-radial-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

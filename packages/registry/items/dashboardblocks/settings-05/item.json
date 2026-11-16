@@ -1,0 +1,63 @@
+{
+  "name": "settings-05",
+  "title": "Settings 05",
+  "description": "Webhook endpoints with the events they receive, a chart of recent deliveries with each one in a tooltip, the delivery rate, what’s wrong with a failing one, and a switch to pause each one.",
+  "library": "dashboardblocks",
+  "categories": [
+    "toggle",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Settings5",
+  "files": [
+    "settings-05.tsx",
+    "attempt.ts",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/announcements",
+    "dashboardblocks/block-state",
+    "dashboardblocks/chart",
+    "dashboardblocks/details",
+    "dashboardblocks/settings",
+    "dashboardblocks/table",
+    "dashboardblocks/tooltip-link",
+    "shadcn/button",
+    "shadcn/switch"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "addHref": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

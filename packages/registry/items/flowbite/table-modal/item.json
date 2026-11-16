@@ -1,0 +1,48 @@
+{
+  "name": "table-modal",
+  "title": "Tabla · Table with modal",
+  "description": "Ejemplo «Table with modal» del componente tabla de Flowbite (HTML + Tailwind), convertido a React; la interactividad la aporta FlowbiteScope.",
+  "library": "flowbite",
+  "categories": [
+    "table"
+  ],
+  "tags": [
+    "flowbite",
+    "tables",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TableModal",
+  "files": [
+    "table-modal.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "flowbite/flowbite-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Action button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/tables/#table-modal",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

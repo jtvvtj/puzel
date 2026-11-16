@@ -1,0 +1,68 @@
+id: openttd__openttd
+name: OpenTTD
+owner: OpenTTD
+repo: OpenTTD/OpenTTD
+url: https://github.com/OpenTTD/OpenTTD
+homepage: https://www.openttd.org/
+description: OpenTTD is an open source simulation game based upon Transport Tycoon Deluxe
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - games
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 8499
+  forks: 1344
+  openIssues: 222
+  pushedAt: 2026-11-13T12:30:23Z
+  createdAt: 2018-04-06T18:06:22Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - CMake
+    - Squirrel
+    - Objective-C++
+    - HTML
+  latestRelease:
+    tag: "15.3"
+    publishedAt: 2026-04-04T19:56:48Z
+  defaultBranch: master
+  headSha: 77244c8c99d590a906f7a55bd1e258dee6b08fdf
+  isTemplate: false
+  topics:
+    - openttd
+    - simulation
+    - sandbox
+    - game
+    - isometric
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 18.6
+  recency: 20
+  scorecard: 8.4
+  ci: 10
+  license: 3
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:19.458Z

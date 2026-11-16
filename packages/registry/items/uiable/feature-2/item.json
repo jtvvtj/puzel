@@ -1,0 +1,40 @@
+{
+  "name": "feature-2",
+  "title": "Feature 2",
+  "description": "Feature 2 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "feature"
+  ],
+  "tags": [
+    "feature"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Feature2",
+  "files": [
+    "feature-2.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,46 @@
+{
+  "name": "dialog-6",
+  "title": "Dialog with bare footer",
+  "description": "Particle de Dialog de coss ui.",
+  "library": "coss",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "dialog",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dialog6",
+  "files": [
+    "p-dialog-6.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/button",
+    "coss/dialog",
+    "coss/field",
+    "coss/form",
+    "coss/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

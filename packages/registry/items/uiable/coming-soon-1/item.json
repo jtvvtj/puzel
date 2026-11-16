@@ -1,0 +1,44 @@
+{
+  "name": "coming-soon-1",
+  "title": "Coming Soon 1",
+  "description": "Coming Soon 1 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "coming-soon"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ComingSoon1",
+  "files": [
+    "coming-soon-1.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

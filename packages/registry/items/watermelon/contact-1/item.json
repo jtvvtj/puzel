@@ -1,0 +1,52 @@
+{
+  "name": "contact-1",
+  "title": "Contact 1",
+  "description": "Componente Contact 1 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContactBlock",
+  "files": [
+    "contact-1.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/card"
+  ],
+  "props": {
+    "badgeText": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

@@ -1,0 +1,80 @@
+id: shrey113__adb-device-manager-2
+name: Adb-Device-Manager-2
+owner: Shrey113
+repo: Shrey113/Adb-Device-Manager-2
+url: https://github.com/Shrey113/Adb-Device-Manager-2
+homepage: https://shrey113.github.io/Adb-Device-Manager-2/
+description: Dual-control Android management for Windows — ADB Mode (scrcpy GUI mirroring & control) and App Mode (calls, media, notifications, Audio Cast).
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - media
+stack:
+  - flutter
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 656
+  forks: 37
+  openIssues: 4
+  pushedAt: 2026-08-28T14:24:35Z
+  createdAt: 2025-11-10T15:29:00Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: ADB-Device-Manager-v.1.8
+    publishedAt: 2026-07-12T08:26:13Z
+  defaultBranch: main
+  headSha: 88409d07b0921444d8e45366935c7ca108ef995b
+  isTemplate: false
+  topics:
+    - adb
+    - adb-tools
+    - android-control
+    - device-manager
+    - file-manager
+    - flutter
+    - kotlin
+    - media-control
+    - python
+    - scrcpy
+    - screen-mirroring
+    - windows
+    - samsung-dex
+    - scrcpy-gui
+    - scrcpy-cli
+    - flutter-app
+    - flutter-ui
+    - scrcpy-desktop
+    - scrcpy-engine
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:20.884Z

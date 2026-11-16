@@ -1,0 +1,41 @@
+{
+  "name": "text-flip",
+  "title": "Flip Text",
+  "description": "Flipped text animation, flips the text",
+  "library": "systaliko-ui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextFlip",
+  "files": [
+    "text-flip.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

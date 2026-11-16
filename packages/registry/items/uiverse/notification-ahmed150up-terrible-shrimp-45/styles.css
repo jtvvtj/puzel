@@ -1,0 +1,52 @@
+.tgh-uiverse-notification-ahmed150up-terrible-shrimp-45 .notification {
+  background-color: #FFF;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+.tgh-uiverse-notification-ahmed150up-terrible-shrimp-45 .notification svg {
+  width: 140px;
+  height: 140px;
+  fill: #FFD700;
+  animation: rotate-tgh-uiverse-notification-ahmed150up-terrible-shrimp-45 3s ease-in-out infinite;
+}
+
+.tgh-uiverse-notification-ahmed150up-terrible-shrimp-45 .notification #star {
+  animation: fill-tgh-uiverse-notification-ahmed150up-terrible-shrimp-45 3s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.tgh-uiverse-notification-ahmed150up-terrible-shrimp-45 .notification text {
+  font-size: 30px;
+  font-weight: bold;
+  fill: #000;
+}
+
+@keyframes fill-tgh-uiverse-notification-ahmed150up-terrible-shrimp-45 {
+  0% {
+    fill: transparent;
+    transform: scale(1);
+  }
+
+  50% {
+    fill: #FFD700;
+    transform: scale(1.2);
+  }
+
+  100% {
+    fill: transparent;
+    transform: scale(1);
+  }
+}
+
+@keyframes rotate-tgh-uiverse-notification-ahmed150up-terrible-shrimp-45 {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,88 @@
+id: coreui__coreui-free-react-admin-template
+name: coreui-free-react-admin-template
+owner: coreui
+repo: coreui/coreui-free-react-admin-template
+url: https://github.com/coreui/coreui-free-react-admin-template
+homepage: https://coreui.io/product/free-react-admin-template/
+description: Free React Admin & Dashboard Template Built for AI-Assisted Development
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+  - ai
+stack:
+  - react
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4969
+  forks: 2552
+  openIssues: 0
+  pushedAt: 2026-10-20T19:09:00Z
+  createdAt: 2017-08-15T09:28:59Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - SCSS
+    - HTML
+  latestRelease:
+    tag: v5.7.0
+    publishedAt: 2026-08-10T19:42:28Z
+  defaultBranch: main
+  headSha: 2609f5995035973e00c16ec723165a5fff87cceb
+  isTemplate: false
+  topics:
+    - react
+    - reactjs
+    - react-app
+    - bootstrap
+    - bootstrap-theme
+    - admin
+    - admin-dashboard
+    - admin-panel
+    - admin-template
+    - dashboard
+    - dashboard-templates
+    - scss
+    - html5
+    - css
+    - bootstrap5
+    - bootstrap-5
+    - react-admin
+    - react-admin-dashboard
+    - react-admin-panel
+    - react-admin-template
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 8
+    deps: 340
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 16.6
+  recency: 20
+  scorecard: 4.7
+  ci: 10
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:24.661Z

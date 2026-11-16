@@ -1,0 +1,88 @@
+id: agalwood__motrix
+name: Motrix
+owner: agalwood
+repo: agalwood/Motrix
+url: https://github.com/agalwood/Motrix
+homepage: https://motrix.app
+description: A full-featured download manager.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - fastify
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-electron
+  - github-search
+metrics:
+  stars: 58232
+  forks: 5150
+  openIssues: 149
+  pushedAt: 2026-11-09T16:32:27Z
+  createdAt: 2018-12-18T11:45:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Rust
+    - Python
+    - Swift
+    - CSS
+  latestRelease:
+    tag: v2.4.1
+    publishedAt: 2026-11-09T17:07:13Z
+  defaultBranch: main
+  headSha: 7830f80524cc0ea54aa9f799b20e9a5033fa1534
+  isTemplate: false
+  topics:
+    - motrix
+    - aria2
+    - macos
+    - windows
+    - linux
+    - magnet
+    - electron
+    - bt
+    - mac
+    - download
+    - torrent
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 909
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:27.410Z

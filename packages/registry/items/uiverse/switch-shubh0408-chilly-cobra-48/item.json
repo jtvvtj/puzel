@@ -1,0 +1,42 @@
+{
+  "name": "switch-shubh0408-chilly-cobra-48",
+  "title": "Interruptor Chilly Cobra",
+  "description": "Interruptor de Uiverse.io creado por Shubh0408. Etiquetas: switch, toggle switch, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "toggle switch",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchShubh0408ChillyCobra48",
+  "files": [
+    "switch-shubh0408-chilly-cobra-48.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Shubh0408/chilly-cobra-48",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Shubh0408",
+    "attribution": "From Uiverse.io by Shubh0408"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

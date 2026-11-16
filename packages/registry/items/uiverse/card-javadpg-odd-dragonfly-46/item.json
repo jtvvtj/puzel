@@ -1,0 +1,52 @@
+{
+  "name": "card-javadpg-odd-dragonfly-46",
+  "title": "Tarjeta Odd Dragonfly",
+  "description": "Tarjeta de Uiverse.io creado por javadpg. Etiquetas: card, hover, stitched, transition, css, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover",
+    "stitched",
+    "transition",
+    "css",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardJavadpgOddDragonfly46",
+  "files": [
+    "card-javadpg-odd-dragonfly-46.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque hic soluta amet, ipsum quia numquam excepturi veritatis deleniti similique ipsam obcaecati nulla dolor, sapiente earum blanditiis pariatur minima iure repudiandae."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/javadpg/odd-dragonfly-46",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "javadpg",
+    "attribution": "From Uiverse.io by javadpg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

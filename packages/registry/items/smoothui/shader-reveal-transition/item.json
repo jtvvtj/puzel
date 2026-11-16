@@ -1,0 +1,49 @@
+{
+  "name": "shader-reveal-transition",
+  "title": "Shader Reveal Transition",
+  "description": "A shared WebGL transition engine with eight shader-driven reveal variants.",
+  "library": "smoothui",
+  "categories": [
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "shader-reveal-transition.tsx",
+    "transition-demo-frame.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "duration": {
+      "type": "number",
+      "default": 1080
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/shader-reveal-transition",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

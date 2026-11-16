@@ -1,0 +1,98 @@
+id: yashwanthkamireddi__skykeep
+name: Skykeep
+owner: YashwanthKamireddi
+repo: YashwanthKamireddi/Skykeep
+url: https://github.com/YashwanthKamireddi/Skykeep
+homepage: https://github.com/YashwanthKamireddi/Skykeep/releases/latest
+description: "iCloud, set free: Apple Notes, Reminders, Calendar, Contacts, iCloud Drive and Photos as native apps on Windows, Linux and Android. Works offline. Open source, Rust."
+kind: app
+platforms:
+  - web
+  - android
+  - desktop
+categories:
+  - docs
+  - productivity
+  - media
+  - files
+stack:
+  - react
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 363
+  forks: 22
+  openIssues: 1
+  pushedAt: 2026-11-12T17:52:47Z
+  createdAt: 2026-10-20T16:25:48Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - JavaScript
+    - TypeScript
+    - Kotlin
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.1.23
+    publishedAt: 2026-11-12T17:29:10Z
+  defaultBranch: main
+  headSha: f23eab0bbc8ee28054ce943d61b8f53077946e19
+  isTemplate: false
+  topics:
+    - apple-notes
+    - apple-reminders
+    - cloudkit
+    - icloud
+    - icloud-calendar
+    - icloud-drive
+    - icloud-notes
+    - icloud-photos
+    - iphone
+    - linux
+    - linux-desktop
+    - local-first
+    - offline-first
+    - privacy
+    - rust
+    - tauri
+    - windows
+    - icloud-client
+    - icloud-linux
+    - icloud-windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 9
+    deps: 870
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 7.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:24.434Z

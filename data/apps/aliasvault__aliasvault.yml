@@ -1,0 +1,88 @@
+id: aliasvault__aliasvault
+name: aliasvault
+owner: aliasvault
+repo: aliasvault/aliasvault
+url: https://github.com/aliasvault/aliasvault
+homepage: https://www.aliasvault.com
+description: Privacy-first password manager with built-in email aliasing. Fully encrypted and self-hostable.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - auth
+  - email
+stack:
+  - react
+  - dotnet
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - open-source-ios-apps
+metrics:
+  stars: 3520
+  forks: 120
+  openIssues: 189
+  pushedAt: 2026-11-13T22:44:52Z
+  createdAt: 2024-05-31T08:31:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - C#
+    - Rust
+    - HTML
+    - Kotlin
+    - Swift
+  latestRelease:
+    tag: 0.31.3
+    publishedAt: 2026-11-11T18:41:25Z
+  defaultBranch: main
+  headSha: 747519d72ac35561110adc1b19be8417d29e0e9e
+  isTemplate: false
+  topics:
+    - argon2id
+    - blazor
+    - dotnet
+    - password-manager
+    - srp
+    - wasm
+    - alias
+    - email-server
+    - docker
+    - browser-extension
+    - react
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 4
+    deps: 2621
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 15.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:26.595Z

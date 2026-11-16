@@ -1,0 +1,40 @@
+{
+  "name": "mesh-gradient-background3",
+  "title": "Mesh Gradient Background3",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Home",
+  "files": [
+    "mesh-gradient-background3.tsx"
+  ],
+  "dependencies": [
+    "@react-three/drei",
+    "@react-three/fiber",
+    "three"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/mesh-gradient-background3",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

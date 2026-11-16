@@ -1,0 +1,38 @@
+{
+  "name": "pipeline-echarts-sankey-chart",
+  "title": "Pipeline Echarts Sankey Chart",
+  "description": "Revenue sources converging through a hub and fanning back out, with a centered total",
+  "library": "evilcharts",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsPipelineSankeyChart",
+  "files": [
+    "pipeline-echarts-sankey-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/echarts-sankey-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

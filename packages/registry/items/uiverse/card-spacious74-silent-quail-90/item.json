@@ -1,0 +1,51 @@
+{
+  "name": "card-spacious74-silent-quail-90",
+  "title": "Tarjeta Silent Quail",
+  "description": "Tarjeta de Uiverse.io creado por Spacious74. Etiquetas: animation, 3d, apple, card, ios.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "3d",
+    "apple",
+    "card",
+    "ios"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSpacious74SilentQuail90",
+  "files": [
+    "card-spacious74-silent-quail-90.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hello MackBook"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Spacious74/silent-quail-90",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Spacious74",
+    "attribution": "From Uiverse.io by Spacious74"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

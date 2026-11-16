@@ -1,0 +1,77 @@
+id: flosch__pongo2
+name: pongo2
+owner: flosch
+repo: flosch/pongo2
+url: https://github.com/flosch/pongo2
+homepage: https://pongo2.dev
+description: Django-syntax like template-engine for Go
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - django
+  - go
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3085
+  forks: 294
+  openIssues: 53
+  pushedAt: 2026-05-02T14:30:49Z
+  createdAt: 2013-08-23T01:00:08Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Go Template
+    - Shell
+    - Smarty
+    - HTML
+  latestRelease:
+    tag: v6.1.0
+    publishedAt: 2026-05-02T14:30:49Z
+  defaultBranch: master
+  headSha: c0f82578df571c69ce46d4af5ba2f358d98c98e6
+  isTemplate: false
+  topics:
+    - template
+    - go
+    - django
+    - template-engine
+    - pongo2
+    - templates
+    - template-language
+    - golang
+    - golang-library
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 1
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 14.9
+  recency: 7
+  scorecard: 9.8
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:49.556Z

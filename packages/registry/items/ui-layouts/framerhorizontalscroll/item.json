@@ -1,0 +1,38 @@
+{
+  "name": "framerhorizontalscroll",
+  "title": "Framerhorizontalscroll",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "scroll"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FramerHorizontalScroll",
+  "files": [
+    "framer-horizontal-scroll.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/framerhorizontalscroll",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

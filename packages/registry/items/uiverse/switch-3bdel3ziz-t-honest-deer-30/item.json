@@ -1,0 +1,47 @@
+{
+  "name": "switch-3bdel3ziz-t-honest-deer-30",
+  "title": "Interruptor Honest Deer",
+  "description": "Interruptor de Uiverse.io creado por 3bdel3ziz-T. Etiquetas: material design, icon, theme-switch, svg, hover effect, click animation, cool checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "icon",
+    "theme-switch",
+    "svg",
+    "hover effect",
+    "click animation",
+    "cool checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "Switch3bdel3zizTHonestDeer30",
+  "files": [
+    "switch-3bdel3ziz-t-honest-deer-30.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/3bdel3ziz-T/honest-deer-30",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "3bdel3ziz-T",
+    "attribution": "From Uiverse.io by 3bdel3ziz-T"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

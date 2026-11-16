@@ -1,0 +1,76 @@
+id: paradigm-study__claude-share
+name: claude-share
+owner: Paradigm-Study
+repo: Paradigm-Study/claude-share
+url: https://github.com/Paradigm-Study/claude-share
+homepage: https://claude-share.proud-limit-da0a.workers.dev
+description: Multiplayer sessions for Claude Code. Share a link, work together live, and review the same replies, tools and previews.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+stack:
+  - react
+  - hono
+  - postgres
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1031
+  forks: 6
+  openIssues: 0
+  pushedAt: 2026-10-30T19:51:51Z
+  createdAt: 2026-10-03T02:19:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v0.11.20
+    publishedAt: 2026-10-15T04:57:18Z
+  defaultBranch: main
+  headSha: 9d88f996ac4245c756a89b34e98cfde375028950
+  isTemplate: false
+  topics:
+    - claude-code
+    - claude-code-plugin
+    - collaboration
+    - multiplayer
+    - developer-tools
+    - pair-programming
+    - remote-collaboration
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:59.811Z

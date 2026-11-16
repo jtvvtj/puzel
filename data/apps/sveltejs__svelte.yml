@@ -1,0 +1,72 @@
+id: sveltejs__svelte
+name: svelte
+owner: sveltejs
+repo: sveltejs/svelte
+url: https://github.com/sveltejs/svelte
+homepage: https://svelte.dev
+description: web development for the rest of us
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 88733
+  forks: 6055
+  openIssues: 995
+  pushedAt: 2026-11-14T00:33:19Z
+  createdAt: 2016-11-20T18:13:05Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Svelte
+    - TypeScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: svelte@5.57.3
+    publishedAt: 2026-10-26T18:15:06Z
+  defaultBranch: main
+  headSha: 0156c5fe38b53b72675e2a7f04535de015fdeed1
+  isTemplate: false
+  topics:
+    - template
+    - ui
+    - compiler
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 7.6
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 27
+    total: 54
+    deps: 493
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 11.4
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:40.723Z

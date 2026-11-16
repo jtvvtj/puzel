@@ -1,0 +1,41 @@
+{
+  "name": "hero-41",
+  "title": "Hero 41",
+  "description": "Componente Hero 41 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "hero"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero41",
+  "files": [
+    "hero-41.tsx"
+  ],
+  "dependencies": [
+    "hugeicons-react",
+    "lucide-react",
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

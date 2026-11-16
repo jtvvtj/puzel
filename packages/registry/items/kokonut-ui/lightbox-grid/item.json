@@ -1,0 +1,46 @@
+{
+  "name": "lightbox-grid",
+  "title": "Lightbox Grid",
+  "description": "A photo grid whose thumbnails grow into a full view and fly back to their slot when you drag them down.",
+  "library": "kokonut-ui",
+  "categories": [
+    "dialog",
+    "media",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LightboxGrid",
+  "files": [
+    "lightbox-grid.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/lightbox-grid",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "tooltip-echeverriajesus-odd-seahorse-52",
+  "title": "Tooltip Odd Seahorse",
+  "description": "Tooltip de Uiverse.io creado por EcheverriaJesus. Etiquetas: simple, tooltip, hover, tailwind, cool.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "tooltip",
+    "hover",
+    "tailwind",
+    "cool"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TooltipEcheverriajesusOddSeahorse52",
+  "files": [
+    "tooltip-echeverriajesus-odd-seahorse-52.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Information"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/EcheverriaJesus/odd-seahorse-52",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "EcheverriaJesus",
+    "attribution": "From Uiverse.io by EcheverriaJesus"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,54 @@
+{
+  "name": "button-vaperene-afraid-stingray-79",
+  "title": "Botón Afraid Stingray",
+  "description": "Botón de Uiverse.io creado por Vaperene. Etiquetas: simple, material design, neumorphism, icon, button, #button, button hover effect, 2d button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "neumorphism",
+    "icon",
+    "button",
+    "#button",
+    "button hover effect",
+    "2d button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonVapereneAfraidStingray79",
+  "files": [
+    "button-vaperene-afraid-stingray-79.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Vaperene/afraid-stingray-79",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Vaperene",
+    "attribution": "From Uiverse.io by Vaperene"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

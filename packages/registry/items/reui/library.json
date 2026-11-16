@@ -1,0 +1,9 @@
+{
+  "library": "reui",
+  "title": "ReUI",
+  "url": "https://reui.io",
+  "repo": "https://github.com/keenthemes/reui",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Solo los componentes UI gratuitos (MIT). Los patterns/blocks requieren licencia de pago y NO se importan."
+}

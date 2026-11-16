@@ -1,0 +1,58 @@
+{
+  "name": "spotlight",
+  "title": "Spotlight",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Spotlight",
+  "files": [
+    "spotlight.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "ProximitySpotlight": {
+      "type": "boolean",
+      "label": "Foco por proximidad",
+      "default": true
+    },
+    "HoverFocusSpotlight": {
+      "type": "boolean",
+      "label": "Foco al pasar el cursor",
+      "default": false
+    },
+    "CursorFlowGradient": {
+      "type": "boolean",
+      "label": "Degradado que sigue al cursor",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/spotlight",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

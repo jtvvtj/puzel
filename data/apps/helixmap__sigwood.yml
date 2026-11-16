@@ -1,0 +1,86 @@
+id: helixmap__sigwood
+name: sigwood
+owner: helixmap
+repo: helixmap/sigwood
+url: https://github.com/helixmap/sigwood
+homepage: https://pypi.org/project/sigwood/
+description: "Local-first threat hunting for the logs you already have: Zeek, Pi-hole, syslog or the systemd journal, CloudTrail. Every run names the technique behind each detector. No agent, no daemon, no black box - between grep and a SIEM."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 370
+  forks: 17
+  openIssues: 1
+  pushedAt: 2026-11-10T20:50:50Z
+  createdAt: 2026-07-10T04:20:56Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jupyter Notebook
+    - HTML
+    - Nix
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v1.2.0
+    publishedAt: 2026-10-24T19:52:27Z
+  defaultBranch: main
+  headSha: e096daec1090227239de8595015c161b11d32d00
+  isTemplate: false
+  topics:
+    - anomaly-detection
+    - blue-team
+    - dfir
+    - log-analysis
+    - network-security
+    - pihole
+    - security-tools
+    - threat-hunting
+    - zeek
+    - cloudtrail
+    - homelab
+    - journald
+    - python
+    - self-hosted
+    - syslog
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 30
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 7.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:08.730Z

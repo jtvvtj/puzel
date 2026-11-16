@@ -1,0 +1,58 @@
+{
+  "name": "faq-2",
+  "title": "Faq 2",
+  "description": "FAQ accordion block with expandable questions",
+  "library": "smoothui",
+  "categories": [
+    "faq"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "faq-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/accordion"
+  ],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "Find answers to common questions about our product and services"
+    },
+    "question": {
+      "type": "text"
+    },
+    "answer": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text",
+      "default": "Frequently Asked Questions"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/blocks",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

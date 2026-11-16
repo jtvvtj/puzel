@@ -1,0 +1,54 @@
+{
+  "name": "text-shimmer",
+  "title": "Text Shimmer",
+  "description": "A component that applies a shimmering effect to text.",
+  "library": "motion-primitives",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextShimmer",
+  "files": [
+    "text-shimmer.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "duration": {
+      "type": "number",
+      "label": "Duración (s)"
+    },
+    "spread": {
+      "type": "number",
+      "label": "Dispersión"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/text-shimmer",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

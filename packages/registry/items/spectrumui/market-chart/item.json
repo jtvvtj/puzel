@@ -1,0 +1,84 @@
+{
+  "name": "market-chart",
+  "title": "Market Chart",
+  "description": "A trading-desk chart in pure SVG: OHLC candles, a volume pane, a snapping crosshair with axis-pinned price and time, a range selector that morphs the series, and a live tape.",
+  "library": "spectrumui",
+  "categories": [
+    "pricing",
+    "input",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MarketChart",
+  "files": [
+    "market-chart.tsx",
+    "chart-engine.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "symbol": {
+      "type": "text",
+      "default": "SOL"
+    },
+    "name": {
+      "type": "text",
+      "default": "Solana"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "candles",
+        "area"
+      ],
+      "default": "candles"
+    },
+    "showVolume": {
+      "type": "boolean",
+      "default": true
+    },
+    "hollowUp": {
+      "type": "boolean",
+      "default": false
+    },
+    "defaultRange": {
+      "type": "text",
+      "default": "3M"
+    },
+    "showRangeSelector": {
+      "type": "boolean",
+      "default": true
+    },
+    "live": {
+      "type": "boolean",
+      "default": false
+    },
+    "height": {
+      "type": "number",
+      "default": 380
+    },
+    "compactPrice": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

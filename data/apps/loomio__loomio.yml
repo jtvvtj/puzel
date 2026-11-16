@@ -1,0 +1,72 @@
+id: loomio__loomio
+name: loomio
+owner: loomio
+repo: loomio/loomio
+url: https://github.com/loomio/loomio
+homepage: https://loomio.com
+description: Loomio is a collaborative decision-making tool
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack:
+  - vue
+  - rails
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2628
+  forks: 709
+  openIssues: 52
+  pushedAt: 2026-11-13T11:19:12Z
+  createdAt: 2011-11-08T03:27:12Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - JavaScript
+    - Vue
+    - Swift
+    - CSS
+    - C++
+  latestRelease:
+    tag: v3.16.0
+    publishedAt: 2026-11-12T22:25:08Z
+  defaultBranch: master
+  headSha: 478b159dfc90c6528ea57deeb1294ae2387efd87
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 4
+    deps: 775
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 7.5
+  ci: 2
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:57.993Z

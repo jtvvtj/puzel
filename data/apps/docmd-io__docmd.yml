@@ -1,0 +1,92 @@
+id: docmd-io__docmd
+name: docmd
+owner: docmd-io
+repo: docmd-io/docmd
+url: https://github.com/docmd-io/docmd
+homepage: https://docmd.io
+description: Documentation compiler for humans and machines. One Markdown source to website, search, AI context, and knowledge formats together.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - docs
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2565
+  forks: 147
+  openIssues: 3
+  pushedAt: 2026-11-13T21:16:40Z
+  createdAt: 2025-05-08T04:58:58Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - EJS
+    - HTML
+    - Python
+  latestRelease:
+    tag: 0.10.0
+    publishedAt: 2026-11-13T21:16:41Z
+  defaultBranch: main
+  headSha: e91254486a22816f60ffa9e1dbe8a513d74f5f43
+  isTemplate: false
+  topics:
+    - documentation
+    - markdown
+    - plugins
+    - api
+    - i18n
+    - pwa
+    - seo
+    - themes
+    - typescript
+    - ai-skills
+    - openapi
+    - version-control
+    - docker
+    - javascript
+    - nodejs
+    - mcp
+    - context-api
+    - static-site-generator
+    - semantic-search
+    - docmd
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 395
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:01.980Z

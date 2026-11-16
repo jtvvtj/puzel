@@ -1,0 +1,78 @@
+id: dpgaspar__flask-appbuilder
+name: Flask-AppBuilder
+owner: dpgaspar
+repo: dpgaspar/Flask-AppBuilder
+url: https://github.com/dpgaspar/Flask-AppBuilder
+homepage: null
+description: Simple and rapid application development framework, built on top of Flask. includes detailed security, auto CRUD generation for your models, google charts and much more. Demo (login with guest/welcome) - http://flaskappbuilder.pythonanywhere.com/
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - auth
+stack:
+  - flask
+  - docker
+license: BSD-3-Clause
+sources:
+  - awesome-saas-boilerplates
+metrics:
+  stars: 4962
+  forks: 1440
+  openIssues: 204
+  pushedAt: 2026-11-05T12:38:50Z
+  createdAt: 2013-11-09T21:13:29Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v5.3.0
+    publishedAt: 2026-10-22T13:08:53Z
+  defaultBranch: master
+  headSha: 30e13dc7916167fa159452322aa00d03999970f9
+  isTemplate: false
+  topics:
+    - web
+    - flask
+    - crud
+    - sql
+    - python
+    - rest-api
+    - rest
+    - authentication
+    - rbac
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 35
+    criticalUnfixed: 0
+    high: 187
+    total: 490
+    deps: 1774
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 16.6
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:09.860Z

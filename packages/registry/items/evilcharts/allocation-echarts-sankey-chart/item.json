@@ -1,0 +1,39 @@
+{
+  "name": "allocation-echarts-sankey-chart",
+  "title": "Allocation Echarts Sankey Chart",
+  "description": "Fund allocation flow with labelled nodes and a stat row",
+  "library": "evilcharts",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsAllocationSankeyChart",
+  "files": [
+    "allocation-echarts-sankey-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/echarts-sankey-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

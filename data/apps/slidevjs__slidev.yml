@@ -1,0 +1,75 @@
+id: slidevjs__slidev
+name: slidev
+owner: slidevjs
+repo: slidevjs/slidev
+url: https://github.com/slidevjs/slidev
+homepage: https://sli.dev
+description: Presentation Slides for Developers
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - vue
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-vue
+metrics:
+  stars: 49462
+  forks: 2274
+  openIssues: 166
+  pushedAt: 2026-11-05T06:29:21Z
+  createdAt: 2021-04-24T01:25:23Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v53.1.0
+    publishedAt: 2026-11-05T06:30:52Z
+  defaultBranch: main
+  headSha: 437f139ccd4c8482a193b217922e7800a5b3baec
+  isTemplate: false
+  topics:
+    - slides
+    - presentation
+    - vite
+    - vueuse
+    - vue
+    - markdown
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.4
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 7
+    total: 35
+    deps: 1756
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 8.1
+  ci: 2
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:00.756Z

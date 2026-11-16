@@ -1,0 +1,48 @@
+{
+  "name": "breadcrumb",
+  "title": "8-bit Breadcrumb",
+  "description": "A simple 8-bit breadcrumb component",
+  "library": "8bitcn",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Breadcrumb",
+  "files": [
+    "breadcrumb.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/dropdown-menu"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/breadcrumb",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

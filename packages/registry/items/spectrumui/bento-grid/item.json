@@ -1,0 +1,47 @@
+{
+  "name": "bento-grid",
+  "title": "Bento Grid",
+  "description": "A premium interactive Bento Grid component",
+  "library": "spectrumui",
+  "categories": [
+    "feature",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BentoGrid",
+  "files": [
+    "bento-grid.tsx",
+    "bento-card.tsx",
+    "border-beam.tsx",
+    "spotlight.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

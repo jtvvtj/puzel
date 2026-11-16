@@ -1,0 +1,87 @@
+id: wenxuanzhang1209-cyber__meetdo
+name: meetdo
+owner: wenxuanzhang1209-cyber
+repo: wenxuanzhang1209-cyber/meetdo
+url: https://github.com/wenxuanzhang1209-cyber/meetdo
+homepage: https://jkincolisten.cloud
+description: MeetDo — open-source Meeting-to-Action AI by 筑听 · JKinco Listen. Self-hosted live meetings, local ASR/LLM, structured minutes, DOCX/PDF.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - fastapi
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 308
+  forks: 6
+  openIssues: 0
+  pushedAt: 2026-11-07T01:53:31Z
+  createdAt: 2026-08-21T04:49:17Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.2.0
+    publishedAt: 2026-10-29T05:15:28Z
+  defaultBranch: main
+  headSha: d074e79811320e5c776767428adc45648274b0a7
+  isTemplate: false
+  topics:
+    - docker
+    - fastapi
+    - funasr
+    - local-first
+    - local-llm
+    - meeting-minutes
+    - offline-first
+    - ollama
+    - self-hosted
+    - speech-to-text
+    - livekit
+    - webrtc
+    - ai-meeting-assistant
+    - audio-transcription
+    - meeting-intelligence
+    - open-source
+    - personal-agent
+    - privacy-first
+    - real-time-transcription
+    - meeting-to-action
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 6.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:29.478Z

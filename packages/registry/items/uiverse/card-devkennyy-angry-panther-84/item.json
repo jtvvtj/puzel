@@ -1,0 +1,47 @@
+{
+  "name": "card-devkennyy-angry-panther-84",
+  "title": "Tarjeta Angry Panther",
+  "description": "Tarjeta de Uiverse.io creado por devkennyy. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardDevkennyyAngryPanther84",
+  "files": [
+    "card-devkennyy-angry-panther-84.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/devkennyy/angry-panther-84",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "devkennyy",
+    "attribution": "From Uiverse.io by devkennyy"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

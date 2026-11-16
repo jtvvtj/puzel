@@ -1,0 +1,49 @@
+{
+  "name": "card-cybercom682-empty-wolverine-58",
+  "title": "Tarjeta Empty Wolverine",
+  "description": "Tarjeta de Uiverse.io creado por Cybercom682. Etiquetas: alert, card, hover, modern.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "alert",
+    "card",
+    "hover",
+    "modern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardCybercom682EmptyWolverine58",
+  "files": [
+    "card-cybercom682-empty-wolverine-58.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Warning - Be careful with this next step."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Cybercom682/empty-wolverine-58",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Cybercom682",
+    "attribution": "From Uiverse.io by Cybercom682"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,65 @@
+id: jeroen-g__laravel-packager
+name: laravel-packager
+owner: Jeroen-G
+repo: Jeroen-G/laravel-packager
+url: https://github.com/Jeroen-G/laravel-packager
+homepage: null
+description: A cli tool for creating Laravel packages
+kind: boilerplate
+platforms:
+  - web
+  - cli
+categories: []
+stack:
+  - laravel
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1371
+  forks: 187
+  openIssues: 10
+  pushedAt: 2026-11-09T16:43:51Z
+  createdAt: 2015-06-10T19:30:40Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - Makefile
+  latestRelease:
+    tag: "3.0"
+    publishedAt: 2026-11-09T16:43:51Z
+  defaultBranch: master
+  headSha: 9f7638a32b30d25ba380fca1a9b02c8472dc46b3
+  isTemplate: false
+  topics:
+    - laravel
+    - package
+    - development
+    - boilerplate
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 3.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 5.3
+  ci: 10
+  license: 3
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:34.643Z

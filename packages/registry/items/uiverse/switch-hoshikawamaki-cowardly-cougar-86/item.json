@@ -1,0 +1,47 @@
+{
+  "name": "switch-hoshikawamaki-cowardly-cougar-86",
+  "title": "Interruptor Cowardly Cougar",
+  "description": "Interruptor de Uiverse.io creado por hoshikawamaki. Etiquetas: simple, icon, animation, switch, toggle, animated, toggle switch, click animation.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "icon",
+    "animation",
+    "switch",
+    "toggle",
+    "animated",
+    "toggle switch",
+    "click animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchHoshikawamakiCowardlyCougar86",
+  "files": [
+    "switch-hoshikawamaki-cowardly-cougar-86.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/hoshikawamaki/cowardly-cougar-86",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "hoshikawamaki",
+    "attribution": "From Uiverse.io by hoshikawamaki"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

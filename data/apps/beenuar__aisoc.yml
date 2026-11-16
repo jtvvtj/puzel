@@ -1,0 +1,95 @@
+id: beenuar__aisoc
+name: AiSOC
+owner: beenuar
+repo: beenuar/AiSOC
+url: https://github.com/beenuar/AiSOC
+homepage: https://beenuar.github.io/AiSOC/
+description: "Open-source AI Security Operations Center: alert fusion, LLM-agent triage, MITRE ATT&CK investigation, and a replayable decision ledger for every agent step. Self-hostable, runs with no API keys, MIT licensed. Ships an MCP server for Claude, Cursor and Continue."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 7359
+  forks: 756
+  openIssues: 3
+  pushedAt: 2026-11-14T00:57:55Z
+  createdAt: 2026-05-02T03:30:19Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Go
+    - PLpgSQL
+    - Shell
+    - HCL
+  latestRelease:
+    tag: v23.4.0
+    publishedAt: 2026-11-13T03:40:18Z
+  defaultBranch: main
+  headSha: 54632e45041373166f73436e83bd7ee3cdfd7599
+  isTemplate: false
+  topics:
+    - ai-security
+    - alert-triage
+    - cybersecurity
+    - detection-engineering
+    - incident-response
+    - mitre-attack
+    - purple-team
+    - security-operations
+    - self-hosted
+    - siem
+    - soar
+    - soc
+    - threat-detection
+    - threat-intelligence
+    - agentic-ai
+    - langgraph
+    - blue-team
+    - llm-agents
+    - mcp
+    - model-context-protocol
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.8
+  scorecardDate: 2026-11-13T21:36:02Z
+  scorecardVulns: 0
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 3099
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 8.7
+  ci: 2
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:51.975Z

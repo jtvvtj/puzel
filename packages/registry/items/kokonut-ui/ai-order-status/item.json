@@ -1,0 +1,57 @@
+{
+  "name": "ai-order-status",
+  "title": "AI Order Status",
+  "description": "A live delivery card in the reply. The courier moves along the route while the ETA counts down, and the route turns green on arrival.",
+  "library": "kokonut-ui",
+  "categories": [
+    "feedback",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AIOrderStatus",
+  "files": [
+    "ai-order-status.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "prompt": {
+      "type": "text"
+    },
+    "message": {
+      "type": "text"
+    },
+    "delivered": {
+      "type": "text"
+    },
+    "minuteMs": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/ai-order-status",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

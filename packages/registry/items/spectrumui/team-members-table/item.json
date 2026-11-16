@@ -1,0 +1,39 @@
+{
+  "name": "team-members-table",
+  "title": "Team Members Table",
+  "description": "Workspace member management with roles, two-factor status, last activity and a remove action.",
+  "library": "spectrumui",
+  "categories": [
+    "table",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TeamMembersTable",
+  "files": [
+    "team-members-table.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "spectrumui/data-table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

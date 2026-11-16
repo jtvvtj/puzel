@@ -1,0 +1,93 @@
+id: ptweezy__cronstable
+name: cronstable
+owner: ptweezy
+repo: ptweezy/cronstable
+url: https://github.com/ptweezy/cronstable
+homepage: https://demo.cronstable.com
+description: A job scheduler with retries, alerts, saved run history, workflows, and dashboards for single machines and clusters.
+kind: app
+platforms:
+  - web
+  - ios
+  - server
+categories:
+  - dashboard
+  - productivity
+stack:
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 138
+  forks: 3
+  openIssues: 0
+  pushedAt: 2026-11-13T17:34:19Z
+  createdAt: 2025-03-19T21:02:16Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Shell
+    - Nix
+    - Dockerfile
+    - Go Template
+  latestRelease:
+    tag: 1.2.76
+    publishedAt: 2026-11-12T08:48:49Z
+  defaultBranch: main
+  headSha: e598dfad725762d6574dd915d4051e3fb6f6e35c
+  isTemplate: false
+  topics:
+    - containers
+    - cron
+    - cronjob
+    - crontab
+    - devops
+    - docker
+    - job-scheduler
+    - python
+    - scheduler
+    - self-hosted
+    - yaml
+    - kubernetes
+    - windows
+    - homelab
+    - tui
+    - mcp-server
+    - ios
+    - task-scheduler
+    - workflow-engine
+    - macos
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.1
+  scorecardDate: 2026-11-12T18:16:41Z
+  scorecardVulns: 10
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 15
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 3.7
+  recency: 20
+  scorecard: 12.1
+  ci: 2
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:02.231Z

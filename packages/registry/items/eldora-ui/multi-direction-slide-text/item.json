@@ -1,0 +1,47 @@
+{
+  "name": "multi-direction-slide-text",
+  "title": "Multi Direction Slide Text",
+  "description": "A multi direction slide text component.",
+  "library": "eldora-ui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MultiDirectionSlideText",
+  "files": [
+    "multi-direction-slide-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "clsx"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "textLeft": {
+      "type": "text"
+    },
+    "textRight": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/multi-direction-slide-text",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

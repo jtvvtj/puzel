@@ -1,0 +1,88 @@
+id: heroic-games-launcher__heroicgameslauncher
+name: HeroicGamesLauncher
+owner: Heroic-Games-Launcher
+repo: Heroic-Games-Launcher/HeroicGamesLauncher
+url: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher
+homepage: https://heroicgameslauncher.com
+description: A games launcher for GOG, Amazon and Epic Games for Linux, Windows and macOS.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ecommerce
+  - games
+stack:
+  - react
+  - electron
+  - typescript
+license: GPL-3.0
+sources:
+  - awesome-electron
+  - github-search
+metrics:
+  stars: 12629
+  forks: 720
+  openIssues: 817
+  pushedAt: 2026-11-13T03:15:23Z
+  createdAt: 2020-12-30T12:51:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - SCSS
+    - JavaScript
+    - Nix
+    - HTML
+  latestRelease:
+    tag: v2.22.4
+    publishedAt: 2026-10-15T02:27:48Z
+  defaultBranch: main
+  headSha: 4024ed9c22ea04419a4185002cf586441cc91898
+  isTemplate: false
+  topics:
+    - play-games
+    - linux
+    - proton
+    - heroic-games-launcher
+    - epic-store
+    - wine
+    - gaming
+    - epic-games-launcher
+    - epic-games-store
+    - gog-galaxy
+    - gog
+    - electron
+    - amazon-prime
+    - steam
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 92
+    total: 189
+    deps: 1501
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 20
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:38.340Z

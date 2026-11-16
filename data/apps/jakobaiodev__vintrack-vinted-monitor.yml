@@ -1,0 +1,86 @@
+id: jakobaiodev__vintrack-vinted-monitor
+name: Vintrack-Vinted-Monitor
+owner: JakobAIOdev
+repo: JakobAIOdev/Vintrack-Vinted-Monitor
+url: https://github.com/JakobAIOdev/Vintrack-Vinted-Monitor
+homepage: https://vintrack.jakobaio.dev/
+description: Real-time Vinted monitor with instant Discord alerts, proxy rotation & a beautiful dashboard. Self-hosted with Docker. Built with Next.js 16 + Go.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - chat
+stack:
+  - nextjs
+  - typescript
+  - docker
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 218
+  forks: 24
+  openIssues: 1
+  pushedAt: 2026-11-13T19:20:31Z
+  createdAt: 2026-02-09T19:21:53Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - JavaScript
+    - CSS
+    - PLpgSQL
+    - Shell
+  latestRelease:
+    tag: v2.9.2
+    publishedAt: 2026-11-13T19:20:31Z
+  defaultBranch: main
+  headSha: d36d01c1e0793b91121d744bbaab1725b238b634
+  isTemplate: false
+  topics:
+    - discord-bot
+    - go
+    - golang
+    - monitor
+    - nextjs
+    - real-time
+    - reselling
+    - self-hosted
+    - vinted
+    - vinted-api
+    - vinted-bot
+    - vinted-go
+    - vintedbot
+    - web-scraping
+    - web-scraping-api
+    - web-scraping-go
+    - vinted-monitor
+    - vinted-scraper
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:14.871Z

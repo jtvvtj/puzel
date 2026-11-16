@@ -1,0 +1,89 @@
+id: spree__spree
+name: spree
+owner: spree
+repo: spree/spree
+url: https://github.com/spree/spree
+homepage: https://spreecommerce.org
+description: Open Source Platform for DTC, B2B Commerce, Marketplaces & Omnichannel. REST APIs, TypeScript SDKs, and production-ready Next.js storefront. Self-host it. Own your data. No vendor lock-in. Zero platform fees.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - blog-cms
+stack:
+  - nextjs
+  - typescript
+  - react
+license: BSD-3-Clause
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 15835
+  forks: 5319
+  openIssues: 98
+  pushedAt: 2026-11-13T19:45:04Z
+  createdAt: 2008-03-10T14:45:35Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - TypeScript
+    - Shell
+    - JavaScript
+    - CSS
+    - Liquid
+  latestRelease:
+    tag: v6.0.4
+    publishedAt: 2026-11-12T16:04:35Z
+  defaultBranch: main
+  headSha: 7e9293894062290133d16bc89bd44579cd48144e
+  isTemplate: false
+  topics:
+    - ecommerce
+    - e-commerce
+    - ecommerce-platform
+    - spree-commerce
+    - marketplace
+    - multi-tenant
+    - multi-vendor
+    - multi-vendor-ecommerce
+    - ecommerce-api
+    - ecommerce-framework
+    - open-source
+    - headless
+    - headless-commerce
+    - headless-ecommerce
+    - b2b-commerce
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 684
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 89
+scoreBreakdown:
+  stars: 20.8
+  recency: 20
+  scorecard: 8.4
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:28.843Z

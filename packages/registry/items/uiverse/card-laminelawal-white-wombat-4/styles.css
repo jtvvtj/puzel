@@ -1,0 +1,147 @@
+.tgh-uiverse-card-laminelawal-white-wombat-4 .phoneContainer {
+  width: 185px;
+  height: 350px;
+  background-color: black;
+  border-radius: 20px;
+  position: relative;
+}
+
+.tgh-uiverse-card-laminelawal-white-wombat-4 .screen {
+  width: 180px;
+  height: 340px;
+  background: rgb(255,196,196);
+  background: linear-gradient(167deg, rgba(255,196,196,1) 10%, rgba(45,138,253,1) 20%, rgba(34,193,195,1) 48%, rgba(211,216,255,1) 69%, rgba(0,164,24,1) 88%);
+  border-radius: 20px;
+  position: absolute;
+  top: 4px;
+  bottom: 2px;
+  right: 2px;
+  left: 2px;
+  box-sizing: border-box;
+}
+
+.tgh-uiverse-card-laminelawal-white-wombat-4 .camera {
+  width: 80px;
+  background-color: black;
+  position: absolute;
+  height: 20px;
+  top: 4%;
+  right: 50%;
+  transform: translate(50%, -50%);
+  border-radius: 25px;
+  transition: 0.3s;
+  animation-name: callTransition-tgh-uiverse-card-laminelawal-white-wombat-4;
+  animation-duration: 1.9s;
+  animation-direction: alternate;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease;
+}
+
+@keyframes callTransition-tgh-uiverse-card-laminelawal-white-wombat-4 {
+  15% {
+    width: 40px;
+  }
+
+  95% {
+    width: 95px;
+    background-color: darkblue;
+  }
+}
+
+.tgh-uiverse-card-laminelawal-white-wombat-4 .camera:before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background-color: rgb(19, 19, 51);
+  position: absolute;
+  border-radius: 50%;
+  left: 5px;
+  top: 2px;
+}
+
+.tgh-uiverse-card-laminelawal-white-wombat-4 .camera:after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background-color: lightgreen;
+  position: absolute;
+  border-radius: 50%;
+  right: 5px;
+  top: 6px;
+}
+
+.tgh-uiverse-card-laminelawal-white-wombat-4 .appsContainer {
+  margin-top: 10px;
+  position: absolute;
+  right: 50%;
+  top: 40%;
+  transform: translate(50%, -50%);
+}
+
+.tgh-uiverse-card-laminelawal-white-wombat-4 .widgets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.tgh-uiverse-card-laminelawal-white-wombat-4 .one, .tgh-uiverse-card-laminelawal-white-wombat-4 .two {
+  height: 80px;
+  width: 80px;
+  background-color: blue;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.tgh-uiverse-card-laminelawal-white-wombat-4 .two {
+  background-color: lightblue;
+}
+
+.tgh-uiverse-card-laminelawal-white-wombat-4 .oneApp, .tgh-uiverse-card-laminelawal-white-wombat-4 .twoApp {
+  width: 35px;
+  height: 35px;
+  background-color: white;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.tgh-uiverse-card-laminelawal-white-wombat-4 .apps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 15px;
+  margin-left: 5px;
+}
+
+.tgh-uiverse-card-laminelawal-white-wombat-4 .menuBar {
+  display: flex;
+  border-radius: 20px;
+  position: absolute;
+  bottom: -70px;
+}
+
+.tgh-uiverse-card-laminelawal-white-wombat-4 .menuBar .twoApp:not(:last-child) {
+  margin-right: 10px;
+}
+
+.tgh-uiverse-card-laminelawal-white-wombat-4 .menuBar::before {
+  content: "";
+  position: absolute;
+  width: 50px;
+  height: 13px;
+  background-color: lightgray;
+  border: none;
+  border-radius: 20px;
+  top: -5px;
+  right: 50%;
+  transform: translate(50%, -50%);
+}
+
+.tgh-uiverse-card-laminelawal-white-wombat-4 .menuBar::before {
+  content: "°°°°°°";
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: bolder;
+  color: gray;
+}

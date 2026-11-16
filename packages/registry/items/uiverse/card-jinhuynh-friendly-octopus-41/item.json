@@ -1,0 +1,50 @@
+{
+  "name": "card-jinhuynh-friendly-octopus-41",
+  "title": "Tarjeta Friendly Octopus",
+  "description": "Tarjeta de Uiverse.io creado por JinHuynh. Etiquetas: card, hover effect, cardhover, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover effect",
+    "cardhover",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardJinhuynhFriendlyOctopus41",
+  "files": [
+    "card-jinhuynh-friendly-octopus-41.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Education"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JinHuynh/friendly-octopus-41",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JinHuynh",
+    "attribution": "From Uiverse.io by JinHuynh"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

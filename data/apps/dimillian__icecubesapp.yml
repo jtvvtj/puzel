@@ -1,0 +1,73 @@
+id: dimillian__icecubesapp
+name: IceCubesApp
+owner: Dimillian
+repo: Dimillian/IceCubesApp
+url: https://github.com/Dimillian/IceCubesApp
+homepage: https://apps.apple.com/us/app/ice-cubes-for-mastodon/id6444915884
+description: A SwiftUI Mastodon client
+kind: app
+platforms:
+  - ios
+categories:
+  - social
+  - productivity
+stack:
+  - swiftui
+license: AGPL-3.0
+sources:
+  - top
+  - open-source-ios-apps
+  - awesome-flutter
+metrics:
+  stars: 7110
+  forks: 739
+  openIssues: 580
+  pushedAt: 2026-10-13T18:27:39Z
+  createdAt: 2022-11-20T14:10:57Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: 2.1.6
+    publishedAt: 2026-10-13T18:25:39Z
+  defaultBranch: main
+  headSha: 98098b9c4b5928f89f338203193c2bf40ab7f38c
+  isTemplate: false
+  topics:
+    - ios
+    - swift
+    - swiftui
+    - mastodon
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 18
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 17.9
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:17.282Z

@@ -1,0 +1,64 @@
+{
+  "name": "auth-06",
+  "title": "Auth 06",
+  "description": "A forgot password form that turns into a check your email page, with buttons to open the mail app and a resend that counts down.",
+  "library": "dashboardblocks",
+  "categories": [
+    "auth",
+    "button",
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Auth6",
+  "files": [
+    "auth-06.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/announcements",
+    "dashboardblocks/auth",
+    "dashboardblocks/forms",
+    "dashboardblocks/rolling-text",
+    "shadcn/button",
+    "shadcn/field",
+    "shadcn/input"
+  ],
+  "props": {
+    "defaultEmail": {
+      "type": "text"
+    },
+    "focusOnMount": {
+      "type": "boolean"
+    },
+    "linkLifetime": {
+      "type": "text"
+    },
+    "resendAfter": {
+      "type": "number"
+    },
+    "signInHref": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

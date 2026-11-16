@@ -1,0 +1,83 @@
+{
+  "name": "hero-21",
+  "title": "Hero 21",
+  "description": "Componente Hero 21 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "hero"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero21",
+  "files": [
+    "hero-21.tsx",
+    "logo-icon.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "brandName": {
+      "type": "text"
+    },
+    "headingLine1": {
+      "type": "text"
+    },
+    "headingLine2": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "primaryCtaLabel": {
+      "type": "text"
+    },
+    "primaryCtaHref": {
+      "type": "text"
+    },
+    "languageLabel": {
+      "type": "text"
+    },
+    "loginLabel": {
+      "type": "text"
+    },
+    "loginHref": {
+      "type": "text"
+    },
+    "previewLabel": {
+      "type": "text"
+    },
+    "trustLabelLine1": {
+      "type": "text"
+    },
+    "trustLabelLine2": {
+      "type": "text"
+    },
+    "backgroundImage": {
+      "type": "color"
+    },
+    "previewImage": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

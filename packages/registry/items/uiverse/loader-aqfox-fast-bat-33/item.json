@@ -1,0 +1,41 @@
+{
+  "name": "loader-aqfox-fast-bat-33",
+  "title": "Loader Fast Bat",
+  "description": "Loader de Uiverse.io creado por AqFox. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAqfoxFastBat33",
+  "files": [
+    "loader-aqfox-fast-bat-33.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AqFox/fast-bat-33",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AqFox",
+    "attribution": "From Uiverse.io by AqFox"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

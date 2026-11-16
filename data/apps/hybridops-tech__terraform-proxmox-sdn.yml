@@ -1,0 +1,70 @@
+id: hybridops-tech__terraform-proxmox-sdn
+name: terraform-proxmox-sdn
+owner: hybridops-tech
+repo: hybridops-tech/terraform-proxmox-sdn
+url: https://github.com/hybridops-tech/terraform-proxmox-sdn
+homepage: https://docs.hybridops.tech/howto/networking/HOWTO-proxmox-sdn-terraform/
+description: Terraform module for Proxmox SDN with automated DHCP via dnsmasq
+kind: app
+platforms:
+  - web
+categories: []
+stack: []
+license: MIT-0
+sources:
+  - github-search
+metrics:
+  stars: 107
+  forks: 19
+  openIssues: 10
+  pushedAt: 2026-10-31T18:08:00Z
+  createdAt: 2025-12-13T06:54:41Z
+  primaryLanguage: HCL
+  languages:
+    - HCL
+    - Shell
+  latestRelease:
+    tag: v0.1.6
+    publishedAt: 2026-08-26T19:52:30Z
+  defaultBranch: main
+  headSha: 3e881724dfad87d6b53be6668f462f740fe01c85
+  isTemplate: false
+  topics:
+    - dhcp
+    - dnsmasq
+    - dnsmasq-tutorial
+    - homelab
+    - homelab-automation
+    - infrastructure-as-code
+    - networking
+    - proxmox
+    - proxmox-cluster
+    - proxmox-ve
+    - sdn
+    - terraform
+    - terraform-module
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 2.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:34.637Z

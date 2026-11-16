@@ -1,0 +1,77 @@
+id: sakurawwwxh__qq-agent-plus
+name: qq-agent-plus
+owner: sakurawwwxh
+repo: sakurawwwxh/qq-agent-plus
+url: https://github.com/sakurawwwxh/qq-agent-plus
+homepage: null
+description: Linux QQ 群聊 Agent（OneBot v11）：分条发言、贴纸系统、主动发言与内置运维命令
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 108
+  forks: 24
+  openIssues: 1
+  pushedAt: 2026-11-12T02:45:55Z
+  createdAt: 2026-09-18T13:56:33Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+    - Python
+    - Batchfile
+  latestRelease:
+    tag: v0.9.15
+    publishedAt: 2026-11-07T04:41:19Z
+  defaultBranch: main
+  headSha: 4a7a12a306106f9c2f4dafcffbab3f728c1c9a6f
+  isTemplate: false
+  topics:
+    - agent
+    - bot
+    - linux
+    - llm
+    - onebot
+    - qq
+    - systemd
+    - chatbot
+    - napcat
+    - nodejs
+    - qqbot
+    - self-hosted
+    - sqlite
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 2.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:48.402Z

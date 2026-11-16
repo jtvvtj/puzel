@@ -1,0 +1,50 @@
+{
+  "name": "card-0xnihilism-average-mole-62",
+  "title": "Tarjeta Average Mole",
+  "description": "Tarjeta de Uiverse.io creado por 0xnihilism. Etiquetas: 3d, card, clean, brutalism.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "card",
+    "clean",
+    "brutalism"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "Card0xnihilismAverageMole62",
+  "files": [
+    "card-0xnihilism-average-mole-62.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Sign up"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/0xnihilism/average-mole-62",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "0xnihilism",
+    "attribution": "From Uiverse.io by 0xnihilism"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

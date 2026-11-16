@@ -1,0 +1,58 @@
+{
+  "name": "astrix-dashboard",
+  "title": "Astrix Dashboard",
+  "description": "Componente Astrix Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ClassificationContent",
+  "files": [
+    "astrix-dashboard.tsx",
+    "dashboard-content.tsx",
+    "dashboard-layout.tsx",
+    "data.tsx",
+    "icons.tsx",
+    "logo.tsx",
+    "navigation.tsx",
+    "pipeline-sample.tsx",
+    "reports-content.tsx",
+    "shared.tsx",
+    "sidebar.tsx",
+    "theme-provider.tsx",
+    "topbar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/input-group",
+    "watermelon/avatar",
+    "watermelon/button",
+    "watermelon/dropdown-menu",
+    "watermelon/table",
+    "shadcn/sidebar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

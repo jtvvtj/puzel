@@ -1,0 +1,48 @@
+{
+  "name": "radio-kyle1dev-smart-fox-51",
+  "title": "Radio Smart Fox",
+  "description": "Radio de Uiverse.io creado por kyle1dev. Etiquetas: radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioKyle1devSmartFox51",
+  "files": [
+    "radio-kyle1dev-smart-fox-51.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Option 1"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/kyle1dev/smart-fox-51",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "kyle1dev",
+    "attribution": "From Uiverse.io by kyle1dev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

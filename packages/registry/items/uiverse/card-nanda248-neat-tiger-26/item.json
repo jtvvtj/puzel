@@ -1,0 +1,50 @@
+{
+  "name": "card-nanda248-neat-tiger-26",
+  "title": "Tarjeta Neat Tiger",
+  "description": "Tarjeta de Uiverse.io creado por nanda248. Etiquetas: card, playing card, stack of cards, gold card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "playing card",
+    "stack of cards",
+    "gold card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardNanda248NeatTiger26",
+  "files": [
+    "card-nanda248-neat-tiger-26.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "A"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/nanda248/neat-tiger-26",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "nanda248",
+    "attribution": "From Uiverse.io by nanda248"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

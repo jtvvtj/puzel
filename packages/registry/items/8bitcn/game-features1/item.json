@@ -1,0 +1,58 @@
+{
+  "name": "game-features1",
+  "title": "8-bit game-features1",
+  "description": "Skill tree feature grid with progress.",
+  "library": "8bitcn",
+  "categories": [
+    "feature",
+    "feedback",
+    "list"
+  ],
+  "tags": [
+    "game"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GameFeatures1",
+  "files": [
+    "game-features1.tsx",
+    "badge.tsx",
+    "card.tsx",
+    "progress.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/card"
+  ],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "Unlock abilities as the project evolves"
+    },
+    "title": {
+      "type": "text",
+      "default": "Skill Tree"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/game-features1",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

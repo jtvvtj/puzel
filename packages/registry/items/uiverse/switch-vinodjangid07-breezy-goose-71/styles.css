@@ -1,0 +1,37 @@
+.tgh-uiverse-switch-vinodjangid07-breezy-goose-71 #checkboxInput {
+  display: none;
+}
+.tgh-uiverse-switch-vinodjangid07-breezy-goose-71 .bookmark {
+  cursor: pointer;
+  background-color: teal;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+.tgh-uiverse-switch-vinodjangid07-breezy-goose-71 .svgIcon path {
+  stroke-dasharray: 200 0;
+  stroke-dashoffset: 0;
+  stroke: white;
+  fill: #dddddd00;
+  transition-delay: 0s;
+  transition-duration: 0.5s;
+}
+
+.tgh-uiverse-switch-vinodjangid07-breezy-goose-71 #checkboxInput:checked ~ .svgIcon path {
+  fill: white;
+  animation: bookmark-tgh-uiverse-switch-vinodjangid07-breezy-goose-71 0.5s linear;
+  transition-delay: 0.5s;
+}
+
+@keyframes bookmark-tgh-uiverse-switch-vinodjangid07-breezy-goose-71 {
+  0% {
+    stroke-dasharray: 0 200;
+    stroke-dashoffset: 80;
+  }
+  100% {
+    stroke-dasharray: 200 0;
+  }
+}

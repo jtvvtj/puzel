@@ -1,0 +1,50 @@
+{
+  "name": "ai-sources",
+  "title": "Ai Sources",
+  "description": "Favicon stack that fans out on hover and expands into a source list, with each favicon morphing into its row.",
+  "library": "smoothui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "ai-sources.tsx",
+    "next-image.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "defaultOpen": {
+      "type": "boolean",
+      "default": false
+    },
+    "label": {
+      "type": "text",
+      "default": "Sources"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/ai-sources",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

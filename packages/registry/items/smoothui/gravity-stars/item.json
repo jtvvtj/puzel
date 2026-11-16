@@ -1,0 +1,94 @@
+{
+  "name": "gravity-stars",
+  "title": "Gravity Stars",
+  "description": "A GravityStars particle background component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "gravity-stars.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "color": {
+      "type": "color",
+      "default": "var(--color-foreground, oklch(0.93 0.004 265))"
+    },
+    "connect": {
+      "type": "boolean",
+      "default": true
+    },
+    "connectDistance": {
+      "type": "number",
+      "default": 130
+    },
+    "count": {
+      "type": "number",
+      "default": 220
+    },
+    "drag": {
+      "type": "number",
+      "default": 0.03
+    },
+    "glow": {
+      "type": "number",
+      "default": 5.5
+    },
+    "gravity": {
+      "type": "number",
+      "default": 1
+    },
+    "paused": {
+      "type": "boolean",
+      "default": false
+    },
+    "speed": {
+      "type": "number",
+      "default": 1
+    },
+    "starSize": {
+      "type": "number",
+      "default": 1.5
+    },
+    "tint": {
+      "type": "number",
+      "default": 0.5
+    },
+    "twinkle": {
+      "type": "number",
+      "default": 0.55
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/gravity-stars",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

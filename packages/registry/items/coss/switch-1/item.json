@@ -1,0 +1,43 @@
+{
+  "name": "switch-1",
+  "title": "Basic switch",
+  "description": "Particle de Switch de coss ui.",
+  "library": "coss",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "switch",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Switch1",
+  "files": [
+    "p-switch-1.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/label",
+    "coss/switch"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

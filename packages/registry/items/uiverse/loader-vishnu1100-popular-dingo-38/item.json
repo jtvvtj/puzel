@@ -1,0 +1,48 @@
+{
+  "name": "loader-vishnu1100-popular-dingo-38",
+  "title": "Loader Popular Dingo",
+  "description": "Loader de Uiverse.io creado por vishnu1100. Etiquetas: button, loader, input, dark, theme, download, sign-up, stars.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "loader",
+    "input",
+    "dark",
+    "theme",
+    "download",
+    "sign-up",
+    "stars"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderVishnu1100PopularDingo38",
+  "files": [
+    "loader-vishnu1100-popular-dingo-38.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vishnu1100/popular-dingo-38",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vishnu1100",
+    "attribution": "From Uiverse.io by vishnu1100"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

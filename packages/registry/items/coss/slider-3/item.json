@@ -1,0 +1,43 @@
+{
+  "name": "slider-3",
+  "title": "Disabled slider",
+  "description": "Particle de Slider de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "slider",
+    "disabled",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Slider3",
+  "files": [
+    "p-slider-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/slider"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

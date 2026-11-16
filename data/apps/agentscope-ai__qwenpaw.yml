@@ -1,0 +1,88 @@
+id: agentscope-ai__qwenpaw
+name: QwenPaw
+owner: agentscope-ai
+repo: agentscope-ai/QwenPaw
+url: https://github.com/agentscope-ai/QwenPaw
+homepage: http://qwenpaw.agentscope.io/
+description: Your Personal AI Assistant; easy to install, deploy on your own machine or on the cloud; supports multiple chat apps with easily extensible capabilities.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 37707
+  forks: 3284
+  openIssues: 716
+  pushedAt: 2026-11-13T07:25:45Z
+  createdAt: 2026-02-24T03:42:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - Less
+    - Rust
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v2.3.0
+    publishedAt: 2026-11-11T12:41:27Z
+  defaultBranch: main
+  headSha: f47dd19bd1442b989eeb8df8d146cbbab572d0b1
+  isTemplate: false
+  topics:
+    - agent
+    - llm-tools
+    - llms
+    - skills
+    - agentscope
+    - agent-harness
+    - harness-engineering
+    - super-agent
+    - loop-engineering
+    - ai-agent
+    - ai-agents
+    - chatbot
+    - personal-ai-assistant
+    - self-hosted
+    - webui
+    - mcp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 46
+    total: 212
+    deps: 2642
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 24
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:37.866Z

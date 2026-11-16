@@ -1,0 +1,81 @@
+id: caddyserver__caddy
+name: caddy
+owner: caddyserver
+repo: caddyserver/caddy
+url: https://github.com/caddyserver/caddy
+homepage: https://caddyserver.com
+description: Fast and extensible multi-platform HTTP/1-2-3 web server with automatic HTTPS
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 79027
+  forks: 5258
+  openIssues: 201
+  pushedAt: 2026-11-13T23:17:26Z
+  createdAt: 2015-01-13T19:45:03Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v2.11.9
+    publishedAt: 2026-11-05T01:30:24Z
+  defaultBranch: master
+  headSha: 7591cff1fb03202ce022982af020197f3f387220
+  isTemplate: false
+  topics:
+    - go
+    - web-server
+    - caddyfile
+    - http
+    - http-server
+    - reverse-proxy
+    - https
+    - tls
+    - automatic-https
+    - privacy
+    - security
+    - acme
+    - caddy
+    - golang
+    - http3
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.4
+  scorecardDate: 2026-11-13T02:24:15Z
+  scorecardVulns: 9
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 168
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 12.6
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:55.264Z

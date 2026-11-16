@@ -1,0 +1,49 @@
+{
+  "name": "veil-contact-2",
+  "title": "Contacto 2 (Veil)",
+  "description": "Bloque \"Contact 2\" del kit Veil de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "tailark",
+    "veil",
+    "block",
+    "contact"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Contact",
+  "files": [
+    "two.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "tailark/veil-button",
+    "tailark/veil-card",
+    "tailark/veil-input",
+    "tailark/veil-label",
+    "tailark/veil-select",
+    "tailark/veil-textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tailark.com/veil/contact",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

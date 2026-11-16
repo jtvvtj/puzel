@@ -1,0 +1,81 @@
+id: graphhopper__graphhopper
+name: graphhopper
+owner: graphhopper
+repo: graphhopper/graphhopper
+url: https://github.com/graphhopper/graphhopper
+homepage: https://www.graphhopper.com/open-source/
+description: Open source routing engine for OpenStreetMap. Use it as Java library or standalone web server.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6813
+  forks: 1978
+  openIssues: 192
+  pushedAt: 2026-11-13T17:22:19Z
+  createdAt: 2012-02-18T19:57:38Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - JavaScript
+    - HTML
+    - Python
+    - Shell
+    - CSS
+  latestRelease:
+    tag: "11.1"
+    publishedAt: 2026-09-29T13:14:02Z
+  defaultBranch: master
+  headSha: 9df847473a5e73e979ce194ca0fc9a0767a5bb36
+  isTemplate: false
+  topics:
+    - openstreetmap
+    - java
+    - geospatial
+    - dijkstra
+    - directions
+    - routing-engine
+    - astar
+    - pathfinding
+    - public-transportation
+    - isochrones
+    - map-matching
+    - graphhopper
+    - routing
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 47
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 17.8
+  recency: 20
+  scorecard: 6.5
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:40.196Z

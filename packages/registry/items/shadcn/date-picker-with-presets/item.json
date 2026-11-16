@@ -1,0 +1,44 @@
+{
+  "name": "date-picker-with-presets",
+  "title": "Date Picker con atajos",
+  "description": "Selector de fecha con atajos (hoy, mañana, en una semana).",
+  "library": "shadcn",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DatePickerWithPresets",
+  "files": [
+    "date-picker-with-presets.tsx"
+  ],
+  "dependencies": [
+    "date-fns"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/calendar",
+    "shadcn/popover",
+    "shadcn/select"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/date-picker",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

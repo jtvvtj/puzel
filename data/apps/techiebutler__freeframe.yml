@@ -1,0 +1,85 @@
+id: techiebutler__freeframe
+name: freeframe
+owner: Techiebutler
+repo: Techiebutler/freeframe
+url: https://github.com/Techiebutler/freeframe
+homepage: https://freeframe.io
+description: Open source alternative for frame.io
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - nextjs
+  - react
+  - fastapi
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 254
+  forks: 81
+  openIssues: 24
+  pushedAt: 2026-11-07T15:55:53Z
+  createdAt: 2026-03-18T19:11:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - Shell
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v1.22.0
+    publishedAt: 2026-10-29T12:44:48Z
+  defaultBranch: main
+  headSha: bfb4d193ff41639085272171f94064c67a330917
+  isTemplate: false
+  topics:
+    - digital-asset-management
+    - fastapi
+    - media-review
+    - nextjs
+    - open-source
+    - production-workflow
+    - self-hosted
+    - collaborative-review
+    - frame-io-alternative
+    - video-review
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 4
+    total: 9
+    deps: 714
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 5.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -4
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:51.601Z

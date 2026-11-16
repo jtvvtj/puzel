@@ -1,0 +1,68 @@
+id: signalapp__signal-desktop
+name: Signal-Desktop
+owner: signalapp
+repo: signalapp/Signal-Desktop
+url: https://github.com/signalapp/Signal-Desktop
+homepage: https://signal.org/download
+description: A private messenger for Windows, macOS, and Linux.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - chat
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - awesome-electron
+metrics:
+  stars: 16678
+  forks: 3156
+  openIssues: 854
+  pushedAt: 2026-11-11T23:46:37Z
+  createdAt: 2014-02-24T19:53:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - CSS
+    - HTML
+    - NSIS
+  latestRelease:
+    tag: v8.35.0
+    publishedAt: 2026-11-11T23:24:02Z
+  defaultBranch: main
+  headSha: 848443afc3fcc74a0e127ba4f4d8554b95da856e
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.9
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 21
+  recency: 20
+  scorecard: 7.4
+  ci: 2
+  license: 8
+  forks: 4.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:38.341Z

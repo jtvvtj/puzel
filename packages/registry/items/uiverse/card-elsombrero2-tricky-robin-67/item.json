@@ -1,0 +1,48 @@
+{
+  "name": "card-elsombrero2-tricky-robin-67",
+  "title": "Tarjeta Tricky Robin",
+  "description": "Tarjeta de Uiverse.io creado por ElSombrero2. Etiquetas: card, flip.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "flip"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardElsombrero2TrickyRobin67",
+  "files": [
+    "card-elsombrero2-tricky-robin-67.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "30 Mins   |   1 Serving"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ElSombrero2/tricky-robin-67",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ElSombrero2",
+    "attribution": "From Uiverse.io by ElSombrero2"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

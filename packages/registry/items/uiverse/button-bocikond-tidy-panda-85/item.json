@@ -1,0 +1,54 @@
+{
+  "name": "button-bocikond-tidy-panda-85",
+  "title": "Botón Tidy Panda",
+  "description": "Botón de Uiverse.io creado por bociKond. Etiquetas: tooltip, button, hover, click, transition, hover effect, transparent, dashed.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "button",
+    "hover",
+    "click",
+    "transition",
+    "hover effect",
+    "transparent",
+    "dashed"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonBocikondTidyPanda85",
+  "files": [
+    "button-bocikond-tidy-panda-85.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Tooltip"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/bociKond/tidy-panda-85",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "bociKond",
+    "attribution": "From Uiverse.io by bociKond"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

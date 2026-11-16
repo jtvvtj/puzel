@@ -1,0 +1,91 @@
+id: nilsteampassnet__teampass
+name: TeamPass
+owner: nilsteampassnet
+repo: nilsteampassnet/TeamPass
+url: https://github.com/nilsteampassnet/TeamPass
+homepage: https://teampass.net
+description: "Self-hosted collaborative password manager for teams: folder-level access control, AES-256-GCM encryption, LDAP/AD, OAuth2 SSO, audit trail, REST API, browser extension. PHP/MySQL, Docker."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - auth
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1891
+  forks: 574
+  openIssues: 1
+  pushedAt: 2026-11-13T07:36:25Z
+  createdAt: 2011-12-29T18:55:38Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - SCSS
+    - Shell
+    - Hack
+  latestRelease:
+    tag: 3.2.4.3
+    publishedAt: 2026-11-13T07:36:45Z
+  defaultBranch: master
+  headSha: 9cdbaf22bab3ca9d8b97a7e0119e89fc207474cb
+  isTemplate: false
+  topics:
+    - php
+    - access-control
+    - audit
+    - browser-extension
+    - compliance
+    - credentials
+    - docker
+    - encryption
+    - ldap
+    - mysql
+    - open-source
+    - passkeys
+    - password-manager
+    - password-rotation
+    - password-sharing
+    - secrets-management
+    - self-hosted
+    - selfhosted
+    - sso
+    - team-password-manager
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 152
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 13.1
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:38.836Z

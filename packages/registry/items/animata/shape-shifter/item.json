@@ -1,0 +1,64 @@
+{
+  "name": "shape-shifter",
+  "title": "Shape Shifter",
+  "description": "A hero section with a shape-shifting component in the center",
+  "library": "animata",
+  "categories": [
+    "hero",
+    "layout"
+  ],
+  "tags": [
+    "animata",
+    "hero"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ShapeShifter",
+  "files": [
+    "shape-shifter.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "animata/marquee"
+  ],
+  "props": {
+    "prefix": {
+      "type": "text",
+      "label": "Prefijo",
+      "default": "Shape"
+    },
+    "suffix": {
+      "type": "text",
+      "label": "Sufijo",
+      "default": "Shifter"
+    },
+    "containerClassName": {
+      "type": "text",
+      "label": "Container Class Name"
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/hero/shape-shifter",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

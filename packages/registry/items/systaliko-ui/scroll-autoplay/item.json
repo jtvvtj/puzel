@@ -1,0 +1,40 @@
+{
+  "name": "scroll-autoplay",
+  "title": "Scroll Autoplay",
+  "description": "Displaying different content depending on order and scroll position.",
+  "library": "systaliko-ui",
+  "categories": [
+    "scroll"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollAutoplay",
+  "files": [
+    "scroll-autoplay.tsx",
+    "next-image.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

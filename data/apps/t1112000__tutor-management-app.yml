@@ -1,0 +1,77 @@
+id: t1112000__tutor-management-app
+name: tutor-management-app
+owner: t1112000
+repo: t1112000/tutor-management-app
+url: https://github.com/t1112000/tutor-management-app
+homepage: null
+description: MyClass — open-source private tutoring management (students, schedules, bills, VN timezone). Next.js 15 + Postgres. Self-hosted.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - education
+stack:
+  - nextjs
+  - react
+  - postgres
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 110
+  forks: 84
+  openIssues: 3
+  pushedAt: 2026-11-03T03:07:30Z
+  createdAt: 2026-06-18T05:51:19Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v0.2.0
+    publishedAt: 2026-08-12T05:54:56Z
+  defaultBranch: main
+  headSha: 440abc2f6abe69eb4fa8dddc9bb00933ac83bdfd
+  isTemplate: false
+  topics:
+    - docker
+    - education
+    - nextjs
+    - open-source
+    - postgresql
+    - pwa
+    - self-hosted
+    - tutoring
+    - typescript
+    - vietnam
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 2.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:45.155Z

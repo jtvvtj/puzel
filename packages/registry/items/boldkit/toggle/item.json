@@ -1,0 +1,40 @@
+{
+  "name": "toggle",
+  "title": "Toggle",
+  "description": "A two-state button that can be either on or off",
+  "library": "boldkit",
+  "categories": [
+    "button",
+    "toggle"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Toggle",
+  "files": [
+    "toggle.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/toggle",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

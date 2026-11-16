@@ -1,0 +1,54 @@
+{
+  "name": "button-lilarest-loud-walrus-26",
+  "title": "Botón Loud Walrus",
+  "description": "Botón de Uiverse.io creado por LilaRest. Etiquetas: neumorphism, skeuomorphism, social, button, like, heart, realistic, favorite.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "skeuomorphism",
+    "social",
+    "button",
+    "like",
+    "heart",
+    "realistic",
+    "favorite"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonLilarestLoudWalrus26",
+  "files": [
+    "button-lilarest-loud-walrus-26.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Like"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/LilaRest/loud-walrus-26",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LilaRest",
+    "attribution": "From Uiverse.io by LilaRest"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

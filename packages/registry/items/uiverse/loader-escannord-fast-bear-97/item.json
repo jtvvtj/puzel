@@ -1,0 +1,45 @@
+{
+  "name": "loader-escannord-fast-bear-97",
+  "title": "Loader Fast Bear",
+  "description": "Loader de Uiverse.io creado por escannord. Etiquetas: 3d, black, loading, loader, realistic.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "black",
+    "loading",
+    "loader",
+    "realistic"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderEscannordFastBear97",
+  "files": [
+    "loader-escannord-fast-bear-97.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/escannord/fast-bear-97",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "escannord",
+    "attribution": "From Uiverse.io by escannord"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

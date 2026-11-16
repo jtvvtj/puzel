@@ -1,0 +1,46 @@
+{
+  "name": "grid-list-01",
+  "title": "Grid List with Dropdown",
+  "description": "A grid list with dropdown block.",
+  "library": "blocks-so",
+  "categories": [
+    "menu",
+    "list",
+    "layout"
+  ],
+  "tags": [
+    "grid-list"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GridList01",
+  "files": [
+    "grid-list-01.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/dropdown-menu"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

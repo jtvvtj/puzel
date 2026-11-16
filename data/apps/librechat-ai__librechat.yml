@@ -1,0 +1,94 @@
+id: librechat-ai__librechat
+name: LibreChat
+owner: LibreChat-AI
+repo: LibreChat-AI/LibreChat
+url: https://github.com/LibreChat-AI/LibreChat
+homepage: https://librechat.ai/
+description: "Enhanced ChatGPT Clone: Features Agents, MCP, Skills, DeepSeek, Anthropic, AWS, OpenAI, Responses API, Azure, Groq, o1, GPT-5, Mistral, OpenRouter, Vertex AI, Gemini, Artifacts, AI model switching, message search, Code Interpreter, langchain, DALL-E-3, OpenAPI Actions, Functions, Secure Multi-User Auth, Presets, open-source for self-hosting. Active"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+  - auth
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - top
+  - awesome-selfhosted
+  - awesome-flutter
+metrics:
+  stars: 47106
+  forks: 9692
+  openIssues: 555
+  pushedAt: 2026-11-14T00:25:50Z
+  createdAt: 2023-02-12T01:06:52Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Go
+    - Handlebars
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: fad2c51da41bb46c9cdd44a720cea4df0d47876b
+  isTemplate: false
+  topics:
+    - ai
+    - chatgpt
+    - clone
+    - chatgpt-clone
+    - librechat
+    - anthropic
+    - claude
+    - azure
+    - openai
+    - vision
+    - google
+    - gemini
+    - webui
+    - artifacts
+    - aws
+    - o1
+    - deepseek
+    - responses-api
+    - gpt-5
+    - mcp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 4
+    total: 26
+    deps: 2860
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 24.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -9
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:26:49.704Z

@@ -1,0 +1,62 @@
+{
+  "name": "shadow-text",
+  "title": "Shadow Text",
+  "description": "A headline that works as a sundial. Each letter casts a long, soft shadow set by the reader's clock, and bringing the pointer close turns it into a lamp.",
+  "library": "kokonut-ui",
+  "categories": [
+    "text-animation",
+    "cursor"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ShadowText",
+  "files": [
+    "shadow-text.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hora dorada, todos los días."
+    },
+    "clock": {
+      "type": "boolean",
+      "label": "Luz según la hora",
+      "default": true
+    },
+    "interactive": {
+      "type": "boolean",
+      "label": "Interactivo",
+      "default": true
+    },
+    "reach": {
+      "type": "number",
+      "label": "Largo de sombra (em)",
+      "default": 1.1,
+      "min": 0.2,
+      "max": 3,
+      "step": 0.1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/shadow-text",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

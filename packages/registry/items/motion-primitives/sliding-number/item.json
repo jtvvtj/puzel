@@ -1,0 +1,57 @@
+{
+  "name": "sliding-number",
+  "title": "Sliding Number",
+  "description": "A component that transitions between numbers with a sliding animation.",
+  "library": "motion-primitives",
+  "categories": [
+    "effect"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SlidingNumber",
+  "files": [
+    "sliding-number.tsx",
+    "use-measure.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "value": {
+      "type": "number",
+      "label": "Valor"
+    },
+    "padStart": {
+      "type": "boolean",
+      "label": "Rellenar con cero",
+      "default": false
+    },
+    "decimalSeparator": {
+      "type": "text",
+      "label": "Separador decimal",
+      "default": "."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/sliding-number",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

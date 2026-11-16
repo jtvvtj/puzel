@@ -1,0 +1,82 @@
+{
+  "name": "color-picker",
+  "title": "Shadcn color picker with a saturation area, hue, alpha and channel sliders, a hue wheel, HEX, RGB, HSL, HSB and OKLCH fields, swatches and an eye dropper.",
+  "description": "Shadcn color picker with a saturation area, hue, alpha and channel sliders, a hue wheel, HEX, RGB, HSL, HSB and OKLCH fields, swatches and an eye dropper.",
+  "library": "reui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ColorPicker",
+  "files": [
+    "color-picker.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/dropdown-menu",
+    "shadcn/input-group",
+    "shadcn/popover",
+    "shadcn/separator"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "alpha": {
+      "type": "boolean"
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "readOnly": {
+      "type": "boolean"
+    },
+    "invalid": {
+      "type": "boolean"
+    },
+    "name": {
+      "type": "text"
+    },
+    "form": {
+      "type": "text"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "id": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reui.io/docs/components/color-picker",
+    "repo": "https://github.com/keenthemes/reui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Keenthemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

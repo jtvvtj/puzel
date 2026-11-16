@@ -1,0 +1,59 @@
+{
+  "name": "saved-empty",
+  "title": "Nothing Saved",
+  "description": "An empty saved list that teaches the gesture on three real rows.",
+  "library": "spectrumui",
+  "categories": [
+    "3d",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SavedEmpty",
+  "files": [
+    "saved-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Saved"
+    },
+    "title": {
+      "type": "text",
+      "default": "Nothing saved yet"
+    },
+    "description": {
+      "type": "text",
+      "default": "Saving keeps a page one keystroke away instead of one search away. Try it on any of these — the bookmark is the whole gesture."
+    },
+    "browseLabel": {
+      "type": "text",
+      "default": "Browse the library"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

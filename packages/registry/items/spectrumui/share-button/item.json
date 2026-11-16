@@ -1,0 +1,72 @@
+{
+  "name": "share-button",
+  "title": "Share Button",
+  "description": "A share trigger that fans out into copy-link and custom share actions with staggered springs, tooltips and full keyboard support",
+  "library": "spectrumui",
+  "categories": [
+    "button"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ShareButton",
+  "files": [
+    "share-button.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "copyValue": {
+      "type": "text"
+    },
+    "direction": {
+      "type": "select",
+      "options": [
+        "left",
+        "right"
+      ],
+      "default": "right"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "label": {
+      "type": "text",
+      "default": "Share"
+    },
+    "closeOnSelect": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

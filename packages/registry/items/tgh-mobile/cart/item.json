@@ -1,0 +1,82 @@
+{
+  "name": "cart",
+  "title": "Carrito",
+  "description": "Carrito con cantidades editables, eliminar productos, cupón de descuento y totales.",
+  "library": "tgh-mobile",
+  "categories": [
+    "mobile-screen",
+    "list",
+    "card"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "carrito",
+    "ecommerce",
+    "compras"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Cart",
+  "files": [
+    "cart.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "tgh-mobile/kit"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Mi carrito"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#ea580c"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    },
+    "shipping": {
+      "type": "number",
+      "label": "Costo de envío",
+      "default": 3990,
+      "min": 0
+    },
+    "currency": {
+      "type": "text",
+      "label": "Símbolo de moneda",
+      "default": "$"
+    },
+    "ctaLabel": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Ir a pagar"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/tgh-mobile/cart",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tgh"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

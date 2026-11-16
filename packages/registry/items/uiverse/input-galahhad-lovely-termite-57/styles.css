@@ -1,0 +1,51 @@
+.tgh-uiverse-input-galahhad-lovely-termite-57 .password-label {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.tgh-uiverse-input-galahhad-lovely-termite-57 .password-label svg {
+  width: 15px;
+  height: auto;
+  color: #7c7c7c;
+}
+
+.tgh-uiverse-input-galahhad-lovely-termite-57 .password-label input {
+  width: 100%;
+  outline: none;
+  background: none;
+  border: 1px solid transparent;
+  color: #8b8b8b;
+  background: #3D3D3D;
+  border-radius: 12px;
+  padding: 9px 30px 9px 9px;
+  transition: .2s;
+}
+
+.tgh-uiverse-input-galahhad-lovely-termite-57 .password-label input:hover, .tgh-uiverse-input-galahhad-lovely-termite-57 .password-label input:focus {
+  border-color: #868686;
+}
+
+.tgh-uiverse-input-galahhad-lovely-termite-57 .password-label input:valid {
+  background: #344b3a;
+  border: 1px solid #00FF29;
+  color: #00FF29;
+}
+
+.tgh-uiverse-input-galahhad-lovely-termite-57 .password-label input:valid~.open {
+  display: none;
+}
+
+.tgh-uiverse-input-galahhad-lovely-termite-57 .password-label input:valid~.close {
+  display: block;
+}
+
+.tgh-uiverse-input-galahhad-lovely-termite-57 .password-label svg {
+  position: absolute;
+  right: 9px;
+}
+
+.tgh-uiverse-input-galahhad-lovely-termite-57 .close {
+  display: none;
+}

@@ -1,0 +1,89 @@
+{
+  "name": "swap-card",
+  "title": "Swap Card",
+  "description": "Componente \"Swap Card\" de Animata (card).",
+  "library": "animata",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwapCard",
+  "files": [
+    "swap-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "animata/flip-card",
+    "animata/wave-reveal"
+  ],
+  "props": {
+    "firstImage": {
+      "type": "textarea",
+      "label": "First Image",
+      "default": "https://images.unsplash.com/photo-1537498425277-c283d32ef9db?q=80&w=878&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    },
+    "secondImage": {
+      "type": "textarea",
+      "label": "Second Image",
+      "default": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=1120&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    },
+    "firstTitle": {
+      "type": "text",
+      "label": "First Title",
+      "default": "First"
+    },
+    "secondTitle": {
+      "type": "text",
+      "label": "Second Title",
+      "default": "second"
+    },
+    "firstDescription": {
+      "type": "text",
+      "label": "First Description",
+      "default": "Esta es la primera imagen"
+    },
+    "secondDescription": {
+      "type": "text",
+      "label": "Second Description",
+      "default": "Esta es la segunda imagen"
+    },
+    "story": {
+      "type": "textarea",
+      "label": "Story",
+      "default": "Este componente permite alternar entre dos vistas con un botón. Muestra una tarjeta que gira para enseñar el primer o el segundo grupo de imágenes, títulos y descripciones."
+    },
+    "firstImageClass": {
+      "type": "text",
+      "label": "First Image Class"
+    },
+    "secondImageClass": {
+      "type": "text",
+      "label": "Second Image Class"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/swap-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

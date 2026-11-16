@@ -1,0 +1,91 @@
+id: kiwix__kiwix-js-pwa
+name: kiwix-js-pwa
+owner: kiwix
+repo: kiwix/kiwix-js-pwa
+url: https://github.com/kiwix/kiwix-js-pwa
+homepage: https://pwa.kiwix.org
+description: Kiwix JS Offline Browser implemented as a Progressive Web App (PWA), and packaged as Electron, NWJS and UWP apps for Windows, Linux and macOS..
+kind: app
+platforms:
+  - desktop
+categories:
+  - blog-cms
+stack:
+  - electron
+  - express
+  - vite
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 299
+  forks: 57
+  openIssues: 91
+  pushedAt: 2026-11-11T11:00:28Z
+  createdAt: 2017-06-14T18:23:50Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - PowerShell
+    - Shell
+    - Batchfile
+  latestRelease:
+    tag: v3.9.5-Wikivoyage
+    publishedAt: 2026-10-19T13:43:02Z
+  defaultBranch: main
+  headSha: 5cd7790295a7134c92fff70e05fca454646d34d1
+  isTemplate: false
+  topics:
+    - uwp
+    - uwp-apps
+    - kiwix
+    - windows-mobile
+    - windows-10
+    - wikimedia
+    - wikipedia
+    - offline
+    - kiwix-js
+    - zim
+    - kiwix-offline-wikipedia
+    - pwa
+    - nwjs
+    - electron
+    - windows-11
+    - pwa-apps
+    - electron-app
+    - nwjs-application
+    - macos-app
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 958
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 6.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:23.823Z

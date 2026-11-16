@@ -1,0 +1,50 @@
+{
+  "name": "input-taniadou-friendly-badger-72",
+  "title": "Campo Friendly Badger",
+  "description": "Campo de Uiverse.io creado por TaniaDou. Etiquetas: input, remove, placeholder, cool input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "remove",
+    "placeholder",
+    "cool input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputTaniadouFriendlyBadger72",
+  "files": [
+    "input-taniadou-friendly-badger-72.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/TaniaDou/friendly-badger-72",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TaniaDou",
+    "attribution": "From Uiverse.io by TaniaDou"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

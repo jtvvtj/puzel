@@ -1,0 +1,51 @@
+{
+  "name": "transition-panel",
+  "title": "Transition Panel",
+  "description": "A panel component with smooth transitions between different states.",
+  "library": "motion-primitives",
+  "categories": [
+    "dialog",
+    "effect"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TransitionPanel",
+  "files": [
+    "transition-panel.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "activeIndex": {
+      "type": "number",
+      "label": "Índice activo"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/transition-panel",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

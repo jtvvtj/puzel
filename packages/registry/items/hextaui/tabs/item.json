@@ -1,0 +1,49 @@
+{
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Switch between views with an indicator that slides to the active tab, as a segmented control or an underline, and lists that scroll when they overflow.",
+  "library": "hextaui",
+  "categories": [
+    "toggle",
+    "navigation",
+    "tabs"
+  ],
+  "tags": [
+    "navigation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tabs",
+  "files": [
+    "tabs.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/tabs",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

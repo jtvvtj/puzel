@@ -1,0 +1,66 @@
+{
+  "name": "spend",
+  "title": "Spend",
+  "description": "Primitives for spend and budgets: pace against an even spend of the budget with a projected total and a status, runway at the current net burn, a budget bar with overspend and a striped projection, the status as a coloured word, and legend keys.",
+  "library": "dashboardblocks",
+  "categories": [
+    "text-animation",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BudgetBar",
+  "files": [
+    "spend.tsx",
+    "use-in-view.tsx",
+    "use-reveal.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/status-label"
+  ],
+  "props": {
+    "animated": {
+      "type": "boolean"
+    },
+    "budget": {
+      "type": "number"
+    },
+    "color": {
+      "type": "color"
+    },
+    "projected": {
+      "type": "number"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md"
+      ]
+    },
+    "spent": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

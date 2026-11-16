@@ -1,0 +1,41 @@
+{
+  "name": "alert-dialog",
+  "title": "Alert Dialog",
+  "description": "Componente Alert Dialog de RetroUI.",
+  "library": "retroui",
+  "categories": [
+    "dialog",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AlertDialog",
+  "files": [
+    "alert-dialog.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "retroui/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://retroui.dev/docs/components/alert-dialog",
+    "repo": "https://github.com/Logging-Studio/RetroUI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Arif Hossain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

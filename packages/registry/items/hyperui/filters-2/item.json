@@ -1,0 +1,49 @@
+{
+  "name": "filters-2",
+  "title": "Filtros: Accordion",
+  "description": "Filtros de HyperUI (Filters). Accordion",
+  "library": "hyperui",
+  "categories": [
+    "form",
+    "input"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "filters"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Filters2",
+  "files": [
+    "filters-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Reset"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/filters",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

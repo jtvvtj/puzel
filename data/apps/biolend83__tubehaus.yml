@@ -1,0 +1,86 @@
+id: biolend83__tubehaus
+name: tubehaus
+owner: biolend83
+repo: biolend83/tubehaus
+url: https://github.com/biolend83/tubehaus
+homepage: https://github.com/biolend83/tubehaus/releases/latest
+description: "A private YouTube client: self-hosted web version (one docker compose) and native apps for Android, Windows, macOS, Linux and iPad/iPhone. No Google account, no tracking. Not affiliated with YouTube or Google."
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories: []
+stack:
+  - kotlin-android
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 365
+  forks: 28
+  openIssues: 6
+  pushedAt: 2026-11-14T00:42:57Z
+  createdAt: 2026-10-18T10:02:50Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - CSS
+    - HTML
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: app-v1.5.1
+    publishedAt: 2026-11-13T14:38:02Z
+  defaultBranch: main
+  headSha: 9896a391c606245a6ef2207de2727445013007df
+  isTemplate: false
+  topics:
+    - invidious
+    - privacy
+    - self-hosted
+    - whisper-cpp
+    - youtube
+    - docker
+    - alternative-frontend
+    - android-tv
+    - degoogle
+    - pwa
+    - selfhosted
+    - youtube-frontend
+    - android
+    - compose-multiplatform
+    - ios
+    - ipad
+    - kotlin
+    - mpv
+    - youtube-client
+    - innertube
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 7.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:12.518Z

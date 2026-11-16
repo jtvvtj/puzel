@@ -1,0 +1,88 @@
+id: knadh__listmonk
+name: listmonk
+owner: knadh
+repo: knadh/listmonk
+url: https://github.com/knadh/listmonk
+homepage: https://listmonk.app
+description: High performance, self-hosted, newsletter and mailing list manager with a modern dashboard. Single binary app.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - dashboard
+  - email
+stack:
+  - go
+  - docker
+license: AGPL-3.0
+sources:
+  - top
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 24288
+  forks: 2792
+  openIssues: 54
+  pushedAt: 2026-11-12T02:15:42Z
+  createdAt: 2019-06-26T05:08:39Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - HTML
+    - CSS
+    - Python
+    - Go Template
+  latestRelease:
+    tag: v7.0.0-beta.2
+    publishedAt: 2026-11-10T11:03:52Z
+  defaultBranch: master
+  headSha: 32078ede6d87c83f4948cc592c76bee91d629f0b
+  isTemplate: false
+  topics:
+    - email-marketing
+    - newsletter
+    - newsletter-management
+    - mailing-list
+    - smtp
+    - self-hosted
+    - listmonk
+    - email-subscription
+    - campaign-management
+    - campaign
+    - sms-gateway
+    - transactional-emails
+    - newsletter-software
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 57
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 22.4
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 8
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.842Z

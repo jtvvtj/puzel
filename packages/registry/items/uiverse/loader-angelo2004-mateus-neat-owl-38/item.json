@@ -1,0 +1,46 @@
+{
+  "name": "loader-angelo2004-mateus-neat-owl-38",
+  "title": "Loader Neat Owl",
+  "description": "Loader de Uiverse.io creado por angelo2004-mateus. Etiquetas: material design, neumorphism, animation, loader, animated, gradients.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "neumorphism",
+    "animation",
+    "loader",
+    "animated",
+    "gradients"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAngelo2004MateusNeatOwl38",
+  "files": [
+    "loader-angelo2004-mateus-neat-owl-38.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/angelo2004-mateus/neat-owl-38",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "angelo2004-mateus",
+    "attribution": "From Uiverse.io by angelo2004-mateus"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

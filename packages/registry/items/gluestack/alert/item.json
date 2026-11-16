@@ -1,0 +1,78 @@
+{
+  "name": "alert",
+  "title": "Alert",
+  "description": "Aviso con acción semántica (error, warning, success, info, muted) y variantes solid / outline.",
+  "library": "gluestack",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Alert",
+  "files": [
+    "alert.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Tu pago fue recibido"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Te enviamos el comprobante a tu correo."
+    },
+    "action": {
+      "type": "select",
+      "label": "Acción",
+      "options": [
+        "error",
+        "warning",
+        "success",
+        "info",
+        "muted"
+      ],
+      "default": "success"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "solid",
+        "outline"
+      ],
+      "default": "solid"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/alert",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

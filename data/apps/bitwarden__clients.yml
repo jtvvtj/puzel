@@ -1,0 +1,86 @@
+id: bitwarden__clients
+name: clients
+owner: bitwarden
+repo: bitwarden/clients
+url: https://github.com/bitwarden/clients
+homepage: https://bitwarden.com
+description: Bitwarden client apps (web, browser extension, desktop, and cli).
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories: []
+stack:
+  - angular
+  - electron
+  - tailwind
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 14226
+  forks: 2209
+  openIssues: 814
+  pushedAt: 2026-11-14T05:11:50Z
+  createdAt: 2016-03-09T23:14:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - Rust
+    - SCSS
+    - MDX
+    - JavaScript
+  latestRelease:
+    tag: desktop-v2026.10.4
+    publishedAt: 2026-11-05T17:02:34Z
+  defaultBranch: main
+  headSha: 4d61897545c580b5779a7717651ec0a8e32797ce
+  isTemplate: false
+  topics:
+    - webextension
+    - javascript
+    - bitwarden
+    - typescript
+    - safari
+    - chrome
+    - firefox
+    - angular
+    - browser-extension
+    - cli
+    - desktop
+    - electron
+    - nodejs
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 40
+    total: 113
+    deps: 3332
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 20.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:45.565Z

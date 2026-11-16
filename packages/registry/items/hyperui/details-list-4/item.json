@@ -1,0 +1,48 @@
+{
+  "name": "details-list-4",
+  "title": "Lista de detalles: Striped and bordered",
+  "description": "Lista de detalles de HyperUI (Details Lists). Striped and bordered",
+  "library": "hyperui",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "details-list"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DetailsList4",
+  "files": [
+    "details-list-4.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Et facilis debitis explicabo doloremque impedit nesciunt dolorem facere, dolor quasi veritatis quia fugit aperiam aspernatur neque molestiae labore aliquam soluta architecto?"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/details-list",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,70 @@
+id: enzomanuelmangano__ennio
+name: ennio
+owner: enzomanuelmangano
+repo: enzomanuelmangano/ennio
+url: https://github.com/enzomanuelmangano/ennio
+homepage: null
+description: maestro-compatible e2e test runner for React Native
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 227
+  forks: 2
+  openIssues: 7
+  pushedAt: 2026-11-02T14:25:42Z
+  createdAt: 2026-05-03T21:12:49Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Objective-C++
+    - Java
+    - Objective-C
+    - C++
+    - Shell
+  latestRelease:
+    tag: v0.2.2
+    publishedAt: 2026-11-02T14:39:11Z
+  defaultBranch: main
+  headSha: 9b99b6daf5fca915a39265d67ee5f25400f9f929
+  isTemplate: false
+  topics:
+    - e2e
+    - expo
+    - maestro
+    - react-native
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:36.942Z

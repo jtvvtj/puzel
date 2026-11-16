@@ -1,0 +1,46 @@
+{
+  "name": "login-05",
+  "title": "Login Card Signup Form",
+  "description": "A login card signup form block.",
+  "library": "blocks-so",
+  "categories": [
+    "auth",
+    "form",
+    "card"
+  ],
+  "tags": [
+    "login"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Login05",
+  "files": [
+    "login-05.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/checkbox",
+    "shadcn/input",
+    "shadcn/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,93 @@
+id: amitray007__headroom
+name: headroom
+owner: amitray007
+repo: amitray007/headroom
+url: https://github.com/amitray007/headroom
+homepage: https://headroom.theblank.club
+description: Self-hosted dashboard for all your AI plans. Track limits, resets and spend across Claude, Codex, Cursor, Copilot, Grok and more.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ai
+stack:
+  - react
+  - drizzle
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 83
+  forks: 6
+  openIssues: 1
+  pushedAt: 2026-11-13T15:10:47Z
+  createdAt: 2026-10-01T21:02:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Swift
+    - CSS
+    - HTML
+    - Shell
+    - Python
+  latestRelease:
+    tag: v0.1.18
+    publishedAt: 2026-11-07T14:14:30Z
+  defaultBranch: main
+  headSha: 88ed0355c450f8cbe92b20b086ccf50dcbcac340
+  isTemplate: false
+  topics:
+    - ai
+    - antigravity
+    - claude
+    - claude-code
+    - codex
+    - cursor
+    - dashboard
+    - github-copilot
+    - grok
+    - llm
+    - openai-codex
+    - rate-limits
+    - react
+    - self-hosted
+    - tailscale
+    - typescript
+    - usage-tracking
+    - vercel-ai-gateway
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 5
+    deps: 323
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:03.045Z

@@ -1,0 +1,98 @@
+{
+  "name": "native-liquid-button",
+  "title": "Native Liquid Button",
+  "description": "Button with animated liquid fill effect, progress tracking, and multiple visual variants for engaging interactions.",
+  "library": "uitripled",
+  "categories": [
+    "button",
+    "feedback",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeLiquidButton",
+  "files": [
+    "native-liquid-button.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "uitripled/native-button"
+  ],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Subir archivo"
+    },
+    "progress": {
+      "type": "number",
+      "label": "Progreso (%)",
+      "default": 45,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "loading": {
+      "type": "boolean",
+      "label": "Cargando",
+      "default": false
+    },
+    "liquidVariant": {
+      "type": "select",
+      "label": "Estilo del líquido",
+      "options": [
+        "default",
+        "gradient",
+        "glow",
+        "wave"
+      ],
+      "default": "wave"
+    },
+    "liquidColor": {
+      "type": "color",
+      "label": "Color del líquido",
+      "default": "#6366f1"
+    },
+    "showPercentage": {
+      "type": "boolean",
+      "label": "Mostrar porcentaje",
+      "default": true
+    },
+    "autoSimulate": {
+      "type": "boolean",
+      "label": "Simular progreso al hacer clic",
+      "default": true
+    },
+    "success": {
+      "type": "boolean",
+      "label": "Éxito",
+      "default": false
+    },
+    "error": {
+      "type": "boolean",
+      "label": "Error",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

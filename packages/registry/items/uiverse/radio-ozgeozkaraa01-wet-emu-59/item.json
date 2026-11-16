@@ -1,0 +1,50 @@
+{
+  "name": "radio-ozgeozkaraa01-wet-emu-59",
+  "title": "Radio Wet Emu",
+  "description": "Radio de Uiverse.io creado por ozgeozkaraa01. Etiquetas: button, radio, hover button.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "radio",
+    "hover button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioOzgeozkaraa01WetEmu59",
+  "files": [
+    "radio-ozgeozkaraa01-wet-emu-59.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Option 1"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ozgeozkaraa01/wet-emu-59",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ozgeozkaraa01",
+    "attribution": "From Uiverse.io by ozgeozkaraa01"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,54 @@
+{
+  "name": "card-htwarriors108-brave-grasshopper-38",
+  "title": "Tarjeta Brave Grasshopper",
+  "description": "Tarjeta de Uiverse.io creado por htwarriors108. Etiquetas: gradient, card, hover, flip, neon, blur filter, animated, hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "card",
+    "hover",
+    "flip",
+    "neon",
+    "blur filter",
+    "animated",
+    "hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardHtwarriors108BraveGrasshopper38",
+  "files": [
+    "card-htwarriors108-brave-grasshopper-38.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hold Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/htwarriors108/brave-grasshopper-38",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "htwarriors108",
+    "attribution": "From Uiverse.io by htwarriors108"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

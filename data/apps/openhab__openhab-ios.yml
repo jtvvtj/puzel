@@ -1,0 +1,76 @@
+id: openhab__openhab-ios
+name: openhab-ios
+owner: openhab
+repo: openhab/openhab-ios
+url: https://github.com/openhab/openhab-ios
+homepage: null
+description: The repository of the iOS client
+kind: app
+platforms:
+  - ios
+categories:
+  - iot
+stack:
+  - swiftui
+license: EPL-2.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 210
+  forks: 140
+  openIssues: 5
+  pushedAt: 2026-11-13T16:52:30Z
+  createdAt: 2014-06-15T20:33:19Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Python
+    - JavaScript
+    - Rich Text Format
+    - Ruby
+  latestRelease:
+    tag: 3.4.37
+    publishedAt: 2026-11-01T13:02:36Z
+  defaultBranch: develop
+  headSha: 8a46916730ade9f8623e9c7d499a954c7c4e12a2
+  isTemplate: false
+  topics:
+    - openhab-ios
+    - apple
+    - openhab
+    - swift
+    - home-automation
+    - iot
+    - internet-of-things
+    - ios
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 134
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:40.956Z

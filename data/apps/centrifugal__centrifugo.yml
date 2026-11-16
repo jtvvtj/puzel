@@ -1,0 +1,92 @@
+id: centrifugal__centrifugo
+name: centrifugo
+owner: centrifugal
+repo: centrifugal/centrifugo
+url: https://github.com/centrifugal/centrifugo
+homepage: https://centrifugal.dev
+description: Scalable real-time messaging server in a language-agnostic way. Self-hosted alternative to Pubnub, Pusher, Ably, socket.io, Phoenix.PubSub, SignalR. Set up once and forever.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - media
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 10977
+  forks: 754
+  openIssues: 24
+  pushedAt: 2026-11-13T18:32:23Z
+  createdAt: 2015-03-31T20:26:49Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - PLpgSQL
+    - Shell
+    - HTML
+    - Python
+    - Makefile
+  latestRelease:
+    tag: v6.10.3
+    publishedAt: 2026-11-08T20:10:03Z
+  defaultBranch: master
+  headSha: 4b6d86e23452a6fa1bd424ffe4526862efae85b8
+  isTemplate: false
+  topics:
+    - websocket
+    - redis
+    - real-time
+    - messaging
+    - scalability
+    - eventsource
+    - streaming
+    - http-streaming
+    - grpc
+    - pubsub
+    - http3
+    - websockets
+    - webtransport
+    - sse
+    - server-sent-events
+    - ably
+    - alternative
+    - pubnub
+    - pusher
+    - socket-io
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 139
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 87
+scoreBreakdown:
+  stars: 19.5
+  recency: 20
+  scorecard: 8.4
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:55.266Z

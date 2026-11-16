@@ -1,0 +1,39 @@
+{
+  "name": "scroll-x-carousel-reverse-demo",
+  "title": "scroll x carousel reversed Demo",
+  "description": "another Demo showing how to use scroll x carousel component in a reversed.",
+  "library": "systaliko-ui",
+  "categories": [
+    "carousel",
+    "scroll"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollXCarouselReverseDemo",
+  "files": [
+    "scroll-x-carousel-reverse-demo.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "systaliko-ui/scroll-x-carousel"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

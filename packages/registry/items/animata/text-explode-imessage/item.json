@@ -1,0 +1,58 @@
+{
+  "name": "text-explode-imessage",
+  "title": "Text Explode (iMessage)",
+  "description": "Text explode effect as seen in iMessage",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextExplodeIMessage",
+  "files": [
+    "text-explode-imessage.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Efecto de texto que explota estilo iMessage 🧨 🔥 🎃 🎉 🪅"
+    },
+    "mode": {
+      "type": "select",
+      "label": "Modo",
+      "options": [
+        "loop",
+        "hover"
+      ],
+      "default": "loop"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/text-explode-imessage",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,77 @@
+id: op7418__codepilot
+name: CodePilot
+owner: op7418
+repo: op7418/CodePilot
+url: https://github.com/op7418/CodePilot
+homepage: https://www.codepilot.sh/
+description: A multi-model AI agent desktop client — connect any AI provider, extend with MCP & skills, control from your phone. Built with Electron + Next.js.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - electron
+  - tailwind
+  - shadcn
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 6520
+  forks: 696
+  openIssues: 366
+  pushedAt: 2026-09-22T03:24:52Z
+  createdAt: 2026-02-06T12:38:55Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - MDX
+    - CSS
+    - HTML
+    - PowerShell
+  latestRelease:
+    tag: v0.67.17
+    publishedAt: 2026-09-22T03:21:36Z
+  defaultBranch: main
+  headSha: 1ae6d76de6993377dab961eacf04927babd99eb1
+  isTemplate: false
+  topics:
+    - ai
+    - anthropic
+    - claude
+    - claude-code
+    - desktop-app
+    - electron
+    - gui
+    - nextjs
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 17.6
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:45.227Z

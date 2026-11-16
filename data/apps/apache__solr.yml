@@ -1,0 +1,76 @@
+id: apache__solr
+name: solr
+owner: apache
+repo: apache/solr
+url: https://github.com/apache/solr
+homepage: https://solr.apache.org/
+description: Apache Solr open-source search software
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories: []
+stack:
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1701
+  forks: 870
+  openIssues: 0
+  pushedAt: 2026-11-13T23:56:55Z
+  createdAt: 2021-02-23T00:12:42Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Kotlin
+    - Python
+    - Shell
+    - HTML
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 69627e3c58be1daaa6d8485b0c483e0e1442ec50
+  isTemplate: false
+  topics:
+    - lucene
+    - solr
+    - search
+    - nosql
+    - java
+    - backend
+    - search-engine
+    - information-retrieval
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 12
+    total: 23
+    deps: 375
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 12.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:26.596Z

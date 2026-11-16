@@ -1,0 +1,82 @@
+id: cwuom__neriplayer
+name: NeriPlayer
+owner: cwuom
+repo: cwuom/NeriPlayer
+url: https://github.com/cwuom/NeriPlayer
+homepage: https://neri.kano.kim
+description: A native Android audio player that combines multi-source streaming, local control, rich lyrics, and self-hosted sync. / ✨ 一个把多源在线播放、本地管理、歌词体验和自建同步做进原生 Android 的音频播放器 🎵
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - media
+stack:
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 4187
+  forks: 162
+  openIssues: 151
+  pushedAt: 2026-11-13T16:44:40Z
+  createdAt: 2025-08-08T15:57:42Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - C++
+    - Python
+    - Java
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: NeriPlayer-e7210eaa.11082030
+    publishedAt: 2026-11-08T13:03:36Z
+  defaultBranch: master
+  headSha: bcc057a15ee6d8ff1f4c3c6de7115a177756b91c
+  isTemplate: false
+  topics:
+    - android
+    - music
+    - native-apps
+    - player
+    - websocket
+    - self-hosted
+    - equalizer
+    - exoplayer
+    - glsl
+    - jetpack-compose
+    - karaoke-lyrics
+    - listen-together
+    - media3
+    - privacy-focused
+    - shaders
+    - webdav
+    - usb-exclusive
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 16
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:07.147Z

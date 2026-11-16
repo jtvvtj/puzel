@@ -1,0 +1,85 @@
+id: dograh-hq__dograh
+name: dograh
+owner: dograh-hq
+repo: dograh-hq/dograh
+url: https://github.com/dograh-hq/dograh
+homepage: https://app.dograh.com
+description: Open source voice AI platform. Self-hosted alternative to Vapi and Retell. On Prem, BYOK across  Speech to Speech or LLM/STT/TTS, with a visual workflow builder, MCP native and telephony support.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+license: BSD-2-Clause
+sources:
+  - github-search
+metrics:
+  stars: 6088
+  forks: 1572
+  openIssues: 58
+  pushedAt: 2026-11-13T06:26:51Z
+  createdAt: 2025-09-09T08:48:29Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - JavaScript
+    - PowerShell
+    - CSS
+  latestRelease:
+    tag: dograh-v1.51.0
+    publishedAt: 2026-11-04T17:46:35Z
+  defaultBranch: main
+  headSha: 6f02a9c02d0ac285fdf74131fece19053bf80b9a
+  isTemplate: false
+  topics:
+    - conversational-ai
+    - open-source
+    - outbound-calls
+    - pipecat
+    - python
+    - self-hosted
+    - speech-to-text
+    - telephony
+    - text-to-speech
+    - voice-agents
+    - ai-calling
+    - inbound-calls
+    - local-llm
+    - no-code
+    - open-source-voice-ai
+    - speech-to-speech
+    - vapi-alternative
+    - voice-ai-platform
+    - on-prem-voice-agent-platform
+    - asterisk-ari
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 17.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:00.900Z

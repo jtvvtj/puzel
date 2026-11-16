@@ -1,0 +1,66 @@
+{
+  "name": "halo-badge",
+  "title": "Halo Badge",
+  "description": "Badge with optional layout animation, live status dot, and gradient rim aligned with Halo Button / Card",
+  "library": "cult-ui",
+  "categories": [
+    "badge",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HaloBadge",
+  "files": [
+    "halo-badge.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/badge"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "live": {
+      "type": "boolean"
+    },
+    "layout": {
+      "type": "boolean"
+    },
+    "tabularNums": {
+      "type": "boolean"
+    },
+    "translucent": {
+      "type": "boolean"
+    },
+    "interactive": {
+      "type": "boolean"
+    },
+    "pressScale": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/halo-badge",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

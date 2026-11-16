@@ -1,0 +1,71 @@
+id: enzomanuelmangano__demos
+name: demos
+owner: enzomanuelmangano
+repo: enzomanuelmangano/demos
+url: https://github.com/enzomanuelmangano/demos
+homepage: https://reactiive.io/demos
+description: An ongoing collection of React Native animations crafted with Reanimated, Gesture Handler, and Skia.
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 3237
+  forks: 296
+  openIssues: 0
+  pushedAt: 2026-11-10T13:16:08Z
+  createdAt: 2024-11-05T15:38:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - Swift
+    - HTML
+    - C++
+  latestRelease:
+    tag: v0.3.1
+    publishedAt: 2026-10-04T16:45:49Z
+  defaultBranch: main
+  headSha: 9a2196ae7d52d800a22a5b8cbc8b1095d3638aff
+  isTemplate: false
+  topics:
+    - expo
+    - gesture-handler
+    - react-native
+    - reanimated
+    - skia
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 15.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:02.571Z

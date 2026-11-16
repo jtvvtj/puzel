@@ -1,0 +1,63 @@
+{
+  "name": "random-letter-swap-pingpong-anim",
+  "title": "Random Letter Swap Pingpong Anim",
+  "description": "Intercambio aleatorio de letras de ida y vuelta al pasar el cursor.",
+  "library": "fancy",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RandomLetterSwapPingPong",
+  "files": [
+    "random-letter-swap-pingpong-anim.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Pasa el cursor"
+    },
+    "reverse": {
+      "type": "boolean",
+      "label": "Invertir dirección",
+      "default": true
+    },
+    "staggerDuration": {
+      "type": "number",
+      "label": "Escalonado (s)",
+      "default": 0.03,
+      "min": 0,
+      "max": 0.3,
+      "step": 0.01
+    },
+    "className": {
+      "type": "text",
+      "label": "Clases",
+      "default": "text-5xl font-semibold cursor-pointer"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/random-letter-swap-pingpong-anim",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

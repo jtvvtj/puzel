@@ -1,0 +1,143 @@
+.tgh-uiverse-card-joboya-chilly-sheep-21 .card {
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,.1);
+  margin: 20px;
+  max-width: 400px;
+  padding: 20px;
+  position: relative;
+  transition: 0.3s
+}
+
+.tgh-uiverse-card-joboya-chilly-sheep-21 .card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,.2)
+}
+
+.tgh-uiverse-card-joboya-chilly-sheep-21 .heading {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-align: center;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.tgh-uiverse-card-joboya-chilly-sheep-21 .heading span {
+  color: #3498db
+}
+
+.tgh-uiverse-card-joboya-chilly-sheep-21 .content {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px
+}
+
+.tgh-uiverse-card-joboya-chilly-sheep-21 .item {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.tgh-uiverse-card-joboya-chilly-sheep-21 .item:hover {
+  animation: slotMachine-tgh-uiverse-card-joboya-chilly-sheep-21 0.8s ease-in-out forwards
+}
+
+@keyframes slotMachine-tgh-uiverse-card-joboya-chilly-sheep-21 {
+  0% {
+    transform: translateY(0);
+    opacity: 1
+  }
+
+  25% {
+    transform: translateY(-100%);
+    opacity: 0
+  }
+
+  50% {
+    transform: translateY(100%);
+    opacity: 0
+  }
+
+  75% {
+    transform: translateY(0);
+    opacity: 1
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1
+  }
+}
+
+.tgh-uiverse-card-joboya-chilly-sheep-21 .content .item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-transform: uppercase;
+  font-weight: 700
+}
+
+.tgh-uiverse-card-joboya-chilly-sheep-21 .content .item span {
+  margin-top: 8px;
+  font-size: 14px;
+  color: rgb(111,110,110);
+  font-weight: 400;
+  cursor: pointer
+}
+
+.tgh-uiverse-card-joboya-chilly-sheep-21 .heading span {
+  display: inline-block;
+  background-image: linear-gradient(to right,#3498db,#5a5aeb,#7d44f0,#9a16ec);
+  background-clip: text;
+  color: transparent
+}
+
+.tgh-uiverse-card-joboya-chilly-sheep-21 .item svg {
+  fill: #3498db;
+  height: 48px;
+  margin-bottom: 5px;
+  width: 48px;
+}
+
+.tgh-uiverse-card-joboya-chilly-sheep-21 .item--create, .tgh-uiverse-card-joboya-chilly-sheep-21 .item--post, .tgh-uiverse-card-joboya-chilly-sheep-21 .item--inspire {
+  color: #4d34db !important;
+}
+
+.tgh-uiverse-card-joboya-chilly-sheep-21 button {
+  position: relative;
+  overflow: hidden;
+  background-color: #3498db;
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 10px;
+  padding: 10px 20px;
+  text-align: center;
+  text-transform: uppercase;
+  transition: 0.3s;
+  width: 100%;
+  z-index: 1
+}
+
+.tgh-uiverse-card-joboya-chilly-sheep-21 button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(to right,#3498db,#5a5aeb,#7d44f0,#9a16ec);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s
+}
+
+.tgh-uiverse-card-joboya-chilly-sheep-21 button:hover::after {
+  opacity: 1
+}

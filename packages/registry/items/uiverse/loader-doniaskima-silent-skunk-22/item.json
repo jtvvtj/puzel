@@ -1,0 +1,48 @@
+{
+  "name": "loader-doniaskima-silent-skunk-22",
+  "title": "Loader Silent Skunk",
+  "description": "Loader de Uiverse.io creado por doniaskima. Etiquetas: neumorphism, 3d, action, loader, image, flip, jelly, realistic.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "3d",
+    "action",
+    "loader",
+    "image",
+    "flip",
+    "jelly",
+    "realistic"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderDoniaskimaSilentSkunk22",
+  "files": [
+    "loader-doniaskima-silent-skunk-22.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/doniaskima/silent-skunk-22",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "doniaskima",
+    "attribution": "From Uiverse.io by doniaskima"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

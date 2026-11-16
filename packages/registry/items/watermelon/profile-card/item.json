@@ -1,0 +1,73 @@
+{
+  "name": "profile-card",
+  "title": "Profile Card",
+  "description": "Compact profile card displaying user details with quick actions.",
+  "library": "watermelon",
+  "categories": [
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ProfileCard",
+  "files": [
+    "profile-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "logo": {
+      "type": "text"
+    },
+    "name": {
+      "type": "text"
+    },
+    "website": {
+      "type": "text"
+    },
+    "visits": {
+      "type": "text"
+    },
+    "heatScore": {
+      "type": "number"
+    },
+    "location": {
+      "type": "text"
+    },
+    "employees": {
+      "type": "text"
+    },
+    "arr": {
+      "type": "text"
+    },
+    "extraFounders": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

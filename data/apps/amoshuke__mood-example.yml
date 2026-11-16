@@ -1,0 +1,77 @@
+id: amoshuke__mood-example
+name: Mood-Example
+owner: AmosHuKe
+repo: AmosHuKe/Mood-Example
+url: https://github.com/AmosHuKe/Mood-Example
+homepage: null
+description: 🐦 Flutter 3 心情记录 样例工程 - 国际化 i18n、uni 小程序、深色模式、多主题、本地数据管理、路由管理、状态管理、无障碍（Semantics）、异步 FFI、集成测试、图表统计、Excel 导入导出、游戏…
+kind: example
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - flutter
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 651
+  forks: 118
+  openIssues: 0
+  pushedAt: 2026-11-03T07:59:58Z
+  createdAt: 2021-11-16T15:31:00Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Objective-C
+    - C++
+    - JavaScript
+    - HTML
+    - Swift
+  latestRelease: null
+  defaultBranch: main
+  headSha: 72ca30de93ad3e2b715b86e67a033575ff0fb746
+  isTemplate: false
+  topics:
+    - flutter
+    - flutter-examples
+    - flutter-demo
+    - flutter-app
+    - mood
+    - dart
+    - uniapp
+    - demo
+    - semantics
+    - mini-program
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 129
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:20.884Z

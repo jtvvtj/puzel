@@ -1,0 +1,71 @@
+id: nginxproxymanager__nginx-proxy-manager
+name: nginx-proxy-manager
+owner: NginxProxyManager
+repo: NginxProxyManager/nginx-proxy-manager
+url: https://github.com/NginxProxyManager/nginx-proxy-manager
+homepage: https://nginxproxymanager.com
+description: Docker container for managing Nginx proxy hosts with a simple, powerful interface
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 34702
+  forks: 3971
+  openIssues: 672
+  pushedAt: 2026-11-12T03:14:02Z
+  createdAt: 2017-12-20T23:01:16Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Shell
+    - Python
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v2.17.0
+    publishedAt: 2026-11-12T03:14:03Z
+  defaultBranch: develop
+  headSha: 66ab4b24d1a07587ec0d481740ce57abefbebfaa
+  isTemplate: false
+  topics:
+    - nginx
+    - nginx-proxy
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 15
+    deps: 1146
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 23.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:51.735Z

@@ -1,0 +1,43 @@
+{
+  "name": "glassmorphism-pricing-block",
+  "title": "Glassmorphism Pricing",
+  "description": "Pricing cards with glassmorphism effects, hover animations, and feature lists",
+  "library": "uitripled",
+  "categories": [
+    "pricing",
+    "feature",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlassmorphismPricingBlock",
+  "files": [
+    "glassmorphism-pricing-block.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

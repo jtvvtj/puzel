@@ -1,0 +1,98 @@
+{
+  "name": "calendar",
+  "title": "Calendar",
+  "description": "Calendario mensual con selección simple, múltiple o por rango, hoy marcado, días deshabilitados y nombres en español.",
+  "library": "gluestack",
+  "categories": [
+    "form",
+    "input"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Calendar",
+  "files": [
+    "calendar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box",
+    "gluestack/text"
+  ],
+  "props": {
+    "mode": {
+      "type": "select",
+      "label": "Modo",
+      "default": "single",
+      "options": [
+        {
+          "label": "single",
+          "value": "single"
+        },
+        {
+          "label": "multiple",
+          "value": "multiple"
+        },
+        {
+          "label": "range",
+          "value": "range"
+        }
+      ]
+    },
+    "weekStartsOn": {
+      "type": "select",
+      "label": "Semana empieza",
+      "default": 1,
+      "options": [
+        {
+          "label": "Lunes",
+          "value": 1
+        },
+        {
+          "label": "Domingo",
+          "value": 0
+        }
+      ]
+    },
+    "showWeekNumbers": {
+      "type": "boolean",
+      "label": "Números de semana",
+      "default": false
+    },
+    "locale": {
+      "type": "text",
+      "label": "Idioma (Intl)",
+      "default": "es"
+    },
+    "color": {
+      "type": "color",
+      "label": "Color de selección",
+      "default": "#171717"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/calendar",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

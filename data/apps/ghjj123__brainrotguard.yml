@@ -1,0 +1,72 @@
+id: ghjj123__brainrotguard
+name: brainrotguard
+owner: GHJJ123
+repo: GHJJ123/brainrotguard
+url: https://github.com/GHJJ123/brainrotguard
+homepage: null
+description: YouTube approval system for kids — parent approves via Telegram, kid watches via web UI
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - fastapi
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 399
+  forks: 24
+  openIssues: 6
+  pushedAt: 2026-10-16T00:58:11Z
+  createdAt: 2026-02-15T20:44:41Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - CSS
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.33.0
+    publishedAt: 2026-09-29T00:49:47Z
+  defaultBranch: main
+  headSha: 65e3cc77ec95c8a323b799d894398dfbb7d79467
+  isTemplate: false
+  topics:
+    - docker
+    - fastapi
+    - parental-controls
+    - python
+    - self-hosted
+    - telegram-bot
+    - youtube
+    - yt-dlp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 7.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:00.825Z

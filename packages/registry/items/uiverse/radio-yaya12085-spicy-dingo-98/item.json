@@ -1,0 +1,45 @@
+{
+  "name": "radio-yaya12085-spicy-dingo-98",
+  "title": "Radio Spicy Dingo",
+  "description": "Radio de Uiverse.io creado por Yaya12085. Etiquetas: button, hover, radio, futuristic.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "hover",
+    "radio",
+    "futuristic"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioYaya12085SpicyDingo98",
+  "files": [
+    "radio-yaya12085-spicy-dingo-98.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Yaya12085/spicy-dingo-98",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Yaya12085",
+    "attribution": "From Uiverse.io by Yaya12085"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

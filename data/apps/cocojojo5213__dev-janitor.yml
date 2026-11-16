@@ -1,0 +1,75 @@
+id: cocojojo5213__dev-janitor
+name: Dev-Janitor
+owner: cocojojo5213
+repo: cocojojo5213/Dev-Janitor
+url: https://github.com/cocojojo5213/Dev-Janitor
+homepage: https://github.com/cocojojo5213/Dev-Janitor/releases
+description: Cross-platform desktop app for cleaning development artifacts, managing local developer tools, and checking common environment issues.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 871
+  forks: 57
+  openIssues: 0
+  pushedAt: 2026-10-14T16:35:34Z
+  createdAt: 2026-01-16T06:44:31Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v2.5.1
+    publishedAt: 2026-09-08T05:42:04Z
+  defaultBranch: main
+  headSha: e06fd6ee7838e80edf1ffcb3f6b67238732f8a16
+  isTemplate: false
+  topics:
+    - developer-tools
+    - ai-tools
+    - cleanup
+    - desktop-app
+    - react
+    - rust
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 10.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:29.103Z

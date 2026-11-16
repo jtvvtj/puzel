@@ -1,0 +1,66 @@
+{
+  "name": "faq-1",
+  "title": "Faq 1",
+  "description": "FAQ grid block with categorized tabs and icons",
+  "library": "smoothui",
+  "categories": [
+    "faq"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "faq-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "name": {
+      "type": "text"
+    },
+    "id": {
+      "type": "text"
+    },
+    "question": {
+      "type": "text"
+    },
+    "answer": {
+      "type": "text"
+    },
+    "icon": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text",
+      "default": "Discover quick and comprehensive answers to common questions about our platform, services, and features."
+    },
+    "title": {
+      "type": "text",
+      "default": "FAQs"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/blocks",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

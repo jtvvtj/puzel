@@ -1,0 +1,72 @@
+id: cryptpad__cryptpad
+name: cryptpad
+owner: cryptpad
+repo: cryptpad/cryptpad
+url: https://github.com/cryptpad/cryptpad
+homepage: https://cryptpad.org
+description: Collaborative office suite, end-to-end encrypted and open-source.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 8076
+  forks: 879
+  openIssues: 314
+  pushedAt: 2026-11-12T16:26:39Z
+  createdAt: 2014-10-31T15:46:17Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Fluent
+    - Less
+    - HTML
+    - CSS
+    - TypeScript
+  latestRelease:
+    tag: 2026.10.1
+    publishedAt: 2026-11-10T11:41:49Z
+  defaultBranch: main
+  headSha: cbeb1b76a778db9ba6c512c24f71b6186525d4d3
+  isTemplate: false
+  topics:
+    - collaborative-editing
+    - cryptpad
+    - javascript
+    - chainpad
+    - collaboration
+    - e2ee
+    - end-to-end-encryption
+    - real-time
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 18.4
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:29.808Z

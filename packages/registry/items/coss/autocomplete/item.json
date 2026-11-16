@@ -1,0 +1,52 @@
+{
+  "name": "autocomplete",
+  "title": "Autocomplete",
+  "description": "Input con sugerencias filtradas mientras se escribe.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "autocomplete",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Autocomplete",
+  "files": [
+    "autocomplete.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/input",
+    "coss/scroll-area"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/autocomplete",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

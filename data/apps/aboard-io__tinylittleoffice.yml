@@ -1,0 +1,78 @@
+id: aboard-io__tinylittleoffice
+name: tinylittleoffice
+owner: aboard-io
+repo: aboard-io/tinylittleoffice
+url: https://github.com/aboard-io/tinylittleoffice
+homepage: https://tinylittleoffice.com
+description: A free office suite where your document is inside the link and easy to share. There's no account and nothing saved unless you choose.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 632
+  forks: 45
+  openIssues: 19
+  pushedAt: 2026-11-08T06:24:09Z
+  createdAt: 2026-10-05T11:20:50Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Fluent
+    - CSS
+    - HTML
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v1.2.42
+    publishedAt: 2026-10-31T02:07:09Z
+  defaultBranch: main
+  headSha: 49fb36be159fc45c1d27800077638413abd60b93
+  isTemplate: false
+  topics:
+    - local-first
+    - office-suite
+    - privacy
+    - cloudflare-workers
+    - lit
+    - no-backend
+    - pwa
+    - web-components
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 246
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:10.937Z

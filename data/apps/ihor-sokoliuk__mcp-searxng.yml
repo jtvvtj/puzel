@@ -1,0 +1,82 @@
+id: ihor-sokoliuk__mcp-searxng
+name: mcp-searxng
+owner: ihor-sokoliuk
+repo: ihor-sokoliuk/mcp-searxng
+url: https://github.com/ihor-sokoliuk/mcp-searxng
+homepage: https://www.npmjs.com/package/mcp-searxng
+description: Private web search for AI assistants via SearXNG — supports Claude, Cursor, and any MCP client
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - express
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1359
+  forks: 169
+  openIssues: 0
+  pushedAt: 2026-11-13T16:45:05Z
+  createdAt: 2024-12-23T02:00:51Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v2.10.1
+    publishedAt: 2026-11-11T21:48:34Z
+  defaultBranch: main
+  headSha: dbf2c33a4333ab863abc60ee9235fd6170ec8511
+  isTemplate: false
+  topics:
+    - ai
+    - llm
+    - mcp
+    - mcp-server
+    - mcp-servers
+    - search
+    - searxng
+    - claude
+    - cursor
+    - privacy
+    - web-search
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.7
+  scorecardDate: 2026-11-11T21:48:33Z
+  scorecardVulns: 8
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 7
+    deps: 298
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 13.1
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:43.299Z

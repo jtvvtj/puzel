@@ -1,0 +1,94 @@
+id: twin__gatus
+name: gatus
+owner: TwiN
+repo: TwiN/gatus
+url: https://github.com/TwiN/gatus
+homepage: https://gatus.io
+description: Automated developer-oriented status page with alerting and incident support
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - health
+stack:
+  - vue
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 12761
+  forks: 914
+  openIssues: 273
+  pushedAt: 2026-11-12T04:05:23Z
+  createdAt: 2019-09-04T02:35:40Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - JavaScript
+    - HTML
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v5.38.0
+    publishedAt: 2026-10-28T20:44:28Z
+  defaultBranch: master
+  headSha: 43dd47b29df9a3ac6efc0a9fadf621cf675f1672
+  isTemplate: false
+  topics:
+    - golang
+    - go
+    - health
+    - monitor
+    - monitoring
+    - dashboard
+    - alerting
+    - slack
+    - devops
+    - status
+    - notifications
+    - statuspage
+    - uptime
+    - docker
+    - self-hosted
+    - selfhosted
+    - uptime-monitoring
+    - monitoring-tool
+    - status-page
+    - container
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 67
+    total: 180
+    deps: 954
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 20.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:42.923Z

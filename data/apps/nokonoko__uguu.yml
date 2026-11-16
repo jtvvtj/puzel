@@ -1,0 +1,83 @@
+id: nokonoko__uguu
+name: Uguu
+owner: nokonoko
+repo: nokonoko/Uguu
+url: https://github.com/nokonoko/Uguu
+homepage: https://uguu.se
+description: Uguu is a simple lightweight temporary file host with support for drop, paste, click and API uploading.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+  - files
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1254
+  forks: 132
+  openIssues: 3
+  pushedAt: 2026-11-05T11:22:10Z
+  createdAt: 2015-02-04T19:20:44Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - CSS
+    - EJS
+    - JavaScript
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v.2.0.0
+    publishedAt: 2026-11-05T11:22:11Z
+  defaultBranch: master
+  headSha: 93fda88bc6de0b08490911b35262c063b729bb42
+  isTemplate: false
+  topics:
+    - uguu
+    - file-upload
+    - file-sharing
+    - hosting
+    - php
+    - lightweight
+    - nginx
+    - sqlite-database
+    - pomf
+    - temporary-files
+    - filehosting
+    - filehoster
+    - filehost
+    - uploader
+    - upload-file
+    - upload-images
+    - upload-files
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 11.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:46.670Z

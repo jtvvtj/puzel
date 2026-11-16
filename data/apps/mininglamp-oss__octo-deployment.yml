@@ -1,0 +1,71 @@
+id: mininglamp-oss__octo-deployment
+name: octo-deployment
+owner: Mininglamp-OSS
+repo: Mininglamp-OSS/octo-deployment
+url: https://github.com/Mininglamp-OSS/octo-deployment
+homepage: https://github.com/orgs/Mininglamp-OSS/projects/2
+description: Production-ready Kubernetes deployment manifests for the OCTO platform — Kustomize bases, environment overlays, and secret templates for all services.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 55
+  forks: 17
+  openIssues: 0
+  pushedAt: 2026-10-27T02:13:54Z
+  createdAt: 2026-05-12T05:25:44Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Go Template
+    - Dockerfile
+  latestRelease:
+    tag: v0.1.0
+    publishedAt: 2026-06-17T15:34:18Z
+  defaultBranch: main
+  headSha: d88f5e29b8cd70923464cfef036693ea81c89432
+  isTemplate: false
+  topics:
+    - deployment
+    - devops
+    - docker
+    - infrastructure-as-code
+    - kubernetes
+    - kustomize
+    - octo
+    - self-hosted
+    - team-collaboration
+    - wukongim
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:50.369Z

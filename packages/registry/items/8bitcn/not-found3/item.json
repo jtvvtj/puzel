@@ -1,0 +1,85 @@
+{
+  "name": "not-found3",
+  "title": "8-bit 404 Undead",
+  "description": "Cursed 404 page with pixel undead character.",
+  "library": "8bitcn",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "layout"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NotFound3",
+  "files": [
+    "not-found3.tsx",
+    "next-image.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "8bitcn/badge",
+    "8bitcn/button"
+  ],
+  "props": {
+    "badge": {
+      "type": "text",
+      "default": "CURSED ROUTE"
+    },
+    "cta": {
+      "type": "text",
+      "default": "Return Home"
+    },
+    "ctaSecondary": {
+      "type": "text",
+      "default": "Browse Blocks"
+    },
+    "description": {
+      "type": "text",
+      "default": "Looks like this route crawled out of the crypt and disappeared again."
+    },
+    "headingAs": {
+      "type": "select",
+      "options": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "default": "h1"
+    },
+    "href": {
+      "type": "text",
+      "default": "/"
+    },
+    "hrefSecondary": {
+      "type": "text",
+      "default": "/docs/blocks"
+    },
+    "imageSrc": {
+      "type": "text",
+      "default": "/images/8bit-undead.png"
+    },
+    "title": {
+      "type": "text",
+      "default": "This page should have stayed buried"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/not-found3",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,73 @@
+id: jamiepine__voicebox
+name: voicebox
+owner: jamiepine
+repo: jamiepine/voicebox
+url: https://github.com/jamiepine/voicebox
+homepage: https://voicebox.sh
+description: The open-source AI voice studio. Clone, dictate, create.
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 60605
+  forks: 7622
+  openIssues: 407
+  pushedAt: 2026-10-07T01:17:58Z
+  createdAt: 2026-01-25T12:27:03Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Rust
+    - Just
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.5.0
+    publishedAt: 2026-04-25T22:46:53Z
+  defaultBranch: main
+  headSha: 8af7efe62fab8d33e2a5dfbedabaa45f68a5184f
+  isTemplate: false
+  topics:
+    - ai
+    - voice-clone
+    - qwen3-tts
+    - voice-ai
+    - whisper
+    - qwen3-tts-ui
+    - cuda
+    - mlx
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 25
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:20.050Z

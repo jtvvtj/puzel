@@ -1,0 +1,91 @@
+id: chaitin__safeline
+name: SafeLine
+owner: chaitin
+repo: chaitin/SafeLine
+url: https://github.com/chaitin/SafeLine
+homepage: https://ly.cyberserval.tech/d4HFBvC
+description: SafeLine is a self-hosted WAF(Web Application Firewall) / reverse proxy to protect your web apps from attacks and exploits.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 23281
+  forks: 1607
+  openIssues: 45
+  pushedAt: 2026-11-11T06:26:47Z
+  createdAt: 2023-04-12T11:30:14Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - C++
+    - Raku
+    - Python
+    - Lua
+    - Yacc
+  latestRelease:
+    tag: v9.4.4
+    publishedAt: 2026-11-11T06:26:47Z
+  defaultBranch: main
+  headSha: 9b72ba6ad4d7e042e7a79ee2e062305179312c98
+  isTemplate: false
+  topics:
+    - firewall
+    - http-flood
+    - security
+    - sql-injection
+    - waf
+    - web-application-firewall
+    - web-security
+    - xss
+    - captcha
+    - api-gateway
+    - appsec
+    - cve
+    - cybersecurity
+    - hackers
+    - vulnerability
+    - websecurity
+    - application-security
+    - bruteforce
+    - blueteam
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 8
+    deps: 59
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 22.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:18.016Z

@@ -11,3 +11,4 @@ vendor-apps/
 .env.*
 !.env.example
 *.tsbuildinfo
+data/apps/index.sqlite

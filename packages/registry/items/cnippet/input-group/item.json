@@ -1,0 +1,41 @@
+{
+  "name": "input-group",
+  "title": "Input Group",
+  "description": "Componente Input Group de Cnippet UI.",
+  "library": "cnippet",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputGroup",
+  "files": [
+    "input-group.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "cnippet/input",
+    "cnippet/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/input-group",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

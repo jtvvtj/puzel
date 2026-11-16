@@ -1,0 +1,96 @@
+id: david-crty__databasement
+name: databasement
+owner: David-Crty
+repo: David-Crty/databasement
+url: https://github.com/David-Crty/databasement
+homepage: https://david-crty.github.io/databasement/
+description: Self-hosted database backup manager with a web UI. Schedule, backup, and restore MySQL, PostgreSQL, MariaDB, Microsoft SQL Server, MongoDB, SQLite & Redis to S3, SFTP, Samba or local storage. SSH Tunnel support.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - files
+stack:
+  - laravel
+  - postgres
+  - tailwind
+  - vite
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2626
+  forks: 299
+  openIssues: 18
+  pushedAt: 2026-11-11T17:51:28Z
+  createdAt: 2025-11-14T21:05:44Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - Makefile
+    - Shell
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v1.10.11
+    publishedAt: 2026-11-11T17:21:47Z
+  defaultBranch: main
+  headSha: 87cf282d54165184950cfd0a06011c73f3123195
+  isTemplate: false
+  topics:
+    - backup
+    - database
+    - s3
+    - mariadb
+    - mysql
+    - sqlite
+    - backup-restore
+    - database-backup
+    - database-management
+    - postgres
+    - postgressql
+    - self-hosted
+    - webui
+    - ssh
+    - ssh-tunnel
+    - sql
+    - microsoft-sql-server
+    - mssql
+    - firebird
+    - samba
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 2
+    total: 11
+    deps: 1631
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:17.893Z

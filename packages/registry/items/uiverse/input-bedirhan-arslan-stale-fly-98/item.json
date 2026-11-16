@@ -1,0 +1,53 @@
+{
+  "name": "input-bedirhan-arslan-stale-fly-98",
+  "title": "Campo Stale Fly",
+  "description": "Campo de Uiverse.io creado por bedirhan-arslan. Etiquetas: simple, form, hover, active, input, rounded, smooth.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "form",
+    "hover",
+    "active",
+    "input",
+    "rounded",
+    "smooth"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputBedirhanArslanStaleFly98",
+  "files": [
+    "input-bedirhan-arslan-stale-fly-98.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Placeholder"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/bedirhan-arslan/stale-fly-98",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "bedirhan-arslan",
+    "attribution": "From Uiverse.io by bedirhan-arslan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

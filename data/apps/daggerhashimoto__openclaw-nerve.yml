@@ -1,0 +1,83 @@
+id: daggerhashimoto__openclaw-nerve
+name: openclaw-nerve
+owner: daggerhashimoto
+repo: daggerhashimoto/openclaw-nerve
+url: https://github.com/daggerhashimoto/openclaw-nerve
+homepage: https://nerve.zone
+description: "Real-time web cockpit for OpenClaw: voice conversations, agent automated kanban board, workspace/file control, sub-agent sessions, inline charts, and usage visibility."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - productivity
+  - ai
+stack:
+  - react
+  - hono
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 874
+  forks: 148
+  openIssues: 18
+  pushedAt: 2026-11-11T14:47:54Z
+  createdAt: 2026-02-19T21:25:47Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v1.5.4
+    publishedAt: 2026-10-06T11:36:34Z
+  defaultBranch: master
+  headSha: e74065ec59d66ba61071d06224b141632620a46d
+  isTemplate: false
+  topics:
+    - ai-agent
+    - claude
+    - dashboard
+    - open-source
+    - openai
+    - openclaw
+    - self-hosted
+    - voice
+    - web-ui
+    - clawbot
+    - openclaw-dashboard
+    - openclaw-ui
+    - mission-control
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:13.534Z

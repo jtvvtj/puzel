@@ -1,0 +1,79 @@
+id: trezor__trezor-suite
+name: trezor-suite
+owner: trezor
+repo: trezor/trezor-suite
+url: https://github.com/trezor/trezor-suite
+homepage: https://trezor.io/trezor-suite
+description: Trezor Suite Monorepo
+kind: app
+platforms:
+  - desktop
+categories:
+  - finance
+stack:
+  - electron
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1100
+  forks: 397
+  openIssues: 1337
+  pushedAt: 2026-11-14T00:07:55Z
+  createdAt: 2018-09-13T15:17:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - MDX
+    - Rust
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v26.10.3
+    publishedAt: 2026-10-29T12:33:50Z
+  defaultBranch: develop
+  headSha: 5ad5b9d3ae6f1688f009a68c8ecaa7af3ad9a73a
+  isTemplate: false
+  topics:
+    - trezor
+    - web
+    - wallet
+    - suite
+    - electron
+    - bitcoin
+    - typescript
+    - cryptography
+    - cryptocurrency
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 34
+    total: 114
+    deps: 3987
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 9.8
+  ci: 10
+  license: 3
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:13.276Z

@@ -1,0 +1,100 @@
+id: django-crm__django-crm
+name: Django-CRM
+owner: Django-CRM
+repo: Django-CRM/Django-CRM
+url: https://github.com/Django-CRM/Django-CRM
+homepage: https://bottlecrm.io
+description: "BottleCRM: free, open-source (MIT) CRM with sales, support tickets and invoicing in one app. Unlimited users; self-host or use the hosted app."
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories:
+  - saas
+  - productivity
+  - finance
+  - crm-erp
+stack:
+  - sveltekit
+  - svelte
+  - flutter
+  - django
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2469
+  forks: 1064
+  openIssues: 67
+  pushedAt: 2026-11-14T00:57:05Z
+  createdAt: 2017-05-24T11:15:47Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dart
+    - TypeScript
+    - Svelte
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v1.44.0
+    publishedAt: 2026-10-31T08:26:50Z
+  defaultBranch: master
+  headSha: f63fe8cf22bd818cea45427b48ef59da24206ff1
+  isTemplate: false
+  topics:
+    - django
+    - crm
+    - django-crm
+    - open-source
+    - cpq
+    - invoice-management
+    - invoicing
+    - lead-management
+    - multitenancy
+    - saas
+    - svelte
+    - sveltekit
+    - task-manager
+    - crm-software
+    - django-rest-framework
+    - flutter
+    - helpdesk
+    - python
+    - salesforce-alternative
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 9
+    criticalUnfixed: 0
+    high: 44
+    total: 139
+    deps: 730
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 14.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:19.015Z

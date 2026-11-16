@@ -1,0 +1,42 @@
+{
+  "name": "button-jkhuger-heavy-lion-95",
+  "title": "Botón Heavy Lion",
+  "description": "Botón de Uiverse.io creado por JkHuger. Etiquetas: neumorphism, button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonJkhugerHeavyLion95",
+  "files": [
+    "button-jkhuger-heavy-lion-95.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JkHuger/heavy-lion-95",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JkHuger",
+    "attribution": "From Uiverse.io by JkHuger"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

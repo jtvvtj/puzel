@@ -1,0 +1,60 @@
+{
+  "name": "content-c-dark",
+  "title": "Contenido C (oscuro)",
+  "description": "Bloque «Contenido» C de Tailblocks, versión oscura, portado a Tailwind v4.",
+  "library": "tailblocks",
+  "categories": [
+    "feature",
+    "layout"
+  ],
+  "tags": [
+    "tailblocks",
+    "tailwind",
+    "content",
+    "oscuro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContentCDark",
+  "files": [
+    "content-c-dark.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Pitchfork Kickstarter Taxidermy"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Whatever cardigan tote bag tumblr hexagon brooklyn asymmetrical gentrify, subway tile poke farm-to-table."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 600,
+    "layout": "fill",
+    "theme": "dark",
+    "background": "#111827"
+  },
+  "source": {
+    "url": "https://tailblocks.cc",
+    "repo": "https://github.com/mertJF/tailblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mert Cukuren"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

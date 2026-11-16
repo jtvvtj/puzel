@@ -1,0 +1,46 @@
+{
+  "name": "team-7",
+  "title": "Team 7",
+  "description": "Team 7 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "team"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Team7",
+  "files": [
+    "team-7.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "variant": {
+      "type": "select",
+      "options": [
+        "static",
+        "hover-reveal"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

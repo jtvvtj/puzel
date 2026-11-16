@@ -1,0 +1,47 @@
+{
+  "name": "loader-smookydev-shaggy-donkey-90",
+  "title": "Loader Shaggy Donkey",
+  "description": "Loader de Uiverse.io creado por SmookyDev. Etiquetas: flashy, loader, smooth, gradients, wave, css effect, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "flashy",
+    "loader",
+    "smooth",
+    "gradients",
+    "wave",
+    "css effect",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSmookydevShaggyDonkey90",
+  "files": [
+    "loader-smookydev-shaggy-donkey-90.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SmookyDev/shaggy-donkey-90",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SmookyDev",
+    "attribution": "From Uiverse.io by SmookyDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

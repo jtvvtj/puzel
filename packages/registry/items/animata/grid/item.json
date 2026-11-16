@@ -1,0 +1,56 @@
+{
+  "name": "grid",
+  "title": "Grid",
+  "description": "A grid background component",
+  "library": "animata",
+  "categories": [
+    "background",
+    "layout"
+  ],
+  "tags": [
+    "animata",
+    "background"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Grid",
+  "files": [
+    "grid.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "color": {
+      "type": "color",
+      "label": "Color",
+      "default": "#cacaca"
+    },
+    "size": {
+      "type": "number",
+      "label": "Tamaño",
+      "default": 20
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/background/grid",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

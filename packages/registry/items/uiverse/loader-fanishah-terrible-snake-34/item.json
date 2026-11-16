@@ -1,0 +1,42 @@
+{
+  "name": "loader-fanishah-terrible-snake-34",
+  "title": "Loader Terrible Snake",
+  "description": "Loader de Uiverse.io creado por fanishah. Etiquetas: loading, loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderFanishahTerribleSnake34",
+  "files": [
+    "loader-fanishah-terrible-snake-34.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/fanishah/terrible-snake-34",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "fanishah",
+    "attribution": "From Uiverse.io by fanishah"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

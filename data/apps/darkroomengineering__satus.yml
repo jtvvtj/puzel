@@ -1,0 +1,86 @@
+id: darkroomengineering__satus
+name: satus
+owner: darkroomengineering
+repo: darkroomengineering/satus
+url: https://github.com/darkroomengineering/satus
+homepage: https://satus.darkroom.engineering
+description: Advanced Next.js App Router starter for content-driven sites
+kind: example
+platforms:
+  - web
+  - cli
+categories: []
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1016
+  forks: 96
+  openIssues: 0
+  pushedAt: 2026-11-12T12:13:48Z
+  createdAt: 2021-10-06T19:54:34Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v3.0.0
+    publishedAt: 2026-08-28T18:02:05Z
+  defaultBranch: main
+  headSha: cd9da927dc9e20764eadfcdaf8a9f2ef0dc443a6
+  isTemplate: true
+  topics:
+    - nextjs
+    - lenis
+    - gsap
+    - starter
+    - satus
+    - theatrejs
+    - approuter
+    - boilerplate
+    - example
+    - starter-kit
+    - vercel
+    - react-three-fiber
+    - three
+    - sanity
+    - cli
+    - tailwind
+    - darkroom-engineering
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 10
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 10.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:35.230Z

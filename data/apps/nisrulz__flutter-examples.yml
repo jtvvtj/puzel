@@ -1,0 +1,84 @@
+id: nisrulz__flutter-examples
+name: flutter-examples
+owner: nisrulz
+repo: nisrulz/flutter-examples
+url: https://github.com/nisrulz/flutter-examples
+homepage: https://nisrulz.com/flutter-examples/
+description: "[Examples] Simple basic isolated apps, for budding flutter devs."
+kind: example
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - flutter
+  - swiftui
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - awesome-flutter
+  - github-search
+metrics:
+  stars: 7151
+  forks: 1628
+  openIssues: 12
+  pushedAt: 2026-08-17T23:06:37Z
+  createdAt: 2017-08-11T08:11:07Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Python
+    - C++
+    - CMake
+    - Objective-C
+    - Ruby
+  latestRelease: null
+  defaultBranch: develop
+  headSha: 9d67d31c72ce29fdef589a093ead99de9f38baf5
+  isTemplate: false
+  topics:
+    - dartlang
+    - dart
+    - android
+    - ios
+    - flutter
+    - application-framework
+    - objective-c
+    - java
+    - google-flutter
+    - cross-platform
+    - flutter-apps
+    - flutter-examples
+    - flutter-material
+    - swift
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.8
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 1
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 18
+  recency: 16
+  scorecard: 4.2
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:20.829Z

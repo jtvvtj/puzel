@@ -1,0 +1,45 @@
+{
+  "name": "dialog-06",
+  "title": "Dialog with Privacy Toggle",
+  "description": "A dialog with privacy toggle block.",
+  "library": "blocks-so",
+  "categories": [
+    "toggle",
+    "dialog"
+  ],
+  "tags": [
+    "dialogs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dialog06",
+  "files": [
+    "dialog-06.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/dialog",
+    "shadcn/input",
+    "shadcn/label",
+    "shadcn/switch"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

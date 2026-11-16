@@ -1,0 +1,69 @@
+id: cline__cline
+name: cline
+owner: cline
+repo: cline/cline
+url: https://github.com/cline/cline
+homepage: https://cline.bot
+description: Autonomous coding agent as an SDK, IDE extension, or CLI assistant.
+kind: app
+platforms:
+  - cli
+categories:
+  - ai
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 71609
+  forks: 7921
+  openIssues: 939
+  pushedAt: 2026-11-13T23:33:41Z
+  createdAt: 2024-07-06T07:28:10Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Rust
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v4.1.26
+    publishedAt: 2026-10-26T09:06:50Z
+  defaultBranch: main
+  headSha: 72b3d7140553a733242126e51a7c2e87efe75c64
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 11
+    criticalUnfixed: 0
+    high: 25
+    total: 97
+    deps: 1792
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:55.037Z

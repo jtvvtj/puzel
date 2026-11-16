@@ -1,0 +1,48 @@
+{
+  "name": "button-amir10amir-big-dolphin-56",
+  "title": "Botón Big Dolphin",
+  "description": "Botón de Uiverse.io creado por Amir10Amir. Etiquetas: gradient, button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAmir10amirBigDolphin56",
+  "files": [
+    "button-amir10amir-big-dolphin-56.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Amir10Amir/big-dolphin-56",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Amir10Amir",
+    "attribution": "From Uiverse.io by Amir10Amir"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

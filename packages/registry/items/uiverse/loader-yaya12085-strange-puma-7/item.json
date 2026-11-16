@@ -1,0 +1,42 @@
+{
+  "name": "loader-yaya12085-strange-puma-7",
+  "title": "Loader Strange Puma",
+  "description": "Loader de Uiverse.io creado por Yaya12085. Etiquetas: loading, loader, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "loader",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderYaya12085StrangePuma7",
+  "files": [
+    "loader-yaya12085-strange-puma-7.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Yaya12085/strange-puma-7",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Yaya12085",
+    "attribution": "From Uiverse.io by Yaya12085"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

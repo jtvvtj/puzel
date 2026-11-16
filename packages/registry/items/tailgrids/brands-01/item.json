@@ -1,0 +1,39 @@
+{
+  "name": "brands-01",
+  "title": "Marcas 1",
+  "description": "Bloque «Marcas» de TailGrids (HTML + Tailwind, versión libre), convertido a React.",
+  "library": "tailgrids",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "tailgrids",
+    "brands"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Brands01",
+  "files": [
+    "brands-01.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/TailGrids/tailgrids/blob/legacy/marketing/brands/brands-01.html",
+    "repo": "https://github.com/TailGrids/tailgrids",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TailGrids"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

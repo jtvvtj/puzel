@@ -1,0 +1,75 @@
+id: wenbin-wb__dsh-bridge
+name: dsh-bridge
+owner: wenbin-wb
+repo: wenbin-wb/dsh-bridge
+url: https://github.com/wenbin-wb/dsh-bridge
+homepage: https://github.com/wenbin-wb/dsh-bridge#readme
+description: 🚀 DeepSeek Harness 多通道远程访问与安全守护插件 | 局域网扫码直连、Cloudflare / 自建公网隧道、微信 / QQ / 飞书 / Telegram 机器人全生命周期对话 | 内置全协议访问安全认证、后台防篡改与容灾保命体系
+kind: app
+platforms:
+  - web
+categories: []
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 258
+  forks: 14
+  openIssues: 4
+  pushedAt: 2026-11-10T06:24:30Z
+  createdAt: 2026-08-18T03:29:50Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v2.17.9
+    publishedAt: 2026-11-10T06:24:40Z
+  defaultBranch: main
+  headSha: 9c529f526b6fce4eb7a2ceb85ebb0b749f44f928
+  isTemplate: false
+  topics:
+    - deepseek-harness
+    - dsh-plugin
+    - remote-access
+    - feishu
+    - qq-bot
+    - cloudflare-tunnel
+    - dsh
+    - mobile
+    - pwa
+    - remote-control
+    - telegram-bot
+    - wechat-bot
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 2
+    deps: 222
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:29.189Z

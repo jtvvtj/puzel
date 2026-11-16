@@ -1,0 +1,57 @@
+{
+  "name": "leaderboard-05",
+  "title": "Leaderboard 05",
+  "description": "A ranked list that can be reversed and expanded to show every entry.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Leaderboard5",
+  "files": [
+    "leaderboard-05.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/country-flag",
+    "dashboardblocks/leaderboard",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "initialCount": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

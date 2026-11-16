@@ -1,0 +1,46 @@
+{
+  "name": "button-akshat-patel28-brown-panther-60",
+  "title": "Botón Brown Panther",
+  "description": "Botón de Uiverse.io creado por akshat-patel28. Etiquetas: icon, button, html, css, menuicon, navbar.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "button",
+    "html",
+    "css",
+    "menuicon",
+    "navbar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAkshatPatel28BrownPanther60",
+  "files": [
+    "button-akshat-patel28-brown-panther-60.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/akshat-patel28/brown-panther-60",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "akshat-patel28",
+    "attribution": "From Uiverse.io by akshat-patel28"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

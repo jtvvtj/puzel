@@ -1,0 +1,53 @@
+{
+  "name": "notification-1",
+  "title": "Notification 1",
+  "description": "Componente Notification 1 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Notification1",
+  "files": [
+    "notification-1.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "shadcn/scroll-area",
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/tabs"
+  ],
+  "props": {
+    "badge": {
+      "type": "text"
+    },
+    "heading": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

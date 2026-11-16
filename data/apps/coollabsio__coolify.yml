@@ -1,0 +1,98 @@
+id: coollabsio__coolify
+name: coolify
+owner: coollabsio
+repo: coollabsio/coolify
+url: https://github.com/coollabsio/coolify
+homepage: https://coolify.io
+description: An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack applications and 360+ one-click services on your own servers.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack:
+  - nextjs
+  - svelte
+  - laravel
+  - postgres
+  - tailwind
+  - vite
+  - docker
+  - react
+license: Apache-2.0
+sources:
+  - top
+  - github-search
+metrics:
+  stars: 66056
+  forks: 5986
+  openIssues: 138
+  pushedAt: 2026-11-13T20:47:29Z
+  createdAt: 2021-01-25T20:54:01Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - JavaScript
+    - Shell
+    - CSS
+    - Svelte
+  latestRelease:
+    tag: v4.7.5
+    publishedAt: 2026-11-10T14:57:53Z
+  defaultBranch: main
+  headSha: 93c7e53e9f07bfdb1c776899cb2e559e5a49aa34
+  isTemplate: false
+  topics:
+    - nodejs
+    - mysql
+    - php
+    - docker
+    - self-hosting
+    - redis
+    - svelte
+    - databases
+    - nextjs
+    - coolify
+    - deployment
+    - docker-compose
+    - inertiajs
+    - laravel
+    - mariadb
+    - postgres
+    - self-hosted
+    - server
+    - static-site
+    - svelte5
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 372
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.842Z

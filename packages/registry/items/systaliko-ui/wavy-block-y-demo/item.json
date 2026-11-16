@@ -1,0 +1,38 @@
+{
+  "name": "wavy-block-y-demo",
+  "title": "Wavy Block Y axis Demo",
+  "description": "Demo showing another usage of Wavy Block component.",
+  "library": "systaliko-ui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WavyBlockYDemo",
+  "files": [
+    "wavy-block-y-demo.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "systaliko-ui/wavy-block"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

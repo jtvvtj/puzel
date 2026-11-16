@@ -1,0 +1,69 @@
+id: contentful__template-ecommerce-webapp-nextjs
+name: template-ecommerce-webapp-nextjs
+owner: contentful
+repo: contentful/template-ecommerce-webapp-nextjs
+url: https://github.com/contentful/template-ecommerce-webapp-nextjs
+homepage: https://ecommerce.templates.contentful.com/?referrer=github
+description: Next.js ecommerce website starter template
+kind: template
+platforms:
+  - web
+categories:
+  - ecommerce
+stack:
+  - nextjs
+  - react
+  - graphql
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 104
+  forks: 80
+  openIssues: 2
+  pushedAt: 2026-11-11T22:20:52Z
+  createdAt: 2022-11-21T15:43:29Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 4cedb0f70fc82ab418a50a8e42337aa6b69669ad
+  isTemplate: true
+  topics:
+    - contentful
+    - graphql
+    - nextjs
+    - typescript
+    - ecommerce
+    - react
+    - starter-templates
+    - chakra-ui
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 2.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:07:30.888Z

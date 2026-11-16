@@ -1,0 +1,78 @@
+id: pocket-id__pocket-id
+name: pocket-id
+owner: pocket-id
+repo: pocket-id/pocket-id
+url: https://github.com/pocket-id/pocket-id
+homepage: https://pocket-id.org
+description: The most user-friendly OpenID Connect Certified™ and OAuth 2.0 provider that lets users sign in to your applications with passkeys.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - auth
+stack:
+  - svelte
+  - go
+  - typescript
+  - vite
+  - docker
+license: BSD-2-Clause
+sources:
+  - github-search
+metrics:
+  stars: 10297
+  forks: 360
+  openIssues: 81
+  pushedAt: 2026-11-14T00:33:42Z
+  createdAt: 2024-08-11T18:57:32Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Svelte
+    - TypeScript
+    - PLpgSQL
+    - Go Template
+    - CSS
+  latestRelease:
+    tag: v2.19.2
+    publishedAt: 2026-11-02T20:18:20Z
+  defaultBranch: main
+  headSha: 5194ffc4c873183f9f1e1d35585afa5d505d2270
+  isTemplate: false
+  topics:
+    - idp
+    - oidc
+    - passkeys
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 4
+    deps: 837
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 19.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:45.406Z

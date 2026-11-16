@@ -1,0 +1,47 @@
+{
+  "name": "marker",
+  "title": "Marker",
+  "description": "Marcador de estado o separador dentro de una conversación.",
+  "library": "shadcn",
+  "categories": [
+    "badge"
+  ],
+  "tags": [
+    "chat",
+    "ai"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Marker",
+  "files": [
+    "marker.tsx"
+  ],
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/marker",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "glassmorphism-hero-block",
+  "title": "Glassmorphism Hero",
+  "description": "Modern hero section with glassmorphism effects, animated background orbs, and CTA buttons",
+  "library": "uitripled",
+  "categories": [
+    "hero",
+    "cta",
+    "button"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlassmorphismHeroBlock",
+  "files": [
+    "glassmorphism-hero-block.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

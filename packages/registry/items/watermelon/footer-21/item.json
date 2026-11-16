@@ -1,0 +1,56 @@
+{
+  "name": "footer-21",
+  "title": "Footer 21",
+  "description": "Componente Footer 21 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "footer"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer21",
+  "files": [
+    "footer-21.tsx"
+  ],
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "brandName": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "buttonText": {
+      "type": "text"
+    },
+    "buttonLink": {
+      "type": "text"
+    },
+    "copyright": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

@@ -1,0 +1,46 @@
+{
+  "name": "time-range-chart",
+  "title": "Time Range Chart",
+  "description": "Area or bar chart with a 7d / 30d / 90d range toggle and totals for the range",
+  "library": "cnippet",
+  "categories": [
+    "toggle",
+    "input",
+    "chart"
+  ],
+  "tags": [
+    "time range chart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TimeRangeChart",
+  "files": [
+    "time-range-chart.tsx",
+    "chart-utils.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "cnippet/area-chart",
+    "cnippet/bar-chart",
+    "cnippet/chart",
+    "cnippet/toggle-group"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/time-range-chart",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

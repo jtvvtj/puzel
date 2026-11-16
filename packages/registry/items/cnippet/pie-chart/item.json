@@ -1,0 +1,41 @@
+{
+  "name": "pie-chart",
+  "title": "Pie Chart",
+  "description": "Part-to-whole pie with slice labels; a donut chart with no hole",
+  "library": "cnippet",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "pie chart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PieChart",
+  "files": [
+    "pie-chart.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "cnippet/donut-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/pie-chart",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "ex-gradient-colors-echarts-sankey-chart",
+  "title": "Ex Gradient Colors Echarts Sankey Chart",
+  "description": "Componente Ex Gradient Colors Echarts Sankey Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "background",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsExampleSankeyChart",
+  "files": [
+    "ex-gradient-colors-echarts-sankey-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/echarts-sankey-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

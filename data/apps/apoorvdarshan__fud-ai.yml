@@ -1,0 +1,93 @@
+id: apoorvdarshan__fud-ai
+name: fud-ai
+owner: apoorvdarshan
+repo: apoorvdarshan/fud-ai
+url: https://github.com/apoorvdarshan/fud-ai
+homepage: https://fud-ai.app
+description: Fud AI — free & open-source AI calorie & workout tracker for iOS and Android. Privacy-first, local-first, bring your own key.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - ai
+  - health
+stack:
+  - swiftui
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 532
+  forks: 117
+  openIssues: 35
+  pushedAt: 2026-11-09T00:38:13Z
+  createdAt: 2026-02-04T21:35:30Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Swift
+    - TypeScript
+    - HTML
+    - Python
+    - JavaScript
+  latestRelease:
+    tag: ios-v8.1.1
+    publishedAt: 2026-11-06T15:54:22Z
+  defaultBranch: main
+  headSha: 01a2f05c56aa61d36345fc1ad41e05f6bc8da415
+  isTemplate: false
+  topics:
+    - ai
+    - android
+    - calorie-tracker
+    - food-tracker
+    - health-connect
+    - healthkit
+    - ios
+    - jetpack-compose
+    - kotlin
+    - open-source
+    - swiftui
+    - weight-tracker
+    - fitness
+    - health
+    - nutrition
+    - swift
+    - exercise
+    - intermittent-fasting
+    - macros
+    - workout-tracker
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.3
+  scorecardDate: 2026-11-07T07:30:33Z
+  scorecardVulns: 10
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 24
+    total: 62
+    deps: 180
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 8.6
+  recency: 20
+  scorecard: 12.5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:11.834Z

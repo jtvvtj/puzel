@@ -1,0 +1,49 @@
+{
+  "name": "button-vikramsinghnegi-massive-panda-81",
+  "title": "Botón Massive Panda",
+  "description": "Botón de Uiverse.io creado por vikramsinghnegi. Etiquetas: animation, button, hover me.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "button",
+    "hover me"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonVikramsinghnegiMassivePanda81",
+  "files": [
+    "button-vikramsinghnegi-massive-panda-81.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Watch on YouTube"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vikramsinghnegi/massive-panda-81",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vikramsinghnegi",
+    "attribution": "From Uiverse.io by vikramsinghnegi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

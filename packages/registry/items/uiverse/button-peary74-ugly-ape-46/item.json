@@ -1,0 +1,43 @@
+{
+  "name": "button-peary74-ugly-ape-46",
+  "title": "Botón Ugly Ape",
+  "description": "Botón de Uiverse.io creado por Peary74. Etiquetas: button, hover, active.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "hover",
+    "active"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonPeary74UglyApe46",
+  "files": [
+    "button-peary74-ugly-ape-46.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Peary74/ugly-ape-46",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Peary74",
+    "attribution": "From Uiverse.io by Peary74"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

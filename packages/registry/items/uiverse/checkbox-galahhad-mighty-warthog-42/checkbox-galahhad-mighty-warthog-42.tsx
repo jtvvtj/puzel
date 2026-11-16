@@ -1,0 +1,24 @@
+export interface CheckboxGalahhadMightyWarthog42Props {
+  /** Clase CSS */
+  className?: string
+}
+
+export function CheckboxGalahhadMightyWarthog42({ className }: CheckboxGalahhadMightyWarthog42Props) {
+  return (
+    <div
+      className={className ? "tgh-uiverse-checkbox-galahhad-mighty-warthog-42 " + className : "tgh-uiverse-checkbox-galahhad-mighty-warthog-42"}
+      style={{ display: "contents" }}
+    >
+      <label className="ui-bookmark">
+        <input type="checkbox" />
+        <div className="bookmark">
+          <svg viewBox="0 0 32 32">
+            <g>
+              <path d="M27 4v27a1 1 0 0 1-1.625.781L16 24.281l-9.375 7.5A1 1 0 0 1 5 31V4a4 4 0 0 1 4-4h14a4 4 0 0 1 4 4z" />
+            </g>
+          </svg>
+        </div>
+      </label>
+    </div>
+  )
+}

@@ -1,0 +1,78 @@
+id: expensify__app
+name: App
+owner: Expensify
+repo: Expensify/App
+url: https://github.com/Expensify/App
+homepage: https://new.expensify.com
+description: "Welcome to New Expensify: a complete re-imagination of financial collaboration, centered around chat. Help us build the next generation of Expensify by sharing feedback and contributing to the code."
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - desktop
+categories:
+  - chat
+  - finance
+  - forms
+stack:
+  - react-native
+  - expo
+  - react
+  - typescript
+license: MIT
+sources:
+  - top
+  - awesome-react-native
+metrics:
+  stars: 5094
+  forks: 4112
+  openIssues: 1524
+  pushedAt: 2026-11-14T00:18:37Z
+  createdAt: 2020-08-07T19:08:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Objective-C
+    - Shell
+    - Kotlin
+    - Swift
+  latestRelease:
+    tag: 9.5.37-1
+    publishedAt: 2026-11-13T07:26:02Z
+  defaultBranch: main
+  headSha: 7bd6f6553af7208cb9067a0883691f943ea5c4f2
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 15
+    total: 61
+    deps: 2959
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 16.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:17.280Z

@@ -1,0 +1,47 @@
+{
+  "name": "card-11",
+  "title": "CardFrame with header action",
+  "description": "Particle de Card de coss ui.",
+  "library": "coss",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "card",
+    "frame",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Card11",
+  "files": [
+    "p-card-11.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/card",
+    "coss/empty"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

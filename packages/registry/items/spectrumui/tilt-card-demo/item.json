@@ -1,0 +1,40 @@
+{
+  "name": "tilt-card-demo",
+  "title": "3D Tilt Card Demo",
+  "description": "Demo usage for the 3D Tilt Card component",
+  "library": "spectrumui",
+  "categories": [
+    "3d",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TiltCardDemo",
+  "files": [
+    "tilt-card-demo.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "spectrumui/tilt-card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

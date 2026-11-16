@@ -1,0 +1,54 @@
+{
+  "name": "dropdown-menu",
+  "title": "Dropdown Menu",
+  "description": "Menú desplegable con etiquetas, atajos, casillas, grupos de radio y submenús.",
+  "library": "rn-reusables",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "DropdownMenu",
+  "files": [
+    "dropdown-menu.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "rn-reusables/text",
+    "rn-reusables/popover",
+    "rn-reusables/button"
+  ],
+  "props": {
+    "defaultOpen": {
+      "type": "boolean",
+      "label": "Abierto al inicio",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactnativereusables.com/docs/components/dropdown-menu",
+    "repo": "https://github.com/founded-labs/react-native-reusables",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Founded Labs (React Native Reusables)",
+    "attribution": "Port a StyleSheet (sin NativeWind) de Founded Labs (React Native Reusables), licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

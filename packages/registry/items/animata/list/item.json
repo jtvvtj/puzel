@@ -1,0 +1,42 @@
+{
+  "name": "list",
+  "title": "List",
+  "description": "List-row skeleton with avatar dots, text bars, and dual action buttons.",
+  "library": "animata",
+  "categories": [
+    "loader",
+    "button",
+    "text-animation"
+  ],
+  "tags": [
+    "animata",
+    "skeleton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "List",
+  "files": [
+    "list.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/skeleton/list",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

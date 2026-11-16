@@ -1,0 +1,70 @@
+id: score-spec__score-compose
+name: score-compose
+owner: score-spec
+repo: score-spec/score-compose
+url: https://github.com/score-spec/score-compose
+homepage: https://docs.score.dev/docs/score-implementation/score-compose/
+description: Reference implementation for docker-compose target platform support
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 457
+  forks: 65
+  openIssues: 7
+  pushedAt: 2026-11-14T03:10:37Z
+  createdAt: 2022-10-17T02:58:05Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: 0.50.0
+    publishedAt: 2026-11-14T03:10:37Z
+  defaultBranch: main
+  headSha: e160649c0d57d2414da4f8bc5dbf9fc7f7fd30fc
+  isTemplate: false
+  topics:
+    - compose
+    - platform-engineering
+    - score
+    - docker-compose
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8
+  scorecardDate: 2026-11-14T03:09:50Z
+  scorecardVulns: 10
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 52
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 8
+  recency: 20
+  scorecard: 12
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:22.119Z

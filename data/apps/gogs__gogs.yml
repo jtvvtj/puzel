@@ -1,0 +1,86 @@
+id: gogs__gogs
+name: gogs
+owner: gogs
+repo: gogs/gogs
+url: https://github.com/gogs/gogs
+homepage: https://gogs.io
+description: The painless way to host your own Git service
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - devtools
+stack:
+  - go
+  - postgres
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 47932
+  forks: 5080
+  openIssues: 735
+  pushedAt: 2026-11-13T23:53:30Z
+  createdAt: 2014-02-12T01:57:08Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Go Template
+    - TypeScript
+    - Less
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.14.4
+    publishedAt: 2026-11-12T02:31:10Z
+  defaultBranch: main
+  headSha: cb47a1b4c76b6aa23b71de7ac075d9e36e8b43e1
+  isTemplate: false
+  topics:
+    - gogs
+    - go
+    - git
+    - docker
+    - mysql
+    - postgresql
+    - raspberry-pi
+    - self-hosted
+    - sqlite3
+    - version-control
+    - source-code-management
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.3
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 10
+    total: 31
+    deps: 630
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 24.8
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:40.196Z

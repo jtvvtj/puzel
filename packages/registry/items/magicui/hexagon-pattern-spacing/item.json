@@ -1,0 +1,42 @@
+{
+  "name": "hexagon-pattern-spacing",
+  "title": "Hexagon Pattern · spacing",
+  "description": "Example showing a hexagon pattern with extra spacing between cells.",
+  "library": "magicui",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "hexagon-pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HexagonPatternSpacing",
+  "files": [
+    "hexagon-pattern-spacing.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/hexagon-pattern"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/hexagon-pattern",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

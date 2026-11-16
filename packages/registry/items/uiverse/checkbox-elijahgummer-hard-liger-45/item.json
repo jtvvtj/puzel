@@ -1,0 +1,49 @@
+{
+  "name": "checkbox-elijahgummer-hard-liger-45",
+  "title": "Checkbox Hard Liger",
+  "description": "Checkbox de Uiverse.io creado por elijahgummer. Etiquetas: simple, animation, hover, checkbox, modern, click, bookmark, shimmer.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "hover",
+    "checkbox",
+    "modern",
+    "click",
+    "bookmark",
+    "shimmer"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxElijahgummerHardLiger45",
+  "files": [
+    "checkbox-elijahgummer-hard-liger-45.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahgummer/hard-liger-45",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahgummer",
+    "attribution": "From Uiverse.io by elijahgummer"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

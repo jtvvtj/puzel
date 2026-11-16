@@ -1,0 +1,49 @@
+{
+  "name": "button-roopaish-wicked-moth-24",
+  "title": "Botón Wicked Moth",
+  "description": "Botón de Uiverse.io creado por Roopaish. Etiquetas: button, bubble, animated.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "bubble",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonRoopaishWickedMoth24",
+  "files": [
+    "button-roopaish-wicked-moth-24.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Roopaish/wicked-moth-24",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Roopaish",
+    "attribution": "From Uiverse.io by Roopaish"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

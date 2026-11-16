@@ -1,0 +1,90 @@
+id: souravberaakaspeed__xiryn
+name: xiryn
+owner: SouravBeraAkaSpeed
+repo: SouravBeraAkaSpeed/xiryn
+url: https://github.com/SouravBeraAkaSpeed/xiryn
+homepage: https://xiryn.com
+description: "Xiryn — the open-source personal agent. Does everything Muse, Grok Bot and Dots do, on your own computer: each agent gets its own Linux desktop in Docker, any model with your keys, an encrypted vault, and control from Telegram."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - drizzle
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 435
+  forks: 74
+  openIssues: 2
+  pushedAt: 2026-11-02T14:07:52Z
+  createdAt: 2026-10-11T13:12:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - HTML
+    - CSS
+    - PowerShell
+  latestRelease:
+    tag: v0.7.0
+    publishedAt: 2026-11-02T14:06:04Z
+  defaultBranch: main
+  headSha: c56fd59c642ef56a4fa9e697ed218581473529ad
+  isTemplate: false
+  topics:
+    - ai-agents
+    - ai-sdk
+    - anthropic
+    - byok
+    - computer-use
+    - firecrawl
+    - llm
+    - local-first
+    - multi-agent
+    - nextjs
+    - ollama
+    - open-source
+    - openai
+    - privacy
+    - self-hosted
+    - sqlite
+    - telegram-bot
+    - typescript
+    - docker
+    - personal-agent
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 7.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:54.703Z

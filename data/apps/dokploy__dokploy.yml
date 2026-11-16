@@ -1,0 +1,93 @@
+id: dokploy__dokploy
+name: dokploy
+owner: Dokploy
+repo: Dokploy/dokploy
+url: https://github.com/Dokploy/dokploy
+homepage: https://dokploy.com/
+description: Open Source Alternative to Vercel, Netlify and Heroku.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - files
+stack:
+  - nextjs
+  - postgres
+  - mongodb
+  - typescript
+  - docker
+  - react
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 38487
+  forks: 3174
+  openIssues: 562
+  pushedAt: 2026-11-13T18:39:09Z
+  createdAt: 2024-04-19T07:49:30Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PLpgSQL
+    - Go
+    - CSS
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.31.2
+    publishedAt: 2026-11-13T00:00:04Z
+  defaultBranch: canary
+  headSha: 42fe79c9c0a6c1559acad4945ed11626cb99b1dd
+  isTemplate: false
+  topics:
+    - deployment
+    - self-hosted
+    - vps
+    - backend
+    - backups
+    - databases
+    - devops
+    - docker
+    - frontend
+    - mariadb
+    - mongodb
+    - mysql
+    - nextjs
+    - postgresql
+    - agents
+    - ai
+    - deployments
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 3
+    total: 10
+    deps: 1899
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 24.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -8
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:37.865Z

@@ -1,0 +1,43 @@
+{
+  "name": "switch-wriesttavo-cowardly-eel-69",
+  "title": "Interruptor Cowardly Eel",
+  "description": "Interruptor de Uiverse.io creado por WriestTavo. Etiquetas: switch, 3d switch, cool switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "3d switch",
+    "cool switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchWriesttavoCowardlyEel69",
+  "files": [
+    "switch-wriesttavo-cowardly-eel-69.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/WriestTavo/cowardly-eel-69",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "WriestTavo",
+    "attribution": "From Uiverse.io by WriestTavo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "detent-dial",
+  "title": "Detent Dial",
+  "description": "Rotary knob that clicks from notch to notch and coasts when flicked, built with React and Motion.",
+  "library": "kokonut-ui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DetentDial",
+  "files": [
+    "detent-dial.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text"
+    },
+    "min": {
+      "type": "number"
+    },
+    "max": {
+      "type": "number"
+    },
+    "step": {
+      "type": "number"
+    },
+    "defaultValue": {
+      "type": "number"
+    },
+    "value": {
+      "type": "number"
+    },
+    "size": {
+      "type": "number"
+    },
+    "disabled": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/detent-dial",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

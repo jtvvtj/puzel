@@ -1,0 +1,83 @@
+id: pablocaeg__sloptotal
+name: sloptotal
+owner: pablocaeg
+repo: pablocaeg/sloptotal
+url: https://github.com/pablocaeg/sloptotal
+homepage: https://sloptotal.com
+description: "Open-source AI text detector and ChatGPT detector: 23 engines, one calibrated score, every number measured on a public benchmark. Self-hosted, runs on CPU."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 114
+  forks: 45
+  openIssues: 7
+  pushedAt: 2026-11-03T17:21:41Z
+  createdAt: 2026-03-21T22:43:56Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - CSS
+    - JavaScript
+    - HTML
+    - Batchfile
+    - Shell
+  latestRelease:
+    tag: v1.3.0
+    publishedAt: 2026-11-03T17:21:42Z
+  defaultBranch: master
+  headSha: 7552b062f84b4e638235a08c57eff6a7fef9144b
+  isTemplate: false
+  topics:
+    - ai-content-detector
+    - ai-detection
+    - ai-text-detection
+    - open-source
+    - privacy
+    - self-hosted
+    - chatgpt
+    - huggingface
+    - llm
+    - ai-slop
+    - ai-detector
+    - benchmark
+    - chatgpt-detector
+    - text-classification
+    - transformers
+    - ai-essay-checker
+    - good-first-issue
+    - ai-text-detector
+    - llm-detection
+    - ai-generated-text-detection
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.6
+  scorecardDate: 2026-11-09T16:35:59Z
+  scorecardVulns: 0
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3
+  recency: 20
+  scorecard: 9.9
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:38.476Z

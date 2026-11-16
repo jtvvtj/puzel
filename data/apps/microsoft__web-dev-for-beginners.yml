@@ -1,0 +1,74 @@
+id: microsoft__web-dev-for-beginners
+name: Web-Dev-For-Beginners
+owner: microsoft
+repo: microsoft/Web-Dev-For-Beginners
+url: https://github.com/microsoft/Web-Dev-For-Beginners
+homepage: null
+description: 24 Lessons, 12 Weeks, Get Started as a Web Developer
+kind: template
+platforms:
+  - web
+categories:
+  - education
+stack:
+  - vue
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 97130
+  forks: 16132
+  openIssues: 81
+  pushedAt: 2026-11-11T11:06:59Z
+  createdAt: 2020-11-10T02:44:00Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+    - Vue
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: 93b9967af14efd43246c713217dad40d7c27c2f5
+  isTemplate: true
+  topics:
+    - javascript
+    - curriculum
+    - html
+    - css
+    - education
+    - learning
+    - tutorials
+    - microsoft-for-beginners
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 7
+    criticalUnfixed: 0
+    high: 80
+    total: 161
+    deps: 939
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:08:57.112Z

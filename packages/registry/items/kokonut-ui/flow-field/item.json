@@ -1,0 +1,50 @@
+{
+  "name": "flow-field",
+  "title": "Wind",
+  "description": "Streamlines that part around the cursor, swirl in its wake and scatter on click, built with React and Canvas.",
+  "library": "kokonut-ui",
+  "categories": [
+    "cursor"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FlowField",
+  "files": [
+    "flow-field.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "density": {
+      "type": "number"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "interactive": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/flow-field",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

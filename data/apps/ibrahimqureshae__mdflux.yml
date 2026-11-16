@@ -1,0 +1,85 @@
+id: ibrahimqureshae__mdflux
+name: mdflux
+owner: ibrahimqureshae
+repo: ibrahimqureshae/mdflux
+url: https://github.com/ibrahimqureshae/mdflux
+homepage: https://ibrahimqureshae.github.io/mdflux/
+description: "Turn any document into clean, AI-ready Markdown. Local-first desktop app: reads scanned PDFs, batches folders, runs offline, and uses far fewer tokens than vision models."
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - svelte
+  - tauri
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 586
+  forks: 46
+  openIssues: 5
+  pushedAt: 2026-11-14T01:50:36Z
+  createdAt: 2026-06-21T12:13:45Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Svelte
+    - Rust
+    - HTML
+    - TypeScript
+    - Shell
+  latestRelease:
+    tag: v0.3.1
+    publishedAt: 2026-10-22T20:49:06Z
+  defaultBranch: main
+  headSha: 45bff8197c7a52fe2f1b0e2bc352833e8e4af6ba
+  isTemplate: false
+  topics:
+    - desktop-app
+    - document-conversion
+    - llm
+    - local-first
+    - markdown
+    - markitdown
+    - ocr
+    - offline
+    - pdf-to-markdown
+    - rag
+    - rust
+    - svelte
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 11
+    total: 70
+    deps: 662
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:38.092Z

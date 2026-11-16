@@ -1,0 +1,45 @@
+{
+  "name": "paginations-06",
+  "title": "Paginación 6",
+  "description": "Bloque «Paginación» de TailGrids (HTML + Tailwind, versión libre), convertido a React.",
+  "library": "tailgrids",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "tailgrids",
+    "paginations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Paginations06",
+  "files": [
+    "paginations-06.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Previous"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/TailGrids/tailgrids/blob/legacy/core-components/paginations/pagination-06.html",
+    "repo": "https://github.com/TailGrids/tailgrids",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TailGrids"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

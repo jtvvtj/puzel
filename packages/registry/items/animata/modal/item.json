@@ -1,0 +1,54 @@
+{
+  "name": "modal",
+  "title": "Modal",
+  "description": "A modal is a dialog that overlays the primary content with a window, drawing the user's attention exclusively to specific information.",
+  "library": "animata",
+  "categories": [
+    "effect",
+    "dialog"
+  ],
+  "tags": [
+    "animata",
+    "overlay"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Modal",
+  "files": [
+    "modal.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "modalSize": {
+      "type": "select",
+      "label": "Modal Size",
+      "options": [
+        "sm",
+        "lg"
+      ],
+      "default": "sm"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/overlay/modal",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (morphhyy)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

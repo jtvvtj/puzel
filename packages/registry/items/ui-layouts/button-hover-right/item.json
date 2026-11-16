@@ -1,0 +1,42 @@
+{
+  "name": "button-hover-right",
+  "title": "Button Hover Right",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "button"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonHoverRight",
+  "files": [
+    "btn-hover-right.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Visitar"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/button-hover-right",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

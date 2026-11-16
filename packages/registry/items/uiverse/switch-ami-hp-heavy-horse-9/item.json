@@ -1,0 +1,47 @@
+{
+  "name": "switch-ami-hp-heavy-horse-9",
+  "title": "Interruptor Heavy Horse",
+  "description": "Interruptor de Uiverse.io creado por ami-hp. Etiquetas: minimalist, switch, toggle, svg, light&dark, switcher, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "minimalist",
+    "switch",
+    "toggle",
+    "svg",
+    "light&dark",
+    "switcher",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchAmiHpHeavyHorse9",
+  "files": [
+    "switch-ami-hp-heavy-horse-9.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ami-hp/heavy-horse-9",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ami-hp",
+    "attribution": "From Uiverse.io by ami-hp"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "avatar-bordered",
+  "title": "Avatar · Bordered",
+  "description": "Ejemplo «Bordered» del componente avatar de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [
+    "flowbite",
+    "avatar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AvatarBordered",
+  "files": [
+    "avatar-bordered.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/avatar/#avatar-bordered",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

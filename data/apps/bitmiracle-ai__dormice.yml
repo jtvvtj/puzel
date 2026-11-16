@@ -1,0 +1,71 @@
+id: bitmiracle-ai__dormice
+name: Dormice
+owner: BitMiracle-AI
+repo: BitMiracle-AI/Dormice
+url: https://github.com/BitMiracle-AI/Dormice
+homepage: null
+description: The SQLite of agent sandboxes — self-hosted, E2B-compatible. One machine, sandboxes that live forever, idle costs nothing.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1891
+  forks: 127
+  openIssues: 56
+  pushedAt: 2026-11-12T05:12:53Z
+  createdAt: 2026-07-08T13:02:44Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - Shell
+    - Python
+    - JavaScript
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 771dc1cddc1a067d2e068e06dfef48528a4a0467
+  isTemplate: false
+  topics:
+    - agents
+    - ai-agents
+    - code-execution
+    - docker
+    - e2b
+    - gvisor
+    - sandbox
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 13.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:28.809Z

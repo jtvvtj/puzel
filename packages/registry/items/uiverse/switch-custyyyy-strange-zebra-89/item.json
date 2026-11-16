@@ -1,0 +1,41 @@
+{
+  "name": "switch-custyyyy-strange-zebra-89",
+  "title": "Interruptor Strange Zebra",
+  "description": "Interruptor de Uiverse.io creado por Custyyyy. Etiquetas: switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchCustyyyyStrangeZebra89",
+  "files": [
+    "switch-custyyyy-strange-zebra-89.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Custyyyy/strange-zebra-89",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Custyyyy",
+    "attribution": "From Uiverse.io by Custyyyy"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "rating",
+  "title": "Rating",
+  "description": "Star rating component with half-values, multiple icons, and keyboard navigation",
+  "library": "boldkit",
+  "categories": [
+    "navigation",
+    "icon"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Rating",
+  "files": [
+    "rating.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "value": {
+      "type": "number"
+    },
+    "defaultValue": {
+      "type": "number"
+    },
+    "max": {
+      "type": "number"
+    },
+    "precision": {
+      "type": "number"
+    },
+    "readOnly": {
+      "type": "boolean"
+    },
+    "disabled": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/rating",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

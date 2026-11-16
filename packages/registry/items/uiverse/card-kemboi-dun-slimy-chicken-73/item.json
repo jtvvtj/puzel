@@ -1,0 +1,50 @@
+{
+  "name": "card-kemboi-dun-slimy-chicken-73",
+  "title": "Tarjeta Slimy Chicken",
+  "description": "Tarjeta de Uiverse.io creado por Kemboi-Dun. Etiquetas: simple, minimalist, card, hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "minimalist",
+    "card",
+    "hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardKemboiDunSlimyChicken73",
+  "files": [
+    "card-kemboi-dun-slimy-chicken-73.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Kemboi-Dun/slimy-chicken-73",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kemboi-Dun",
+    "attribution": "From Uiverse.io by Kemboi-Dun"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

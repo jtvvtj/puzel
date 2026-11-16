@@ -1,0 +1,87 @@
+id: cogwheel0__conduit
+name: conduit
+owner: cogwheel0
+repo: cogwheel0/conduit
+url: https://github.com/cogwheel0/conduit
+homepage: https://conduit.mobile
+description: Native iOS and Android client for Open WebUI, direct OpenAI-compatible, Ollama, and Hermes agents.
+kind: app
+platforms:
+  - ios
+  - android
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - flutter
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2452
+  forks: 281
+  openIssues: 49
+  pushedAt: 2026-11-13T19:55:11Z
+  createdAt: 2025-08-09T19:46:53Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Swift
+    - Kotlin
+    - Python
+    - Rust
+    - JavaScript
+  latestRelease:
+    tag: v4.3.1
+    publishedAt: 2026-11-11T07:55:42Z
+  defaultBranch: main
+  headSha: bb45f2c0a36f89ab6ea010ba2bbc0f5de8afef56
+  isTemplate: false
+  topics:
+    - ollama
+    - openwebui
+    - selfhosted
+    - ai-agents
+    - ai-assistant
+    - android
+    - chat
+    - chatbot
+    - cross-platform
+    - dart
+    - flutter
+    - ios
+    - llm
+    - llm-client
+    - mobile-app
+    - open-webui
+    - openai
+    - openrouter
+    - privacy
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 14.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:19.015Z

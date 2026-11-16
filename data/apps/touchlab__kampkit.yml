@@ -1,0 +1,59 @@
+id: touchlab__kampkit
+name: KaMPKit
+owner: touchlab
+repo: touchlab/KaMPKit
+url: https://github.com/touchlab/KaMPKit
+homepage: https://touchlab.co/
+description: KaMP Kit by Touchlab. A collection of code & tools designed to get your mobile team started quickly w/Kotlin Multiplatform
+kind: template
+platforms:
+  - android
+categories: []
+stack:
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2450
+  forks: 207
+  openIssues: 0
+  pushedAt: 2026-10-26T01:17:05Z
+  createdAt: 2019-12-12T19:33:24Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Swift
+  latestRelease: null
+  defaultBranch: main
+  headSha: 4af02006be4be589e6848f097a92d97539300821
+  isTemplate: true
+  topics:
+    - kotlin
+    - kotlin-multiplatform
+    - kotlin-native
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 14.1
+  recency: 20
+  scorecard: 6
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:27.177Z

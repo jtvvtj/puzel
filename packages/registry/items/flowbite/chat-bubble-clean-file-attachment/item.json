@@ -1,0 +1,46 @@
+{
+  "name": "chat-bubble-clean-file-attachment",
+  "title": "Burbuja de chat · Clean file attachment",
+  "description": "Ejemplo «Clean file attachment» del componente burbuja de chat de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "card",
+    "list"
+  ],
+  "tags": [
+    "flowbite",
+    "chat-bubble"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChatBubbleCleanFileAttachment",
+  "files": [
+    "chat-bubble-clean-file-attachment.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Flowbite Terms & Conditions"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 220,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/chat-bubble/#clean-file-attachment",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "table-1",
+  "title": "Basic table",
+  "description": "Particle de Table de coss ui.",
+  "library": "coss",
+  "categories": [
+    "table"
+  ],
+  "tags": [
+    "table",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Table1",
+  "files": [
+    "p-table-1.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/badge",
+    "coss/table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,83 @@
+id: xiayutian11__maskit
+name: maskit
+owner: xiaYuTian11
+repo: xiaYuTian11/maskit
+url: https://github.com/xiaYuTian11/maskit
+homepage: null
+description: 数据面具 Data Maskit — 专为大模型打造的本地隐私脱敏网关（请求自动打码，回复流式还原；支持 Cursor / Claude Code / Codex / Pi 等任意可配 Base URL 工具）
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+stack:
+  - tauri
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 341
+  forks: 51
+  openIssues: 2
+  pushedAt: 2026-11-12T07:51:47Z
+  createdAt: 2026-09-09T12:36:06Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - Rust
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v0.16.2
+    publishedAt: 2026-11-12T08:01:51Z
+  defaultBranch: master
+  headSha: 626a0defd5321786fc727036521721b778a9c933
+  isTemplate: false
+  topics:
+    - anthropic
+    - claude-code
+    - cursor
+    - data-masking
+    - llm
+    - mitmproxy
+    - openai
+    - pii
+    - privacy
+    - proxy
+    - security
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 1
+    total: 44
+    deps: 791
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 6.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:57.565Z

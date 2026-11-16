@@ -1,0 +1,81 @@
+id: bex-co__bex
+name: bex
+owner: bex-co
+repo: bex-co/bex
+url: https://github.com/bex-co/bex
+homepage: https://bex.co
+description: The open-source Render alternative — AI-native. Git push → build → deploy on your own infrastructure; agents are first-class users.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - go
+  - typescript
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 578
+  forks: 65
+  openIssues: 4
+  pushedAt: 2026-11-14T00:55:37Z
+  createdAt: 2024-04-30T01:49:56Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - Python
+    - JavaScript
+    - PLpgSQL
+  latestRelease:
+    tag: bex-cli/v0.6.0
+    publishedAt: 2026-11-13T03:29:07Z
+  defaultBranch: main
+  headSha: f42c26a9c1b9f321b93cc3e22315e150e75e391e
+  isTemplate: false
+  topics:
+    - deploy
+    - gitops
+    - golang
+    - hetzner
+    - kubernetes
+    - kubernetes-operator
+    - paas
+    - ai-agents
+    - heroku-alternative
+    - mcp
+    - platform-engineering
+    - render-alternative
+    - self-hosted
+    - deploy-from-git
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: pending
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 8.9
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:38.903Z

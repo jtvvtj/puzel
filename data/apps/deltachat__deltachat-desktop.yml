@@ -1,0 +1,83 @@
+id: deltachat__deltachat-desktop
+name: deltachat-desktop
+owner: deltachat
+repo: deltachat/deltachat-desktop
+url: https://github.com/deltachat/deltachat-desktop
+homepage: null
+description: Decentralized private messenger with chat-shared tools and games for Desktop
+kind: app
+platforms:
+  - desktop
+categories:
+  - chat
+  - email
+stack:
+  - electron
+  - typescript
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1650
+  forks: 256
+  openIssues: 36
+  pushedAt: 2026-11-13T16:07:12Z
+  createdAt: 2018-08-20T18:02:34Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - JavaScript
+    - CSS
+    - Shell
+    - Python
+  latestRelease:
+    tag: v2.65.0
+    publishedAt: 2026-10-27T15:32:46Z
+  defaultBranch: main
+  headSha: dcb1c3fb8bcc261e9b2f274c9cd51851883eba2a
+  isTemplate: false
+  topics:
+    - chat
+    - autocrypt
+    - e2ee
+    - imap
+    - smtp
+    - electron
+    - typescript
+    - deltachat-desktop
+    - email
+    - federated
+    - instant-messaging
+    - messenger
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 12
+    total: 29
+    deps: 894
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 9.8
+  ci: 10
+  license: 8
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:02.640Z

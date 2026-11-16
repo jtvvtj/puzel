@@ -1,0 +1,44 @@
+{
+  "name": "cool-mode-custom",
+  "title": "Cool Mode · custom",
+  "description": "Example showing customized cool mode effects.",
+  "library": "magicui",
+  "categories": [
+    "effect",
+    "button"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "cool-mode"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CoolModeCustom",
+  "files": [
+    "cool-mode-custom.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/cool-mode",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/cool-mode",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

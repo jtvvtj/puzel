@@ -1,0 +1,63 @@
+id: remarkjs__remark
+name: remark
+owner: remarkjs
+repo: remarkjs/remark
+url: https://github.com/remarkjs/remark
+homepage: https://remark.js.org
+description: markdown processor powered by plugins part of the @unifiedjs collective
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 9042
+  forks: 389
+  openIssues: 1
+  pushedAt: 2026-09-27T13:21:39Z
+  createdAt: 2014-07-28T19:35:14Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+  latestRelease:
+    tag: remark-cli@12.0.0
+    publishedAt: 2023-09-18T09:46:45Z
+  defaultBranch: main
+  headSha: 1146b3a274fc1f4607111e5d6607a3a769a0e89a
+  isTemplate: false
+  topics:
+    - markdown
+    - ast
+    - javascript
+    - unified
+    - remark
+    - commonmark
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 18.8
+  recency: 16
+  scorecard: 6.5
+  ci: 2
+  license: 10
+  forks: 3.2
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:01.285Z

@@ -1,0 +1,50 @@
+{
+  "name": "checkbox-nanda248-wonderful-bear-26",
+  "title": "Checkbox Wonderful Bear",
+  "description": "Checkbox de Uiverse.io creado por nanda248. Etiquetas: checkbox, engine, start/stop.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "engine",
+    "start/stop"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxNanda248WonderfulBear26",
+  "files": [
+    "checkbox-nanda248-wonderful-bear-26.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "ENGINE"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/nanda248/wonderful-bear-26",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "nanda248",
+    "attribution": "From Uiverse.io by nanda248"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

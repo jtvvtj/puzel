@@ -1,0 +1,79 @@
+id: kanbn__kan
+name: kan
+owner: kanbn
+repo: kanbn/kan
+url: https://github.com/kanbn/kan
+homepage: https://kan.bn
+description: The open source Trello alternative.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - auth
+stack:
+  - nextjs
+  - react
+  - nestjs
+  - drizzle
+  - tailwind
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 5982
+  forks: 546
+  openIssues: 102
+  pushedAt: 2026-11-13T17:13:32Z
+  createdAt: 2023-10-27T20:50:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - PLpgSQL
+    - JavaScript
+    - Dockerfile
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 8e071ef7cba8b56eb6d25ea798dece1631606b13
+  isTemplate: false
+  topics:
+    - drizzle-orm
+    - nextjs
+    - open-source
+    - tailwindcss
+    - turborepo
+    - typescript
+    - zod
+    - better-auth
+    - nestjs
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 17.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:14.928Z

@@ -1,0 +1,84 @@
+id: erickochen__purple
+name: purple
+owner: erickochen
+repo: erickochen/purple
+url: https://github.com/erickochen/purple
+homepage: https://getpurple.sh
+description: Free, open-source terminal SSH manager and SSH config editor in Rust for macOS and Linux that keeps ~/.ssh/config in sync with 18 cloud providers, monitors live SSH tunnels and manages Docker and Podman containers fleet-wide. Plus scp, Vault SSH certs and an MCP server for AI agents.
+kind: app
+platforms:
+  - cli
+categories:
+  - ai
+stack:
+  - rust
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 775
+  forks: 43
+  openIssues: 7
+  pushedAt: 2026-11-11T13:39:50Z
+  createdAt: 2026-02-19T16:30:18Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - HTML
+    - Python
+    - Nix
+    - JavaScript
+  latestRelease:
+    tag: v3.34.2
+    publishedAt: 2026-11-04T05:43:16Z
+  defaultBranch: master
+  headSha: cf03efa52eb58f3b4a57a3e3c3193c9bbf5b9f02
+  isTemplate: false
+  topics:
+    - ssh
+    - ssh-config
+    - tui
+    - devops
+    - rust
+    - ssh-client
+    - cloud-sync
+    - cli
+    - homelab
+    - mcp
+    - ssh-tunnel
+    - hashicorp-vault
+    - ratatui
+    - ssh-manager
+    - terminal
+    - docker
+    - podman
+    - ssh-bookmarks
+    - ssh-config-editor
+    - termius-alternative
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.9
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:16.049Z

@@ -1,0 +1,75 @@
+id: aaif-goose__goose
+name: goose
+owner: aaif-goose
+repo: aaif-goose/goose
+url: https://github.com/aaif-goose/goose
+homepage: https://goose-docs.ai/
+description: an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - rust
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 56580
+  forks: 6586
+  openIssues: 394
+  pushedAt: 2026-11-14T03:56:38Z
+  createdAt: 2024-08-23T19:03:36Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Python
+    - JavaScript
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v1.59.1
+    publishedAt: 2026-11-14T06:50:12Z
+  defaultBranch: main
+  headSha: 2365bc5e898a38133c373eef2d1357416acd66e2
+  isTemplate: false
+  topics:
+    - mcp
+    - acp
+    - ai
+    - ai-agents
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.9
+  scorecardDate: 2026-11-13T19:06:50Z
+  scorecardVulns: 0
+  osv:
+    critical: 6
+    criticalUnfixed: 0
+    high: 48
+    total: 126
+    deps: 3446
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 8.9
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:55.037Z

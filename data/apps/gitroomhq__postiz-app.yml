@@ -1,0 +1,89 @@
+id: gitroomhq__postiz-app
+name: postiz-app
+owner: gitroomhq
+repo: gitroomhq/postiz-app
+url: https://github.com/gitroomhq/postiz-app
+homepage: https://postiz.com
+description: 📨 The ultimate agentic social media scheduling tool 🤖
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - analytics
+  - ai
+stack:
+  - nextjs
+  - react
+  - nestjs
+  - prisma
+  - tailwind
+  - stripe
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 41546
+  forks: 7932
+  openIssues: 131
+  pushedAt: 2026-11-13T18:28:22Z
+  createdAt: 2023-07-08T17:24:22Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: v2.26.0
+    publishedAt: 2026-11-13T18:28:23Z
+  defaultBranch: main
+  headSha: 132859f32d854830ce44b509da87409c3ec10a77
+  isTemplate: false
+  topics:
+    - typescript
+    - nextjs
+    - redis
+    - open-source
+    - oss
+    - scheduling-tool
+    - social-media-scheduling-tool
+    - open-source-social-media-scheduling-tool
+    - postiz-cloud
+    - postiz-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 12
+    total: 75
+    deps: 3736
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 24.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:01.537Z

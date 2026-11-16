@@ -1,0 +1,45 @@
+{
+  "name": "button-dvirpro-stupid-impala-26",
+  "title": "Botón Stupid Impala",
+  "description": "Botón de Uiverse.io creado por dvirpro. Etiquetas: simple, icon, red, button, like.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "icon",
+    "red",
+    "button",
+    "like"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonDvirproStupidImpala26",
+  "files": [
+    "button-dvirpro-stupid-impala-26.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/dvirpro/stupid-impala-26",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "dvirpro",
+    "attribution": "From Uiverse.io by dvirpro"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

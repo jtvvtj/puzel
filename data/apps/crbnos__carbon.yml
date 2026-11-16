@@ -1,0 +1,97 @@
+id: crbnos__carbon
+name: carbon
+owner: crbnos
+repo: crbnos/carbon
+url: https://github.com/crbnos/carbon
+homepage: https://carbon.ms
+description: Open-source manufacturing ERP, MES and QMS. Quoting, MRP, inventory, shop floor, quality and lot/serial traceability on one Postgres schema, with a REST API and MCP server. Self-host or use Carbon Cloud.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - ai
+  - crm-erp
+stack:
+  - remix
+  - rust
+  - supabase
+  - postgres
+  - typescript
+  - vite
+  - docker
+  - react
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 2827
+  forks: 396
+  openIssues: 83
+  pushedAt: 2026-11-13T18:28:06Z
+  createdAt: 2024-06-03T10:43:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PLpgSQL
+    - Rust
+    - CSS
+    - Shell
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: c317d0fae9d2195f4c0512567f7b2c8393368b95
+  isTemplate: false
+  topics:
+    - erp
+    - manufacturing
+    - supabase
+    - typescript
+    - lean
+    - mes
+    - qms
+    - postgresql
+    - react-router
+    - mcp-server
+    - ai-agents
+    - bill-of-materials
+    - inventory-management
+    - manufacturing-execution-system
+    - mrp
+    - open-source-erp
+    - production-planning
+    - quality-management-system
+    - self-hosted
+    - traceability
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 4
+    total: 44
+    deps: 3055
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 14.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.2
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -4
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:14.780Z

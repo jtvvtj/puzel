@@ -1,0 +1,40 @@
+{
+  "name": "scroller-navigation",
+  "title": "Scroller Navigation",
+  "description": "Variante de Scroller (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollerNavigationDemo",
+  "files": [
+    "scroller-navigation.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/scroller"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/scroller",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

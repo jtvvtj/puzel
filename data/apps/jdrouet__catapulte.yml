@@ -1,0 +1,75 @@
+id: jdrouet__catapulte
+name: catapulte
+owner: jdrouet
+repo: jdrouet/catapulte
+url: https://github.com/jdrouet/catapulte
+homepage: null
+description: Rust implementation of catapulte email sender
+kind: template
+platforms:
+  - web
+categories:
+  - email
+stack:
+  - rust
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 152
+  forks: 10
+  openIssues: 5
+  pushedAt: 2026-11-13T14:26:48Z
+  createdAt: 2020-05-23T20:33:39Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - JavaScript
+    - Dockerfile
+    - PLpgSQL
+    - Just
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-11-11T19:30:41Z
+  defaultBranch: main
+  headSha: 43f88f184dcc15d00de5dfd3ce6075450a02219b
+  isTemplate: false
+  topics:
+    - email
+    - smtp
+    - template
+    - mjml
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 4
+    deps: 445
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:47:13.663Z

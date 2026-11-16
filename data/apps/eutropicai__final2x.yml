@@ -1,0 +1,83 @@
+id: eutropicai__final2x
+name: Final2x
+owner: EutropicAI
+repo: EutropicAI/Final2x
+url: https://github.com/EutropicAI/Final2x
+homepage: null
+description: a cross-platform image super-resolution tool
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - vue
+  - electron
+  - typescript
+  - vite
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 7409
+  forks: 526
+  openIssues: 1
+  pushedAt: 2026-11-02T11:00:55Z
+  createdAt: 2023-06-19T02:31:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - Vue
+    - JavaScript
+    - HTML
+    - Makefile
+  latestRelease:
+    tag: v4.1.0
+    publishedAt: 2026-09-30T16:57:48Z
+  defaultBranch: main
+  headSha: 49df6de987b2f577c6b621d1315a1113d071ccaa
+  isTemplate: false
+  topics:
+    - cross-platform
+    - electron
+    - typescript
+    - vue3
+    - i18n
+    - computer-vision
+    - super-resolution
+    - image-processing
+    - pytorch
+    - low-level-vision
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 36
+    total: 109
+    deps: 98
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:52.282Z

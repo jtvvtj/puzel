@@ -1,0 +1,49 @@
+{
+  "name": "loader-stealthworm-pink-duck-62",
+  "title": "Loader Pink Duck",
+  "description": "Loader de Uiverse.io creado por StealthWorm. Etiquetas: loading, interstellar, black hole.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "interstellar",
+    "black hole"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderStealthwormPinkDuck62",
+  "files": [
+    "loader-stealthworm-pink-duck-62.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "loading..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/StealthWorm/pink-duck-62",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "StealthWorm",
+    "attribution": "From Uiverse.io by StealthWorm"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

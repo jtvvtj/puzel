@@ -1,0 +1,52 @@
+{
+  "name": "dialog",
+  "title": "Dialog",
+  "description": "A modal dialog component with smooth entrance and exit animations.",
+  "library": "motion-primitives",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dialog",
+  "files": [
+    "dialog.tsx",
+    "use-prevent-scroll.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "defaultOpen": {
+      "type": "boolean",
+      "label": "Abierto al inicio",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/dialog",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

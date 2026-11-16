@@ -1,0 +1,78 @@
+id: kovidgoyal__calibre
+name: calibre
+owner: kovidgoyal
+repo: kovidgoyal/calibre
+url: https://github.com/kovidgoyal/calibre
+homepage: https://calibre-ebook.com
+description: The official source code repository for the calibre ebook manager
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 26428
+  forks: 2756
+  openIssues: 0
+  pushedAt: 2026-11-13T12:01:32Z
+  createdAt: 2013-05-28T10:03:23Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C
+    - C++
+    - HTML
+    - Shell
+    - XSLT
+  latestRelease:
+    tag: v9.18.0
+    publishedAt: 2026-11-06T02:37:50Z
+  defaultBranch: master
+  headSha: 0e52b9571fba2639d39824ea8e7374f4914d3315
+  isTemplate: false
+  topics:
+    - ebook-manager
+    - calibre
+    - python
+    - ebook
+    - ebooks
+    - ebook-reader
+    - ebook-formats
+    - epub
+    - kindle
+    - epub-generation
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 1
+    deps: 68
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 22.7
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 8
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:55.265Z

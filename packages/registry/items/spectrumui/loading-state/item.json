@@ -1,0 +1,42 @@
+{
+  "name": "loading-state",
+  "title": "Loading State",
+  "description": "A pixel-grid loader with a shimmering label and live elapsed timer.",
+  "library": "spectrumui",
+  "categories": [
+    "loader",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoadingState",
+  "files": [
+    "loading-state.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text",
+      "default": "Churning"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

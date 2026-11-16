@@ -1,0 +1,41 @@
+{
+  "name": "pricing-01",
+  "title": "Pricing 01",
+  "description": "A pricing section.",
+  "library": "eldora-ui",
+  "categories": [
+    "pricing"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "pricing-01.tsx",
+    "pricing.tsx"
+  ],
+  "dependencies": [
+    "motion/react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/blocks",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

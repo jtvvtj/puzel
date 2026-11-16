@@ -1,0 +1,73 @@
+{
+  "name": "splitting-text",
+  "title": "Splitting Text",
+  "description": "Text splits into characters or words with individual animation control",
+  "library": "cnippet",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "text animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SplittingText",
+  "files": [
+    "splitting-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "splitBy": {
+      "type": "select",
+      "options": [
+        "chars",
+        "words",
+        "lines"
+      ]
+    },
+    "preset": {
+      "type": "select",
+      "options": [
+        "fade",
+        "slide-up",
+        "slide-down",
+        "blur",
+        "scale"
+      ]
+    },
+    "staggerDuration": {
+      "type": "number"
+    },
+    "trigger": {
+      "type": "boolean"
+    },
+    "segmentClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/splitting-text",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

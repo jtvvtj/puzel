@@ -1,0 +1,60 @@
+{
+  "name": "stat-group-03",
+  "title": "Stat Group 03",
+  "description": "A row of metrics where picking one charts it by day against the previous period.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StatGroup3",
+  "files": [
+    "stat-group-03.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/chart",
+    "dashboardblocks/chart-panel",
+    "dashboardblocks/stat-group",
+    "shadcn/card",
+    "shadcn/tabs"
+  ],
+  "props": {
+    "currentLabel": {
+      "type": "text"
+    },
+    "placeholders": {
+      "type": "number"
+    },
+    "previousLabel": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

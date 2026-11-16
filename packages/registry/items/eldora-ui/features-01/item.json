@@ -1,0 +1,44 @@
+{
+  "name": "features-01",
+  "title": "Features 01",
+  "description": "Features section with accordion and image carousel.",
+  "library": "eldora-ui",
+  "categories": [
+    "feature"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "features-01.tsx",
+    "features.tsx",
+    "section.tsx"
+  ],
+  "dependencies": [
+    "motion/react",
+    "@radix-ui/react-accordion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/blocks",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

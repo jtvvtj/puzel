@@ -1,0 +1,71 @@
+id: containers__podman-compose
+name: podman-compose
+owner: containers
+repo: containers/podman-compose
+url: https://github.com/containers/podman-compose
+homepage: null
+description: a script to run docker-compose.yml using podman
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 6260
+  forks: 636
+  openIssues: 207
+  pushedAt: 2026-11-13T19:45:25Z
+  createdAt: 2019-03-04T08:52:30Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+    - Gherkin
+    - Jinja
+  latestRelease:
+    tag: v1.6.0
+    publishedAt: 2026-06-03T21:34:15Z
+  defaultBranch: main
+  headSha: 9063c48c0efca6cdcdf93c5fe142921fe4d100f1
+  isTemplate: false
+  topics:
+    - podman
+    - docker-compose
+    - linux-containers
+    - rootless-containers
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 14
+    total: 50
+    deps: 40
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 17.5
+  recency: 20
+  scorecard: 8
+  ci: 2
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:44.553Z

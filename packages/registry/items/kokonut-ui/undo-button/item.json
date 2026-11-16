@@ -1,0 +1,49 @@
+{
+  "name": "undo-button",
+  "title": "Undo Button",
+  "description": "An action button that gives you a few seconds to take it back, with the time left drawn around its own edge.",
+  "library": "kokonut-ui",
+  "categories": [
+    "button"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "UndoButton",
+  "files": [
+    "undo-button.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text"
+    },
+    "doneLabel": {
+      "type": "text"
+    },
+    "duration": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/undo-button",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

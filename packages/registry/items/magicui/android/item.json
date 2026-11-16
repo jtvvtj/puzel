@@ -1,0 +1,53 @@
+{
+  "name": "android",
+  "title": "Android",
+  "description": "A mockup of an Android device.",
+  "library": "magicui",
+  "categories": [
+    "media",
+    "mobile-screen"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Android",
+  "files": [
+    "android.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "width": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "src": {
+      "type": "text"
+    },
+    "videoSrc": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/android",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

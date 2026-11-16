@@ -1,0 +1,79 @@
+id: sulu__sulu
+name: sulu
+owner: sulu
+repo: sulu/sulu
+url: https://github.com/sulu/sulu
+homepage: https://sulu.io
+description: Core framework that implements the functionality of the Sulu content management system
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - blog-cms
+stack:
+  - react
+  - symfony
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1361
+  forks: 372
+  openIssues: 499
+  pushedAt: 2026-11-10T07:56:30Z
+  createdAt: 2013-10-18T12:57:02Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - SCSS
+    - Twig
+    - CSS
+    - VCL
+  latestRelease:
+    tag: 3.0.11
+    publishedAt: 2026-10-29T16:39:11Z
+  defaultBranch: "3.0"
+  headSha: 39a24e12b9a464efcecc8d02067ea97b5f92c938
+  isTemplate: false
+  topics:
+    - php
+    - symfony
+    - sulu
+    - cms
+    - cmf
+    - admin
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 11
+    deps: 2
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 9.9
+  ci: 2
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:46.090Z

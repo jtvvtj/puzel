@@ -1,0 +1,85 @@
+id: mattenarle10__markamd
+name: markamd
+owner: mattenarle10
+repo: mattenarle10/markamd
+url: https://github.com/mattenarle10/markamd
+homepage: https://markamd.vercel.app
+description: local-first markdown editor with live preview, reading mode, diagrams, themes, and context bundles.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - design
+stack:
+  - react
+  - tauri
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 513
+  forks: 37
+  openIssues: 0
+  pushedAt: 2026-11-11T04:31:51Z
+  createdAt: 2026-05-13T09:19:55Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Rust
+    - JavaScript
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v1.7.11
+    publishedAt: 2026-11-11T04:41:47Z
+  defaultBranch: main
+  headSha: ead30ce75a102b29af84d5153c79b108e8713b8f
+  isTemplate: false
+  topics:
+    - live-preview
+    - local
+    - marka
+    - markdown
+    - md
+    - rust
+    - tauri
+    - desktop-app
+    - local-first
+    - markdown-editor
+    - open-source
+    - react
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 14
+    deps: 533
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 8.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:43.636Z

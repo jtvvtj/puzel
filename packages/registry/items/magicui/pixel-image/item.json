@@ -1,0 +1,56 @@
+{
+  "name": "pixel-image",
+  "title": "Pixel Image",
+  "description": "A component that displays an image with a pixelated effect, creating a retro aesthetic.",
+  "library": "magicui",
+  "categories": [
+    "media",
+    "effect"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PixelImage",
+  "files": [
+    "pixel-image.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "src": {
+      "type": "text"
+    },
+    "grayscaleAnimation": {
+      "type": "boolean"
+    },
+    "pixelFadeInDuration": {
+      "type": "number"
+    },
+    "maxAnimationDelay": {
+      "type": "number"
+    },
+    "colorRevealDelay": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/pixel-image",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

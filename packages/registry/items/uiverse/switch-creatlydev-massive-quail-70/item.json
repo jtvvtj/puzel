@@ -1,0 +1,43 @@
+{
+  "name": "switch-creatlydev-massive-quail-70",
+  "title": "Interruptor Massive Quail",
+  "description": "Interruptor de Uiverse.io creado por Creatlydev. Etiquetas: switch, light&dark, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "light&dark",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchCreatlydevMassiveQuail70",
+  "files": [
+    "switch-creatlydev-massive-quail-70.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Creatlydev/massive-quail-70",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Creatlydev",
+    "attribution": "From Uiverse.io by Creatlydev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "button-1",
+  "title": "Botón 1",
+  "description": "Botón de Mamba UI (componente button1), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Button1",
+  "files": [
+    "button-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Basic"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/button",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

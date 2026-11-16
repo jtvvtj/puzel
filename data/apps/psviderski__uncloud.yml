@@ -1,0 +1,81 @@
+id: psviderski__uncloud
+name: uncloud
+owner: psviderski
+repo: psviderski/uncloud
+url: https://github.com/psviderski/uncloud
+homepage: https://uncloud.run
+description: A lightweight tool for deploying and managing containerised applications across a network of Docker hosts. Bridging the gap between Docker and Kubernetes ✨
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 5612
+  forks: 184
+  openIssues: 72
+  pushedAt: 2026-11-06T11:22:23Z
+  createdAt: 2024-07-20T11:13:36Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - CSS
+    - Shell
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v0.22.0
+    publishedAt: 2026-11-06T10:48:11Z
+  defaultBranch: main
+  headSha: ffd93096f122d1420c6f72dfc0d69fd9d3ae8d09
+  isTemplate: false
+  topics:
+    - containers
+    - docker
+    - docker-compose
+    - golang
+    - orchestration
+    - self-hosted
+    - devops
+    - kubernetes
+    - deployment
+    - uncloud
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 10
+    criticalUnfixed: 0
+    high: 89
+    total: 297
+    deps: 1743
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 17.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:00.900Z

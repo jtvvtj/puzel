@@ -1,0 +1,50 @@
+{
+  "name": "recharts-radar-chart",
+  "title": "Recharts Radar Chart",
+  "description": "Radar chart component with filled and lines variants",
+  "library": "evilcharts",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilRadarChart",
+  "files": [
+    "recharts-radar-chart.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "evilcharts/recharts-background",
+    "evilcharts/recharts-chart",
+    "evilcharts/recharts-dot",
+    "evilcharts/recharts-legend",
+    "evilcharts/recharts-tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

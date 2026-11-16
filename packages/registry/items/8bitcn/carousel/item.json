@@ -1,0 +1,53 @@
+{
+  "name": "carousel",
+  "title": "8-bit Carousel",
+  "description": "A simple 8-bit carousel component",
+  "library": "8bitcn",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Carousel",
+  "files": [
+    "carousel.tsx"
+  ],
+  "dependencies": [
+    "embla-carousel-react"
+  ],
+  "registryDependencies": [
+    "8bitcn/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "orientation": {
+      "type": "select",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/carousel",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,40 @@
+.tgh-uiverse-button-reshades-purple-otter-7 .button {
+  width: 10em;
+  height: 3em;
+  background-color: #e8e8e810;
+  color: #e8e8e8;
+  border: 1.2px solid #e8e8e870;
+  border-radius: 15px;
+  transition: all 0.5s ease;
+}
+
+.tgh-uiverse-button-reshades-purple-otter-7 .button:hover {
+  border: 1.2px solid #4073ff;
+  background-color: #00000000;
+}
+
+.tgh-uiverse-button-reshades-purple-otter-7 .text {
+  margin-top: 10px
+}
+
+.tgh-uiverse-button-reshades-purple-otter-7 .svg {
+  filter: blur(20px);
+  z-index: -1;
+  opacity: 70%;
+  width: 6em;
+  animation: anim-tgh-uiverse-button-reshades-purple-otter-7 3s infinite;
+}
+
+@keyframes anim-tgh-uiverse-button-reshades-purple-otter-7 {
+  0% {
+    transform: translateY(-60px);
+  }
+
+  50% {
+    transform: translateY(-35px);
+  }
+
+  100% {
+    transform: translateY(-60px);
+  }
+}

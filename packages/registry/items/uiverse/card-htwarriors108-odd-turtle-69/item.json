@@ -1,0 +1,54 @@
+{
+  "name": "card-htwarriors108-odd-turtle-69",
+  "title": "Tarjeta Odd Turtle",
+  "description": "Tarjeta de Uiverse.io creado por htwarriors108. Etiquetas: card, hover, shadow, caller, hover effect, call reject, accept call, box-shadow.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover",
+    "shadow",
+    "caller",
+    "hover effect",
+    "call reject",
+    "accept call",
+    "box-shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardHtwarriors108OddTurtle69",
+  "files": [
+    "card-htwarriors108-odd-turtle-69.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Incoming Call"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/htwarriors108/odd-turtle-69",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "htwarriors108",
+    "attribution": "From Uiverse.io by htwarriors108"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

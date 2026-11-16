@@ -1,0 +1,76 @@
+id: filips123__pwasforfirefox
+name: PWAsForFirefox
+owner: filips123
+repo: filips123/PWAsForFirefox
+url: https://github.com/filips123/PWAsForFirefox
+homepage: https://pwasforfirefox.filips.si
+description: A tool to install, manage and use Progressive Web Apps (PWAs) in Mozilla Firefox
+kind: app
+platforms:
+  - web
+categories: []
+stack: []
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 3156
+  forks: 73
+  openIssues: 90
+  pushedAt: 2026-10-31T12:06:46Z
+  createdAt: 2021-06-11T20:15:16Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Rust
+    - HTML
+    - Fluent
+    - CSS
+    - SCSS
+  latestRelease:
+    tag: v2.20.1
+    publishedAt: 2026-10-09T19:29:11Z
+  defaultBranch: main
+  headSha: da7c19c40dc3b49e8dcefc818ba62e01a1bf1d77
+  isTemplate: false
+  topics:
+    - firefox
+    - firefox-addon
+    - firefox-extension
+    - userscript
+    - userchrome
+    - mozilla-firefox
+    - progressive-web-app
+    - pwa
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 11
+    criticalUnfixed: 0
+    high: 80
+    total: 215
+    deps: 1409
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 15
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:01.980Z

@@ -1,0 +1,48 @@
+{
+  "name": "input-denswastaken-stupid-jellyfish-26",
+  "title": "Campo Stupid Jellyfish",
+  "description": "Campo de Uiverse.io creado por denswastaken. Etiquetas: input, add.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "add"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputDenswastakenStupidJellyfish26",
+  "files": [
+    "input-denswastaken-stupid-jellyfish-26.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "ADD"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/denswastaken/stupid-jellyfish-26",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "denswastaken",
+    "attribution": "From Uiverse.io by denswastaken"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

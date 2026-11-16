@@ -1,0 +1,56 @@
+{
+  "name": "alert-6",
+  "title": "Warning alert",
+  "description": "Particle de Alert de coss ui.",
+  "library": "coss",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "alert",
+    "warning",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Alert6",
+  "files": [
+    "p-alert-6.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/alert"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Almacenamiento casi lleno"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Has usado el 90 % de tu espacio. Libera archivos o amplía tu plan."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

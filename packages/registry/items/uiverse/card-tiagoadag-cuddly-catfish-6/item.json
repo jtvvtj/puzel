@@ -1,0 +1,41 @@
+{
+  "name": "card-tiagoadag-cuddly-catfish-6",
+  "title": "Tarjeta Cuddly Catfish",
+  "description": "Tarjeta de Uiverse.io creado por Tiagoadag. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardTiagoadagCuddlyCatfish6",
+  "files": [
+    "card-tiagoadag-cuddly-catfish-6.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Tiagoadag/cuddly-catfish-6",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Tiagoadag",
+    "attribution": "From Uiverse.io by Tiagoadag"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

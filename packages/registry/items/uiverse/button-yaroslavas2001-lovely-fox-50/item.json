@@ -1,0 +1,47 @@
+{
+  "name": "button-yaroslavas2001-lovely-fox-50",
+  "title": "Botón Lovely Fox",
+  "description": "Botón de Uiverse.io creado por yaroslavas2001. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonYaroslavas2001LovelyFox50",
+  "files": [
+    "button-yaroslavas2001-lovely-fox-50.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Flowers"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/yaroslavas2001/lovely-fox-50",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "yaroslavas2001",
+    "attribution": "From Uiverse.io by yaroslavas2001"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

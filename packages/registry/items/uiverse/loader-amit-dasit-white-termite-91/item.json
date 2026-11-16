@@ -1,0 +1,41 @@
+{
+  "name": "loader-amit-dasit-white-termite-91",
+  "title": "Loader White Termite",
+  "description": "Loader de Uiverse.io creado por AmIt-DasIT. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAmitDasitWhiteTermite91",
+  "files": [
+    "loader-amit-dasit-white-termite-91.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AmIt-DasIT/white-termite-91",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AmIt-DasIT",
+    "attribution": "From Uiverse.io by AmIt-DasIT"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

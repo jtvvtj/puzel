@@ -1,0 +1,86 @@
+id: kiriwalawren__nixflix
+name: nixflix
+owner: kiriwalawren
+repo: kiriwalawren/nixflix
+url: https://github.com/kiriwalawren/nixflix
+homepage: https://kiriwalawren.github.io/nixflix
+description: NixOS Media Server Configuration
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack: []
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 611
+  forks: 45
+  openIssues: 7
+  pushedAt: 2026-11-13T23:29:58Z
+  createdAt: 2025-10-30T22:43:31Z
+  primaryLanguage: Nix
+  languages:
+    - Nix
+    - Shell
+    - Python
+    - Go
+  latestRelease:
+    tag: v5.0.0
+    publishedAt: 2026-11-11T18:44:42Z
+  defaultBranch: main
+  headSha: 7e4439a2651e6dbfe401f137524764303fbdc76b
+  isTemplate: false
+  topics:
+    - arr-stack
+    - homelab
+    - homelab-automation
+    - homelab-setup
+    - jellyfin
+    - media-server
+    - nix
+    - nixos
+    - self-hosted
+    - flake
+    - selfhosted
+    - lidarr
+    - prowlarr
+    - radarr
+    - sonarr
+    - seerr
+    - starr
+    - servarr
+    - nixflix
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 8
+    deps: 166
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 9.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:35.117Z

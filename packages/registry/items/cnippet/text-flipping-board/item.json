@@ -1,0 +1,58 @@
+{
+  "name": "text-flipping-board",
+  "title": "Text Flipping Board",
+  "description": "Split-flap board that flips each character through a charset to the new text",
+  "library": "cnippet",
+  "categories": [
+    "text-animation",
+    "layout"
+  ],
+  "tags": [
+    "text animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextFlippingBoard",
+  "files": [
+    "text-flipping-board.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "rows": {
+      "type": "number"
+    },
+    "cols": {
+      "type": "number"
+    },
+    "flipDuration": {
+      "type": "number"
+    },
+    "charset": {
+      "type": "text"
+    },
+    "cellClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/text-flipping-board",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

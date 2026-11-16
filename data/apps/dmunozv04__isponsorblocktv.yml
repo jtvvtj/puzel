@@ -1,0 +1,74 @@
+id: dmunozv04__isponsorblocktv
+name: iSponsorBlockTV
+owner: dmunozv04
+repo: dmunozv04/iSponsorBlockTV
+url: https://github.com/dmunozv04/iSponsorBlockTV
+homepage: null
+description: SponsorBlock client for all YouTube for TV clients.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 7140
+  forks: 313
+  openIssues: 53
+  pushedAt: 2026-11-10T21:07:44Z
+  createdAt: 2022-01-15T18:26:33Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v2.11.0
+    publishedAt: 2026-08-21T11:07:19Z
+  defaultBranch: main
+  headSha: 6a73a2d9e590f0cc7684036ca8fbf26812ceca0a
+  isTemplate: false
+  topics:
+    - python
+    - appletv
+    - youtube
+    - sponsorblock
+    - chromecast
+    - roku
+    - tizen-tv
+    - androidtv
+    - samsungtv
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 13
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:53.631Z

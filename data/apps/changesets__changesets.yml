@@ -1,0 +1,65 @@
+id: changesets__changesets
+name: changesets
+owner: changesets
+repo: changesets/changesets
+url: https://github.com/changesets/changesets
+homepage: https://changesets.dev
+description: 🦋 A tool to manage versioning and changelogs with a focus on monorepos
+kind: app
+platforms:
+  - web
+categories:
+  - analytics
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 12573
+  forks: 861
+  openIssues: 199
+  pushedAt: 2026-11-13T21:14:29Z
+  createdAt: 2019-03-21T22:33:37Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: "@changesets/cli@3.0.3"
+    publishedAt: 2026-09-14T15:27:19Z
+  defaultBranch: main
+  headSha: 9a035ec36045aeb6141dd0bbac9ab9e3c69ac0bc
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 452
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 20
+  recency: 20
+  scorecard: 11.6
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:59.282Z

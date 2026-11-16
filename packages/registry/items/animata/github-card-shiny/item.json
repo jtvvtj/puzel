@@ -1,0 +1,45 @@
+{
+  "name": "github-card-shiny",
+  "title": "GitHub Card - Shiny",
+  "description": "A card component where a shiny background follows the mouse when hovered, as seen in GitHub's homepage",
+  "library": "animata",
+  "categories": [
+    "card",
+    "background",
+    "cursor"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GithubCardShiny",
+  "files": [
+    "github-card-shiny.tsx",
+    "use-mouse-position.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/github-card-shiny",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

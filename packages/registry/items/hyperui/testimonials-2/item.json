@@ -1,0 +1,48 @@
+{
+  "name": "testimonials-2",
+  "title": "Testimonios: Grid of quotes, 3-up",
+  "description": "Testimonios de HyperUI (Testimonials). Grid of quotes, 3-up",
+  "library": "hyperui",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "testimonials"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Testimonials2",
+  "files": [
+    "testimonials-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Founder, Northwind Studio"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/testimonials",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

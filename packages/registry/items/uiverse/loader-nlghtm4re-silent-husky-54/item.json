@@ -1,0 +1,48 @@
+{
+  "name": "loader-nlghtm4re-silent-husky-54",
+  "title": "Loader Silent Husky",
+  "description": "Loader de Uiverse.io creado por NlghtM4re. Etiquetas: green, progress, progress bar, loader, shadow, download, neon, bars.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "green",
+    "progress",
+    "progress bar",
+    "loader",
+    "shadow",
+    "download",
+    "neon",
+    "bars"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderNlghtm4reSilentHusky54",
+  "files": [
+    "loader-nlghtm4re-silent-husky-54.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/NlghtM4re/silent-husky-54",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "NlghtM4re",
+    "attribution": "From Uiverse.io by NlghtM4re"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

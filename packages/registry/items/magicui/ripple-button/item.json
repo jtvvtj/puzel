@@ -1,0 +1,56 @@
+{
+  "name": "ripple-button",
+  "title": "Ripple Button",
+  "description": "An animated button with ripple useful for user engagement.",
+  "library": "magicui",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RippleButton",
+  "files": [
+    "ripple-button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Haz clic"
+    },
+    "rippleColor": {
+      "type": "color",
+      "label": "Color de la onda",
+      "default": "#ffffff"
+    },
+    "duration": {
+      "type": "text",
+      "label": "Duración",
+      "default": "600ms"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/ripple-button",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

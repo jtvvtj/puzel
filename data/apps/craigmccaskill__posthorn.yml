@@ -1,0 +1,76 @@
+id: craigmccaskill__posthorn
+name: posthorn
+owner: craigmccaskill
+repo: craigmccaskill/posthorn
+url: https://github.com/craigmccaskill/posthorn
+homepage: https://posthorn.dev
+description: Self-hosted email gateway between your apps and a transactional mail provider (Postmark, Resend, Mailgun, AWS SES, or outbound-SMTP). Three ingress shapes (HTTP form, HTTP API, SMTP). One Docker container, one TOML config.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - forms
+  - email
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 217
+  forks: 14
+  openIssues: 26
+  pushedAt: 2026-11-07T02:32:45Z
+  createdAt: 2026-04-27T22:44:47Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - MDX
+    - JavaScript
+    - CSS
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v2.0.1
+    publishedAt: 2026-09-29T14:34:33Z
+  defaultBranch: main
+  headSha: 3fbebde54bfdbc7da19546cbd71dd7c429bc28ac
+  isTemplate: false
+  topics:
+    - email-gateway
+    - postmark
+    - self-hosted
+    - smtp-relay
+    - go
+    - homelab
+    - docker
+    - email
+    - mail-gateway
+    - transactional-email
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:14.871Z

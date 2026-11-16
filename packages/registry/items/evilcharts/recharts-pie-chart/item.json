@@ -1,0 +1,52 @@
+{
+  "name": "recharts-pie-chart",
+  "title": "Recharts Pie Chart",
+  "description": "Pie chart component with donut, gradient, and glow effects",
+  "library": "evilcharts",
+  "categories": [
+    "background",
+    "chart",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilPieChart",
+  "files": [
+    "recharts-pie-chart.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "evilcharts/recharts-background",
+    "evilcharts/recharts-chart",
+    "evilcharts/recharts-legend",
+    "evilcharts/recharts-tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

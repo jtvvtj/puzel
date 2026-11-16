@@ -1,0 +1,83 @@
+id: hasso5703__alzeo
+name: alzeo
+owner: hasso5703
+repo: hasso5703/alzeo
+url: https://github.com/hasso5703/alzeo
+homepage: https://alzeo.ai
+description: "Alzeo is an open-source installer that turns an NVIDIA DGX Spark, or any GB10 machine (ASUS, Dell, HP, Lenovo, MSI, GIGABYTE, Acer), into a private AI server in one command: measured model lanes, OpenAI and Anthropic APIs, and a local cockpit."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 264
+  forks: 24
+  openIssues: 3
+  pushedAt: 2026-11-13T23:03:11Z
+  createdAt: 2026-08-15T09:23:10Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v1.48.0
+    publishedAt: 2026-11-13T23:03:14Z
+  defaultBranch: main
+  headSha: fafae782938b47a177ac2791db6007ee2f7bca40
+  isTemplate: false
+  topics:
+    - dgx-spark
+    - gb10
+    - local-llm
+    - nvfp4
+    - qwen
+    - sglang
+    - speculative-decoding
+    - ai-agents
+    - asus-ascent-gx10
+    - image-generation
+    - llm-inference
+    - local-ai
+    - nemotron
+    - nvidia
+    - openai-api
+    - opencode
+    - private-ai
+    - self-hosted
+    - video-generation
+    - vllm
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:49.082Z

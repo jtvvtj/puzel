@@ -1,0 +1,77 @@
+id: ran-isenberg__aws-lambda-handler-cookbook
+name: aws-lambda-handler-cookbook
+owner: ran-isenberg
+repo: ran-isenberg/aws-lambda-handler-cookbook
+url: https://github.com/ran-isenberg/aws-lambda-handler-cookbook
+homepage: https://ran-isenberg.github.io/aws-lambda-handler-cookbook/
+description: This repository provides a working, deployable, open source-based, serverless service blueprint with an AWS Lambda function and AWS CDK Python code with all the best practices and a complete CI/CD pipeline.
+kind: template
+platforms:
+  - web
+categories:
+  - devtools
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 685
+  forks: 59
+  openIssues: 0
+  pushedAt: 2026-11-12T18:41:47Z
+  createdAt: 2021-02-28T13:20:25Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v11.1.0
+    publishedAt: 2026-11-12T18:41:47Z
+  defaultBranch: main
+  headSha: 9f6ce908ef1e46a393bbe4655b8c5344676eb0d3
+  isTemplate: true
+  topics:
+    - serverless
+    - aws
+    - aws-lambda
+    - python
+    - cookbook
+    - best-practices
+    - template-repository
+    - template
+    - cdk
+    - pipeline
+    - blueprint
+    - serverless-aws
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.6
+  scorecardDate: 2026-11-12T18:20:57Z
+  scorecardVulns: 6
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 4
+    deps: 164
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 9.5
+  recency: 20
+  scorecard: 9.9
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:45:26.062Z

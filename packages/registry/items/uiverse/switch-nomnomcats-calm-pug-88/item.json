@@ -1,0 +1,44 @@
+{
+  "name": "switch-nomnomcats-calm-pug-88",
+  "title": "Interruptor Calm Pug",
+  "description": "Interruptor de Uiverse.io creado por NomNomcats. Etiquetas: simple, material design, blue, switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "blue",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchNomnomcatsCalmPug88",
+  "files": [
+    "switch-nomnomcats-calm-pug-88.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/NomNomcats/calm-pug-88",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "NomNomcats",
+    "attribution": "From Uiverse.io by NomNomcats"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

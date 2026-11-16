@@ -1,0 +1,74 @@
+{
+  "name": "sparkline",
+  "title": "Sparkline",
+  "description": "Tiny inline trend charts for tables and stat cards - line, area, and bar variants",
+  "library": "boldkit",
+  "categories": [
+    "dashboard",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sparkline",
+  "files": [
+    "sparkline.tsx"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "type": {
+      "type": "select",
+      "options": [
+        "line",
+        "area",
+        "bar"
+      ]
+    },
+    "color": {
+      "type": "color"
+    },
+    "height": {
+      "type": "number"
+    },
+    "showEndDot": {
+      "type": "boolean"
+    },
+    "strokeWidth": {
+      "type": "number"
+    },
+    "trend": {
+      "type": "select",
+      "options": [
+        "up",
+        "down",
+        "neutral"
+      ]
+    },
+    "animated": {
+      "type": "boolean"
+    },
+    "ariaLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/sparkline",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

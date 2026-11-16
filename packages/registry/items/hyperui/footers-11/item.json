@@ -1,0 +1,48 @@
+{
+  "name": "footers-11",
+  "title": "Footer: With call to action",
+  "description": "Footer de HyperUI (Footers). With call to action",
+  "library": "hyperui",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "footers"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footers11",
+  "files": [
+    "footers-11.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Copyright © 2022. All rights reserved."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/footers",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

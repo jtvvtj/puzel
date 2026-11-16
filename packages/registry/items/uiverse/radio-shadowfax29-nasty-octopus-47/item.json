@@ -1,0 +1,50 @@
+{
+  "name": "radio-shadowfax29-nasty-octopus-47",
+  "title": "Radio Nasty Octopus",
+  "description": "Radio de Uiverse.io creado por shadowfax29. Etiquetas: radio, planet, simple radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio",
+    "planet",
+    "simple radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioShadowfax29NastyOctopus47",
+  "files": [
+    "radio-shadowfax29-nasty-octopus-47.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "EARTH"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/shadowfax29/nasty-octopus-47",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadowfax29",
+    "attribution": "From Uiverse.io by shadowfax29"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,83 @@
+{
+  "name": "hero-3",
+  "title": "Hero 3",
+  "description": "Componente Hero 3 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "hero"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero3",
+  "files": [
+    "hero-3.tsx",
+    "logo-icon.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "logoText": {
+      "type": "text"
+    },
+    "signInText": {
+      "type": "text"
+    },
+    "signInHref": {
+      "type": "text"
+    },
+    "tagline": {
+      "type": "text"
+    },
+    "titleLine1": {
+      "type": "text"
+    },
+    "titleLine2": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "primaryCtaText": {
+      "type": "text"
+    },
+    "primaryCtaHref": {
+      "type": "text"
+    },
+    "secondaryCtaText": {
+      "type": "text"
+    },
+    "secondaryCtaHref": {
+      "type": "text"
+    },
+    "backgroundImage": {
+      "type": "color"
+    },
+    "scrollText": {
+      "type": "text"
+    },
+    "scrollHref": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

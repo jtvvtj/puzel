@@ -1,0 +1,43 @@
+{
+  "name": "switch-saiyed-tanvir-pretty-moose-9",
+  "title": "Interruptor Pretty Moose",
+  "description": "Interruptor de Uiverse.io creado por Saiyed-Tanvir. Etiquetas: switch, animated, lever.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "animated",
+    "lever"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchSaiyedTanvirPrettyMoose9",
+  "files": [
+    "switch-saiyed-tanvir-pretty-moose-9.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Saiyed-Tanvir/pretty-moose-9",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Saiyed-Tanvir",
+    "attribution": "From Uiverse.io by Saiyed-Tanvir"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

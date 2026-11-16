@@ -1,0 +1,90 @@
+id: ku9nov__faynosync
+name: faynoSync
+owner: ku9nov
+repo: ku9nov/faynoSync
+url: https://github.com/ku9nov/faynoSync
+homepage: https://faynosync.com
+description: "Self-hosted, open-source update server for desktop apps (Velopack, Electron, Tauri, native). Own your release pipeline: version metadata, stable/beta/nightly channels, S3 artifacts, simple checkVersion API."
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories: []
+stack:
+  - electron
+  - tauri
+  - go
+  - mongodb
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 160
+  forks: 5
+  openIssues: 0
+  pushedAt: 2026-11-05T15:29:14Z
+  createdAt: 2023-01-13T14:07:12Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - CSS
+    - Lua
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v2.9.0
+    publishedAt: 2026-11-05T08:33:05Z
+  defaultBranch: main
+  headSha: 72626564f79414fa61231a33f54f92dadfd380af
+  isTemplate: false
+  topics:
+    - api
+    - auto-update
+    - cross-platform
+    - desktop-app
+    - electron
+    - go
+    - self-hosted
+    - software-updates
+    - update-server
+    - electron-updater
+    - golang
+    - mongodb
+    - s3
+    - tauri
+    - tuf
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 8
+    deps: 691
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.2
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:34.367Z

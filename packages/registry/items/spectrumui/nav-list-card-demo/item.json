@@ -1,0 +1,40 @@
+{
+  "name": "nav-list-card-demo",
+  "title": "Nav List Card Demo",
+  "description": "Demo usage for the Nav List Card component",
+  "library": "spectrumui",
+  "categories": [
+    "navigation",
+    "list",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NavListCardDemo",
+  "files": [
+    "nav-list-card-demo.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "spectrumui/nav-list-card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

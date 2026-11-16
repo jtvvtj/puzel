@@ -1,0 +1,86 @@
+id: gotify__server
+name: server
+owner: gotify
+repo: gotify/server
+url: https://github.com/gotify/server
+homepage: https://gotify.net
+description: A simple server for sending and receiving messages in real-time per WebSocket. (Includes a sleek web-ui)
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+stack:
+  - react
+  - go
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 16207
+  forks: 899
+  openIssues: 72
+  pushedAt: 2026-11-09T16:13:49Z
+  createdAt: 2018-01-15T20:25:27Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Makefile
+    - HTML
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v3.1.1
+    publishedAt: 2026-09-15T18:20:20Z
+  defaultBranch: master
+  headSha: 01086b95a8b69ee87383f6e8bcae601d8c33384b
+  isTemplate: false
+  topics:
+    - golang
+    - notifications
+    - api
+    - react
+    - javascript
+    - gotify
+    - selfhosted
+    - self-hosted
+    - privacy
+    - cloud
+    - hosting
+    - free-software
+    - self-hosting
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.2
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 17
+    total: 46
+    deps: 561
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 20.9
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 3
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:40.196Z

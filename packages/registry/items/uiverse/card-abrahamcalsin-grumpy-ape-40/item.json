@@ -1,0 +1,47 @@
+{
+  "name": "card-abrahamcalsin-grumpy-ape-40",
+  "title": "Tarjeta Grumpy Ape",
+  "description": "Tarjeta de Uiverse.io creado por abrahamcalsin. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAbrahamcalsinGrumpyApe40",
+  "files": [
+    "card-abrahamcalsin-grumpy-ape-40.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Instagram"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/abrahamcalsin/grumpy-ape-40",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "abrahamcalsin",
+    "attribution": "From Uiverse.io by abrahamcalsin"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

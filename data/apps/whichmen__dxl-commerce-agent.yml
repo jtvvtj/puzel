@@ -1,0 +1,85 @@
+id: whichmen__dxl-commerce-agent
+name: dxl-commerce-agent
+owner: whichmen
+repo: whichmen/dxl-commerce-agent
+url: https://github.com/whichmen/dxl-commerce-agent
+homepage: null
+description: OpenClaw + 大模型驱动的完整电商客服自动化系统：覆盖淘宝、拼多多、抖音、快手、小红书、视频号，包含浏览器/手机 Worker、订单物流与售后工具、记忆、回执、恢复和 Eval。
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+  - ai
+stack:
+  - fastapi
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 145
+  forks: 12
+  openIssues: 0
+  pushedAt: 2026-11-12T03:34:14Z
+  createdAt: 2026-08-13T19:40:10Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Kotlin
+    - Shell
+    - TypeScript
+    - Dockerfile
+    - Makefile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 9cf3f57018bb6735f220522057448dcf55843e07
+  isTemplate: false
+  topics:
+    - agent-runtime
+    - ai-agent
+    - ecommerce
+    - fastapi
+    - human-in-the-loop
+    - idempotency
+    - llm-evaluation
+    - customer-service
+    - ecommerce-automation
+    - python
+    - workflow-automation
+    - android-automation
+    - function-calling
+    - openclaw
+    - playwright
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 2
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:05:29.606Z

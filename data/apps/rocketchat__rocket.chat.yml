@@ -1,0 +1,84 @@
+id: rocketchat__rocket.chat
+name: Rocket.Chat
+owner: RocketChat
+repo: RocketChat/Rocket.Chat
+url: https://github.com/RocketChat/Rocket.Chat
+homepage: https://rocket.chat/
+description: Interoperable by design. Governed by you. Open-source, secure platform for messaging, voice, video and governed AI, built for defense and government.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+  - media
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 46503
+  forks: 14149
+  openIssues: 2535
+  pushedAt: 2026-11-13T23:28:42Z
+  createdAt: 2015-05-19T07:36:09Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - HTML
+    - PEG.js
+    - Shell
+  latestRelease:
+    tag: 9.0.0
+    publishedAt: 2026-11-10T19:01:15Z
+  defaultBranch: develop
+  headSha: b096d6a2fbdabccbabc62b03d662c45f68d2e076
+  isTemplate: false
+  topics:
+    - chat
+    - meteor
+    - javascript
+    - collaboration
+    - webrtc
+    - real-time
+    - slack
+    - foss
+    - free
+    - mit
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 8
+    total: 40
+    deps: 3304
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 24.7
+  recency: 20
+  scorecard: 13.1
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -8
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.917Z

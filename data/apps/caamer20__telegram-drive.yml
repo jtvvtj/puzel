@@ -1,0 +1,74 @@
+id: caamer20__telegram-drive
+name: Telegram-Drive
+owner: caamer20
+repo: caamer20/Telegram-Drive
+url: https://github.com/caamer20/Telegram-Drive
+homepage: https://www.cameronamer.com
+description: Turn your Telegram account into an unlimited, secure cloud storage drive. an Open-source desktop app built with Tauri, Rust, and React.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - files
+stack:
+  - react
+  - tauri
+  - rust
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 5741
+  forks: 865
+  openIssues: 0
+  pushedAt: 2026-11-13T22:58:06Z
+  createdAt: 2026-01-23T20:19:39Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v4.1.5
+    publishedAt: 2026-11-13T23:14:04Z
+  defaultBranch: main
+  headSha: eff29ec8c6cd0e16744d58267e55f9a3653ee93e
+  isTemplate: false
+  topics:
+    - open-source
+    - react
+    - rust
+    - tauri
+    - telegram
+    - typescript
+    - telegramapi
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 17.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:57.505Z

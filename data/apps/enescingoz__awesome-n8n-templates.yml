@@ -1,0 +1,74 @@
+id: enescingoz__awesome-n8n-templates
+name: awesome-n8n-templates
+owner: enescingoz
+repo: enescingoz/awesome-n8n-templates
+url: https://github.com/enescingoz/awesome-n8n-templates
+homepage: https://n8n.partnerlinks.io/h1pwwf5m4toe
+description: 280+ free n8n automation templates — ready-to-use workflows for Gmail, Telegram, Slack, Discord, WhatsApp, Google Drive, Notion, OpenAI, and more. AI agents, RAG   chatbots, email automation, social media, DevOps, and document processing. The largest open-source n8n template collection.
+kind: template
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+  - files
+  - email
+stack: []
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 26404
+  forks: 6614
+  openIssues: 9
+  pushedAt: 2026-09-12T13:00:32Z
+  createdAt: 2025-05-08T18:34:01Z
+  primaryLanguage: null
+  languages: []
+  latestRelease: null
+  defaultBranch: main
+  headSha: 827110332c21cbe000ab13f6d292d5adb1f1f8db
+  isTemplate: false
+  topics:
+    - automation
+    - integration
+    - n8n
+    - n8n-automation
+    - no-code-ai
+    - no-code-automation
+    - workflow-automation
+    - automation-templates
+    - n8n-template
+    - ai-agents
+    - ai-automation
+    - awesome
+    - awesome-list
+    - low-code
+    - self-hosted
+    - telegram-bot
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 22.7
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:41.053Z

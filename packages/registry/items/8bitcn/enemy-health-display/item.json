@@ -1,0 +1,81 @@
+{
+  "name": "enemy-health-display",
+  "title": "8-bit Enemy Health Display",
+  "description": "A retro-styled enemy health display component with health bar, name, and level",
+  "library": "8bitcn",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EnemyHealthDisplay",
+  "files": [
+    "enemy-health-display.tsx",
+    "health-bar.tsx",
+    "progress.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "enemyName": {
+      "type": "text",
+      "default": "Dragón de Obsidiana"
+    },
+    "level": {
+      "type": "number"
+    },
+    "currentHealth": {
+      "type": "number",
+      "default": 650
+    },
+    "maxHealth": {
+      "type": "number",
+      "default": 1000
+    },
+    "showLevel": {
+      "type": "boolean",
+      "default": true
+    },
+    "showHealthText": {
+      "type": "boolean",
+      "default": true
+    },
+    "healthBarVariant": {
+      "type": "select",
+      "options": [
+        "retro",
+        "default"
+      ],
+      "default": "retro"
+    },
+    "healthBarColor": {
+      "type": "text",
+      "default": "bg-red-500"
+    },
+    "enemyNameColor": {
+      "type": "text",
+      "default": "text-foreground"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/enemy-health-display",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

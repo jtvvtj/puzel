@@ -1,0 +1,45 @@
+{
+  "name": "feature-voting",
+  "title": "Feature Voting",
+  "description": "List of features with up-vote support, optional sorting by vote count, and controlled or uncontrolled state",
+  "library": "cult-ui",
+  "categories": [
+    "form",
+    "feature"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FeatureVoting",
+  "files": [
+    "feature-voting.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@radix-ui/react-use-controllable-state"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/feature-voting",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

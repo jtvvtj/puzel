@@ -1,0 +1,86 @@
+id: louislam__dockge
+name: dockge
+owner: louislam
+repo: louislam/dockge
+url: https://github.com/louislam/dockge
+homepage: https://dockge.kuma.pet
+description: A fancy, easy-to-use and reactive self-hosted docker compose.yaml stack-oriented manager
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - express
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 24819
+  forks: 872
+  openIssues: 126
+  pushedAt: 2026-10-23T06:35:35Z
+  createdAt: 2023-10-23T11:18:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - SCSS
+    - JavaScript
+    - Dockerfile
+    - Go
+  latestRelease:
+    tag: 1.5.0
+    publishedAt: 2025-03-30T17:42:59Z
+  defaultBranch: master
+  headSha: 0329dabb5003f206d4fd9f7403a6af26d7138497
+  isTemplate: false
+  topics:
+    - docker
+    - docker-compose
+    - docker-stack
+    - docker-stack-deploy
+    - responsive
+    - self-hosted
+    - selfhosted
+    - single-page-app
+    - socket-io
+    - webapp
+    - websocket
+    - docker-deployment
+    - docker-ui
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 73
+    total: 154
+    deps: 791
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 22.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:43.395Z

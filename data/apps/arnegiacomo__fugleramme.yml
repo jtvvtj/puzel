@@ -1,0 +1,88 @@
+id: arnegiacomo__fugleramme
+name: fugleramme
+owner: arnegiacomo
+repo: arnegiacomo/fugleramme
+url: https://github.com/arnegiacomo/fugleramme
+homepage: http://arnegiacomo.dev/fugleramme/
+description: Bird frame for Raspberry Pi or your homelab - real-time bird detection by audio, fully local AI, rendered as real, hand-cut 1800s bird illustrations. On an e-ink panel, a TV, or any screen.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4067
+  forks: 163
+  openIssues: 8
+  pushedAt: 2026-11-13T22:08:52Z
+  createdAt: 2026-07-08T19:01:49Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - Shell
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v0.32.0
+    publishedAt: 2026-11-11T20:05:48Z
+  defaultBranch: main
+  headSha: 5b9db6e50a460ce1badf95fc85a14fc41cdbd158
+  isTemplate: false
+  topics:
+    - bird-detection
+    - birding
+    - birdnet
+    - birdnet-go
+    - birdwatching
+    - e-ink
+    - inky-impression
+    - kiosk-software
+    - raspberry-pi
+    - self-hosted
+    - docker
+    - epaper
+    - homelab
+    - public-domain-art
+    - python
+    - pimoroni
+    - fugleramme
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 51
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:07.148Z

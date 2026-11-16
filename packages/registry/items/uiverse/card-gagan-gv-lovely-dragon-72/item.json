@@ -1,0 +1,50 @@
+{
+  "name": "card-gagan-gv-lovely-dragon-72",
+  "title": "Tarjeta Lovely Dragon",
+  "description": "Tarjeta de Uiverse.io creado por gagan-gv. Etiquetas: card, hover, smooth, about me.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover",
+    "smooth",
+    "about me"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardGaganGvLovelyDragon72",
+  "files": [
+    "card-gagan-gv-lovely-dragon-72.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "John"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gagan-gv/lovely-dragon-72",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gagan-gv",
+    "attribution": "From Uiverse.io by gagan-gv"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

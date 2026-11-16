@@ -1,0 +1,41 @@
+{
+  "name": "switch-mobinkakei-spicy-moose-47",
+  "title": "Interruptor Spicy Moose",
+  "description": "Interruptor de Uiverse.io creado por mobinkakei. Etiquetas: checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchMobinkakeiSpicyMoose47",
+  "files": [
+    "switch-mobinkakei-spicy-moose-47.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mobinkakei/spicy-moose-47",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mobinkakei",
+    "attribution": "From Uiverse.io by mobinkakei"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

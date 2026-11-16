@@ -1,0 +1,100 @@
+.tgh-uiverse-radio-aadium-silly-bulldog-25 .container input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.tgh-uiverse-radio-aadium-silly-bulldog-25 .container {
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+  font-size: 17px;
+  width: 4em;
+  height: 4em;
+  user-select: none;
+  border: 4px solid;
+  border-image-slice: 1;
+  background-color: #212121;
+}
+
+.tgh-uiverse-radio-aadium-silly-bulldog-25 label {
+  font-size: 12px;
+  margin-top: -6px;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  text-align: center;
+  visibility: visible;
+}
+
+.tgh-uiverse-radio-aadium-silly-bulldog-25 #topleft {
+  border-image-source: linear-gradient(-45deg, #743ad5, #d53a9d);
+  color: white
+}
+
+.tgh-uiverse-radio-aadium-silly-bulldog-25 #topright {
+  border-image-source: linear-gradient(45deg, #743ad5, #d53a9d);
+  color: white
+}
+
+.tgh-uiverse-radio-aadium-silly-bulldog-25 #bottomleft {
+  border-image-source: linear-gradient(-135deg, #743ad5, #d53a9d);
+  color: white
+}
+
+.tgh-uiverse-radio-aadium-silly-bulldog-25 #bottomright {
+  border-image-source: linear-gradient(135deg, #743ad5, #d53a9d);
+  color: white
+}
+
+.tgh-uiverse-radio-aadium-silly-bulldog-25 .selected {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tgh-uiverse-radio-aadium-silly-bulldog-25 #topleft:hover {
+  border-image-source: linear-gradient(-45deg, #743ad5, #d53a9d);
+  background-image: linear-gradient(-45deg, #743ad5, #d53a9d);
+}
+
+.tgh-uiverse-radio-aadium-silly-bulldog-25 #topright:hover {
+  border-image-source: linear-gradient(45deg, #743ad5, #d53a9d);
+  background-image: linear-gradient(45deg, #743ad5, #d53a9d);
+}
+
+.tgh-uiverse-radio-aadium-silly-bulldog-25 #bottomleft:hover {
+  border-image-source: linear-gradient(-135deg, #743ad5, #d53a9d);
+  background-image: linear-gradient(-135deg, #743ad5, #d53a9d);
+}
+
+.tgh-uiverse-radio-aadium-silly-bulldog-25 #bottomright:hover {
+  border-image-source: linear-gradient(135deg, #743ad5, #d53a9d);
+  background-image: linear-gradient(135deg, #743ad5, #d53a9d);
+}
+
+.tgh-uiverse-radio-aadium-silly-bulldog-25 #topleft input[type="radio"]:checked ~ .selected {
+  box-shadow: 5px 5px 25px #743ad5,
+                -5px -5px 25px #d53a9d;
+  border-image-slice: 1;
+}
+
+.tgh-uiverse-radio-aadium-silly-bulldog-25 #topright input[type="radio"]:checked ~ .selected {
+  box-shadow: -5px 5px 25px #743ad5,
+                5px -5px 25px #d53a9d;
+  border-image-slice: 1;
+}
+
+.tgh-uiverse-radio-aadium-silly-bulldog-25 #bottomleft input[type="radio"]:checked ~ .selected {
+  box-shadow: -5px 5px 25px #d53a9d,
+                5px -5px 25px #743ad5;
+  border-image-slice: 1;
+}
+
+.tgh-uiverse-radio-aadium-silly-bulldog-25 #bottomright input[type="radio"]:checked ~ .selected {
+  box-shadow: -5px -5px 25px #743ad5,
+                5px 5px 25px #d53a9d;
+  border-image-slice: 1;
+}

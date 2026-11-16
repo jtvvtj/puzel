@@ -1,0 +1,55 @@
+{
+  "name": "text-states",
+  "title": "Text States",
+  "description": "A status label that swaps its text in place, exiting up with blur and entering from below.",
+  "library": "spectrumui",
+  "categories": [
+    "text-animation",
+    "feedback",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextStates",
+  "files": [
+    "text-states.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text"
+    },
+    "duration": {
+      "type": "number",
+      "default": 150
+    },
+    "translateY": {
+      "type": "number",
+      "default": 4
+    },
+    "blur": {
+      "type": "number",
+      "default": 2
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

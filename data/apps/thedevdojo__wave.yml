@@ -1,0 +1,79 @@
+id: thedevdojo__wave
+name: wave
+owner: thedevdojo
+repo: thedevdojo/wave
+url: https://github.com/thedevdojo/wave
+homepage: https://devdojo.com/wave
+description: Wave - The Software as a Service Starter Kit, designed to help you build the SAAS of your dreams 🚀 💰
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - saas
+stack:
+  - laravel
+  - tailwind
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 6555
+  forks: 910
+  openIssues: 0
+  pushedAt: 2026-11-12T12:02:49Z
+  createdAt: 2021-03-25T03:34:48Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: 3.6.3
+    publishedAt: 2026-11-10T13:00:46Z
+  defaultBranch: main
+  headSha: 8ec676d0b41b48581600c2d3a7cd95763ed259d9
+  isTemplate: false
+  topics:
+    - laravel
+    - saas
+    - saas-boilerplate
+    - tailwindcss
+    - wave
+    - subscription
+    - devdojo
+    - voyager
+    - php
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 84
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 17.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:55.178Z

@@ -1,0 +1,86 @@
+id: piebald-ai__gemini-cli-desktop
+name: gemini-cli-desktop
+owner: Piebald-AI
+repo: Piebald-AI/gemini-cli-desktop
+url: https://github.com/Piebald-AI/gemini-cli-desktop
+homepage: null
+description: Web/desktop UI for Gemini CLI/Qwen Code.  Manage projects, switch between tools, search across past conversations, and manage MCP servers, all from one multilingual interface, locally or remotely.
+kind: app
+platforms:
+  - desktop
+  - cli
+categories:
+  - ai
+stack:
+  - tauri
+  - rust
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 521
+  forks: 71
+  openIssues: 24
+  pushedAt: 2026-10-24T13:59:04Z
+  createdAt: 2025-07-27T14:52:59Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - Inno Setup
+    - Just
+  latestRelease:
+    tag: v0.3.15
+    publishedAt: 2026-01-17T17:33:16Z
+  defaultBranch: main
+  headSha: 40b6a5782e33eafb5413926cb822bbc7dc268ebb
+  isTemplate: false
+  topics:
+    - desktop
+    - gemini
+    - gemini-api
+    - gemini-cli
+    - tauri
+    - gemini-desktop
+    - agentic
+    - desktop-app
+    - development
+    - gemini-cli-ui
+    - gemini-ui
+    - webapp
+    - qwen
+    - qwen-code
+    - qwen3-coder
+    - agent-client-protocol
+    - cross-platform
+    - gemini-cli-web
+    - web
+    - multilingual
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:43.636Z

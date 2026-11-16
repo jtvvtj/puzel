@@ -1,0 +1,43 @@
+{
+  "name": "drawer",
+  "title": "Drawer",
+  "description": "Componente Drawer de RetroUI.",
+  "library": "retroui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Drawer",
+  "files": [
+    "drawer.tsx"
+  ],
+  "dependencies": [
+    "vaul"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://retroui.dev/docs/components/drawer",
+    "repo": "https://github.com/Logging-Studio/RetroUI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Arif Hossain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

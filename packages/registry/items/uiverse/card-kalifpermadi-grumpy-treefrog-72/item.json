@@ -1,0 +1,47 @@
+{
+  "name": "card-kalifpermadi-grumpy-treefrog-72",
+  "title": "Tarjeta Grumpy Treefrog",
+  "description": "Tarjeta de Uiverse.io creado por kalifpermadi. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardKalifpermadiGrumpyTreefrog72",
+  "files": [
+    "card-kalifpermadi-grumpy-treefrog-72.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/kalifpermadi/grumpy-treefrog-72",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "kalifpermadi",
+    "attribution": "From Uiverse.io by kalifpermadi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

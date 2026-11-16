@@ -1,0 +1,53 @@
+{
+  "name": "card-joe-watson-sbf-wise-quail-35",
+  "title": "Tarjeta Wise Quail",
+  "description": "Tarjeta de Uiverse.io creado por joe-watson-sbf. Etiquetas: summary, card, hover, card template, cardhover, card animation, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "summary",
+    "card",
+    "hover",
+    "card template",
+    "cardhover",
+    "card animation",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardJoeWatsonSbfWiseQuail35",
+  "files": [
+    "card-joe-watson-sbf-wise-quail-35.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Read More..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/joe-watson-sbf/wise-quail-35",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "joe-watson-sbf",
+    "attribution": "From Uiverse.io by joe-watson-sbf"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "switch-csemszepp-terrible-frog-94",
+  "title": "Interruptor Terrible Frog",
+  "description": "Interruptor de Uiverse.io creado por csemszepp. Etiquetas: switch, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchCsemszeppTerribleFrog94",
+  "files": [
+    "switch-csemszepp-terrible-frog-94.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/csemszepp/terrible-frog-94",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "csemszepp",
+    "attribution": "From Uiverse.io by csemszepp"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

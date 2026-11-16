@@ -1,0 +1,75 @@
+id: piwigo__piwigo
+name: Piwigo
+owner: Piwigo
+repo: Piwigo/Piwigo
+url: https://github.com/Piwigo/Piwigo
+homepage: https://piwigo.org
+description: Manage your photos with Piwigo, a full featured open source photo gallery application for the web. Star us on Github! More than 200 plugins and themes available. Join us and contribute!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - media
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 3888
+  forks: 485
+  openIssues: 654
+  pushedAt: 2026-11-13T11:34:20Z
+  createdAt: 2015-07-25T11:32:24Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - HTML
+    - JavaScript
+    - Smarty
+    - CSS
+    - Yacc
+  latestRelease:
+    tag: 16.5.0
+    publishedAt: 2026-11-09T15:52:10Z
+  defaultBranch: master
+  headSha: 2224114b2de8e11f77ac55e81c69ac1e8e4264d3
+  isTemplate: false
+  topics:
+    - piwigo
+    - photo-gallery
+    - open-source
+    - php
+    - privacy
+    - photography
+    - web-application
+    - cms
+    - image-gallery
+    - self-hosting
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 15.8
+  recency: 20
+  scorecard: 7.7
+  ci: 0
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:51.978Z

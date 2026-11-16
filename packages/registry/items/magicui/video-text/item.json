@@ -1,0 +1,51 @@
+{
+  "name": "video-text",
+  "title": "Video Text",
+  "description": "A component that displays text with a video playing in the background.",
+  "library": "magicui",
+  "categories": [
+    "text-animation",
+    "media"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VideoText",
+  "files": [
+    "video-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Texto",
+      "default": "OCÉANO"
+    },
+    "src": {
+      "type": "text",
+      "label": "URL del video",
+      "default": "https://cdn.magicui.design/ocean-small.webm"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/video-text",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

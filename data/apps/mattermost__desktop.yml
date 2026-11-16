@@ -1,0 +1,78 @@
+id: mattermost__desktop
+name: desktop
+owner: mattermost
+repo: mattermost/desktop
+url: https://github.com/mattermost/desktop
+homepage: null
+description: Mattermost Desktop application for Windows, Mac and Linux
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-electron
+  - github-search
+metrics:
+  stars: 2288
+  forks: 995
+  openIssues: 33
+  pushedAt: 2026-11-13T14:39:26Z
+  createdAt: 2015-10-09T15:35:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - Shell
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v6.3.2
+    publishedAt: 2026-11-02T08:33:27Z
+  defaultBranch: master
+  headSha: da9e5ada4051cef83e0f6ed1bd05c1c9e23d849e
+  isTemplate: false
+  topics:
+    - mattermost
+    - desktop
+    - mattermost-desktop-application
+    - mattermost-desktop
+    - electron
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-11-13T07:47:28Z
+  scorecardVulns: 0
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 65
+    total: 127
+    deps: 1387
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:19.999Z

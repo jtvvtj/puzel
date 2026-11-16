@@ -1,0 +1,54 @@
+{
+  "name": "contact-5",
+  "title": "Contact 5",
+  "description": "Componente Contact 5 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Contact5",
+  "files": [
+    "contact-5.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/badge"
+  ],
+  "props": {
+    "badge": {
+      "type": "text"
+    },
+    "heading": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "footerText": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

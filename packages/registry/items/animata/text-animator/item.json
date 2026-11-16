@@ -1,0 +1,68 @@
+{
+  "name": "text-animator",
+  "title": "Text Animator",
+  "description": "Componente \"Text Animator\" de Animata (text).",
+  "library": "animata",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextAnimator",
+  "files": [
+    "text-animator.tsx",
+    "text-animator-demo.ts"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "stageClassName": {
+      "type": "text",
+      "label": "Stage Class Name"
+    },
+    "titleClassName": {
+      "type": "text",
+      "label": "Title Class Name"
+    },
+    "speed": {
+      "type": "number",
+      "label": "Velocidad"
+    },
+    "holdMs": {
+      "type": "number",
+      "label": "Pausa (ms)"
+    },
+    "gapMs": {
+      "type": "number",
+      "label": "Intervalo (ms)"
+    },
+    "yTravel": {
+      "type": "number",
+      "label": "Recorrido vertical"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/text-animator",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

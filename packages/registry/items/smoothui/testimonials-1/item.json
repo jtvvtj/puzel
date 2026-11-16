@@ -1,0 +1,47 @@
+{
+  "name": "testimonials-1",
+  "title": "Testimonials 1",
+  "description": "Simple testimonials block with auto-rotating cards",
+  "library": "smoothui",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "testimonials-1.tsx",
+    "smoothui-data.ts",
+    "component-meta.ts",
+    "smoothui-schema.ts",
+    "people.ts",
+    "cast.ts",
+    "scenes.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/blocks",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

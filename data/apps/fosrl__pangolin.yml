@@ -1,0 +1,101 @@
+id: fosrl__pangolin
+name: pangolin
+owner: fosrl
+repo: fosrl/pangolin
+url: https://github.com/fosrl/pangolin
+homepage: https://pangolin.net
+description: Modern networking and security platform providing secure access and connectivity to apps, infrastructure, and AI workloads. Connect and protect your users.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - auth
+stack:
+  - nextjs
+  - react
+  - express
+  - drizzle
+  - postgres
+  - tailwind
+  - shadcn
+  - stripe
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 23688
+  forks: 837
+  openIssues: 84
+  pushedAt: 2026-11-13T21:56:50Z
+  createdAt: 2024-09-27T02:16:47Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - Makefile
+    - JavaScript
+    - CSS
+    - Python
+  latestRelease:
+    tag: 1.26.0
+    publishedAt: 2026-11-04T15:47:21Z
+  defaultBranch: main
+  headSha: a83ad5da0a24db22ac99677068dbfccc6ef76d73
+  isTemplate: false
+  topics:
+    - reverse-proxy
+    - wireguard
+    - single-sign-on
+    - self-hosted
+    - oidc
+    - vpn
+    - zero-trust
+    - zero-trust-network-access
+    - ztna
+    - pam
+    - remote-access
+    - ssh
+    - tunneling
+    - nat-traversal
+    - sase
+    - sso
+    - wireguard-vpn
+    - pangolin
+    - ai-gateway
+    - gateway
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 9
+    deps: 1261
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 22.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:42.715Z

@@ -1,0 +1,54 @@
+{
+  "name": "faq2",
+  "title": "8-bit FAQ2",
+  "description": "Two-column card grid FAQ.",
+  "library": "8bitcn",
+  "categories": [
+    "faq",
+    "card",
+    "layout"
+  ],
+  "tags": [
+    "faq"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FAQ2",
+  "files": [
+    "faq2.tsx",
+    "card.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "No scrolling through walls of text"
+    },
+    "title": {
+      "type": "text",
+      "default": "Quick Answers"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/faq2",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

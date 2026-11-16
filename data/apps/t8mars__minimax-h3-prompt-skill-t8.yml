@@ -1,0 +1,70 @@
+id: t8mars__minimax-h3-prompt-skill-t8
+name: minimax-h3-prompt-skill-T8
+owner: T8mars
+repo: T8mars/minimax-h3-prompt-skill-T8
+url: https://github.com/T8mars/minimax-h3-prompt-skill-T8
+homepage: null
+description: Creative DNA video prompt cases and installable Skills for MiniMax H3 and Seedance 2.0, with an Electron video viewer.
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+  - media
+stack:
+  - electron
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 335
+  forks: 33
+  openIssues: 0
+  pushedAt: 2026-11-08T00:47:02Z
+  createdAt: 2026-08-09T10:55:03Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+    - PowerShell
+  latestRelease:
+    tag: v1.4.8
+    publishedAt: 2026-10-06T10:10:30Z
+  defaultBranch: main
+  headSha: 5882fc3d72d7cd4e4b3f0ab39f6b48966cb9076d
+  isTemplate: false
+  topics:
+    - ai-video
+    - codex-skills
+    - electron
+    - minimax-h3
+    - prompt-engineering
+    - seedance-2-0
+    - video-generation
+    - creative-dna
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 6.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:18.558Z

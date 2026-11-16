@@ -1,0 +1,56 @@
+{
+  "name": "wave-text",
+  "title": "Wave Text",
+  "description": "A WaveText component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "wave-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "amplitude": {
+      "type": "number",
+      "default": 8
+    },
+    "duration": {
+      "type": "number",
+      "default": 1.2
+    },
+    "staggerDelay": {
+      "type": "number",
+      "default": 0.05
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/wave-text",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

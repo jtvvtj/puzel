@@ -1,0 +1,85 @@
+id: secops-7__mikrodash
+name: MikroDash
+owner: SecOps-7
+repo: SecOps-7/MikroDash
+url: https://github.com/SecOps-7/MikroDash
+homepage: null
+description: Real-Time Open-source command center for MikroTik RouterOS v7. Streams live CPU, traffic, wireless clients, DHCP, WireGuard, firewall and geo connection data straight from the router API to your browser over a WebSocket. Alerts, reports, config management and zero-touch provisioning. One static Go binary, self-hosted, Docker-ready
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 653
+  forks: 96
+  openIssues: 4
+  pushedAt: 2026-11-12T21:06:40Z
+  createdAt: 2026-03-06T10:48:47Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - HTML
+    - CSS
+    - RouterOS Script
+    - Dockerfile
+  latestRelease:
+    tag: v0.8.82
+    publishedAt: 2026-11-12T21:14:55Z
+  defaultBranch: main
+  headSha: 8ea7df6e724fcd63d9c1c3aa5af9e2e398a6d512
+  isTemplate: false
+  topics:
+    - dashboard
+    - docker
+    - golang
+    - mikrotik
+    - network-monitoring
+    - routeros
+    - self-hosted
+    - wireguard
+    - fleet-management
+    - homelab
+    - mikrotik-router
+    - mikrotik-routeros
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 70
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 9.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:28.220Z

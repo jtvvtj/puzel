@@ -1,0 +1,48 @@
+{
+  "name": "product-cards-7",
+  "title": "Tarjeta de producto: Product with image, title, description, offer and call to action",
+  "description": "Tarjeta de producto de HyperUI (Product Cards). Product with image, title, description, offer and call to action",
+  "library": "hyperui",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "product-cards"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ProductCards7",
+  "files": [
+    "product-cards-7.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet officia rem vel voluptatum in eum vitae aliquid at sed dignissimos."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/product-cards",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

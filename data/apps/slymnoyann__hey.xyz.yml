@@ -1,0 +1,79 @@
+id: slymnoyann__hey.xyz
+name: hey.xyz
+owner: slymnoyann
+repo: slymnoyann/hey.xyz
+url: https://github.com/slymnoyann/hey.xyz
+homepage: https://hey.xyz
+description: Hey is a decentralized and permissionless social media app built with Lens Protocol 🌿
+kind: app
+platforms:
+  - web
+categories:
+  - finance
+stack:
+  - nextjs
+  - react
+  - graphql
+  - tailwind
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 29345
+  forks: 1805
+  openIssues: 0
+  pushedAt: 2026-09-06T19:08:14Z
+  createdAt: 2022-03-19T15:01:46Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: 44dee0c1223b9202699915fd3e92e670fd8e34e6
+  isTemplate: false
+  topics:
+    - web3
+    - blockchain
+    - graphql
+    - hacktoberfest
+    - nextjs
+    - react
+    - social-media
+    - typescript
+    - lens-protocol
+    - turborepo
+    - tailwindcss
+    - wagmi
+    - dapp
+    - crypto
+    - vitest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 23.1
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 4.3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:43:26.737Z

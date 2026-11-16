@@ -1,0 +1,91 @@
+id: ph7software__ph7-social-dating-cms
+name: pH7-Social-Dating-CMS
+owner: pH7Software
+repo: pH7Software/pH7-Social-Dating-CMS
+url: https://github.com/pH7Software/pH7-Social-Dating-CMS
+homepage: https://ph7builder.com
+description: Self-hosted, open-source PHP 8.2+ software for building white-label dating sites, matchmaking communities, and social networks. Own your code, hosting, database, and member data.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - social
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1076
+  forks: 617
+  openIssues: 0
+  pushedAt: 2026-11-14T00:39:47Z
+  createdAt: 2013-03-02T00:26:00Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Smarty
+    - Go Template
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v19.4.0
+    publishedAt: 2026-11-12T01:09:06Z
+  defaultBranch: 18.x
+  headSha: ed44a4fc93e866c840bc0c7101b36d52a9ea6704
+  isTemplate: false
+  topics:
+    - dating
+    - social-network
+    - dating-software
+    - php-cms
+    - social-networking
+    - dating-script
+    - social-cms
+    - dating-app
+    - dating-website
+    - matchmaking
+    - community-management
+    - website-builder
+    - community-platform
+    - membership-platform
+    - mysql
+    - open-source
+    - php
+    - pwa
+    - self-hosted
+    - white-label-dating
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 104
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 11.1
+  recency: 20
+  scorecard: 6.3
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:58.621Z

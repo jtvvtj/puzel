@@ -1,0 +1,75 @@
+id: brunojppb__turbo-cache-server
+name: turbo-cache-server
+owner: brunojppb
+repo: brunojppb/turbo-cache-server
+url: https://github.com/brunojppb/turbo-cache-server
+homepage: https://turbo.bpaulino.com
+description: Blazingly fast Turborepo remote cache server written in Rust as a Github Action with Docker support for Linux and MacOS
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - rust
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 225
+  forks: 24
+  openIssues: 9
+  pushedAt: 2026-11-13T18:51:10Z
+  createdAt: 2023-12-31T21:48:21Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: 5.0.4
+    publishedAt: 2026-11-13T14:07:09Z
+  defaultBranch: main
+  headSha: 6610e12bb354aad5049d21f00bb2f001aad386eb
+  isTemplate: false
+  topics:
+    - actions
+    - javascript
+    - monorepo
+    - rust
+    - turborepo
+    - typescript
+    - github
+    - gitlab
+    - action
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 393
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:43:33.798Z

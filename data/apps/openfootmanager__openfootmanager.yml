@@ -1,0 +1,93 @@
+id: openfootmanager__openfootmanager
+name: openfootmanager
+owner: openfootmanager
+repo: openfootmanager/openfootmanager
+url: https://github.com/openfootmanager/openfootmanager
+homepage: https://openfootmanager.com/
+description: An open source soccer/football manager game
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - games
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1193
+  forks: 208
+  openIssues: 130
+  pushedAt: 2026-11-12T14:16:15Z
+  createdAt: 2020-04-04T01:05:45Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Shell
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.2.0
+    publishedAt: 2026-05-18T16:11:26Z
+  defaultBranch: develop
+  headSha: 75230900ea80b000f72f071fd1bce3e302e3568a
+  isTemplate: false
+  topics:
+    - game
+    - games
+    - football-manager
+    - football
+    - soccer
+    - soccer-manager
+    - simulation
+    - simulation-engine
+    - engine
+    - footballmanager
+    - manager
+    - markov
+    - markov-chain
+    - soccermanager
+    - javascript
+    - react
+    - rust
+    - tauri
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 5
+    total: 28
+    deps: 1359
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 11.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -5
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:24.188Z

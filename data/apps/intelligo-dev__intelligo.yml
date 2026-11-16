@@ -1,0 +1,83 @@
+id: intelligo-dev__intelligo
+name: intelligo
+owner: intelligo-dev
+repo: intelligo-dev/intelligo
+url: https://github.com/intelligo-dev/intelligo
+homepage: https://intelligo.dev
+description: The application framework for vertical AI SaaS | auth, workspaces, billing, credits, execution boundary, page registry. You build the agent.
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - chat
+  - ai
+  - auth
+stack:
+  - postgres
+  - shadcn
+  - typescript
+  - docker
+  - tailwind
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 433
+  forks: 74
+  openIssues: 0
+  pushedAt: 2026-11-12T18:36:05Z
+  createdAt: 2017-11-17T10:32:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Astro
+    - PLpgSQL
+    - Smarty
+    - CSS
+  latestRelease:
+    tag: v1.2.4
+    publishedAt: 2026-10-20T16:40:59Z
+  defaultBranch: main
+  headSha: e880dd23138d8eb1514df54a3758bf5c26806101
+  isTemplate: false
+  topics:
+    - ai
+    - saas
+    - saas-application
+    - shadcn-ui
+    - agent
+    - agentic-ai
+    - chat-ui
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.6
+  scorecardDate: 2026-11-12T18:12:40Z
+  scorecardVulns: 7
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 9
+    deps: 1827
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 7.8
+  recency: 20
+  scorecard: 11.4
+  ci: 2
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:47.794Z

@@ -1,0 +1,9 @@
+{
+  "library": "cult-ui",
+  "title": "Cult UI",
+  "url": "https://www.cult-ui.com",
+  "repo": "https://github.com/nolly-studio/cult-ui",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Componentes animados para React/shadcn (Nolly Studio). Solo el registry gratuito; Cult Pro (pago) está excluido."
+}

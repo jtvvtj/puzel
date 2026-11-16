@@ -1,0 +1,51 @@
+{
+  "name": "card-dldrs-cowardly-horse-9",
+  "title": "Tarjeta Cowardly Horse",
+  "description": "Tarjeta de Uiverse.io creado por dldrs. Etiquetas: simple, minimalist, notification, card, message.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "minimalist",
+    "notification",
+    "card",
+    "message"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardDldrsCowardlyHorse9",
+  "files": [
+    "card-dldrs-cowardly-horse-9.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "View Cart"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/dldrs/cowardly-horse-9",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "dldrs",
+    "attribution": "From Uiverse.io by dldrs"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

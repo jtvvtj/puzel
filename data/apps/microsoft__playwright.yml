@@ -1,0 +1,87 @@
+id: microsoft__playwright
+name: playwright
+owner: microsoft
+repo: microsoft/playwright
+url: https://github.com/microsoft/playwright
+homepage: https://playwright.dev
+description: Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 100131
+  forks: 6877
+  openIssues: 23
+  pushedAt: 2026-11-14T05:42:56Z
+  createdAt: 2019-11-15T18:32:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - CSS
+    - C++
+    - Objective-C
+    - JavaScript
+  latestRelease:
+    tag: v1.65.1
+    publishedAt: 2026-11-13T21:46:58Z
+  defaultBranch: main
+  headSha: 0ca0119fa29711a831c87f044cc3e3042ba79819
+  isTemplate: false
+  topics:
+    - playwright
+    - testing
+    - automation
+    - webkit
+    - firefox
+    - e2e-testing
+    - web
+    - chrome
+    - electron
+    - javascript
+    - chromium
+    - end-to-end-testing
+    - test
+    - test-automation
+    - testing-tools
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.5
+  scorecardDate: 2022-08-15
+  scorecardVulns: 10
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 3
+    deps: 671
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 9.8
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:42.418Z

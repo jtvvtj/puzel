@@ -1,0 +1,40 @@
+{
+  "name": "loader-tamaniphiri-tidy-newt-97",
+  "title": "Loader Tidy Newt",
+  "description": "Loader de Uiverse.io creado por TamaniPhiri. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderTamaniphiriTidyNewt97",
+  "files": [
+    "loader-tamaniphiri-tidy-newt-97.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/TamaniPhiri/tidy-newt-97",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TamaniPhiri",
+    "attribution": "From Uiverse.io by TamaniPhiri"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

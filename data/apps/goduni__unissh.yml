@@ -1,0 +1,82 @@
+id: goduni__unissh
+name: unissh
+owner: goduni
+repo: goduni/unissh
+url: https://github.com/goduni/unissh
+homepage: https://unissh.dev
+description: A cross-platform SSH client with end-to-end-encrypted vaults that sync through a server you host.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 145
+  forks: 11
+  openIssues: 10
+  pushedAt: 2026-11-01T01:20:37Z
+  createdAt: 2026-07-10T22:02:57Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - CSS
+    - Astro
+    - JavaScript
+    - Python
+  latestRelease:
+    tag: v0.7.1
+    publishedAt: 2026-10-31T22:25:51Z
+  defaultBranch: main
+  headSha: 8cc8df0a476f88e64b36d3ec9a842412eb303125
+  isTemplate: false
+  topics:
+    - cross-platform
+    - e2ee
+    - react
+    - rust
+    - self-hosted
+    - sftp
+    - ssh
+    - ssh-agent
+    - ssh-client
+    - tauri
+    - terminal
+    - tunnelling
+    - zero-knowledge
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 3.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:51.368Z

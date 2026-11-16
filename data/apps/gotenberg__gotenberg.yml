@@ -1,0 +1,90 @@
+id: gotenberg__gotenberg
+name: gotenberg
+owner: gotenberg
+repo: gotenberg/gotenberg
+url: https://github.com/gotenberg/gotenberg
+homepage: https://gotenberg.dev
+description: A developer-friendly API for converting many document formats into PDF files, and more!
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 13588
+  forks: 914
+  openIssues: 9
+  pushedAt: 2026-11-13T11:02:34Z
+  createdAt: 2018-03-23T14:05:59Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Gherkin
+    - Bru
+    - Dockerfile
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: v9.5.0
+    publishedAt: 2026-11-13T10:38:53Z
+  defaultBranch: main
+  headSha: 4d577e1467aaffa080b1e89d64ecb86c2fba4e98
+  isTemplate: false
+  topics:
+    - api
+    - wkhtmltopdf
+    - unoconv
+    - docker
+    - puppeteer
+    - pdftk
+    - libreoffice
+    - chromium
+    - chrome
+    - convert-to-pdf
+    - exiftool
+    - openoffice
+    - qpdf
+    - docx-to-pdf
+    - html-to-pdf
+    - pdf
+    - pdf-converter
+    - screenshots
+    - excel
+    - word
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 160
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 20.3
+  recency: 20
+  scorecard: 7.2
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:40.196Z

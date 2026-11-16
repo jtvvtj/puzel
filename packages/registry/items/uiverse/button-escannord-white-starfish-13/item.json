@@ -1,0 +1,49 @@
+{
+  "name": "button-escannord-white-starfish-13",
+  "title": "Botón White Starfish",
+  "description": "Botón de Uiverse.io creado por escannord. Etiquetas: gray, button, sendmessage.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gray",
+    "button",
+    "sendmessage"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonEscannordWhiteStarfish13",
+  "files": [
+    "button-escannord-white-starfish-13.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/escannord/white-starfish-13",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "escannord",
+    "attribution": "From Uiverse.io by escannord"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

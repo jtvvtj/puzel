@@ -1,0 +1,47 @@
+{
+  "name": "button-metablue2000-hard-fly-61",
+  "title": "Botón Hard Fly",
+  "description": "Botón de Uiverse.io creado por MetaBlue2000. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonMetablue2000HardFly61",
+  "files": [
+    "button-metablue2000-hard-fly-61.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "J"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MetaBlue2000/hard-fly-61",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MetaBlue2000",
+    "attribution": "From Uiverse.io by MetaBlue2000"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

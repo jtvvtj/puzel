@@ -1,0 +1,86 @@
+id: sklinkert__go-ddd
+name: go-ddd
+owner: sklinkert
+repo: sklinkert/go-ddd
+url: https://github.com/sklinkert/go-ddd
+homepage: https://sklinkert.github.io/go-ddd/
+description: Opinionated Domain Driven Design Template for Go
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - go
+  - postgres
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 828
+  forks: 67
+  openIssues: 7
+  pushedAt: 2026-11-09T20:53:22Z
+  createdAt: 2023-08-11T19:04:31Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-07-14T12:45:57Z
+  defaultBranch: main
+  headSha: b3d0d128cd0cc7b52a7bf4d775690b63df5b30a1
+  isTemplate: true
+  topics:
+    - architecture
+    - ddd
+    - ddd-architecture
+    - domain-driven-design
+    - go
+    - golang
+    - template
+    - cqrs
+    - cqrs-pattern
+    - command-query
+    - idempotency
+    - rest-api
+    - clean-architecture
+    - domain-events
+    - hexagonal-architecture
+    - outbox-pattern
+    - pgx
+    - postgres
+    - sqlc
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 7
+    deps: 67
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 10.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:45.106Z

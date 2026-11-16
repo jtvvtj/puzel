@@ -1,0 +1,83 @@
+id: juggleim__im-server
+name: im-server
+owner: juggleim
+repo: juggleim/im-server
+url: https://github.com/juggleim/im-server
+homepage: https://www.juggle.im/docs/guide/intro/
+description: IM Chat, High-performance, scalable, self-hosted instant messaging server in Go — private chat, groups, chatrooms, WebSocket and REST APIs.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 3541
+  forks: 377
+  openIssues: 2
+  pushedAt: 2026-11-12T09:51:08Z
+  createdAt: 2024-08-26T07:01:43Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.8.16
+    publishedAt: 2026-08-24T02:56:36Z
+  defaultBranch: master
+  headSha: 379699a7b1a88aac0560311a83a4f13e16d570bd
+  isTemplate: false
+  topics:
+    - chat
+    - golang
+    - im
+    - imserver
+    - messenger
+    - chat-server
+    - imsdk
+    - instant-messaging
+    - self-hosted
+    - websocket
+    - multi-tenant
+    - open-source
+    - protobuf
+    - realtime
+    - rest-api
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 46
+    deps: 221
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 15.4
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:08.151Z

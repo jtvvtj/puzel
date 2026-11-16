@@ -1,0 +1,67 @@
+{
+  "name": "gauge",
+  "title": "Gauge",
+  "description": "Componente Gauge de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Gauge",
+  "files": [
+    "gauge.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "min": {
+      "type": "number",
+      "default": 0
+    },
+    "max": {
+      "type": "number"
+    },
+    "size": {
+      "type": "number",
+      "default": 120
+    },
+    "thickness": {
+      "type": "number",
+      "default": 8
+    },
+    "startAngle": {
+      "type": "number",
+      "default": 0
+    },
+    "endAngle": {
+      "type": "number",
+      "default": 360
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/gauge",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

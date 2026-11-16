@@ -1,0 +1,9 @@
+{
+  "library": "ui-layouts",
+  "title": "UI Layouts",
+  "url": "https://www.ui-layouts.com",
+  "repo": "https://github.com/ui-layouts/uilayouts",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Componentes y blocks del registry público. Las piezas compartidas (components/ui, hooks) se vendorizan dentro de cada item."
+}

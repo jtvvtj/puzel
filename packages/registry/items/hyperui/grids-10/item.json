@@ -1,0 +1,42 @@
+{
+  "name": "grids-10",
+  "title": "Grid: Sidebar right",
+  "description": "Grid de HyperUI (Grids). Sidebar right",
+  "library": "hyperui",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "grids"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Grids10",
+  "files": [
+    "grids-10.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/grids",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

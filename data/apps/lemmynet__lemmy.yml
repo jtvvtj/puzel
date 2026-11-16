@@ -1,0 +1,79 @@
+id: lemmynet__lemmy
+name: lemmy
+owner: LemmyNet
+repo: LemmyNet/lemmy
+url: https://github.com/LemmyNet/lemmy
+homepage: https://join-lemmy.org
+description: 🐀 A decentralised discussion platform for communities.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - social
+stack:
+  - rust
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 14679
+  forks: 979
+  openIssues: 112
+  pushedAt: 2026-11-13T16:25:47Z
+  createdAt: 2019-02-14T17:17:17Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - PLpgSQL
+    - TypeScript
+    - Shell
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: 0.19.21
+    publishedAt: 2026-10-26T13:48:58Z
+  defaultBranch: main
+  headSha: 60d1cc36a8d4ebea065d7f5df9294932497a79e4
+  isTemplate: false
+  topics:
+    - link-aggregator
+    - fediverse
+    - activitypub
+    - reddit
+    - chat
+    - rust
+    - lemmy
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 29
+    total: 89
+    deps: 1250
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 20.6
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 8
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:25.465Z

@@ -1,0 +1,44 @@
+{
+  "name": "input-itskrish01-bright-moose-63",
+  "title": "Campo Bright Moose",
+  "description": "Campo de Uiverse.io creado por Itskrish01. Etiquetas: input, dark, realistic, tailwind, input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "dark",
+    "realistic",
+    "tailwind",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputItskrish01BrightMoose63",
+  "files": [
+    "input-itskrish01-bright-moose-63.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Itskrish01/bright-moose-63",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Itskrish01",
+    "attribution": "From Uiverse.io by Itskrish01"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

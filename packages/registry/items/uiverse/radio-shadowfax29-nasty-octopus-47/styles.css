@@ -1,0 +1,148 @@
+.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  border-radius: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.074);
+  box-sizing: border-box;
+  box-shadow: 0 0 0px 1px rgba(0, 0, 0, 0.06);
+  padding: 0.25rem;
+  width: 210px;
+  height: 40px;
+  font-size: 14px;
+  box-size: border-box;
+}
+
+.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .obj1 {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  filter: blur(4px);
+  z-index: -5;
+  background: linear-gradient(blue,rgb(224, 107, 224));
+  border-radius: 50%;
+  overflow: hidden;
+} /* adjust position accordingly */
+
+.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .obj2 {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  filter: blur(4px);
+  z-index: -5;
+  background: linear-gradient(red,orange);
+  border-radius: 50%;
+} /* adjust position accordingly */
+
+.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .obj3 {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  filter: blur(4px);
+  z-index: -5;
+  background-color: grey;
+  border-radius: 50%;
+} /* adjust position accordingly */
+
+.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio1, .tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio2, .tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio3 {
+  flex: 1;
+  width: 70px;
+  height: 30px;
+}
+
+.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio1 input, .tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio2 input, .tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio3 input {
+  width: 30px;
+  height: 30px;
+  appearance: none;
+  z-index: 2;
+  cursor: pointer;
+  margin-left: 22px;
+}
+
+.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio1 .name, .tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio2 .name, .tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio3 .name {
+  display: flex;
+  position: relative;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: none;
+  bottom: 2.6em;
+  padding: .5rem 0;
+  color: rgba(51, 65, 85, 1);
+  transition: all .15s ease-in-out;
+  font-weight: 200;
+  height: 40px;
+  z-index: -2;
+}
+
+.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio1  input:checked ~ .name {
+  color: white;
+  background: linear-gradient(blue,green);
+  font-weight: 600;
+}
+
+.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio2  input:checked ~ .name {
+  color: white;
+  background: linear-gradient(red,orange);
+  font-weight: 600;
+}
+
+.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio3  input:checked ~ .name {
+  color: white;
+  background-color: grey;
+  font-weight: 600;
+}
+
+.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 #one input:checked ~ .obj1, .tgh-uiverse-radio-shadowfax29-nasty-octopus-47 #two input:checked ~ .obj2, .tgh-uiverse-radio-shadowfax29-nasty-octopus-47 #three input:checked ~ .obj3 {
+  animation: shake-tgh-uiverse-radio-shadowfax29-nasty-octopus-47 1s;
+  animation-fill-mode: forwards;
+}
+
+@keyframes shake-tgh-uiverse-radio-shadowfax29-nasty-octopus-47 {
+  0% {
+    transform: translateX(0);
+  }
+
+  10% {
+    transform: translateX(-5px) rotate(-5deg);
+  }
+
+  20% {
+    transform: translateX(5px) rotate(5deg);
+  }
+
+  30% {
+    transform: translateX(-5px) rotate(-5deg);
+  }
+
+  40% {
+    transform: translateX(5px) rotate(5deg);
+  }
+
+  50% {
+    transform: translateX(-5px) rotate(-5deg);
+  }
+
+  60% {
+    transform: translateX(5px) rotate(5deg);
+  }
+
+  70% {
+    transform: translateX(-5px) rotate(-5deg);
+  }
+
+  80% {
+    transform: translateX(5px) rotate(5deg);
+  }
+
+  90% {
+    transform: translateX(-5px) rotate(-5deg);
+  }
+
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+}

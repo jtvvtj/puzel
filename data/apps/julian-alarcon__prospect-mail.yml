@@ -1,0 +1,73 @@
+id: julian-alarcon__prospect-mail
+name: prospect-mail
+owner: julian-alarcon
+repo: julian-alarcon/prospect-mail
+url: https://github.com/julian-alarcon/prospect-mail
+homepage: null
+description: Prospect is an Outlook mail desktop client powered by Electron
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 551
+  forks: 78
+  openIssues: 18
+  pushedAt: 2026-11-01T10:03:15Z
+  createdAt: 2019-05-20T18:42:22Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v1.3.2
+    publishedAt: 2026-10-27T19:24:27Z
+  defaultBranch: main
+  headSha: 68afb085cd9e1c26a69f4f9113b7731606d7c69a
+  isTemplate: false
+  topics:
+    - outlook
+    - outlook-desktop-client
+    - office365
+    - microsoft365
+    - linux
+    - macos
+    - electron
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 308
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:32.804Z

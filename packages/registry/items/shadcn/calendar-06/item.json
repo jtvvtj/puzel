@@ -1,0 +1,43 @@
+{
+  "name": "calendar-06",
+  "title": "Calendar 06",
+  "description": "Selección de rango con mínimo de días.",
+  "library": "shadcn",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "calendar",
+    "fecha",
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Calendar06",
+  "files": [
+    "calendar-06.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/calendar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks/calendar#calendar-06",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

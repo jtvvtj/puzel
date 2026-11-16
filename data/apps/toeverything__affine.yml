@@ -1,0 +1,94 @@
+id: toeverything__affine
+name: AFFiNE
+owner: toeverything
+repo: toeverything/AFFiNE
+url: https://github.com/toeverything/AFFiNE
+homepage: https://affine.pro
+description: There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.
+kind: app
+platforms:
+  - desktop
+categories:
+  - blog-cms
+  - docs
+  - design
+stack:
+  - electron
+  - rust
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - top
+  - awesome-flutter
+  - github-search
+metrics:
+  stars: 74514
+  forks: 5521
+  openIssues: 674
+  pushedAt: 2026-11-13T09:54:34Z
+  createdAt: 2022-07-31T18:45:21Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Swift
+    - Kotlin
+    - PLpgSQL
+    - JavaScript
+  latestRelease:
+    tag: v0.27.4
+    publishedAt: 2026-08-18T16:51:39Z
+  defaultBranch: canary
+  headSha: 9c615502796516da5d0ff91bed1597b1476c7978
+  isTemplate: false
+  topics:
+    - editor
+    - crdt
+    - knowledge-base
+    - markdown
+    - miro
+    - notion
+    - rust
+    - rust-lang
+    - whiteboard
+    - wiki
+    - workspace
+    - notion-alternative
+    - rust-language
+    - table
+    - tableview
+    - app
+    - notes
+    - electron
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 42
+    deps: 4079
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.916Z

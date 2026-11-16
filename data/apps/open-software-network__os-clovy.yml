@@ -1,0 +1,76 @@
+id: open-software-network__os-clovy
+name: os-clovy
+owner: open-software-network
+repo: open-software-network/os-clovy
+url: https://github.com/open-software-network/os-clovy
+homepage: https://opensoftware.co/clovy
+description: Private AI on your Mac. Chat, dictation, meeting notes, and a local agent in one open source workspace.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - docs
+  - chat
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 358
+  forks: 49
+  openIssues: 6
+  pushedAt: 2026-10-26T16:10:39Z
+  createdAt: 2026-05-19T09:20:45Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+    - Swift
+  latestRelease: null
+  defaultBranch: main
+  headSha: 8fed7acb51622d36bfaaa056f43931015dfd5d72
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agent
+    - dictation
+    - local-first
+    - macos
+    - meeting-notes
+    - privacy
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 7.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:57.564Z

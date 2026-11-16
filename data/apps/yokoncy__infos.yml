@@ -1,0 +1,79 @@
+id: yokoncy__infos
+name: infOS
+owner: YoKONCy
+repo: YoKONCy/infOS
+url: https://github.com/YoKONCy/infOS
+homepage: https://www.perofamily.top/
+description: 基于操作系统思维构建的AI Agent底座：用长记忆引擎造就「陪伴」；用精美客户端打造「体验」；用深度拓展探索「无限边界」。只为打造最懂你的AI伙伴
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - vue
+  - electron
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 165
+  forks: 8
+  openIssues: 0
+  pushedAt: 2026-11-13T09:21:00Z
+  createdAt: 2025-11-28T14:29:59Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - CSS
+    - JavaScript
+    - Python
+    - C++
+  latestRelease:
+    tag: v0.9.13
+    publishedAt: 2026-11-12T17:42:14Z
+  defaultBranch: main
+  headSha: 36ba8fbb1b5e925cff790e8b235372ea57b368f3
+  isTemplate: false
+  topics:
+    - vue3
+    - electron
+    - rust
+    - threejs
+    - docker
+    - graph
+    - llm
+    - tailwindcss
+    - typescript
+    - agent
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 4.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:55.627Z

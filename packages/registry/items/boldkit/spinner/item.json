@@ -1,0 +1,39 @@
+{
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "Loading spinner with multiple animation variants - dots, bars, blocks, and brutal shadow spin",
+  "library": "boldkit",
+  "categories": [
+    "loader",
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Spinner",
+  "files": [
+    "spinner.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/spinner",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

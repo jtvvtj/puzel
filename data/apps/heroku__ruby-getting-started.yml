@@ -1,0 +1,70 @@
+id: heroku__ruby-getting-started
+name: ruby-getting-started
+owner: heroku
+repo: heroku/ruby-getting-started
+url: https://github.com/heroku/ruby-getting-started
+homepage: https://devcenter.heroku.com/articles/getting-started-with-ruby
+description: Getting Started with Ruby on Heroku
+kind: example
+platforms:
+  - web
+categories: []
+stack:
+  - rails
+license: Unlicense
+sources:
+  - github-search
+metrics:
+  stars: 126
+  forks: 448
+  openIssues: 0
+  pushedAt: 2026-11-13T20:05:40Z
+  createdAt: 2014-07-07T12:44:32Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - Ruby
+    - CSS
+    - JavaScript
+    - Procfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 48c7e52cf625f2ea0042716d6e8c87b7493d6556
+  isTemplate: true
+  topics:
+    - heroku
+    - ruby
+    - rails
+    - heroku-languages
+    - sample-app
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 79
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 3.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:12:02.773Z

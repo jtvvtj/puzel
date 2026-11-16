@@ -1,0 +1,73 @@
+id: ubports__ubports-installer
+name: ubports-installer
+owner: ubports
+repo: ubports/ubports-installer
+url: https://github.com/ubports/ubports-installer
+homepage: https://github.com/ubports/ubports-installer/releases
+description: A simple tool to install Ubuntu Touch on UBports devices
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - svelte
+  - electron
+  - graphql
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 665
+  forks: 140
+  openIssues: 2259
+  pushedAt: 2026-09-28T18:23:54Z
+  createdAt: 2017-02-08T21:44:35Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Svelte
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: 0.11.2
+    publishedAt: 2025-07-01T12:27:21Z
+  defaultBranch: master
+  headSha: b50b3da2519574cea8f7e3cb7dfb6798efb336b4
+  isTemplate: false
+  topics:
+    - desktop-tool
+    - electron
+    - nodejs
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.9
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 19
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 9.4
+  recency: 16
+  scorecard: 7.4
+  ci: 10
+  license: 8
+  forks: 2.4
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:32.744Z

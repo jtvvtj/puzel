@@ -1,0 +1,54 @@
+{
+  "name": "button-priyanshugupta28-brave-mole-100",
+  "title": "Botón Brave Mole",
+  "description": "Botón de Uiverse.io creado por PriyanshuGupta28. Etiquetas: simple, button, css effect, click animation, buttons, bounce animation, 3d button, 2d button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "button",
+    "css effect",
+    "click animation",
+    "buttons",
+    "bounce animation",
+    "3d button",
+    "2d button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonPriyanshugupta28BraveMole100",
+  "files": [
+    "button-priyanshugupta28-brave-mole-100.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Push Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/PriyanshuGupta28/brave-mole-100",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "PriyanshuGupta28",
+    "attribution": "From Uiverse.io by PriyanshuGupta28"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

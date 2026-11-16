@@ -1,0 +1,43 @@
+{
+  "name": "calendar-sm-07",
+  "title": "Calendar Sm 07",
+  "description": "Componente Calendar Sm 07 de Wigggle UI.",
+  "library": "wigggle-ui",
+  "categories": [
+    "input",
+    "dashboard",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WidgetDemo",
+  "files": [
+    "calendar-sm-07.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/label",
+    "wigggle-ui/widget"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://wigggle-ui.vercel.app",
+    "repo": "https://github.com/wigggle-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "wigggle-ui"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

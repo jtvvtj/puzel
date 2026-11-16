@@ -1,0 +1,54 @@
+{
+  "name": "code-block",
+  "title": "Code Block",
+  "description": "An AI code block with a file header, copy, and line collapse.",
+  "library": "spectrumui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CodeBlock",
+  "files": [
+    "code-block.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "code": {
+      "type": "text"
+    },
+    "filename": {
+      "type": "text"
+    },
+    "language": {
+      "type": "text",
+      "default": "tsx"
+    },
+    "collapsedLines": {
+      "type": "number",
+      "default": 8
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

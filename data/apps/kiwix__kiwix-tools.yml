@@ -1,0 +1,74 @@
+id: kiwix__kiwix-tools
+name: kiwix-tools
+owner: kiwix
+repo: kiwix/kiwix-tools
+url: https://github.com/kiwix/kiwix-tools
+homepage: https://download.kiwix.org/release/kiwix-tools/
+description: "Command line Kiwix tools: kiwix-serve, kiwix-manage, ..."
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories: []
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 994
+  forks: 156
+  openIssues: 45
+  pushedAt: 2026-11-09T13:59:20Z
+  createdAt: 2016-10-31T17:23:42Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Roff
+    - Dockerfile
+    - Meson
+    - Shell
+  latestRelease:
+    tag: 3.8.2
+    publishedAt: 2026-03-02T08:24:42Z
+  defaultBranch: main
+  headSha: 00a9200cea6e870ef32441b5166112428a4654f9
+  isTemplate: false
+  topics:
+    - kiwix
+    - offline
+    - zim
+    - http
+    - daemon
+    - library
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 2
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 10.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:48.915Z

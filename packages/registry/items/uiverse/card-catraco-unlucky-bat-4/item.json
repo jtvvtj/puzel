@@ -1,0 +1,48 @@
+{
+  "name": "card-catraco-unlucky-bat-4",
+  "title": "Tarjeta Unlucky Bat",
+  "description": "Tarjeta de Uiverse.io creado por catraco. Etiquetas: card, animated.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardCatracoUnluckyBat4",
+  "files": [
+    "card-catraco-unlucky-bat-4.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Action"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/catraco/unlucky-bat-4",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "catraco",
+    "attribution": "From Uiverse.io by catraco"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,81 @@
+id: matrix-construct__tuwunel
+name: tuwunel
+owner: matrix-construct
+repo: matrix-construct/tuwunel
+url: https://github.com/matrix-construct/tuwunel
+homepage: https://tuwunel.chat
+description: Official successor to conduwuit
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+stack:
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2775
+  forks: 244
+  openIssues: 58
+  pushedAt: 2026-11-13T20:20:58Z
+  createdAt: 2025-02-21T17:56:00Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - HCL
+    - Shell
+    - Nix
+    - TypeScript
+    - CSS
+  latestRelease:
+    tag: v2.0.0-assets
+    publishedAt: 2026-11-10T20:50:58Z
+  defaultBranch: main
+  headSha: a3feae1a26ec764ee88606c2c68b659a9b5fba8d
+  isTemplate: false
+  topics:
+    - chat
+    - conduit
+    - conduwuit
+    - matrix-chat
+    - matrix-server
+    - rocksdb
+    - rust
+    - server
+    - uwu
+    - matrix
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 587
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:44.619Z

@@ -1,0 +1,41 @@
+{
+  "name": "gantt-types",
+  "title": "Public TypeScript contract for the headless gantt: events, occurrences, segments, state, and callbacks.",
+  "description": "Public TypeScript contract for the headless gantt: events, occurrences, segments, state, and callbacks.",
+  "library": "reui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GanttTypes",
+  "files": [
+    "gantt-types.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reui.io/docs/components/gantt-types",
+    "repo": "https://github.com/keenthemes/reui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Keenthemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

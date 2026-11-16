@@ -1,0 +1,45 @@
+{
+  "name": "context-menu-6",
+  "title": "Context menu with icons",
+  "description": "Particle de Context Menu de coss ui.",
+  "library": "coss",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "context menu",
+    "menu",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContextMenu6",
+  "files": [
+    "p-context-menu-6.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/context-menu"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,86 @@
+id: quackbackio__quackback
+name: quackback
+owner: QuackbackIO
+repo: QuackbackIO/quackback
+url: https://github.com/QuackbackIO/quackback
+homepage: https://quackback.io
+description: Open source alternative to Canny, UserVoice, Productboard
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - forms
+stack:
+  - react
+  - drizzle
+  - postgres
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 358
+  forks: 116
+  openIssues: 50
+  pushedAt: 2026-11-14T00:43:48Z
+  createdAt: 2025-12-02T00:39:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PLpgSQL
+    - CSS
+    - Shell
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v0.15.0
+    publishedAt: 2026-11-06T14:54:58Z
+  defaultBranch: main
+  headSha: 19a6552ddf0659bbf0f20f028f2df800a1455a6f
+  isTemplate: false
+  topics:
+    - feedback
+    - customer-feedback
+    - feedback-collection
+    - product-management
+    - self-hosted
+    - user-feedback
+    - feature-requests
+    - changelog
+    - roadmaps
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 44
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 7.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:15.207Z

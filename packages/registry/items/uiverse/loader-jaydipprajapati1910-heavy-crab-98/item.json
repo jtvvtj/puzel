@@ -1,0 +1,44 @@
+{
+  "name": "loader-jaydipprajapati1910-heavy-crab-98",
+  "title": "Loader Heavy Crab",
+  "description": "Loader de Uiverse.io creado por JaydipPrajapati1910. Etiquetas: loader, circle, gold, golden effect.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "circle",
+    "gold",
+    "golden effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderJaydipprajapati1910HeavyCrab98",
+  "files": [
+    "loader-jaydipprajapati1910-heavy-crab-98.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JaydipPrajapati1910/heavy-crab-98",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JaydipPrajapati1910",
+    "attribution": "From Uiverse.io by JaydipPrajapati1910"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

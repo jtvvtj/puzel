@@ -1,0 +1,85 @@
+id: lintsinghua__deepaudit
+name: DeepAudit
+owner: lintsinghua
+repo: lintsinghua/DeepAudit
+url: https://github.com/lintsinghua/DeepAudit
+homepage: null
+description: DeepAudit：人人拥有的 AI 黑客战队，让漏洞挖掘触手可及。小白一键部署运行，自主协作审计 + 自动化沙箱 PoC 验证。支持 Ollama 私有部署 ，一键生成报告。支持中转站。​让安全不再昂贵，让审计不再复杂。
+kind: app
+platforms:
+  - web
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - supabase
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 7306
+  forks: 890
+  openIssues: 87
+  pushedAt: 2026-11-01T10:22:41Z
+  createdAt: 2025-09-19T15:53:48Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - PowerShell
+    - CSS
+    - PLpgSQL
+  latestRelease:
+    tag: v3.0.4
+    publishedAt: 2026-01-24T09:42:49Z
+  defaultBranch: v3.0.0
+  headSha: 551cf2565fa1e8d21cae7bf4d4cc85d0d0abcfa9
+  isTemplate: false
+  topics:
+    - ai
+    - bug-detection
+    - code-audit
+    - code-quality
+    - code-review
+    - developer-tools
+    - devsecops
+    - google-gemini
+    - llm
+    - react
+    - sast
+    - security-scanner
+    - supabase
+    - typescript
+    - vite
+    - vulnerability-scanner
+    - xai
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:02.684Z

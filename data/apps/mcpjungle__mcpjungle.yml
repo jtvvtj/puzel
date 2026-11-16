@@ -1,0 +1,74 @@
+id: mcpjungle__mcpjungle
+name: MCPJungle
+owner: mcpjungle
+repo: mcpjungle/MCPJungle
+url: https://github.com/mcpjungle/MCPJungle
+homepage: https://docs.mcpjungle.com
+description: One place to manage & connect to all your MCP servers
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1624
+  forks: 203
+  openIssues: 80
+  pushedAt: 2026-11-03T22:51:07Z
+  createdAt: 2025-05-15T12:31:06Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - CSS
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: 0.4.7
+    publishedAt: 2026-10-30T19:11:17Z
+  defaultBranch: main
+  headSha: 49bf232a05c20610259a32416a63b4961ec4a30c
+  isTemplate: false
+  topics:
+    - ai-agents
+    - model-context-protocol
+    - infrastructure
+    - mcp-gateway
+    - mcp
+    - mcp-server
+    - self-hosted
+    - mcp-registry
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 12.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:35.561Z

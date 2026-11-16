@@ -1,0 +1,82 @@
+id: kangentic__kangentic
+name: kangentic
+owner: Kangentic
+repo: Kangentic/kangentic
+url: https://github.com/Kangentic/kangentic
+homepage: https://www.kangentic.com
+description: An agentic development environment for AI coding agents
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+  - devtools
+  - ai
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 142
+  forks: 25
+  openIssues: 1
+  pushedAt: 2026-11-13T21:03:38Z
+  createdAt: 2026-02-22T19:46:32Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Python
+    - C
+    - PowerShell
+  latestRelease:
+    tag: v0.58.0
+    publishedAt: 2026-11-13T21:25:05Z
+  defaultBranch: main
+  headSha: 7b9b49dc9f63aff02b4f1c0b93b75c46009f010b
+  isTemplate: false
+  topics:
+    - agentic-ai
+    - ai-agents
+    - claude-code
+    - coding-agent
+    - desktop-app
+    - developer-tools
+    - electron
+    - electron-app
+    - kanban
+    - kanban-board
+    - react
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 3.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:28.430Z

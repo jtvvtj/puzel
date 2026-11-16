@@ -1,0 +1,82 @@
+id: kilo-org__kilocode
+name: kilocode
+owner: Kilo-Org
+repo: Kilo-Org/kilocode
+url: https://github.com/Kilo-Org/kilocode
+homepage: https://kilo.ai/
+description: Kilo is the all-in-one agentic engineering platform. Build, ship, and iterate faster with the most popular open source coding agent.
+kind: app
+platforms:
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 27980
+  forks: 3355
+  openIssues: 642
+  pushedAt: 2026-11-14T07:15:46Z
+  createdAt: 2025-03-10T15:34:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Kotlin
+    - CSS
+    - JavaScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v7.8.27
+    publishedAt: 2026-11-05T12:40:58Z
+  defaultBranch: main
+  headSha: 85eb887a7560f452211bcd382eafe8cb2f8df497
+  isTemplate: false
+  topics:
+    - ai-coding
+    - vscode
+    - vscode-extension
+    - ai-developer-tools
+    - chatgpt
+    - claude
+    - gemini
+    - sonnet
+    - ai
+    - ai-age
+    - cli
+    - jetbrains
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 994
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 22.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:55.037Z

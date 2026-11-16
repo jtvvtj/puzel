@@ -1,0 +1,47 @@
+{
+  "name": "pattern-elijahgummer-mean-emu-70",
+  "title": "Patrón Mean Emu",
+  "description": "Patrón de Uiverse.io creado por elijahgummer. Etiquetas: simple, animation, blue, gradient, circle, transition, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "blue",
+    "gradient",
+    "circle",
+    "transition",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternElijahgummerMeanEmu70",
+  "files": [
+    "pattern-elijahgummer-mean-emu-70.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahgummer/mean-emu-70",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahgummer",
+    "attribution": "From Uiverse.io by elijahgummer"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

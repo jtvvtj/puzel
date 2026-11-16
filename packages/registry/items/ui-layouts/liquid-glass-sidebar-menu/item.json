@@ -1,0 +1,41 @@
+{
+  "name": "liquid-glass-sidebar-menu",
+  "title": "Liquid Glass Sidebar Menu",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "effect",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SidebarMenu",
+  "files": [
+    "sidebar-menu.tsx",
+    "liquid-glass.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/liquid-glass-sidebar-menu",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

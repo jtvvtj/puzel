@@ -1,0 +1,41 @@
+{
+  "name": "loader-pradeepsaranbishnoi-fuzzy-newt-54",
+  "title": "Loader Fuzzy Newt",
+  "description": "Loader de Uiverse.io creado por Pradeepsaranbishnoi. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderPradeepsaranbishnoiFuzzyNewt54",
+  "files": [
+    "loader-pradeepsaranbishnoi-fuzzy-newt-54.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Pradeepsaranbishnoi/fuzzy-newt-54",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pradeepsaranbishnoi",
+    "attribution": "From Uiverse.io by Pradeepsaranbishnoi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

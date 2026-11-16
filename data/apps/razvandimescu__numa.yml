@@ -1,0 +1,82 @@
+id: razvandimescu__numa
+name: numa
+owner: razvandimescu
+repo: razvandimescu/numa
+url: https://github.com/razvandimescu/numa
+homepage: https://numa.rs
+description: "Portable DNS resolver in Rust: .numa local domains, ad blocking, developer overrides, DoT/DoH/ODoH, DNSSEC"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+stack:
+  - rust
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1980
+  forks: 141
+  openIssues: 21
+  pushedAt: 2026-11-10T19:17:45Z
+  createdAt: 2020-12-29T05:05:45Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - HTML
+    - Python
+    - Makefile
+    - Nix
+  latestRelease:
+    tag: v0.25.0
+    publishedAt: 2026-10-23T14:09:21Z
+  defaultBranch: main
+  headSha: 2f85703359e485d8276ed15a13d2e62d58d764c3
+  isTemplate: false
+  topics:
+    - dns
+    - resolver
+    - rust
+    - tokio
+    - ad-blocking
+    - developer-tools
+    - dns-server
+    - local-development
+    - reverse-proxy
+    - service-discovery
+    - dns-over-https
+    - dns-over-tls
+    - dnssec
+    - odoh
+    - privacy
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:00.809Z

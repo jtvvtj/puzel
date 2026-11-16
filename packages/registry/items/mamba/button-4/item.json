@@ -1,0 +1,47 @@
+{
+  "name": "button-4",
+  "title": "Botón 4",
+  "description": "Botón de Mamba UI (componente button4), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Button4",
+  "files": [
+    "button-4.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Caret"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/button",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "login-01",
+  "title": "Login with Email and Google",
+  "description": "A login with email and google block.",
+  "library": "blocks-so",
+  "categories": [
+    "auth"
+  ],
+  "tags": [
+    "login"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Login01",
+  "files": [
+    "login-01.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input",
+    "shadcn/label",
+    "shadcn/separator"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

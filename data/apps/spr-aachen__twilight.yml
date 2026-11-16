@@ -1,0 +1,74 @@
+id: spr-aachen__twilight
+name: Twilight
+owner: Spr-Aachen
+repo: Spr-Aachen/Twilight
+url: https://github.com/Spr-Aachen/Twilight
+homepage: https://twilight.spr-aachen.com
+description: A CMS integrated static blog template | 支持后台管理的静态博客模板
+kind: template
+platforms:
+  - web
+categories:
+  - blog-cms
+  - analytics
+stack:
+  - astro
+  - sveltekit
+  - svelte
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 338
+  forks: 116
+  openIssues: 1
+  pushedAt: 2026-11-11T12:27:40Z
+  createdAt: 2025-10-14T03:22:00Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Astro
+    - TypeScript
+    - Svelte
+    - CSS
+    - Stylus
+  latestRelease:
+    tag: v1.3.5
+    publishedAt: 2026-08-16T14:55:02Z
+  defaultBranch: main
+  headSha: 9167fb95a7c6de2433464c42aa87814071a5faac
+  isTemplate: true
+  topics:
+    - astro
+    - content-management-system
+    - blog-theme
+    - site-template
+    - serverless
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 6.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:09:04.992Z

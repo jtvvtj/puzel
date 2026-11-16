@@ -1,0 +1,53 @@
+{
+  "name": "radio-smookydev-green-lizard-94",
+  "title": "Radio Green Lizard",
+  "description": "Radio de Uiverse.io creado por SmookyDev. Etiquetas: radio, clean, transition, css effect, click animation, tailwind, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio",
+    "clean",
+    "transition",
+    "css effect",
+    "click animation",
+    "tailwind",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadioSmookydevGreenLizard94",
+  "files": [
+    "radio-smookydev-green-lizard-94.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Credit Card"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SmookyDev/green-lizard-94",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SmookyDev",
+    "attribution": "From Uiverse.io by SmookyDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

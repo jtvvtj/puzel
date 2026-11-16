@@ -1,0 +1,53 @@
+{
+  "name": "cards-6",
+  "title": "Tarjeta: Image, Name, with Social Links and Project Links",
+  "description": "Tarjeta de HyperUI (Cards). Image, Name, with Social Links and Project Links",
+  "library": "hyperui",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "cards"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Cards6",
+  "files": [
+    "cards-6.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Claire Mac"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime consequuntur deleniti, unde ab ut in!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/cards",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

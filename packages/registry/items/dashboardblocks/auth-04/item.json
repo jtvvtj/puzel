@@ -1,0 +1,56 @@
+{
+  "name": "auth-04",
+  "title": "Auth 04",
+  "description": "An email verification code form with a resend that waits between emails and a way to fix a mistyped address.",
+  "library": "dashboardblocks",
+  "categories": [
+    "auth",
+    "form",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Auth4",
+  "files": [
+    "auth-04.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/announcements",
+    "dashboardblocks/auth",
+    "dashboardblocks/rolling-text",
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "email": {
+      "type": "text"
+    },
+    "focusOnMount": {
+      "type": "boolean"
+    },
+    "resendAfter": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

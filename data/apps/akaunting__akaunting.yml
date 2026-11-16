@@ -1,0 +1,92 @@
+id: akaunting__akaunting
+name: akaunting
+owner: akaunting
+repo: akaunting/akaunting
+url: https://github.com/akaunting/akaunting
+homepage: https://akaunting.com
+description: Online Accounting Software
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - finance
+  - crm-erp
+stack:
+  - vue
+  - express
+  - laravel
+  - tailwind
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - awesome-vue
+metrics:
+  stars: 10306
+  forks: 3018
+  openIssues: 5
+  pushedAt: 2026-11-11T15:19:26Z
+  createdAt: 2017-06-21T14:17:56Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - Vue
+  latestRelease:
+    tag: 3.3.1
+    publishedAt: 2026-11-11T12:30:44Z
+  defaultBranch: master
+  headSha: 0d35012996a73fa3513e3f9996a159b028add1b6
+  isTemplate: false
+  topics:
+    - php
+    - laravel
+    - accounting
+    - invoices
+    - payments
+    - expenses
+    - laravel-application
+    - invoicing
+    - billing
+    - budget
+    - money
+    - balance
+    - bookkeeping
+    - fintech
+    - finance
+    - payroll
+    - crm
+    - erp
+    - akaunting
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 4
+    total: 13
+    deps: 1615
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 19.3
+  recency: 20
+  scorecard: 6.1
+  ci: 10
+  license: 3
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -9
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:25.489Z

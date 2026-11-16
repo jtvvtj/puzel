@@ -1,0 +1,66 @@
+{
+  "name": "trash-empty",
+  "title": "Trash Is Empty",
+  "description": "An empty trash that explains the retention window instead of celebrating.",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TrashEmpty",
+  "files": [
+    "trash-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Trash"
+    },
+    "title": {
+      "type": "text",
+      "default": "Trash is empty"
+    },
+    "description": {
+      "type": "text",
+      "default": "Deleted items sit here for 30 days before they go for good. Nothing is waiting, so nothing is about to disappear."
+    },
+    "retentionDays": {
+      "type": "number",
+      "default": 30
+    },
+    "scheduled": {
+      "type": "number",
+      "default": 0
+    },
+    "restoreLabel": {
+      "type": "text",
+      "default": "Restore from archive"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

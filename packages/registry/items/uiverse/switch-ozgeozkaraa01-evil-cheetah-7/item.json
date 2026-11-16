@@ -1,0 +1,43 @@
+{
+  "name": "switch-ozgeozkaraa01-evil-cheetah-7",
+  "title": "Interruptor Evil Cheetah",
+  "description": "Interruptor de Uiverse.io creado por ozgeozkaraa01. Etiquetas: switch, toggle switch, 3d switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "toggle switch",
+    "3d switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchOzgeozkaraa01EvilCheetah7",
+  "files": [
+    "switch-ozgeozkaraa01-evil-cheetah-7.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ozgeozkaraa01/evil-cheetah-7",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ozgeozkaraa01",
+    "attribution": "From Uiverse.io by ozgeozkaraa01"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

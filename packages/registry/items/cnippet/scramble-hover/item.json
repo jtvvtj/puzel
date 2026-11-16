@@ -1,0 +1,60 @@
+{
+  "name": "scramble-hover",
+  "title": "Scramble Hover",
+  "description": "Text scrambles on hover then resolves back to original",
+  "library": "cnippet",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "text animation",
+    "hover animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrambleHover",
+  "files": [
+    "scramble-hover.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "scrambleSpeed": {
+      "type": "number"
+    },
+    "maxIterations": {
+      "type": "number"
+    },
+    "useOriginalCharsOnly": {
+      "type": "boolean"
+    },
+    "characterSet": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/scramble-hover",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

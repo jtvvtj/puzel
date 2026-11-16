@@ -1,0 +1,68 @@
+{
+  "name": "newsletter-footer",
+  "title": "Newsletter Footer",
+  "description": "A newsletter panel with a value checklist, reader stack and inline validation.",
+  "library": "spectrumui",
+  "categories": [
+    "footer",
+    "cta",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NewsletterFooter",
+  "files": [
+    "newsletter-footer.tsx",
+    "footer-kit.tsx"
+  ],
+  "dependencies": [
+    "@hookform/resolvers",
+    "react-hook-form",
+    "zod"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar",
+    "shadcn/button",
+    "shadcn/form",
+    "shadcn/input"
+  ],
+  "props": {
+    "brand": {
+      "type": "text"
+    },
+    "headline": {
+      "type": "text",
+      "default": "One short email when something worth reading ships."
+    },
+    "blurb": {
+      "type": "text",
+      "default": "Product notes, teardown posts, and the occasional postmortem. No drip sequence."
+    },
+    "cadence": {
+      "type": "text",
+      "default": "Roughly monthly · 2,400 readers"
+    },
+    "copyright": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

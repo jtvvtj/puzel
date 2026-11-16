@@ -1,0 +1,56 @@
+{
+  "name": "agndex-dashboard",
+  "title": "Agndex Dashboard",
+  "description": "Componente Agndex Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ApiKeysPage",
+  "files": [
+    "agndex-dashboard.tsx",
+    "billing-page.tsx",
+    "dashboard-layout.tsx",
+    "dashboard-page.tsx",
+    "data.tsx",
+    "icons.tsx",
+    "logo.tsx",
+    "navigation.tsx",
+    "sidebar.tsx",
+    "theme-provider.tsx",
+    "theme-toggle.tsx",
+    "topbar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "watermelon/avatar",
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/dropdown-menu",
+    "shadcn/sidebar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

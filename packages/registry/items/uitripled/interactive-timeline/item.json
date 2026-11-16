@@ -1,0 +1,39 @@
+{
+  "name": "interactive-timeline",
+  "title": "Interactive Timeline",
+  "description": "Vertical timeline where elements animate and connect with lines on scroll",
+  "library": "uitripled",
+  "categories": [
+    "scroll",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InteractiveTimeline",
+  "files": [
+    "interactive-timeline.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

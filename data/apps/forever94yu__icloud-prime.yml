@@ -1,0 +1,81 @@
+id: forever94yu__icloud-prime
+name: icloud-prime
+owner: forever94yu
+repo: forever94yu/icloud-prime
+url: https://github.com/forever94yu/icloud-prime
+homepage: https://github.com/forever94yu/icloud-prime/releases
+description: Self-hosted iCloud Hide My Email management console with Windows portable releases
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack:
+  - vue
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 154
+  forks: 51
+  openIssues: 0
+  pushedAt: 2026-11-01T12:56:55Z
+  createdAt: 2026-08-08T14:35:00Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - CSS
+    - JavaScript
+    - PowerShell
+    - Dockerfile
+  latestRelease:
+    tag: v0.1.10
+    publishedAt: 2026-09-16T05:41:19Z
+  defaultBranch: main
+  headSha: 0a8860318caf1c3d8c0096069ca65d47211cbdc0
+  isTemplate: false
+  topics:
+    - email
+    - go
+    - hide-my-email
+    - icloud
+    - open-source
+    - privacy
+    - self-hosted
+    - vue
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 21
+    deps: 143
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 4.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:38.763Z

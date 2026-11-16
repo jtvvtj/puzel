@@ -1,0 +1,44 @@
+{
+  "name": "loader-smit-prajapati-soft-donkey-32",
+  "title": "Loader Soft Donkey",
+  "description": "Loader de Uiverse.io creado por Smit-Prajapati. Etiquetas: blue, loader, light, neon.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "blue",
+    "loader",
+    "light",
+    "neon"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSmitPrajapatiSoftDonkey32",
+  "files": [
+    "loader-smit-prajapati-soft-donkey-32.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Smit-Prajapati/soft-donkey-32",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Smit-Prajapati",
+    "attribution": "From Uiverse.io by Smit-Prajapati"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

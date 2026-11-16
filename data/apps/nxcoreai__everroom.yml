@@ -1,0 +1,72 @@
+id: nxcoreai__everroom
+name: EverRoom
+owner: NxcoreAI
+repo: NxcoreAI/EverRoom
+url: https://github.com/NxcoreAI/EverRoom
+homepage: https://r.nxcore.ai
+description: EverRoom - A workspace that remembers your projects, decisions, and sources.
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+stack:
+  - electron
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 2984
+  forks: 266
+  openIssues: 1
+  pushedAt: 2026-11-10T02:41:59Z
+  createdAt: 2026-08-14T13:13:51Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Python
+    - Shell
+  latestRelease:
+    tag: desktop-v0.1.9
+    publishedAt: 2026-10-10T17:07:38Z
+  defaultBranch: main
+  headSha: b0d58e5e8d0e46ccd697b5b2692c3dce6034d96d
+  isTemplate: false
+  topics:
+    - ai
+    - editor
+    - knowledge
+    - memory
+    - notion
+    - obisidian
+    - electron
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:53.860Z

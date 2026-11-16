@@ -1,0 +1,75 @@
+id: jarun__buku
+name: buku
+owner: jarun
+repo: jarun/buku
+url: https://github.com/jarun/buku
+homepage: null
+description: ":bookmark: Personal mini-web in text"
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories: []
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 7257
+  forks: 326
+  openIssues: 4
+  pushedAt: 2026-11-07T09:03:24Z
+  createdAt: 2015-11-01T19:53:18Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Roff
+    - HTML
+    - JavaScript
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v5.1
+    publishedAt: 2025-12-07T15:14:15Z
+  defaultBranch: master
+  headSha: c57a1ab1007c55f38372b1e8643e0deae31d049f
+  isTemplate: false
+  topics:
+    - bookmark
+    - bookmark-manager
+    - command-line
+    - standalone
+    - terminal
+    - organizer
+    - search
+    - bookmarks
+    - console
+    - privacy-aware
+    - cli
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.1
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 6.1
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:55.264Z

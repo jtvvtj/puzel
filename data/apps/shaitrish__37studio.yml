@@ -1,0 +1,80 @@
+id: shaitrish__37studio
+name: 37studio
+owner: Shaitrish
+repo: Shaitrish/37studio
+url: https://github.com/Shaitrish/37studio
+homepage: https://studio.shaitrish.com
+description: "Open-source AI alternative to Buffer and Opus Clip: Claude Code makes on-brand videos, posts them to 9 platforms and drafts replies. Self-hosted, your own keys."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 164
+  forks: 24
+  openIssues: 0
+  pushedAt: 2026-11-13T23:54:53Z
+  createdAt: 2026-10-23T00:26:52Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - HTML
+    - CSS
+    - Shell
+    - Python
+  latestRelease:
+    tag: v0.14.0
+    publishedAt: 2026-11-13T23:50:44Z
+  defaultBranch: main
+  headSha: e05ed49f008ae912cfbf1270cd13501f54693d1e
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agents
+    - claude-code
+    - docker
+    - golang
+    - hyperframes
+    - mcp
+    - mcp-server
+    - open-source
+    - self-hosted
+    - social-media
+    - social-media-management
+    - video-editing
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:32.978Z

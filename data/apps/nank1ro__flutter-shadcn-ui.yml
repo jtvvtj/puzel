@@ -1,0 +1,76 @@
+id: nank1ro__flutter-shadcn-ui
+name: flutter-shadcn-ui
+owner: nank1ro
+repo: nank1ro/flutter-shadcn-ui
+url: https://github.com/nank1ro/flutter-shadcn-ui
+homepage: https://flutter-shadcn-ui.mariuti.com
+description: shadcn-ui ported in Flutter. Awesome UI components for Flutter, fully customizable.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - mobile-ui
+stack:
+  - flutter
+  - shadcn
+  - tailwind
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2847
+  forks: 202
+  openIssues: 36
+  pushedAt: 2026-11-10T09:14:38Z
+  createdAt: 2024-01-05T14:54:24Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - HTML
+    - Just
+    - Lua
+    - Makefile
+  latestRelease:
+    tag: v0.59.0
+    publishedAt: 2026-11-09T10:17:17Z
+  defaultBranch: main
+  headSha: 0da8cb7c3618c9b70b8b72c926ad951c9b7eedbf
+  isTemplate: false
+  topics:
+    - flutter
+    - ui
+    - shadcn
+    - shadcn-ui
+    - shadcnui
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 51
+    total: 139
+    deps: 683
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 14.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:29.577Z

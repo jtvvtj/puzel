@@ -1,0 +1,65 @@
+id: msasikanth__twine
+name: twine
+owner: msasikanth
+repo: msasikanth/twine
+url: https://github.com/msasikanth/twine
+homepage: https://twine.sasikanth.dev/
+description: "Twine: A multiplatform RSS reader built using Kotlin and Compose"
+kind: app
+platforms:
+  - android
+categories: []
+stack:
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 2445
+  forks: 140
+  openIssues: 15
+  pushedAt: 2026-11-13T21:25:25Z
+  createdAt: 2023-04-26T08:01:11Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - JavaScript
+    - Swift
+    - HTML
+    - Python
+    - Shell
+  latestRelease:
+    tag: v3.10.0
+    publishedAt: 2026-11-08T09:04:33Z
+  defaultBranch: main
+  headSha: 15d06cbe86dbe385ecd4d87f6f43b5d2a0564899
+  isTemplate: false
+  topics:
+    - compose-multiplatform
+    - kotlin-multiplatform
+    - rss-reader
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 14.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:19.147Z

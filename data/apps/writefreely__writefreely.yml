@@ -1,0 +1,82 @@
+id: writefreely__writefreely
+name: writefreely
+owner: writefreely
+repo: writefreely/writefreely
+url: https://github.com/writefreely/writefreely
+homepage: https://writefreely.org
+description: A clean, Markdown-based publishing platform made for writers. Write together and build a community.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - social
+stack:
+  - go
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5290
+  forks: 408
+  openIssues: 78
+  pushedAt: 2026-11-12T19:52:06Z
+  createdAt: 2017-04-02T02:17:45Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Go Template
+    - Less
+    - JavaScript
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: v0.17.3
+    publishedAt: 2026-11-09T22:29:55Z
+  defaultBranch: develop
+  headSha: b7331aaa0901fdc1a63cbb9c214b3f3b29a59718
+  isTemplate: false
+  topics:
+    - writing
+    - publishing
+    - blogging
+    - web-application
+    - go
+    - activitypub
+    - federation
+    - writefreely
+    - markdown
+    - writers
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 9
+    criticalUnfixed: 0
+    high: 48
+    total: 96
+    deps: 734
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 16.9
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:29.374Z

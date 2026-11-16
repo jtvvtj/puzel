@@ -1,0 +1,94 @@
+id: getmaxun__maxun
+name: maxun
+owner: getmaxun
+repo: getmaxun/maxun
+url: https://github.com/getmaxun/maxun
+homepage: https://www.maxun.dev
+description: Turn any website into a structured API. Extract, automate, search and monitor the web.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - express
+  - postgres
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 18330
+  forks: 1584
+  openIssues: 54
+  pushedAt: 2026-11-09T09:08:16Z
+  createdAt: 2023-10-23T21:40:19Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v0.1.0
+    publishedAt: 2026-10-25T01:45:20Z
+  defaultBranch: develop
+  headSha: 99c6bd0d42b14336b706ba121a3757f62a9814f7
+  isTemplate: false
+  topics:
+    - automation
+    - no-code
+    - scraper
+    - web-scraper
+    - web-scraping
+    - api
+    - browser-automation
+    - playwright
+    - self-hosted
+    - robotic-process-automation
+    - rpa
+    - agents
+    - data-extraction
+    - webscraping
+    - nocode
+    - crawler
+    - crawling
+    - web-search
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 3
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 21.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:43.396Z

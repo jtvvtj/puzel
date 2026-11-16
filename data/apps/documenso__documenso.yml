@@ -1,0 +1,96 @@
+id: documenso__documenso
+name: documenso
+owner: documenso
+repo: documenso/documenso
+url: https://github.com/documenso/documenso
+homepage: https://documenso.com
+description: The Open Source DocuSign Alternative.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - auth
+stack:
+  - nextjs
+  - react
+  - trpc
+  - prisma
+  - postgres
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - top
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 15759
+  forks: 3477
+  openIssues: 183
+  pushedAt: 2026-11-14T00:12:50Z
+  createdAt: 2023-03-12T16:28:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - Shell
+    - CSS
+    - PLpgSQL
+  latestRelease:
+    tag: v2.22.0
+    publishedAt: 2026-11-13T01:34:30Z
+  defaultBranch: main
+  headSha: 1e2333d534e151578ffb05394428e2a7efea5f50
+  isTemplate: false
+  topics:
+    - document-signing
+    - next-auth
+    - nextjs
+    - open-source
+    - pades-standard
+    - pdf-sign
+    - pdf-signature
+    - postgresql
+    - prisma
+    - self-hosted
+    - signing
+    - typescript
+    - digital-signature
+    - docusign-alternative
+    - esign
+    - pdf
+    - esignature
+    - e-signature
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 13
+    deps: 1958
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 20.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.915Z

@@ -1,0 +1,41 @@
+{
+  "name": "loader-iliasman2-tender-bulldog-74",
+  "title": "Loader Tender Bulldog",
+  "description": "Loader de Uiverse.io creado por Iliasman2. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderIliasman2TenderBulldog74",
+  "files": [
+    "loader-iliasman2-tender-bulldog-74.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Iliasman2/tender-bulldog-74",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Iliasman2",
+    "attribution": "From Uiverse.io by Iliasman2"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "card-admin12121-plastic-goose-38",
+  "title": "Tarjeta Plastic Goose",
+  "description": "Tarjeta de Uiverse.io creado por Admin12121. Etiquetas: payment card, animated, hover effect, card animation.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "payment card",
+    "animated",
+    "hover effect",
+    "card animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAdmin12121PlasticGoose38",
+  "files": [
+    "card-admin12121-plastic-goose-38.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "New Transaction"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Admin12121/plastic-goose-38",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Admin12121",
+    "attribution": "From Uiverse.io by Admin12121"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

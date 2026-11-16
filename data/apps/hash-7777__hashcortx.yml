@@ -1,0 +1,84 @@
+id: hash-7777__hashcortx
+name: HashCortX
+owner: Hash-7777
+repo: Hash-7777/HashCortX
+url: https://github.com/Hash-7777/HashCortX
+homepage: https://hashcortx.com/
+description: "A local-first AI workspace : multi provider chat, a Full Harness in Hashcoder agent, 3D models, ERPs, and multi-agent swarms in one native desktop app. No backend. No telemetry. No account. MIT-licensed."
+kind: app
+platforms:
+  - desktop
+categories:
+  - chat
+  - ai
+stack:
+  - tauri
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 172
+  forks: 17
+  openIssues: 0
+  pushedAt: 2026-11-14T00:04:57Z
+  createdAt: 2026-05-16T01:25:46Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - Rust
+    - HTML
+    - Shell
+    - Python
+  latestRelease:
+    tag: v3.3.0
+    publishedAt: 2026-10-18T22:05:56Z
+  defaultBranch: main
+  headSha: afffbee59835cafe4697c805b9f868637c7a9f58
+  isTemplate: false
+  topics:
+    - agentic-ai
+    - desktop-application
+    - javascript
+    - llms
+    - open-source
+    - rust
+    - tauri-app
+    - nodejs
+    - ai
+    - claude-code
+    - coding-agent
+    - gemini
+    - gpt
+    - ollama
+    - privacy
+    - swarm
+    - local-first
+    - ollama-ui
+    - harness
+    - harness-ai
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:52.596Z

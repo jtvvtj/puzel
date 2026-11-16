@@ -1,0 +1,43 @@
+{
+  "name": "confetti-basic-cannon",
+  "title": "Confetti · basic cannon",
+  "description": "Example showing basic confetti cannon animation.",
+  "library": "magicui",
+  "categories": [
+    "effect",
+    "button"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "confetti"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ConfettiButtonDemo",
+  "files": [
+    "confetti-basic-cannon.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/confetti"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/confetti",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,83 @@
+id: stack-cairn__liveagent
+name: LiveAgent
+owner: Stack-Cairn
+repo: Stack-Cairn/LiveAgent
+url: https://github.com/Stack-Cairn/LiveAgent
+homepage: null
+description: A fully functional AI Agent desktop client that supports Webui access and can be creatively customized and expanded!
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+stack:
+  - tauri
+  - rust
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2262
+  forks: 250
+  openIssues: 2
+  pushedAt: 2026-11-14T07:38:57Z
+  createdAt: 2026-05-24T04:22:22Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Rust
+    - Go
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v2.0.19
+    publishedAt: 2026-11-11T17:35:28Z
+  defaultBranch: main
+  headSha: 820d165adbf4528812ef394389b46246675f4d08
+  isTemplate: false
+  topics:
+    - ai-agents
+    - ai-tools
+    - claude-code
+    - claude-desktop
+    - codex
+    - codex-app
+    - desktop-app
+    - hermes
+    - hermes-agent
+    - mcp
+    - oepnclaw
+    - open-source
+    - skills
+    - tauri
+    - typescript
+    - webui
+    - fable
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:18.735Z

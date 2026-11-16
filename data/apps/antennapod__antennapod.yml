@@ -1,0 +1,67 @@
+id: antennapod__antennapod
+name: AntennaPod
+owner: AntennaPod
+repo: AntennaPod/AntennaPod
+url: https://github.com/AntennaPod/AntennaPod
+homepage: https://antennapod.org
+description: A podcast manager for Android
+kind: app
+platforms:
+  - android
+categories:
+  - media
+stack:
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - top
+metrics:
+  stars: 8297
+  forks: 1864
+  openIssues: 356
+  pushedAt: 2026-11-12T22:41:34Z
+  createdAt: 2012-07-31T10:25:08Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Kotlin
+    - Python
+    - Shell
+    - HTML
+    - CSS
+  latestRelease:
+    tag: 3.12.3
+    publishedAt: 2026-10-13T06:21:52Z
+  defaultBranch: develop
+  headSha: 98d67c690dc91c5f8c5c05dd0485ffa6875e2526
+  isTemplate: false
+  topics:
+    - podcast-manager
+    - android
+    - apps
+    - podcasting20
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 18.5
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 8
+  forks: 4.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:14.948Z

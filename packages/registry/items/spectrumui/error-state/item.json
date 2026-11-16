@@ -1,0 +1,54 @@
+{
+  "name": "error-state",
+  "title": "Error State",
+  "description": "A failed-generation state with a preserved prompt and retry.",
+  "library": "spectrumui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ErrorState",
+  "files": [
+    "error-state.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "default": "Generation failed"
+    },
+    "message": {
+      "type": "text",
+      "default": "The model timed out before finishing. Your prompt is preserved — retrying usually resolves this."
+    },
+    "retryLabel": {
+      "type": "text",
+      "default": "Retry"
+    },
+    "retrying": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "category-skeleton",
+  "title": "Category Skeleton",
+  "description": "Componente \"Category Skeleton\" de Animata (skeleton).",
+  "library": "animata",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "animata",
+    "skeleton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CategorySkeleton",
+  "files": [
+    "category-skeleton.tsx",
+    "category-glyphs.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "variant": {
+      "type": "text",
+      "label": "Variante",
+      "default": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/skeleton/category-skeleton",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

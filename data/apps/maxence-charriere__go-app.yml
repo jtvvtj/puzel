@@ -1,0 +1,73 @@
+id: maxence-charriere__go-app
+name: go-app
+owner: maxence-charriere
+repo: maxence-charriere/go-app
+url: https://github.com/maxence-charriere/go-app
+homepage: https://go-app.dev
+description: A package to build progressive web apps with Go programming language and WebAssembly.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - go
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 8984
+  forks: 406
+  openIssues: 30
+  pushedAt: 2026-11-03T08:17:56Z
+  createdAt: 2016-10-12T00:31:33Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v11.1.5
+    publishedAt: 2026-11-03T08:17:58Z
+  defaultBranch: master
+  headSha: 6c366ee8a8c6ddab708a2222eb019ffbb9a00c2c
+  isTemplate: false
+  topics:
+    - go
+    - golang
+    - ui
+    - gui
+    - wasm
+    - awesome-go
+    - pwa
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 7
+    criticalUnfixed: 0
+    high: 4
+    total: 48
+    deps: 10
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 18.8
+  recency: 20
+  scorecard: 7.4
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:55.435Z

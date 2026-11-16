@@ -1,0 +1,77 @@
+{
+  "name": "bg-animated-fractal-dot-grid",
+  "title": "Bg Animated Fractal Dot Grid",
+  "description": "Background animated fractal dot grid with performance optimization and responsive design",
+  "library": "cult-ui",
+  "categories": [
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "bg-animated-fractal-dot-grid.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "dotSize": {
+      "type": "number"
+    },
+    "dotSpacing": {
+      "type": "number"
+    },
+    "dotOpacity": {
+      "type": "number"
+    },
+    "waveIntensity": {
+      "type": "number"
+    },
+    "waveRadius": {
+      "type": "number"
+    },
+    "dotColor": {
+      "type": "color"
+    },
+    "glowColor": {
+      "type": "color"
+    },
+    "enableNoise": {
+      "type": "boolean"
+    },
+    "noiseOpacity": {
+      "type": "number"
+    },
+    "enableMouseGlow": {
+      "type": "boolean"
+    },
+    "initialPerformance": {
+      "type": "select",
+      "options": [
+        "low",
+        "medium",
+        "high"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/bg-animated-fractal-dot-grid",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

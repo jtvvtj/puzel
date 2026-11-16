@@ -1,0 +1,42 @@
+{
+  "name": "toggles-3",
+  "title": "Interruptor 3",
+  "description": "Interruptor de HyperUI (Toggles). Toggle and switch components for forms, settings, and user preferences in web applications with responsive, customizable designs.",
+  "library": "hyperui",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "toggles"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Toggles3",
+  "files": [
+    "toggles-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/toggles",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

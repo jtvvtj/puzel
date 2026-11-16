@@ -1,0 +1,43 @@
+{
+  "name": "input-1osm-pretty-frog-15",
+  "title": "Campo Pretty Frog",
+  "description": "Campo de Uiverse.io creado por 1osm. Etiquetas: input, message, send.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "message",
+    "send"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "Input1osmPrettyFrog15",
+  "files": [
+    "input-1osm-pretty-frog-15.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/1osm/pretty-frog-15",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "1osm",
+    "attribution": "From Uiverse.io by 1osm"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

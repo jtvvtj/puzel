@@ -1,0 +1,85 @@
+id: frigadehq__yogurt
+name: yogurt
+owner: FrigadeHQ
+repo: FrigadeHQ/yogurt
+url: https://github.com/FrigadeHQ/yogurt
+homepage: https://yogurt.so
+description: Private AI meeting notes that stay on your computer. A free, open-source alternative to Granola for Mac, Windows and Linux.
+kind: app
+platforms:
+  - desktop
+categories:
+  - docs
+  - ai
+stack:
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1339
+  forks: 62
+  openIssues: 18
+  pushedAt: 2026-11-14T08:31:53Z
+  createdAt: 2026-11-10T20:01:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Rust
+    - JavaScript
+    - Swift
+    - HTML
+  latestRelease:
+    tag: v0.3.14
+    publishedAt: 2026-11-13T23:58:41Z
+  defaultBranch: main
+  headSha: 80b50b6a57cba1a3c2941081875db40a359b1b12
+  isTemplate: false
+  topics:
+    - electron
+    - linux
+    - llama-cpp
+    - local-ai
+    - macos
+    - meeting-notes
+    - privacy
+    - transcription
+    - whisper
+    - windows
+    - mcp
+    - open-source
+    - ai-meeting-assistant
+    - speech-to-text
+    - whisper-cpp
+    - ai-notetaker
+    - granola-alternative
+    - local-first
+    - meeting-minutes
+    - offline-first
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: pending
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 11.9
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:03.147Z

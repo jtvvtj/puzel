@@ -1,0 +1,69 @@
+id: electron-vite__electron-vite-vue
+name: electron-vite-vue
+owner: electron-vite
+repo: electron-vite/electron-vite-vue
+url: https://github.com/electron-vite/electron-vite-vue
+homepage: https://electron-vite.github.io
+description: 🥳 Really simple Electron + Vite + Vue boilerplate.
+kind: boilerplate
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - vue
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4893
+  forks: 631
+  openIssues: 3
+  pushedAt: 2026-09-01T02:43:28Z
+  createdAt: 2020-08-16T04:49:23Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v28.0.0
+    publishedAt: 2024-04-18T09:32:56Z
+  defaultBranch: main
+  headSha: 8c395cda3755d542c6f90a23b1ce3e82ae440b0b
+  isTemplate: true
+  topics:
+    - electron
+    - vite
+    - rollup
+    - typescript
+    - vue
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 16.6
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:04.485Z

@@ -1,0 +1,47 @@
+{
+  "name": "input-g4b413l-mean-stingray-9",
+  "title": "Campo Mean Stingray",
+  "description": "Campo de Uiverse.io creado por G4b413l. Etiquetas: input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputG4b413lMeanStingray9",
+  "files": [
+    "input-g4b413l-mean-stingray-9.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/G4b413l/mean-stingray-9",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "G4b413l",
+    "attribution": "From Uiverse.io by G4b413l"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

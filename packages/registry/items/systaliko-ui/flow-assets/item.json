@@ -1,0 +1,42 @@
+{
+  "name": "flow-assets",
+  "title": "Floww Assets",
+  "description": "assets and static data for flow component.",
+  "library": "systaliko-ui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ReactIcon",
+  "files": [
+    "flow-assets.tsx"
+  ],
+  "dependencies": [
+    "clsx"
+  ],
+  "registryDependencies": [
+    "shadcn/separator",
+    "systaliko-ui/avatar",
+    "systaliko-ui/badge"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

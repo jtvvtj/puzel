@@ -1,0 +1,51 @@
+{
+  "name": "image-comparison",
+  "title": "Image Comparison",
+  "description": "A component for comparing two images with an interactive slider.",
+  "library": "motion-primitives",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ImageComparison",
+  "files": [
+    "image-comparison.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "enableHover": {
+      "type": "boolean",
+      "label": "Activar al pasar el cursor",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/image-comparison",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

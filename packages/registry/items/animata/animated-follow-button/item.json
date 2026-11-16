@@ -1,0 +1,64 @@
+{
+  "name": "animated-follow-button",
+  "title": "Animated Follow Button",
+  "description": "Follow/subscribe button with entrance animation and dynamic label swap on click.",
+  "library": "animata",
+  "categories": [
+    "button",
+    "form"
+  ],
+  "tags": [
+    "animata",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedFollowButton",
+  "files": [
+    "animated-follow-button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "initialText": {
+      "type": "text",
+      "label": "Texto inicial",
+      "default": "Seguir"
+    },
+    "changeText": {
+      "type": "text",
+      "label": "Texto al cambiar",
+      "default": "¡Siguiendo!"
+    },
+    "changeTextClassName": {
+      "type": "textarea",
+      "label": "Change Text Class Name",
+      "default": "h-16 bg-green-700 text-green-100 rounded-full text-white flex items-center justify-center"
+    },
+    "animationType": {
+      "type": "text",
+      "label": "Tipo de animación",
+      "default": "up-to-down"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/button/animated-follow-button",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (R0X4R)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "button-himanshu9682-wise-shrimp-26",
+  "title": "Botón Wise Shrimp",
+  "description": "Botón de Uiverse.io creado por himanshu9682. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonHimanshu9682WiseShrimp26",
+  "files": [
+    "button-himanshu9682-wise-shrimp-26.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "ENTRY"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/himanshu9682/wise-shrimp-26",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "himanshu9682",
+    "attribution": "From Uiverse.io by himanshu9682"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "avatars-07",
+  "title": "Avatares 7",
+  "description": "Bloque «Avatares» de TailGrids (HTML + Tailwind, versión libre), convertido a React.",
+  "library": "tailgrids",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [
+    "tailgrids",
+    "avatars"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Avatars07",
+  "files": [
+    "avatars-07.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/TailGrids/tailgrids/blob/legacy/core-components/avatars/avatars-07.html",
+    "repo": "https://github.com/TailGrids/tailgrids",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TailGrids"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

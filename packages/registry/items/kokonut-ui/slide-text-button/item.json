@@ -1,0 +1,57 @@
+{
+  "name": "slide-text-button",
+  "title": "Slide Text Button",
+  "description": "Animated link button with a vertical text slide on hover and default and ghost variants, built with React, Next.js Link, and Tailwind CSS.",
+  "library": "kokonut-ui",
+  "categories": [
+    "button"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SlideTextButton",
+  "files": [
+    "slide-text-button.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text"
+    },
+    "hoverText": {
+      "type": "text"
+    },
+    "href": {
+      "type": "text"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "ghost"
+      ]
+    },
+    "animateIn": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/slide-text-button",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

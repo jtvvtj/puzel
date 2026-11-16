@@ -1,0 +1,39 @@
+{
+  "name": "ex-dotted-area-variant-area-chart",
+  "title": "Ex Dotted Area Variant Area Chart",
+  "description": "Componente Ex Dotted Area Variant Area Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilExampleAreaChart",
+  "files": [
+    "ex-dotted-area-variant-area-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/recharts-area-chart",
+    "evilcharts/recharts-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

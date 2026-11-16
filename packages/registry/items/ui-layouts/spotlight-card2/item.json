@@ -1,0 +1,39 @@
+{
+  "name": "spotlight-card2",
+  "title": "Spotlight Card2",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SpotlightCard2",
+  "files": [
+    "spotlight-card2.tsx",
+    "next-image.tsx",
+    "spotlight.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/spotlight-card2",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

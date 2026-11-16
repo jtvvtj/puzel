@@ -1,0 +1,46 @@
+{
+  "name": "loader-xopc333-wise-fish-34",
+  "title": "Loader Wise Fish",
+  "description": "Loader de Uiverse.io creado por xopc333. Etiquetas: animation, loader, svg, creative, css, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loader",
+    "svg",
+    "creative",
+    "css",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderXopc333WiseFish34",
+  "files": [
+    "loader-xopc333-wise-fish-34.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/xopc333/wise-fish-34",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "xopc333",
+    "attribution": "From Uiverse.io by xopc333"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

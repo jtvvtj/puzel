@@ -1,0 +1,47 @@
+{
+  "name": "weather-3",
+  "title": "Clima 3",
+  "description": "Clima de Mamba UI (componente weather3), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "weather"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Weather3",
+  "files": [
+    "weather-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Mostly sunny throughout the day."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/weather",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

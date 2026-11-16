@@ -1,0 +1,45 @@
+{
+  "name": "navbar-8",
+  "title": "Navbar 8",
+  "description": "Navbar 8 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "navbar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Navbar8",
+  "files": [
+    "navbar-8.tsx",
+    "AiDarkLogo.tsx",
+    "next-link.tsx",
+    "next-navigation.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

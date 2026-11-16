@@ -1,0 +1,74 @@
+id: kozea__radicale
+name: Radicale
+owner: Kozea
+repo: Kozea/Radicale
+url: https://github.com/Kozea/Radicale
+homepage: https://radicale.org
+description: A simple CalDAV (calendar) and CardDAV (contact) server.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5210
+  forks: 546
+  openIssues: 4
+  pushedAt: 2026-11-12T20:38:25Z
+  createdAt: 2011-08-11T08:27:37Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Perl
+    - Dockerfile
+  latestRelease:
+    tag: v3.9.1
+    publishedAt: 2026-11-12T08:51:09Z
+  defaultBranch: master
+  headSha: 85fb9aaeb00f63a1152f7712c2dd56676c5ee433
+  isTemplate: false
+  topics:
+    - python
+    - caldav
+    - icalendar
+    - carddav
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 5
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:24.666Z

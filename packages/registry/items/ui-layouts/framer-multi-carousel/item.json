@@ -1,0 +1,40 @@
+{
+  "name": "framer-multi-carousel",
+  "title": "Framer Multi Carousel",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FramerMultiSlideCarousel",
+  "files": [
+    "framer-multi-carousel.tsx",
+    "carousel.tsx"
+  ],
+  "dependencies": [
+    "embla-carousel-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/framer-multi-carousel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

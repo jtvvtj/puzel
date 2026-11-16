@@ -1,0 +1,46 @@
+{
+  "name": "file-upload-06",
+  "title": "File Upload with Status Sections",
+  "description": "A file upload with status sections block.",
+  "library": "blocks-so",
+  "categories": [
+    "input",
+    "feedback"
+  ],
+  "tags": [
+    "file-upload"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FileUpload06",
+  "files": [
+    "file-upload-06.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/progress",
+    "shadcn/separator"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

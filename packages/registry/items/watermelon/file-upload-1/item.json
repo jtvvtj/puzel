@@ -1,0 +1,65 @@
+{
+  "name": "file-upload-1",
+  "title": "File Upload 1",
+  "description": "Componente File Upload 1 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FileUploader",
+  "files": [
+    "file-upload-1.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/progress"
+  ],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "maxFiles": {
+      "type": "number"
+    },
+    "maxSizeMB": {
+      "type": "number"
+    },
+    "acceptedLabel": {
+      "type": "text"
+    },
+    "submitLabel": {
+      "type": "text"
+    },
+    "cancelLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

@@ -1,0 +1,73 @@
+{
+  "name": "advanced3",
+  "title": "8-bit Advanced 3",
+  "description": "Newsletter signup card with input and CTA.",
+  "library": "8bitcn",
+  "categories": [
+    "cta",
+    "auth",
+    "input"
+  ],
+  "tags": [
+    "advanced"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Advanced3",
+  "files": [
+    "advanced3.tsx",
+    "badge.tsx",
+    "button.tsx",
+    "card.tsx",
+    "input.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/input"
+  ],
+  "props": {
+    "badge": {
+      "type": "text",
+      "default": "FREE"
+    },
+    "cta": {
+      "type": "text",
+      "default": "SUBSCRIBE"
+    },
+    "description": {
+      "type": "text",
+      "default": "Get notified when new components and blocks drop. No spam, just pixels."
+    },
+    "placeholder": {
+      "type": "text",
+      "default": "warrior@email.com"
+    },
+    "title": {
+      "type": "text",
+      "default": "Join the Guild"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/advanced3",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

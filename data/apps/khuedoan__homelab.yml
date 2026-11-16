@@ -1,0 +1,86 @@
+id: khuedoan__homelab
+name: homelab
+owner: khuedoan
+repo: khuedoan/homelab
+url: https://github.com/khuedoan/homelab
+homepage: https://homelab.khuedoan.com
+description: Fully automated self-hosting platform, from empty disks to running services with a single command
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+  - kubernetes
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 9731
+  forks: 887
+  openIssues: 1
+  pushedAt: 2026-11-11T16:45:45Z
+  createdAt: 2020-06-21T13:48:40Z
+  primaryLanguage: HCL
+  languages:
+    - HCL
+    - Go
+    - Python
+    - Nix
+    - Just
+    - Shell
+  latestRelease:
+    tag: v0.0.8
+    publishedAt: 2022-07-26T14:08:05Z
+  defaultBranch: master
+  headSha: b0e9814dc98d63742c7e3c22f79c125cb3566673
+  isTemplate: false
+  topics:
+    - kubernetes
+    - pxe
+    - homelab
+    - docker
+    - helm
+    - k3s
+    - terraform
+    - devops
+    - self-hosting
+    - netboot
+    - k8s-at-home
+    - gitops
+    - home-operations
+    - istio
+    - nixie
+    - nixos
+    - terragrunt
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 10
+    deps: 95
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 19.1
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3.7
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:16.049Z

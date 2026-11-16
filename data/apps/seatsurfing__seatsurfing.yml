@@ -1,0 +1,79 @@
+id: seatsurfing__seatsurfing
+name: seatsurfing
+owner: seatsurfing
+repo: seatsurfing/seatsurfing
+url: https://github.com/seatsurfing/seatsurfing
+homepage: https://seatsurfing.io
+description: Desk sharing, room reservation, free seating, and co-working for enterprises
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack:
+  - go
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 318
+  forks: 102
+  openIssues: 24
+  pushedAt: 2026-11-13T18:03:41Z
+  createdAt: 2021-11-25T16:31:13Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - CSS
+    - Shell
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v1.141.0
+    publishedAt: 2026-11-12T15:18:38Z
+  defaultBranch: main
+  headSha: ec808c2771604556078b3c5039aa18176d08d7ba
+  isTemplate: false
+  topics:
+    - free-seating
+    - co-working
+    - desk-booking
+    - space-booking
+    - seat-booking
+    - room-booking
+    - desk-sharing
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 5
+    deps: 700
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 6.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:53.911Z

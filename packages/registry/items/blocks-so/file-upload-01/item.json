@@ -1,0 +1,48 @@
+{
+  "name": "file-upload-01",
+  "title": "File Upload with Preview",
+  "description": "A file upload with preview block.",
+  "library": "blocks-so",
+  "categories": [
+    "testimonial",
+    "input"
+  ],
+  "tags": [
+    "file-upload"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FileUpload01",
+  "files": [
+    "file-upload-01.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/input",
+    "shadcn/label",
+    "shadcn/select",
+    "shadcn/tooltip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

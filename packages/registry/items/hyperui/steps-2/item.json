@@ -1,0 +1,48 @@
+{
+  "name": "steps-2",
+  "title": "Pasos: Title, step/total and progress bar",
+  "description": "Pasos de HyperUI (Steps). Title, step/total and progress bar",
+  "library": "hyperui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "steps"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Steps2",
+  "files": [
+    "steps-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Steps"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/steps",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

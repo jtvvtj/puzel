@@ -1,0 +1,61 @@
+{
+  "name": "usage-meter-01",
+  "title": "Usage Meter 01",
+  "description": "An API quota with its status, when it resets and the usage it is on pace for, with the date it would hit the limit.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "UsageMeter1",
+  "files": [
+    "usage-meter-01.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/status-label",
+    "dashboardblocks/usage-meter",
+    "shadcn/card"
+  ],
+  "props": {
+    "limit": {
+      "type": "number"
+    },
+    "timeZone": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "unit": {
+      "type": "text"
+    },
+    "used": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

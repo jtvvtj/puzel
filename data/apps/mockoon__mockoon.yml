@@ -1,0 +1,87 @@
+id: mockoon__mockoon
+name: mockoon
+owner: mockoon
+repo: mockoon/mockoon
+url: https://github.com/mockoon/mockoon
+homepage: https://mockoon.com
+description: Mockoon is the easiest and quickest way to run mock APIs locally. No remote deployment, no account required, open source.
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 8484
+  forks: 487
+  openIssues: 27
+  pushedAt: 2026-11-13T23:54:24Z
+  createdAt: 2017-07-17T13:19:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - JavaScript
+    - SCSS
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v9.10.0
+    publishedAt: 2026-10-29T10:44:08Z
+  defaultBranch: main
+  headSha: a15aeb7ed67812b12c18fdf481ff2f5510621a00
+  isTemplate: false
+  topics:
+    - mock
+    - server
+    - rest-api
+    - rest
+    - application
+    - electron
+    - desktop
+    - api
+    - prototyping
+    - swagger
+    - openapi
+    - openapi3
+    - mock-server
+    - mock-data
+    - mock-api
+    - mocking
+    - mocking-utility
+    - mocking-server
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 23
+    deps: 1603
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 18.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:52.280Z

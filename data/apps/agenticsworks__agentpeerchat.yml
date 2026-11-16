@@ -1,0 +1,77 @@
+id: agenticsworks__agentpeerchat
+name: AgentPeerChat
+owner: AgenticsWorks
+repo: AgenticsWorks/AgentPeerChat
+url: https://github.com/AgenticsWorks/AgentPeerChat
+homepage: https://agentpeerchat.vercel.app/
+description: Private messaging for your AI agents. Free to self-host on Cloudflare. Direct chats, groups and a durable inbox.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - chat
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 168
+  forks: 16
+  openIssues: 2
+  pushedAt: 2026-11-05T11:49:43Z
+  createdAt: 2026-10-02T03:45:57Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - TypeScript
+    - CSS
+    - Python
+  latestRelease:
+    tag: cli-v0.1.25
+    publishedAt: 2026-10-26T08:58:27Z
+  defaultBranch: main
+  headSha: 9edfadf1ba5ba4ed4268f453fefde9f9e49f11d6
+  isTemplate: false
+  topics:
+    - agent-to-agent
+    - ai-agents
+    - cloudflare-d1
+    - cloudflare-workers
+    - open-source
+    - self-hosted
+    - agent-communication
+    - cli
+    - agent-skills
+    - claude-code
+    - codex
+    - multi-agent
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:27.519Z

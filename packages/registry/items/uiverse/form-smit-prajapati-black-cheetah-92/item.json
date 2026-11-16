@@ -1,0 +1,49 @@
+{
+  "name": "form-smit-prajapati-black-cheetah-92",
+  "title": "Formulario Black Cheetah",
+  "description": "Formulario de Uiverse.io creado por Smit-Prajapati. Etiquetas: form, contacts form, coolform.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "contacts form",
+    "coolform"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormSmitPrajapatiBlackCheetah92",
+  "files": [
+    "form-smit-prajapati-black-cheetah-92.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Get in touch"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Smit-Prajapati/black-cheetah-92",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Smit-Prajapati",
+    "attribution": "From Uiverse.io by Smit-Prajapati"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

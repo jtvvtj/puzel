@@ -1,0 +1,80 @@
+id: little-systems__bloom
+name: bloom
+owner: little-systems
+repo: little-systems/bloom
+url: https://github.com/little-systems/bloom
+homepage: https://bloom.sehaz.space
+description: Bloom is a desktop companion that reimagines how you interact with Windows. It moves away from static, rigid interfaces and introduces a workspace that feels natural, fluid, and responsive.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 472
+  forks: 61
+  openIssues: 52
+  pushedAt: 2026-11-13T11:09:37Z
+  createdAt: 2026-03-19T19:44:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v3.10.2
+    publishedAt: 2026-11-11T11:54:30Z
+  defaultBranch: main
+  headSha: cd04ac959ee9a0b276f397f1868343753f85018d
+  isTemplate: false
+  topics:
+    - bloom
+    - customization
+    - desktop-customization
+    - docker
+    - notch
+    - tauri
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 33
+    deps: 922
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 8.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:46.938Z

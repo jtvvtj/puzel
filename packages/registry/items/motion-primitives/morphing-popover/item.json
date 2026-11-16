@@ -1,0 +1,56 @@
+{
+  "name": "morphing-popover",
+  "title": "Morphing Popover",
+  "description": "A popover component that morphs from its trigger with fluid animations.",
+  "library": "motion-primitives",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MorphingPopover",
+  "files": [
+    "morphing-popover.tsx",
+    "use-click-outside.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input",
+    "shadcn/label"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "defaultOpen": {
+      "type": "boolean",
+      "label": "Abierto al inicio",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/morphing-popover",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

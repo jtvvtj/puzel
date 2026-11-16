@@ -1,0 +1,76 @@
+id: wprig__wprig
+name: wprig
+owner: wprig
+repo: wprig/wprig
+url: https://github.com/wprig/wprig
+homepage: https://wprig.io
+description: A modern performance-focused theme development toolkit for WordPress.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - react
+  - typescript
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1334
+  forks: 275
+  openIssues: 60
+  pushedAt: 2026-10-03T06:08:48Z
+  createdAt: 2018-05-14T19:29:28Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - PHP
+    - TypeScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v3.5
+    publishedAt: 2026-10-03T06:08:48Z
+  defaultBranch: master
+  headSha: 2b9ce092d236656eed7f86116a489f13c3278126
+  isTemplate: true
+  topics:
+    - wordpress
+    - performance
+    - progressive
+    - build-tools
+    - wordpress-child-theme
+    - wordpress-starter-theme
+    - wordpress-theme-development
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.8
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 1
+    deps: 81
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 11.9
+  recency: 16
+  scorecard: 7.2
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:08:56.872Z

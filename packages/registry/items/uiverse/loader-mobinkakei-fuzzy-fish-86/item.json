@@ -1,0 +1,43 @@
+{
+  "name": "loader-mobinkakei-fuzzy-fish-86",
+  "title": "Loader Fuzzy Fish",
+  "description": "Loader de Uiverse.io creado por mobinkakei. Etiquetas: gradient, loader, blur filter.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "loader",
+    "blur filter"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderMobinkakeiFuzzyFish86",
+  "files": [
+    "loader-mobinkakei-fuzzy-fish-86.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mobinkakei/fuzzy-fish-86",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mobinkakei",
+    "attribution": "From Uiverse.io by mobinkakei"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

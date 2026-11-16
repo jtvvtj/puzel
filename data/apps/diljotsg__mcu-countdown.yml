@@ -1,0 +1,74 @@
+id: diljotsg__mcu-countdown
+name: MCU-Countdown
+owner: DiljotSG
+repo: DiljotSG/MCU-Countdown
+url: https://github.com/DiljotSG/MCU-Countdown
+homepage: http://whenisthenextmcufilm.com
+description: When is the next MCU film? A simple but powerful API wrapper for TMDB lists. Self-hostable with Docker Compose
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - flask
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 239
+  forks: 21
+  openIssues: 1
+  pushedAt: 2026-11-08T05:22:35Z
+  createdAt: 2020-04-26T16:37:42Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v2.0.27
+    publishedAt: 2026-10-29T14:02:33Z
+  defaultBranch: main
+  headSha: 1eb54d09cd94d54401b7d93d934db095e8c0137f
+  isTemplate: false
+  topics:
+    - api
+    - flask
+    - python3
+    - docker
+    - docker-compose
+    - home-lab
+    - tmdb-api
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 8
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 5.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:36.212Z

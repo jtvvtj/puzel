@@ -1,0 +1,40 @@
+{
+  "name": "input-mythsoul-strange-insect-92",
+  "title": "Campo Strange Insect",
+  "description": "Campo de Uiverse.io creado por Mythsoul.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputMythsoulStrangeInsect92",
+  "files": [
+    "input-mythsoul-strange-insect-92.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Mythsoul/strange-insect-92",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mythsoul",
+    "attribution": "From Uiverse.io by Mythsoul"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,84 @@
+id: wimpysworld__sidra
+name: sidra
+owner: wimpysworld
+repo: wimpysworld/sidra
+url: https://github.com/wimpysworld/sidra
+homepage: https://sidra.wimpys.world
+description: An elegant Apple Music desktop client for Linux, macOS and Windows. No frippery, just quality 🍎
+kind: app
+platforms:
+  - desktop
+categories:
+  - chat
+  - media
+stack:
+  - electron
+  - typescript
+license: BlueOak-1.0.0
+sources:
+  - github-search
+metrics:
+  stars: 784
+  forks: 43
+  openIssues: 5
+  pushedAt: 2026-11-13T17:52:08Z
+  createdAt: 2026-03-20T09:38:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+    - Just
+    - Nix
+  latestRelease:
+    tag: 1.3.2
+    publishedAt: 2026-11-13T17:47:18Z
+  defaultBranch: main
+  headSha: fc5f3d1b012cad6c29a2be999a6874cd14cb60cd
+  isTemplate: false
+  topics:
+    - apple-music
+    - apple-music-player
+    - applemusic
+    - electron
+    - apple-music-electron
+    - apple-music-ui
+    - discord-rich-presence
+    - discord-richpresence
+    - electron-music
+    - last-fm
+    - lastfm
+    - apple-music-classical
+    - applemusic-classical
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 370
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 10
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:36.549Z

@@ -1,0 +1,44 @@
+{
+  "name": "dusk-chart",
+  "title": "Chart (Dusk)",
+  "description": "Componente base \"chart\" con el estilo del kit Dusk de Tailark; lo usan sus bloques.",
+  "library": "tailark",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "tailark",
+    "dusk",
+    "ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartContainer",
+  "files": [
+    "chart.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 240,
+    "layout": "centered",
+    "theme": "dark"
+  },
+  "source": {
+    "url": "https://tailark.com",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

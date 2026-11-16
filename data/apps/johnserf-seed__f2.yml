@@ -1,0 +1,75 @@
+id: johnserf-seed__f2
+name: f2
+owner: Johnserf-Seed
+repo: Johnserf-Seed/f2
+url: https://github.com/Johnserf-Seed/f2
+homepage: http://f2.wiki/
+description: High-speed downloader for multiple platforms
+kind: template
+platforms:
+  - web
+categories:
+  - social
+stack: []
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2736
+  forks: 418
+  openIssues: 66
+  pushedAt: 2026-10-19T11:15:45Z
+  createdAt: 2023-01-15T16:00:01Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Batchfile
+  latestRelease:
+    tag: v0.0.1.7
+    publishedAt: 2024-12-31T20:20:49Z
+  defaultBranch: v0.0.1.8-pw3
+  headSha: f6be8c0ffba9a127075bbeafe4838716650b6325
+  isTemplate: true
+  topics:
+    - api
+    - bark
+    - bilibili
+    - douyin
+    - downloader
+    - pypi
+    - tiktok
+    - tools
+    - twitter
+    - weibo
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 7
+    deps: 188
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:09:59.130Z

@@ -1,0 +1,44 @@
+{
+  "name": "duel-block",
+  "title": "8-bit Duel Block",
+  "description": "Interactive arena duel with two fighters, HP bars, and hit mechanics.",
+  "library": "8bitcn",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "game"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DuelBlock",
+  "files": [
+    "duel-block.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "8bitcn/alert",
+    "8bitcn/badge",
+    "8bitcn/button",
+    "8bitcn/enemy-health-display"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/duel-block",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

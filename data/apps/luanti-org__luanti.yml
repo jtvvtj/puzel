@@ -1,0 +1,72 @@
+id: luanti-org__luanti
+name: luanti
+owner: luanti-org
+repo: luanti-org/luanti
+url: https://github.com/luanti-org/luanti
+homepage: https://www.luanti.org/
+description: Luanti (formerly Minetest) is an open source voxel game-creation platform with easy modding and game creation
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - games
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 13858
+  forks: 2526
+  openIssues: 1374
+  pushedAt: 2026-11-09T20:11:20Z
+  createdAt: 2011-08-07T13:48:36Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Lua
+    - C
+    - Java
+    - CMake
+    - GLSL
+  latestRelease:
+    tag: 5.18.0
+    publishedAt: 2026-10-29T20:09:02Z
+  defaultBranch: master
+  headSha: a10dc8dbff3b0af8295ae55df44f65b1d9ee92c7
+  isTemplate: false
+  topics:
+    - c-plus-plus
+    - voxel
+    - voxel-engine
+    - game-engine
+    - lua
+    - minetest
+    - cpp17
+    - luanti
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 20.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:57.993Z

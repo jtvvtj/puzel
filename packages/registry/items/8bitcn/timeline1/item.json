@@ -1,0 +1,52 @@
+{
+  "name": "timeline1",
+  "title": "8-bit Timeline 1",
+  "description": "Vertical timeline with connecting line.",
+  "library": "8bitcn",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "timeline"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Timeline1",
+  "files": [
+    "timeline1.tsx",
+    "badge.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "shadcn/badge"
+  ],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "From zero to retro in four steps"
+    },
+    "title": {
+      "type": "text",
+      "default": "How It Works"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/timeline1",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

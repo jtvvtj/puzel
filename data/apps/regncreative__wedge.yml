@@ -1,0 +1,78 @@
+id: regncreative__wedge
+name: Wedge
+owner: Regncreative
+repo: Regncreative/Wedge
+url: https://github.com/Regncreative/Wedge
+homepage: https://wedge.regncreative.com
+description: "Wedge: a file shelf on the edge of your screen, for Windows"
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+stack:
+  - react
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 106
+  forks: 6
+  openIssues: 6
+  pushedAt: 2026-11-07T21:04:26Z
+  createdAt: 2026-07-24T20:33:55Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - PowerShell
+    - NSIS
+  latestRelease:
+    tag: v2.1.4
+    publishedAt: 2026-10-24T17:41:31Z
+  defaultBranch: main
+  headSha: fdc7f7df8487e0bb8a280e6c0f019c04cc9d3304
+  isTemplate: false
+  topics:
+    - file-manager
+    - fluent-design
+    - productivity
+    - react
+    - tray-app
+    - typescript
+    - windows
+    - windows-app
+    - rust
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:48:55.817Z

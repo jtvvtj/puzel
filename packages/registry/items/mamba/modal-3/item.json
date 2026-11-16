@@ -1,0 +1,52 @@
+{
+  "name": "modal-3",
+  "title": "Modal 3",
+  "description": "Modal de Mamba UI (componente modal3), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "modal"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Modal3",
+  "files": [
+    "modal-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Quis vel eros donec ac odio tempor."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Cancel"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/modal",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

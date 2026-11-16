@@ -1,0 +1,67 @@
+id: jellyfin__jellyfin
+name: jellyfin
+owner: jellyfin
+repo: jellyfin/jellyfin
+url: https://github.com/jellyfin/jellyfin
+homepage: https://jellyfin.org
+description: The Free Software Media System - Server Backend & API
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - dotnet
+license: GPL-2.0
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 59331
+  forks: 5810
+  openIssues: 513
+  pushedAt: 2026-11-13T07:56:57Z
+  createdAt: 2018-12-09T06:36:45Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v12.4
+    publishedAt: 2026-10-26T21:30:17Z
+  defaultBranch: master
+  headSha: 96003befcfa451e466767a2cfb01b6f3a7a78367
+  isTemplate: false
+  topics:
+    - jellyfin
+    - csharp
+    - dotnet
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 7.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 94
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 11.3
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.842Z

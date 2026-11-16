@@ -1,0 +1,49 @@
+{
+  "name": "glass-profile-settings-card",
+  "title": "Glass Profile Settings Card",
+  "description": "Glassmorphic profile settings form with avatar upload, bio, and notification preferences",
+  "library": "uitripled",
+  "categories": [
+    "input",
+    "form",
+    "avatar"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlassProfileSettingsCard",
+  "files": [
+    "glass-profile-settings-card.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar",
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/input",
+    "shadcn/label",
+    "shadcn/switch",
+    "shadcn/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

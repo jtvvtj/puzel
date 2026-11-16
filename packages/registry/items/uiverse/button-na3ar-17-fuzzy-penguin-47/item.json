@@ -1,0 +1,54 @@
+{
+  "name": "button-na3ar-17-fuzzy-penguin-47",
+  "title": "Botón Fuzzy Penguin",
+  "description": "Botón de Uiverse.io creado por Na3ar-17. Etiquetas: icon, animation, white, button, hover, active, rounded, smooth.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "animation",
+    "white",
+    "button",
+    "hover",
+    "active",
+    "rounded",
+    "smooth"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonNa3ar17FuzzyPenguin47",
+  "files": [
+    "button-na3ar-17-fuzzy-penguin-47.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "S"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Na3ar-17/fuzzy-penguin-47",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Na3ar-17",
+    "attribution": "From Uiverse.io by Na3ar-17"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

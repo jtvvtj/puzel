@@ -1,0 +1,64 @@
+{
+  "name": "inbox-empty",
+  "title": "Inbox Zero",
+  "description": "A cleared inbox where the last three cards sweep out and the stats land.",
+  "library": "spectrumui",
+  "categories": [
+    "dashboard",
+    "3d",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InboxEmpty",
+  "files": [
+    "inbox-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Inbox"
+    },
+    "title": {
+      "type": "text",
+      "default": "You are at zero"
+    },
+    "description": {
+      "type": "text",
+      "default": "Nothing is waiting on you. Replies land here as they arrive, and anything you snooze comes back at the time you picked, not before."
+    },
+    "snoozedCount": {
+      "type": "number",
+      "default": 3
+    },
+    "archiveLabel": {
+      "type": "text",
+      "default": "Open archive"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

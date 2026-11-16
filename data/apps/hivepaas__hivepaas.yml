@@ -1,0 +1,83 @@
+id: hivepaas__hivepaas
+name: hivepaas
+owner: hivepaas
+repo: hivepaas/hivepaas
+url: https://github.com/hivepaas/hivepaas
+homepage: https://hivepaas.com
+description: Self hosted PaaS solution
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 347
+  forks: 41
+  openIssues: 0
+  pushedAt: 2026-11-08T20:16:08Z
+  createdAt: 2025-10-18T18:41:13Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - HTML
+    - Go Template
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 9779998c1293fc6fad10c6602d0604f336820990
+  isTemplate: false
+  topics:
+    - automation
+    - deployment
+    - deployment-automation
+    - devops
+    - devops-tools
+    - docker
+    - docker-compose
+    - docker-container
+    - docker-registry
+    - docker-swarm
+    - github
+    - gitops
+    - golang
+    - heroku
+    - paas
+    - self-hosted
+    - self-hosting
+    - cloud
+    - cloud-infrastructure
+    - free-software
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:14.018Z

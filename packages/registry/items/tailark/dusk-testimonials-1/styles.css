@@ -1,0 +1,51 @@
+/* Paleta del kit "dusk" de Tailark (app/globals.css del repo, [data-theme="dusk"]). Solo afecta a este preview/export. */
+
+html:root {
+  --background: oklch(0.141 0.005 285.823);
+  --foreground: oklch(1 0 0);
+  --card: color-mix(in oklab, oklch(0.274 0.006 286.033) 55%, #000);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0.141 0.005 285.823);
+  --popover-foreground: oklch(1 0 0);
+  --primary: oklch(1 0 0);
+  --primary-foreground: oklch(0.141 0.005 285.823);
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --accent: oklch(0.274 0.006 286.033);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --input: oklch(0.274 0.006 286.033);
+  --ring: oklch(1 0 0);
+  --border: color-mix(in oklab, oklch(1 0 0) 7.5%, transparent);
+  --radius: 0.5rem;
+}
+
+html.dark:root {
+  --background: oklch(0.141 0.005 285.823);
+  --foreground: oklch(1 0 0);
+  --card: color-mix(in oklab, oklch(0.274 0.006 286.033) 55%, #000);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0.141 0.005 285.823);
+  --popover-foreground: oklch(1 0 0);
+  --primary: oklch(1 0 0);
+  --primary-foreground: oklch(0.141 0.005 285.823);
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --accent: oklch(0.274 0.006 286.033);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --input: oklch(0.274 0.006 286.033);
+  --ring: oklch(1 0 0);
+  --border: color-mix(in oklab, oklch(1 0 0) 7.5%, transparent);
+  --radius: 0.5rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+

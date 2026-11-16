@@ -1,0 +1,47 @@
+{
+  "name": "loader-mrpumps31232-swift-mule-62",
+  "title": "Loader Swift Mule",
+  "description": "Loader de Uiverse.io creado por mrpumps31232. Etiquetas: 3d, loader, cube, modern, animated, clean, fun.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "loader",
+    "cube",
+    "modern",
+    "animated",
+    "clean",
+    "fun"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderMrpumps31232SwiftMule62",
+  "files": [
+    "loader-mrpumps31232-swift-mule-62.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mrpumps31232/swift-mule-62",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mrpumps31232",
+    "attribution": "From Uiverse.io by mrpumps31232"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

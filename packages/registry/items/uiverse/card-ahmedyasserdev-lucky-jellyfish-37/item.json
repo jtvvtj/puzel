@@ -1,0 +1,52 @@
+{
+  "name": "card-ahmedyasserdev-lucky-jellyfish-37",
+  "title": "Tarjeta Lucky Jellyfish",
+  "description": "Tarjeta de Uiverse.io creado por ahmedyasserdev. Etiquetas: minimalist, card, hover effect, card template, cool card, cardhover, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "minimalist",
+    "card",
+    "hover effect",
+    "card template",
+    "cool card",
+    "cardhover",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardAhmedyasserdevLuckyJellyfish37",
+  "files": [
+    "card-ahmedyasserdev-lucky-jellyfish-37.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Our classic blue jeans are a timeless addition to your wardrobe. Crafted from premium denim, they offer both style and comfort. Perfect for any casual occasion."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ahmedyasserdev/lucky-jellyfish-37",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ahmedyasserdev",
+    "attribution": "From Uiverse.io by ahmedyasserdev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

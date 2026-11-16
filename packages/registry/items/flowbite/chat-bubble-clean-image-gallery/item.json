@@ -1,0 +1,49 @@
+{
+  "name": "chat-bubble-clean-image-gallery",
+  "title": "Burbuja de chat · Clean image gallery",
+  "description": "Ejemplo «Clean image gallery» del componente burbuja de chat de Flowbite (HTML + Tailwind), convertido a React; la interactividad la aporta FlowbiteScope.",
+  "library": "flowbite",
+  "categories": [
+    "card",
+    "list"
+  ],
+  "tags": [
+    "flowbite",
+    "chat-bubble",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChatBubbleCleanImageGallery",
+  "files": [
+    "chat-bubble-clean-image-gallery.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "flowbite/flowbite-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Download image"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 390,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/chat-bubble/#clean-image-gallery",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

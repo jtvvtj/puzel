@@ -1,0 +1,77 @@
+id: xca-sh__xcash
+name: xcash
+owner: xca-sh
+repo: xca-sh/xcash
+url: https://github.com/xca-sh/xcash
+homepage: https://xca.sh
+description: 开源、自部署、非托管的加密货币支付网关，支持多链账单收款与充值收款，资金经智能合约直达商户钱包。
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finance
+stack:
+  - django
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 193
+  forks: 22
+  openIssues: 2
+  pushedAt: 2026-11-09T01:46:54Z
+  createdAt: 2026-04-05T02:44:46Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Solidity
+    - Shell
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v0.8.0
+    publishedAt: 2026-10-29T10:19:07Z
+  defaultBranch: main
+  headSha: 0b3eadad8947bfcb25bacf0c2d2188311fb6adeb
+  isTemplate: false
+  topics:
+    - bitcoin
+    - blockchain
+    - crypto
+    - cryptocurrency
+    - django
+    - ethereum
+    - finance
+    - open-source
+    - payment-gateway
+    - self-hosted
+    - usdt
+    - web3
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:34.132Z

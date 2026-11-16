@@ -1,0 +1,74 @@
+id: altumptic__paranoia
+name: paranoia
+owner: Altumptic
+repo: Altumptic/paranoia
+url: https://github.com/Altumptic/paranoia
+homepage: https://altumptic.com
+description: Open reverse engineering — PE/ELF/Mach-O, x86/x64/AArch64, graphs, pseudocode. Rust engine, no network. Desktop · CLI · browser.
+kind: app
+platforms:
+  - desktop
+  - cli
+categories: []
+stack:
+  - electron
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 61
+  forks: 6
+  openIssues: 0
+  pushedAt: 2026-11-12T09:25:28Z
+  createdAt: 2026-10-15T17:38:01Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Max
+    - Python
+  latestRelease:
+    tag: v0.8.0
+    publishedAt: 2026-11-12T07:02:42Z
+  defaultBranch: main
+  headSha: c168f454482e4fecde0a4d5f13772fd3750d6ebc
+  isTemplate: false
+  topics:
+    - binary-analysis
+    - decompiler
+    - disassembler
+    - electron
+    - ida-alternative
+    - reverse-engineering
+    - rust
+    - security
+    - malware-analysis
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:53:59.897Z

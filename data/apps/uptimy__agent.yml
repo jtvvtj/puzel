@@ -1,0 +1,82 @@
+id: uptimy__agent
+name: agent
+owner: uptimy
+repo: uptimy/agent
+url: https://github.com/uptimy/agent
+homepage: https://www.upti.my
+description: "Self-hosted uptime monitoring in one binary: websites, APIs, databases, cron jobs and Kubernetes, with a status page and alerts. An Uptime Kuma alternative."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+  - health
+stack:
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 82
+  forks: 1
+  openIssues: 0
+  pushedAt: 2026-11-13T22:46:28Z
+  createdAt: 2026-10-01T13:24:31Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - CSS
+    - JavaScript
+    - Makefile
+  latestRelease:
+    tag: v0.3.1
+    publishedAt: 2026-10-26T16:19:59Z
+  defaultBranch: main
+  headSha: 27792bfd6f9dc9198d0d39a0145ee8f17f3e25de
+  isTemplate: false
+  topics:
+    - cron-monitoring
+    - golang
+    - healthcheck
+    - heartbeat
+    - helm-chart
+    - kubernetes
+    - monitoring
+    - railway
+    - self-hosted
+    - selfhosted
+    - status-page
+    - uptime-kuma-alternative
+    - uptime-monitoring
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:08.275Z

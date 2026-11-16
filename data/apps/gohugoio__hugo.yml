@@ -1,0 +1,79 @@
+id: gohugoio__hugo
+name: hugo
+owner: gohugoio
+repo: gohugoio/hugo
+url: https://github.com/gohugoio/hugo
+homepage: https://gohugo.io
+description: The world’s fastest framework for building websites.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - docs
+  - analytics
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 90470
+  forks: 8443
+  openIssues: 181
+  pushedAt: 2026-11-14T05:13:04Z
+  createdAt: 2013-07-04T15:26:26Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - C
+    - JavaScript
+    - HTML
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: v0.170.0
+    publishedAt: 2026-11-13T16:09:01Z
+  defaultBranch: master
+  headSha: ef7c52509321b14b0dfce34ef04be010b37ca05d
+  isTemplate: false
+  topics:
+    - go
+    - hugo
+    - static-site-generator
+    - blog-engine
+    - cms
+    - content-management-system
+    - documentation-tool
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.5
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 183
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 93
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:20.480Z

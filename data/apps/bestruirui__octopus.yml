@@ -1,0 +1,82 @@
+id: bestruirui__octopus
+name: octopus
+owner: bestruirui
+repo: bestruirui/octopus
+url: https://github.com/bestruirui/octopus
+homepage: null
+description: One Hub All LLMs For You | 为个人打造的 LLM API 聚合网关
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2749
+  forks: 447
+  openIssues: 12
+  pushedAt: 2026-10-23T00:51:48Z
+  createdAt: 2025-11-18T01:41:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - CSS
+    - JavaScript
+    - Shell
+    - Python
+  latestRelease:
+    tag: v0.13.13
+    publishedAt: 2026-10-23T01:03:51Z
+  defaultBranch: master
+  headSha: 8aa58b0340ba2de58ce74fbfacd32597c44842a2
+  isTemplate: false
+  topics:
+    - ai
+    - ai-gateway
+    - anthropic
+    - claude
+    - claude-code
+    - codex
+    - openai
+    - self-hosted
+    - llm-gateway
+    - codex-app
+    - codex-cli
+    - codex-desktop
+    - opencode
+    - pi
+    - golang
+    - llm-router
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:17.167Z

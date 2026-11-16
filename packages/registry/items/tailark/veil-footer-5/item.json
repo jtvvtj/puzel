@@ -1,0 +1,50 @@
+{
+  "name": "veil-footer-5",
+  "title": "Pie de página 5 (Veil)",
+  "description": "Bloque \"Footer 5\" del kit Veil de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "tailark",
+    "veil",
+    "block",
+    "footer"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer",
+  "files": [
+    "footer.tsx",
+    "next-link.tsx",
+    "theme-switcher.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [
+    "lucide-react",
+    "next-themes"
+  ],
+  "registryDependencies": [
+    "tailark/veil-button",
+    "tailark/veil-logo"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tailark.com/veil/footer",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

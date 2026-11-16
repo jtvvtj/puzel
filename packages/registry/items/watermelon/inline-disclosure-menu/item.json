@@ -1,0 +1,46 @@
+{
+  "name": "inline-disclosure-menu",
+  "title": "Inline Disclosure Menu",
+  "description": "An animated inline action menu with contextul Options and a two-step delete confirmation flow.",
+  "library": "watermelon",
+  "categories": [
+    "menu"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InlineDisclosureMenu",
+  "files": [
+    "inline-disclosure-menu.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "showDelete": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

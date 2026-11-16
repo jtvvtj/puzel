@@ -1,0 +1,79 @@
+id: syncyomi__syncyomi
+name: syncyomi
+owner: syncyomi
+repo: syncyomi/syncyomi
+url: https://github.com/syncyomi/syncyomi
+homepage: null
+description: SyncYomi is an open-source project crafted to provide a seamless synchronization experience for your TachiyomiSY/Mihon (Mihon client is not implemented but it works the same probably will never be implemented)/manga reading progress and library across multiple devices.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 748
+  forks: 41
+  openIssues: 2
+  pushedAt: 2026-11-13T05:00:10Z
+  createdAt: 2023-04-06T10:20:21Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - TypeScript
+    - Shell
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v1.7.4
+    publishedAt: 2026-10-29T02:32:58Z
+  defaultBranch: develop
+  headSha: c591910fbb0efa28031eb858994fd5750e91d186
+  isTemplate: false
+  topics:
+    - tachiyomi
+    - manga-library
+    - self-hosted
+    - synchronization
+    - cross-device-sync
+    - server-web-gui
+    - syncyomi
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 5
+    deps: 367
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 9.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:20.170Z

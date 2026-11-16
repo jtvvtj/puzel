@@ -1,0 +1,100 @@
+id: payloadcms__payload
+name: payload
+owner: payloadcms
+repo: payloadcms/payload
+url: https://github.com/payloadcms/payload
+homepage: https://payloadcms.com
+description: Payload is the open-source, fullstack Next.js framework, giving you instant backend superpowers. Get a full TypeScript backend and admin panel instantly. Use Payload as a headless CMS or for building powerful applications.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - blog-cms
+stack:
+  - nextjs
+  - react
+  - express
+  - drizzle
+  - graphql
+  - postgres
+  - mongodb
+  - typescript
+  - vite
+license: MIT
+sources:
+  - top
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 45807
+  forks: 4431
+  openIssues: 609
+  pushedAt: 2026-11-13T21:48:24Z
+  createdAt: 2021-01-05T18:49:45Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - SCSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v3.93.0
+    publishedAt: 2026-11-04T15:09:39Z
+  defaultBranch: main
+  headSha: 56033d9561275b2f3457fc86666d8da232a8528e
+  isTemplate: false
+  topics:
+    - headless-cms
+    - cms
+    - express
+    - graphql
+    - react
+    - payload
+    - nodejs
+    - typescript
+    - javascript
+    - mongodb
+    - headless
+    - content-management-system
+    - content-management
+    - mit-license
+    - open-source
+    - payloadcms
+    - jamstack
+    - postgres
+    - nextjs
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 25
+    criticalUnfixed: 0
+    high: 183
+    total: 481
+    deps: 5528
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 24.7
+  recency: 20
+  scorecard: 6.8
+  ci: 2
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.662Z

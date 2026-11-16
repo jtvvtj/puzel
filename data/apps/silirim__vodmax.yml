@@ -1,0 +1,87 @@
+id: silirim__vodmax
+name: VodMax
+owner: silirim
+repo: silirim/VodMax
+url: https://github.com/silirim/VodMax
+homepage: https://vodmax.silirim.com
+description: "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG guide, timeshift, DVR, movies and series. Apps for Android, Android TV, Fire TV and LG webOS."
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - go
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 78
+  forks: 10
+  openIssues: 1
+  pushedAt: 2026-11-09T22:27:43Z
+  createdAt: 2026-10-29T08:52:49Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - CSS
+    - Java
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v0.6.17
+    publishedAt: 2026-11-09T22:27:44Z
+  defaultBranch: main
+  headSha: 902e44ef6887488767f3ac898e3feecf100c9407
+  isTemplate: false
+  topics:
+    - android-tv
+    - dvr
+    - epg
+    - fire-tv
+    - jellyfin-alternative
+    - live-tv
+    - m3u
+    - media-server
+    - plex-alternative
+    - self-hosted
+    - webos
+    - wireguard
+    - xmltv
+    - xtream-codes
+    - iptv
+    - iptv-player
+    - ai-assistant
+    - llama-cpp
+    - llm
+    - ollama
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 1.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:21.187Z

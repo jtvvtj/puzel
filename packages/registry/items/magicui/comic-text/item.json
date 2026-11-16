@@ -1,0 +1,55 @@
+{
+  "name": "comic-text",
+  "title": "Comic Text",
+  "description": "Comic text animation",
+  "library": "magicui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ComicText",
+  "files": [
+    "comic-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Texto",
+      "default": "¡BOOM!"
+    },
+    "fontSize": {
+      "type": "number",
+      "label": "Tamaño (rem)",
+      "default": 5,
+      "min": 1,
+      "max": 12,
+      "step": 0.5
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/comic-text",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

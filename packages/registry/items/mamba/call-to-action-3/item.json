@@ -1,0 +1,57 @@
+{
+  "name": "call-to-action-3",
+  "title": "CTA 3",
+  "description": "CTA de Mamba UI (componente cta3), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "cta"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "call-to-action"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CallToAction3",
+  "files": [
+    "call-to-action-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Get Our Updates"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Find out about events and other news"
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Subscribe"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/call-to-action",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

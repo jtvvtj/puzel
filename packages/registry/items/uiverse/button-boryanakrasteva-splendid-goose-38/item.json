@@ -1,0 +1,47 @@
+{
+  "name": "button-boryanakrasteva-splendid-goose-38",
+  "title": "Botón Splendid Goose",
+  "description": "Botón de Uiverse.io creado por boryanakrasteva. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonBoryanakrastevaSplendidGoose38",
+  "files": [
+    "button-boryanakrasteva-splendid-goose-38.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "See more"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/boryanakrasteva/splendid-goose-38",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "boryanakrasteva",
+    "attribution": "From Uiverse.io by boryanakrasteva"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

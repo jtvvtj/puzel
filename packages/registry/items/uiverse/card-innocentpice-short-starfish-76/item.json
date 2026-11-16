@@ -1,0 +1,42 @@
+{
+  "name": "card-innocentpice-short-starfish-76",
+  "title": "Tarjeta Short Starfish",
+  "description": "Tarjeta de Uiverse.io creado por innocentpice. Etiquetas: simple, nav, vertical.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "nav",
+    "vertical"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardInnocentpiceShortStarfish76",
+  "files": [
+    "card-innocentpice-short-starfish-76.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/innocentpice/short-starfish-76",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "innocentpice",
+    "attribution": "From Uiverse.io by innocentpice"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

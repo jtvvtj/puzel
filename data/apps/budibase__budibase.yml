@@ -1,0 +1,93 @@
+id: budibase__budibase
+name: budibase
+owner: Budibase
+repo: Budibase/budibase
+url: https://github.com/Budibase/budibase
+homepage: https://budibase.com
+description: AI agents, automations and apps that run your operations. Model agnostic.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - svelte
+  - typescript
+  - kubernetes
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - awesome-flutter
+metrics:
+  stars: 28414
+  forks: 2238
+  openIssues: 298
+  pushedAt: 2026-11-12T16:21:02Z
+  createdAt: 2019-06-07T11:03:41Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - Shell
+    - CSS
+    - Handlebars
+  latestRelease:
+    tag: v4.0.0
+    publishedAt: 2026-11-10T16:40:12Z
+  defaultBranch: master
+  headSha: 58ecb0e0c56c6620ba8d564012b1fd833fd602b2
+  isTemplate: false
+  topics:
+    - no-code-platform
+    - crud-app
+    - crud-application
+    - data-application
+    - data-apps
+    - internal-tools
+    - low-code-no-code
+    - low-code-platform
+    - open-source
+    - rest-api-framework
+    - sql-gui
+    - ai-applications
+    - low-code
+    - no-code
+    - workflow-apps
+    - workflow-automation
+    - workflow-engine
+    - ai-app-builder
+    - it-workflows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.1
+  scorecardDate: 2022-08-15
+  scorecardVulns: 10
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 17
+    total: 66
+    deps: 3017
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 23
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 3
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:44.800Z

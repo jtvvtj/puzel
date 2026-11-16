@@ -1,0 +1,42 @@
+{
+  "name": "toggles-1",
+  "title": "Interruptor: Base",
+  "description": "Interruptor de HyperUI (Toggles). Base",
+  "library": "hyperui",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "toggles"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Toggles1",
+  "files": [
+    "toggles-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/toggles",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

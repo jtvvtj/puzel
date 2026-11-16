@@ -1,0 +1,44 @@
+{
+  "name": "stats-08",
+  "title": "Stats with Circular Progress and Links",
+  "description": "A stats with circular progress and links block.",
+  "library": "blocks-so",
+  "categories": [
+    "dashboard",
+    "feedback"
+  ],
+  "tags": [
+    "stats"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Stats08",
+  "files": [
+    "stats-08.tsx"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "shadcn/card",
+    "shadcn/chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

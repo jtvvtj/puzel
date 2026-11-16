@@ -1,0 +1,90 @@
+id: expokit__expokit
+name: ExpoKit
+owner: ExpoKit
+repo: ExpoKit/ExpoKit
+url: https://github.com/ExpoKit/ExpoKit
+homepage: https://expokit.in
+description: Animated, copy-paste UI components for Expo and React Native — free components, CLI and expo-charts
+kind: app
+platforms:
+  - ios
+  - android
+  - cli
+categories:
+  - mobile-ui
+stack:
+  - react-native
+  - expo
+  - react
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 133
+  forks: 5
+  openIssues: 0
+  pushedAt: 2026-11-12T11:24:54Z
+  createdAt: 2026-10-16T18:06:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: expo-charts@2.0.0
+    publishedAt: 2026-10-16T20:54:15Z
+  defaultBranch: main
+  headSha: 72f69ce48bf1fba5a8fbd6a79a2259b5968cc2ce
+  isTemplate: false
+  topics:
+    - component
+    - component-library
+    - expo
+    - expo-cli
+    - animation
+    - charts
+    - ios
+    - react-native
+    - react-native-ui
+    - ui-components
+    - expo-ui
+    - mobile-ui
+    - react-native-components
+    - react-native-ui-library
+    - ui-kit
+    - ui-library
+    - trending-repositories
+    - claude
+    - claude-code
+    - claude-skills
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.3
+  scorecardDate: 2026-11-12T11:25:07Z
+  scorecardVulns: 6
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 4
+    deps: 489
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 3.5
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:46.266Z

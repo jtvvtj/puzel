@@ -1,0 +1,44 @@
+{
+  "name": "shining-button",
+  "title": "Shining Button",
+  "description": "CTA button with a sweeping shine highlight on hover.",
+  "library": "animata",
+  "categories": [
+    "button",
+    "cta",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ShiningButton",
+  "files": [
+    "shining-button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/button/shining-button",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (sanjaya22780)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,71 @@
+{
+  "name": "gauge-04",
+  "title": "Gauge 04",
+  "description": "A satisfaction score on an arc with a target tick, the change since last period and the gap to target.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Gauge4",
+  "files": [
+    "gauge-04.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/gauge",
+    "dashboardblocks/kpi",
+    "shadcn/card"
+  ],
+  "props": {
+    "comparison": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "footnote": {
+      "type": "text"
+    },
+    "max": {
+      "type": "number"
+    },
+    "min": {
+      "type": "number"
+    },
+    "previous": {
+      "type": "number"
+    },
+    "target": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    },
+    "value": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

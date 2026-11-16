@@ -1,0 +1,52 @@
+{
+  "name": "tour",
+  "title": "Tour",
+  "description": "Step-by-step product tour with spotlight highlighting and progress indicators",
+  "library": "boldkit",
+  "categories": [
+    "feedback",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tour",
+  "files": [
+    "tour.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "boldkit/button"
+  ],
+  "props": {
+    "open": {
+      "type": "boolean"
+    },
+    "showSkipButton": {
+      "type": "boolean"
+    },
+    "showProgress": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/tour",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

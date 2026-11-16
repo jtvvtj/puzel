@@ -1,0 +1,98 @@
+id: relaticle__relaticle
+name: relaticle
+owner: relaticle
+repo: relaticle/relaticle
+url: https://github.com/relaticle/relaticle
+homepage: https://relaticle.com
+description: "Open-source CRM your AI agents can read and update: companies, people, opportunities, tasks and notes. REST API, self-hosted or cloud."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - docs
+  - productivity
+  - ai
+  - crm-erp
+stack:
+  - laravel
+  - postgres
+  - tailwind
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+  - awesome-flutter
+metrics:
+  stars: 1840
+  forks: 233
+  openIssues: 14
+  pushedAt: 2026-11-14T00:19:31Z
+  createdAt: 2024-09-25T16:56:14Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - JavaScript
+    - CSS
+    - Python
+    - Shell
+  latestRelease:
+    tag: v3.9.2
+    publishedAt: 2026-11-13T13:08:11Z
+  defaultBranch: main
+  headSha: 46b96e491f6a4130068cc4867e3438729e4e2dc6
+  isTemplate: false
+  topics:
+    - crm
+    - filament
+    - laravel
+    - livewire
+    - saas
+    - sales
+    - ai
+    - ai-agents
+    - mcp
+    - self-hosted
+    - attio-alternative
+    - chatgpt
+    - claude
+    - docker
+    - hubspot-alternative
+    - mcp-server
+    - open-source
+    - postgresql
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 521
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:44.333Z

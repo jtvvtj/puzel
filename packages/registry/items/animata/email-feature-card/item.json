@@ -1,0 +1,42 @@
+{
+  "name": "email-feature-card",
+  "title": "Email Feature Card",
+  "description": "A card component that display From, to, Subject and  Body of the email and a send icon with animation on appearance and hover over it.",
+  "library": "animata",
+  "categories": [
+    "card",
+    "feature",
+    "icon"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EmailCard",
+  "files": [
+    "email-feature-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/email-feature-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (raghav_dadhich)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

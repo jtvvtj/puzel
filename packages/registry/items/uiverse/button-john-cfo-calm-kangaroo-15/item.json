@@ -1,0 +1,50 @@
+{
+  "name": "button-john-cfo-calm-kangaroo-15",
+  "title": "Botón Calm Kangaroo",
+  "description": "Botón de Uiverse.io creado por John-CFO. Etiquetas: simple, button, hover, hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "button",
+    "hover",
+    "hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonJohnCfoCalmKangaroo15",
+  "files": [
+    "button-john-cfo-calm-kangaroo-15.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/John-CFO/calm-kangaroo-15",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "John-CFO",
+    "attribution": "From Uiverse.io by John-CFO"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

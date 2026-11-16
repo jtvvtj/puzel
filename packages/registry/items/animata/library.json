@@ -1,0 +1,9 @@
+{
+  "library": "animata",
+  "title": "Animata",
+  "url": "https://animata.design",
+  "repo": "https://github.com/codse/animata",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Animaciones e interacciones listas para copiar (Codse). Botones, tarjetas, widgets, textos animados, fondos y más, con Tailwind v4 y Motion."
+}

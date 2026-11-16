@@ -1,0 +1,97 @@
+id: marve10s__better-fullstack
+name: Better-Fullstack
+owner: Marve10s
+repo: Marve10s/Better-Fullstack
+url: https://github.com/Marve10s/Better-Fullstack
+homepage: https://better-fullstack.dev/
+description: Scaffold production-ready full-stack apps in TypeScript, Rust, Python, Go, and Java with a visual builder and CLI. Choose your frontend, backend, database, auth, AI, payments, and DevOps integrations, all wired together.
+kind: boilerplate
+platforms:
+  - web
+  - ios
+  - android
+  - cli
+categories:
+  - ai
+  - finance
+  - auth
+stack:
+  - nextjs
+  - react-native
+  - react
+  - dotnet
+  - phoenix
+  - drizzle
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 823
+  forks: 58
+  openIssues: 0
+  pushedAt: 2026-11-13T06:28:28Z
+  createdAt: 2026-01-14T11:49:58Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Handlebars
+    - JavaScript
+    - MDX
+    - CSS
+    - Ruby
+  latestRelease:
+    tag: v2.8.1
+    publishedAt: 2026-10-28T10:14:02Z
+  defaultBranch: main
+  headSha: 96ec62bfe01977143ac98322a1e9f2ce5e1da5f4
+  isTemplate: false
+  topics:
+    - cli
+    - full-stack
+    - rust
+    - typescript
+    - drizzle-orm
+    - golang
+    - python
+    - react
+    - shadcn-ui
+    - tanstack
+    - boilerplate
+    - monorepo
+    - nextjs
+    - scaffolding
+    - starter
+    - dotnet
+    - elixir
+    - java
+    - mcp
+    - react-native
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 10.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:41.084Z

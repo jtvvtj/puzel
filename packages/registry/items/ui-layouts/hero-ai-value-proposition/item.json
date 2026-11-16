@@ -1,0 +1,43 @@
+{
+  "name": "hero-ai-value-proposition",
+  "title": "Hero Ai Value Proposition",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "hero"
+  ],
+  "tags": [
+    "block",
+    "section"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HeroAiValueProposition",
+  "files": [
+    "hero-ai-value-proposition.tsx",
+    "timeline-animation.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/hero-ai-value-proposition",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,75 @@
+id: tarampampam__webhook-tester
+name: webhook-tester
+owner: tarampampam
+repo: tarampampam/webhook-tester
+url: https://github.com/tarampampam/webhook-tester
+homepage: https://wh.tarampamp.am#its-just-a-demo
+description: 🔭 Powerful tool for testing WebHooks and more
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 557
+  forks: 59
+  openIssues: 11
+  pushedAt: 2026-11-04T11:54:11Z
+  createdAt: 2020-07-16T13:06:07Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v2.3.0
+    publishedAt: 2026-04-13T17:58:09Z
+  defaultBranch: master
+  headSha: de43e5952674ef97d064d9b916aa59112c461dc6
+  isTemplate: false
+  topics:
+    - webhook
+    - tests
+    - golang
+    - push-notifications
+    - tester
+    - websocket
+    - http
+    - testing
+    - testing-tool
+    - go
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 3.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 5.9
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:52.984Z

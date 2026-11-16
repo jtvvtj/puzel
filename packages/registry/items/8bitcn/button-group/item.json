@@ -1,0 +1,52 @@
+{
+  "name": "button-group",
+  "title": "8-bit Button Group",
+  "description": "Groups multiple 8-bit buttons together inside a shared retro pixelated border.",
+  "library": "8bitcn",
+  "categories": [
+    "button",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonGroup",
+  "files": [
+    "button-group.tsx",
+    "button.tsx",
+    "separator.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "8bitcn/button",
+    "shadcn/button",
+    "shadcn/dropdown-menu"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/button-group",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

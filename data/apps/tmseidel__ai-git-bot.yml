@@ -1,0 +1,87 @@
+id: tmseidel__ai-git-bot
+name: ai-git-bot
+owner: tmseidel
+repo: tmseidel/ai-git-bot
+url: https://github.com/tmseidel/ai-git-bot
+homepage: https://gitbot.eu
+description: The self-hosted AI workflow automation platform for Git repositories.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - spring
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 199
+  forks: 52
+  openIssues: 14
+  pushedAt: 2026-11-13T12:32:46Z
+  createdAt: 2026-03-31T17:04:19Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - HTML
+    - TypeScript
+    - JavaScript
+    - PLpgSQL
+    - Dockerfile
+  latestRelease:
+    tag: 1.31.0
+    publishedAt: 2026-11-13T12:32:46Z
+  defaultBranch: main
+  headSha: d1e8b3b5b52c71ada9ba1bc9b6f14b62bca781c8
+  isTemplate: false
+  topics:
+    - ai
+    - ai-tools
+    - anthropic
+    - bot
+    - gitea
+    - pull-request
+    - automation
+    - chatbot
+    - code-review
+    - devops
+    - java
+    - llama-cpp
+    - llm
+    - ollama
+    - openai
+    - self-hosted
+    - spring-boot
+    - bitbucket
+    - github
+    - gitlab
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:32.043Z

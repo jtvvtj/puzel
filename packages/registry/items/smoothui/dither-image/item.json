@@ -1,0 +1,69 @@
+{
+  "name": "dither-image",
+  "title": "Dither Image",
+  "description": "A DitherImage component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "background",
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "dither-image.tsx",
+    "scenes.ts",
+    "cast.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "alt": {
+      "type": "text"
+    },
+    "height": {
+      "type": "number",
+      "default": 320
+    },
+    "levels": {
+      "type": "number",
+      "default": 2
+    },
+    "pixelSize": {
+      "type": "number",
+      "default": 4
+    },
+    "progressive": {
+      "type": "boolean",
+      "default": false
+    },
+    "src": {
+      "type": "text"
+    },
+    "width": {
+      "type": "number",
+      "default": 480
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/dither-image",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "contact-5",
+  "title": "Contact 5",
+  "description": "Contact 5 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "contact"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Contact5",
+  "files": [
+    "contact-5.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/field",
+    "shadcn/input",
+    "shadcn/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

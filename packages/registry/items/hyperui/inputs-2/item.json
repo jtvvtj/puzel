@@ -1,0 +1,48 @@
+{
+  "name": "inputs-2",
+  "title": "Campo de texto: Base with icon",
+  "description": "Campo de texto de HyperUI (Inputs). Input field with an icon positioned on the right side",
+  "library": "hyperui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "inputs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Inputs2",
+  "files": [
+    "inputs-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Email"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/inputs",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

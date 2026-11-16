@@ -1,0 +1,41 @@
+{
+  "name": "loader-shabana7422-honest-dodo-28",
+  "title": "Loader Honest Dodo",
+  "description": "Loader de Uiverse.io creado por SHABANA7422. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderShabana7422HonestDodo28",
+  "files": [
+    "loader-shabana7422-honest-dodo-28.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SHABANA7422/honest-dodo-28",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SHABANA7422",
+    "attribution": "From Uiverse.io by SHABANA7422"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

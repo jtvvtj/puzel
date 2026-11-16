@@ -1,0 +1,44 @@
+{
+  "name": "switch-type-delta-smart-fox-47",
+  "title": "Interruptor Smart Fox",
+  "description": "Interruptor de Uiverse.io creado por Type-Delta. Etiquetas: animation, minimalist, switch, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "minimalist",
+    "switch",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchTypeDeltaSmartFox47",
+  "files": [
+    "switch-type-delta-smart-fox-47.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Type-Delta/smart-fox-47",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Type-Delta",
+    "attribution": "From Uiverse.io by Type-Delta"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "input-smit-prajapati-serious-goose-17",
+  "title": "Campo Serious Goose",
+  "description": "Campo de Uiverse.io creado por Smit-Prajapati. Etiquetas: input, input effect, cool input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "input effect",
+    "cool input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputSmitPrajapatiSeriousGoose17",
+  "files": [
+    "input-smit-prajapati-serious-goose-17.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Add"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Smit-Prajapati/serious-goose-17",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Smit-Prajapati",
+    "attribution": "From Uiverse.io by Smit-Prajapati"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

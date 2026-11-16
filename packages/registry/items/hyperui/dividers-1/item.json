@@ -1,0 +1,48 @@
+{
+  "name": "dividers-1",
+  "title": "Divisor: Base",
+  "description": "Divisor de HyperUI (Dividers). Base",
+  "library": "hyperui",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "dividers"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dividers1",
+  "files": [
+    "dividers-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Title goes here"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/dividers",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

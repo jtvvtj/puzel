@@ -1,0 +1,55 @@
+{
+  "name": "refresh-ccw",
+  "title": "Refresh Ccw",
+  "description": "Ícono Refresh Ccw de Lucide con animación al pasar el cursor (motion). Controlable por ref con startAnimation/stopAnimation.",
+  "library": "lucide-animated",
+  "categories": [
+    "icon"
+  ],
+  "tags": [
+    "icono",
+    "animado",
+    "lucide",
+    "svg"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RefreshCCWIcon",
+  "files": [
+    "refresh-ccw.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "number",
+      "label": "Tamaño (px)",
+      "default": 64,
+      "min": 12,
+      "max": 256,
+      "step": 4
+    }
+  },
+  "defaultProps": {
+    "size": 64
+  },
+  "preview": {
+    "height": 220,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://lucide-animated.com",
+    "repo": "https://github.com/pqoqubbw/icons",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "pqoqubbw"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

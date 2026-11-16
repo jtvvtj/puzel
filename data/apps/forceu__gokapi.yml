@@ -1,0 +1,83 @@
+id: forceu__gokapi
+name: Gokapi
+owner: Forceu
+repo: Forceu/Gokapi
+url: https://github.com/Forceu/Gokapi
+homepage: null
+description: Lightweight selfhosted Firefox Send alternative without public upload. AWS S3 supported.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - go
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 3013
+  forks: 162
+  openIssues: 36
+  pushedAt: 2026-11-12T21:49:26Z
+  createdAt: 2021-03-12T08:52:52Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Go Template
+    - CSS
+    - HTML
+    - Makefile
+  latestRelease:
+    tag: v2.2.4
+    publishedAt: 2026-03-10T15:44:19Z
+  defaultBranch: master
+  headSha: 6f4e875b78d4e5f4fdda1c15e8b81440fa90477c
+  isTemplate: false
+  topics:
+    - selfhosted
+    - self-hosted
+    - download
+    - uploader
+    - firefox-send
+    - golang
+    - s3-storage
+    - backblaze-b2
+    - ownyourdata
+    - docker
+    - ssl
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 56
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:40.196Z

@@ -1,0 +1,84 @@
+id: opnform__opnform
+name: OpnForm
+owner: OpnForm
+repo: OpnForm/OpnForm
+url: https://github.com/OpnForm/OpnForm
+homepage: https://opnform.com
+description: Beautiful Open-Source Form Builder
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - forms
+stack:
+  - nuxt
+  - vue
+  - laravel
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - awesome-flutter
+  - github-search
+metrics:
+  stars: 4009
+  forks: 579
+  openIssues: 16
+  pushedAt: 2026-11-13T13:45:38Z
+  createdAt: 2022-09-20T19:54:26Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Vue
+    - TypeScript
+    - JavaScript
+    - Python
+    - Shell
+  latestRelease:
+    tag: v2.8.4
+    publishedAt: 2026-11-05T13:01:45Z
+  defaultBranch: main
+  headSha: 0994c2bfc95d0aead947e194050f4b4a640b62c3
+  isTemplate: false
+  topics:
+    - form
+    - form-builder
+    - laravel
+    - marketing-tools
+    - nuxt
+    - open-source
+    - saas
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 4
+    deps: 1795
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:19.459Z

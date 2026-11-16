@@ -1,0 +1,68 @@
+{
+  "name": "callout",
+  "title": "Callout",
+  "description": "Bloque de aviso con título, icono opcional y variantes de color.",
+  "library": "tremor",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Callout",
+  "files": [
+    "callout.tsx",
+    "tremor-utils.ts"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Pago pendiente"
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "success",
+        "error",
+        "warning",
+        "neutral"
+      ],
+      "default": "default"
+    }
+  },
+  "defaultProps": {
+    "children": "Tu factura de noviembre vence en 3 días. Actualiza tu método de pago para evitar interrupciones.",
+    "className": "max-w-md"
+  },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/ui/callout",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,83 @@
+id: digitalfabrik__integreat-cms
+name: integreat-cms
+owner: digitalfabrik
+repo: digitalfabrik/integreat-cms
+url: https://github.com/digitalfabrik/integreat-cms
+homepage: https://digitalfabrik.github.io/integreat-cms/
+description: Simplified content management back end for the Integreat App - a multilingual information platform for newcomers
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - django
+  - tailwind
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 64
+  forks: 64
+  openIssues: 287
+  pushedAt: 2026-11-12T14:32:19Z
+  createdAt: 2018-10-13T17:43:45Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - TypeScript
+    - Shell
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: 2026.11.1
+    publishedAt: 2026-11-12T10:32:10Z
+  defaultBranch: develop
+  headSha: 158e5a1ca8db3e18710e8c877cc5f45677efc77e
+  isTemplate: false
+  topics:
+    - django
+    - cms-django
+    - cms
+    - e-government
+    - refugees
+    - newcomers
+    - integreat
+    - integration
+    - python3
+    - headless-cms
+    - hacktoberfest
+    - multilingual
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 5
+    total: 7
+    deps: 1229
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 0.9
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -5
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:08:01.111Z

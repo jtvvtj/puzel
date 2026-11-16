@@ -1,0 +1,52 @@
+{
+  "name": "button-alimurtuzacodes-average-liger-0",
+  "title": "Botón Average Liger",
+  "description": "Botón de Uiverse.io creado por AlimurtuzaCodes. Etiquetas: gradient, button, stars, css effect, css button, generate.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "button",
+    "stars",
+    "css effect",
+    "css button",
+    "generate"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAlimurtuzacodesAverageLiger0",
+  "files": [
+    "button-alimurtuzacodes-average-liger-0.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Generate"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AlimurtuzaCodes/average-liger-0",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AlimurtuzaCodes",
+    "attribution": "From Uiverse.io by AlimurtuzaCodes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

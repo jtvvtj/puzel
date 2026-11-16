@@ -1,0 +1,38 @@
+{
+  "name": "switch-2",
+  "title": "Switch 2",
+  "description": "Switch 2. A toggle control that allows users to switch between two states, typically on or off.",
+  "library": "watermelon",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Switch2",
+  "files": [
+    "switch-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/switch"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

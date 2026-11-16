@@ -1,0 +1,80 @@
+id: wiredoor__wiredoor
+name: wiredoor
+owner: wiredoor
+repo: wiredoor/wiredoor
+url: https://github.com/wiredoor/wiredoor
+homepage: https://www.wiredoor.net
+description: Self hosted ingress-as-a-service platform that allows you to expose applications and services running in private or local networks to the internet
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - express
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1625
+  forks: 77
+  openIssues: 7
+  pushedAt: 2026-11-13T23:12:18Z
+  createdAt: 2025-03-29T16:07:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - CSS
+    - HTML
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v1.8.0
+    publishedAt: 2026-09-22T22:09:49Z
+  defaultBranch: main
+  headSha: 216943aafcf6a16c7347148cde278912f40e209f
+  isTemplate: false
+  topics:
+    - ingress-service
+    - nginx
+    - wireguard
+    - api-server
+    - management-system
+    - self-hosted
+    - tunneling
+    - vpn
+    - reverse-proxy
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 5
+    deps: 1014
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 12.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:34.580Z

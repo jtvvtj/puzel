@@ -1,0 +1,41 @@
+{
+  "name": "ex-outside-labels-sankey-chart",
+  "title": "Ex Outside Labels Sankey Chart",
+  "description": "Componente Ex Outside Labels Sankey Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilExampleOutsideLabelsSankeyChart",
+  "files": [
+    "ex-outside-labels-sankey-chart.tsx"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "evilcharts/recharts-chart",
+    "evilcharts/recharts-sankey-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,86 @@
+id: rasidi3112__pondok-ai
+name: pondok-ai
+owner: rasidi3112
+repo: rasidi3112/pondok-ai
+url: https://github.com/rasidi3112/pondok-ai
+homepage: https://www.npmjs.com/package/pondok-ai
+description: Turn one machine into a private ChatGPT for a whole room. One command sets up Ollama, Open WebUI, RAG and an OpenAI-compatible API sized to your hardware, and pondok-ai share lets a classroom or office chat from their own phones.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - chat
+  - ai
+  - education
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 59
+  forks: 3
+  openIssues: 0
+  pushedAt: 2026-11-09T14:17:02Z
+  createdAt: 2026-10-08T22:07:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - PowerShell
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v0.5.2
+    publishedAt: 2026-10-23T00:52:32Z
+  defaultBranch: main
+  headSha: 05fcd0dcdc01153626868b150b02b238ef18811e
+  isTemplate: false
+  topics:
+    - ollama
+    - cli
+    - docker-compose
+    - local-ai
+    - openai-compatible
+    - qdrant
+    - rag
+    - self-hosted
+    - ai-stack
+    - apple-silicon
+    - chatgpt-alternative
+    - llm
+    - local-llm
+    - private-ai
+    - classroom
+    - education
+    - indonesia
+    - n8n
+    - privacy
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:31.229Z

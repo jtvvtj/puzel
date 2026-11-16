@@ -1,0 +1,69 @@
+id: emdash-cms__emdash
+name: emdash
+owner: emdash-cms
+repo: emdash-cms/emdash
+url: https://github.com/emdash-cms/emdash
+homepage: https://emdashcms.com
+description: EmDash is a full-stack TypeScript CMS based on Astro; the spiritual successor to WordPress
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - astro
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 14410
+  forks: 1391
+  openIssues: 88
+  pushedAt: 2026-11-14T07:20:31Z
+  createdAt: 2026-04-01T08:45:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Astro
+    - CSS
+    - JavaScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: "@emdash-cms/plugin-test@0.2.12"
+    publishedAt: 2026-11-11T18:12:42Z
+  defaultBranch: main
+  headSha: 5143557251e29b25be847247105cfe3aad038803
+  isTemplate: false
+  topics:
+    - astro
+    - cms
+    - emdash
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 20.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:20.481Z

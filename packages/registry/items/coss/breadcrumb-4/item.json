@@ -1,0 +1,49 @@
+{
+  "name": "breadcrumb-4",
+  "title": "Breadcrumb with folders icon menu",
+  "description": "Particle de Breadcrumb de coss ui.",
+  "library": "coss",
+  "categories": [
+    "navigation",
+    "menu"
+  ],
+  "tags": [
+    "breadcrumb",
+    "dropdown",
+    "menu",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Breadcrumb4",
+  "files": [
+    "p-breadcrumb-4.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/breadcrumb",
+    "coss/button",
+    "coss/menu"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

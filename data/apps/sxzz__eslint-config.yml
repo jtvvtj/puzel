@@ -1,0 +1,69 @@
+id: sxzz__eslint-config
+name: eslint-config
+owner: sxzz
+repo: sxzz/eslint-config
+url: https://github.com/sxzz/eslint-config
+homepage: https://eslint-config.sxzz.dev
+description: A opinionated ESLint config preset.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 240
+  forks: 16
+  openIssues: 1
+  pushedAt: 2026-11-11T19:17:16Z
+  createdAt: 2023-02-28T13:54:32Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+  latestRelease:
+    tag: v8.9.2
+    publishedAt: 2026-10-29T10:10:53Z
+  defaultBranch: main
+  headSha: 2afdd62015090565df12e40eb0549906c1944ac6
+  isTemplate: true
+  topics:
+    - config
+    - eslint
+    - flat
+    - sxzz
+    - eslint-config
+    - eslint-flat-config
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 493
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:50.882Z

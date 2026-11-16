@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-smit-prajapati-white-monkey-91",
+  "title": "Checkbox White Monkey",
+  "description": "Checkbox de Uiverse.io creado por Smit-Prajapati. Etiquetas: checkbox, cool checkbox, check.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "cool checkbox",
+    "check"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxSmitPrajapatiWhiteMonkey91",
+  "files": [
+    "checkbox-smit-prajapati-white-monkey-91.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Smit-Prajapati/white-monkey-91",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Smit-Prajapati",
+    "attribution": "From Uiverse.io by Smit-Prajapati"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,94 @@
+id: geolens-io__geolens
+name: geolens
+owner: geolens-io
+repo: geolens-io/geolens
+url: https://github.com/geolens-io/geolens
+homepage: https://getgeolens.com
+description: Self-hosted geospatial data catalog with semantic search (pgvector), OGC/STAC APIs, and map builder. Built on FastAPI, PostGIS, React, and MapLibre.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - react
+  - fastapi
+  - postgres
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 299
+  forks: 46
+  openIssues: 61
+  pushedAt: 2026-11-14T00:54:31Z
+  createdAt: 2026-03-22T00:11:06Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - JavaScript
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v1.31.0
+    publishedAt: 2026-11-10T04:33:41Z
+  defaultBranch: main
+  headSha: 2917004c44beb9230b8b62ef5b54268a62780c69
+  isTemplate: false
+  topics:
+    - cloud-optimized-geotiff
+    - data-catalog
+    - fastapi
+    - geojson
+    - geospatial
+    - gis
+    - maplibre
+    - ogc-api
+    - pgvector
+    - postgis
+    - python
+    - react
+    - self-hosted
+    - semantic-search
+    - stac
+    - typescript
+    - vector-tiles
+    - docker
+    - postgresql
+    - spatial-analysis
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.4
+  scorecardDate: 2026-11-14T01:04:59Z
+  scorecardVulns: 9
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 1107
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 6.5
+  recency: 20
+  scorecard: 9.6
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:34.721Z

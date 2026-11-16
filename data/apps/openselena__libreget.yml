@@ -1,0 +1,90 @@
+id: openselena__libreget
+name: libreget
+owner: OpenSelena
+repo: OpenSelena/libreget
+url: https://github.com/OpenSelena/libreget
+homepage: https://t.me/OpenSelena
+description: Open-source download manager for courses (Udemy/Hotmart), YouTube, music & 1,800+ sites. Built with Tauri 2.0, Rust & Svelte.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+  - education
+stack:
+  - sveltekit
+  - svelte
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 6094
+  forks: 792
+  openIssues: 6
+  pushedAt: 2026-11-13T21:10:17Z
+  createdAt: 2026-07-08T06:17:59Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - JavaScript
+    - TypeScript
+    - HTML
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.16.6
+    publishedAt: 2026-11-13T11:45:34Z
+  defaultBranch: main
+  headSha: f604fcba19fe7810292a4eb9d9be8bf7be2888ca
+  isTemplate: false
+  topics:
+    - downloadmanager
+    - gui
+    - hacktoberfest
+    - homebrew
+    - lightweight
+    - linux
+    - linux-distribution
+    - local-first
+    - macos
+    - macos-package
+    - rust
+    - svelte
+    - tauri
+    - trending
+    - trending-repositories
+    - windows
+    - windows-desktop
+    - ytdlp
+    - omniget
+    - open-source
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 17.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:57.505Z

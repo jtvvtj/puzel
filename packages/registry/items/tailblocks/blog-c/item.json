@@ -1,0 +1,54 @@
+{
+  "name": "blog-c",
+  "title": "Blog C",
+  "description": "Bloque «Blog» C de Tailblocks, versión clara, portado a Tailwind v4.",
+  "library": "tailblocks",
+  "categories": [
+    "card",
+    "list"
+  ],
+  "tags": [
+    "tailblocks",
+    "tailwind",
+    "blog",
+    "claro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BlogC",
+  "files": [
+    "blog-c.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Roof party normcore before they sold out, cornhole vape"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Live-edge letterpress cliche, salvia fanny pack humblebrag narwhal portland. VHS man braid palo santo hoodie brunch trust fund. Bitters hashtag waistcoat fashion axe chia unicorn. Plaid fixie chambray 90's, slow-carb etsy tumeric. Cray pug you probably haven't heard of them hexagon kickstarter craft beer pork chic."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 600,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailblocks.cc",
+    "repo": "https://github.com/mertJF/tailblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mert Cukuren"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,95 @@
+id: abacusai__abacusai-bot
+name: abacusai-bot
+owner: abacusai
+repo: abacusai/abacusai-bot
+url: https://github.com/abacusai/abacusai-bot
+homepage: https://bot.abacus.ai
+description: 100% free, open-source personal agents for your messaging apps, tools, and services
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - desktop
+  - cli
+categories:
+  - chat
+  - devtools
+  - ai
+stack:
+  - react
+  - electron
+  - kotlin-android
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 555
+  forks: 69
+  openIssues: 11
+  pushedAt: 2026-11-13T23:44:24Z
+  createdAt: 2026-09-11T07:04:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - JavaScript
+    - CSS
+    - NSIS
+    - Shell
+  latestRelease:
+    tag: v1.1.14
+    publishedAt: 2026-11-12T18:48:02Z
+  defaultBranch: main
+  headSha: d0a02f56f62353dad76a045538395a5815d34cf2
+  isTemplate: false
+  topics:
+    - agent
+    - ai
+    - ai-agents
+    - android
+    - cli
+    - coding-agent
+    - developer-tools
+    - electron
+    - ios
+    - llm
+    - local-llm
+    - mcp
+    - openrouter
+    - sandbox
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 5
+    total: 6
+    deps: 1444
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -5
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:32.804Z

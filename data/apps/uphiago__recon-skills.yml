@@ -1,0 +1,71 @@
+id: uphiago__recon-skills
+name: recon-skills
+owner: uphiago
+repo: uphiago/recon-skills
+url: https://github.com/uphiago/recon-skills
+homepage: https://hiago.sh
+description: Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - supabase
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1367
+  forks: 229
+  openIssues: 0
+  pushedAt: 2026-11-07T03:45:14Z
+  createdAt: 2026-06-24T18:19:06Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: fd7e2e8105e8c83c5a3820bfd67082a754a69ac0
+  isTemplate: false
+  topics:
+    - bug-bounty
+    - cloud-security
+    - firebase-hacking
+    - hermes-agent
+    - jwt-attacks
+    - offensive-security
+    - penetration-testing
+    - reconnaissance
+    - red-team
+    - security-automation
+    - ssrf
+    - subdomain-enumeration
+    - supabase
+    - wordpress-security
+    - cors-exploitation
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:18.212Z

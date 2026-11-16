@@ -1,0 +1,65 @@
+{
+  "name": "native-marquee",
+  "title": "Native Marquee",
+  "description": "A smooth, infinite scrolling marquee for logos or text.",
+  "library": "uitripled",
+  "categories": [
+    "text-animation",
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeMarquee",
+  "files": [
+    "native-marquee.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "speed": {
+      "type": "number",
+      "default": 10
+    },
+    "gap": {
+      "type": "number",
+      "default": 2
+    },
+    "isVertical": {
+      "type": "boolean",
+      "default": false
+    },
+    "reverse": {
+      "type": "boolean",
+      "default": false
+    },
+    "pauseOnHover": {
+      "type": "boolean",
+      "default": false
+    },
+    "pauseOnTouch": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

@@ -1,0 +1,74 @@
+id: dalisoft__awesome-hosting
+name: awesome-hosting
+owner: dalisoft
+repo: dalisoft/awesome-hosting
+url: https://github.com/dalisoft/awesome-hosting
+homepage: null
+description: List of awesome hosting sorted by minimal plan price
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 967
+  forks: 153
+  openIssues: 0
+  pushedAt: 2026-11-13T02:54:46Z
+  createdAt: 2019-05-31T12:27:02Z
+  primaryLanguage: null
+  languages: []
+  latestRelease: null
+  defaultBranch: master
+  headSha: 24f8ebc96fe564ffeb72a43c8233d5461a4863a0
+  isTemplate: false
+  topics:
+    - nodejs
+    - hosting
+    - vps
+    - free
+    - saas
+    - iaas
+    - cloud
+    - linux
+    - windows
+    - database
+    - serverless
+    - ai
+    - llm
+    - llm-inference
+    - deepseek-r1
+    - clawdbot
+    - moltbot
+    - openclaw
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:37.183Z

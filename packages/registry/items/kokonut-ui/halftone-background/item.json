@@ -1,0 +1,55 @@
+{
+  "name": "halftone-background",
+  "title": "Halftone Background",
+  "description": "Any image, or a lit sphere, printed as a halftone dot screen, with a loupe that looks closer under the cursor, built with React and canvas.",
+  "library": "kokonut-ui",
+  "categories": [
+    "background",
+    "media",
+    "cursor"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HalftoneBackground",
+  "files": [
+    "halftone-background.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "src": {
+      "type": "text"
+    },
+    "cell": {
+      "type": "number"
+    },
+    "angle": {
+      "type": "number"
+    },
+    "loupe": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/halftone-background",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

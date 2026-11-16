@@ -1,0 +1,56 @@
+{
+  "name": "forms-07",
+  "title": "Forms 07",
+  "description": "Numbers with their unit or currency, formatted when you leave the field, with minus and plus for a count of seats.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Forms7",
+  "files": [
+    "forms-07.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/forms",
+    "dashboardblocks/number-field",
+    "shadcn/field"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "members": {
+      "type": "number"
+    },
+    "seatPrice": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

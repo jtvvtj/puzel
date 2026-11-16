@@ -1,0 +1,80 @@
+id: pykale__pykale
+name: pykale
+owner: pykale
+repo: pykale/pykale
+url: https://github.com/pykale/pykale
+homepage: https://pykale.github.io/
+description: "Knowledge-Aware machine LEarning (KALE): accessible machine learning from multiple sources for interdisciplinary research, part of the 🔥PyTorch ecosystem. ⭐ Star to support our work!"
+kind: template
+platforms:
+  - web
+categories:
+  - ai
+  - media
+  - education
+  - health
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 493
+  forks: 74
+  openIssues: 13
+  pushedAt: 2026-11-11T14:52:13Z
+  createdAt: 2020-06-30T08:06:10Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: 0.2.2
+    publishedAt: 2026-11-11T14:50:07Z
+  defaultBranch: main
+  headSha: 433f293da89e8799444d84c23e9e512ea9e2011c
+  isTemplate: true
+  topics:
+    - machine-learning
+    - knowledge-aware-learning
+    - computer-vision
+    - graph-analysis
+    - pytorch
+    - medical-image-analysis
+    - multimodal-learning
+    - transfer-learning
+    - domain-adaptation
+    - data-science
+    - deep-learning
+    - meta-learning
+    - python
+    - multimodal
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 22
+    deps: 5
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:08.802Z

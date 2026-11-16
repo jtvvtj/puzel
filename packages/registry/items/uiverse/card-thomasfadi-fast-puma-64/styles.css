@@ -1,0 +1,137 @@
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .logo svg {
+  height: 48px;
+  width: 54px;
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 ::selection {
+  background-color: rgba(0, 0, 0, 0);
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .container {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .card {
+  background: radial-gradient(circle, white 0%, #d5d5d5 100%);
+  width: 300px;
+  height: 200px;
+  border-radius: 20px;
+  position: relative;
+  box-shadow: 3px 3px 17px 0px rgba(0, 0, 0, 0.55);
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .card .remove, .tgh-uiverse-card-thomasfadi-fast-puma-64 .card .logo {
+  position: absolute;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .card .remove {
+  top: 30px;
+  right: 30px;
+  opacity: 0.9;
+  color: black;
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .card .remove:hover {
+  color: #f06b5d;
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .card .logo {
+  top: 20px;
+  left: 30px;
+  font-size: 3em;
+  opacity: 1;
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .card .number, .tgh-uiverse-card-thomasfadi-fast-puma-64 .card .owner {
+  display: block;
+  position: absolute;
+  left: 30px;
+  cursor: default;
+  color: black;
+  opacity: 0.9;
+  transition: color 0.7s ease-out;
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .card .number {
+  bottom: 60px;
+  letter-spacing: 4px;
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .card .owner {
+  bottom: 30px;
+  letter-spacing: 1px;
+}
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .wave-group {
+  position: relative;
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .wave-group .input {
+  font-size: 16px;
+  padding: 10px 10px 10px 5px;
+  display: block;
+  width: 200px;
+  border: none;
+  border-bottom: 1px solid #515151;
+  background: transparent;
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .wave-group .input:focus {
+  outline: none;
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .wave-group .label {
+  color: #999;
+  font-size: 18px;
+  font-weight: normal;
+  position: absolute;
+  pointer-events: none;
+  left: 5px;
+  top: 10px;
+  display: flex;
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .wave-group .label-char {
+  transition: 0.2s ease all;
+  transition-delay: calc(var(--index) * 0.05s);
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .wave-group .input:focus ~ label .label-char, .tgh-uiverse-card-thomasfadi-fast-puma-64 .wave-group .input:valid ~ label .label-char {
+  transform: translateY(-20px);
+  font-size: 14px;
+  color: #6e7fc1;
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .wave-group .bar {
+  position: relative;
+  display: block;
+  width: 200px;
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .wave-group .bar:before, .tgh-uiverse-card-thomasfadi-fast-puma-64 .wave-group .bar:after {
+  content: "";
+  height: 2px;
+  width: 0;
+  bottom: 1px;
+  position: absolute;
+  background: #0727a6;
+  transition: 0.2s ease all;
+  -moz-transition: 0.2s ease all;
+  -webkit-transition: 0.2s ease all;
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .wave-group .bar:before {
+  left: 50%;
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .wave-group .bar:after {
+  right: 50%;
+}
+
+.tgh-uiverse-card-thomasfadi-fast-puma-64 .wave-group .input:focus ~ .bar:before, .tgh-uiverse-card-thomasfadi-fast-puma-64 .wave-group .input:focus ~ .bar:after {
+  width: 50%;
+}

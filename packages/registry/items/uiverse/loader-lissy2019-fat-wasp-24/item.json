@@ -1,0 +1,48 @@
+{
+  "name": "loader-lissy2019-fat-wasp-24",
+  "title": "Loader Fat Wasp",
+  "description": "Loader de Uiverse.io creado por Lissy2019. Etiquetas: animation, gradient, loader, spinner, text animation, animated, gradients, svg.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "gradient",
+    "loader",
+    "spinner",
+    "text animation",
+    "animated",
+    "gradients",
+    "svg"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderLissy2019FatWasp24",
+  "files": [
+    "loader-lissy2019-fat-wasp-24.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Lissy2019/fat-wasp-24",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Lissy2019",
+    "attribution": "From Uiverse.io by Lissy2019"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

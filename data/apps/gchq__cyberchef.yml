@@ -1,0 +1,74 @@
+id: gchq__cyberchef
+name: CyberChef
+owner: gchq
+repo: gchq/CyberChef
+url: https://github.com/gchq/CyberChef
+homepage: https://gchq.github.io/CyberChef
+description: The Cyber Swiss Army Knife - a web app for encryption, encoding, compression and data analysis
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 36396
+  forks: 4195
+  openIssues: 426
+  pushedAt: 2026-11-13T03:06:11Z
+  createdAt: 2016-11-28T10:34:07Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v11.5.0
+    publishedAt: 2026-09-18T11:54:19Z
+  defaultBranch: master
+  headSha: d4d96c6c3d2597fef836d81bfc04617d97c681a5
+  isTemplate: false
+  topics:
+    - data-analysis
+    - data-manipulation
+    - encryption
+    - encoding
+    - compression
+    - parsing
+    - hashing
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 8
+    total: 23
+    deps: 1422
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 23.9
+  recency: 20
+  scorecard: 10.2
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -8
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:29.808Z

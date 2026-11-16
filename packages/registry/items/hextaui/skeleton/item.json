@@ -1,0 +1,50 @@
+{
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "Placeholders that wait 150ms before showing, take the exact size of the content they wrap, and fade it in without moving anything.",
+  "library": "hextaui",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "feedback"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Skeleton",
+  "files": [
+    "skeleton.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "loading": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/skeleton",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

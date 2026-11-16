@@ -1,0 +1,95 @@
+id: tryzealot__zealot
+name: zealot
+owner: tryzealot
+repo: tryzealot/zealot
+url: https://github.com/tryzealot/zealot
+homepage: https://zealot.ews.im
+description: Self-hosted Beta App Distribution for Android, iOS, macOS, Linux and Windows apps | 开源自部署移动应用、 macOS、Linux 和 Windows 应用分发平台，提供 iOS、Android SDK、fastlane 等丰富组件库
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories: []
+stack:
+  - kotlin-android
+  - rails
+  - tailwind
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1368
+  forks: 188
+  openIssues: 2
+  pushedAt: 2026-11-14T00:56:18Z
+  createdAt: 2019-01-25T06:50:46Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - Slim
+    - HTML
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: 6.2.2
+    publishedAt: 2026-07-25T13:44:00Z
+  defaultBranch: develop
+  headSha: c7d80c691169cfe106bdb51ba559af4c86352c80
+  isTemplate: false
+  topics:
+    - over-the-air
+    - deployment
+    - ota-server
+    - self-hosted
+    - adhoc
+    - testflight
+    - ios
+    - android
+    - appstoreconnect
+    - fastlane
+    - jenkins
+    - gitlab
+    - ruby-on-rails
+    - docker
+    - zealot
+    - pgyer
+    - fir
+    - macos-app
+    - distribution
+    - rails
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 4
+    deps: 368
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:43.299Z

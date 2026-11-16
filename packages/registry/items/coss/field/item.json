@@ -1,0 +1,46 @@
+{
+  "name": "field",
+  "title": "Field",
+  "description": "Campo de formulario con etiqueta, ayuda y error.",
+  "library": "coss",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "field",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Field",
+  "files": [
+    "field.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "coss/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/field",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

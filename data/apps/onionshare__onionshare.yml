@@ -1,0 +1,81 @@
+id: onionshare__onionshare
+name: onionshare
+owner: onionshare
+repo: onionshare/onionshare
+url: https://github.com/onionshare/onionshare
+homepage: https://onionshare.org/
+description: Securely and anonymously share files, host websites, and chat with friends using the Tor network
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+  - files
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - open-source-ios-apps
+metrics:
+  stars: 7228
+  forks: 742
+  openIssues: 54
+  pushedAt: 2026-11-07T01:39:08Z
+  createdAt: 2014-05-20T21:08:34Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - Shell
+    - CSS
+    - PowerShell
+  latestRelease:
+    tag: v2.7.2
+    publishedAt: 2026-11-07T02:33:28Z
+  defaultBranch: main
+  headSha: 53d496b7fc129085b420e4f2eea96d7b75e408bb
+  isTemplate: false
+  topics:
+    - tor
+    - file-sharing
+    - onionshare
+    - onion-service
+    - tor-onion-service
+    - security
+    - python
+    - cross-platform
+    - open-source
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 19
+    deps: 99
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:09.198Z

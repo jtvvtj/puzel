@@ -1,0 +1,85 @@
+id: siyuan-note__siyuan
+name: siyuan
+owner: siyuan-note
+repo: siyuan-note/siyuan
+url: https://github.com/siyuan-note/siyuan
+homepage: https://b3log.org/siyuan
+description: An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作
+kind: app
+platforms:
+  - desktop
+  - web
+categories:
+  - docs
+  - ai
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - top
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 47216
+  forks: 3116
+  openIssues: 4
+  pushedAt: 2026-11-13T17:11:29Z
+  createdAt: 2020-08-30T09:21:35Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - JavaScript
+    - SCSS
+    - Python
+    - C++
+  latestRelease:
+    tag: v3.8.10
+    publishedAt: 2026-11-10T04:13:26Z
+  defaultBranch: master
+  headSha: be17ed1e0510bb6371cb8a162e16898a697fa118
+  isTemplate: false
+  topics:
+    - note-taking
+    - local-first
+    - knowledge-base
+    - markdown
+    - self-hosted
+    - siyuan
+    - ai-agent
+    - mcp
+    - agentic-ai
+    - workspace
+    - mindmap
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.4
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 52
+    total: 105
+    deps: 920
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 24.8
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 8
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.917Z

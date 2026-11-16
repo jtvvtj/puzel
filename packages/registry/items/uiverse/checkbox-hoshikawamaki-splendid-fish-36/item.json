@@ -1,0 +1,53 @@
+{
+  "name": "checkbox-hoshikawamaki-splendid-fish-36",
+  "title": "Checkbox Splendid Fish",
+  "description": "Checkbox de Uiverse.io creado por hoshikawamaki. Etiquetas: simple, button, checkbox, label, tailwindcss, rightbottom, peer.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "button",
+    "checkbox",
+    "label",
+    "tailwindcss",
+    "rightbottom",
+    "peer"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxHoshikawamakiSplendidFish36",
+  "files": [
+    "checkbox-hoshikawamaki-splendid-fish-36.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Twitter"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/hoshikawamaki/splendid-fish-36",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "hoshikawamaki",
+    "attribution": "From Uiverse.io by hoshikawamaki"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

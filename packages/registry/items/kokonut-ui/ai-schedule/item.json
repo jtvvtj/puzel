@@ -1,0 +1,55 @@
+{
+  "name": "ai-schedule",
+  "title": "AI Schedule",
+  "description": "Meeting times the assistant found, each with a strip of both calendars so you can see why it is free. Booking folds the list into the event.",
+  "library": "kokonut-ui",
+  "categories": [
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AISchedule",
+  "files": [
+    "ai-schedule.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "prompt": {
+      "type": "text"
+    },
+    "message": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "duration": {
+      "type": "text"
+    },
+    "timezone": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/ai-schedule",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

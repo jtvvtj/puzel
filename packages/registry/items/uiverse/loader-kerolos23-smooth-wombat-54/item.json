@@ -1,0 +1,43 @@
+{
+  "name": "loader-kerolos23-smooth-wombat-54",
+  "title": "Loader Smooth Wombat",
+  "description": "Loader de Uiverse.io creado por kerolos23. Etiquetas: loader, animated, circle loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "animated",
+    "circle loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderKerolos23SmoothWombat54",
+  "files": [
+    "loader-kerolos23-smooth-wombat-54.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/kerolos23/smooth-wombat-54",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "kerolos23",
+    "attribution": "From Uiverse.io by kerolos23"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "code-block-comp",
+  "title": "Code Block Comp",
+  "description": "Adaptado sin shiki: el código se muestra sin resaltado de sintaxis.",
+  "library": "ui-layouts",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CodeBlock",
+  "files": [
+    "code-block.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "code": {
+      "type": "textarea",
+      "label": "Código",
+      "default": "const saludo = 'Hola, mundo';\nconsole.log(saludo);"
+    },
+    "lang": {
+      "type": "text",
+      "label": "Lenguaje",
+      "default": "tsx"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/code-block-comp",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

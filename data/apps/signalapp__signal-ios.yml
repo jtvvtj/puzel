@@ -1,0 +1,69 @@
+id: signalapp__signal-ios
+name: Signal-iOS
+owner: signalapp
+repo: signalapp/Signal-iOS
+url: https://github.com/signalapp/Signal-iOS
+homepage: https://signal.org
+description: A private messenger for iOS.
+kind: app
+platforms:
+  - ios
+categories:
+  - chat
+stack:
+  - swiftui
+license: AGPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 12331
+  forks: 3542
+  openIssues: 120
+  pushedAt: 2026-11-12T17:29:59Z
+  createdAt: 2014-05-04T15:42:40Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Objective-C
+    - Python
+    - Metal
+    - Shell
+    - Perl
+  latestRelease:
+    tag: 8.37.0.1993
+    publishedAt: 2026-11-11T22:16:33Z
+  defaultBranch: main
+  headSha: a690a26d2cfe1bc15f99d73d2ef2054d41ba5e45
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.7
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 6
+    deps: 118
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 19.9
+  recency: 20
+  scorecard: 7.1
+  ci: 10
+  license: 8
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:23.361Z

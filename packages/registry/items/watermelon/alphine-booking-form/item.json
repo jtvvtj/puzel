@@ -1,0 +1,46 @@
+{
+  "name": "alphine-booking-form",
+  "title": "Alphine Booking Form",
+  "description": "Componente Alphine Booking Form de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ListingBookingForm",
+  "files": [
+    "alphine-booking-form.tsx"
+  ],
+  "dependencies": [
+    "date-fns",
+    "lucide-react",
+    "react-day-picker"
+  ],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/calendar",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/popover"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

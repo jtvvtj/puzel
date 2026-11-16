@@ -1,0 +1,98 @@
+id: millionsend__millionsend
+name: millionsend
+owner: MillionSend
+repo: MillionSend/millionsend
+url: https://github.com/MillionSend/millionsend
+homepage: https://millionsend.com
+description: The open-source email platform — self-host on your own AWS SES, or use the cloud. Resend-compatible API.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack:
+  - nextjs
+  - react
+  - trpc
+  - drizzle
+  - postgres
+  - stripe
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 272
+  forks: 28
+  openIssues: 5
+  pushedAt: 2026-11-13T21:46:02Z
+  createdAt: 2026-08-13T20:26:58Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+    - PLpgSQL
+    - Go Template
+  latestRelease:
+    tag: v0.30.1
+    publishedAt: 2026-11-13T21:46:04Z
+  defaultBranch: main
+  headSha: f2b4f52ac17626de3cc6fe9217f0ed341f53b2b4
+  isTemplate: false
+  topics:
+    - aws-ses
+    - docker
+    - email
+    - email-api
+    - email-marketing
+    - honojs
+    - mailgun-alternative
+    - newsletter
+    - nextjs
+    - open-source
+    - postgresql
+    - postmark-alternative
+    - resend
+    - resend-alternative
+    - self-hosted
+    - sendgrid-alternative
+    - smtp
+    - transactional-email
+    - typescript
+    - webhook
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 13
+    deps: 1080
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 6.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:43.833Z

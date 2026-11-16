@@ -1,0 +1,66 @@
+{
+  "name": "text-rotate",
+  "title": "Text Rotate",
+  "description": "Rotating text with configurable enter/exit animations and stagger",
+  "library": "cnippet",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "text animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextRotate",
+  "files": [
+    "text-rotate.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "rotationInterval": {
+      "type": "number"
+    },
+    "animatePresenceInitial": {
+      "type": "boolean"
+    },
+    "staggerDuration": {
+      "type": "number"
+    },
+    "loop": {
+      "type": "boolean"
+    },
+    "auto": {
+      "type": "boolean"
+    },
+    "mainClassName": {
+      "type": "text"
+    },
+    "splitLevelClassName": {
+      "type": "text"
+    },
+    "elementLevelClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/text-rotate",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

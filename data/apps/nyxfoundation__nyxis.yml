@@ -1,0 +1,71 @@
+id: nyxfoundation__nyxis
+name: nyxis
+owner: NyxFoundation
+repo: NyxFoundation/nyxis
+url: https://github.com/NyxFoundation/nyxis
+homepage: null
+description: A Lean backend framework whose authorization safety is formally proven. The developer writes only a Cedar schema and policies; handlers are built on Supabase Auth and PostgreSQL.
+kind: app
+platforms:
+  - web
+categories:
+  - auth
+stack:
+  - supabase
+  - postgres
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 322
+  forks: 13
+  openIssues: 3
+  pushedAt: 2026-11-11T16:30:48Z
+  createdAt: 2026-10-26T04:26:18Z
+  primaryLanguage: Lean
+  languages:
+    - Lean
+    - Python
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.1.11
+    publishedAt: 2026-11-11T16:30:49Z
+  defaultBranch: main
+  headSha: df5c9ac7ecc1c5fbc73ed40f5d23c3323e8717ad
+  isTemplate: false
+  topics:
+    - access-control
+    - authorization
+    - backend-framework
+    - cedar
+    - formal-verification
+    - lean4
+    - postgresql
+    - security
+    - supabase
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 6.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:41.478Z

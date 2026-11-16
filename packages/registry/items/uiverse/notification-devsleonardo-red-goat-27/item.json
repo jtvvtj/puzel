@@ -1,0 +1,47 @@
+{
+  "name": "notification-devsleonardo-red-goat-27",
+  "title": "Notificación Red Goat",
+  "description": "Notificación de Uiverse.io creado por devsleonardo. Etiquetas: notification.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "notification"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "NotificationDevsleonardoRedGoat27",
+  "files": [
+    "notification-devsleonardo-red-goat-27.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "You reached level 10!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/devsleonardo/red-goat-27",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "devsleonardo",
+    "attribution": "From Uiverse.io by devsleonardo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "card-sabbircoder07-selfish-treefrog-55",
+  "title": "Tarjeta Selfish Treefrog",
+  "description": "Tarjeta de Uiverse.io creado por sabbircoder07. Etiquetas: card, css effect, css3.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "css effect",
+    "css3"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSabbircoder07SelfishTreefrog55",
+  "files": [
+    "card-sabbircoder07-selfish-treefrog-55.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "A D V I S E # 140"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sabbircoder07/selfish-treefrog-55",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sabbircoder07",
+    "attribution": "From Uiverse.io by sabbircoder07"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

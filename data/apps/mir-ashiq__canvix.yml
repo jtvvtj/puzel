@@ -1,0 +1,91 @@
+id: mir-ashiq__canvix
+name: canvix
+owner: mir-ashiq
+repo: mir-ashiq/canvix
+url: https://github.com/mir-ashiq/canvix
+homepage: https://canvix.app
+description: Canvix — Free & open-source graphic design tool. A community-built Canva alternative with a drag-and-drop editor, templates, shapes, text, images & one-click export. Works on desktop, tablet & mobile.
+kind: template
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+  - design
+stack:
+  - nextjs
+  - react
+  - prisma
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 202
+  forks: 54
+  openIssues: 0
+  pushedAt: 2026-11-13T17:47:30Z
+  createdAt: 2026-09-03T04:52:52Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - HTML
+    - PLpgSQL
+  latestRelease:
+    tag: v0.23.1
+    publishedAt: 2026-11-13T15:06:33Z
+  defaultBranch: main
+  headSha: be75f39c0303e6c5abab2fdb54a9a328976a91d4
+  isTemplate: false
+  topics:
+    - canva-alternative
+    - canvas
+    - design
+    - design-tool
+    - drag-and-drop
+    - editor
+    - graphic-design
+    - konva
+    - nextjs
+    - open-source
+    - react
+    - self-hosted
+    - templates
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 899
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:25.447Z

@@ -1,0 +1,44 @@
+{
+  "name": "productivity-md-01",
+  "title": "Productivity Md 01",
+  "description": "Componente Productivity Md 01 de Wigggle UI.",
+  "library": "wigggle-ui",
+  "categories": [
+    "dashboard",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WidgetDemo",
+  "files": [
+    "productivity-md-01.tsx"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "shadcn/chart",
+    "shadcn/label",
+    "wigggle-ui/icons",
+    "wigggle-ui/widget"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://wigggle-ui.vercel.app",
+    "repo": "https://github.com/wigggle-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "wigggle-ui"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

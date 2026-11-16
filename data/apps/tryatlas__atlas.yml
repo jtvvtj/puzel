@@ -1,0 +1,87 @@
+id: tryatlas__atlas
+name: atlas
+owner: tryatlas
+repo: tryatlas/atlas
+url: https://github.com/tryatlas/atlas
+homepage: https://www.tryatlas.cc/
+description: Source control for agents. Use multiple coding agents, track their changes and query them in one place
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 9404
+  forks: 366
+  openIssues: 23
+  pushedAt: 2026-11-13T14:26:52Z
+  createdAt: 2026-05-14T16:48:52Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - HTML
+    - Shell
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: alpha-0.4.1-org-agent
+    publishedAt: 2026-11-03T07:19:50Z
+  defaultBranch: main
+  headSha: 13633db751183f2278aac81a557658e19696a3e6
+  isTemplate: false
+  topics:
+    - ai
+    - ai-coding-assistant
+    - claude-code
+    - codex
+    - coding-agents
+    - git
+    - gitops
+    - kilo-code
+    - mcp
+    - mcp-client
+    - opencode
+    - opencode-ai
+    - opencode-skills
+    - self-hosted
+    - skills
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 19
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:47.965Z

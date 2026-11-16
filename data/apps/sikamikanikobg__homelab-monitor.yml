@@ -1,0 +1,86 @@
+id: sikamikanikobg__homelab-monitor
+name: homelab-monitor
+owner: SikamikanikoBG
+repo: SikamikanikoBG/homelab-monitor
+url: https://github.com/SikamikanikoBG/homelab-monitor
+homepage: https://sikamikanikobg.github.io/homelab-monitor/
+description: Self-hosted homelab dashboard in one container — GPU, local-AI VRAM, Docker, systemd, energy costs. Read-only MCP server so AI agents can explore it.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 236
+  forks: 37
+  openIssues: 37
+  pushedAt: 2026-11-13T06:41:52Z
+  createdAt: 2026-05-25T09:46:28Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - CSS
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v0.38.1
+    publishedAt: 2026-11-09T04:34:45Z
+  defaultBranch: main
+  headSha: b6eda4e74377ee18e54ef4fbc1c126eb36fb9f41
+  isTemplate: false
+  topics:
+    - docker
+    - gpu
+    - homelab
+    - monitoring
+    - nvidia
+    - self-hosted
+    - vram
+    - ai-infrastructure
+    - llm
+    - ollama
+    - dashboard
+    - gpu-monitoring
+    - sysadmin
+    - local-ai
+    - agentic
+    - ai-agents
+    - claude
+    - mcp
+    - mcp-server
+    - model-context-protocol
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:02.850Z

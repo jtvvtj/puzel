@@ -1,0 +1,59 @@
+{
+  "name": "ecommerce-c-dark",
+  "title": "E-commerce C (oscuro)",
+  "description": "Bloque «E-commerce» C de Tailblocks, versión oscura, portado a Tailwind v4.",
+  "library": "tailblocks",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "tailblocks",
+    "tailwind",
+    "ecommerce",
+    "oscuro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EcommerceCDark",
+  "files": [
+    "ecommerce-c-dark.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "BRAND NAME"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Fam locavore kickstarter distillery. Mixtape chillwave tumeric sriracha taximy chia microdosing tilde DIY. XOXO fam iligo juiceramps cornhole raw denim forage brooklyn. Everyday carry +1 seitan poutine tumeric. Gastropub blue bottle austin listicle pour-over, neutra jean."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 600,
+    "layout": "fill",
+    "theme": "dark",
+    "background": "#111827"
+  },
+  "source": {
+    "url": "https://tailblocks.cc",
+    "repo": "https://github.com/mertJF/tailblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mert Cukuren"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

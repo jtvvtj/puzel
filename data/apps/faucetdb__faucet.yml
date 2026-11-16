@@ -1,0 +1,87 @@
+id: faucetdb__faucet
+name: faucet
+owner: faucetdb
+repo: faucetdb/faucet
+url: https://github.com/faucetdb/faucet
+homepage: https://www.faucetdb.ai
+description: Faucet is an open-source, single-binary server that turns any SQL database into a secure, governed REST API with role-based access control and native MCP support for applications and AI agents.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - go
+  - postgres
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 174
+  forks: 22
+  openIssues: 5
+  pushedAt: 2026-10-18T22:39:05Z
+  createdAt: 2026-02-18T16:54:32Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Python
+    - Shell
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v0.1.15
+    publishedAt: 2026-10-09T22:01:09Z
+  defaultBranch: main
+  headSha: 6c374ae6c77bc6b21a3493933497b49d86909110
+  isTemplate: false
+  topics:
+    - database
+    - golang
+    - rest-api
+    - mcp
+    - ai-agents
+    - mcp-server
+    - model-context-protocol
+    - api-generator
+    - claude
+    - llm
+    - mariadb
+    - mysql
+    - openapi
+    - oracle
+    - postgresql
+    - rbac
+    - self-hosted
+    - snowflake
+    - sql-server
+    - sqlite
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:56.157Z

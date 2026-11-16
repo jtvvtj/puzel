@@ -1,0 +1,40 @@
+{
+  "name": "portfolio-8",
+  "title": "Portfolio 8",
+  "description": "Portfolio 8 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "portfolio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Portfolio8",
+  "files": [
+    "portfolio-8.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/carousel"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

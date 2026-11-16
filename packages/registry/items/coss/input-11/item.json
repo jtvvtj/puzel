@@ -1,0 +1,46 @@
+{
+  "name": "input-11",
+  "title": "Input group with keyboard shortcut",
+  "description": "Particle de Input de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "input",
+    "input group",
+    "kbd",
+    "search",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Input11",
+  "files": [
+    "p-input-11.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/input-group",
+    "coss/kbd"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

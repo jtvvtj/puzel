@@ -1,0 +1,47 @@
+{
+  "name": "button-n-jaisabai-lovely-bullfrog-53",
+  "title": "Botón Lovely Bullfrog",
+  "description": "Botón de Uiverse.io creado por n-jaisabai. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonNJaisabaiLovelyBullfrog53",
+  "files": [
+    "button-n-jaisabai-lovely-bullfrog-53.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "EXPLORE GALAXY"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/n-jaisabai/lovely-bullfrog-53",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "n-jaisabai",
+    "attribution": "From Uiverse.io by n-jaisabai"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,81 @@
+id: marseventh__cloudflare-imgbed
+name: CloudFlare-ImgBed
+owner: MarSeventh
+repo: MarSeventh/CloudFlare-ImgBed
+url: https://github.com/MarSeventh/CloudFlare-ImgBed
+homepage: https://cfbed.sanyue.de
+description: 🏖️ A serverless, open-source file hosting solution built on Cloudflare. Supports image hosting, secure file storage, and personal cloud drive capabilities.
+kind: template
+platforms:
+  - web
+categories:
+  - media
+  - files
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 6907
+  forks: 8810
+  openIssues: 40
+  pushedAt: 2026-11-03T02:45:16Z
+  createdAt: 2024-07-19T15:24:19Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v2.7.8
+    publishedAt: 2026-10-25T14:07:54Z
+  defaultBranch: main
+  headSha: 85636c5bc7393e80e0fe229a8f73538ad5c65ee4
+  isTemplate: true
+  topics:
+    - cloud-native
+    - edge-computing
+    - infra
+    - serverless
+    - cloudflare-workers
+    - image-hosting
+    - imgbed
+    - asset-management
+    - cloudflare-d1
+    - cloudflare-r2
+    - image-gallery
+    - media-server
+    - multi-platform
+    - uploader
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 35
+    total: 84
+    deps: 467
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 17.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:08:57.112Z

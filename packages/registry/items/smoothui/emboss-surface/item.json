@@ -1,0 +1,64 @@
+{
+  "name": "emboss-surface",
+  "title": "Emboss Surface",
+  "description": "An EmbossSurface component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "emboss-surface.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "color": {
+      "type": "color",
+      "default": "var(--color-background)"
+    },
+    "depth": {
+      "type": "number",
+      "default": 2
+    },
+    "interactive": {
+      "type": "boolean",
+      "default": false
+    },
+    "lightAngle": {
+      "type": "number",
+      "default": 135
+    },
+    "softness": {
+      "type": "number",
+      "default": 0.5
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/emboss-surface",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

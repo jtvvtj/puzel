@@ -1,0 +1,76 @@
+id: cloudreve__cloudreve
+name: cloudreve
+owner: cloudreve
+repo: cloudreve/cloudreve
+url: https://github.com/cloudreve/cloudreve
+homepage: https://cloudreve.org
+description: 🌩 Self-hosted file management and sharing system, supports multiple storage providers
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - go
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 28969
+  forks: 3929
+  openIssues: 134
+  pushedAt: 2026-10-20T19:34:33Z
+  createdAt: 2018-02-04T04:56:38Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Go Template
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: 4.19.1
+    publishedAt: 2026-09-18T12:44:33Z
+  defaultBranch: master
+  headSha: 9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3
+  isTemplate: false
+  topics:
+    - file-sharing
+    - file
+    - cloud
+    - file-manager
+    - cloud-storage
+    - cloudreve
+    - golang
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.4
+  scorecardDate: 2022-08-15
+  scorecardVulns: 10
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 33
+    deps: 151
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 23
+  recency: 20
+  scorecard: 8.1
+  ci: 0
+  license: 8
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:04.804Z

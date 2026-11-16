@@ -1,0 +1,90 @@
+id: higangssh__homebutler
+name: homebutler
+owner: Higangssh
+repo: Higangssh/homebutler
+url: https://github.com/Higangssh/homebutler
+homepage: https://homebutler.dev
+description: 🏠 Tells you what changed on your server — only what's worth telling. Single Go binary, no database, nothing running on the machines it watches. MCP server built in.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - analytics
+  - ai
+  - files
+stack:
+  - svelte
+  - go
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 358
+  forks: 24
+  openIssues: 1
+  pushedAt: 2026-11-13T01:03:29Z
+  createdAt: 2026-02-23T09:17:24Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Svelte
+    - JavaScript
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v1.8.0
+    publishedAt: 2026-11-11T09:54:03Z
+  defaultBranch: main
+  headSha: 22bed633b3137eca9449258c683b35a637d297c6
+  isTemplate: false
+  topics:
+    - ai
+    - cli
+    - devops
+    - docker
+    - go
+    - golang
+    - homelab
+    - monitoring
+    - openclaw
+    - raspberry-pi
+    - selfhosted
+    - wake-on-lan
+    - chatops
+    - mcp
+    - mcp-server
+    - ssh
+    - backup
+    - change-detection
+    - proxmox
+    - systemd
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 7.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:03.999Z

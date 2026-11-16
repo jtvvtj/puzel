@@ -1,0 +1,45 @@
+{
+  "name": "field-15",
+  "title": "Field with toggle switch",
+  "description": "Particle de Field de coss ui.",
+  "library": "coss",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "field",
+    "label",
+    "switch",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Field15",
+  "files": [
+    "p-field-15.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/field",
+    "coss/switch"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

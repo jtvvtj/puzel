@@ -1,0 +1,65 @@
+{
+  "name": "onboarding-setup",
+  "title": "Onboarding Setup",
+  "description": "Onboarding setup card guiding users through initial configuration steps.",
+  "library": "watermelon",
+  "categories": [
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "OnboardingSetup",
+  "files": [
+    "onboarding-setup.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "selectedFocus": {
+      "type": "text"
+    },
+    "revenue": {
+      "type": "text"
+    },
+    "role": {
+      "type": "text"
+    },
+    "step": {
+      "type": "number"
+    },
+    "totalSteps": {
+      "type": "number"
+    },
+    "imageUrl": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

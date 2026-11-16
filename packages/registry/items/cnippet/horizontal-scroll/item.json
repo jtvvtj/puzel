@@ -1,0 +1,55 @@
+{
+  "name": "horizontal-scroll",
+  "title": "Horizontal Scroll",
+  "description": "Pins a section and turns vertical scrolling into horizontal movement",
+  "library": "cnippet",
+  "categories": [
+    "scroll",
+    "layout"
+  ],
+  "tags": [
+    "scroll animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HorizontalScroll",
+  "files": [
+    "horizontal-scroll.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "panelClassName": {
+      "type": "text"
+    },
+    "trackClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/horizontal-scroll",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

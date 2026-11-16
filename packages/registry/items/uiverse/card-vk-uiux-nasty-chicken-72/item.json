@@ -1,0 +1,54 @@
+{
+  "name": "card-vk-uiux-nasty-chicken-72",
+  "title": "Tarjeta Nasty Chicken",
+  "description": "Tarjeta de Uiverse.io creado por vk-uiux. Etiquetas: animation, gradient, card, hover, css, hover effect, css effect, hoverme.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "gradient",
+    "card",
+    "hover",
+    "css",
+    "hover effect",
+    "css effect",
+    "hoverme"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardVkUiuxNastyChicken72",
+  "files": [
+    "card-vk-uiux-nasty-chicken-72.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Check all your favourites in one place."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vk-uiux/nasty-chicken-72",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vk-uiux",
+    "attribution": "From Uiverse.io by vk-uiux"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

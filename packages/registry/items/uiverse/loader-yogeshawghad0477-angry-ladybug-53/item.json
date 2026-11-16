@@ -1,0 +1,50 @@
+{
+  "name": "loader-yogeshawghad0477-angry-ladybug-53",
+  "title": "Loader Angry Ladybug",
+  "description": "Loader de Uiverse.io creado por Yogeshawghad0477. Etiquetas: animation, loader, animated, light&dark.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loader",
+    "animated",
+    "light&dark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderYogeshawghad0477AngryLadybug53",
+  "files": [
+    "loader-yogeshawghad0477-angry-ladybug-53.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Loading...."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Yogeshawghad0477/angry-ladybug-53",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Yogeshawghad0477",
+    "attribution": "From Uiverse.io by Yogeshawghad0477"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

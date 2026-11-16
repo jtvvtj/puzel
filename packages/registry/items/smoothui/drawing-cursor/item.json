@@ -1,0 +1,72 @@
+{
+  "name": "drawing-cursor",
+  "title": "Drawing Cursor",
+  "description": "A DrawingCursor component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "cursor"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "drawing-cursor.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "clearOnLeave": {
+      "type": "boolean",
+      "default": true
+    },
+    "color": {
+      "type": "color",
+      "default": "var(--color-brand, #6366f1)"
+    },
+    "decay": {
+      "type": "number",
+      "default": 800
+    },
+    "lineWidth": {
+      "type": "number",
+      "default": 3
+    },
+    "paused": {
+      "type": "boolean",
+      "default": false
+    },
+    "smoothing": {
+      "type": "number",
+      "default": 0.5
+    },
+    "taper": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/drawing-cursor",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "input-techbyelijah-fluffy-dolphin-33",
+  "title": "Campo Fluffy Dolphin",
+  "description": "Campo de Uiverse.io creado por TechByElijah. Etiquetas: simple, input, animated.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "input",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputTechbyelijahFluffyDolphin33",
+  "files": [
+    "input-techbyelijah-fluffy-dolphin-33.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/TechByElijah/fluffy-dolphin-33",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TechByElijah",
+    "attribution": "From Uiverse.io by TechByElijah"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

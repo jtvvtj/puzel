@@ -1,0 +1,52 @@
+{
+  "name": "form-2",
+  "title": "Form with zod validation",
+  "description": "Particle de Form de coss ui.",
+  "library": "coss",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "form",
+    "button",
+    "field",
+    "label",
+    "validation",
+    "zod",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Form2",
+  "files": [
+    "p-form-2.tsx"
+  ],
+  "dependencies": [
+    "zod"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/field",
+    "coss/form",
+    "coss/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

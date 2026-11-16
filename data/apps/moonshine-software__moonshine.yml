@@ -1,0 +1,88 @@
+id: moonshine-software__moonshine
+name: moonshine
+owner: moonshine-software
+repo: moonshine-software/moonshine
+url: https://github.com/moonshine-software/moonshine
+homepage: https://getmoonshine.app
+description: Laravel Admin panel and more. Simple for beginners and powerful for experts. Using Blade, Alpine.js and Tailwind CSS.
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - blog-cms
+  - forms
+  - crm-erp
+stack:
+  - laravel
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1306
+  forks: 150
+  openIssues: 0
+  pushedAt: 2026-11-12T14:57:42Z
+  createdAt: 2022-05-12T15:31:35Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - CSS
+    - JavaScript
+    - TypeScript
+    - Shell
+  latestRelease:
+    tag: 5.0.0
+    publishedAt: 2026-11-12T14:57:43Z
+  defaultBranch: 5.x
+  headSha: 0e5532fef5ee7f6aa86de26ce2280f283f95bcad
+  isTemplate: false
+  topics:
+    - dashboard
+    - laravel
+    - admin
+    - panel-admin
+    - php
+    - alpinejs
+    - blade
+    - builder
+    - cms
+    - form-builder
+    - table-builder
+    - tailwindcss
+    - ui
+    - crm
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 471
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:46.090Z

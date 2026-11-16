@@ -1,0 +1,54 @@
+{
+  "name": "button-elijahgummer-friendly-wasp-61",
+  "title": "Botón Friendly Wasp",
+  "description": "Botón de Uiverse.io creado por elijahgummer. Etiquetas: minimalist, button, realistic, modern, submit, click effect, click animation, button hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "minimalist",
+    "button",
+    "realistic",
+    "modern",
+    "submit",
+    "click effect",
+    "click animation",
+    "button hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonElijahgummerFriendlyWasp61",
+  "files": [
+    "button-elijahgummer-friendly-wasp-61.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahgummer/friendly-wasp-61",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahgummer",
+    "attribution": "From Uiverse.io by elijahgummer"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

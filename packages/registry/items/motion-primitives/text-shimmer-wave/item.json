@@ -1,0 +1,81 @@
+{
+  "name": "text-shimmer-wave",
+  "title": "Text Shimmer Wave",
+  "description": "A component that creates a wave-like shimmer effect on text.",
+  "library": "motion-primitives",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextShimmerWave",
+  "files": [
+    "text-shimmer-wave.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "duration": {
+      "type": "number",
+      "label": "Duración (s)",
+      "default": 1
+    },
+    "zDistance": {
+      "type": "number",
+      "label": "Distancia Z",
+      "default": 10
+    },
+    "xDistance": {
+      "type": "number",
+      "label": "Distancia X",
+      "default": 2
+    },
+    "yDistance": {
+      "type": "number",
+      "label": "Distancia Y",
+      "default": -2
+    },
+    "spread": {
+      "type": "number",
+      "label": "Dispersión",
+      "default": 1
+    },
+    "scaleDistance": {
+      "type": "number",
+      "label": "Escala máxima",
+      "default": 1.1
+    },
+    "rotateYDistance": {
+      "type": "number",
+      "label": "Rotación Y",
+      "default": 10
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/text-shimmer-wave",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "chart-tooltip-default",
+  "title": "Tooltip de gráfico básico",
+  "description": "Tooltip de gráfico básico (Recharts) dentro de una tarjeta, con tema claro/oscuro.",
+  "library": "shadcn",
+  "categories": [
+    "chart",
+    "feedback"
+  ],
+  "tags": [
+    "chart",
+    "recharts",
+    "tooltip"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartTooltipDefault",
+  "files": [
+    "chart-tooltip-default.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/card",
+    "shadcn/chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/charts/tooltip#chart-tooltip-default",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

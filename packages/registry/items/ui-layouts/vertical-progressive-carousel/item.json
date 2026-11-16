@@ -1,0 +1,43 @@
+{
+  "name": "vertical-progressive-carousel",
+  "title": "Vertical Progressive Carousel",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VerticleProgressive",
+  "files": [
+    "verticle-progressive.tsx",
+    "constant.tsx",
+    "next-image.tsx",
+    "progressive-carousel.tsx",
+    "use-media-query.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/vertical-progressive-carousel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

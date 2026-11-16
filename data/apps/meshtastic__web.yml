@@ -1,0 +1,76 @@
+id: meshtastic__web
+name: web
+owner: meshtastic
+repo: meshtastic/web
+url: https://github.com/meshtastic/web
+homepage: https://client.meshtastic.org
+description: Meshtastic Web Client/JS Monorepo
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - tailwind
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 877
+  forks: 322
+  openIssues: 55
+  pushedAt: 2026-11-08T08:32:45Z
+  createdAt: 2021-08-05T23:04:39Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Python
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v2.7.2
+    publishedAt: 2026-08-09T01:47:10Z
+  defaultBranch: main
+  headSha: fe233b505004aea3689356d5fd68b01236567fd9
+  isTemplate: false
+  topics:
+    - meshtastic
+    - mesh
+    - react
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 12
+    deps: 1070
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:13.534Z

@@ -1,0 +1,80 @@
+id: excalidraw__excalidraw
+name: excalidraw
+owner: excalidraw
+repo: excalidraw/excalidraw
+url: https://github.com/excalidraw/excalidraw
+homepage: https://excalidraw.com
+description: Virtual whiteboard for sketching hand-drawn like diagrams
+kind: app
+platforms:
+  - web
+categories:
+  - productivity
+  - design
+stack:
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - top
+  - awesome-flutter
+metrics:
+  stars: 135641
+  forks: 16152
+  openIssues: 2173
+  pushedAt: 2026-11-13T16:18:43Z
+  createdAt: 2020-01-02T01:04:43Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - MDX
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v0.18.1
+    publishedAt: 2026-04-21T08:43:20Z
+  defaultBranch: master
+  headSha: 82d5847e57dcb6fb5982833ea9ec2137fe0b2bd5
+  isTemplate: false
+  topics:
+    - productivity
+    - collaboration
+    - diagrams
+    - drawing
+    - whiteboard
+    - canvas
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 12
+    criticalUnfixed: 0
+    high: 136
+    total: 325
+    deps: 2321
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.663Z

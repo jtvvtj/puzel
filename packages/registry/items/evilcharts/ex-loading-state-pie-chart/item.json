@@ -1,0 +1,40 @@
+{
+  "name": "ex-loading-state-pie-chart",
+  "title": "Ex Loading State Pie Chart",
+  "description": "Componente Ex Loading State Pie Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "loader",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilExamplePieChart",
+  "files": [
+    "ex-loading-state-pie-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/recharts-chart",
+    "evilcharts/recharts-pie-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,83 @@
+{
+  "name": "fluid-ai-workloads",
+  "title": "Fluid AI Workloads",
+  "description": "Fluid visualization for AI workload states",
+  "library": "cult-ui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FluidAIWorkloads",
+  "files": [
+    "fluid-ai-workloads.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "width": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "backgroundColor": {
+      "type": "color"
+    },
+    "cardFill": {
+      "type": "color"
+    },
+    "cardStroke": {
+      "type": "color"
+    },
+    "bubbleFill": {
+      "type": "color"
+    },
+    "bubbleStroke": {
+      "type": "color"
+    },
+    "logoColor": {
+      "type": "color"
+    },
+    "lineColorTop": {
+      "type": "color"
+    },
+    "lineColorUpperMid": {
+      "type": "color"
+    },
+    "lineColorLowerMid": {
+      "type": "color"
+    },
+    "lineColorBottom": {
+      "type": "color"
+    },
+    "connectorLineColor": {
+      "type": "color"
+    },
+    "connectorDotFill": {
+      "type": "color"
+    },
+    "connectorDotStroke": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/fluid-ai-workloads",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

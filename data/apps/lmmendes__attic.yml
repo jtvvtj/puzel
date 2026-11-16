@@ -1,0 +1,78 @@
+id: lmmendes__attic
+name: attic
+owner: lmmendes
+repo: lmmendes/attic
+url: https://github.com/lmmendes/attic
+homepage: https://getattic.dev
+description: Self-hosted home inventory management. Track everything. Lose nothing.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 173
+  forks: 10
+  openIssues: 11
+  pushedAt: 2026-11-08T07:27:50Z
+  createdAt: 2026-01-11T22:35:16Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - TypeScript
+    - PLpgSQL
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v2.8.1
+    publishedAt: 2026-10-29T11:46:16Z
+  defaultBranch: main
+  headSha: f8f2a5b3a664a4a1f14b390526e8d432979c4e43
+  isTemplate: false
+  topics:
+    - inventory
+    - selfhosted
+    - home-inventory
+    - home-inventory-manager
+    - collection-management
+    - collection-manager
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 6
+    deps: 90
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 4.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:08.346Z

@@ -1,0 +1,55 @@
+{
+  "name": "radio-3bdel3ziz-t-tough-deer-65",
+  "title": "Radio Tough Deer",
+  "description": "Radio de Uiverse.io creado por 3bdel3ziz-T. Etiquetas: red, blue, social, smooth, radio, custom, click effect, click animation.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "red",
+    "blue",
+    "social",
+    "smooth",
+    "radio",
+    "custom",
+    "click effect",
+    "click animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "Radio3bdel3zizTToughDeer65",
+  "files": [
+    "radio-3bdel3ziz-t-tough-deer-65.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "0"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/3bdel3ziz-T/tough-deer-65",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "3bdel3ziz-T",
+    "attribution": "From Uiverse.io by 3bdel3ziz-T"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "checkbox-gagan-gv-wonderful-monkey-77",
+  "title": "Checkbox Wonderful Monkey",
+  "description": "Checkbox de Uiverse.io creado por gagan-gv. Etiquetas: checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxGaganGvWonderfulMonkey77",
+  "files": [
+    "checkbox-gagan-gv-wonderful-monkey-77.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gagan-gv/wonderful-monkey-77",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gagan-gv",
+    "attribution": "From Uiverse.io by gagan-gv"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

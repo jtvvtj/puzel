@@ -1,0 +1,9 @@
+{
+  "library": "coss",
+  "title": "coss ui",
+  "url": "https://coss.com/ui",
+  "repo": "https://github.com/cosscom/ui",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Ex Origin UI. Componentes sobre Base UI (@base-ui/react) + Tailwind v4, más cientos de \"particles\" (variantes listas para copiar). Importado desde el registry público https://coss.com/ui/r/registry.json."
+}

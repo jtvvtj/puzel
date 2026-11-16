@@ -1,0 +1,68 @@
+id: strapi__documentation
+name: documentation
+owner: strapi
+repo: strapi/documentation
+url: https://github.com/strapi/documentation
+homepage: https://docs.strapi.io
+description: Strapi Documentation
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - docs
+stack: []
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1288
+  forks: 1264
+  openIssues: 15
+  pushedAt: 2026-11-14T01:41:24Z
+  createdAt: 2020-10-21T16:57:55Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - SCSS
+    - Shell
+    - Mermaid
+    - CSS
+  latestRelease:
+    tag: v7.8.0
+    publishedAt: 2026-11-12T18:12:27Z
+  defaultBranch: main
+  headSha: 1c45dc74e749f2b39859b5fcf87cc2f0e07aeec3
+  isTemplate: false
+  topics:
+    - strapi
+    - documentation
+    - nodejs
+    - docusaurus-v2
+    - cms
+    - headless-cms
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:46.090Z

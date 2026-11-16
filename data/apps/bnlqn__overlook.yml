@@ -1,0 +1,76 @@
+id: bnlqn__overlook
+name: overlook
+owner: bnlqn
+repo: bnlqn/overlook
+url: https://github.com/bnlqn/overlook
+homepage: https://bnlqn.github.io/overlook/
+description: Your whole homelab on one page, laid out for you.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 251
+  forks: 13
+  openIssues: 15
+  pushedAt: 2026-11-13T09:05:57Z
+  createdAt: 2026-10-28T14:13:46Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v0.7.0
+    publishedAt: 2026-11-11T18:55:07Z
+  defaultBranch: main
+  headSha: 2827525ade4d4c8323f8d804ca641d5c50c68470
+  isTemplate: false
+  topics:
+    - dashboard
+    - go
+    - homelab
+    - monitoring
+    - proxmox
+    - self-hosted
+    - selfhosted
+    - status-page
+    - mcp
+    - mcp-server
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:55.907Z

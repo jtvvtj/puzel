@@ -1,0 +1,95 @@
+id: pdovhomilja__nextcrm-app
+name: nextcrm-app
+owner: pdovhomilja
+repo: pdovhomilja/nextcrm-app
+url: https://github.com/pdovhomilja/nextcrm-app
+homepage: https://demo.nextcrm.io
+description: NextCRM — Open-source CRM built with Next.js 16, React 19, PostgreSQL, Prisma 7, and shadcn/ui. CRM, projects, invoicing, documents, email client & AI features.
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+  - auth
+  - email
+  - crm-erp
+stack:
+  - nextjs
+  - react
+  - prisma
+  - postgres
+  - mongodb
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 741
+  forks: 287
+  openIssues: 17
+  pushedAt: 2026-11-14T08:50:28Z
+  createdAt: 2023-07-06T22:25:52Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - PLpgSQL
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.40.0
+    publishedAt: 2026-11-13T23:39:58Z
+  defaultBranch: main
+  headSha: f5a48c46b8403a5d1f87daf957875a074f9381a7
+  isTemplate: false
+  topics:
+    - next-auth
+    - prisma
+    - typescript
+    - tremor
+    - resend
+    - crm
+    - nextjs
+    - open-source
+    - openai
+    - postgresql
+    - react
+    - shadcn-ui
+    - tailwindcss
+    - e2b
+    - inngest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 12
+    deps: 2178
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 9.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:40.251Z

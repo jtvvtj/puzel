@@ -1,0 +1,49 @@
+{
+  "name": "button-shadowmurphy-little-hound-75",
+  "title": "Botón Little Hound",
+  "description": "Botón de Uiverse.io creado por shadowmurphy. Etiquetas: button, hover, active.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "hover",
+    "active"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonShadowmurphyLittleHound75",
+  "files": [
+    "button-shadowmurphy-little-hound-75.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/shadowmurphy/little-hound-75",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadowmurphy",
+    "attribution": "From Uiverse.io by shadowmurphy"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,81 @@
+id: pelski__ytzero
+name: ytzero
+owner: Pelski
+repo: Pelski/ytzero
+url: https://github.com/Pelski/ytzero
+homepage: https://ytzero.app
+description: YT Zero - own rules, own algorithm, no login required. Every video from every channel you follow, and nothing else
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - typescript
+  - docker
+license: Unlicense
+sources:
+  - github-search
+metrics:
+  stars: 676
+  forks: 38
+  openIssues: 40
+  pushedAt: 2026-09-28T20:25:41Z
+  createdAt: 2026-06-13T14:53:39Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Astro
+    - Swift
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 2026.09.9
+    publishedAt: 2026-09-28T17:33:16Z
+  defaultBranch: main
+  headSha: e472c2d42863f770c80204b463ea637802520888
+  isTemplate: false
+  topics:
+    - no-algorithms
+    - selfhosted
+    - youtube
+    - degoogle
+    - degoogle-your-life
+    - docker
+    - privacy
+    - rss
+    - sponsorblock
+    - sqlite
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 4
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 9.4
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:58.768Z

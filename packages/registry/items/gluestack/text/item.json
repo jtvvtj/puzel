@@ -1,0 +1,81 @@
+{
+  "name": "text",
+  "title": "Text",
+  "description": "Texto con escala 2xs–6xl y modificadores bold, italic, underline, tachado y resaltado.",
+  "library": "gluestack",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Text",
+  "files": [
+    "text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box"
+  ],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Texto",
+      "default": "El diseño es cómo funciona."
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "2xl",
+        "3xl"
+      ],
+      "default": "lg"
+    },
+    "bold": {
+      "type": "boolean",
+      "label": "Negrita",
+      "default": false
+    },
+    "italic": {
+      "type": "boolean",
+      "label": "Cursiva",
+      "default": false
+    },
+    "highlight": {
+      "type": "boolean",
+      "label": "Resaltado",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/text",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,73 @@
+id: jfroson0610__openclaw-easy-deploy
+name: openclaw-easy-deploy
+owner: JFroson0610
+repo: JFroson0610/openclaw-easy-deploy
+url: https://github.com/JFroson0610/openclaw-easy-deploy
+homepage: null
+description: OpenClaw Companion / OpenClaw 中文助手：中英双语、安全编排官方 OpenClaw 安装、配置、检查、升级、备份与诊断。社区项目，非官方。
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 104
+  forks: 11
+  openIssues: 0
+  pushedAt: 2026-11-03T22:34:56Z
+  createdAt: 2026-03-11T18:35:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-09-09T14:11:54Z
+  defaultBranch: main
+  headSha: c77b18e10f79cc75fe5c83767e6990547c449957
+  isTemplate: false
+  topics:
+    - ai-assistant
+    - chinese
+    - cli
+    - diagnostics
+    - feishu
+    - openclaw
+    - openclaw-cn
+    - openclaw-companion
+    - qwen
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:58:00.664Z

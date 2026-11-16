@@ -1,0 +1,53 @@
+{
+  "name": "empty-states-3",
+  "title": "Estado vacío: Upload data",
+  "description": "Estado vacío de HyperUI (Empty States). Upload data",
+  "library": "hyperui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "empty-states"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EmptyStates3",
+  "files": [
+    "empty-states-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Upload your files"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Drag and drop files here or click to browse your computer."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/empty-states",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "card-jamshibkl-heavy-goat-11",
+  "title": "Tarjeta Heavy Goat",
+  "description": "Tarjeta de Uiverse.io creado por Jamshibkl. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardJamshibklHeavyGoat11",
+  "files": [
+    "card-jamshibkl-heavy-goat-11.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Jamshibkl/heavy-goat-11",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Jamshibkl",
+    "attribution": "From Uiverse.io by Jamshibkl"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

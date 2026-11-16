@@ -1,0 +1,66 @@
+{
+  "name": "logo-cloud-4",
+  "title": "Logo Cloud 4",
+  "description": "Interactive logo grid with hover effects",
+  "library": "smoothui",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "logo-cloud-4.tsx",
+    "shared.ts",
+    "animated-group.tsx",
+    "animated-text.tsx",
+    "hero-header.tsx",
+    "logos.tsx",
+    "newsletter-form.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/field",
+    "smoothui/input",
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "Leading organizations rely on our platform to power their success"
+    },
+    "name": {
+      "type": "text"
+    },
+    "href": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text",
+      "default": "Trusted by innovative companies"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/blocks",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

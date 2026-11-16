@@ -1,0 +1,39 @@
+{
+  "name": "input-jules-gitclerc-red-bear-19",
+  "title": "Campo Red Bear",
+  "description": "Campo de Uiverse.io creado por Jules-gitclerc.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputJulesGitclercRedBear19",
+  "files": [
+    "input-jules-gitclerc-red-bear-19.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Jules-gitclerc/red-bear-19",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Jules-gitclerc",
+    "attribution": "From Uiverse.io by Jules-gitclerc"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

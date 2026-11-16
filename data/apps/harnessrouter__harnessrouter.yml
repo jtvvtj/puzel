@@ -1,0 +1,86 @@
+id: harnessrouter__harnessrouter
+name: harnessrouter
+owner: HarnessRouter
+repo: HarnessRouter/harnessrouter
+url: https://github.com/HarnessRouter/harnessrouter
+homepage: https://harnessrouter.ai/
+description: "HarnessRouter Community Edition: the self-hosted, Apache-2.0 edition of the unified interface for agent harnesses. Run Codex, Claude Code, Hermes, PI, DSH, and more through one API, with sessions, streaming, files, cancellation, and failure handling. Implements the Unified Harness Protocol (UHP), an open standard. Your keys, your infrastructure."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 4354
+  forks: 483
+  openIssues: 16
+  pushedAt: 2026-11-14T00:55:33Z
+  createdAt: 2026-08-09T20:19:14Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - HTML
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.41.15
+    publishedAt: 2026-11-13T14:53:36Z
+  defaultBranch: main
+  headSha: fa303a64e829b7d75263d752662bd4bf9d92068e
+  isTemplate: false
+  topics:
+    - agent-harness
+    - ai-infrastructure
+    - open-protocol
+    - open-source
+    - unified-api
+    - agent-api
+    - open-standard
+    - unified-interface
+    - conformance-testing
+    - self-hosted
+    - uhp
+    - unified-harness-protocol
+    - agent-framework
+    - ai-agents
+    - coding-agent
+    - harness-engineering
+    - llm
+    - deepseek-harness
+    - hermes
+    - pi-coding-agent
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 16.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:02.813Z

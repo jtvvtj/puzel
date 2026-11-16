@@ -1,0 +1,65 @@
+id: invoiceninja__dockerfiles
+name: dockerfiles
+owner: invoiceninja
+repo: invoiceninja/dockerfiles
+url: https://github.com/invoiceninja/dockerfiles
+homepage: https://hub.docker.com/r/invoiceninja/invoiceninja-debian
+description: Docker files for Invoice Ninja
+kind: app
+platforms:
+  - web
+categories:
+  - finance
+stack:
+  - docker
+  - kubernetes
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 628
+  forks: 359
+  openIssues: 2
+  pushedAt: 2026-11-11T14:52:08Z
+  createdAt: 2015-11-16T09:57:21Z
+  primaryLanguage: Go Template
+  languages:
+    - Go Template
+  latestRelease:
+    tag: 5.13.53-d
+    publishedAt: 2026-11-02T02:44:04Z
+  defaultBranch: debian
+  headSha: 36af8c422cff9855324c0e3ed1098f486031b315
+  isTemplate: false
+  topics:
+    - invoice-ninja
+    - dockerfile
+    - docker
+    - docker-compose
+    - invoiceninja
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.7
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 7.1
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:17.728Z

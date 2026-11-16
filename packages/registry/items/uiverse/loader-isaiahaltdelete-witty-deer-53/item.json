@@ -1,0 +1,41 @@
+{
+  "name": "loader-isaiahaltdelete-witty-deer-53",
+  "title": "Loader Witty Deer",
+  "description": "Loader de Uiverse.io creado por IsaiahAltDelete. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderIsaiahaltdeleteWittyDeer53",
+  "files": [
+    "loader-isaiahaltdelete-witty-deer-53.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/IsaiahAltDelete/witty-deer-53",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "IsaiahAltDelete",
+    "attribution": "From Uiverse.io by IsaiahAltDelete"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

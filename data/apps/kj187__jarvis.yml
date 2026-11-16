@@ -1,0 +1,82 @@
+id: kj187__jarvis
+name: jarvis
+owner: kj187
+repo: kj187/jarvis
+url: https://github.com/kj187/jarvis
+homepage: https://kj187.github.io/jarvis/
+description: Jarvis is an open source web frontend for Prometheus Alertmanager — interactive, realtime, and self-hosted.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 86
+  forks: 2
+  openIssues: 1
+  pushedAt: 2026-11-12T15:50:58Z
+  createdAt: 2026-06-05T11:25:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - Shell
+    - JavaScript
+    - Python
+    - CSS
+  latestRelease:
+    tag: v2.1.0
+    publishedAt: 2026-10-10T14:32:39Z
+  defaultBranch: main
+  headSha: 6250c86c1b93338684edff826f2b501616d168de
+  isTemplate: false
+  topics:
+    - alerting
+    - alertmanager
+    - monitoring
+    - on-call
+    - prometheus-alertmanager
+    - prometheus
+    - helm
+    - kubernetes
+    - self-hosted
+    - sre
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.6
+  scorecardDate: 2026-11-09T19:57:26Z
+  scorecardVulns: 0
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 13
+    deps: 577
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 2
+  recency: 20
+  scorecard: 11.4
+  ci: 2
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:57.032Z

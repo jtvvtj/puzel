@@ -1,0 +1,78 @@
+id: localsend__localsend
+name: localsend
+owner: localsend
+repo: localsend/localsend
+url: https://github.com/localsend/localsend
+homepage: https://localsend.org
+description: An open-source cross-platform alternative to AirDrop
+kind: app
+platforms:
+  - ios
+  - android
+  - desktop
+categories:
+  - files
+stack:
+  - flutter
+  - rust
+license: Apache-2.0
+sources:
+  - top
+  - open-source-ios-apps
+  - github-search
+metrics:
+  stars: 98867
+  forks: 5652
+  openIssues: 900
+  pushedAt: 2026-11-11T03:19:56Z
+  createdAt: 2022-12-16T00:46:07Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Rust
+    - Inno Setup
+    - Kotlin
+    - C++
+    - Swift
+  latestRelease:
+    tag: v1.18.2
+    publishedAt: 2026-08-21T14:02:01Z
+  defaultBranch: main
+  headSha: 2e7ef1972b0b4e210608ec77ef5fad334f798f7e
+  isTemplate: false
+  topics:
+    - flutter
+    - file-sharing
+    - dart
+    - flutter-apps
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 19
+    deps: 821
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.842Z

@@ -1,0 +1,80 @@
+id: joomla__joomla-cms
+name: joomla-cms
+owner: joomla
+repo: joomla/joomla-cms
+url: https://github.com/joomla/joomla-cms
+homepage: https://www.joomla.org
+description: Home of the Joomla! Content Management System
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack:
+  - vue
+  - postgres
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 5166
+  forks: 3889
+  openIssues: 624
+  pushedAt: 2026-11-13T22:14:55Z
+  createdAt: 2011-09-27T02:07:38Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - SCSS
+    - Vue
+    - HTML
+    - CSS
+  latestRelease:
+    tag: 6.2.0
+    publishedAt: 2026-10-13T16:00:06Z
+  defaultBranch: 6.2-dev
+  headSha: d60db8fea372dfc82bcf2461baea49ed976ffc9d
+  isTemplate: false
+  topics:
+    - joomla
+    - php
+    - cms
+    - content-management
+    - php-cms
+    - website-builder
+    - multilingual-websites
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 4.3
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 1020
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 6.5
+  ci: 10
+  license: 8
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:14.928Z

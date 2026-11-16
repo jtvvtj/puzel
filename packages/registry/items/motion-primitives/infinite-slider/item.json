@@ -1,0 +1,76 @@
+{
+  "name": "infinite-slider",
+  "title": "Infinite Slider",
+  "description": "A slider component that loops infinitely through its content.",
+  "library": "motion-primitives",
+  "categories": [
+    "input",
+    "carousel"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InfiniteSlider",
+  "files": [
+    "infinite-slider.tsx",
+    "use-measure.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "gap": {
+      "type": "number",
+      "label": "Separación",
+      "default": 16
+    },
+    "speed": {
+      "type": "number",
+      "label": "Velocidad",
+      "default": 100
+    },
+    "speedOnHover": {
+      "type": "number",
+      "label": "Velocidad al pasar el cursor"
+    },
+    "direction": {
+      "type": "select",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "label": "Dirección",
+      "default": "horizontal"
+    },
+    "reverse": {
+      "type": "boolean",
+      "label": "Invertir",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/infinite-slider",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

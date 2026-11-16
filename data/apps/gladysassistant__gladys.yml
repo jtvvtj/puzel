@@ -1,0 +1,76 @@
+id: gladysassistant__gladys
+name: Gladys
+owner: GladysAssistant
+repo: GladysAssistant/Gladys
+url: https://github.com/GladysAssistant/Gladys
+homepage: https://gladysassistant.com
+description: A privacy-first, open-source home assistant
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - iot
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3276
+  forks: 335
+  openIssues: 6
+  pushedAt: 2026-11-13T15:23:58Z
+  createdAt: 2015-06-05T11:10:33Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v5.3.3
+    publishedAt: 2026-11-13T15:44:12Z
+  defaultBranch: master
+  headSha: 7ce82ef818af8b2a32f9afd49677f24fece329cd
+  isTemplate: false
+  topics:
+    - gladys
+    - assistant
+    - home-automation
+    - raspberry-pi
+    - nodejs
+    - iot
+    - home
+    - automation
+    - smarthome
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 7.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 77
+    total: 174
+    deps: 1965
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 15.1
+  recency: 20
+  scorecard: 10.6
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:34.456Z

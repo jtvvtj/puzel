@@ -1,0 +1,79 @@
+id: epoupon__lms
+name: lms
+owner: epoupon
+repo: epoupon/lms
+url: https://github.com/epoupon/lms
+homepage: http://lms-demo.poupon.dev
+description: Lightweight Music Server. Access your self-hosted music using a web interface.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+  - education
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1700
+  forks: 92
+  openIssues: 79
+  pushedAt: 2026-11-11T21:44:42Z
+  createdAt: 2014-09-29T20:34:53Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - CMake
+    - JavaScript
+    - Python
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v3.82.0
+    publishedAt: 2026-11-05T22:37:27Z
+  defaultBranch: master
+  headSha: 9542d92f417d89fdd03cdfac3b728a444c2bf3a7
+  isTemplate: false
+  topics:
+    - music-player
+    - self-hosted
+    - audio
+    - raspberry-pi
+    - subsonic-server
+    - music
+    - audio-streaming
+    - music-streaming
+    - music-server
+    - listenbrainz
+    - musicbrainz
+    - subsonic
+    - opensubsonic
+    - sonic-analysis
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 12.8
+  recency: 20
+  scorecard: 7.2
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:57.992Z

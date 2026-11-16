@@ -1,0 +1,87 @@
+id: tastyeffectco__sandboxd
+name: sandboxd
+owner: tastyeffectco
+repo: tastyeffectco/sandboxd
+url: https://github.com/tastyeffectco/sandboxd
+homepage: https://sandboxd.io/
+description: Open-source, self-hosted AI app builder — an agent builds real apps in isolated sandboxes on your own server, each live at a preview URL. Self-host in one command. MIT.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 991
+  forks: 74
+  openIssues: 7
+  pushedAt: 2026-11-13T06:05:25Z
+  createdAt: 2026-06-03T18:55:02Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v0.3.26
+    publishedAt: 2026-10-31T15:04:43Z
+  defaultBranch: main
+  headSha: c586b632479943061e4e36cd10396972f94029e7
+  isTemplate: false
+  topics:
+    - docker
+    - sandbox
+    - self-hosted
+    - ai
+    - developer-tools
+    - agent-infrastructure
+    - ai-agents
+    - app-builder
+    - coding-agent
+    - devtools
+    - llm
+    - open-source
+    - paas
+    - preview-environments
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 7
+    total: 19
+    deps: 551
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 10.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -7
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:02.706Z

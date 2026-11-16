@@ -1,0 +1,83 @@
+id: joulenap__joulenap
+name: joulenap
+owner: Joulenap
+repo: Joulenap/joulenap
+url: https://github.com/Joulenap/joulenap
+homepage: https://www.joulenap.com
+description: Wake-on-LAN backup scheduler for Proxmox VE + PBS - let your backup servers sleep
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - fastapi
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 140
+  forks: 4
+  openIssues: 2
+  pushedAt: 2026-11-13T09:36:08Z
+  createdAt: 2026-07-02T18:46:59Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v1.6.1
+    publishedAt: 2026-11-01T16:23:20Z
+  defaultBranch: main
+  headSha: 9c964db35f2a111011a1eedaa6112e91cee51dfc
+  isTemplate: false
+  topics:
+    - backup
+    - docker
+    - energy-saving
+    - fastapi
+    - homelab
+    - pbs
+    - proxmox
+    - proxmox-backup-server
+    - scheduler
+    - self-hosted
+    - wake-on-lan
+    - wol
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 91
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 3.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:57.935Z

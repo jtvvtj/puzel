@@ -1,0 +1,42 @@
+{
+  "name": "checkbox-shoh2008-big-deer-80",
+  "title": "Checkbox Big Deer",
+  "description": "Checkbox de Uiverse.io creado por Shoh2008. Etiquetas: checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxShoh2008BigDeer80",
+  "files": [
+    "checkbox-shoh2008-big-deer-80.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Shoh2008/big-deer-80",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Shoh2008",
+    "attribution": "From Uiverse.io by Shoh2008"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "card-brola2008-calm-octopus-51",
+  "title": "Tarjeta Calm Octopus",
+  "description": "Tarjeta de Uiverse.io creado por Brola2008. Etiquetas: gradient, card, box-shadow.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "card",
+    "box-shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardBrola2008CalmOctopus51",
+  "files": [
+    "card-brola2008-calm-octopus-51.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Brola2008/calm-octopus-51",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Brola2008",
+    "attribution": "From Uiverse.io by Brola2008"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

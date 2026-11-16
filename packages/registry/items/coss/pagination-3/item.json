@@ -1,0 +1,60 @@
+{
+  "name": "pagination-3",
+  "title": "Pagination with select, and previous and next buttons",
+  "description": "Particle de Pagination de coss ui.",
+  "library": "coss",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "pagination",
+    "select",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Pagination3",
+  "files": [
+    "p-pagination-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/button",
+    "coss/pagination",
+    "coss/select"
+  ],
+  "props": {
+    "currentPage": {
+      "type": "number",
+      "label": "Página inicial",
+      "default": 1,
+      "min": 1,
+      "step": 1
+    },
+    "totalResults": {
+      "type": "number",
+      "label": "Total de resultados",
+      "default": 100,
+      "min": 1,
+      "step": 1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

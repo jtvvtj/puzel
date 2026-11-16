@@ -1,0 +1,87 @@
+id: linkcraftstudio__feedlog
+name: feedlog
+owner: linkcraftstudio
+repo: linkcraftstudio/feedlog
+url: https://github.com/linkcraftstudio/feedlog
+homepage: https://feedlog.ai
+description: Open-source AI customer support for SaaS teams — AI agent, help center, shared inbox, and feedback-to-changelog loop in one self-hostable platform.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - docs
+  - analytics
+  - ai
+  - forms
+stack:
+  - nuxt
+  - vue
+  - drizzle
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 209
+  forks: 46
+  openIssues: 1
+  pushedAt: 2026-11-10T02:15:38Z
+  createdAt: 2026-04-27T09:56:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v0.6.0
+    publishedAt: 2026-10-15T07:55:57Z
+  defaultBranch: main
+  headSha: a37e0b39a4dde855cf1c0ed194925619c1e4fa19
+  isTemplate: false
+  topics:
+    - canny-alternative
+    - featurebase-alternative
+    - product-feedback
+    - ai-agent
+    - ai-customer-support
+    - changelog
+    - customer-support
+    - help-center
+    - helpdesk
+    - intercom-alternative
+    - knowledge-base
+    - roadmap
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:18.865Z

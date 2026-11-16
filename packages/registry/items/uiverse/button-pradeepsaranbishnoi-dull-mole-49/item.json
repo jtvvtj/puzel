@@ -1,0 +1,47 @@
+{
+  "name": "button-pradeepsaranbishnoi-dull-mole-49",
+  "title": "Botón Dull Mole",
+  "description": "Botón de Uiverse.io creado por Pradeepsaranbishnoi. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonPradeepsaranbishnoiDullMole49",
+  "files": [
+    "button-pradeepsaranbishnoi-dull-mole-49.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Pradeepsaranbishnoi/dull-mole-49",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pradeepsaranbishnoi",
+    "attribution": "From Uiverse.io by Pradeepsaranbishnoi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

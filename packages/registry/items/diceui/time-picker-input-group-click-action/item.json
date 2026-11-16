@@ -1,0 +1,40 @@
+{
+  "name": "time-picker-input-group-click-action",
+  "title": "Time Picker Input Group Click Action",
+  "description": "Variante de Time Picker (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TimePickerInputGroupClickActionDemo",
+  "files": [
+    "time-picker-input-group-click-action.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/time-picker"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/time-picker",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

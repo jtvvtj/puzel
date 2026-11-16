@@ -1,0 +1,92 @@
+id: ente__ente
+name: ente
+owner: ente
+repo: ente/ente
+url: https://github.com/ente/ente
+homepage: https://ente.com
+description: 💚 End-to-end encrypted cloud for everything.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - desktop
+categories:
+  - media
+stack:
+  - flutter
+  - kotlin-android
+  - typescript
+license: AGPL-3.0
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 30108
+  forks: 1917
+  openIssues: 185
+  pushedAt: 2026-11-13T13:09:09Z
+  createdAt: 2022-11-01T06:10:25Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - TypeScript
+    - Rust
+    - Go
+    - Kotlin
+    - Swift
+  latestRelease:
+    tag: photos-v1.3.70
+    publishedAt: 2026-11-13T05:36:48Z
+  defaultBranch: main
+  headSha: c2e571c599222ef6f8349dcc638bf23e0d885e21
+  isTemplate: false
+  topics:
+    - android
+    - ios
+    - e2ee
+    - encryption
+    - end-to-end-encryption
+    - google-photos-alternative
+    - opensource
+    - photos
+    - privacy
+    - privacy-tools
+    - 2fa
+    - zero-knowledge
+    - google-photos
+    - flutter
+    - golang
+    - typescript
+    - authy
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 2
+    total: 48
+    deps: 3108
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 23.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -7
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:25:04.265Z

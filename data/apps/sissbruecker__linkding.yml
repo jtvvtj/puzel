@@ -1,0 +1,75 @@
+id: sissbruecker__linkding
+name: linkding
+owner: sissbruecker
+repo: sissbruecker/linkding
+url: https://github.com/sissbruecker/linkding
+homepage: https://linkding.link/
+description: Self-hosted bookmark manager that is designed be to be minimal, fast, and easy to set up using Docker.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - django
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 11421
+  forks: 697
+  openIssues: 201
+  pushedAt: 2026-11-13T13:40:47Z
+  createdAt: 2019-06-28T05:34:23Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v1.47.0
+    publishedAt: 2026-09-13T17:47:41Z
+  defaultBranch: master
+  headSha: 27b7303baf41bb28babc610ac8eaa486e1ddfab5
+  isTemplate: false
+  topics:
+    - bookmarks
+    - bookmark-service
+    - bookmark-manager
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 26
+    total: 87
+    deps: 642
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 19.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:49.706Z

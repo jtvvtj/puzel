@@ -1,0 +1,58 @@
+{
+  "name": "dashboard-02",
+  "title": "SaaS dashboard",
+  "description": "A SaaS dashboard: metric tabs, an activity heatmap, MRR by region, MRR movement, retention milestones and service status, filtered by plan.",
+  "library": "dashboardblocks",
+  "categories": [
+    "pricing",
+    "tabs",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dashboard2",
+  "files": [
+    "dashboard-02.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/billing-01",
+    "dashboardblocks/block-state",
+    "dashboardblocks/dashboard-header",
+    "dashboardblocks/data-table-04",
+    "dashboardblocks/geo-04",
+    "dashboardblocks/heatmap-01",
+    "dashboardblocks/retention-03",
+    "dashboardblocks/stat-group-03",
+    "shadcn/card"
+  ],
+  "props": {
+    "empty": {
+      "type": "boolean"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

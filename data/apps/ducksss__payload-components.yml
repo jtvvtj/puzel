@@ -1,0 +1,94 @@
+id: ducksss__payload-components
+name: payload-components
+owner: Ducksss
+repo: Ducksss/payload-components
+url: https://github.com/Ducksss/payload-components
+homepage: https://www.payload-components.xyz
+description: "Payload Components: registry-backed Payload CMS blocks installed wired, not pasted."
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 50
+  forks: 11
+  openIssues: 2
+  pushedAt: 2026-11-13T20:23:34Z
+  createdAt: 2026-04-14T03:46:43Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-11-07T06:22:59Z
+  defaultBranch: main
+  headSha: fba1bcfbb26c3ca30373b0e5cc2ecf70fc43d5ba
+  isTemplate: false
+  topics:
+    - payload
+    - payload-cms
+    - payloadcms
+    - payloadcms-v3
+    - cms
+    - component-library
+    - headless-cms
+    - nextjs
+    - nextjs-app-router
+    - react
+    - shadcn
+    - shadcn-ui
+    - tailwindcss
+    - typescript
+    - open-source
+    - first-timers-only
+    - good-first-issue
+    - help-wanted
+    - payload-components
+    - payload-blocks
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 10
+    deps: 1173
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 0
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:02.683Z

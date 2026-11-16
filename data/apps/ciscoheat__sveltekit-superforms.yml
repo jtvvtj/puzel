@@ -1,0 +1,84 @@
+id: ciscoheat__sveltekit-superforms
+name: sveltekit-superforms
+owner: ciscoheat
+repo: ciscoheat/sveltekit-superforms
+url: https://github.com/ciscoheat/sveltekit-superforms
+homepage: https://superforms.rocks
+description: Making SvelteKit forms a pleasure to use!
+kind: app
+platforms:
+  - web
+categories:
+  - forms
+stack:
+  - sveltekit
+  - svelte
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 2784
+  forks: 109
+  openIssues: 79
+  pushedAt: 2026-10-29T06:17:33Z
+  createdAt: 2023-02-20T01:39:50Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - CSS
+    - HTML
+    - Batchfile
+  latestRelease:
+    tag: v3.1.0
+    publishedAt: 2026-10-29T06:14:39Z
+  defaultBranch: main
+  headSha: 8b26bb2c561fce492d41b528d2519bbcee1770ad
+  isTemplate: false
+  topics:
+    - form-validation
+    - forms
+    - svelte
+    - sveltekit
+    - validation
+    - validation-library
+    - zod
+    - arktype
+    - joi
+    - typebox
+    - valibot
+    - yup
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 15
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:01.285Z

@@ -1,0 +1,48 @@
+{
+  "name": "button-kuzanaa-young-rat-5",
+  "title": "Botón Young Rat",
+  "description": "Botón de Uiverse.io creado por kuzanaa. Etiquetas: button, advanced, #button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "advanced",
+    "#button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonKuzanaaYoungRat5",
+  "files": [
+    "button-kuzanaa-young-rat-5.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Get Started"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/kuzanaa/young-rat-5",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "kuzanaa",
+    "attribution": "From Uiverse.io by kuzanaa"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

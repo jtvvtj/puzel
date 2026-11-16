@@ -1,0 +1,54 @@
+{
+  "name": "jitter-text",
+  "title": "Jitter Text",
+  "description": "Animated Text component that applies a jittery effect",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "JitterText",
+  "files": [
+    "jitter-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Texto tembloroso"
+    },
+    "duration": {
+      "type": "number",
+      "label": "Duración",
+      "default": 0.6
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/jitter-text",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (XDoffu)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

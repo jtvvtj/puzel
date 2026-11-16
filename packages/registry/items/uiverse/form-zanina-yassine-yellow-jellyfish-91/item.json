@@ -1,0 +1,48 @@
+{
+  "name": "form-zanina-yassine-yellow-jellyfish-91",
+  "title": "Formulario Yellow Jellyfish",
+  "description": "Formulario de Uiverse.io creado por zanina-yassine. Etiquetas: subscription, form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "subscription",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormZaninaYassineYellowJellyfish91",
+  "files": [
+    "form-zanina-yassine-yellow-jellyfish-91.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Submit"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/zanina-yassine/yellow-jellyfish-91",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "zanina-yassine",
+    "attribution": "From Uiverse.io by zanina-yassine"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

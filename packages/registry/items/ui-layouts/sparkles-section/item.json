@@ -1,0 +1,41 @@
+{
+  "name": "sparkles-section",
+  "title": "Sparkles Section",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "sparkles-section.tsx",
+    "next-image.tsx",
+    "sparkles.tsx"
+  ],
+  "dependencies": [
+    "@tsparticles/react",
+    "@tsparticles/slim"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/sparkles-section",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

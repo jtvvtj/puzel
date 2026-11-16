@@ -1,0 +1,50 @@
+{
+  "name": "radio-whitenervosa-shy-walrus-83",
+  "title": "Radio Shy Walrus",
+  "description": "Radio de Uiverse.io creado por WhiteNervosa. Etiquetas: checkbox, radio, multiple option.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "radio",
+    "multiple option"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioWhitenervosaShyWalrus83",
+  "files": [
+    "radio-whitenervosa-shy-walrus-83.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Option"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/WhiteNervosa/shy-walrus-83",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "WhiteNervosa",
+    "attribution": "From Uiverse.io by WhiteNervosa"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

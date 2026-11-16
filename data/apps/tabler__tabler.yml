@@ -1,0 +1,92 @@
+id: tabler__tabler
+name: tabler
+owner: tabler
+repo: tabler/tabler
+url: https://github.com/tabler/tabler
+homepage: https://tabler.io
+description: "Free and open source admin dashboard UI kit built on Bootstrap: 100+ pages, 6,000+ icons, dark mode, RTL."
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - mobile-ui
+stack:
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 42057
+  forks: 4435
+  openIssues: 36
+  pushedAt: 2026-11-13T13:17:07Z
+  createdAt: 2018-02-01T09:08:59Z
+  primaryLanguage: Astro
+  languages:
+    - Astro
+    - TypeScript
+    - SCSS
+    - HTML
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: "@tabler/core@1.7.5"
+    publishedAt: 2026-11-12T13:08:31Z
+  defaultBranch: dev
+  headSha: c04567ac675786b0e4ad0acd4973d86f2bc3d85a
+  isTemplate: false
+  topics:
+    - dashboard
+    - html
+    - bootstrap
+    - sass
+    - scss
+    - boilerplate-template
+    - admin-dashboard
+    - dashboard-templates
+    - modular
+    - dashboards
+    - themes
+    - jekyll
+    - css
+    - adminpanel
+    - bootstrap4-theme
+    - uikit
+    - ui-kit
+    - bootstrap5
+    - sponsors
+    - html5
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 5
+    total: 21
+    deps: 1125
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 24.4
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -5
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:35.806Z

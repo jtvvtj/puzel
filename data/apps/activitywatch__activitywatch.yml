@@ -1,0 +1,81 @@
+id: activitywatch__activitywatch
+name: activitywatch
+owner: ActivityWatch
+repo: ActivityWatch/activitywatch
+url: https://github.com/ActivityWatch/activitywatch
+homepage: https://activitywatch.net/
+description: The best free and open-source automated time tracker. Cross-platform, extensible, privacy-focused.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - productivity
+  - analytics
+stack: []
+license: MPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 19621
+  forks: 1078
+  openIssues: 124
+  pushedAt: 2026-11-13T15:16:49Z
+  createdAt: 2016-04-27T15:26:09Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Rust
+    - Inno Setup
+    - Batchfile
+  latestRelease:
+    tag: v0.14.2
+    publishedAt: 2026-11-10T08:19:26Z
+  defaultBranch: master
+  headSha: b1dbd358ef6e284baa33aa075a885716538f1e1a
+  isTemplate: false
+  topics:
+    - quantified-self
+    - activitywatch
+    - productivity
+    - time-tracking
+    - time-tracker
+    - afk
+    - cross-platform
+    - app
+    - timetracker
+    - analytics
+    - dashboard
+    - timetracking
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.8
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 5
+    deps: 24
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 21.6
+  recency: 20
+  scorecard: 10.2
+  ci: 2
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:25.489Z

@@ -1,0 +1,77 @@
+id: opensearch-project__opensearch
+name: OpenSearch
+owner: opensearch-project
+repo: opensearch-project/OpenSearch
+url: https://github.com/opensearch-project/OpenSearch
+homepage: https://opensearch.org/docs/latest/opensearch/index/
+description: 🔎 Open source distributed and RESTful search engine.
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - analytics
+stack:
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 14007
+  forks: 3087
+  openIssues: 2620
+  pushedAt: 2026-11-13T22:51:43Z
+  createdAt: 2021-01-29T22:10:00Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Rust
+    - Groovy
+    - TLA
+    - Shell
+    - Batchfile
+  latestRelease:
+    tag: 3.9.0
+    publishedAt: 2026-09-29T21:54:18Z
+  defaultBranch: main
+  headSha: c29f5585917c2803383f42ebf911b5d42efc4799
+  isTemplate: false
+  topics:
+    - search
+    - search-engine
+    - analytics
+    - java
+    - foss
+    - apache2
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 44
+    deps: 470
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 20.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:00.138Z

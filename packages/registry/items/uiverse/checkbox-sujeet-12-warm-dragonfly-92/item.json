@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-sujeet-12-warm-dragonfly-92",
+  "title": "Checkbox Warm Dragonfly",
+  "description": "Checkbox de Uiverse.io creado por sujeet-12. Etiquetas: checkbox, fun-check, circle-checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "fun-check",
+    "circle-checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxSujeet12WarmDragonfly92",
+  "files": [
+    "checkbox-sujeet-12-warm-dragonfly-92.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sujeet-12/warm-dragonfly-92",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sujeet-12",
+    "attribution": "From Uiverse.io by sujeet-12"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,9 @@
+{
+  "library": "uiverse",
+  "title": "Uiverse",
+  "url": "https://uiverse.io",
+  "repo": "https://github.com/uiverse-io/galaxy",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Elementos HTML/CSS de la comunidad de Uiverse.io (repo galaxy, MIT), convertidos a JSX con @tgh/html2jsx. Cada item acredita a su autor original."
+}

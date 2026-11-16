@@ -1,0 +1,73 @@
+id: joeseesun__qmreader
+name: qmreader
+owner: joeseesun
+repo: joeseesun/qmreader
+url: https://github.com/joeseesun/qmreader
+homepage: https://rss.qiaomu.ai
+description: 中文 RSS 阅读工作台：订阅源、双语翻译、乔木风格改写与公开阅读资产 | Chinese RSS workbench for feeds, translation, rewrites, and public reading assets.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - express
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 263
+  forks: 41
+  openIssues: 1
+  pushedAt: 2026-11-09T10:17:34Z
+  createdAt: 2026-06-10T16:05:43Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.0.19
+    publishedAt: 2026-11-04T17:28:24Z
+  defaultBranch: main
+  headSha: 2a71ec632ef4416c9959753a157bce24bf801907
+  isTemplate: false
+  topics:
+    - ai-workflow
+    - deepseek
+    - expressjs
+    - qiaomu
+    - rss-reader
+    - rsshub
+    - self-hosted
+    - sqlite
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:49.082Z

@@ -1,0 +1,58 @@
+{
+  "name": "glowing-card",
+  "title": "Glowing Card",
+  "description": "The card glows in gradient colours when hovered",
+  "library": "animata",
+  "categories": [
+    "card",
+    "background"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlowingCard",
+  "files": [
+    "glowing-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "fromColor": {
+      "type": "color",
+      "label": "Color inicial",
+      "default": "#4158D0"
+    },
+    "viaColor": {
+      "type": "color",
+      "label": "Color intermedio",
+      "default": "#C850C0"
+    },
+    "toColor": {
+      "type": "color",
+      "label": "Color final",
+      "default": "#FFCC70"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/glowing-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (AashishKatila)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "loader-blackisplay-pretty-sloth-9",
+  "title": "Loader Pretty Sloth",
+  "description": "Loader de Uiverse.io creado por BlackisPlay. Etiquetas: simple, icon, animation, 3d, loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "icon",
+    "animation",
+    "3d",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderBlackisplayPrettySloth9",
+  "files": [
+    "loader-blackisplay-pretty-sloth-9.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/BlackisPlay/pretty-sloth-9",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BlackisPlay",
+    "attribution": "From Uiverse.io by BlackisPlay"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

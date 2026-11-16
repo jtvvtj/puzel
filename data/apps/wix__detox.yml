@@ -1,0 +1,82 @@
+id: wix__detox
+name: Detox
+owner: wix
+repo: wix/Detox
+url: https://github.com/wix/Detox
+homepage: https://wix.github.io/Detox/
+description: Gray box end-to-end testing and automation framework for mobile apps
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - kotlin-android
+  - react
+license: MIT
+sources:
+  - awesome-react-native
+metrics:
+  stars: 12057
+  forks: 1903
+  openIssues: 182
+  pushedAt: 2026-11-02T09:49:52Z
+  createdAt: 2016-06-15T11:58:01Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Kotlin
+    - Objective-C
+    - Java
+    - Swift
+    - MDX
+  latestRelease:
+    tag: 20.51.3
+    publishedAt: 2026-05-30T11:25:05Z
+  defaultBranch: master
+  headSha: 667efcb6e7dda59b390f1707ceeb546414869a97
+  isTemplate: false
+  topics:
+    - e2e-tests
+    - ios
+    - react-native
+    - android
+    - testing
+    - javascript
+    - automation
+    - testing-tools
+    - test-automation
+    - hacktoberfest
+    - hacktoberfest2024
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.1
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 14
+    criticalUnfixed: 0
+    high: 129
+    total: 288
+    deps: 2689
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 19.9
+  recency: 20
+  scorecard: 6.1
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:05.667Z

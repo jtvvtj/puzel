@@ -1,0 +1,91 @@
+{
+  "name": "count-badge",
+  "title": "Count Badge",
+  "description": "Animated notification badge with count and status variants",
+  "library": "smoothui",
+  "categories": [
+    "badge"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "count-badge.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "count": {
+      "type": "number",
+      "default": 0
+    },
+    "max": {
+      "type": "number",
+      "default": 99
+    },
+    "ping": {
+      "type": "boolean",
+      "default": false
+    },
+    "position": {
+      "type": "select",
+      "options": [
+        "top-right",
+        "top-left",
+        "bottom-right",
+        "bottom-left"
+      ],
+      "default": "top-right"
+    },
+    "showZero": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "select",
+      "options": [
+        "online",
+        "offline",
+        "busy",
+        "away"
+      ],
+      "default": "online"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "dot",
+        "count",
+        "status"
+      ],
+      "default": "dot"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/count-badge",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

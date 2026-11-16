@@ -1,0 +1,74 @@
+{
+  "name": "light-rays",
+  "title": "Light Rays",
+  "description": "A component with animated light rays which shine down from above.",
+  "library": "magicui",
+  "categories": [
+    "background",
+    "effect"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LightRays",
+  "files": [
+    "light-rays.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "count": {
+      "type": "number",
+      "label": "Cantidad de rayos",
+      "default": 7,
+      "min": 1,
+      "max": 20
+    },
+    "color": {
+      "type": "color",
+      "label": "Color",
+      "default": "rgba(160, 210, 255, 0.2)"
+    },
+    "blur": {
+      "type": "number",
+      "label": "Desenfoque",
+      "default": 36,
+      "min": 0,
+      "max": 100
+    },
+    "speed": {
+      "type": "number",
+      "label": "Velocidad (s por ciclo)",
+      "default": 14,
+      "min": 2,
+      "max": 60
+    },
+    "length": {
+      "type": "text",
+      "label": "Largo",
+      "default": "70vh"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/light-rays",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

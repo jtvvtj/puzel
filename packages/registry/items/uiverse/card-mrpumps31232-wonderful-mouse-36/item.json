@@ -1,0 +1,47 @@
+{
+  "name": "card-mrpumps31232-wonderful-mouse-36",
+  "title": "Tarjeta Wonderful Mouse",
+  "description": "Tarjeta de Uiverse.io creado por mrpumps31232. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardMrpumps31232WonderfulMouse36",
+  "files": [
+    "card-mrpumps31232-wonderful-mouse-36.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mrpumps31232/wonderful-mouse-36",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mrpumps31232",
+    "attribution": "From Uiverse.io by mrpumps31232"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

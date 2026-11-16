@@ -1,0 +1,41 @@
+{
+  "name": "loader-cksunandh-helpless-moose-39",
+  "title": "Loader Helpless Moose",
+  "description": "Loader de Uiverse.io creado por Cksunandh. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderCksunandhHelplessMoose39",
+  "files": [
+    "loader-cksunandh-helpless-moose-39.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Cksunandh/helpless-moose-39",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Cksunandh",
+    "attribution": "From Uiverse.io by Cksunandh"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

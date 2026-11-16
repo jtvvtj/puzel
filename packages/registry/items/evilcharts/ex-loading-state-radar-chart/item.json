@@ -1,0 +1,40 @@
+{
+  "name": "ex-loading-state-radar-chart",
+  "title": "Ex Loading State Radar Chart",
+  "description": "Componente Ex Loading State Radar Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "loader",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilExampleRadarChart",
+  "files": [
+    "ex-loading-state-radar-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/recharts-chart",
+    "evilcharts/recharts-radar-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

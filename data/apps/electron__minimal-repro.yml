@@ -1,0 +1,64 @@
+id: electron__minimal-repro
+name: minimal-repro
+owner: electron
+repo: electron/minimal-repro
+url: https://github.com/electron/minimal-repro
+homepage: https://electronjs.org/docs/latest/tutorial/quick-start
+description: Clone to try a simple Electron app
+kind: template
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+license: CC0-1.0
+sources:
+  - awesome-electron
+  - github-search
+metrics:
+  stars: 11429
+  forks: 4854
+  openIssues: 14
+  pushedAt: 2026-11-12T21:59:15Z
+  createdAt: 2015-10-16T23:56:39Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: afcc34c164dbc24415221c158ed8151a54268523
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 13
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 19.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:35:02.119Z

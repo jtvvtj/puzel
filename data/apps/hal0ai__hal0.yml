@@ -1,0 +1,87 @@
+id: hal0ai__hal0
+name: hal0
+owner: Hal0ai
+repo: Hal0ai/hal0
+url: https://github.com/Hal0ai/hal0
+homepage: https://hal0.dev
+description: Open-source self-hosted home AI inference platform for AMD Strix Halo — multi-backend slots, OpenAI-compatible gateway, Vue 3 + FastAPI + systemd.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - vue
+  - fastapi
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 86
+  forks: 12
+  openIssues: 198
+  pushedAt: 2026-11-13T23:28:12Z
+  createdAt: 2026-05-15T15:27:59Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - Jinja
+  latestRelease:
+    tag: v1.7.1
+    publishedAt: 2026-10-27T18:37:04Z
+  defaultBranch: main
+  headSha: 17c9f306fb944362b6ac38fcc243edf3f5b19975
+  isTemplate: false
+  topics:
+    - ai
+    - amd-ryzen-ai
+    - fastapi
+    - homelab
+    - igpu
+    - inference
+    - llama-cpp
+    - llm
+    - npu
+    - openai-compatible
+    - rocm
+    - self-hosted
+    - strix-halo
+    - systemd
+    - vue
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 445
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:52.338Z

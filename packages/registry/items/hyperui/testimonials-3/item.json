@@ -1,0 +1,48 @@
+{
+  "name": "testimonials-3",
+  "title": "Testimonios: Reviews with star rating",
+  "description": "Testimonios de HyperUI (Testimonials). Reviews with star rating",
+  "library": "hyperui",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "testimonials"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Testimonials3",
+  "files": [
+    "testimonials-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Pitched this in a downpour at 6,000ft and stayed dry all night. Poles are colour-coded so it went up in under four minutes even in the wind."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/testimonials",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,88 @@
+id: evcc-io__evcc
+name: evcc
+owner: evcc-io
+repo: evcc-io/evcc
+url: https://github.com/evcc-io/evcc
+homepage: https://evcc.io
+description: smart charging ☀️🚘
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - iot
+stack:
+  - vue
+  - go
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 7613
+  forks: 1655
+  openIssues: 101
+  pushedAt: 2026-11-13T23:41:22Z
+  createdAt: 2019-12-06T16:27:04Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - TypeScript
+    - CSS
+    - Go Template
+    - Shell
+  latestRelease:
+    tag: 0.319.0
+    publishedAt: 2026-11-08T10:30:44Z
+  defaultBranch: master
+  headSha: 6b1f9584286fd4ab9a702b1e77e5aede8e967300
+  isTemplate: false
+  topics:
+    - mqtt
+    - golang
+    - pv
+    - wallbox
+    - emobility
+    - charger
+    - home-automation
+    - modbus
+    - sunspec
+    - ocpp
+    - eebus
+    - semp
+    - battery
+    - solar
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.1
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 5
+    deps: 1016
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 18.2
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:04.266Z

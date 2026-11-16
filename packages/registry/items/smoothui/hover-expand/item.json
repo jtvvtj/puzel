@@ -1,0 +1,57 @@
+{
+  "name": "hover-expand",
+  "title": "Hover Expand",
+  "description": "A HoverExpand component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "hover-expand.tsx",
+    "cast.ts",
+    "scenes.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "activeIndex": {
+      "type": "number"
+    },
+    "collapsedFlex": {
+      "type": "number",
+      "default": 1
+    },
+    "expandedFlex": {
+      "type": "number",
+      "default": 4
+    },
+    "showLabelsWhenCollapsed": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/hover-expand",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

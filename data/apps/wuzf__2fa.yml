@@ -1,0 +1,82 @@
+id: wuzf__2fa
+name: 2fa
+owner: wuzf
+repo: wuzf/2fa
+url: https://github.com/wuzf/2fa
+homepage: https://2fa-dev.wzf.workers.dev
+description: Two Factor Authentication
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+  - auth
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 464
+  forks: 218
+  openIssues: 0
+  pushedAt: 2026-11-13T08:03:31Z
+  createdAt: 2024-01-13T13:20:11Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - Python
+    - Shell
+  latestRelease:
+    tag: v1.13.1
+    publishedAt: 2026-10-19T16:05:34Z
+  defaultBranch: main
+  headSha: e0ff291b515c5ba0530cb96c663f42d22ec8d6aa
+  isTemplate: false
+  topics:
+    - 2fa
+    - authenticator
+    - backup
+    - cloudflare-workers
+    - encryption
+    - hotp
+    - javascript
+    - otp
+    - pwa
+    - security
+    - self-hosted
+    - serverless
+    - totp
+    - two-factor-authentication
+    - autofill
+    - browser-extension
+    - chrome-extension
+    - firefox-extension
+    - webdav
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 8.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:49.378Z

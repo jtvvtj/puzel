@@ -1,0 +1,80 @@
+id: benjaminjonard__koillection
+name: koillection
+owner: benjaminjonard
+repo: benjaminjonard/koillection
+url: https://github.com/benjaminjonard/koillection
+homepage: https://github.com/koillection/koillection/wiki
+description: Koillection is a self-hosted service allowing users to manage any kind of collections.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - symfony
+  - postgres
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1348
+  forks: 68
+  openIssues: 125
+  pushedAt: 2026-11-13T05:09:07Z
+  createdAt: 2018-05-04T13:56:00Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Twig
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 1.8.5
+    publishedAt: 2026-10-27T09:49:09Z
+  defaultBranch: "1.8"
+  headSha: e4855b2c98c3fdb975013a4d9ad23a48b75b55f1
+  isTemplate: false
+  topics:
+    - self-hosted
+    - collection-manager
+    - symfony
+    - postgresql
+    - mysql
+    - php
+    - api-platform
+    - collection
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 241
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 11.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:25.464Z

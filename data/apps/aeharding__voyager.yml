@@ -1,0 +1,85 @@
+id: aeharding__voyager
+name: voyager
+owner: aeharding
+repo: aeharding/voyager
+url: https://github.com/aeharding/voyager
+homepage: https://getvoyager.app
+description: Voyager — a beautiful app for Lemmy and Piefed
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - desktop
+categories:
+  - social
+stack:
+  - react
+  - tauri
+  - swiftui
+  - kotlin-android
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - open-source-ios-apps
+  - github-search
+metrics:
+  stars: 1835
+  forks: 175
+  openIssues: 248
+  pushedAt: 2026-10-28T06:09:26Z
+  createdAt: 2023-06-12T02:02:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - HTML
+    - Swift
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: 2.49.1
+    publishedAt: 2026-09-13T05:07:24Z
+  defaultBranch: main
+  headSha: 6a157574a425ac8770c1b33ae6c97da160d51ccd
+  isTemplate: false
+  topics:
+    - fediverse
+    - lemmy
+    - pwa
+    - ionic
+    - universal-app
+    - android-app
+    - ios-app
+    - activitypub
+    - link-aggregator
+    - capacitor
+    - reactjs
+    - piefed
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 13
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:48.725Z

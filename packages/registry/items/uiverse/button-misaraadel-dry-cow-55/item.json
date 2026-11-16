@@ -1,0 +1,51 @@
+{
+  "name": "button-misaraadel-dry-cow-55",
+  "title": "Botón Dry Cow",
+  "description": "Botón de Uiverse.io creado por misaraadel. Etiquetas: button, creative, 3d button, css animation, hover idea.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "creative",
+    "3d button",
+    "css animation",
+    "hover idea"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonMisaraadelDryCow55",
+  "files": [
+    "button-misaraadel-dry-cow-55.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "hover me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/misaraadel/dry-cow-55",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "misaraadel",
+    "attribution": "From Uiverse.io by misaraadel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

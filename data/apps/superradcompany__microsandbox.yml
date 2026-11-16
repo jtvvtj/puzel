@@ -1,0 +1,89 @@
+id: superradcompany__microsandbox
+name: microsandbox
+owner: superradcompany
+repo: superradcompany/microsandbox
+url: https://github.com/superradcompany/microsandbox
+homepage: https://docs.microsandbox.dev
+description: 🧱 easy, fast, programmable and local-first microVM runtime and library
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - rust
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 9058
+  forks: 520
+  openIssues: 105
+  pushedAt: 2026-11-13T15:20:23Z
+  createdAt: 2024-10-03T15:57:38Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Go
+    - TypeScript
+    - PowerShell
+    - JavaScript
+  latestRelease:
+    tag: v0.7.15
+    publishedAt: 2026-11-12T17:59:23Z
+  defaultBranch: main
+  headSha: 28bdced502513f46b2372dade590ba7e91466242
+  isTemplate: false
+  topics:
+    - agents
+    - docker
+    - linux
+    - macos
+    - sandbox
+    - virtualization
+    - vm
+    - security
+    - self-hosted
+    - rust
+    - windows
+    - nodejs
+    - typescript
+    - local
+    - microvm
+    - golang
+    - python
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 48
+    deps: 1308
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 18.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:49.037Z

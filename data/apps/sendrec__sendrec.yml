@@ -1,0 +1,75 @@
+id: sendrec__sendrec
+name: sendrec
+owner: sendrec
+repo: sendrec/sendrec
+url: https://github.com/sendrec/sendrec
+homepage: https://sendrec.eu
+description: The async video platform built for Europe. Open source, GDPR native, EU hosted.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 65
+  forks: 14
+  openIssues: 0
+  pushedAt: 2026-11-13T10:28:52Z
+  createdAt: 2026-02-03T19:58:43Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - CSS
+    - Shell
+    - Dockerfile
+    - Go Template
+  latestRelease:
+    tag: v1.96.0
+    publishedAt: 2026-11-13T10:30:52Z
+  defaultBranch: main
+  headSha: b23eb1fad889b69f1d2d0dec659506625975e3b0
+  isTemplate: false
+  topics:
+    - async-video
+    - eu
+    - gdpr
+    - loom-alternative
+    - open-source
+    - screen-recording
+    - self-hosted
+    - video
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 0.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:04.295Z

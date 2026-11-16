@@ -1,0 +1,47 @@
+{
+  "name": "chart",
+  "title": "Chart",
+  "description": "Contenedor de gráficos sobre Recharts con temas, tooltip y leyenda.",
+  "library": "shadcn",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartContainer",
+  "files": [
+    "chart.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "recharts@3.8.0",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/chart",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

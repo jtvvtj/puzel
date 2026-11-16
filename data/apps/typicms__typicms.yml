@@ -1,0 +1,73 @@
+id: typicms__typicms
+name: typicms
+owner: typicms
+repo: typicms/typicms
+url: https://github.com/typicms/typicms
+homepage: null
+description: A modular multilingual CMS built with Laravel, enabling developers to manage structured content like pages, news, events, and more.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - vue
+  - laravel
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1620
+  forks: 484
+  openIssues: 4
+  pushedAt: 2026-11-05T20:45:27Z
+  createdAt: 2014-12-26T14:15:30Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+  latestRelease:
+    tag: 17.0.26
+    publishedAt: 2026-11-05T20:45:28Z
+  defaultBranch: main
+  headSha: f278260db9dfdc0f36329b23d8463c5229542667
+  isTemplate: false
+  topics:
+    - cms
+    - laravel
+    - php
+    - multilingual
+    - website-builder
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 187
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 12.6
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:46.090Z

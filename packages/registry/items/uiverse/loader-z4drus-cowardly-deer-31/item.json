@@ -1,0 +1,41 @@
+{
+  "name": "loader-z4drus-cowardly-deer-31",
+  "title": "Loader Cowardly Deer",
+  "description": "Loader de Uiverse.io creado por Z4drus. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderZ4drusCowardlyDeer31",
+  "files": [
+    "loader-z4drus-cowardly-deer-31.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Z4drus/cowardly-deer-31",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Z4drus",
+    "attribution": "From Uiverse.io by Z4drus"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

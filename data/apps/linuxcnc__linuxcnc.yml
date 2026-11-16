@@ -1,0 +1,63 @@
+id: linuxcnc__linuxcnc
+name: linuxcnc
+owner: LinuxCNC
+repo: LinuxCNC/linuxcnc
+url: https://github.com/LinuxCNC/linuxcnc
+homepage: http://linuxcnc.org/
+description: LinuxCNC controls CNC machines. It can drive milling machines, lathes, 3d printers, laser cutters, plasma cutters, robot arms, hexapods, and more.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2535
+  forks: 1342
+  openIssues: 267
+  pushedAt: 2026-11-13T01:20:15Z
+  createdAt: 2012-03-08T18:29:41Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C
+    - C++
+    - Tcl
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v2.10.0-pre2
+    publishedAt: 2026-09-28T21:00:57Z
+  defaultBranch: master
+  headSha: 4271037c6272c055f8c0faa79daccd5f3e82b4fe
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 14.2
+  recency: 20
+  scorecard: 6.1
+  ci: 10
+  license: 8
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:49.706Z

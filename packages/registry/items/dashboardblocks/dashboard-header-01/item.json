@@ -1,0 +1,48 @@
+{
+  "name": "dashboard-header-01",
+  "title": "Dashboard Header 01",
+  "description": "A dashboard header with a title, date range presets, a compare switch, removable filter chips, an add filter menu and export.",
+  "library": "dashboardblocks",
+  "categories": [
+    "text-animation",
+    "toggle",
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DashboardHeader1",
+  "files": [
+    "dashboard-header-01.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/dashboard-header"
+  ],
+  "props": {
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

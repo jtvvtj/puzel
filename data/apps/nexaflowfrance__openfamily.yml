@@ -1,0 +1,86 @@
+id: nexaflowfrance__openfamily
+name: OpenFamily
+owner: NexaFlowFrance
+repo: NexaFlowFrance/OpenFamily
+url: https://github.com/NexaFlowFrance/OpenFamily
+homepage: https://openfamily.fr
+description: "The open-source, self-hosted family organizer. Keep full control of your family's data : run it on your own server."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - finance
+stack:
+  - react
+  - postgres
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 215
+  forks: 60
+  openIssues: 3
+  pushedAt: 2026-11-13T13:28:21Z
+  createdAt: 2025-12-28T10:48:18Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PowerShell
+    - JavaScript
+    - Shell
+    - CSS
+    - Inno Setup
+  latestRelease:
+    tag: v1.9.0
+    publishedAt: 2026-10-25T11:05:00Z
+  defaultBranch: main
+  headSha: 9b7a5f86feb72f6172f1c2d0a22885e25b29dd1f
+  isTemplate: false
+  topics:
+    - budget-tracker
+    - calendar
+    - docker
+    - family-management
+    - meal-planner
+    - postgresql
+    - productivity
+    - pwa
+    - react
+    - self-hosted
+    - task-management
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 834
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 5.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:14.489Z

@@ -1,0 +1,79 @@
+id: silverbulletmd__silverbullet
+name: silverbullet
+owner: silverbulletmd
+repo: silverbulletmd/silverbullet
+url: https://github.com/silverbulletmd/silverbullet
+homepage: https://silverbullet.md
+description: The malleable knowledge base for you and your team. Powered by Markdown and Lua.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+stack:
+  - rust
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6525
+  forks: 533
+  openIssues: 359
+  pushedAt: 2026-11-13T14:35:37Z
+  createdAt: 2022-02-16T09:56:34Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - SCSS
+    - Lua
+    - HTML
+    - Makefile
+  latestRelease:
+    tag: 2.12.1
+    publishedAt: 2026-10-12T06:28:07Z
+  defaultBranch: main
+  headSha: 9f28f7ee766b8aae50a7cd6f502f233ff77223b7
+  isTemplate: false
+  topics:
+    - knowledge-management
+    - markdown
+    - personal-knowledge-management
+    - note-taking
+    - end-user-programming
+    - lua
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 7
+    total: 44
+    deps: 860
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 17.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.943Z

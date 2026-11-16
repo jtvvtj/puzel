@@ -1,0 +1,51 @@
+{
+  "name": "sankey-chart",
+  "title": "Sankey Chart",
+  "description": "Sankey flow diagram for showing proportional flows between nodes - custom SVG implementation",
+  "library": "boldkit",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SankeyChart",
+  "files": [
+    "sankey-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "boldkit/chart"
+  ],
+  "props": {
+    "height": {
+      "type": "number"
+    },
+    "showTooltip": {
+      "type": "boolean"
+    },
+    "showLabels": {
+      "type": "boolean"
+    },
+    "ariaLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/sankey-chart",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

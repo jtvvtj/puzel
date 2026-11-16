@@ -1,0 +1,70 @@
+id: thewicklowwolf__lidify
+name: Lidify
+owner: TheWicklowWolf
+repo: TheWicklowWolf/Lidify
+url: https://github.com/TheWicklowWolf/Lidify
+homepage: null
+description: Music discovery tool that provides recommendations based on selected Lidarr artists, using Spotify or LastFM.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 614
+  forks: 12
+  openIssues: 0
+  pushedAt: 2026-10-12T06:31:03Z
+  createdAt: 2024-03-13T11:58:54Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.2.11
+    publishedAt: 2026-08-21T07:09:57Z
+  defaultBranch: main
+  headSha: f6bceffdfbf9d24c3799f6b5317d18ce3ac81e3d
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 11
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 9.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:49.706Z

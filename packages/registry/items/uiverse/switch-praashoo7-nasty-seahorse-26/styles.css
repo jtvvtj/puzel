@@ -1,0 +1,94 @@
+/* The switch - the box around the slider */
+.tgh-uiverse-switch-praashoo7-nasty-seahorse-26 .switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.8em;
+  height: 3.8em;
+}
+
+.tgh-uiverse-switch-praashoo7-nasty-seahorse-26 .torch {
+  margin-top: 0.9em;
+  margin-left: 0.95em;
+  width: 30px;
+  height: 30px;
+  transform: rotate(-45deg);
+}
+
+.tgh-uiverse-switch-praashoo7-nasty-seahorse-26 .slider .b {
+  position: relative;
+  top: -3.3em;
+  transform: rotate(270deg);
+}
+
+.tgh-uiverse-switch-praashoo7-nasty-seahorse-26 .slider .bling_85 {
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 3;
+  stroke-dashoffset: 15;
+  transition: all 0.3s ease;
+}
+
+/* Hide default HTML checkbox */
+.tgh-uiverse-switch-praashoo7-nasty-seahorse-26 .switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider */
+.tgh-uiverse-switch-praashoo7-nasty-seahorse-26 .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: .4s;
+  border-radius: 50%;
+  background-color: rgba(116, 115, 115, 0.2);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.tgh-uiverse-switch-praashoo7-nasty-seahorse-26 .chk_85:checked + .slider {
+  animation: tap-tgh-uiverse-switch-praashoo7-nasty-seahorse-26 0.3s linear forwards;
+}
+
+.tgh-uiverse-switch-praashoo7-nasty-seahorse-26 .chk_85:checked + .slider .bling_85 {
+  animation: bling_8561328-tgh-uiverse-switch-praashoo7-nasty-seahorse-26 0.3s linear forwards;
+  animation-delay: 0.2s;
+}
+
+.tgh-uiverse-switch-praashoo7-nasty-seahorse-26 .chk_85:checked + .slider {
+  background-color: #FFA133;
+}
+
+.tgh-uiverse-switch-praashoo7-nasty-seahorse-26 .chk_85:focus + .slider {
+  box-shadow: 0 0 1px #FFA133;
+}
+
+@keyframes bling_8561328-tgh-uiverse-switch-praashoo7-nasty-seahorse-26 {
+  50% {
+    stroke-dasharray: 3;
+    stroke-dashoffset: 12;
+  }
+
+  100% {
+    stroke-dasharray: 3;
+    stroke-dashoffset: 9;
+  }
+}
+
+@keyframes tap-tgh-uiverse-switch-praashoo7-nasty-seahorse-26 {
+  50% {
+    scale: 0.9;
+  }
+
+  100% {
+    scale: 1;
+  }
+}

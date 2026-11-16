@@ -1,0 +1,43 @@
+{
+  "name": "switch-galahhad-heavy-dog-14",
+  "title": "Interruptor Heavy Dog",
+  "description": "Interruptor de Uiverse.io creado por Galahhad. Etiquetas: material design, switch, light&dark.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "switch",
+    "light&dark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchGalahhadHeavyDog14",
+  "files": [
+    "switch-galahhad-heavy-dog-14.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Galahhad/heavy-dog-14",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Galahhad",
+    "attribution": "From Uiverse.io by Galahhad"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,74 @@
+id: redaxo__core
+name: core
+owner: redaxo
+repo: redaxo/core
+url: https://github.com/redaxo/core
+homepage: https://redaxo.org
+description: REDAXO, a PHP-based CMS since 2004. Both simple and flexible.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 356
+  forks: 115
+  openIssues: 50
+  pushedAt: 2026-11-12T03:22:49Z
+  createdAt: 2010-07-04T16:46:03Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - SCSS
+    - CSS
+    - Shell
+  latestRelease:
+    tag: 5.21.6
+    publishedAt: 2026-10-25T10:43:54Z
+  defaultBranch: 5.x
+  headSha: b94e7f1b5e909828ee0d0b73933e477a6f8f9bbe
+  isTemplate: false
+  topics:
+    - cms
+    - redaxo
+    - php
+    - simple
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 41
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 7.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:44.333Z

@@ -1,0 +1,84 @@
+id: allinurl__goaccess
+name: goaccess
+owner: allinurl
+repo: allinurl/goaccess
+url: https://github.com/allinurl/goaccess
+homepage: https://goaccess.io
+description: GoAccess is a real-time web log analyzer and interactive viewer that runs in a terminal in *nix systems or through your browser.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - dashboard
+  - analytics
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 21131
+  forks: 1212
+  openIssues: 438
+  pushedAt: 2026-11-13T03:54:38Z
+  createdAt: 2013-07-14T03:42:08Z
+  primaryLanguage: C
+  languages:
+    - C
+    - JavaScript
+    - Roff
+    - CSS
+    - HTML
+    - M4
+  latestRelease: null
+  defaultBranch: master
+  headSha: 6e890b584b8b36c445aa37dea83d7d5519d5fc46
+  isTemplate: false
+  topics:
+    - goaccess
+    - c
+    - real-time
+    - data-analysis
+    - analytics
+    - nginx
+    - apache
+    - webserver
+    - web-analytics
+    - monitoring
+    - dashboard
+    - command-line
+    - gdpr
+    - privacy
+    - cli
+    - tui
+    - google-analytics
+    - ncurses
+    - terminal
+    - caddy
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 21.9
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:34.456Z

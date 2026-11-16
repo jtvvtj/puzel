@@ -1,0 +1,43 @@
+{
+  "name": "terminal-2",
+  "title": "Terminal · variante 2",
+  "description": "Example showing a terminal with animated text and custom delays",
+  "library": "magicui",
+  "categories": [
+    "misc",
+    "text-animation"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "terminal"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "terminal-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/terminal"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/terminal",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

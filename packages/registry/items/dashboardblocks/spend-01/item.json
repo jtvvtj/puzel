@@ -1,0 +1,60 @@
+{
+  "name": "spend-01",
+  "title": "Spend 01",
+  "description": "Spend so far against the month's budget, with the projected month end and what is left to spend per day.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Spend1",
+  "files": [
+    "spend-01.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/kpi",
+    "dashboardblocks/spend",
+    "shadcn/card"
+  ],
+  "props": {
+    "budget": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "spent": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

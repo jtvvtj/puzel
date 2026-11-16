@@ -1,0 +1,47 @@
+{
+  "name": "loader-omar-alghaish-wicked-seahorse-54",
+  "title": "Loader Wicked Seahorse",
+  "description": "Loader de Uiverse.io creado por omar-alghaish. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderOmarAlghaishWickedSeahorse54",
+  "files": [
+    "loader-omar-alghaish-wicked-seahorse-54.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "loading..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/omar-alghaish/wicked-seahorse-54",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "omar-alghaish",
+    "attribution": "From Uiverse.io by omar-alghaish"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "delta-bar",
+  "title": "Delta Bar",
+  "description": "Bar growing left or right from the centre to show a +/− change",
+  "library": "cnippet",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "delta bar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DeltaBar",
+  "files": [
+    "delta-bar.tsx",
+    "chart-utils.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "cnippet/chart"
+  ],
+  "props": {
+    "value": {
+      "type": "number"
+    },
+    "invertDelta": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/delta-bar",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

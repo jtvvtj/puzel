@@ -1,0 +1,61 @@
+{
+  "name": "social-hover-card",
+  "title": "Social Hover Card",
+  "description": "A profile hover card: avatar/handle trigger that expands into a preview with stats, bio and a follow action.",
+  "library": "smoothui",
+  "categories": [
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "social-hover-card.tsx",
+    "people.ts",
+    "cast.ts",
+    "scenes.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "closeDelay": {
+      "type": "number",
+      "default": 150
+    },
+    "following": {
+      "type": "boolean"
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false
+    },
+    "openDelay": {
+      "type": "number",
+      "default": 350
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/social-hover-card",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

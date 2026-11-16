@@ -1,0 +1,89 @@
+id: mateeke__picture-frame
+name: picture-frame
+owner: MateEke
+repo: MateEke/picture-frame
+url: https://github.com/MateEke/picture-frame
+homepage: https://pictureframe.ekemate.hu
+description: "A self-hosted digital picture frame for the Raspberry Pi: a single Go binary that serves an HD slideshow and a browser admin UI, running entirely on your own network."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - media
+  - iot
+stack:
+  - sveltekit
+  - svelte
+  - go
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 91
+  forks: 6
+  openIssues: 0
+  pushedAt: 2026-11-08T07:30:01Z
+  createdAt: 2026-06-14T23:29:54Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Svelte
+    - Shell
+    - Makefile
+    - CSS
+  latestRelease:
+    tag: v1.3.2
+    publishedAt: 2026-11-02T14:39:19Z
+  defaultBranch: main
+  headSha: b7bfab87fed371af955c4200f1177fdfe7290f9a
+  isTemplate: false
+  topics:
+    - digital-picture-frame
+    - golang
+    - home-assistant
+    - immich
+    - iot
+    - kiosk
+    - mqtt
+    - photo-frame
+    - raspberry-pi
+    - raspberry-pi-zero
+    - self-hosted
+    - svelte
+    - sveltekit
+    - wayland
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 7
+    deps: 1025
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 2.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:38.378Z

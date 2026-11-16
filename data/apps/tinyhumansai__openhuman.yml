@@ -1,0 +1,84 @@
+id: tinyhumansai__openhuman
+name: openhuman
+owner: tinyhumansai
+repo: tinyhumansai/openhuman
+url: https://github.com/tinyhumansai/openhuman
+homepage: https://tinyhumans.ai/openhuman
+description: The fastest, cheapest, most efficient open-source agent harness. Run more than 500 agents on a $10 VPS.
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+stack:
+  - tauri
+  - rust
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 42691
+  forks: 4220
+  openIssues: 329
+  pushedAt: 2026-11-14T01:44:32Z
+  createdAt: 2026-02-18T20:01:27Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - Python
+  latestRelease:
+    tag: v0.64.15
+    publishedAt: 2026-10-09T05:08:30Z
+  defaultBranch: main
+  headSha: e9fbd982101f25249934c7996645eb8c90373740
+  isTemplate: false
+  topics:
+    - ai-agents
+    - llm
+    - local-first
+    - rust
+    - agent-orchestration
+    - ai-assistant
+    - desktop
+    - mcp
+    - personal-ai
+    - privacy
+    - second-brain
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 51
+    total: 168
+    deps: 2841
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 24.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:56.734Z

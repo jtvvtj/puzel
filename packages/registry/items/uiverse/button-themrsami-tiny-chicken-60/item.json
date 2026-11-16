@@ -1,0 +1,51 @@
+{
+  "name": "button-themrsami-tiny-chicken-60",
+  "title": "Botón Tiny Chicken",
+  "description": "Botón de Uiverse.io creado por themrsami. Etiquetas: simple, button, hover, rounded, dark, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "button",
+    "hover",
+    "rounded",
+    "dark",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonThemrsamiTinyChicken60",
+  "files": [
+    "button-themrsami-tiny-chicken-60.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Resume"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/themrsami/tiny-chicken-60",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "themrsami",
+    "attribution": "From Uiverse.io by themrsami"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

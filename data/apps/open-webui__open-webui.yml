@@ -1,0 +1,93 @@
+id: open-webui__open-webui
+name: open-webui
+owner: open-webui
+repo: open-webui/open-webui
+url: https://github.com/open-webui/open-webui
+homepage: https://openwebui.com
+description: User-friendly AI Interface (Supports Ollama, OpenAI API, ...)
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - sveltekit
+  - svelte
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - top
+  - awesome-selfhosted
+  - awesome-sveltekit
+  - github-search
+metrics:
+  stars: 158586
+  forks: 23057
+  openIssues: 258
+  pushedAt: 2026-11-13T23:28:30Z
+  createdAt: 2023-10-06T22:08:27Z
+  primaryLanguage: Svelte
+  languages:
+    - Svelte
+    - Python
+    - JavaScript
+    - TypeScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.13.3
+    publishedAt: 2026-11-08T23:48:24Z
+  defaultBranch: main
+  headSha: b0e6098e940942281d9c83f3529ea117287a3a22
+  isTemplate: false
+  topics:
+    - ollama
+    - ollama-webui
+    - llm
+    - webui
+    - self-hosted
+    - llm-ui
+    - llm-webui
+    - llms
+    - rag
+    - ai
+    - open-webui
+    - ui
+    - openai
+    - mcp
+    - openapi
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 12
+    criticalUnfixed: 2
+    high: 73
+    total: 253
+    deps: 1796
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:52.226Z

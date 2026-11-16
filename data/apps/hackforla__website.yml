@@ -1,0 +1,71 @@
+id: hackforla__website
+name: website
+owner: hackforla
+repo: hackforla/website
+url: https://github.com/hackforla/website
+homepage: https://www.hackforla.org
+description: Hack for LA's website
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 365
+  forks: 872
+  openIssues: 453
+  pushedAt: 2026-11-13T11:09:59Z
+  createdAt: 2018-04-18T03:47:42Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - SCSS
+  latestRelease:
+    tag: 2.0.0
+    publishedAt: 2019-05-14T07:30:48Z
+  defaultBranch: gh-pages
+  headSha: 214b7602a1a715ba94ac38b0ecbb88263f34e41b
+  isTemplate: false
+  topics:
+    - gh-pages
+    - jekyll
+    - docker-compose
+    - docker
+    - ghpages
+    - hack-for-la
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 5
+    deps: 31
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 7.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:27.303Z

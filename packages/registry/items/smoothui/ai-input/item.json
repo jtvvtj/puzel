@@ -1,0 +1,38 @@
+{
+  "name": "ai-input",
+  "title": "Ai Input",
+  "description": "Deprecated alias for morph-surface. Kept for one release so existing installs keep resolving.",
+  "library": "smoothui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MorphSurface",
+  "files": [
+    "ai-input.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "smoothui/morph-surface"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/ai-input",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

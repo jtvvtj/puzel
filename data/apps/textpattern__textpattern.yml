@@ -1,0 +1,77 @@
+id: textpattern__textpattern
+name: textpattern
+owner: textpattern
+repo: textpattern/textpattern
+url: https://github.com/textpattern/textpattern
+homepage: https://textpattern.com
+description: A flexible, elegant, fast and easy-to-use content management system written in PHP.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 884
+  forks: 110
+  openIssues: 77
+  pushedAt: 2026-11-13T22:37:35Z
+  createdAt: 2009-03-24T23:49:46Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - HTML
+    - Hack
+  latestRelease:
+    tag: 4.9.2
+    publishedAt: 2026-11-01T20:05:39Z
+  defaultBranch: dev
+  headSha: 397d9bd9b4d366f53a35e1d82b9be79362df0dbf
+  isTemplate: false
+  topics:
+    - cms
+    - content-management
+    - php
+    - textpattern
+    - platform
+    - content-management-system
+    - cmf
+    - cms-framework
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.6
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 11
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 6.9
+  ci: 0
+  license: 8
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:38.837Z

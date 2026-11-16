@@ -1,0 +1,55 @@
+{
+  "name": "xp-bar",
+  "title": "8-bit XP Bar",
+  "description": "A simple 8-bit XP bar component with level up animation",
+  "library": "8bitcn",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "XpBar",
+  "files": [
+    "xp-bar.tsx",
+    "progress.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "variant": {
+      "type": "select",
+      "options": [
+        "retro",
+        "default"
+      ]
+    },
+    "value": {
+      "type": "number"
+    },
+    "levelUpMessage": {
+      "type": "text",
+      "default": "LEVEL UP!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/xp-bar",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,77 @@
+id: nativescript-vue__nativescript-vue
+name: nativescript-vue
+owner: nativescript-vue
+repo: nativescript-vue/nativescript-vue
+url: https://github.com/nativescript-vue/nativescript-vue
+homepage: https://nativescript-vue.org/
+description: Native mobile applications using Vue and NativeScript.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+categories: []
+stack:
+  - vue
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - awesome-vue
+metrics:
+  stars: 6536
+  forks: 275
+  openIssues: 2
+  pushedAt: 2026-11-04T14:54:25Z
+  createdAt: 2017-04-17T23:49:17Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Vue
+    - CSS
+  latestRelease:
+    tag: v3.1.3
+    publishedAt: 2026-10-26T13:30:16Z
+  defaultBranch: main
+  headSha: fd59a78f3dbab20ca2700da23ecf434c027a5f7a
+  isTemplate: false
+  topics:
+    - nativescript
+    - vue
+    - nativescript-vue
+    - nativescript-plugin
+    - native
+    - android
+    - ios
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 6.4
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 91
+    total: 201
+    deps: 1761
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 17.6
+  recency: 20
+  scorecard: 9.6
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:35:51.748Z

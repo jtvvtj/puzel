@@ -1,0 +1,62 @@
+{
+  "name": "lead-dashboard",
+  "title": "Lead Dashboard",
+  "description": "Componente Lead Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AppSidebar",
+  "files": [
+    "lead-dashboard.tsx",
+    "KanbanCard.tsx",
+    "KanbanColumn.tsx",
+    "dashboardLayout.tsx",
+    "data.ts",
+    "kanbanBoardView.tsx",
+    "site-header.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@dnd-kit/core",
+    "@dnd-kit/sortable",
+    "@dnd-kit/utilities",
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "watermelon/avatar",
+    "watermelon/breadcrumb",
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/collapsible",
+    "watermelon/dialog",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/popover",
+    "watermelon/select",
+    "watermelon/separator",
+    "watermelon/tabs",
+    "shadcn/sidebar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

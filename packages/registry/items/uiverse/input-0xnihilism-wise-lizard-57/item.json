@@ -1,0 +1,45 @@
+{
+  "name": "input-0xnihilism-wise-lizard-57",
+  "title": "Campo Wise Lizard",
+  "description": "Campo de Uiverse.io creado por 0xnihilism. Etiquetas: 3d, input, username, brutalism, raw.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "input",
+    "username",
+    "brutalism",
+    "raw"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "Input0xnihilismWiseLizard57",
+  "files": [
+    "input-0xnihilism-wise-lizard-57.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/0xnihilism/wise-lizard-57",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "0xnihilism",
+    "attribution": "From Uiverse.io by 0xnihilism"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

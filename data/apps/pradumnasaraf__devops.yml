@@ -1,0 +1,89 @@
+id: pradumnasaraf__devops
+name: DevOps
+owner: Pradumnasaraf
+repo: Pradumnasaraf/DevOps
+url: https://github.com/Pradumnasaraf/DevOps
+homepage: https://devops.pradumnasaraf.dev
+description: I created this repository to keep my learning, notes, and code in one place for various tools in DevOps. Now, it's helping thousands of learners, practitioners, and professionals every day in their DevOps journey.
+kind: app
+platforms:
+  - web
+categories:
+  - docs
+  - devtools
+  - education
+stack:
+  - react
+  - docker
+  - kubernetes
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 3287
+  forks: 768
+  openIssues: 0
+  pushedAt: 2026-11-05T03:47:13Z
+  createdAt: 2022-10-17T18:45:13Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v2.7.0
+    publishedAt: 2026-04-03T15:31:40Z
+  defaultBranch: main
+  headSha: c3d4191fc7d28d78c45f1926ded91eac479149f1
+  isTemplate: false
+  topics:
+    - docker
+    - kubernetes
+    - yaml
+    - devops
+    - git
+    - networking
+    - grafana
+    - helm
+    - prometheus
+    - argocd
+    - gitops
+    - linux
+    - portainer
+    - bash-script
+    - jenkins
+    - ci-cd
+    - github-actions
+    - go
+    - docker-compose
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 2
+    total: 28
+    deps: 1230
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 15.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:53.563Z

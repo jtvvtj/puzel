@@ -1,0 +1,75 @@
+id: getsentry__self-hosted
+name: self-hosted
+owner: getsentry
+repo: getsentry/self-hosted
+url: https://github.com/getsentry/self-hosted
+homepage: https://develop.sentry.dev/self-hosted/
+description: Sentry, feature-complete and packaged up for low-volume deployments and proofs-of-concept
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 9654
+  forks: 1954
+  openIssues: 122
+  pushedAt: 2026-11-13T09:34:05Z
+  createdAt: 2016-02-11T21:19:52Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Python
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: 26.10.1
+    publishedAt: 2026-10-29T00:46:59Z
+  defaultBranch: master
+  headSha: a489128d2b752fc3b501404c5c923935953619e1
+  isTemplate: false
+  topics:
+    - sentry
+    - docker
+    - docker-compose
+    - on-premise
+    - self-hosted
+    - hacktoberfest
+    - tag-production
+    - fair-source
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 4
+    total: 12
+    deps: 47
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 19
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -4
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:47.965Z

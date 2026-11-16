@@ -1,0 +1,46 @@
+{
+  "name": "confetti-stars",
+  "title": "Confetti · stars",
+  "description": "Example showing star-shaped confetti animation.",
+  "library": "magicui",
+  "categories": [
+    "effect",
+    "button"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "confetti"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ConfettiStars",
+  "files": [
+    "confetti-stars.tsx"
+  ],
+  "dependencies": [
+    "canvas-confetti"
+  ],
+  "registryDependencies": [
+    "magicui/confetti",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/confetti",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

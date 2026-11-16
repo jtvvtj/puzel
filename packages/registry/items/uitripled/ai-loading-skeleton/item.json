@@ -1,0 +1,49 @@
+{
+  "name": "ai-loading-skeleton",
+  "title": "AI Loading Skeleton",
+  "description": "Loading state with diagonal shimmer gradient and opacity wave",
+  "library": "uitripled",
+  "categories": [
+    "loader",
+    "background",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AILoadingSkeleton",
+  "files": [
+    "ai-loading-skeleton.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "lines": {
+      "type": "number",
+      "label": "Líneas",
+      "default": 4,
+      "min": 1,
+      "max": 10,
+      "step": 1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

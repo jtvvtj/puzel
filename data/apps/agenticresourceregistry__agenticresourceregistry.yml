@@ -1,0 +1,89 @@
+id: agenticresourceregistry__agenticresourceregistry
+name: AgenticResourceRegistry
+owner: AgenticResourceRegistry
+repo: AgenticResourceRegistry/AgenticResourceRegistry
+url: https://github.com/AgenticResourceRegistry/AgenticResourceRegistry
+homepage: https://agenticresourceregistry.io/
+description: Share and discover coding agent resources across your team. Self-hosted, Apache 2.0, works with Claude Code, Kiro, Cursor, Codex, Pi and more.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 4297
+  forks: 1152
+  openIssues: 191
+  pushedAt: 2026-11-13T21:14:49Z
+  createdAt: 2026-03-30T16:05:36Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - HCL
+    - Shell
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v1.17.1
+    publishedAt: 2026-11-11T23:17:32Z
+  defaultBranch: main
+  headSha: dcd241cbb44f502fdc86ffc7c125193a8922d497
+  isTemplate: false
+  topics:
+    - cli-tool
+    - large-language-models
+    - open-source
+    - playground
+    - self-hosted
+    - agents
+    - claude-code
+    - cursor
+    - kiro
+    - antigravity
+    - cursor-ai
+    - insights
+    - analytics
+    - codex
+    - mcp
+    - registry
+    - skills
+    - pi
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 9.6
+  scorecardDate: 2026-11-13T04:44:06Z
+  scorecardVulns: 10
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 12
+    total: 29
+    deps: 733
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 16.1
+  recency: 20
+  scorecard: 14.4
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:02.813Z

@@ -1,0 +1,49 @@
+{
+  "name": "card-5",
+  "title": "Framed card with header",
+  "description": "Particle de Card de coss ui.",
+  "library": "coss",
+  "categories": [
+    "card",
+    "form"
+  ],
+  "tags": [
+    "card",
+    "form",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Card5",
+  "files": [
+    "p-card-5.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/button",
+    "coss/card",
+    "coss/field",
+    "coss/form",
+    "coss/input",
+    "coss/select"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

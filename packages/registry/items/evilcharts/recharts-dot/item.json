@@ -1,0 +1,55 @@
+{
+  "name": "recharts-dot",
+  "title": "Recharts Dot",
+  "description": "Componente Recharts Dot de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartDot",
+  "files": [
+    "recharts-dot.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "cx": {
+      "type": "number"
+    },
+    "cy": {
+      "type": "number"
+    },
+    "dataKey": {
+      "type": "text"
+    },
+    "chartId": {
+      "type": "text"
+    },
+    "fillOpacity": {
+      "type": "number"
+    },
+    "maskId": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

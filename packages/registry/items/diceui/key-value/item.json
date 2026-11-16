@@ -1,0 +1,107 @@
+{
+  "name": "key-value",
+  "title": "Key Value",
+  "description": "Componente Key Value de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "KeyValue",
+  "files": [
+    "key-value.tsx",
+    "use-ref-with-init.ts",
+    "use-value-as-ref.ts",
+    "visually-hidden-input.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input",
+    "shadcn/textarea"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "id": {
+      "type": "text"
+    },
+    "maxItems": {
+      "type": "number"
+    },
+    "minItems": {
+      "type": "number",
+      "default": 0
+    },
+    "keyPlaceholder": {
+      "type": "text",
+      "default": "Key"
+    },
+    "valuePlaceholder": {
+      "type": "text",
+      "default": "Value"
+    },
+    "name": {
+      "type": "text"
+    },
+    "allowDuplicateKeys": {
+      "type": "boolean",
+      "default": false
+    },
+    "enablePaste": {
+      "type": "boolean",
+      "default": true
+    },
+    "trim": {
+      "type": "boolean",
+      "default": true
+    },
+    "stripQuotes": {
+      "type": "boolean",
+      "default": true
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "value": {
+      "type": "text"
+    },
+    "key": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/key-value",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

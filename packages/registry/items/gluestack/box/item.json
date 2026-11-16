@@ -1,0 +1,73 @@
+{
+  "name": "box",
+  "title": "Box",
+  "description": "Contenedor base con relleno, fondo y borde. Aloja los tokens (colores claro/oscuro, radios, tipografía) de la librería.",
+  "library": "gluestack",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Box",
+  "files": [
+    "box.tsx",
+    "tokens.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "padding": {
+      "type": "number",
+      "label": "Relleno",
+      "default": 16,
+      "min": 0,
+      "max": 64
+    },
+    "background": {
+      "type": "select",
+      "label": "Fondo",
+      "options": [
+        "none",
+        "card",
+        "muted",
+        "primary"
+      ],
+      "default": "muted"
+    },
+    "bordered": {
+      "type": "boolean",
+      "label": "Borde",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/box",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "pattern-mrcool7-grumpy-lizard-36",
+  "title": "Patrón Grumpy Lizard",
+  "description": "Patrón de Uiverse.io creado por mRcOol7. Etiquetas: pink, black, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "pink",
+    "black",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternMrcool7GrumpyLizard36",
+  "files": [
+    "pattern-mrcool7-grumpy-lizard-36.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mRcOol7/grumpy-lizard-36",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mRcOol7",
+    "attribution": "From Uiverse.io by mRcOol7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,90 @@
+id: ridafkih__keeper.sh
+name: keeper.sh
+owner: ridafkih
+repo: ridafkih/keeper.sh
+url: https://github.com/ridafkih/keeper.sh
+homepage: https://www.keeper.sh
+description: Calendar sync tool & universal calendar MCP server. Aggregate, sync and control calendars on Google, Outlook, Office 365, iCloud, CalDAV or ICS.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack:
+  - nextjs
+  - typescript
+  - docker
+  - react
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1468
+  forks: 79
+  openIssues: 125
+  pushedAt: 2026-11-12T23:59:41Z
+  createdAt: 2025-12-23T07:16:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PLpgSQL
+    - Dockerfile
+    - CSS
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v2.31.0
+    publishedAt: 2026-11-11T01:28:54Z
+  defaultBranch: main
+  headSha: 327f56c637fd1970355b54ccc2ad41a47a723995
+  isTemplate: false
+  topics:
+    - bun
+    - calendar
+    - ical
+    - nextjs
+    - sync
+    - typescript
+    - ics
+    - caldav
+    - calendar-sync
+    - google-calendar
+    - icloud
+    - mcp
+    - mcp-server
+    - open-source
+    - outlook
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 4
+    total: 6
+    deps: 14
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -4
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:48.915Z

@@ -1,0 +1,41 @@
+{
+  "name": "switch-kareemtolan-tasty-snail-21",
+  "title": "Interruptor Tasty Snail",
+  "description": "Interruptor de Uiverse.io creado por KareemTolan. Etiquetas: switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchKareemtolanTastySnail21",
+  "files": [
+    "switch-kareemtolan-tasty-snail-21.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/KareemTolan/tasty-snail-21",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "KareemTolan",
+    "attribution": "From Uiverse.io by KareemTolan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

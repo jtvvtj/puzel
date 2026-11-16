@@ -1,0 +1,61 @@
+{
+  "name": "mousetrail",
+  "title": "Mousetrail",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ImageMouseTrail",
+  "files": [
+    "mousetrail.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "distance": {
+      "type": "number",
+      "label": "Distancia entre imágenes",
+      "default": 20,
+      "min": 5,
+      "max": 100
+    },
+    "maxNumberOfImages": {
+      "type": "number",
+      "label": "Máx. imágenes visibles",
+      "default": 5,
+      "min": 1,
+      "max": 15
+    },
+    "fadeAnimation": {
+      "type": "boolean",
+      "label": "Desvanecer",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/mousetrail",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

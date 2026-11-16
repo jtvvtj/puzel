@@ -1,0 +1,50 @@
+{
+  "name": "footer-01",
+  "title": "Footer 01",
+  "description": "A footer.",
+  "library": "eldora-ui",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "footer-01.tsx",
+    "footer.tsx",
+    "theme-toggler.tsx",
+    "next-link.tsx",
+    "icons.tsx",
+    "ping-dot.tsx",
+    "icons-radix-icons.tsx",
+    "logo.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/dropdown-menu"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/blocks",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

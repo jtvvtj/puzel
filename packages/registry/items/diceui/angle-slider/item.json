@@ -1,0 +1,93 @@
+{
+  "name": "angle-slider",
+  "title": "Angle Slider",
+  "description": "Componente Angle Slider de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AngleSlider",
+  "files": [
+    "angle-slider.tsx",
+    "use-ref-with-init.ts",
+    "use-value-as-ref.ts",
+    "visually-hidden-input.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "min": {
+      "type": "number",
+      "default": 0
+    },
+    "max": {
+      "type": "number",
+      "default": 100
+    },
+    "step": {
+      "type": "number",
+      "default": 1
+    },
+    "minStepsBetweenThumbs": {
+      "type": "number",
+      "default": 0
+    },
+    "size": {
+      "type": "number",
+      "default": 60
+    },
+    "thickness": {
+      "type": "number",
+      "default": 8
+    },
+    "startAngle": {
+      "type": "number",
+      "default": -90
+    },
+    "endAngle": {
+      "type": "number",
+      "default": 270
+    },
+    "form": {
+      "type": "text"
+    },
+    "name": {
+      "type": "text"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "inverted": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/angle-slider",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

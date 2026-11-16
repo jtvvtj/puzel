@@ -1,0 +1,52 @@
+{
+  "name": "button-mrez321-tame-squid-31",
+  "title": "Botón Tame Squid",
+  "description": "Botón de Uiverse.io creado por MRez321. Etiquetas: button, hover, animated, hover button, #button, button hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "hover",
+    "animated",
+    "hover button",
+    "#button",
+    "button hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonMrez321TameSquid31",
+  "files": [
+    "button-mrez321-tame-squid-31.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MRez321/tame-squid-31",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MRez321",
+    "attribution": "From Uiverse.io by MRez321"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

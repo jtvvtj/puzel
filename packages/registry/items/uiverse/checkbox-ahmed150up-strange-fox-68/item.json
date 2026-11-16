@@ -1,0 +1,43 @@
+{
+  "name": "checkbox-ahmed150up-strange-fox-68",
+  "title": "Checkbox Strange Fox",
+  "description": "Checkbox de Uiverse.io creado por ahmed150up. Etiquetas: checkbox, star.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "star"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxAhmed150upStrangeFox68",
+  "files": [
+    "checkbox-ahmed150up-strange-fox-68.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ahmed150up/strange-fox-68",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ahmed150up",
+    "attribution": "From Uiverse.io by ahmed150up"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

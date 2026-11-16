@@ -1,0 +1,48 @@
+{
+  "name": "switch-mrhyddenn-silly-starfish-53",
+  "title": "Interruptor Silly Starfish",
+  "description": "Interruptor de Uiverse.io creado por mrhyddenn. Etiquetas: skeuomorphism, switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "skeuomorphism",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchMrhyddennSillyStarfish53",
+  "files": [
+    "switch-mrhyddenn-silly-starfish-53.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "0"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mrhyddenn/silly-starfish-53",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mrhyddenn",
+    "attribution": "From Uiverse.io by mrhyddenn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

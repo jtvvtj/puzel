@@ -1,0 +1,75 @@
+id: docker-mailserver__docker-mailserver
+name: docker-mailserver
+owner: docker-mailserver
+repo: docker-mailserver/docker-mailserver
+url: https://github.com/docker-mailserver/docker-mailserver
+homepage: https://docker-mailserver.github.io/docker-mailserver/latest/
+description: Production-ready fullstack but simple mail server (SMTP, IMAP, LDAP, Antispam, Antivirus, etc.) running inside a container.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 19751
+  forks: 2136
+  openIssues: 87
+  pushedAt: 2026-11-11T18:50:38Z
+  createdAt: 2015-03-28T14:56:28Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Dockerfile
+    - Makefile
+    - BitBake
+    - Python
+    - C++
+  latestRelease:
+    tag: v17.0.0
+    publishedAt: 2026-11-05T23:51:12Z
+  defaultBranch: master
+  headSha: 08b3cf3bb2363abdd8cc1cc7cebaea1cd95340e0
+  isTemplate: false
+  topics:
+    - mailserver
+    - mail
+    - postfix
+    - dovecot
+    - ldap
+    - fail2ban
+    - imap
+    - smtp
+    - container
+    - rspamd
+    - pop3
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 21.6
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:43.041Z

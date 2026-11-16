@@ -1,0 +1,56 @@
+{
+  "name": "forms-01",
+  "title": "Forms 01",
+  "description": "A form with fields grouped into titled sections and a save bar that appears while there are unsaved changes.",
+  "library": "dashboardblocks",
+  "categories": [
+    "form",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Forms1",
+  "files": [
+    "forms-01.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/forms",
+    "dashboardblocks/option-select",
+    "shadcn/field",
+    "shadcn/input",
+    "shadcn/switch",
+    "shadcn/textarea"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "domain": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -72,6 +72,10 @@ export const CATEGORY_LABELS: Record<string, string> = {
  * Sanea props que llegan por URL o postMessage: solo keys declaradas en item.props/defaultProps,
  * solo valores primitivos (string/number/boolean), sin handlers ni URLs javascript:.
  */
+const URL_PROP = /(href|src|url|link|image|img|poster|action|avatar|logo|background)$/i
+const SAFE_SCHEMES = new Set(['http', 'https', 'mailto', 'tel'])
+const DANGEROUS_SCHEMES = new Set(['javascript', 'vbscript', 'data', 'file', 'blob'])
+
 export function sanitizeProps(item: ManifestEntry, raw: unknown): Record<string, unknown> {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
   const allowed = new Set([...Object.keys(item.props), ...Object.keys(item.defaultProps)])
@@ -79,7 +83,13 @@ export function sanitizeProps(item: ManifestEntry, raw: unknown): Record<string,
   for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
     if (!allowed.has(k) || /^on[A-Z]/.test(k) || k === 'dangerouslySetInnerHTML' || k === 'ref' || k === 'key') continue
     if (typeof v === 'string') {
-      if (/^\s*(javascript|vbscript|data:text\/html)/i.test(v)) continue
+      // se quitan caracteres de control/espacios antes de mirar el esquema (evita "java\tscript:")
+      const compact = v.replace(/[\u0000-\u0020\u007f-\u009f]/g, '')
+      const scheme = compact.match(/^([a-z][a-z0-9+.-]*):/i)?.[1]?.toLowerCase()
+      if (URL_PROP.test(k)) {
+        // props tipo URL: allowlist de esquemas (rutas relativas sin esquema permitidas)
+        if (scheme && !SAFE_SCHEMES.has(scheme)) continue
+      } else if (scheme && DANGEROUS_SCHEMES.has(scheme)) continue
       out[k] = v
     } else if (typeof v === 'number' || typeof v === 'boolean') out[k] = v
     else if (v === null || v === undefined) out[k] = undefined

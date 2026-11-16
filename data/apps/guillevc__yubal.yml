@@ -1,0 +1,83 @@
+id: guillevc__yubal
+name: yubal
+owner: guillevc
+repo: guillevc/yubal
+url: https://github.com/guillevc/yubal
+homepage: null
+description: Self-hosted YouTube Music downloader. Tags, organizes, and keeps playlists in sync.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - fastapi
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1756
+  forks: 69
+  openIssues: 40
+  pushedAt: 2026-11-08T05:52:42Z
+  createdAt: 2025-12-29T14:14:08Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Just
+    - CSS
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v0.10.0
+    publishedAt: 2026-08-18T19:33:59Z
+  defaultBranch: master
+  headSha: 4890cb89f9a3545b0a4f302fb8f5eaa62309bc2b
+  isTemplate: false
+  topics:
+    - docker
+    - fastapi
+    - homelab
+    - metadata
+    - music-downloader
+    - playlist
+    - python
+    - self-hosted
+    - youtube-music
+    - yt-dlp
+    - sync
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 2
+    total: 10
+    deps: 69
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -7
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:32.610Z

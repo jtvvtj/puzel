@@ -1,0 +1,9 @@
+{
+  "library": "tailark",
+  "title": "Tailark",
+  "url": "https://tailark.com",
+  "repo": "https://github.com/tailark/blocks",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Bloques de marketing open source para shadcn/ui (Méschac Irung). Kits Dusk (oscuro), Mist (claro índigo) y Veil (cálido), base Radix. Solo el registry público MIT; Tailark Pro no se incluye."
+}

@@ -1,0 +1,41 @@
+{
+  "name": "duolingo",
+  "title": "Duolingo",
+  "description": "Duolingo-style 3D press button with depth and bounce on click.",
+  "library": "animata",
+  "categories": [
+    "button",
+    "3d"
+  ],
+  "tags": [
+    "animata",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Duolingo",
+  "files": [
+    "duolingo.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/button/duolingo",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

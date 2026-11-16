@@ -1,0 +1,91 @@
+id: 291-group__lan-orangutan
+name: LAN-Orangutan
+owner: 291-Group
+repo: 291-Group/LAN-Orangutan
+url: https://github.com/291-Group/LAN-Orangutan
+homepage: https://LANOrangutan.com
+description: LAN-Orangutan is a self-hosted network discovery tool. Find every device on your LAN, label and group them, snapshot your network and compare it later, and get flagged when something unexpected shows up. Single binary, no setup, Tailscale built in. Built by 291 Group.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - dashboard
+  - analytics
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1159
+  forks: 64
+  openIssues: 3
+  pushedAt: 2026-10-31T13:21:28Z
+  createdAt: 2025-12-29T13:32:02Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - CSS
+    - JavaScript
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: v3.4.2
+    publishedAt: 2026-10-18T16:49:55Z
+  defaultBranch: main
+  headSha: 110c893eac0b0eaef3212464a08d2ea64cedbdc1
+  isTemplate: false
+  topics:
+    - homelab
+    - internet-of-things
+    - networking
+    - selfhosted
+    - cli
+    - device-discovery
+    - golang
+    - lan
+    - network-discovery
+    - network-monitoring
+    - network-monitoring-tool
+    - network-scanner
+    - nmap
+    - security
+    - self-hosted
+    - tailscale
+    - tailscale-network
+    - web-dashboard
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 4
+    deps: 4
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:52.753Z

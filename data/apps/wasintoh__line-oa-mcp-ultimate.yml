@@ -1,0 +1,79 @@
+id: wasintoh__line-oa-mcp-ultimate
+name: line-oa-mcp-ultimate
+owner: wasintoh
+repo: wasintoh/line-oa-mcp-ultimate
+url: https://github.com/wasintoh/line-oa-mcp-ultimate
+homepage: https://www.npmjs.com/package/line-oa-mcp-ultimate
+description: "Talk to your LINE Official Account through AI — broadcasts, Flex & tappable Rich Messages, Thai-ready rich menus, coupons, insights, LINE Shopping. New in 2.2: attach a picture, say send — zero hosting setup, verified before success. 51 tools (37+14), multi-OA. Works with Claude Cowork, Claude Code, Cursor, Codex & any MCP host."
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+  - chat
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 102
+  forks: 30
+  openIssues: 0
+  pushedAt: 2026-08-24T09:28:13Z
+  createdAt: 2026-05-29T03:18:49Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: v2.2.2
+    publishedAt: 2026-08-05T16:51:30Z
+  defaultBranch: main
+  headSha: 9fdf27a1a08c126465078556d0f4582e82519b05
+  isTemplate: false
+  topics:
+    - ai-agent
+    - claude
+    - claude-mcp
+    - cursor
+    - line
+    - line-bot
+    - line-messaging-api
+    - line-oa
+    - line-official-account
+    - marketing-automation
+    - mcp
+    - mcp-server
+    - model-context-protocol
+    - thai
+    - typescript
+    - ecommerce
+    - line-shopping
+    - myshop
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 2.6
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:05:39.119Z

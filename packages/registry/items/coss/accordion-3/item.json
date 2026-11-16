@@ -1,0 +1,42 @@
+{
+  "name": "accordion-3",
+  "title": "Accordion allowing multiple panels open",
+  "description": "Particle de Accordion de coss ui.",
+  "library": "coss",
+  "categories": [
+    "faq"
+  ],
+  "tags": [
+    "accordion",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Accordion3",
+  "files": [
+    "p-accordion-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/accordion"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

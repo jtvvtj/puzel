@@ -1,0 +1,70 @@
+{
+  "name": "auth-05",
+  "title": "Auth 05",
+  "description": "One form to sign in or sign up, with Google, X and GitHub on one row, a password you can show, and a switch at the bottom that unfolds the sign-up fields and a password strength meter.",
+  "library": "dashboardblocks",
+  "categories": [
+    "auth",
+    "toggle",
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Auth5",
+  "files": [
+    "auth-05.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/auth",
+    "dashboardblocks/brand-logos",
+    "dashboardblocks/forms",
+    "dashboardblocks/rolling-text",
+    "shadcn/button",
+    "shadcn/field",
+    "shadcn/input"
+  ],
+  "props": {
+    "focusOnMount": {
+      "type": "boolean"
+    },
+    "forgotPasswordHref": {
+      "type": "text"
+    },
+    "email": {
+      "type": "text"
+    },
+    "name": {
+      "type": "text"
+    },
+    "password": {
+      "type": "text"
+    },
+    "productName": {
+      "type": "text"
+    },
+    "signUpNote": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

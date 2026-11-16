@@ -1,0 +1,53 @@
+{
+  "name": "card-abhusha08-happy-cougar-51",
+  "title": "Tarjeta Happy Cougar",
+  "description": "Tarjeta de Uiverse.io creado por abhusha08. Etiquetas: flashy, gradient, button, card, hover, hover effect, buttons.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "flashy",
+    "gradient",
+    "button",
+    "card",
+    "hover",
+    "hover effect",
+    "buttons"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAbhusha08HappyCougar51",
+  "files": [
+    "card-abhusha08-happy-cougar-51.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "OPS TEAM"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/abhusha08/happy-cougar-51",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "abhusha08",
+    "attribution": "From Uiverse.io by abhusha08"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

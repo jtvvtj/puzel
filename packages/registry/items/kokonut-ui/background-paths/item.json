@@ -1,0 +1,57 @@
+{
+  "name": "background-paths",
+  "title": "Background Paths",
+  "description": "A ribbon of lines in one color that keeps flowing at any size and parts around the cursor.",
+  "library": "kokonut-ui",
+  "categories": [
+    "background",
+    "hero"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BackgroundPaths",
+  "files": [
+    "background-paths.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "count": {
+      "type": "number"
+    },
+    "spread": {
+      "type": "number"
+    },
+    "angle": {
+      "type": "number"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "interactive": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/background-paths",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "button-gamerlord295-polite-husky-38",
+  "title": "Botón Polite Husky",
+  "description": "Botón de Uiverse.io creado por gamerlord295. Etiquetas: simple, icon, white, black, button, hover, github, svg.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "icon",
+    "white",
+    "black",
+    "button",
+    "hover",
+    "github",
+    "svg"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonGamerlord295PoliteHusky38",
+  "files": [
+    "button-gamerlord295-polite-husky-38.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gamerlord295/polite-husky-38",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gamerlord295",
+    "attribution": "From Uiverse.io by gamerlord295"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "disclose-image",
+  "title": "Disclose Image",
+  "description": "Reveal the image using a sliding door-like effect",
+  "library": "animata",
+  "categories": [
+    "media",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "image"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DiscloseImage",
+  "files": [
+    "disclose-image.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "src": {
+      "type": "textarea",
+      "label": "Imagen (URL)",
+      "default": "https://plus.unsplash.com/premium_vector-1689096860582-07eee139f9f1?bg=FFFFFF&w=800&auto=format&fit=crop&q=100&ixlib=rb-4.0.3"
+    },
+    "alt": {
+      "type": "text",
+      "label": "Texto alternativo",
+      "default": "Una imagen preciosa"
+    },
+    "doorClassName": {
+      "type": "text",
+      "label": "Door Class Name",
+      "default": "bg-yellow-200"
+    },
+    "vertical": {
+      "type": "boolean",
+      "label": "Vertical",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/image/disclose-image",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

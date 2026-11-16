@@ -1,0 +1,90 @@
+id: featbit__featbit
+name: featbit
+owner: featbit
+repo: featbit/featbit
+url: https://github.com/featbit/featbit
+homepage: https://www.featbit.co/
+description: Enterprise-grade feature flag platform that you can self-host. Get started - free.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - dotnet
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1988
+  forks: 151
+  openIssues: 34
+  pushedAt: 2026-11-13T14:02:56Z
+  createdAt: 2022-08-28T14:00:26Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - TypeScript
+    - PowerShell
+    - Python
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: 6.1.1
+    publishedAt: 2026-11-08T07:12:29Z
+  defaultBranch: main
+  headSha: 92a0952345d5003379d9f202f8b68b42f29bdded
+  isTemplate: false
+  topics:
+    - dotnet
+    - feature-management
+    - remote-config
+    - csharp
+    - python
+    - typescript
+    - ab-testing
+    - experimentation
+    - feature-flags
+    - continuous-delivery
+    - feature-toggles
+    - release-as-code
+    - self-hosted
+    - entitlement
+    - ab-test
+    - asp-net-core
+    - progressive-delivery
+    - feature
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 16
+    criticalUnfixed: 0
+    high: 79
+    total: 269
+    deps: 1094
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:00.491Z

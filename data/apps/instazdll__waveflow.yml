@@ -1,0 +1,95 @@
+id: instazdll__waveflow
+name: WaveFlow
+owner: InstaZDLL
+repo: InstaZDLL/WaveFlow
+url: https://github.com/InstaZDLL/WaveFlow
+homepage: https://waveflow.app
+description: 🌊 WaveFlow — a local-first music player for Windows, macOS & Linux. Hi-Res audio, AutoMix, word-synced lyrics, smart playlists, beautiful themes and plugins. No account or subscription.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - saas
+  - media
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 99
+  forks: 6
+  openIssues: 1
+  pushedAt: 2026-11-14T07:28:12Z
+  createdAt: 2026-04-09T06:57:56Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - CSS
+    - Python
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v2.0.2
+    publishedAt: 2026-11-13T07:38:04Z
+  defaultBranch: main
+  headSha: cbf00cec8cf5d3245537ef7e6ccc894f2c1a6b1f
+  isTemplate: false
+  topics:
+    - audio-player
+    - desktop-app
+    - dlna
+    - dsd
+    - flac
+    - hi-res-audio
+    - lyrics
+    - music-player
+    - rust
+    - tauri
+    - bit-perfect
+    - crossfade
+    - gapless-playback
+    - local-first
+    - music-library
+    - musicbrainz
+    - offline-music
+    - plugins
+    - smart-playlists
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 7
+    deps: 1206
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 2.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:48:44.761Z

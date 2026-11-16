@@ -1,0 +1,57 @@
+{
+  "name": "timeline-3",
+  "title": "Línea de tiempo 3",
+  "description": "Línea de tiempo de Mamba UI (componente timeline3), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "timeline"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Timeline3",
+  "files": [
+    "timeline-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "December, 2020"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Over the years, I’ve been curating my list of favorite tools, apps, and independent software. Let me know what else I should try!"
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Do something"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/timeline",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

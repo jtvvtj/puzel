@@ -1,0 +1,47 @@
+{
+  "name": "card-sssynk-proud-emu-10",
+  "title": "Tarjeta Proud Emu",
+  "description": "Tarjeta de Uiverse.io creado por sssynk. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSssynkProudEmu10",
+  "files": [
+    "card-sssynk-proud-emu-10.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Select This Plan"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sssynk/proud-emu-10",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sssynk",
+    "attribution": "From Uiverse.io by sssynk"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

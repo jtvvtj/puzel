@@ -1,0 +1,48 @@
+{
+  "name": "input-javierbarroso-breezy-fireant-74",
+  "title": "Campo Breezy Fireant",
+  "description": "Campo de Uiverse.io creado por javierBarroso. Etiquetas: blue, purple, input, dark, search, modern, neon, transition.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "blue",
+    "purple",
+    "input",
+    "dark",
+    "search",
+    "modern",
+    "neon",
+    "transition"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputJavierbarrosoBreezyFireant74",
+  "files": [
+    "input-javierbarroso-breezy-fireant-74.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/javierBarroso/breezy-fireant-74",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "javierBarroso",
+    "attribution": "From Uiverse.io by javierBarroso"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

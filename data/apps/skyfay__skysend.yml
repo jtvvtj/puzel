@@ -1,0 +1,80 @@
+id: skyfay__skysend
+name: SkySend
+owner: Skyfay
+repo: Skyfay/SkySend
+url: https://github.com/Skyfay/SkySend
+homepage: https://skysend.app
+description: Minimalist, end-to-end encrypted, self-hostable file and note sharing. Zero-knowledge server - files and notes are encrypted in the browser before upload. No accounts, no telemetry, built for speed and security.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - files
+stack:
+  - react
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 461
+  forks: 26
+  openIssues: 1
+  pushedAt: 2026-11-10T17:07:09Z
+  createdAt: 2026-04-06T17:24:04Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - MDX
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v3.3.0
+    publishedAt: 2026-11-10T17:17:18Z
+  defaultBranch: main
+  headSha: 9e7d209362c117a44db22f7135528bdcd671350c
+  isTemplate: false
+  topics:
+    - aes-256-gcm
+    - docker
+    - encryption
+    - end-to-end-encryption
+    - file-sharing
+    - privacy
+    - react
+    - self-hosted
+    - typescript
+    - zero-knowledge
+    - s3-storage
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:49.378Z

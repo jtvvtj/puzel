@@ -1,0 +1,49 @@
+{
+  "name": "button-mrcool7-rotten-yak-63",
+  "title": "Botón Rotten Yak",
+  "description": "Botón de Uiverse.io creado por mRcOol7. Etiquetas: button, #button, button hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "#button",
+    "button hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonMrcool7RottenYak63",
+  "files": [
+    "button-mrcool7-rotten-yak-63.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mRcOol7/rotten-yak-63",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mRcOol7",
+    "attribution": "From Uiverse.io by mRcOol7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "novatrix-background",
+  "title": "Novatrix Background",
+  "description": "A novatrix background component.",
+  "library": "eldora-ui",
+  "categories": [
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "novatrix-background.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "ogl"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "speed": {
+      "type": "number"
+    },
+    "amplitude": {
+      "type": "number"
+    },
+    "mouseReact": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/novatrix-background",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

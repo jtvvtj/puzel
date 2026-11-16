@@ -1,0 +1,84 @@
+id: slaveoftime__open-relay
+name: open-relay
+owner: slaveOftime
+repo: slaveOftime/open-relay
+url: https://github.com/slaveOftime/open-relay
+homepage: null
+description: oly runs coding agents and long-running commands in persistent, supervised terminal sessions. The daemon owns the PTY, so you can close your terminal and come back from the browser or your phone.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - rust
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 110
+  forks: 13
+  openIssues: 0
+  pushedAt: 2026-11-12T03:38:05Z
+  createdAt: 2026-03-08T15:27:15Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Python
+    - HTML
+    - PowerShell
+    - CSS
+  latestRelease:
+    tag: v0.5.0
+    publishedAt: 2026-10-28T03:02:48Z
+  defaultBranch: main
+  headSha: 479f9f14dc2213bbfdc3c8ad3f997ab149ed7986
+  isTemplate: false
+  topics:
+    - agentops
+    - ai-agents
+    - cli
+    - pty
+    - rust
+    - session-management
+    - claude-code
+    - codex-cli
+    - copilot
+    - gemini-cli
+    - opencode
+    - developer-tools
+    - human-in-the-loop
+    - self-hosted
+    - terminal
+    - tmux
+    - tui
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 2.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:45.155Z

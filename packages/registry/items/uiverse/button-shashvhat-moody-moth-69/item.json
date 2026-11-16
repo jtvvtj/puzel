@@ -1,0 +1,51 @@
+{
+  "name": "button-shashvhat-moody-moth-69",
+  "title": "Botón Moody Moth",
+  "description": "Botón de Uiverse.io creado por Shashvhat. Etiquetas: simple, animation, button, hover, neon.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "button",
+    "hover",
+    "neon"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonShashvhatMoodyMoth69",
+  "files": [
+    "button-shashvhat-moody-moth-69.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Shashvhat/moody-moth-69",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Shashvhat",
+    "attribution": "From Uiverse.io by Shashvhat"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

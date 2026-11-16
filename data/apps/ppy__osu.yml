@@ -1,0 +1,75 @@
+id: ppy__osu
+name: osu
+owner: ppy
+repo: ppy/osu
+url: https://github.com/ppy/osu
+homepage: https://osu.ppy.sh
+description: rhythm is just a *click* away!
+kind: app
+platforms:
+  - web
+categories:
+  - games
+stack:
+  - dotnet
+license: MIT
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 19405
+  forks: 2887
+  openIssues: 1497
+  pushedAt: 2026-11-13T15:46:21Z
+  createdAt: 2014-07-31T04:26:30Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - PowerShell
+    - Shell
+    - GLSL
+    - RenderScript
+  latestRelease:
+    tag: 2026.1005.0-lazer
+    publishedAt: 2026-10-05T07:39:28Z
+  defaultBranch: master
+  headSha: e852dd8f0b6263d738fca00f2d68bf747ff35eef
+  isTemplate: false
+  topics:
+    - osu
+    - rhythm
+    - game
+    - beatmap
+    - catch
+    - mania
+    - taiko
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 6
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 3
+    deps: 35
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 21.6
+  recency: 20
+  scorecard: 9
+  ci: 2
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:39:13.668Z

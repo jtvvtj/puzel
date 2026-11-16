@@ -1,0 +1,42 @@
+{
+  "name": "loader-lenin55-sour-chipmunk-96",
+  "title": "Loader Sour Chipmunk",
+  "description": "Loader de Uiverse.io creado por lenin55. Etiquetas: material design, loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderLenin55SourChipmunk96",
+  "files": [
+    "loader-lenin55-sour-chipmunk-96.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/lenin55/sour-chipmunk-96",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "lenin55",
+    "attribution": "From Uiverse.io by lenin55"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,92 @@
+id: expo__expo
+name: expo
+owner: expo
+repo: expo/expo
+url: https://github.com/expo/expo
+homepage: https://docs.expo.dev
+description: An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - open-source-ios-apps
+  - awesome-react-native
+  - github-search
+metrics:
+  stars: 53532
+  forks: 15089
+  openIssues: 354
+  pushedAt: 2026-11-14T00:39:35Z
+  createdAt: 2016-08-15T17:14:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Swift
+    - Kotlin
+    - JavaScript
+    - Objective-C
+    - C++
+  latestRelease:
+    tag: expo-template-tabs@58.0.34
+    publishedAt: 2026-11-12T16:40:19Z
+  defaultBranch: main
+  headSha: 696b087dc08f27e0836409f4a736679bcbde194f
+  isTemplate: false
+  topics:
+    - mobile
+    - expo
+    - native
+    - web
+    - universal
+    - react
+    - android
+    - ios
+    - app-framework
+    - web-framework
+    - native-apps
+    - javascript
+    - framework
+    - frontend
+    - react-native
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.6
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 86
+    total: 199
+    deps: 2980
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 8.4
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:21.139Z

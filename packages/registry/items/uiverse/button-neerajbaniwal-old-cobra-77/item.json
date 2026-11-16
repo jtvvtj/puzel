@@ -1,0 +1,44 @@
+{
+  "name": "button-neerajbaniwal-old-cobra-77",
+  "title": "Botón Old Cobra",
+  "description": "Botón de Uiverse.io creado por neerajbaniwal. Etiquetas: button, hover button, button hover effect, 2d button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "hover button",
+    "button hover effect",
+    "2d button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonNeerajbaniwalOldCobra77",
+  "files": [
+    "button-neerajbaniwal-old-cobra-77.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/neerajbaniwal/old-cobra-77",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "neerajbaniwal",
+    "attribution": "From Uiverse.io by neerajbaniwal"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

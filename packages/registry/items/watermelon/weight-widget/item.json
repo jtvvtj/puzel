@@ -1,0 +1,51 @@
+{
+  "name": "weight-widget",
+  "title": "Weight Widget",
+  "description": "A tactile, sliding scale component designed for precise weight input with a premium haptic feel.",
+  "library": "watermelon",
+  "categories": [
+    "input",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WeightWidget",
+  "files": [
+    "weight-widget.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "next-themes"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "initialValue": {
+      "type": "number"
+    },
+    "min": {
+      "type": "number"
+    },
+    "max": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

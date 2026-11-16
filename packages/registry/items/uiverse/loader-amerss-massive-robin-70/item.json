@@ -1,0 +1,49 @@
+{
+  "name": "loader-amerss-massive-robin-70",
+  "title": "Loader Massive Robin",
+  "description": "Loader de Uiverse.io creado por Amerss. Etiquetas: loader, smooth, code, colorful.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "smooth",
+    "code",
+    "colorful"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderAmerssMassiveRobin70",
+  "files": [
+    "loader-amerss-massive-robin-70.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Loading"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Amerss/massive-robin-70",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Amerss",
+    "attribution": "From Uiverse.io by Amerss"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

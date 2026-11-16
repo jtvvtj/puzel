@@ -1,0 +1,43 @@
+{
+  "name": "pattern-milegelu-perfect-fox-0",
+  "title": "Patrón Perfect Fox",
+  "description": "Patrón de Uiverse.io creado por milegelu. Etiquetas: simple, black, clean.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "black",
+    "clean"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternMilegeluPerfectFox0",
+  "files": [
+    "pattern-milegelu-perfect-fox-0.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/milegelu/perfect-fox-0",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "milegelu",
+    "attribution": "From Uiverse.io by milegelu"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

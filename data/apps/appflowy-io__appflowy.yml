@@ -1,0 +1,90 @@
+id: appflowy-io__appflowy
+name: AppFlowy
+owner: AppFlowy-IO
+repo: AppFlowy-IO/AppFlowy
+url: https://github.com/AppFlowy-IO/AppFlowy
+homepage: https://appflowy.com
+description: Bring projects, wikis, and teams together with AI. AppFlowy is the AI collaborative workspace where you achieve more without losing control of your data. The leading open source Notion alternative.
+kind: app
+platforms:
+  - desktop
+  - ios
+  - android
+  - web
+categories:
+  - blog-cms
+  - docs
+  - productivity
+  - analytics
+  - ai
+stack:
+  - flutter
+license: AGPL-3.0
+sources:
+  - top
+  - awesome-selfhosted
+  - awesome-flutter
+metrics:
+  stars: 78875
+  forks: 6269
+  openIssues: 956
+  pushedAt: 2026-11-02T23:40:52Z
+  createdAt: 2021-06-16T12:56:48Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Rust
+    - C++
+    - Shell
+    - CMake
+    - HTML
+  latestRelease:
+    tag: 0.15.0
+    publishedAt: 2026-11-02T23:40:52Z
+  defaultBranch: main
+  headSha: 8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93
+  isTemplate: false
+  topics:
+    - content-management
+    - content-services
+    - wiki
+    - project-management
+    - team-collaboration
+    - blog
+    - documentation
+    - note-taking
+    - task-management
+    - confluence-alternative
+    - notion-alternative
+    - flutter
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 15
+    total: 153
+    deps: 1086
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.916Z

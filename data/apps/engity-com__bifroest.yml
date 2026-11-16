@@ -1,0 +1,81 @@
+id: engity-com__bifroest
+name: bifroest
+owner: engity-com
+repo: engity-com/bifroest
+url: https://github.com/engity-com/bifroest
+homepage: https://bifroest.engity.org
+description: "SSH server and gateway for standard SSH clients: OIDC Device Authorization, Docker/Kubernetes sessions, verifiable audit and recording."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - auth
+stack:
+  - go
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 87
+  forks: 2
+  openIssues: 1
+  pushedAt: 2026-11-13T21:55:54Z
+  createdAt: 2024-07-01T06:34:10Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Python
+    - Go Template
+  latestRelease:
+    tag: v0.7.7
+    publishedAt: 2026-09-04T18:26:26Z
+  defaultBranch: main
+  headSha: 9ec6ca2e5fd5a91ecdd05e6c9d62d388c8c109c7
+  isTemplate: false
+  topics:
+    - bastion
+    - oidc
+    - openid-connect
+    - ssh
+    - ssh-server
+    - sshd
+    - sso
+    - jumphost
+    - container
+    - docker
+    - kubernetes
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 204
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:04.265Z

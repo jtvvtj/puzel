@@ -1,0 +1,64 @@
+id: wodby__docker4drupal
+name: docker4drupal
+owner: wodby
+repo: wodby/docker4drupal
+url: https://github.com/wodby/docker4drupal
+homepage: https://wodby.com/docker4drupal
+description: Docker-based Drupal stack
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1265
+  forks: 520
+  openIssues: 131
+  pushedAt: 2026-11-14T02:06:52Z
+  createdAt: 2016-07-13T09:00:41Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Makefile
+    - PHP
+  latestRelease:
+    tag: 6.2.16
+    publishedAt: 2026-11-06T11:39:23Z
+  defaultBranch: master
+  headSha: 1a41c0d242cc86eec224739136bbc233bf94eb37
+  isTemplate: false
+  topics:
+    - drupal
+    - docker
+    - docker-compose
+    - alpine
+    - arm64
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.4
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 11.7
+  recency: 20
+  scorecard: 5.1
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:09.374Z

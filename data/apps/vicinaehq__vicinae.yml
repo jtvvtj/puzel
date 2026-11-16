@@ -1,0 +1,75 @@
+id: vicinaehq__vicinae
+name: vicinae
+owner: vicinaehq
+repo: vicinaehq/vicinae
+url: https://github.com/vicinaehq/vicinae
+homepage: https://vicinae.com
+description: A focused launcher for your desktop - native, fast, extensible
+kind: app
+platforms:
+  - web
+categories:
+  - productivity
+stack:
+  - react
+  - typescript
+license: GPL-3.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 10601
+  forks: 350
+  openIssues: 219
+  pushedAt: 2026-11-13T23:52:45Z
+  createdAt: 2025-07-28T03:49:03Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - QML
+    - TypeScript
+    - Objective-C++
+    - CMake
+    - Shell
+  latestRelease:
+    tag: v0.30.0
+    publishedAt: 2026-11-07T19:24:52Z
+  defaultBranch: main
+  headSha: 299b26cb8c87aa4d2b8e7904c87063c64be62f05
+  isTemplate: false
+  topics:
+    - linux
+    - poweruser
+    - productivity
+    - app-launcher
+    - nodejs
+    - qt
+    - react
+    - raycast
+    - cpp23
+    - macos
+    - windows
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 19.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:41.299Z

@@ -1,0 +1,56 @@
+{
+  "name": "text-loop",
+  "title": "Text Loop",
+  "description": "A component that cycles through different text phrases with animations.",
+  "library": "motion-primitives",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextLoop",
+  "files": [
+    "text-loop.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "interval": {
+      "type": "number",
+      "label": "Intervalo (s)",
+      "default": 2
+    },
+    "trigger": {
+      "type": "boolean",
+      "label": "Activar",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/text-loop",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,84 @@
+id: aientech__dossier
+name: dossier
+owner: AienTech
+repo: AienTech/dossier
+url: https://github.com/AienTech/dossier
+homepage: https://dossier.aien.me
+description: A self-hosted job search and resume builder app that writes tailored resumes and cover letters from your profile.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - prisma
+  - postgres
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 5108
+  forks: 1058
+  openIssues: 23
+  pushedAt: 2026-11-13T11:30:34Z
+  createdAt: 2026-10-03T21:26:15Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - HTML
+    - JavaScript
+    - PLpgSQL
+    - Dockerfile
+  latestRelease:
+    tag: v1.14.0
+    publishedAt: 2026-11-13T11:54:21Z
+  defaultBranch: main
+  headSha: c79562e67e0459c999ea5dcbbeb444e98837ccda
+  isTemplate: false
+  topics:
+    - caprover
+    - cover-letter
+    - docker
+    - job-application-tracker
+    - job-search
+    - llm
+    - local-llm
+    - nextjs
+    - ollama
+    - postgresql
+    - resume
+    - self-hosted
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 16.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:01.014Z

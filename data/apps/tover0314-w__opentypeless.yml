@@ -1,0 +1,90 @@
+id: tover0314-w__opentypeless
+name: opentypeless
+owner: tover0314-w
+repo: tover0314-w/opentypeless
+url: https://github.com/tover0314-w/opentypeless
+homepage: https://www.opentypeless.com
+description: Open-source AI voice typing for macOS, Windows, and Linux. Press a hotkey, speak naturally, get polished text in any app.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 684
+  forks: 135
+  openIssues: 29
+  pushedAt: 2026-10-22T08:22:57Z
+  createdAt: 2026-02-26T10:49:05Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - CSS
+    - Shell
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v1.1.61
+    publishedAt: 2026-09-29T06:51:01Z
+  defaultBranch: main
+  headSha: f5ad60298f535e0fff716a749802138ee409dea7
+  isTemplate: false
+  topics:
+    - ai
+    - byok
+    - cross-platform
+    - desktop-app
+    - llm
+    - open-source
+    - rust
+    - speech-to-text
+    - stt
+    - tauri
+    - typescript
+    - voice-input
+    - voice-typing
+    - whisper
+    - ai-tools
+    - dictation
+    - linux
+    - macos
+    - productivity
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 9.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:34.079Z

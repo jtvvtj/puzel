@@ -1,0 +1,76 @@
+{
+  "name": "not-found2",
+  "title": "8-bit 404 Dwarf",
+  "description": "Retro 404 page with pixel dwarf character.",
+  "library": "8bitcn",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "layout"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NotFound2",
+  "files": [
+    "not-found2.tsx",
+    "button.tsx",
+    "next-image.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "cta": {
+      "type": "text",
+      "default": "Retreat to Safety"
+    },
+    "description": {
+      "type": "text",
+      "default": "This tunnel has collapsed. The path you seek no longer exists."
+    },
+    "headingAs": {
+      "type": "select",
+      "options": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "default": "h1"
+    },
+    "href": {
+      "type": "text",
+      "default": "/"
+    },
+    "imageSrc": {
+      "type": "text",
+      "default": "/images/8bit-dwarf.png"
+    },
+    "title": {
+      "type": "text",
+      "default": "The Dwarf says NO!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/not-found2",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "deck-controlled",
+  "title": "Deck · Controlled",
+  "description": "Variante «Controlled» de Deck (Kibo UI).",
+  "library": "kibo-ui",
+  "categories": [
+    "card",
+    "layout"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Example",
+  "files": [
+    "deck-controlled.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "kibo-ui/deck",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/deck",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

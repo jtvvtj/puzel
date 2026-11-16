@@ -1,0 +1,82 @@
+id: atick-faisal__jetpack-android-starter
+name: Jetpack-Android-Starter
+owner: atick-faisal
+repo: atick-faisal/Jetpack-Android-Starter
+url: https://github.com/atick-faisal/Jetpack-Android-Starter
+homepage: https://play.google.com/store/apps/details?id=dev.atick.compose
+description: Starter code for Android Kotlin Project with Jetpack Compose 🚀
+kind: template
+platforms:
+  - android
+categories:
+  - analytics
+stack:
+  - kotlin-android
+  - firebase
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 209
+  forks: 42
+  openIssues: 13
+  pushedAt: 2026-11-13T20:53:46Z
+  createdAt: 2021-11-29T18:10:46Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Python
+    - Just
+    - Ruby
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-10-23T09:40:22Z
+  defaultBranch: main
+  headSha: 9f26790f33ebf0cc06851c4f7bedbc5164966c28
+  isTemplate: true
+  topics:
+    - android
+    - kotlin
+    - jetpack-compose
+    - template
+    - clean-architecture
+    - convention-plugin
+    - gradle-kotlin-dsl
+    - hilt-android
+    - kotlin-coroutines
+    - multimodule
+    - mvvm
+    - okhttp3
+    - retrofit2
+    - version-catalog
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 6
+    deps: 100
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:47:01.745Z

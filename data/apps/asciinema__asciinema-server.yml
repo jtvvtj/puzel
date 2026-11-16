@@ -1,0 +1,78 @@
+id: asciinema__asciinema-server
+name: asciinema-server
+owner: asciinema
+repo: asciinema/asciinema-server
+url: https://github.com/asciinema/asciinema-server
+homepage: https://docs.asciinema.org/manual/server/
+description: Platform for hosting and sharing terminal session recordings
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - phoenix
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2506
+  forks: 291
+  openIssues: 1
+  pushedAt: 2026-11-08T18:17:15Z
+  createdAt: 2011-03-09T18:00:49Z
+  primaryLanguage: Elixir
+  languages:
+    - Elixir
+    - HTML
+    - CSS
+    - Rust
+    - Nix
+    - JavaScript
+  latestRelease:
+    tag: v20260626
+    publishedAt: 2026-06-26T09:00:42Z
+  defaultBranch: develop
+  headSha: aa2b507f0d1425cc2b8299fdc2afe94abfa69bb9
+  isTemplate: false
+  topics:
+    - terminal
+    - sharing
+    - recording
+    - web
+    - asciinema
+    - self-hosted
+    - elixir
+    - phoenix-framework
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 29
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 14.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:35.615Z

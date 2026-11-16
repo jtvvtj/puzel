@@ -1,0 +1,85 @@
+id: spliit-app__spliit
+name: spliit
+owner: spliit-app
+repo: spliit-app/spliit
+url: https://github.com/spliit-app/spliit
+homepage: https://spliit.app
+description: Free and Open Source Alternative to Splitwise. Share expenses with your friends and family.
+kind: template
+platforms:
+  - web
+categories:
+  - finance
+stack:
+  - nextjs
+  - react
+  - trpc
+  - prisma
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3059
+  forks: 539
+  openIssues: 183
+  pushedAt: 2026-11-13T01:20:11Z
+  createdAt: 2023-12-05T22:40:06Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Dockerfile
+    - CSS
+    - HTML
+  latestRelease:
+    tag: 1.30.0
+    publishedAt: 2026-10-11T04:38:16Z
+  defaultBranch: main
+  headSha: f293974bb3f0da063c1ced76a4abeb48eddee1e3
+  isTemplate: false
+  topics:
+    - nextjs
+    - react
+    - shadcn-ui
+    - tailwindcss
+    - splitwise
+    - tricount
+    - template
+    - vercel
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 10
+    total: 23
+    deps: 861
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:49.556Z

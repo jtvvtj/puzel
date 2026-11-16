@@ -1,0 +1,59 @@
+{
+  "name": "animated-avatar-group",
+  "title": "Animated Avatar Group",
+  "description": "Stack of overlapping avatars with smooth expand/collapse animation",
+  "library": "smoothui",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "animated-avatar-group.tsx",
+    "people.ts",
+    "cast.ts",
+    "scenes.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "maxVisible": {
+      "type": "number",
+      "default": 4
+    },
+    "size": {
+      "type": "number",
+      "default": 40
+    },
+    "overlap": {
+      "type": "number",
+      "default": 0.3
+    },
+    "expandOnHover": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/animated-avatar-group",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

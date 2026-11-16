@@ -1,0 +1,42 @@
+{
+  "name": "input-joe-watson-sbf-shy-snake-4",
+  "title": "Campo Shy Snake",
+  "description": "Campo de Uiverse.io creado por joe-watson-sbf. Etiquetas: input, search.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "search"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputJoeWatsonSbfShySnake4",
+  "files": [
+    "input-joe-watson-sbf-shy-snake-4.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/joe-watson-sbf/shy-snake-4",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "joe-watson-sbf",
+    "attribution": "From Uiverse.io by joe-watson-sbf"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

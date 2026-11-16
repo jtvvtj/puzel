@@ -1,0 +1,85 @@
+id: openfoodfacts__smooth-app
+name: smooth-app
+owner: openfoodfacts
+repo: openfoodfacts/smooth-app
+url: https://github.com/openfoodfacts/smooth-app
+homepage: https://world.openfoodfacts.org/open-food-facts-mobile-app?utm_source=off&utf_medium=web&utm_campaign=github-repo
+description: 🤳🥫 The new Open Food Facts mobile application for Android and iOS, crafted with Flutter and Dart
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - flutter
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - open-source-ios-apps
+  - github-search
+  - awesome-flutter
+metrics:
+  stars: 1453
+  forks: 511
+  openIssues: 651
+  pushedAt: 2026-11-13T19:00:51Z
+  createdAt: 2020-04-23T12:13:55Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - C++
+    - CMake
+    - Shell
+    - Ruby
+    - Swift
+  latestRelease:
+    tag: v4.24.0
+    publishedAt: 2026-08-24T13:35:11Z
+  defaultBranch: develop
+  headSha: 395a9d74b8b266dbdb2e279a568d926cdb83f1e7
+  isTemplate: false
+  topics:
+    - dart
+    - dartlang
+    - flutter
+    - nutrition
+    - openfoodfacts
+    - food
+    - android
+    - ios
+    - mobile-app
+    - hacktoberfest
+    - flutter-app
+    - mobile
+    - hacktoberfest-accepted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 6
+    deps: 363
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 12.2
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:21.139Z

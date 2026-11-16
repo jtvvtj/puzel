@@ -1,0 +1,60 @@
+{
+  "name": "gridline-dashboard",
+  "title": "Gridline Dashboard",
+  "description": "Componente Gridline Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WorkspacesIcon",
+  "files": [
+    "gridline-dashboard.tsx",
+    "app-sidebar.tsx",
+    "dashboard-content.tsx",
+    "dashboard-shell.tsx",
+    "dashboardView.tsx",
+    "data.ts",
+    "flexibility-dashboard.tsx",
+    "logo.tsx",
+    "modelling-dashboard.tsx",
+    "navigation.tsx",
+    "profile-menu.tsx",
+    "sidebar-navigation-item.tsx",
+    "top-navbar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/drawer",
+    "watermelon/dropdown-menu",
+    "watermelon/input",
+    "watermelon/sheet",
+    "watermelon/switch",
+    "watermelon/tooltip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

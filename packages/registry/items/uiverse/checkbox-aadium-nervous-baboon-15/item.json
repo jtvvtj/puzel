@@ -1,0 +1,42 @@
+{
+  "name": "checkbox-aadium-nervous-baboon-15",
+  "title": "Checkbox Nervous Baboon",
+  "description": "Checkbox de Uiverse.io creado por aadium. Etiquetas: checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxAadiumNervousBaboon15",
+  "files": [
+    "checkbox-aadium-nervous-baboon-15.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/aadium/nervous-baboon-15",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "aadium",
+    "attribution": "From Uiverse.io by aadium"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

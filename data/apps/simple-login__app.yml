@@ -1,0 +1,76 @@
+id: simple-login__app
+name: app
+owner: simple-login
+repo: simple-login/app
+url: https://github.com/simple-login/app
+homepage: https://simplelogin.io
+description: The SimpleLogin back-end and web app
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack:
+  - flask
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 7140
+  forks: 671
+  openIssues: 210
+  pushedAt: 2026-11-13T21:17:42Z
+  createdAt: 2019-12-18T16:14:58Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - CSS
+    - HTML
+    - JavaScript
+    - Jinja
+    - Shell
+  latestRelease:
+    tag: v4.83.6
+    publishedAt: 2026-11-13T21:20:14Z
+  defaultBranch: master
+  headSha: 4d5d8c18f7cdbc257e01c9f4cc2c929c5acbf839
+  isTemplate: false
+  topics:
+    - simplelogin
+    - flask
+    - email
+    - hacktoberfest
+    - aliases
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.4
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 61
+    total: 331
+    deps: 199
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 9.6
+  ci: 10
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.943Z

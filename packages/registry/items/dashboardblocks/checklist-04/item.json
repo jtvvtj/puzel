@@ -1,0 +1,49 @@
+{
+  "name": "checklist-04",
+  "title": "Checklist 04",
+  "description": "Tasks grouped by team with owners, due dates and checkboxes, with overdue and due-soon tasks written in colour.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Checklist4",
+  "files": [
+    "checklist-04.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/checklist",
+    "dashboardblocks/details",
+    "dashboardblocks/progress-bar",
+    "dashboardblocks/schedule",
+    "shadcn/card"
+  ],
+  "props": {
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

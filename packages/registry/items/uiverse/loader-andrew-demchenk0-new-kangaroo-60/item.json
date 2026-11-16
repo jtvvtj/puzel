@@ -1,0 +1,43 @@
+{
+  "name": "loader-andrew-demchenk0-new-kangaroo-60",
+  "title": "Loader New Kangaroo",
+  "description": "Loader de Uiverse.io creado por andrew-demchenk0. Etiquetas: 3d, loader, cube.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "loader",
+    "cube"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAndrewDemchenk0NewKangaroo60",
+  "files": [
+    "loader-andrew-demchenk0-new-kangaroo-60.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/andrew-demchenk0/new-kangaroo-60",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "andrew-demchenk0",
+    "attribution": "From Uiverse.io by andrew-demchenk0"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

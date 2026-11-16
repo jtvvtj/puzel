@@ -1,0 +1,84 @@
+id: mifi__lossless-cut
+name: lossless-cut
+owner: mifi
+repo: mifi/lossless-cut
+url: https://github.com/mifi/lossless-cut
+homepage: https://losslesscut.app/
+description: The swiss army knife of lossless video/audio editing
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - electron
+  - express
+  - typescript
+  - vite
+license: GPL-2.0
+sources:
+  - awesome-electron
+metrics:
+  stars: 46005
+  forks: 2329
+  openIssues: 151
+  pushedAt: 2026-11-12T02:05:58Z
+  createdAt: 2016-10-30T10:49:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Astro
+    - SCSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v3.70.2
+    publishedAt: 2026-10-28T06:48:01Z
+  defaultBranch: master
+  headSha: 4c7ab1cb0c9acaefabb48e997bc909562dc3624d
+  isTemplate: false
+  topics:
+    - video
+    - editor
+    - ffmpeg
+    - video-files
+    - cut
+    - codec
+    - player
+    - lossless
+    - video-editor
+    - losslesscut
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.7
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 22
+    total: 61
+    deps: 1694
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 24.7
+  recency: 20
+  scorecard: 5.6
+  ci: 10
+  license: 8
+  forks: 4.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:19.999Z

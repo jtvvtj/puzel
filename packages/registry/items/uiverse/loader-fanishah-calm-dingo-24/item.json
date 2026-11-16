@@ -1,0 +1,43 @@
+{
+  "name": "loader-fanishah-calm-dingo-24",
+  "title": "Loader Calm Dingo",
+  "description": "Loader de Uiverse.io creado por fanishah. Etiquetas: loading, loader, bicycle.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "loader",
+    "bicycle"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderFanishahCalmDingo24",
+  "files": [
+    "loader-fanishah-calm-dingo-24.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/fanishah/calm-dingo-24",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "fanishah",
+    "attribution": "From Uiverse.io by fanishah"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,71 @@
+id: jia-ethan__claude-keysmith
+name: claude-keysmith
+owner: Jia-Ethan
+repo: Jia-Ethan/claude-keysmith
+url: https://github.com/Jia-Ethan/claude-keysmith
+homepage: https://github.com/Jia-Ethan/claude-keysmith/releases
+description: Managed Claude Code instruction deployment with safe CLI recovery and an unsigned macOS/Windows desktop beta.
+kind: app
+platforms:
+  - desktop
+  - cli
+categories:
+  - devtools
+stack:
+  - tauri
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 886
+  forks: 153
+  openIssues: 1
+  pushedAt: 2026-10-20T10:17:24Z
+  createdAt: 2026-06-29T15:48:02Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Rust
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v7.2
+    publishedAt: 2026-09-10T10:14:57Z
+  defaultBranch: main
+  headSha: b4988334157606eec96f77061b66756902bace69
+  isTemplate: false
+  topics:
+    - claude-code
+    - desktop-app
+    - developer-tools
+    - macos
+    - prompt-management
+    - python
+    - tauri
+    - windows
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:29.102Z

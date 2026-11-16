@@ -1,0 +1,45 @@
+{
+  "name": "gradient-jumbotron",
+  "title": "Jumbotron · Gradient background",
+  "description": "Ejemplo «Gradient background» del componente jumbotron de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "hero"
+  ],
+  "tags": [
+    "flowbite",
+    "jumbotron"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GradientJumbotron",
+  "files": [
+    "gradient-jumbotron.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Sign up"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/jumbotron/#gradient-jumbotron",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

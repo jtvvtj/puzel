@@ -1,0 +1,48 @@
+{
+  "name": "agent-plan",
+  "title": "Agent Plan",
+  "description": "An editable plan checklist the agent proposes before running.",
+  "library": "spectrumui",
+  "categories": [
+    "pricing"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AgentPlan",
+  "files": [
+    "agent-plan.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "default": "Proposed plan"
+    },
+    "runLabel": {
+      "type": "text",
+      "default": "Run plan"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

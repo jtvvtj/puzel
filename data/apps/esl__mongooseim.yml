@@ -1,0 +1,70 @@
+id: esl__mongooseim
+name: MongooseIM
+owner: esl
+repo: esl/MongooseIM
+url: https://github.com/esl/MongooseIM
+homepage: https://trymongoose.im
+description: MongooseIM is Erlang Solutions' robust, scalable and efficient XMPP server, aimed at large installations. Specifically designed for enterprise purposes, it is fault-tolerant and can utilise the resources of multiple clustered machines.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1759
+  forks: 445
+  openIssues: 17
+  pushedAt: 2026-11-08T22:07:42Z
+  createdAt: 2011-09-09T08:19:18Z
+  primaryLanguage: Erlang
+  languages:
+    - Erlang
+    - Shell
+    - JavaScript
+    - Python
+    - Makefile
+    - HTML
+  latestRelease:
+    tag: 6.10.0
+    publishedAt: 2026-10-15T10:38:07Z
+  defaultBranch: master
+  headSha: 65393b80c62815fb2543fe039d4d13cee3dbfc44
+  isTemplate: false
+  topics:
+    - mongooseim
+    - erlang
+    - xmpp
+    - jabber
+    - messaging
+    - chat
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 7
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 12.9
+  recency: 20
+  scorecard: 10.5
+  ci: 2
+  license: 3
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:08.810Z

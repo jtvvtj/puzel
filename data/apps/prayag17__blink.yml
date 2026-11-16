@@ -1,0 +1,73 @@
+id: prayag17__blink
+name: Blink
+owner: prayag17
+repo: prayag17/Blink
+url: https://github.com/prayag17/Blink
+homepage: null
+description: "Modern Desktop Jellyfin Client made with Tauri and React :atom_symbol:"
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - tauri
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1175
+  forks: 47
+  openIssues: 22
+  pushedAt: 2026-10-20T13:06:06Z
+  createdAt: 2022-03-05T14:56:10Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - HTML
+    - Rust
+  latestRelease:
+    tag: v1.0.0-alpha04
+    publishedAt: 2026-02-08T08:26:17Z
+  defaultBranch: main
+  headSha: 61ebc66127dffd1077c5e77279b710862c20e1c1
+  isTemplate: false
+  topics:
+    - jellyfin-client
+    - jellyfin
+    - tauri
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 12
+    deps: 1275
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:24.188Z

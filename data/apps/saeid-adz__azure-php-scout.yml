@@ -1,0 +1,70 @@
+id: saeid-adz__azure-php-scout
+name: azure-php-scout
+owner: saeid-adz
+repo: saeid-adz/azure-php-scout
+url: https://github.com/saeid-adz/azure-php-scout
+homepage: null
+description: Self-hosted Azure PHP and WordPress discovery with version-based advisory triage and offline HTML reports.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - fastapi
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 54
+  forks: 0
+  openIssues: 0
+  pushedAt: 2026-11-11T09:35:00Z
+  createdAt: 2026-10-21T19:10:18Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - PowerShell
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.5.1
+    publishedAt: 2026-10-23T11:10:44Z
+  defaultBranch: main
+  headSha: 06a0fac1c4a63d180f5dfa2abed6eec3ed3ddfb4
+  isTemplate: false
+  topics:
+    - azure
+    - fastapi
+    - php
+    - security
+    - self-hosted
+    - vulnerability-scanner
+    - wordpress
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 0.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:03.777Z

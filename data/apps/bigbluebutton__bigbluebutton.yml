@@ -1,0 +1,76 @@
+id: bigbluebutton__bigbluebutton
+name: bigbluebutton
+owner: bigbluebutton
+repo: bigbluebutton/bigbluebutton
+url: https://github.com/bigbluebutton/bigbluebutton
+homepage: https://bigbluebutton.org
+description: A complete web conferencing system for virtual classes and more!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - typescript
+license: LGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 9275
+  forks: 5981
+  openIssues: 679
+  pushedAt: 2026-11-14T00:18:47Z
+  createdAt: 2010-05-25T01:42:41Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Scala
+    - Java
+    - Go
+    - Ruby
+  latestRelease:
+    tag: v4.0.2
+    publishedAt: 2026-11-06T20:50:47Z
+  defaultBranch: v4.0.x-develop
+  headSha: 7c58e76a96e1ed5a714f17122099d6103f8fae33
+  isTemplate: false
+  topics:
+    - conferencing
+    - webrtc
+    - video
+    - collaboration
+    - video-conferencing
+    - bigbluebutton
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 25
+    total: 57
+    deps: 3712
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 7.8
+  ci: 2
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:51.251Z

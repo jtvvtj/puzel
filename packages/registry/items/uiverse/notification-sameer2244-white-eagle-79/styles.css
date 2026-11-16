@@ -1,0 +1,143 @@
+.tgh-uiverse-notification-sameer2244-white-eagle-79 .notification {
+  width: 250px;
+  height: 60px;
+  background: rgb(255, 255, 255);
+  border-radius: 14px;
+  position: relative;
+  border: 1px solid rgba(0, 0, 0, 0.377);
+}
+
+.tgh-uiverse-notification-sameer2244-white-eagle-79 .shinner {
+  position: absolute;
+  width: 250px;
+  height: 60px;
+  overflow: hidden;
+  top: 0;
+  left: 0;
+  border-radius: 0.5rem;
+}
+
+.tgh-uiverse-notification-sameer2244-white-eagle-79 .mover {
+  position: absolute;
+  border-top: 60px solid rgba(255, 255, 255, 0.4);
+  border-right: 30px solid transparent;
+  left: 50px;
+  filter: blur( 4px );
+  animation: shine-tgh-uiverse-notification-sameer2244-white-eagle-79 2s infinite ease-in-out;
+}
+
+.tgh-uiverse-notification-sameer2244-white-eagle-79 .mover2 {
+  content: "";
+  position: absolute;
+  border-top: 60px solid rgba(255, 255, 255, 0.4);
+  border-left: 30px solid transparent;
+  transform: scaleY(-1);
+  left: 20px;
+  filter: blur( 4px );
+  animation: shine2-tgh-uiverse-notification-sameer2244-white-eagle-79 2s infinite ease-in-out;
+}
+
+.tgh-uiverse-notification-sameer2244-white-eagle-79 .levelup {
+  color: rgb(18, 175, 4);
+  text-align: center;
+  padding-top: 0.6rem;
+  font-weight: bolder;
+  font-size: 1.8rem;
+  z-index: 3;
+}
+
+.tgh-uiverse-notification-sameer2244-white-eagle-79 .congrats {
+  font-family: cursive;
+  font-size: 1.5rem;
+  color: rgb(240, 240, 240);
+  text-align: center;
+  padding-top: 1rem;
+  text-shadow: 1px 4px 7px rgb(7, 7, 7);
+}
+
+.tgh-uiverse-notification-sameer2244-white-eagle-79 .wing {
+  transform: translate(150px,-100px);
+  position: absolute;
+  z-index: -1;
+  animation: winganime-tgh-uiverse-notification-sameer2244-white-eagle-79 2s ease-in-out infinite;
+}
+
+.tgh-uiverse-notification-sameer2244-white-eagle-79 .wing1 {
+  transform: translate(-30px,-100px) scaleX(-1);
+  position: absolute;
+  z-index: -1;
+  animation: winganime2-tgh-uiverse-notification-sameer2244-white-eagle-79 2s ease-in-out infinite;
+}
+
+.tgh-uiverse-notification-sameer2244-white-eagle-79 .bg {
+  background: rgb(223, 223, 105);
+  width: 130px;
+  height: 130px;
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%,-50%);
+  z-index: -2;
+  border-radius: 50%;
+  box-shadow: rgb(252, 255, 54,0.7) 0px 4px 105px, rgb(252, 255, 54,0.7) 0px -24px 130px, rgb(252, 255, 54,0.7) 0px 4px 446px, rgb(252, 255, 54,0.7) 0px 12px 13px, rgb(252, 255, 54,0.7) 0px -3px 5px;
+  animation: rot-tgh-uiverse-notification-sameer2244-white-eagle-79 2.5s infinite ease-in-out;
+  transform-origin: center;
+}
+
+@keyframes rot-tgh-uiverse-notification-sameer2244-white-eagle-79 {
+  0% {
+    transform: translate(50%,-50%) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(50%,-50%) rotate(360deg);
+  }
+}
+
+@keyframes winganime-tgh-uiverse-notification-sameer2244-white-eagle-79 {
+  0% {
+    transform: translate(150px,-100px) rotateY(0deg);
+  }
+
+  50% {
+    transform: translate(150px,-95px) rotateY(25deg);
+  }
+
+  100% {
+    transform: translate(150px,-100px) rotateY(0deg);
+  }
+}
+
+@keyframes winganime2-tgh-uiverse-notification-sameer2244-white-eagle-79 {
+  0% {
+    transform: translate(-30px,-100px) rotateY(0deg) scaleX(-1);
+  }
+
+  50% {
+    transform: translate(-30px,-95px) rotateY(-25deg) scaleX(-1);
+  }
+
+  100% {
+    transform: translate(-30px,-100px) rotateY(0deg) scaleX(-1);
+  }
+}
+
+@keyframes shine-tgh-uiverse-notification-sameer2244-white-eagle-79 {
+  0% {
+    left: -50px;
+  }
+
+  100% {
+    left: 300px;
+  }
+}
+
+@keyframes shine2-tgh-uiverse-notification-sameer2244-white-eagle-79 {
+  0% {
+    left: -20px;
+  }
+
+  100% {
+    left: 270px;
+  }
+}

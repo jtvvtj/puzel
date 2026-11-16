@@ -1,0 +1,284 @@
+/* OUTER FRAME CONTAINER */
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .container {
+  padding-top: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #f8f8f8;
+  overflow: hidden;
+  padding: 2px;
+  border-radius: 14px;
+  box-shadow: 0 2px 4px rgba(28, 28, 28, 0.15),
+    /* Drop Shadow */ 0 30px 100px rgba(28, 28, 28, 0.13),
+    /* Drop Shadow */ 0 15px 30px rgba(28, 28, 28, 0.1),
+    /* Drop Shadow */ 0 6px 12px rgba(28, 28, 28, 0.05),
+    /* Drop Shadow */ inset 0 8px 24px rgba(255, 255, 255, 0.35),
+    /* Inner Shadow */ inset 0 -8px 24px rgba(255, 255, 255, 0.35); /* Inner Shadow */
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .send-checkbox {
+  display: none;
+}
+/* --------------------- BUTTON STYLING -----------*/
+/* INNER FRAME 1 */
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 170px;
+  height: 42.67px;
+  padding: 26px 20px;
+  border-radius: 12px;
+  font-family: "Roboto", sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  color: #1c1c1c;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  background: linear-gradient(to top, silver, whitesmoke);
+  box-shadow: inset 0 8px 24px rgba(255, 255, 255, 0.35),
+    /* Inner Shadow */ 0 6px 16px rgba(28, 28, 28, 0.75),
+    /* Drop Shadow */ 0 2px 4px rgba(28, 28, 28, 0.15),
+    /* Drop Shadow */ 0 30px 100px rgba(28, 28, 28, 0.13),
+    /* Drop Shadow */ 0 15px 30px rgba(28, 28, 28, 0.1),
+    /* Drop Shadow */ 0 6px 12px rgba(28, 28, 28, 0.05); /* Drop Shadow */
+  background: linear-gradient(to top, silver, whitesmoke);
+  transition: all 0.3s ease;
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .button:hover #dots {
+  display: block;
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .button:hover {
+  box-shadow: inset 0 8px 24px rgba(255, 255, 255, 0.35),
+    0 6px 16px rgba(28, 28, 28, 0.95),
+    /* darker inner shadow */ 0 2px 4px rgba(28, 28, 28, 0.25),
+    /* darker drop shadow */ 0 30px 100px rgba(28, 28, 28, 0.2),
+    0 15px 30px rgba(28, 28, 28, 0.17),
+    /* darker drop shadow */ 0 6px 12px rgba(28, 28, 28, 0.12); /* darker drop shadow */
+  transform: translateY(-1px); /* Move up on hover */
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .button:active {
+  transform: translateY(0.1px);
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .button:active::before {
+  top: 2.8px;
+  left: 5px;
+  right: 5px;
+  bottom: 2.8px;
+  background: linear-gradient(
+    0deg,
+    whitesmoke,
+    silver 75%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+  box-shadow: 15px 15px 38px #979494, -15px -15px 38px #f0f0f0;
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .button:active {
+  top: 0.2px;
+  left: 0.3px;
+  right: 0.2px;
+  bottom: 0.2px;
+}
+/* INNER FRAME 2 */
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .button::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  border-radius: 28px;
+  background: linear-gradient(90deg, #ffffff 50%, #cacaca 100%);
+  background: -moz-linear-gradient(#f0eee9, #eceae8);
+  background: -ms-linear-gradient(#efeeeb, #e7e4e1);
+  background: -o-linear-gradient(#e1dfda, #d2cbc3);
+  background: -webkit-gradient(linear, 0 0, 0 100%, from(#f3f2ef), to(#eceae7));
+  background: -webkit-linear-gradient(#dfdfdc, #fbb2b2);
+  background: linear-gradient(#e7e6e5, #e1e1de);
+  box-shadow: inset 0 -2px 5px rgba(255, 255, 255, 0.05),
+    /* Inner Shadow */ 0 2px 5px rgba(255, 255, 255, 0.1); /* Inner Shadow */
+  border: 1px solid #fafbfb;
+  box-shadow: 15px 15px 38px #979494, -15px -15px 38px #f0f0f0;
+  background: linear-gradient(silver, whitesmoke);
+  transition: all 0.3s ease;
+  z-index: -1;
+  opacity: 0.25;
+  padding: 20px 10px;
+}
+/* ICONS STYLING */
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .icon-send {
+  margin-right: 5px;
+  filter: drop-shadow(0px 1px 1px rgba(28, 28, 28, 0.35)); /* Icon shadow */
+  width: 20px;
+  height: 20px;
+  transform: rotate(-55deg);
+  transition: transform 0.4s ease-in-out; /* Smooth transition */
+}
+
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .icon-send:hover {
+  animation: flying-tgh-uiverse-button-elijahgummer-friendly-wasp-61 0.6s ease-in-out infinite alternate;
+  transform: translateX(3px) translateY(-3px) rotate(2deg) scale(1.1);
+}
+
+/* When hovering over button or button-text, only the icon should animate */
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .icon-send:hover, .tgh-uiverse-button-elijahgummer-friendly-wasp-61 .button-text:hover .icon-send {
+  animation: flying-tgh-uiverse-button-elijahgummer-friendly-wasp-61 0.6s ease-in-out infinite alternate;
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .icon-send:hover, .tgh-uiverse-button-elijahgummer-friendly-wasp-61 .button-text:hover .icon-send {
+  transform: translateX(3px) translateY(-3px) rotate(2deg) scale(1.1);
+}
+/* TEXT STYLING */
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .sending {
+  opacity: 0;
+  display: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  position: absolute;
+  top: -5%;
+  left: -10%;
+  transform: translate(-10%, 10%);
+}
+@keyframes changeText-tgh-uiverse-button-elijahgummer-friendly-wasp-61 {
+  0% {
+    content: "Sending";
+  }
+  33% {
+    content: "Sending.";
+  }
+  66% {
+    content: "Sending..";
+  }
+  100% {
+    content: "Sending...";
+  }
+}
+
+/* Apply the animation to the sending text */
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .sending::after {
+  content: "Sending"; /* Initial text */
+  animation: changeText-tgh-uiverse-button-elijahgummer-friendly-wasp-61 1.5s 2; /* Animation properties */
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .sent {
+  opacity: 0;
+  display: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  position: absolute;
+  top: 1%;
+  left: -45%;
+  transform: translate(-10%, -10%);
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .button .button-text, .tgh-uiverse-button-elijahgummer-friendly-wasp-61 .button .icon-send {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0px 1px 1px rgba(28, 28, 28, 0.35); /* Text shadow */
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .button.clicked .icon-send {
+  animation: rotateBack-tgh-uiverse-button-elijahgummer-friendly-wasp-61 0.4s ease forwards;
+}
+
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .button:active .icon-send {
+  transform: translateY(2px) translateX(-1px); /* Move up when pressed */
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .button:not(:active) .icon-send {
+  transition: transform 0.4s ease-in-out; /* Smooth transition */
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .icon-send {
+  margin-right: 8px;
+  filter: drop-shadow(0px 1px 1px rgba(28, 28, 28, 0.35)); /* Icon shadow*/
+  width: 20px;
+  height: 20px;
+  transform: rotate(-55deg);
+  transition: transform 0.4s ease-in-out;
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .icon-check {
+  margin-right: 10px;
+  opacity: 0;
+  position: absolute;
+  left: 55px;
+  transform: translateY(-80px);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  filter: drop-shadow(0px 1px 1px rgba(28, 28, 28, 0.35)); /* Icon shadod*/
+  width: 20px;
+  height: 20px;
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .send-checkbox:checked ~ .button .icon-send {
+  transform: scale(0.5) translateX(-200px);
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .send-checkbox:checked ~ .button .button-text {
+  opacity: 0;
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .send-checkbox:checked ~ .button .sending {
+  display: block;
+  opacity: 1;
+  animation: hideSending-tgh-uiverse-button-elijahgummer-friendly-wasp-61 0.5s ease forwards;
+  animation-delay: 2.6s;
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .send-checkbox:checked ~ .button .sent {
+  display: block;
+  animation: showSent-tgh-uiverse-button-elijahgummer-friendly-wasp-61 0.2s ease forwards; /* Delay to start after showing */
+  animation-delay: 4s;
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .send-checkbox:checked ~ .button .icon-check {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 4s;
+}
+.tgh-uiverse-button-elijahgummer-friendly-wasp-61 .send-checkbox:checked ~ .button .icon-send {
+  animation: planeSlide-tgh-uiverse-button-elijahgummer-friendly-wasp-61 1s ease forwards 3.4s; /* Wait for other animations to complete */
+}
+
+/* ANIMATIONS */
+@keyframes planeSlide-tgh-uiverse-button-elijahgummer-friendly-wasp-61 {
+  0% {
+    transform: translateX(-200px); /* Start from left */
+  }
+  100% {
+    transform: translateX(200px); /* Move to right */
+  }
+}
+@keyframes flying-tgh-uiverse-button-elijahgummer-friendly-wasp-61 {
+  0% {
+    transform: translateY(3px);
+  }
+  100% {
+    transform: translateY(1px);
+  }
+}
+@keyframes showSent-tgh-uiverse-button-elijahgummer-friendly-wasp-61 {
+  0% {
+    opacity: 0;
+    transform: translateY(-80px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slideRight-tgh-uiverse-button-elijahgummer-friendly-wasp-61 {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(200px); /* Adjust as needed */
+  }
+}
+@keyframes hideSending-tgh-uiverse-button-elijahgummer-friendly-wasp-61 {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+}
+@keyframes rotateBack-tgh-uiverse-button-elijahgummer-friendly-wasp-61 {
+  0% {
+    transform: rotate(-55deg);
+  }
+  100% {
+    transform: rotate(0deg); /* Rotate back to 0 degrees */
+  }
+}

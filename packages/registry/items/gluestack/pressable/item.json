@@ -1,0 +1,73 @@
+{
+  "name": "pressable",
+  "title": "Pressable",
+  "description": "Contenedor presionable con estados hover, pressed, focus y deshabilitado (style/children como función).",
+  "library": "gluestack",
+  "categories": [
+    "button",
+    "layout"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Pressable",
+  "files": [
+    "pressable.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box",
+    "gluestack/text"
+  ],
+  "props": {
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "default": "surface",
+      "options": [
+        {
+          "label": "surface",
+          "value": "surface"
+        },
+        {
+          "label": "plain",
+          "value": "plain"
+        }
+      ]
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/pressable",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

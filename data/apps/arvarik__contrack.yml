@@ -1,0 +1,94 @@
+id: arvarik__contrack
+name: contrack
+owner: arvarik
+repo: arvarik/contrack
+url: https://github.com/arvarik/contrack
+homepage: https://arvarik.com/contrack
+description: Self-hosted contact management + tracking + online enrichment for your personal and professional needs 🐦‍⬛
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - crm-erp
+stack:
+  - react
+  - express
+  - drizzle
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 116
+  forks: 12
+  openIssues: 0
+  pushedAt: 2026-11-11T23:26:36Z
+  createdAt: 2026-04-01T19:31:37Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v2.0.6
+    publishedAt: 2026-11-04T20:50:37Z
+  defaultBranch: main
+  headSha: dcd35117a54a137c5e02a0bb4711595fdadff173
+  isTemplate: false
+  topics:
+    - personal-crm
+    - docker
+    - local-first
+    - mcp
+    - privacy
+    - semantic-search
+    - self-hosted
+    - ai
+    - contact-enrichment
+    - contact-management
+    - crm
+    - homelab
+    - mcp-server
+    - open-source
+    - react
+    - sqlite
+    - sqlite-vec
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8
+  scorecardDate: 2026-11-11T23:26:47Z
+  scorecardVulns: 10
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 789
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 3
+  recency: 20
+  scorecard: 12
+  ci: 10
+  license: 8
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:35.836Z

@@ -1,0 +1,83 @@
+id: ionic-team__capacitor
+name: capacitor
+owner: ionic-team
+repo: ionic-team/capacitor
+url: https://github.com/ionic-team/capacitor
+homepage: https://capacitorjs.com
+description: Build cross-platform Native Progressive Web Apps for iOS, Android, and the Web ⚡️
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - swiftui
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 17084
+  forks: 1318
+  openIssues: 79
+  pushedAt: 2026-11-13T18:07:03Z
+  createdAt: 2017-11-18T21:38:09Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Java
+    - Swift
+    - JavaScript
+    - Objective-C
+    - C
+  latestRelease:
+    tag: 8.6.2
+    publishedAt: 2026-11-12T18:11:59Z
+  defaultBranch: main
+  headSha: 599fb14bd1ba128b1abc5b2629b9fb1a59bec1be
+  isTemplate: false
+  topics:
+    - javascript
+    - html
+    - css
+    - swift
+    - java
+    - cross-platform
+    - capacitor
+    - cordova
+    - ionic
+    - ios
+    - android
+    - pwa
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.6
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 2
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 21.1
+  recency: 20
+  scorecard: 8.4
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:55.435Z

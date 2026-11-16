@@ -1,0 +1,75 @@
+{
+  "name": "radial-bar-chart",
+  "title": "Radial Bar Chart",
+  "description": "Circular progress bars with nested rings for multiple metrics",
+  "library": "boldkit",
+  "categories": [
+    "chart",
+    "dashboard",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadialBarChart",
+  "files": [
+    "radial-bar-chart.tsx"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "boldkit/chart"
+  ],
+  "props": {
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "stacked",
+        "nested"
+      ]
+    },
+    "showLabel": {
+      "type": "boolean"
+    },
+    "showBackground": {
+      "type": "boolean"
+    },
+    "showLegend": {
+      "type": "boolean"
+    },
+    "showTooltip": {
+      "type": "boolean"
+    },
+    "startAngle": {
+      "type": "number"
+    },
+    "endAngle": {
+      "type": "number"
+    },
+    "animated": {
+      "type": "boolean"
+    },
+    "maxValue": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/radial-bar-chart",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

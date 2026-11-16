@@ -1,0 +1,80 @@
+id: fabianwimberger__immich-convert-originals
+name: immich-convert-originals
+owner: fabianwimberger
+repo: fabianwimberger/immich-convert-originals
+url: https://github.com/fabianwimberger/immich-convert-originals
+homepage: null
+description: Batch-transcode Immich libraries to JPEG XL, HEIC, or AVIF (images) and AV1 (video). Save 30-50% storage. Preserves metadata & albums.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 85
+  forks: 8
+  openIssues: 2
+  pushedAt: 2026-11-13T17:04:53Z
+  createdAt: 2026-02-08T18:48:31Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v2.10.0
+    publishedAt: 2026-11-13T16:36:32Z
+  defaultBranch: main
+  headSha: 145a1a38fd470af5294dc937d2d4862d65979b63
+  isTemplate: false
+  topics:
+    - av1
+    - docker
+    - image-conversion
+    - immich
+    - jpeg-xl
+    - jxl
+    - self-hosted
+    - video-encoding
+    - avif
+    - heic
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 46
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:58.720Z

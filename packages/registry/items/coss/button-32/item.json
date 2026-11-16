@@ -1,0 +1,59 @@
+{
+  "name": "button-32",
+  "title": "Button with notification badge",
+  "description": "Particle de Button de coss ui.",
+  "library": "coss",
+  "categories": [
+    "button",
+    "badge"
+  ],
+  "tags": [
+    "button",
+    "badge",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Button32",
+  "files": [
+    "p-button-32.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/badge",
+    "coss/button"
+  ],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Mensajes"
+    },
+    "count": {
+      "type": "number",
+      "label": "Contador",
+      "default": 18,
+      "min": 0,
+      "max": 999,
+      "step": 1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

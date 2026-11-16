@@ -1,0 +1,43 @@
+{
+  "name": "switch-raspberrybee-calm-deer-81",
+  "title": "Interruptor Calm Deer",
+  "description": "Interruptor de Uiverse.io creado por RaspberryBee. Etiquetas: active, switch, on/off.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "active",
+    "switch",
+    "on/off"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchRaspberrybeeCalmDeer81",
+  "files": [
+    "switch-raspberrybee-calm-deer-81.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/RaspberryBee/calm-deer-81",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "RaspberryBee",
+    "attribution": "From Uiverse.io by RaspberryBee"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

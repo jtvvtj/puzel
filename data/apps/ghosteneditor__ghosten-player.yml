@@ -1,0 +1,78 @@
+id: ghosteneditor__ghosten-player
+name: Ghosten-Player
+owner: GhostenEditor
+repo: GhostenEditor/Ghosten-Player
+url: https://github.com/GhostenEditor/Ghosten-Player
+homepage: https://ghosteneditor.github.io/Ghosten-Player
+description: 一个视频播放器，支持网盘直连、元数据刮削、IPTV、文件管理等 /   A video player that supports direct connection to network disk, metadata scraping, IPTV, file management, etc.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - media
+  - files
+stack:
+  - flutter
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 3434
+  forks: 212
+  openIssues: 50
+  pushedAt: 2026-11-01T14:08:22Z
+  createdAt: 2024-09-24T14:56:56Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Kotlin
+  latestRelease:
+    tag: v2.4.7
+    publishedAt: 2026-09-22T15:50:17Z
+  defaultBranch: dev
+  headSha: 8c4fc325c2f816470cb60c1123fd7d7cdb884941
+  isTemplate: false
+  topics:
+    - android-tv
+    - video-player
+    - iptv
+    - quark
+    - aliyundrive
+    - player
+    - tv
+    - flutter
+    - flutter-apps
+    - jellyfin
+    - emby
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 120
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 15.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:46.221Z

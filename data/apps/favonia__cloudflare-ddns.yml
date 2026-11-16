@@ -1,0 +1,86 @@
+id: favonia__cloudflare-ddns
+name: cloudflare-ddns
+owner: favonia
+repo: favonia/cloudflare-ddns
+url: https://github.com/favonia/cloudflare-ddns
+homepage: null
+description: 🌟 A small, feature-rich, and robust Cloudflare DDNS updater
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+  - health
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2975
+  forks: 119
+  openIssues: 26
+  pushedAt: 2026-11-14T00:33:53Z
+  createdAt: 2021-06-04T14:20:16Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Lean
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v1.18.0
+    publishedAt: 2026-10-23T13:58:58Z
+  defaultBranch: main
+  headSha: e8c2e9c0a6c7a52e01303477df1c8797630569b9
+  isTemplate: false
+  topics:
+    - cloudflare
+    - dns
+    - ddns
+    - ddns-client
+    - docker
+    - docker-compose
+    - golang
+    - ipv6
+    - docker-image
+    - selfhosted
+    - dynamic-dns
+    - dns-over-https
+    - healthchecks
+    - go
+    - ddns-updater
+    - cloudflare-ddns
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 8
+  scorecardDate: 2026-11-13T23:52:48Z
+  scorecardVulns: 3
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 7
+    deps: 33
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 12
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:55.477Z

@@ -1,0 +1,89 @@
+id: harnessmd__munder-difflin
+name: munder-difflin
+owner: HarnessMD
+repo: HarnessMD/munder-difflin
+url: https://github.com/HarnessMD/munder-difflin
+homepage: https://munderdiffl.in
+description: an open-source alternative to the dots, bots and muses of the world, run an office of claude code/codex like agents on your laptop, sandboxes or anywhere, uses your existing subscriptions
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - saas
+  - devtools
+  - ai
+stack:
+  - react
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 9520
+  forks: 1339
+  openIssues: 141
+  pushedAt: 2026-11-14T07:27:01Z
+  createdAt: 2026-05-31T15:25:05Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - HTML
+    - CSS
+    - Nunjucks
+    - Python
+  latestRelease:
+    tag: v0.5.5
+    publishedAt: 2026-10-01T21:00:56Z
+  defaultBranch: main
+  headSha: c0597f192cc2a2517563e526b74b584691b1c2eb
+  isTemplate: false
+  topics:
+    - agents
+    - claude-code
+    - harness
+    - harness-engineering
+    - memory
+    - agent-orchestration
+    - ai-agents
+    - autonomous-agents
+    - codex
+    - desktop-app
+    - electron
+    - gemini-cli
+    - local-first
+    - multi-agent
+    - opencode
+    - orchestration
+    - typescript
+    - agent-harness
+    - coding-agents
+    - developer-tools
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 19
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:45.566Z

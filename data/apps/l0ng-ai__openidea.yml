@@ -1,0 +1,83 @@
+id: l0ng-ai__openidea
+name: openidea
+owner: l0ng-ai
+repo: l0ng-ai/openidea
+url: https://github.com/l0ng-ai/openidea
+homepage: https://openidea.sh
+description: "The IDE you know, rebuilt in Rust. IntelliJ IDEA–style keymap, tool windows and search-everywhere in a fast native app: editor, code insight, debugger, Git, terminal, database and HTTP clients for 60+ languages."
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+stack:
+  - react
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 8947
+  forks: 812
+  openIssues: 90
+  pushedAt: 2026-11-14T08:37:23Z
+  createdAt: 2026-10-21T12:23:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - Java
+    - Python
+    - Tree-sitter Query
+  latestRelease:
+    tag: v0.1.44
+    publishedAt: 2026-11-13T09:59:01Z
+  defaultBranch: main
+  headSha: f0f15366e42e59b0ebac7d73e84319665a555552
+  isTemplate: false
+  topics:
+    - code-editor
+    - cross-platform
+    - dap
+    - database-client
+    - debugger
+    - desktop-app
+    - developer-tools
+    - git
+    - http-client
+    - ide
+    - intellij
+    - lsp
+    - rust
+    - tauri
+    - terminal
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: pending
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 18.8
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:57.505Z

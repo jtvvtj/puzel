@@ -1,0 +1,79 @@
+id: mumble-voip__mumble
+name: mumble
+owner: mumble-voip
+repo: mumble-voip/mumble
+url: https://github.com/mumble-voip/mumble
+homepage: https://www.mumble.info
+description: Mumble is an open-source, low-latency, high quality voice chat software.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - media
+  - games
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 8420
+  forks: 1429
+  openIssues: 417
+  pushedAt: 2026-11-13T19:06:16Z
+  createdAt: 2011-02-26T01:30:08Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - CMake
+    - Python
+    - C
+    - Objective-C++
+    - Slice
+  latestRelease:
+    tag: v1.5.939
+    publishedAt: 2026-10-11T11:52:37Z
+  defaultBranch: master
+  headSha: abb803cf0ec2d0dbb45702290f4748cfbe622fd5
+  isTemplate: false
+  topics:
+    - voicechat
+    - voip
+    - audio
+    - client
+    - server
+    - gaming
+    - open-source
+    - linux
+    - macos
+    - quality-voice-chat
+    - windows
+    - cross-platform
+    - cmake
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 18.6
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 3
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:03.180Z

@@ -1,0 +1,59 @@
+{
+  "name": "auth-07",
+  "title": "Auth 07",
+  "description": "A new password form with a strength meter and the rules it still needs, a done state that leads to sign-in, and an expired link state.",
+  "library": "dashboardblocks",
+  "categories": [
+    "auth",
+    "input",
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Auth7",
+  "files": [
+    "auth-07.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/auth",
+    "dashboardblocks/forms",
+    "dashboardblocks/rolling-text",
+    "shadcn/button",
+    "shadcn/field"
+  ],
+  "props": {
+    "email": {
+      "type": "text"
+    },
+    "forgotPasswordHref": {
+      "type": "text"
+    },
+    "linkExpired": {
+      "type": "boolean"
+    },
+    "signInHref": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

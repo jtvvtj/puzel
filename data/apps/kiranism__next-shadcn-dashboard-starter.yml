@@ -1,0 +1,89 @@
+id: kiranism__next-shadcn-dashboard-starter
+name: next-shadcn-dashboard-starter
+owner: Kiranism
+repo: Kiranism/next-shadcn-dashboard-starter
+url: https://github.com/Kiranism/next-shadcn-dashboard-starter
+homepage: https://dub.sh/shadcn-dashboard
+description: Free, open source, AI-first admin dashboard template built with Next.js 16, shadcn/ui, Tailwind CSS, and TypeScript. Production-ready tables, forms, auth, and billing. MIT licensed.
+kind: template
+platforms:
+  - web
+categories:
+  - saas
+  - dashboard
+  - ai
+  - auth
+  - forms
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - top
+  - curated
+  - github-search
+metrics:
+  stars: 7270
+  forks: 1622
+  openIssues: 3
+  pushedAt: 2026-11-08T16:08:10Z
+  createdAt: 2023-11-02T11:54:38Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-07-18T12:17:47Z
+  defaultBranch: main
+  headSha: 47da494b89e330d884a0f9b5c37a605fbabb3987
+  isTemplate: true
+  topics:
+    - admin-dashboard
+    - nextjs-admin
+    - nextjs-dashboard
+    - shadcn-ui
+    - dashboard-template
+    - nextjs
+    - tailwindcss
+    - admin-template
+    - clerk
+    - dashboard
+    - shadcn-dashboard
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 10
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:52.227Z

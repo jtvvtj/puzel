@@ -1,0 +1,43 @@
+{
+  "name": "faq",
+  "title": "Faq",
+  "description": "its an faq accordion that looks like an chating interface with smooth animations",
+  "library": "animata",
+  "categories": [
+    "faq"
+  ],
+  "tags": [
+    "animata",
+    "accordion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FaqSection",
+  "files": [
+    "faq.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/accordion/faq",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (anshu_code)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,77 @@
+id: ekmas__neobrutalism-components
+name: neobrutalism-components
+owner: ekmas
+repo: ekmas/neobrutalism-components
+url: https://github.com/ekmas/neobrutalism-components
+homepage: https://neobrutalism.dev
+description: A collection of neobrutalism-styled Tailwind components.
+kind: app
+platforms:
+  - web
+categories:
+  - mobile-ui
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 5650
+  forks: 192
+  openIssues: 1
+  pushedAt: 2026-09-19T12:25:49Z
+  createdAt: 2023-07-25T17:51:55Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 3306a802724874a85f93079702b2795370a279d4
+  isTemplate: false
+  topics:
+    - nextjs
+    - react-components
+    - tailwind
+    - neobrutalism
+    - react
+    - react-component-library
+    - react-typescript
+    - react-ui-components
+    - ui-library
+    - neobrutalism-components
+    - shadcn
+    - shadcn-ui
+    - shadcn-components
+    - shadcn-theme
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 17.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:29.576Z

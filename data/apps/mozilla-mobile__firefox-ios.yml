@@ -1,0 +1,73 @@
+id: mozilla-mobile__firefox-ios
+name: firefox-ios
+owner: mozilla-mobile
+repo: mozilla-mobile/firefox-ios
+url: https://github.com/mozilla-mobile/firefox-ios
+homepage: null
+description: Firefox for iOS
+kind: app
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: MPL-2.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 13070
+  forks: 3304
+  openIssues: 1428
+  pushedAt: 2026-11-14T00:25:36Z
+  createdAt: 2014-11-03T19:07:02Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - JavaScript
+    - HTML
+    - Python
+    - Shell
+    - CSS
+  latestRelease:
+    tag: firefox-v160.1
+    publishedAt: 2026-11-13T13:53:10Z
+  defaultBranch: main
+  headSha: 11226b9678a40ff858e63c935d4ab8d9cb27246f
+  isTemplate: false
+  topics:
+    - swift
+    - browser
+    - ios-app
+    - firefox
+    - mozilla
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 0
+    total: 9
+    deps: 392
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 20.1
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -5
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:20.559Z

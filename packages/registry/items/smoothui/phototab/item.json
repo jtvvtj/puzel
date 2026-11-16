@@ -1,0 +1,60 @@
+{
+  "name": "phototab",
+  "title": "Phototab",
+  "description": "A Phototab component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "phototab.tsx",
+    "demo-fixtures.ts",
+    "people.ts",
+    "scenes.ts",
+    "cast.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "@radix-ui/react-tabs"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "defaultTab": {
+      "type": "text"
+    },
+    "height": {
+      "type": "number"
+    },
+    "imageClassName": {
+      "type": "text"
+    },
+    "tabListClassName": {
+      "type": "text"
+    },
+    "tabTriggerClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/phototab",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

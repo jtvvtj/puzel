@@ -1,0 +1,82 @@
+id: kajisho5__ffmpeg-skill
+name: ffmpeg-skill
+owner: kajisho5
+repo: kajisho5/ffmpeg-skill
+url: https://github.com/kajisho5/ffmpeg-skill
+homepage: https://www.npmjs.com/package/ffmpeg-skill
+description: "Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys."
+kind: template
+platforms:
+  - web
+categories:
+  - ai
+  - media
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 5434
+  forks: 468
+  openIssues: 25
+  pushedAt: 2026-11-14T00:20:32Z
+  createdAt: 2026-09-03T14:33:38Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v3.8.8
+    publishedAt: 2026-11-14T00:17:20Z
+  defaultBranch: main
+  headSha: c4d9fbbf4afb52727fc9436553768ad50f1e46e7
+  isTemplate: true
+  topics:
+    - audio-processing
+    - captions
+    - ffmpeg
+    - subtitles
+    - video
+    - video-editing
+    - agent-skills
+    - ai-agents
+    - claude-code
+    - codex
+    - coding-agent
+    - cursor
+    - loudness-normalization
+    - mcp
+    - mcp-server
+    - model-context-protocol
+    - python
+    - transcoding
+    - whisper
+    - gemini-cli-extension
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.4
+  scorecardDate: 2026-11-14T00:17:17Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: none
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 17
+  recency: 20
+  scorecard: 11.1
+  ci: 0
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:09:59.130Z

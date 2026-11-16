@@ -1,0 +1,48 @@
+{
+  "name": "button-kandalgaonkarshubham-yellow-dolphin-39",
+  "title": "Botón Yellow Dolphin",
+  "description": "Botón de Uiverse.io creado por kandalgaonkarshubham. Etiquetas: simple, neumorphism, button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "neumorphism",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonKandalgaonkarshubhamYellowDolphin39",
+  "files": [
+    "button-kandalgaonkarshubham-yellow-dolphin-39.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/kandalgaonkarshubham/yellow-dolphin-39",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "kandalgaonkarshubham",
+    "attribution": "From Uiverse.io by kandalgaonkarshubham"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

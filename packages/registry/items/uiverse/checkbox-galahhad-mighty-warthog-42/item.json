@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-galahhad-mighty-warthog-42",
+  "title": "Checkbox Mighty Warthog",
+  "description": "Checkbox de Uiverse.io creado por Galahhad. Etiquetas: checkbox, animated, bookmark.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "animated",
+    "bookmark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxGalahhadMightyWarthog42",
+  "files": [
+    "checkbox-galahhad-mighty-warthog-42.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Galahhad/mighty-warthog-42",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Galahhad",
+    "attribution": "From Uiverse.io by Galahhad"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

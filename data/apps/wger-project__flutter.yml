@@ -1,0 +1,77 @@
+id: wger-project__flutter
+name: flutter
+owner: wger-project
+repo: wger-project/flutter
+url: https://github.com/wger-project/flutter
+homepage: null
+description: Flutter fitness/workout app for wger
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - health
+stack:
+  - flutter
+license: AGPL-3.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 994
+  forks: 456
+  openIssues: 62
+  pushedAt: 2026-11-13T08:24:44Z
+  createdAt: 2020-09-12T10:09:59Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - C++
+    - CMake
+    - Swift
+    - Python
+    - Ruby
+  latestRelease:
+    tag: 2.1.2
+    publishedAt: 2026-10-30T20:48:42Z
+  defaultBranch: master
+  headSha: b7b7f25a977d2ae5f75273509cdc31e00a5b2c57
+  isTemplate: false
+  topics:
+    - workout
+    - fitness
+    - flutter
+    - dart
+    - wger
+    - gym
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 370
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 10.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:00.451Z

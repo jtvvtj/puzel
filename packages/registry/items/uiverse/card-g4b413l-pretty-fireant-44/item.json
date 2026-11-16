@@ -1,0 +1,49 @@
+{
+  "name": "card-g4b413l-pretty-fireant-44",
+  "title": "Tarjeta Pretty Fireant",
+  "description": "Tarjeta de Uiverse.io creado por G4b413l. Etiquetas: social, card, share.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "social",
+    "card",
+    "share"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardG4b413lPrettyFireant44",
+  "files": [
+    "card-g4b413l-pretty-fireant-44.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Social"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/G4b413l/pretty-fireant-44",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "G4b413l",
+    "attribution": "From Uiverse.io by G4b413l"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,88 @@
+{
+  "name": "hero-17",
+  "title": "Hero 17",
+  "description": "Componente Hero 17 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "hero"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero17",
+  "files": [
+    "hero-17.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "brandName": {
+      "type": "text"
+    },
+    "eyebrow": {
+      "type": "text"
+    },
+    "headingLine1Prefix": {
+      "type": "text"
+    },
+    "headingHighlight": {
+      "type": "text"
+    },
+    "headingLine2": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "primaryCtaLabel": {
+      "type": "text"
+    },
+    "primaryCtaHref": {
+      "type": "text"
+    },
+    "secondaryCtaLabel": {
+      "type": "text"
+    },
+    "secondaryCtaHref": {
+      "type": "text"
+    },
+    "loginLabel": {
+      "type": "text"
+    },
+    "loginHref": {
+      "type": "text"
+    },
+    "signupLabel": {
+      "type": "text"
+    },
+    "signupHref": {
+      "type": "text"
+    },
+    "scrollLabel": {
+      "type": "text"
+    },
+    "backgroundImage": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

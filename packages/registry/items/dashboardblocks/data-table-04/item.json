@@ -1,0 +1,57 @@
+{
+  "name": "data-table-04",
+  "title": "Data Table 04",
+  "description": "Services in a table with their status, latency and error rate, worst status first.",
+  "library": "dashboardblocks",
+  "categories": [
+    "table",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DataTable4",
+  "files": [
+    "data-table-04.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/data-table",
+    "dashboardblocks/status",
+    "dashboardblocks/status-label"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "errorRateLimit": {
+      "type": "number"
+    },
+    "latencyLimit": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

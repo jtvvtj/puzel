@@ -1,0 +1,45 @@
+{
+  "name": "loader-omriluz-spotty-mule-31",
+  "title": "Loader Spotty Mule",
+  "description": "Loader de Uiverse.io creado por omriluz. Etiquetas: flashy, animation, loader, colorful, multicolor.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "flashy",
+    "animation",
+    "loader",
+    "colorful",
+    "multicolor"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderOmriluzSpottyMule31",
+  "files": [
+    "loader-omriluz-spotty-mule-31.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/omriluz/spotty-mule-31",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "omriluz",
+    "attribution": "From Uiverse.io by omriluz"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

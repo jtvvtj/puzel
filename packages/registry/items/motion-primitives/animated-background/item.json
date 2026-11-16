@@ -1,0 +1,55 @@
+{
+  "name": "animated-background",
+  "title": "Animated Background",
+  "description": "A component that provides animated background effects for UI elements.",
+  "library": "motion-primitives",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedBackground",
+  "files": [
+    "animated-background.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "defaultValue": {
+      "type": "text",
+      "label": "Valor inicial"
+    },
+    "enableHover": {
+      "type": "boolean",
+      "label": "Activar al pasar el cursor",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/animated-background",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

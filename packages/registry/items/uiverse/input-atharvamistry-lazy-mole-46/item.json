@@ -1,0 +1,50 @@
+{
+  "name": "input-atharvamistry-lazy-mole-46",
+  "title": "Campo Lazy Mole",
+  "description": "Campo de Uiverse.io creado por AtharvaMistry. Etiquetas: simple, purple, input, tailwind, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "purple",
+    "input",
+    "tailwind",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputAtharvamistryLazyMole46",
+  "files": [
+    "input-atharvamistry-lazy-mole-46.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Your Input Label"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AtharvaMistry/lazy-mole-46",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AtharvaMistry",
+    "attribution": "From Uiverse.io by AtharvaMistry"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

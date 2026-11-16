@@ -1,0 +1,45 @@
+{
+  "name": "mist-faqs-1",
+  "title": "Preguntas frecuentes 1 (Mist)",
+  "description": "Bloque \"Faqs 1\" del kit Mist de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "faq"
+  ],
+  "tags": [
+    "tailark",
+    "mist",
+    "block",
+    "faqs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FAQs",
+  "files": [
+    "one.tsx",
+    "next-link.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "tailark/mist-accordion"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailark.com/mist/faqs",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

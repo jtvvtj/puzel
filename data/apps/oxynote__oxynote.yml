@@ -1,0 +1,91 @@
+id: oxynote__oxynote
+name: oxynote
+owner: oxynote
+repo: oxynote/oxynote
+url: https://github.com/oxynote/oxynote
+homepage: https://oxynote.io/
+description: An open‑source technical wiki connected to the systems it describes
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - blog-cms
+  - docs
+  - analytics
+stack:
+  - vue
+  - go
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-vue
+  - github-search
+metrics:
+  stars: 590
+  forks: 51
+  openIssues: 70
+  pushedAt: 2026-11-13T18:05:12Z
+  createdAt: 2026-08-03T14:28:59Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Vue
+    - HTML
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v0.10.0
+    publishedAt: 2026-11-10T13:44:52Z
+  defaultBranch: main
+  headSha: c80c91061ebef27eebcd17bf3b60dac3af0e6d84
+  isTemplate: false
+  topics:
+    - confluence-alternative
+    - dashboard
+    - incident-response
+    - internal-documentation
+    - knowledge-base
+    - metrics
+    - notion-alternative
+    - observability
+    - prometheus
+    - real-time-collaboration
+    - runbooks
+    - self-hosted
+    - wiki
+    - mcp
+    - mcp-server
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 21
+    total: 64
+    deps: 2062
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:11.710Z

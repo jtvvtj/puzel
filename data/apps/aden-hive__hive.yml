@@ -1,0 +1,78 @@
+id: aden-hive__hive
+name: hive
+owner: aden-hive
+repo: aden-hive/hive
+url: https://github.com/aden-hive/hive
+homepage: null
+description: Multi-Agent Harness for Production AI
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 11162
+  forks: 5630
+  openIssues: 915
+  pushedAt: 2026-11-08T01:41:04Z
+  createdAt: 2026-01-12T00:04:22Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - HTML
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v1.0.14
+    publishedAt: 2026-11-02T10:09:11Z
+  defaultBranch: main
+  headSha: c6c2cdcfe5a6142cd0da3f82424afc9dd9721cc3
+  isTemplate: false
+  topics:
+    - agent
+    - agent-framework
+    - agent-skills
+    - anthropic
+    - automation
+    - autonomous-agents
+    - claude
+    - human-in-the-loop
+    - openai
+    - python
+    - self-hosted
+    - self-improving
+    - harness
+    - harness-engineering
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 19.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:45.406Z

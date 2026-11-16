@@ -1,0 +1,87 @@
+id: tareqimbasher__netpad
+name: NetPad
+owner: tareqimbasher
+repo: tareqimbasher/NetPad
+url: https://github.com/tareqimbasher/NetPad
+homepage: https://tareqimbasher.github.io/NetPad
+description: A cross-platform C# editor and playground.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - electron
+  - tauri
+  - dotnet
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2288
+  forks: 131
+  openIssues: 45
+  pushedAt: 2026-11-08T22:07:18Z
+  createdAt: 2021-08-14T11:51:04Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - TypeScript
+    - HTML
+    - SCSS
+    - NSIS
+    - Rust
+  latestRelease:
+    tag: v0.12.0
+    publishedAt: 2026-04-23T18:15:38Z
+  defaultBranch: main
+  headSha: eab1825b5c883383a739d39c702b1ed335be412e
+  isTemplate: false
+  topics:
+    - csharp
+    - editor
+    - playground
+    - database
+    - dotnet
+    - electron
+    - ide
+    - roslyn
+    - aurelia
+    - desktop
+    - linux
+    - macos
+    - windows
+    - cross-platform
+    - tauri
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 17
+    total: 60
+    deps: 1678
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:18.735Z

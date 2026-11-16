@@ -1,0 +1,52 @@
+{
+  "name": "feature-5",
+  "title": "Características 5",
+  "description": "Características de Mamba UI (componente feature5), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "feature"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "feature"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Feature5",
+  "files": [
+    "feature-5.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Create a stylish website in minutes"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Get a jumpstart to creating your new webpage! With our fully responsive and carefully styled components you can get the structure of your website done with just a couple of clicks."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/feature",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

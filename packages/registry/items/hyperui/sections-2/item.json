@@ -1,0 +1,54 @@
+{
+  "name": "sections-2",
+  "title": "Sección: Content with image, 2/3 grid",
+  "description": "Sección de HyperUI (Sections). Content with image, 2/3 grid",
+  "library": "hyperui",
+  "categories": [
+    "feature",
+    "layout"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "sections"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sections2",
+  "files": [
+    "sections-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit."
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur doloremque saepe architecto maiores repudiandae amet perferendis repellendus, reprehenderit voluptas sequi."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/sections",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

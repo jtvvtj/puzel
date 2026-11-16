@@ -1,0 +1,84 @@
+id: xiayu1987__noobot
+name: noobot
+owner: xiayu1987
+repo: xiayu1987/noobot
+url: https://github.com/xiayu1987/noobot
+homepage: null
+description: Cheap Money-Saving Self-hosted AI agent workspace with tool calling, MCP, multi-model routing, sandboxed execution, multi-agent workflows, and LLM-authored 3D character animation rendered with Three.js.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - vue
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 194
+  forks: 26
+  openIssues: 2
+  pushedAt: 2026-11-10T10:42:26Z
+  createdAt: 2026-04-17T16:34:22Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Vue
+    - CSS
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v4.4.5
+    publishedAt: 2026-11-10T10:47:49Z
+  defaultBranch: main
+  headSha: d8738a437312ddf7678f8a19ff060ad7df661d1f
+  isTemplate: false
+  topics:
+    - noobot
+    - ai-agent
+    - llm
+    - mcp
+    - model-routing
+    - multi-agent
+    - multimodal
+    - sandbox
+    - self-hosted
+    - tool-calling
+    - workflow-automation
+    - 3d
+    - animation
+    - character-animation
+    - glb
+    - threejs
+    - webgl
+    - ai3d
+    - money-saving
+    - cheap
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:34.132Z

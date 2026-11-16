@@ -1,0 +1,76 @@
+id: dandanllab__snowcatqq
+name: SnowCatQQ
+owner: DandanLLab
+repo: DandanLLab/SnowCatQQ
+url: https://github.com/DandanLLab/SnowCatQQ
+homepage: null
+description: SnowCat 雪猫：NapCat + SnowLuma 融合第三方 QQ 客户端，社区接力维护，V8 通道全功能适配 QQ 9.9.37，全工具全源码公开
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+stack:
+  - electron
+  - express
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 301
+  forks: 120
+  openIssues: 11
+  pushedAt: 2026-11-14T03:09:53Z
+  createdAt: 2026-11-11T22:23:10Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - PowerShell
+    - C
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v6.0.0
+    publishedAt: 2026-11-11T22:30:20Z
+  defaultBranch: main
+  headSha: 07aef99953ebd1bd84de67fe698865eca09cc1f2
+  isTemplate: false
+  topics:
+    - chatbot
+    - electron
+    - mcp
+    - napcat
+    - onebot
+    - onebot11
+    - qq
+    - qq-bot
+    - reverse-engineering
+    - snowcat
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 6.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:17.797Z

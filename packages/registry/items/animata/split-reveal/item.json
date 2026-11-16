@@ -1,0 +1,85 @@
+{
+  "name": "split-reveal",
+  "title": "Split Reveal",
+  "description": "Full-screen preloader that loads images, locks scroll, then opens from the center seam.",
+  "library": "animata",
+  "categories": [
+    "loader",
+    "media",
+    "scroll"
+  ],
+  "tags": [
+    "animata",
+    "preloader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "split-reveal.tsx",
+    "context.tsx",
+    "execute-task.ts",
+    "images.tsx",
+    "overlay.tsx",
+    "preload-images.ts",
+    "progress-count.tsx",
+    "progress-slot.tsx",
+    "progress-track.tsx",
+    "progress.tsx",
+    "root.tsx",
+    "shutter.tsx",
+    "split-reveal-2.tsx",
+    "task.tsx",
+    "types.ts",
+    "use-lock-body.ts",
+    "use-prefers-reduced-motion.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "backgroundColor": {
+      "type": "color",
+      "label": "Color de fondo",
+      "default": "#fff"
+    },
+    "foregroundColor": {
+      "type": "color",
+      "label": "Foreground Color",
+      "default": "#000"
+    },
+    "revealDuration": {
+      "type": "number",
+      "label": "Reveal Duration",
+      "default": 0.85
+    },
+    "holdMs": {
+      "type": "number",
+      "label": "Pausa (ms)",
+      "default": 240
+    },
+    "lockScroll": {
+      "type": "boolean",
+      "label": "Lock Scroll",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/preloader/split-reveal",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (hari)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

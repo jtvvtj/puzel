@@ -1,0 +1,45 @@
+{
+  "name": "button-divyank-gupta-g-happy-robin-54",
+  "title": "Botón Happy Robin",
+  "description": "Botón de Uiverse.io creado por Divyank-Gupta-g.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonDivyankGuptaGHappyRobin54",
+  "files": [
+    "button-divyank-gupta-g-happy-robin-54.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Sign In with Google"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Divyank-Gupta-g/happy-robin-54",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Divyank-Gupta-g",
+    "attribution": "From Uiverse.io by Divyank-Gupta-g"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

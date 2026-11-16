@@ -1,0 +1,53 @@
+{
+  "name": "area-chart",
+  "title": "Area Chart",
+  "description": "Data-driven area chart: default, stacked or percent, with gradient, solid or no fill",
+  "library": "cnippet",
+  "categories": [
+    "background",
+    "chart"
+  ],
+  "tags": [
+    "area chart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AreaChart",
+  "files": [
+    "area-chart.tsx",
+    "chart-utils.ts",
+    "use-media-query.ts"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "cnippet/chart",
+    "cnippet/chart-empty",
+    "cnippet/chart-skeleton",
+    "cnippet/chart-tooltip-presets"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/area-chart",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

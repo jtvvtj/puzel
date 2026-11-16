@@ -1,0 +1,53 @@
+{
+  "name": "states-03",
+  "title": "States 03",
+  "description": "A filtered table with no matching rows, explaining why it is empty and offering a way out.",
+  "library": "dashboardblocks",
+  "categories": [
+    "table",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "States3",
+  "files": [
+    "states-03.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/dashboard-header",
+    "dashboardblocks/status-label",
+    "dashboardblocks/table",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

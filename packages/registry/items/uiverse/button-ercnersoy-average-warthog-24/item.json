@@ -1,0 +1,47 @@
+{
+  "name": "button-ercnersoy-average-warthog-24",
+  "title": "Botón Average Warthog",
+  "description": "Botón de Uiverse.io creado por ercnersoy. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonErcnersoyAverageWarthog24",
+  "files": [
+    "button-ercnersoy-average-warthog-24.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "BUTTON"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ercnersoy/average-warthog-24",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ercnersoy",
+    "attribution": "From Uiverse.io by ercnersoy"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

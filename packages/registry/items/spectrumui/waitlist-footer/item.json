@@ -1,0 +1,66 @@
+{
+  "name": "waitlist-footer",
+  "title": "Waitlist Footer",
+  "description": "Waitlist capture with an avatar stack and a live position counter.",
+  "library": "spectrumui",
+  "categories": [
+    "footer",
+    "text-animation",
+    "avatar"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WaitlistFooter",
+  "files": [
+    "waitlist-footer.tsx",
+    "footer-kit.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "brand": {
+      "type": "text"
+    },
+    "headline": {
+      "type": "text",
+      "default": "Get in before we open the doors."
+    },
+    "blurb": {
+      "type": "text",
+      "default": "Invites go out in the order they were requested. No queue-jumping, no referral loops."
+    },
+    "count": {
+      "type": "number",
+      "default": 2418
+    },
+    "ctaLabel": {
+      "type": "text",
+      "default": "Request an invite"
+    },
+    "copyright": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

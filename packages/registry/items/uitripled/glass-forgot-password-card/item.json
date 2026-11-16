@@ -1,0 +1,44 @@
+{
+  "name": "glass-forgot-password-card",
+  "title": "Glass Forgot Password Card",
+  "description": "Reset-password screen with glassmorphic styling and status messaging",
+  "library": "uitripled",
+  "categories": [
+    "input",
+    "feedback",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlassForgotPasswordCard",
+  "files": [
+    "glass-forgot-password-card.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input",
+    "shadcn/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

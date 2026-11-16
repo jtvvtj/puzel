@@ -1,0 +1,48 @@
+{
+  "name": "card-admin12121-fluffy-vampirebat-68",
+  "title": "Tarjeta Fluffy Vampirebat",
+  "description": "Tarjeta de Uiverse.io creado por Admin12121. Etiquetas: card, popup.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "popup"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAdmin12121FluffyVampirebat68",
+  "files": [
+    "card-admin12121-fluffy-vampirebat-68.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "How it works"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Admin12121/fluffy-vampirebat-68",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Admin12121",
+    "attribution": "From Uiverse.io by Admin12121"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

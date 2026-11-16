@@ -1,0 +1,99 @@
+{
+  "name": "emoji-picker",
+  "title": "Shadcn emoji picker with search, shortcodes, skin tones, frequently used and custom emoji, a category bar, a virtualized grid and 28 data languages.",
+  "description": "Shadcn emoji picker with search, shortcodes, skin tones, frequently used and custom emoji, a category bar, a virtualized grid and 28 data languages.",
+  "library": "reui",
+  "categories": [
+    "input",
+    "chart",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EmojiPicker",
+  "files": [
+    "emoji-picker.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/dropdown-menu",
+    "shadcn/empty",
+    "shadcn/input-group",
+    "shadcn/popover",
+    "shadcn/skeleton",
+    "shadcn/tabs"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "closeOnSelect": {
+      "type": "boolean"
+    },
+    "locale": {
+      "type": "text"
+    },
+    "dataUrl": {
+      "type": "text"
+    },
+    "recentMode": {
+      "type": "select",
+      "options": [
+        "frequent",
+        "recent"
+      ]
+    },
+    "recentLimit": {
+      "type": "number"
+    },
+    "query": {
+      "type": "text"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "invalid": {
+      "type": "boolean"
+    },
+    "name": {
+      "type": "text"
+    },
+    "form": {
+      "type": "text"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "id": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reui.io/docs/components/emoji-picker",
+    "repo": "https://github.com/keenthemes/reui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Keenthemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

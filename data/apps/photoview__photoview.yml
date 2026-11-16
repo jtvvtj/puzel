@@ -1,0 +1,84 @@
+id: photoview__photoview
+name: photoview
+owner: photoview
+repo: photoview/photoview
+url: https://github.com/photoview/photoview
+homepage: https://photoview.github.io/
+description: Photo gallery for self-hosted personal servers
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - go
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 6578
+  forks: 498
+  openIssues: 151
+  pushedAt: 2026-11-07T18:21:43Z
+  createdAt: 2019-07-07T13:55:00Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Makefile
+    - Dockerfile
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v2.4.0
+    publishedAt: 2024-06-23T19:28:58Z
+  defaultBranch: master
+  headSha: f2f41dfc2333b81fda2025ab5a9c8efb6ffbc662
+  isTemplate: false
+  topics:
+    - photography
+    - raw
+    - docker
+    - nas
+    - selfhosted
+    - photo
+    - gallery
+    - photo-gallery
+    - photographers
+    - exif
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 6
+    criticalUnfixed: 0
+    high: 35
+    total: 94
+    deps: 1120
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 17.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:51.978Z

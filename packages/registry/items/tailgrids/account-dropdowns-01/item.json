@@ -1,0 +1,48 @@
+{
+  "name": "account-dropdowns-01",
+  "title": "Menú de cuenta 1",
+  "description": "Bloque «Menú de cuenta» de TailGrids (HTML + Tailwind, versión libre), convertido a React; la interactividad Alpine la aporta AlpineScope.",
+  "library": "tailgrids",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "tailgrids",
+    "account-dropdowns",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AccountDropdowns01",
+  "files": [
+    "account-dropdowns-01.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "tailgrids/alpine-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Account"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/TailGrids/tailgrids/blob/legacy/core-components/account-dropdowns/account-dropdown-01.html",
+    "repo": "https://github.com/TailGrids/tailgrids",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TailGrids"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

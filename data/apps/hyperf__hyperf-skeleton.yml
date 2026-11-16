@@ -1,0 +1,62 @@
+id: hyperf__hyperf-skeleton
+name: hyperf-skeleton
+owner: hyperf
+repo: hyperf/hyperf-skeleton
+url: https://github.com/hyperf/hyperf-skeleton
+homepage: https://www.hyperf.io
+description: 🛠 A skeleton of Hyperf framework that provided by official team
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 307
+  forks: 131
+  openIssues: 2
+  pushedAt: 2026-10-26T02:06:23Z
+  createdAt: 2018-12-06T11:09:34Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Dockerfile
+  latestRelease:
+    tag: v3.2.0
+    publishedAt: 2026-06-09T02:04:33Z
+  defaultBranch: master
+  headSha: c87270a494bb978f5f9db3438bb35dd8d9fd5602
+  isTemplate: true
+  topics:
+    - swoole
+    - coroutine
+    - hyperf
+    - php
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 6.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:04.063Z

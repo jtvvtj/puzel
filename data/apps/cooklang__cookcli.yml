@@ -1,0 +1,81 @@
+id: cooklang__cookcli
+name: cookcli
+owner: cooklang
+repo: cooklang/cookcli
+url: https://github.com/cooklang/cookcli
+homepage: https://cooklang.org/cli/
+description: Recipe Management CLI + embedded web-server in one binary
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - ecommerce
+stack:
+  - rust
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1440
+  forks: 122
+  openIssues: 25
+  pushedAt: 2026-11-12T14:58:08Z
+  createdAt: 2021-01-18T20:15:52Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - HTML
+    - TypeScript
+    - Fluent
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v0.41.1
+    publishedAt: 2026-11-09T20:48:52Z
+  defaultBranch: main
+  headSha: 3804be47b0ce25a3e2bade23a43df4cfd8152413
+  isTemplate: false
+  topics:
+    - cooklang
+    - meal-planning
+    - shopping-list
+    - recipe-manager
+    - recipe-website
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 17
+    deps: 677
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 12.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:04.804Z

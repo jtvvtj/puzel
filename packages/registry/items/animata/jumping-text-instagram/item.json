@@ -1,0 +1,58 @@
+{
+  "name": "jumping-text-instagram",
+  "title": "Jumping Text (Instagram)",
+  "description": "Jumping text effect similar to the one seen in Instagram's text effects",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "JumpingTextInstagram",
+  "files": [
+    "jumping-text-instagram.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Este es un efecto de texto que salta"
+    },
+    "mode": {
+      "type": "select",
+      "label": "Modo",
+      "options": [
+        "word",
+        "character"
+      ],
+      "default": "word"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/jumping-text-instagram",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

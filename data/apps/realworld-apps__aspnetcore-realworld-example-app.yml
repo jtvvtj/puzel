@@ -1,0 +1,65 @@
+id: realworld-apps__aspnetcore-realworld-example-app
+name: aspnetcore-realworld-example-app
+owner: realworld-apps
+repo: realworld-apps/aspnetcore-realworld-example-app
+url: https://github.com/realworld-apps/aspnetcore-realworld-example-app
+homepage: https://realworld.io
+description: ASP.NET Core backend implementation for RealWorld
+kind: example
+platforms:
+  - web
+categories: []
+stack:
+  - dotnet
+  - docker
+license: MIT
+sources:
+  - realworld
+metrics:
+  stars: 2096
+  forks: 645
+  openIssues: 0
+  pushedAt: 2026-11-12T12:10:35Z
+  createdAt: 2017-05-16T22:10:31Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - Shell
+    - Makefile
+    - Dockerfile
+    - PowerShell
+  latestRelease: null
+  defaultBranch: master
+  headSha: 6fe67a53892213d264dc8fa244e3aaaf55f50390
+  isTemplate: false
+  topics:
+    - asp-net-core
+    - net-core
+    - entity-framework-core
+    - csharp
+    - realworld
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:05.201Z

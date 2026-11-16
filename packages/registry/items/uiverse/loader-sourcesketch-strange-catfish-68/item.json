@@ -1,0 +1,47 @@
+{
+  "name": "loader-sourcesketch-strange-catfish-68",
+  "title": "Loader Strange Catfish",
+  "description": "Loader de Uiverse.io creado por Sourcesketch. Etiquetas: neumorphism, loader, spinner, circle loader, creative, effect loader, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "loader",
+    "spinner",
+    "circle loader",
+    "creative",
+    "effect loader",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSourcesketchStrangeCatfish68",
+  "files": [
+    "loader-sourcesketch-strange-catfish-68.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Sourcesketch/strange-catfish-68",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Sourcesketch",
+    "attribution": "From Uiverse.io by Sourcesketch"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

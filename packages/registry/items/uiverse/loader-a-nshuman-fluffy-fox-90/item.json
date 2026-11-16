@@ -1,0 +1,45 @@
+{
+  "name": "loader-a-nshuman-fluffy-fox-90",
+  "title": "Loader Fluffy Fox",
+  "description": "Loader de Uiverse.io creado por A-nshuman. Etiquetas: animation, loading, loader, creative, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loading",
+    "loader",
+    "creative",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderANshumanFluffyFox90",
+  "files": [
+    "loader-a-nshuman-fluffy-fox-90.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/A-nshuman/fluffy-fox-90",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "A-nshuman",
+    "attribution": "From Uiverse.io by A-nshuman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

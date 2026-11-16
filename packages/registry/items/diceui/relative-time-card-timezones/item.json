@@ -1,0 +1,40 @@
+{
+  "name": "relative-time-card-timezones",
+  "title": "Relative Time Card Timezones",
+  "description": "Variante de Relative Time Card (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RelativeTimeCardTimezonesDemo",
+  "files": [
+    "relative-time-card-timezones.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/relative-time-card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/relative-time-card",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

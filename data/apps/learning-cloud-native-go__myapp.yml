@@ -1,0 +1,70 @@
+id: learning-cloud-native-go__myapp
+name: myapp
+owner: learning-cloud-native-go
+repo: learning-cloud-native-go/myapp
+url: https://github.com/learning-cloud-native-go/myapp
+homepage: https://learning-cloud-native-go.github.io/journal/#2026-january-19
+description: A production-grade microservice boilerplate featuring GORM, Goose, Swag, Zerolog, Validator.v10, GitOps, Kubernetes, Kustomize, ArgoCD & Istio.
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - analytics
+stack:
+  - go
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1103
+  forks: 82
+  openIssues: 1
+  pushedAt: 2026-10-18T06:43:31Z
+  createdAt: 2019-08-02T11:54:58Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Just
+    - Dockerfile
+  latestRelease:
+    tag: v3.5.2
+    publishedAt: 2026-10-18T06:43:31Z
+  defaultBranch: main
+  headSha: fc188d3e95bcbd8501a4bd671750c982cc3e409d
+  isTemplate: true
+  topics:
+    - golang
+    - microservice
+    - go
+    - kubernetes
+    - argocd
+    - istio
+    - github-actions
+    - restful-api
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:15.298Z

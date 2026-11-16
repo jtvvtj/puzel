@@ -1,0 +1,39 @@
+{
+  "name": "card-hover-reveal",
+  "title": "Hover Reveal Details Card",
+  "description": "Animated card with gesture animations,  Reveals hidden content and scale main image on hover.",
+  "library": "systaliko-ui",
+  "categories": [
+    "media",
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardHoverReveal",
+  "files": [
+    "card-hover-reveal.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,79 @@
+id: simplcommerce__simplcommerce
+name: SimplCommerce
+owner: simplcommerce
+repo: simplcommerce/SimplCommerce
+url: https://github.com/simplcommerce/SimplCommerce
+homepage: http://www.simplcommerce.com
+description: A simple, cross platform, modulith ecommerce system built on .NET
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+stack:
+  - dotnet
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 4413
+  forks: 1671
+  openIssues: 160
+  pushedAt: 2026-06-08T18:31:33Z
+  createdAt: 2016-05-21T13:43:01Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - JavaScript
+    - CSS
+    - TSQL
+    - HTML
+    - SCSS
+  latestRelease: null
+  defaultBranch: master
+  headSha: 3472ba02a6f2d9b6bdca7f7fb84957176aa799dc
+  isTemplate: false
+  topics:
+    - modular
+    - ecommerce
+    - aspnetcore
+    - csharp
+    - angularjs
+    - entity-framework-core
+    - shopping-cart
+    - cross-platform
+    - hacktoberfest
+    - dotnet
+    - modulith
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.6
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 49
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 16.2
+  recency: 12
+  scorecard: 6.9
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:04:50.840Z

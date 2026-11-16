@@ -1,0 +1,67 @@
+id: antfu-collective__vitesse
+name: vitesse
+owner: antfu-collective
+repo: antfu-collective/vitesse
+url: https://github.com/antfu-collective/vitesse
+homepage: https://vitesse.netlify.app/
+description: 🏕 Opinionated Vite + Vue Starter Template
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - vue
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-vue
+  - github-search
+metrics:
+  stars: 9436
+  forks: 953
+  openIssues: 19
+  pushedAt: 2026-10-06T08:41:36Z
+  createdAt: 2020-08-09T18:34:19Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - HTML
+    - CSS
+    - Dockerfile
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: a8785264f83c2ebe1b3cf689296775a4949957c8
+  isTemplate: true
+  topics:
+    - vite
+    - vite-starter
+    - vite-template
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 19
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:35:51.748Z

@@ -1,0 +1,50 @@
+{
+  "name": "form-reshades-tiny-monkey-43",
+  "title": "Formulario Tiny Monkey",
+  "description": "Formulario de Uiverse.io creado por reshades. Etiquetas: otp, form, verify, verification.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "otp",
+    "form",
+    "verify",
+    "verification"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormReshadesTinyMonkey43",
+  "files": [
+    "form-reshades-tiny-monkey-43.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Verify"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/reshades/tiny-monkey-43",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "reshades",
+    "attribution": "From Uiverse.io by reshades"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

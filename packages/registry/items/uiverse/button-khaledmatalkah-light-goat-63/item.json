@@ -1,0 +1,50 @@
+{
+  "name": "button-khaledmatalkah-light-goat-63",
+  "title": "Botón Light Goat",
+  "description": "Botón de Uiverse.io creado por KhaledMatalkah. Etiquetas: button, hover, transition, transform.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "hover",
+    "transition",
+    "transform"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonKhaledmatalkahLightGoat63",
+  "files": [
+    "button-khaledmatalkah-light-goat-63.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "hover me !"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/KhaledMatalkah/light-goat-63",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "KhaledMatalkah",
+    "attribution": "From Uiverse.io by KhaledMatalkah"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

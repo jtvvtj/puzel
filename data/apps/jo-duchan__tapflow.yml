@@ -1,0 +1,97 @@
+id: jo-duchan__tapflow
+name: tapflow
+owner: jo-duchan
+repo: jo-duchan/tapflow
+url: https://github.com/jo-duchan/tapflow
+homepage: https://www.tapflow.dev
+description: Self-hosted iOS & Android simulator streaming for the whole team
+kind: app
+platforms:
+  - ios
+  - android
+  - server
+categories:
+  - devtools
+  - media
+stack:
+  - react-native
+  - flutter
+  - kotlin-android
+  - typescript
+  - docker
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1983
+  forks: 199
+  openIssues: 51
+  pushedAt: 2026-11-14T00:36:22Z
+  createdAt: 2026-05-07T15:34:29Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Swift
+    - Objective-C
+    - Shell
+    - Java
+  latestRelease:
+    tag: v0.32.0
+    publishedAt: 2026-10-31T08:04:53Z
+  defaultBranch: main
+  headSha: d75db89b8e825bb8f5baa80b1caffcaae363a776
+  isTemplate: false
+  topics:
+    - appetize-alternative
+    - android
+    - ios
+    - react-native
+    - android-emulator
+    - app-testing
+    - developer-tools
+    - emulator
+    - flutter
+    - ios-simulator
+    - mcp
+    - mobile-qa
+    - mobile-testing
+    - open-source
+    - qa-tools
+    - self-hosted
+    - simulator
+    - testing
+    - browserstack-alternative
+    - good-first-issue
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 11
+    deps: 1071
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:27.422Z

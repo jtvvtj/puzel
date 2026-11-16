@@ -1,0 +1,49 @@
+{
+  "name": "radio-cybercom682-jolly-liger-24",
+  "title": "Radio Jolly Liger",
+  "description": "Radio de Uiverse.io creado por Cybercom682. Etiquetas: shadow, radio, futuristic.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "shadow",
+    "radio",
+    "futuristic"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadioCybercom682JollyLiger24",
+  "files": [
+    "radio-cybercom682-jolly-liger-24.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Normal"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Cybercom682/jolly-liger-24",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Cybercom682",
+    "attribution": "From Uiverse.io by Cybercom682"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

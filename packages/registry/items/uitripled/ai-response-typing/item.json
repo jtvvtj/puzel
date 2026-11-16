@@ -1,0 +1,67 @@
+{
+  "name": "ai-response-typing",
+  "title": "AI Response Typing Stream",
+  "description": "Character-by-character typing animation with natural pauses and thinking states",
+  "library": "uitripled",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AIResponseTyping",
+  "files": [
+    "ai-response-typing.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "textarea",
+      "label": "Texto",
+      "default": "¡Hola! Soy tu asistente de IA. Puedo responder preguntas, resumir documentos y ayudarte a planificar tu semana. ¿Por dónde empezamos?"
+    },
+    "speed": {
+      "type": "number",
+      "label": "Velocidad (ms por carácter)",
+      "default": 30,
+      "min": 5,
+      "max": 200,
+      "step": 5
+    },
+    "showCursor": {
+      "type": "boolean",
+      "label": "Mostrar cursor",
+      "default": true
+    },
+    "thinkingState": {
+      "type": "select",
+      "label": "Estado",
+      "options": [
+        "typing",
+        "thinking",
+        "idle"
+      ],
+      "default": "typing"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

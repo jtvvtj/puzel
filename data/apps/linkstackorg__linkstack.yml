@@ -1,0 +1,81 @@
+id: linkstackorg__linkstack
+name: LinkStack
+owner: LinkStackOrg
+repo: LinkStackOrg/LinkStack
+url: https://github.com/LinkStackOrg/LinkStack
+homepage: https://linkstack.org
+description: LinkStack - the ultimate solution for creating a personalized & professional profile page. Showcase all your important links in one place, forget the limitation of one link on social media. Set up your personal site on your own server with just a few clicks.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - landing
+stack:
+  - laravel
+  - tailwind
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 3950
+  forks: 448
+  openIssues: 40
+  pushedAt: 2026-10-26T11:40:29Z
+  createdAt: 2022-02-14T09:29:22Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+  latestRelease:
+    tag: v4.8.8
+    publishedAt: 2026-10-22T07:10:16Z
+  defaultBranch: main
+  headSha: 35d8205f017014f457f517d3a3285bdc82f151d5
+  isTemplate: false
+  topics:
+    - php
+    - blade
+    - laravel
+    - self-hosted
+    - webapp
+    - open-source
+    - personal-website
+    - linktree-alternative
+    - linktree
+    - privacy
+    - linkstack
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 9
+    criticalUnfixed: 0
+    high: 83
+    total: 218
+    deps: 898
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 15.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:49.706Z

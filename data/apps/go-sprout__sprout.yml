@@ -1,0 +1,71 @@
+id: go-sprout__sprout
+name: sprout
+owner: go-sprout
+repo: go-sprout/sprout
+url: https://github.com/go-sprout/sprout
+homepage: https://sprout.atom.codes
+description: From sprig to sprout - Useful template functions for Go templates with steroids
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - go
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 233
+  forks: 16
+  openIssues: 2
+  pushedAt: 2026-11-12T12:51:15Z
+  createdAt: 2024-03-29T12:48:02Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Go Template
+  latestRelease:
+    tag: v1.1.2
+    publishedAt: 2026-09-16T15:34:23Z
+  defaultBranch: main
+  headSha: 3a72d2ef4cda45791b8213df79517dbf8fa155ce
+  isTemplate: false
+  topics:
+    - go
+    - golang
+    - sprig
+    - template
+    - templates
+    - sprout
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 16
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 5.6
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:46:44.035Z

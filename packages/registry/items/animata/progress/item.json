@@ -1,0 +1,47 @@
+{
+  "name": "progress",
+  "title": "Progress",
+  "description": "A sample progress graph for widgets/presentation. This is not a full-fledged chart library. Just use for presentation or as an interactive part of the app.",
+  "library": "animata",
+  "categories": [
+    "chart",
+    "feedback"
+  ],
+  "tags": [
+    "animata",
+    "graphs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Progress",
+  "files": [
+    "progress.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "progress": {
+      "type": "number",
+      "label": "Progreso",
+      "default": 30
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/graphs/progress",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

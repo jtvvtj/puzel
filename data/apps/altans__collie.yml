@@ -1,0 +1,90 @@
+id: altans__collie
+name: collie
+owner: AltanS
+repo: AltanS/collie
+url: https://github.com/AltanS/collie
+homepage: https://colliepwa.dev/
+description: Herdr mobile app for iPhone and Android. A self-hosted PWA to drive Claude Code, Pi, Codex and OpenCode in Herdr, tmux or zellij from your phone. Push alerts, no app store.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories:
+  - ecommerce
+  - ai
+  - files
+stack:
+  - react
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1649
+  forks: 221
+  openIssues: 19
+  pushedAt: 2026-11-13T12:59:23Z
+  createdAt: 2026-06-28T21:30:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - CSS
+    - PowerShell
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v1.28.3
+    publishedAt: 2026-11-13T01:30:25Z
+  defaultBranch: main
+  headSha: 62e638c59770bb1ec58412732f59c102a717ede2
+  isTemplate: false
+  topics:
+    - herdr
+    - herdr-plugin
+    - agent-orchestration
+    - ai-agents
+    - multiplexing
+    - pwa
+    - ai
+    - ai-coding
+    - ai-tools
+    - claude-code
+    - codex
+    - herdr-client
+    - mobile-client
+    - self-hosted
+    - tailscale
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 5
+    deps: 404
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:34.580Z

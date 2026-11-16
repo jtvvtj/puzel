@@ -1,0 +1,75 @@
+id: katakate__k7
+name: k7
+owner: Katakate
+repo: Katakate/k7
+url: https://github.com/Katakate/k7
+homepage: https://docs.katakate.org
+description: Your own self-hosted infra for lightweight VM sandboxes to safely execute untrusted code. CLI, API, Python SDK. ⭐ Star it if you like it! ⭐
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - ai
+stack:
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 826
+  forks: 26
+  openIssues: 0
+  pushedAt: 2026-11-08T00:23:32Z
+  createdAt: 2025-10-19T10:14:36Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Go Template
+    - Makefile
+    - Jinja
+    - Dockerfile
+  latestRelease:
+    tag: v0.5.0
+    publishedAt: 2026-10-18T21:44:41Z
+  defaultBranch: main
+  headSha: 84515b75564abdcf36076d975b5b4bbe23fca387
+  isTemplate: false
+  topics:
+    - agents
+    - code
+    - firecracker
+    - kata
+    - kubernetes
+    - virtual-machine
+    - virtualization
+    - sandbox
+    - security
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.2
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:14.940Z

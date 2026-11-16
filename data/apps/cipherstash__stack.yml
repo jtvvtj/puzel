@@ -1,0 +1,92 @@
+id: cipherstash__stack
+name: stack
+owner: cipherstash
+repo: cipherstash/stack
+url: https://github.com/cipherstash/stack
+homepage: https://cipherstash.com
+description: Searchable,   application-level encryption for building privacy-first apps
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - rust
+  - supabase
+  - prisma
+  - drizzle
+  - postgres
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 169
+  forks: 8
+  openIssues: 135
+  pushedAt: 2026-11-13T19:01:54Z
+  createdAt: 2024-11-14T20:38:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - PLpgSQL
+    - JavaScript
+    - Go
+    - Shell
+  latestRelease:
+    tag: stack-encrypt-derive-v0.1.0
+    publishedAt: 2026-10-06T22:45:52Z
+  defaultBranch: main
+  headSha: 2a0ae6b129f2d97b1ff4f49e86350dd8fd5e0cd9
+  isTemplate: false
+  topics:
+    - data
+    - data-security
+    - encryption
+    - javascript
+    - security
+    - typescript
+    - postgres
+    - postgresql
+    - encryption-sdk
+    - searchable-encryption
+    - drizzle
+    - drizzle-orm
+    - prisma
+    - prisma-orm
+    - privacy
+    - privacy-first
+    - privacy-first-ai
+    - supabase
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 33
+    deps: 1601
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 4.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:48.531Z

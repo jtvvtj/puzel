@@ -1,0 +1,90 @@
+id: flintsh__flare
+name: Flare
+owner: FlintSH
+repo: FlintSH/Flare
+url: https://github.com/FlintSH/Flare
+homepage: null
+description: A modern, lightning-fast file sharing platform built for self-hosting. Created with support for ShareX, KDE Spectacle, Flameshot, and easy to set up.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - files
+stack:
+  - nextjs
+  - react
+  - prisma
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 138
+  forks: 8
+  openIssues: 0
+  pushedAt: 2026-11-13T02:44:44Z
+  createdAt: 2025-02-17T06:29:47Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v3.1.0
+    publishedAt: 2026-11-13T02:39:43Z
+  defaultBranch: main
+  headSha: 0de5c7d23c2f70e542d1278d95fe56ed884be4ba
+  isTemplate: false
+  topics:
+    - docker
+    - file-management
+    - file-sharing
+    - flameshot
+    - nextjs
+    - nextjs15
+    - react
+    - self-hosted
+    - server
+    - sharex
+    - kde
+    - spectacle
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 1164
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:09.511Z

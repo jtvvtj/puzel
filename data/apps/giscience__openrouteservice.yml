@@ -1,0 +1,73 @@
+id: giscience__openrouteservice
+name: openrouteservice
+owner: GIScience
+repo: GIScience/openrouteservice
+url: https://github.com/GIScience/openrouteservice
+homepage: https://openrouteservice.org
+description: 🌍 The open source route planner api with plenty of features.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1993
+  forks: 487
+  openIssues: 159
+  pushedAt: 2026-11-13T10:35:48Z
+  createdAt: 2017-09-11T15:49:01Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v10.1.0
+    publishedAt: 2026-10-14T09:09:36Z
+  defaultBranch: main
+  headSha: cea492b9a888c6f2094e328859735f2cde241682
+  isTemplate: false
+  topics:
+    - directions-api
+    - routing-engine
+    - openstreetmap
+    - routing
+    - osm
+    - isochrones
+    - matrix
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: 6.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 10
+    deps: 373
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 9.8
+  ci: 10
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:00.138Z

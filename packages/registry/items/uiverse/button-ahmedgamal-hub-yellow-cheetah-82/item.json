@@ -1,0 +1,50 @@
+{
+  "name": "button-ahmedgamal-hub-yellow-cheetah-82",
+  "title": "Botón Yellow Cheetah",
+  "description": "Botón de Uiverse.io creado por ahmedgamal-hub. Etiquetas: button, animated, click animation, 2fa.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "animated",
+    "click animation",
+    "2fa"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAhmedgamalHubYellowCheetah82",
+  "files": [
+    "button-ahmedgamal-hub-yellow-cheetah-82.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "HOVER ME, THEN CLICK ME!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ahmedgamal-hub/yellow-cheetah-82",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ahmedgamal-hub",
+    "attribution": "From Uiverse.io by ahmedgamal-hub"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

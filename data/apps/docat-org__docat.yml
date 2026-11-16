@@ -1,0 +1,77 @@
+id: docat-org__docat
+name: docat
+owner: docat-org
+repo: docat-org/docat
+url: https://github.com/docat-org/docat
+homepage: null
+description: Host your docs. Simple. Versioned. Fancy.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 913
+  forks: 55
+  openIssues: 13
+  pushedAt: 2026-10-28T12:49:47Z
+  createdAt: 2019-11-08T13:38:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: 1.6.1
+    publishedAt: 2026-09-10T10:25:15Z
+  defaultBranch: main
+  headSha: 6120c5fe4179c54b37928471da434221e695f880
+  isTemplate: false
+  topics:
+    - docs
+    - hosting
+    - fancy
+    - versioning
+    - selfhosted
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 4
+    deps: 484
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:43.041Z

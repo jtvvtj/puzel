@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-shoh2008-good-bat-75",
+  "title": "Checkbox Good Bat",
+  "description": "Checkbox de Uiverse.io creado por Shoh2008. Etiquetas: checkbox, about me, add.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "about me",
+    "add"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxShoh2008GoodBat75",
+  "files": [
+    "checkbox-shoh2008-good-bat-75.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Shoh2008/good-bat-75",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Shoh2008",
+    "attribution": "From Uiverse.io by Shoh2008"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

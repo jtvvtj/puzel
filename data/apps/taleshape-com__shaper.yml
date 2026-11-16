@@ -1,0 +1,80 @@
+id: taleshape-com__shaper
+name: shaper
+owner: taleshape-com
+repo: taleshape-com/shaper
+url: https://github.com/taleshape-com/shaper
+homepage: https://taleshape.com
+description: Visualize and share your data. All in SQL. Powered by DuckDB.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+stack:
+  - react
+  - go
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1278
+  forks: 53
+  openIssues: 17
+  pushedAt: 2026-11-13T14:24:13Z
+  createdAt: 2025-04-24T10:45:37Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v0.27.2
+    publishedAt: 2026-11-12T09:29:59Z
+  defaultBranch: main
+  headSha: b6d1eb62770398a3344820db7c211d681052e8bb
+  isTemplate: false
+  topics:
+    - analytics
+    - dashboards
+    - data
+    - duckdb
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 522
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 11.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:53.912Z

@@ -1,0 +1,75 @@
+id: elirantutia__vibeyard
+name: vibeyard
+owner: elirantutia
+repo: elirantutia/vibeyard
+url: https://github.com/elirantutia/vibeyard
+homepage: null
+description: The IDE built for AI coding agents.
+kind: app
+platforms:
+  - desktop
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1394
+  forks: 172
+  openIssues: 24
+  pushedAt: 2026-11-13T10:22:35Z
+  createdAt: 2026-03-19T12:10:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v0.3.10
+    publishedAt: 2026-11-13T10:23:30Z
+  defaultBranch: main
+  headSha: 90db0fffd2148f24b0b0373731aa59c9c88cfb3d
+  isTemplate: false
+  topics:
+    - cc
+    - claude-code
+    - cli
+    - developer-tools
+    - ide
+    - typescript
+    - vibe-coding
+    - xterm
+    - ai
+    - claude
+    - electron
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:03.146Z

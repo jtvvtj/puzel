@@ -1,0 +1,66 @@
+/* Specific styles for .container */
+.tgh-uiverse-loader-vishnu1100-popular-dingo-38 .container {
+  background: #e8e8e8 none repeat scroll 0 0;
+  color: #999;
+  font-size: 100%;
+  line-height: 24px;
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+/* Specific styles for .heart-rate container */
+.tgh-uiverse-loader-vishnu1100-popular-dingo-38 .container .heart-rate {
+  width: 150px;
+  height: 73px;
+  position: relative;
+  margin: 20px auto;
+}
+
+/* Styles for the fade-in animation */
+.tgh-uiverse-loader-vishnu1100-popular-dingo-38 .container .heart-rate .fade-in {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: #e8e8e8;
+  top: 0;
+  right: 0;
+  animation: heartRateIn-tgh-uiverse-loader-vishnu1100-popular-dingo-38 2.5s linear infinite;
+}
+
+/* Styles for the fade-out animation */
+.tgh-uiverse-loader-vishnu1100-popular-dingo-38 .container .heart-rate .fade-out {
+  position: absolute;
+  width: 120%; /* Adjusted width to ensure animation space */
+  height: 100%;
+  background-color: #e8e8e8;
+  top: 0;
+  right: -120%;
+  animation: heartRateOut-tgh-uiverse-loader-vishnu1100-popular-dingo-38 2.5s linear infinite;
+}
+
+/* Keyframes for the heartRateIn animation */
+@keyframes heartRateIn-tgh-uiverse-loader-vishnu1100-popular-dingo-38 {
+  0% {
+    width: 100%;
+  }
+  50% {
+    width: 0;
+  }
+  100% {
+    width: 0;
+  }
+}
+
+/* Keyframes for the heartRateOut animation */
+@keyframes heartRateOut-tgh-uiverse-loader-vishnu1100-popular-dingo-38 {
+  0% {
+    left: -120%;
+  }
+  30% {
+    left: -120%;
+  }
+  100% {
+    left: 0;
+  }
+}

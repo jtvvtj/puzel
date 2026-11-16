@@ -1,0 +1,43 @@
+{
+  "name": "pattern-ratinax-moody-eel-40",
+  "title": "Patrón Moody Eel",
+  "description": "Patrón de Uiverse.io creado por Ratinax. Etiquetas: red, circle, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "red",
+    "circle",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternRatinaxMoodyEel40",
+  "files": [
+    "pattern-ratinax-moody-eel-40.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Ratinax/moody-eel-40",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ratinax",
+    "attribution": "From Uiverse.io by Ratinax"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

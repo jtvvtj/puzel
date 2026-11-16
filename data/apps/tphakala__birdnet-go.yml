@@ -1,0 +1,92 @@
+id: tphakala__birdnet-go
+name: birdnet-go
+owner: tphakala
+repo: tphakala/birdnet-go
+url: https://github.com/tphakala/birdnet-go
+homepage: null
+description: Self-hosted realtime soundscape analyser for birds, bats and other wildlife. Multi-model local AI inference, runs 24/7 on a Raspberry Pi.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - svelte
+  - go
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 2441
+  forks: 204
+  openIssues: 165
+  pushedAt: 2026-11-13T21:23:20Z
+  createdAt: 2023-10-20T15:51:19Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Svelte
+    - Shell
+    - Python
+    - CSS
+  latestRelease:
+    tag: "20261031"
+    publishedAt: 2026-10-31T07:31:46Z
+  defaultBranch: main
+  headSha: bb61ebd0bb93512b0104a86929315e0048791173
+  isTemplate: false
+  topics:
+    - audio
+    - bioacoustics
+    - birds
+    - golang
+    - tensorflow
+    - birdnet
+    - birdnet-pi
+    - wildlife
+    - birdweather
+    - raspberry-pi
+    - artificial-intelligence
+    - contributions-welcome
+    - go
+    - linux
+    - raspberrypi
+    - bats
+    - perch
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.8
+  scorecardDate: 2026-11-13T21:23:39Z
+  scorecardVulns: 5
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 5
+    deps: 782
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 14.1
+  recency: 20
+  scorecard: 8.7
+  ci: 2
+  license: 3
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:19.015Z

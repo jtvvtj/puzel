@@ -1,0 +1,89 @@
+id: nukeop__nuclear
+name: nuclear
+owner: nukeop
+repo: nukeop/nuclear
+url: https://github.com/nukeop/nuclear
+homepage: https://nuclearplayer.com
+description: Streaming music player that finds free music for you
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - awesome-electron
+  - github-search
+metrics:
+  stars: 18938
+  forks: 1358
+  openIssues: 1
+  pushedAt: 2026-11-13T23:14:30Z
+  createdAt: 2016-09-22T22:58:21Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Astro
+    - CSS
+    - MDX
+    - JavaScript
+  latestRelease:
+    tag: player@1.55.0
+    publishedAt: 2026-11-13T10:28:00Z
+  defaultBranch: master
+  headSha: d4cef1a74faa72e367e7c85a190b844138ced77e
+  isTemplate: false
+  topics:
+    - music-player
+    - music
+    - linux
+    - windows
+    - mac
+    - streaming
+    - desktop-app
+    - react
+    - rust
+    - tauri
+    - typescript
+    - mcp
+    - mcp-server
+    - spotify
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: 5.3
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 24
+    total: 123
+    deps: 2512
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 21.5
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 8
+  forks: 4.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:27.410Z

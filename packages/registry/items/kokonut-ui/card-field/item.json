@@ -1,0 +1,51 @@
+{
+  "name": "card-field",
+  "title": "Card Field",
+  "description": "A one-row card input for checkout. The number groups the way the brand prints it, then slides to its last four to make room for expiry and CVC.",
+  "library": "kokonut-ui",
+  "categories": [
+    "text-animation",
+    "input",
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardField",
+  "files": [
+    "card-field.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "amount": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "text"
+    },
+    "testMode": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/card-field",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

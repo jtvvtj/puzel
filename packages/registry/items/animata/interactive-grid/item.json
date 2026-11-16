@@ -1,0 +1,50 @@
+{
+  "name": "interactive-grid",
+  "title": "Interactive Grid",
+  "description": "An interactive grid background component.",
+  "library": "animata",
+  "categories": [
+    "background",
+    "layout"
+  ],
+  "tags": [
+    "animata",
+    "background"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InteractiveGrid",
+  "files": [
+    "interactive-grid.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "contentClassName": {
+      "type": "text",
+      "label": "Content Class Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/background/interactive-grid",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

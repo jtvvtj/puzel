@@ -1,0 +1,89 @@
+id: rzru__nightingale
+name: nightingale
+owner: rzru
+repo: rzru/nightingale
+url: https://github.com/rzru/nightingale
+homepage: https://nightingale.cafe
+description: Machine learning powered Karaoke app (with scores!)
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+  - education
+  - games
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - shadcn
+  - typescript
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1547
+  forks: 122
+  openIssues: 8
+  pushedAt: 2026-11-11T11:21:35Z
+  createdAt: 2026-03-15T14:48:09Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Python
+    - Shell
+    - Astro
+    - GLSL
+  latestRelease:
+    tag: v1.4.1
+    publishedAt: 2026-11-09T10:33:15Z
+  defaultBranch: master
+  headSha: ab1e8d733734262060129ba013fefd34e5b6cbc3
+  isTemplate: false
+  topics:
+    - ai
+    - karaoke
+    - karaoke-application
+    - ml
+    - party
+    - karaoke-game
+    - demucs
+    - machine-learning
+    - machine-learning-algorithms
+    - rust
+    - whisper
+    - whisper-ai
+    - whisperx
+    - shadcn
+    - tailwind
+    - tauri
+    - tauri-app
+    - react
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:40.942Z

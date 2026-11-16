@@ -1,0 +1,79 @@
+id: powerfooi__roamgate
+name: roamgate
+owner: powerfooI
+repo: powerfooI/roamgate
+url: https://github.com/powerfooI/roamgate
+homepage: https://roamgate.dev/
+description: A Herdr client for any screen. Control terminals, monitor coding agents, and review files and diffs from desktop or mobile.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 326
+  forks: 47
+  openIssues: 3
+  pushedAt: 2026-11-09T06:53:41Z
+  createdAt: 2026-08-07T10:04:29Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - HTML
+    - JavaScript
+    - Shell
+    - Rust
+  latestRelease:
+    tag: v0.8.15
+    publishedAt: 2026-11-04T16:34:20Z
+  defaultBranch: main
+  headSha: 35963875e6a0d2eb7dfaa49e94dcee5f0d740019
+  isTemplate: false
+  topics:
+    - ai-agents
+    - git-worktree
+    - herdr
+    - herdr-client
+    - typescript
+    - web-terminal
+    - mobile-friendly
+    - herdr-plugin
+    - developer-tools
+    - pwa
+    - remote-access
+    - self-hosted
+    - code-review
+    - bun
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 6.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:21.890Z

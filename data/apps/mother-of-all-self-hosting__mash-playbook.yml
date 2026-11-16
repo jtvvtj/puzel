@@ -1,0 +1,81 @@
+id: mother-of-all-self-hosting__mash-playbook
+name: mash-playbook
+owner: mother-of-all-self-hosting
+repo: mother-of-all-self-hosting/mash-playbook
+url: https://github.com/mother-of-all-self-hosting/mash-playbook
+homepage: null
+description: 🐋 Ansible playbook which helps you host various FOSS services as Docker containers on your own server
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1174
+  forks: 136
+  openIssues: 22
+  pushedAt: 2026-11-13T22:35:20Z
+  createdAt: 2023-03-14T15:58:39Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Just
+    - Shell
+    - Nix
+  latestRelease: null
+  defaultBranch: main
+  headSha: cd90c85b2693f4737c43122deb7353358dca94cf
+  isTemplate: false
+  topics:
+    - ansible-playbook
+    - docker
+    - self-hosting
+    - collabora-online
+    - nextcloud
+    - vaultwarden
+    - peertube
+    - prometheus
+    - forgejo
+    - jitsi
+    - adguard-home
+    - authentik
+    - bind
+    - headscale
+    - immich
+    - minecraft
+    - jellyfin
+    - ansible
+    - homelab
+    - selfhosted
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:03.179Z

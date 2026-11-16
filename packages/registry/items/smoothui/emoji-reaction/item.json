@@ -1,0 +1,63 @@
+{
+  "name": "emoji-reaction",
+  "title": "Emoji Reaction",
+  "description": "A reaction bar with particle bursts, a rolling odometer count, and a hover/focus emoji picker.",
+  "library": "smoothui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "emoji-reaction.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "allowMultiple": {
+      "type": "boolean",
+      "default": false
+    },
+    "burst": {
+      "type": "boolean",
+      "default": true
+    },
+    "burstCount": {
+      "type": "number",
+      "default": 10
+    },
+    "defaultPickerOpen": {
+      "type": "boolean",
+      "default": false
+    },
+    "showPicker": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/emoji-reaction",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

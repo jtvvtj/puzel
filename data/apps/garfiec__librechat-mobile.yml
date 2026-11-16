@@ -1,0 +1,93 @@
+id: garfiec__librechat-mobile
+name: Librechat-Mobile
+owner: garfiec
+repo: garfiec/Librechat-Mobile
+url: https://github.com/garfiec/Librechat-Mobile
+homepage: null
+description: The full LibreChat experience, rebuilt natively for Android and iOS, and it works with whichever LibreChat version your server runs.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 155
+  forks: 34
+  openIssues: 3
+  pushedAt: 2026-11-14T00:34:50Z
+  createdAt: 2026-03-10T21:46:49Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Python
+    - JavaScript
+    - Swift
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v2026.11.1
+    publishedAt: 2026-11-09T15:07:03Z
+  defaultBranch: develop
+  headSha: 252480f81647bf61da18b503e1b533edeef65679
+  isTemplate: false
+  topics:
+    - ai-assistant
+    - ai-chat
+    - android
+    - anthropic
+    - chat-bot
+    - chatgpt
+    - chatgpt-clone
+    - claude
+    - compose-multiplatform
+    - gemini
+    - ios
+    - kotlin-multiplaform
+    - librechat
+    - llm
+    - mcp
+    - mobile-client
+    - openai
+    - self-hosted
+    - third-party-clients
+    - librechat-client
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 156
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 4.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:38.763Z

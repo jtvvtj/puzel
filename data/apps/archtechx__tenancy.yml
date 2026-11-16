@@ -1,0 +1,71 @@
+id: archtechx__tenancy
+name: tenancy
+owner: archtechx
+repo: archtechx/tenancy
+url: https://github.com/archtechx/tenancy
+homepage: https://tenancyforlaravel.com
+description: Automatic multi-tenancy for Laravel. No code changes needed.
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+stack:
+  - laravel
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4433
+  forks: 490
+  openIssues: 7
+  pushedAt: 2026-11-12T11:14:47Z
+  createdAt: 2019-01-17T21:24:23Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Nushell
+    - Dockerfile
+    - Makefile
+    - C
+    - Shell
+  latestRelease:
+    tag: v3.10.1
+    publishedAt: 2026-08-05T03:58:30Z
+  defaultBranch: master
+  headSha: c61c8523a9dccc4ad064ff20e02e2988bb729399
+  isTemplate: false
+  topics:
+    - laravel
+    - tenancy
+    - tenant
+    - multi-tenancy
+    - saas
+    - multitenancy
+    - software-as-a-service
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 16.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:43.977Z

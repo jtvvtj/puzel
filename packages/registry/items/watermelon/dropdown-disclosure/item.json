@@ -1,0 +1,52 @@
+{
+  "name": "dropdown-disclosure",
+  "title": "Dropdown Disclosure",
+  "description": "A sophisticated dropdown menu with shared layout transitions and spring-driven animations for item selection.",
+  "library": "watermelon",
+  "categories": [
+    "menu",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DropdownDisclosure",
+  "files": [
+    "dropdown-disclosure.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react",
+    "lucide-react",
+    "motion",
+    "react-icons",
+    "react-use-measure"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "isOpen": {
+      "type": "boolean"
+    },
+    "selectedModelId": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "faq-10",
+  "title": "Faq 10",
+  "description": "Faq 10 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "faq"
+  ],
+  "tags": [
+    "faq"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Faq10",
+  "files": [
+    "faq-10.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/accordion",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

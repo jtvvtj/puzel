@@ -1,0 +1,66 @@
+{
+  "name": "access-empty",
+  "title": "No Access",
+  "description": "A permission wall that names the owner and turns request into requested.",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AccessEmpty",
+  "files": [
+    "access-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Production metrics"
+    },
+    "resource": {
+      "type": "text",
+      "default": "metrics / production"
+    },
+    "title": {
+      "type": "text",
+      "default": "You do not have access to this"
+    },
+    "description": {
+      "type": "text",
+      "default": "Production metrics are restricted to the platform group. Asking takes one click and tells the admin exactly what you tried to open."
+    },
+    "requestLabel": {
+      "type": "text",
+      "default": "Request access"
+    },
+    "switchLabel": {
+      "type": "text",
+      "default": "Switch account"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

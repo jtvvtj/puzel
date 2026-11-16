@@ -1,0 +1,74 @@
+{
+  "name": "glass-order-summary",
+  "title": "Glass Order Summary",
+  "description": "Glassmorphism order summary card with item list and checkout button",
+  "library": "uitripled",
+  "categories": [
+    "button",
+    "list",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlassOrderSummary",
+  "files": [
+    "glass-order-summary.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/separator"
+  ],
+  "props": {
+    "subtotal": {
+      "type": "number",
+      "label": "Subtotal",
+      "default": 78,
+      "min": 0,
+      "step": 0.1
+    },
+    "tax": {
+      "type": "number",
+      "label": "Impuestos",
+      "default": 7.8,
+      "min": 0,
+      "step": 0.1
+    },
+    "shipping": {
+      "type": "number",
+      "label": "Envío",
+      "default": 0,
+      "min": 0,
+      "step": 0.1
+    },
+    "total": {
+      "type": "number",
+      "label": "Total",
+      "default": 85.8,
+      "min": 0,
+      "step": 0.1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,90 @@
+id: litvinovtd__qeli
+name: qeli
+owner: litvinovtd
+repo: litvinovtd/qeli
+url: https://github.com/litvinovtd/qeli
+homepage: https://qeli.ru
+description: Self-hosted, censorship-resistant VPN with REALITY / anti-DPI obfuscation and post-quantum (X25519 + ML-KEM-768) crypto. Rust core + native Android/Windows/macOS clients. Works on networks with active DPI (Iran, China, Russia).
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - finance
+stack:
+  - kotlin-android
+  - rust
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 279
+  forks: 15
+  openIssues: 2
+  pushedAt: 2026-11-11T22:10:07Z
+  createdAt: 2026-06-07T18:28:51Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - HTML
+    - C#
+    - Swift
+    - Kotlin
+  latestRelease: null
+  defaultBranch: main
+  headSha: 78aade1564a80280447d230de73791cdbc7f3373
+  isTemplate: false
+  topics:
+    - obfuscation
+    - reality
+    - rust
+    - self-hosted
+    - vpn
+    - post-quantum
+    - wireguard-alternative
+    - android
+    - anti-censorship
+    - anti-dpi
+    - censorship-circumvention
+    - deep-packet-inspection
+    - dpi-bypass
+    - macos
+    - ml-kem
+    - quic
+    - vpn-client
+    - vpn-server
+    - windows
+    - traffic-obfuscation
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 300
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 6.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.8
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:41.277Z

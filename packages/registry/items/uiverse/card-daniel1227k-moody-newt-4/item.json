@@ -1,0 +1,48 @@
+{
+  "name": "card-daniel1227k-moody-newt-4",
+  "title": "Tarjeta Moody Newt",
+  "description": "Tarjeta de Uiverse.io creado por Daniel1227k. Etiquetas: gradient, card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardDaniel1227kMoodyNewt4",
+  "files": [
+    "card-daniel1227k-moody-newt-4.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Creative Designer"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Daniel1227k/moody-newt-4",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel1227k",
+    "attribution": "From Uiverse.io by Daniel1227k"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

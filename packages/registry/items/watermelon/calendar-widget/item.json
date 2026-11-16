@@ -1,0 +1,49 @@
+{
+  "name": "calendar-widget",
+  "title": "Calendar Widget",
+  "description": "An animated calendar widget featuring progressive blur effects that enhance depth and focus during interaction.",
+  "library": "watermelon",
+  "categories": [
+    "input",
+    "dashboard",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CalendarWidget",
+  "files": [
+    "calendar-widget.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "initialSelectedDate": {
+      "type": "text"
+    },
+    "currentMonthYear": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

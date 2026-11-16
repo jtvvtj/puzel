@@ -1,0 +1,84 @@
+id: zexadev__gemini-web2api-go
+name: gemini-web2api-go
+owner: zexadev
+repo: zexadev/gemini-web2api-go
+url: https://github.com/zexadev/gemini-web2api-go
+homepage: null
+description: Gemini web → OpenAI-compatible + native Gemini API, self-hosted, no API key. Gemini 4 Argon from a paid account cookie, strict_model (429 instead of a silent downgrade), cookie pool with auto-renewal, proxy pool, admin panel, image & video generation, single Go binary · 把 Gemini 网页反代成 OpenAI 兼容 / Gemini 原生 API，付费号 cookie 直接用 4 Argon
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ai
+  - media
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 854
+  forks: 171
+  openIssues: 4
+  pushedAt: 2026-11-09T04:46:58Z
+  createdAt: 2026-05-29T10:23:52Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v4.28.0
+    publishedAt: 2026-11-09T04:50:24Z
+  defaultBranch: main
+  headSha: ed0f5ad8b16af4079fbcaf66255e6645c9893d1f
+  isTemplate: false
+  topics:
+    - api-proxy
+    - chrome-fingerprint
+    - gemini
+    - gemini-api
+    - gemini-pro
+    - golang
+    - openai-api
+    - openai-compatible
+    - reverse-engineering
+    - gemini-proxy
+    - gemini-web-api
+    - gemini-web2api
+    - llm-gateway
+    - llm-proxy
+    - no-api-key
+    - openai-compatible-api
+    - self-hosted
+    - free-gemini-api
+    - gemini-4-argon
+    - gemini-argon
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:11.811Z

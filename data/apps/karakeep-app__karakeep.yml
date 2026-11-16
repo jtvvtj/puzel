@@ -1,0 +1,91 @@
+id: karakeep-app__karakeep
+name: karakeep
+owner: karakeep-app
+repo: karakeep-app/karakeep
+url: https://github.com/karakeep-app/karakeep
+homepage: https://karakeep.com
+description: A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories:
+  - docs
+  - ai
+  - media
+stack:
+  - nextjs
+  - react-native
+  - react
+  - hono
+  - trpc
+  - drizzle
+  - tailwind
+  - typescript
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+  - awesome-flutter
+metrics:
+  stars: 30506
+  forks: 1642
+  openIssues: 606
+  pushedAt: 2026-11-13T20:33:49Z
+  createdAt: 2024-02-06T12:28:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - JavaScript
+    - Dockerfile
+    - Astro
+    - CSS
+  latestRelease:
+    tag: v0.34.1
+    publishedAt: 2026-10-22T06:42:02Z
+  defaultBranch: main
+  headSha: 76e2a9194756853557a72e3f9c7e0a875731a637
+  isTemplate: false
+  topics:
+    - bookmarks
+    - bookmarks-manager
+    - nextjs
+    - react-native
+    - read-it-later
+    - bookmark-manager
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 21
+    total: 67
+    deps: 2901
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 23.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:14.928Z

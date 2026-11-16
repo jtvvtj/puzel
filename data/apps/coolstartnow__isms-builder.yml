@@ -1,0 +1,80 @@
+id: coolstartnow__isms-builder
+name: isms-builder
+owner: coolstartnow
+repo: coolstartnow/isms-builder
+url: https://github.com/coolstartnow/isms-builder
+homepage: https://www.isms-builder.com
+description: Self-hosted Information Security Management System — ISO 27001, NIS2, GDPR/DSGVO, BSI IT-Grundschutz
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - express
+  - postgres
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 265
+  forks: 59
+  openIssues: 4
+  pushedAt: 2026-11-02T05:13:22Z
+  createdAt: 2026-03-10T08:47:22Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v1.81.2
+    publishedAt: 2026-10-23T11:50:45Z
+  defaultBranch: main
+  headSha: 093e78cde8fbb31b8e251eccb37ff8b74f07c884
+  isTemplate: false
+  topics:
+    - bsi
+    - compliance
+    - express
+    - gdpr
+    - isms
+    - iso27001
+    - nis2
+    - nodejs
+    - security
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 9
+    deps: 533
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:49.082Z

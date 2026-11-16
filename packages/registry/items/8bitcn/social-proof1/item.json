@@ -1,0 +1,50 @@
+{
+  "name": "social-proof1",
+  "title": "8-bit Social Proof 1",
+  "description": "Stats bar with numbers and optional logo cloud.",
+  "library": "8bitcn",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [
+    "social-proof"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SocialProof1",
+  "files": [
+    "social-proof1.tsx",
+    "separator.tsx"
+  ],
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "subtitle": {
+      "type": "text",
+      "default": "Join thousands of developers shipping retro UIs"
+    },
+    "title": {
+      "type": "text",
+      "default": "Trusted by Builders"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/social-proof1",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

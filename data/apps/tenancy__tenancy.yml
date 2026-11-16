@@ -1,0 +1,66 @@
+id: tenancy__tenancy
+name: tenancy
+owner: tenancy
+repo: tenancy/tenancy
+url: https://github.com/tenancy/tenancy
+homepage: https://tenancy.dev
+description: Run multiple websites using the same Laravel installation while keeping tenant specific data separated for fully independent multi-domain setups.
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+stack:
+  - laravel
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1341
+  forks: 93
+  openIssues: 7
+  pushedAt: 2026-07-01T02:12:37Z
+  createdAt: 2018-01-04T12:28:39Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Shell
+    - Blade
+  latestRelease:
+    tag: v2.5.0
+    publishedAt: 2026-05-11T08:01:10Z
+  defaultBranch: 2.x
+  headSha: cda3efff9991bc301d72c9c7c5b7a992a8ce2b3a
+  isTemplate: false
+  topics:
+    - laravel
+    - tenancy
+    - multi-tenant
+    - saas
+    - php
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.2
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 11.9
+  recency: 12
+  scorecard: 6.3
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:28.914Z

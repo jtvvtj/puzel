@@ -1,0 +1,86 @@
+id: ebibibi__ebi-agent-chat-relay
+name: ebi-agent-chat-relay
+owner: ebibibi
+repo: ebibibi/ebi-agent-chat-relay
+url: https://github.com/ebibibi/ebi-agent-chat-relay
+homepage: null
+description: "One cockpit for all your coding agents: a web console (plus Discord & Teams) to run Claude Code, Codex, local models, pi and AG-UI agents in parallel, with manager/worker delegation."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 66
+  forks: 33
+  openIssues: 35
+  pushedAt: 2026-11-13T15:29:29Z
+  createdAt: 2026-02-18T04:19:13Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v5.2.20
+    publishedAt: 2026-11-13T15:29:31Z
+  defaultBranch: main
+  headSha: 428cbc354d6850dc2481d16559ddf4f8abb10e87
+  isTemplate: false
+  topics:
+    - ag-ui
+    - ai-agents
+    - claude-code
+    - discord
+    - microsoft-teams
+    - openai-codex
+    - agent-orchestration
+    - coding-agents
+    - llm
+    - multi-agent
+    - ollama
+    - python
+    - self-hosted
+    - web-console
+    - entra-id
+    - microsoft-365
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 46
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:59.607Z

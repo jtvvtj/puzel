@@ -1,0 +1,48 @@
+{
+  "name": "intro-disclosure",
+  "title": "Intro Disclosure",
+  "description": "Intro disclosure component with expandable content and smooth animations",
+  "library": "cult-ui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "IntroDisclosure",
+  "files": [
+    "intro-disclosure.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/aspect-ratio",
+    "shadcn/button",
+    "shadcn/checkbox",
+    "shadcn/dialog",
+    "shadcn/drawer",
+    "shadcn/progress"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/intro-disclosure",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

@@ -1,0 +1,55 @@
+{
+  "name": "hero-1",
+  "title": "Hero 1",
+  "description": "Componente Hero 1 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "hero"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero1",
+  "files": [
+    "hero-1.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "ctaLabel": {
+      "type": "text"
+    },
+    "ctaHref": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "signInLabel": {
+      "type": "text"
+    },
+    "signInHref": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,86 @@
+id: hulaspark__hula
+name: HuLa
+owner: HuLaSpark
+repo: HuLaSpark/HuLa
+url: https://github.com/HuLaSpark/HuLa
+homepage: https://hulaspark.com
+description: 🍀 A cross-platform instant messaging desktop application with exceptional performance built on Rust + Vue3, compatible with Windows, macOS, Linux, Android, and iOS（一款基于Rust+Vue3极致性能的跨平台即时通讯桌面应用，兼容Windows、MacOS、Linux、Android、IOS）
+kind: app
+platforms:
+  - web
+  - android
+  - desktop
+categories:
+  - chat
+  - ai
+stack:
+  - vue
+  - tauri
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 7845
+  forks: 1066
+  openIssues: 21
+  pushedAt: 2026-11-07T14:45:05Z
+  createdAt: 2024-01-16T00:24:53Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - TypeScript
+    - Rust
+    - Shell
+  latestRelease:
+    tag: v3.0.9
+    publishedAt: 2026-01-19T08:39:04Z
+  defaultBranch: master
+  headSha: 16871546d8f42252ed8b475540b0f74f1ea44fd6
+  isTemplate: false
+  topics:
+    - macos
+    - tauri
+    - tsx
+    - windows
+    - windows-10
+    - windows-11
+    - rust
+    - webview
+    - chatbot
+    - vue3
+    - cross-platform
+    - cross-platform-app
+    - mobile
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6.9
+  scorecardDate: 2024-12-14T14:32:41Z
+  scorecardVulns: 0
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 51
+    total: 210
+    deps: 2133
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 18.3
+  recency: 20
+  scorecard: 10.4
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:57.505Z

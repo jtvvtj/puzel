@@ -1,0 +1,79 @@
+id: neopen__story-shot-agent
+name: story-shot-agent
+owner: neopen
+repo: neopen/story-shot-agent
+url: https://github.com/neopen/story-shot-agent
+homepage: https://shot.helpenx.com/
+description: 剧本分镜智能体（PenShot）：电影/动漫/短剧/小说→分镜片段→视频提示词。基于 LLM 通过 LangGraph+LlamaIndex实现任意格式剧本的自动解析，生成 Sora/Veo/Runway 等模型可用的连贯text-to-video提示词。保持角色/剧情跨片段一致，支持 MCP/REST API/Function Calls/A2A 集成。（LLM-powered text-to-video-prompt agent. Break scripts into Sora/Veo-ready shots with character consistency）
+kind: template
+platforms:
+  - web
+categories:
+  - ai
+  - media
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 239
+  forks: 46
+  openIssues: 3
+  pushedAt: 2026-11-11T04:14:40Z
+  createdAt: 2025-10-23T08:41:36Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v0.3.12
+    publishedAt: 2026-11-01T11:29:54Z
+  defaultBranch: main
+  headSha: d772931588d8b6147dab5b1d1be7abc395eb29b0
+  isTemplate: true
+  topics:
+    - text-to-video
+    - script-to-prompt
+    - storyboard-script
+    - agent-to-agent
+    - ai-video-generation
+    - character-consistency
+    - function-calling
+    - kling-ai
+    - langgraph-agent
+    - prompt-engineering
+    - sora-prompts
+    - pika-labs
+    - screenplay-parser
+    - video-consistency
+    - ai-filmmaking
+    - llm-agent
+    - rag
+    - screenplay
+    - video-production
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:18.214Z

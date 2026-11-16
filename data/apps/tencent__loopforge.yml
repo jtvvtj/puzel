@@ -1,0 +1,86 @@
+id: tencent__loopforge
+name: LoopForge
+owner: Tencent
+repo: Tencent/LoopForge
+url: https://github.com/Tencent/LoopForge
+homepage: https://loopforge.cn
+description: Self-hosted workflows for coding-agent delivery. Orchestrate CodeBuddy, Codex and Claude Code with scripts and human approval gates. Includes Local workflows for coding assistants.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - go
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 670
+  forks: 110
+  openIssues: 105
+  pushedAt: 2026-11-14T00:59:10Z
+  createdAt: 2026-07-28T03:51:01Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Python
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v0.3.8
+    publishedAt: 2026-11-12T13:05:58Z
+  defaultBranch: main
+  headSha: 97b3cdc2f29a88e8767a8dc6c03bfb8865622653
+  isTemplate: false
+  topics:
+    - agent-orchestration
+    - agentic-workflow
+    - ai-agents
+    - ai-coding
+    - claude-code
+    - code-review
+    - codebuddy
+    - codex
+    - coding-agents
+    - cursor
+    - developer-tools
+    - llm
+    - mcp
+    - multi-agent
+    - sdlc
+    - self-hosted
+    - sop
+    - workflow-automation
+    - workflow-engine
+    - human-on-the-loop
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:28.219Z

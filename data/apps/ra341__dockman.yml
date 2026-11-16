@@ -1,0 +1,65 @@
+id: ra341__dockman
+name: dockman
+owner: RA341
+repo: RA341/dockman
+url: https://github.com/RA341/dockman
+homepage: https://dockman.radn.dev/
+description: Yet another docker compose manager for homelabs
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 645
+  forks: 25
+  openIssues: 30
+  pushedAt: 2026-10-27T04:18:28Z
+  createdAt: 2025-06-05T04:00:17Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - MDX
+    - HTML
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v3.3.1
+    publishedAt: 2026-10-27T04:18:29Z
+  defaultBranch: main
+  headSha: 81cfc5c295b44d2b8435897cfbbb8968858d2d63
+  isTemplate: false
+  topics:
+    - docker-compose
+    - docker
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 9.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:17.728Z

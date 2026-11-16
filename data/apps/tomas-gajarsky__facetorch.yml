@@ -1,0 +1,87 @@
+id: tomas-gajarsky__facetorch
+name: facetorch
+owner: tomas-gajarsky
+repo: tomas-gajarsky/facetorch
+url: https://github.com/tomas-gajarsky/facetorch
+homepage: null
+description: Python library for analysing faces using PyTorch
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+  - media
+  - education
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 615
+  forks: 53
+  openIssues: 6
+  pushedAt: 2026-11-13T22:05:14Z
+  createdAt: 2022-08-04T20:18:13Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v0.6.2
+    publishedAt: 2026-04-17T19:44:08Z
+  defaultBranch: main
+  headSha: 24e7718a0e8d0c3759ece6196a56e484a812f95d
+  isTemplate: false
+  topics:
+    - conda-forge
+    - deep-learning
+    - deepfake-detection
+    - docker-compose
+    - face-detection
+    - facial-detection
+    - facial-expression-recognition
+    - machine-learning
+    - neural-networks
+    - pypi-package
+    - pytorch
+    - torchscript
+    - torchvision
+    - computer-vision
+    - image-analysis
+    - 3d-face-alignment
+    - facial-landmarks
+    - facial-landmarks-detection
+    - face-verification
+    - facial-action-units
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 7
+    total: 53
+    deps: 303
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 9.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -7
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:17.728Z

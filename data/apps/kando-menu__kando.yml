@@ -1,0 +1,80 @@
+id: kando-menu__kando
+name: kando
+owner: kando-menu
+repo: kando-menu/kando
+url: https://github.com/kando-menu/kando
+homepage: https://kando.menu
+description: 🌸 Do things with utmost efficiency.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 6647
+  forks: 243
+  openIssues: 63
+  pushedAt: 2026-11-12T05:09:02Z
+  createdAt: 2023-04-16T13:12:30Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - C++
+    - C
+    - CSS
+    - Objective-C++
+  latestRelease:
+    tag: v3.0.1
+    publishedAt: 2026-10-25T05:07:33Z
+  defaultBranch: main
+  headSha: 08f336449174389144dc6a8ec050b7d181bdf900
+  isTemplate: false
+  topics:
+    - electron
+    - linux
+    - macos
+    - marking-menu
+    - pie-menu
+    - windows
+    - cross-platform
+    - gestures
+    - ux-design
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 4
+    deps: 1079
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 17.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:37.346Z

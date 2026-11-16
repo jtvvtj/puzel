@@ -1,0 +1,84 @@
+id: smixs__iva-agent
+name: iva-agent
+owner: smixs
+repo: smixs/iva-agent
+url: https://github.com/smixs/iva-agent
+homepage: https://iva-agent.com
+description: AI assistant in Telegram that remembers everything and helps you run your life. Self-hosted in one command.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 292
+  forks: 60
+  openIssues: 48
+  pushedAt: 2026-11-11T06:06:20Z
+  createdAt: 2026-06-18T05:29:38Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - TLA
+    - Shell
+    - JavaScript
+    - Python
+  latestRelease:
+    tag: v0.5.12
+    publishedAt: 2026-11-10T14:08:00Z
+  defaultBranch: main
+  headSha: 78e21e0ab4fcdd689d558bcd08bea5a7d6a8cd26
+  isTemplate: false
+  topics:
+    - ai-agent
+    - ai-assistant
+    - llm
+    - mcp
+    - ollama
+    - personal-assistant
+    - self-hosted
+    - telegram-bot
+    - typescript
+    - agent
+    - knowledge-graph
+    - long-term-memory
+    - obsidian
+    - open-source
+    - personal-ai
+    - privacy
+    - second-brain
+    - voice-assistant
+    - local-first
+    - telegram
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:38.368Z

@@ -1,0 +1,75 @@
+id: sphireinc__foundry
+name: Foundry
+owner: sphireinc
+repo: sphireinc/Foundry
+url: https://github.com/sphireinc/Foundry
+homepage: https://sphireinc.github.io/Foundry/
+description: A Markdown-first CMS written in Go with themes, plugins, and an integrated admin UI
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - blog-cms
+stack:
+  - go
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 203
+  forks: 15
+  openIssues: 6
+  pushedAt: 2026-11-02T08:09:55Z
+  createdAt: 2026-03-06T05:26:39Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - HTML
+    - CSS
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v1.4.6
+    publishedAt: 2026-09-29T13:30:12Z
+  defaultBranch: main
+  headSha: 9208e173e10bcbac21d77c0e4085330385214948
+  isTemplate: false
+  topics:
+    - cms
+    - content-management-system
+    - markdown
+    - wordpress
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 19
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 5.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:07:19.393Z

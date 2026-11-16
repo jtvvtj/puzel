@@ -1,0 +1,53 @@
+{
+  "name": "loader-uncannypotato69-shaggy-emu-40",
+  "title": "Loader Shaggy Emu",
+  "description": "Loader de Uiverse.io creado por Uncannypotato69. Etiquetas: simple, animation, loading, loader, text, css, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "loading",
+    "loader",
+    "text",
+    "css",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderUncannypotato69ShaggyEmu40",
+  "files": [
+    "loader-uncannypotato69-shaggy-emu-40.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "L"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Uncannypotato69/shaggy-emu-40",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Uncannypotato69",
+    "attribution": "From Uiverse.io by Uncannypotato69"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

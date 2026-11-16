@@ -1,0 +1,47 @@
+{
+  "name": "button-abrahamcalsin-sour-donkey-65",
+  "title": "Botón Sour Donkey",
+  "description": "Botón de Uiverse.io creado por abrahamcalsin. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAbrahamcalsinSourDonkey65",
+  "files": [
+    "button-abrahamcalsin-sour-donkey-65.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "BUTTON"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/abrahamcalsin/sour-donkey-65",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "abrahamcalsin",
+    "attribution": "From Uiverse.io by abrahamcalsin"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

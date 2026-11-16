@@ -1,0 +1,68 @@
+id: motioneye-project__motioneye
+name: motioneye
+owner: motioneye-project
+repo: motioneye-project/motioneye
+url: https://github.com/motioneye-project/motioneye
+homepage: null
+description: A web frontend for the motion daemon.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4721
+  forks: 717
+  openIssues: 152
+  pushedAt: 2026-11-13T23:45:03Z
+  createdAt: 2015-08-30T13:21:17Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: 0.44.0
+    publishedAt: 2026-06-20T16:07:57Z
+  defaultBranch: dev
+  headSha: 565229e4995bcdee741b1fa39a57dcc175f31cd3
+  isTemplate: false
+  topics:
+    - python
+    - python3
+    - camera
+    - raspberrypi
+    - motion-detection
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 16.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:03.180Z

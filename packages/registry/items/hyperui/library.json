@@ -1,0 +1,9 @@
+{
+  "library": "hyperui",
+  "title": "HyperUI",
+  "url": "https://www.hyperui.dev",
+  "repo": "https://github.com/markmead/hyperui",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Componentes HTML + Tailwind CSS v4 de HyperUI (aplicación, marketing, neobrutalismo y plantillas), convertidos a JSX con @tgh/html2jsx. Se omiten los ejemplos que dependen de JavaScript propio (gráficos con Chart.js)."
+}

@@ -1,0 +1,85 @@
+id: libnyanpasu__clash-nyanpasu
+name: clash-nyanpasu
+owner: libnyanpasu
+repo: libnyanpasu/clash-nyanpasu
+url: https://github.com/libnyanpasu/clash-nyanpasu
+homepage: https://nyanpasu.org
+description: Clash Nyanpasu～(∠・ω< )⌒☆​
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 13312
+  forks: 811
+  openIssues: 79
+  pushedAt: 2026-11-13T22:57:12Z
+  createdAt: 2023-11-10T01:25:55Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - NSIS
+    - Slint
+    - Python
+    - CSS
+  latestRelease:
+    tag: v2.0.1
+    publishedAt: 2026-10-31T07:45:15Z
+  defaultBranch: main
+  headSha: 64ff2e800940e80673d1ddffc41b29e197cb0fa4
+  isTemplate: false
+  topics:
+    - clash
+    - clash-meta
+    - rust
+    - tauri-app
+    - mihomo
+    - clash-rs
+    - clash-nyanpasu
+    - react
+    - material-you
+    - material-expressive
+    - meow-rs
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 30
+    total: 85
+    deps: 2612
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 20.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:37.093Z

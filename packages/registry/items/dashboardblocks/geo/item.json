@@ -1,0 +1,75 @@
+{
+  "name": "geo",
+  "title": "Geo",
+  "description": "Primitives for location metrics: a US state tile map and a dotted world map from an embedded land mask with markers sized by value, both with the shared chart tooltip, a marker size legend and country flags.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DotMap",
+  "files": [
+    "geo.tsx",
+    "format.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/chart",
+    "dashboardblocks/country-flag",
+    "dashboardblocks/heatmap",
+    "dashboardblocks/table"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "color": {
+      "type": "color"
+    },
+    "label": {
+      "type": "text"
+    },
+    "labelLargest": {
+      "type": "boolean"
+    },
+    "max": {
+      "type": "number"
+    },
+    "maxSize": {
+      "type": "number"
+    },
+    "nameHeader": {
+      "type": "text"
+    },
+    "showShare": {
+      "type": "boolean"
+    },
+    "valueHeader": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

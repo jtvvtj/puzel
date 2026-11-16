@@ -1,0 +1,67 @@
+id: azure-samples__ai-rag-chat-evaluator
+name: ai-rag-chat-evaluator
+owner: Azure-Samples
+repo: Azure-Samples/ai-rag-chat-evaluator
+url: https://github.com/Azure-Samples/ai-rag-chat-evaluator
+homepage: null
+description: Tools for evaluation of RAG Chat Apps using Azure AI Evaluate SDK and OpenAI
+kind: template
+platforms:
+  - web
+categories:
+  - chat
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 337
+  forks: 117
+  openIssues: 16
+  pushedAt: 2026-11-10T08:13:32Z
+  createdAt: 2023-11-21T00:47:02Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Bicep
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: 2025-06-02
+    publishedAt: 2025-06-02T19:08:12Z
+  defaultBranch: main
+  headSha: 800593355a342b90ade7b9cd074a5fce413b7946
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 2
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 6.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:13.070Z

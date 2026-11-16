@@ -1,0 +1,41 @@
+{
+  "name": "badge-overflow-multiline",
+  "title": "Badge Overflow Multiline",
+  "description": "Variante de Badge Overflow (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "badge"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BadgeOverflowMultilineDemo",
+  "files": [
+    "badge-overflow-multiline.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/badge-overflow",
+    "shadcn/badge"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/badge-overflow",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

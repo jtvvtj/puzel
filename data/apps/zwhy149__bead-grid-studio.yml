@@ -1,0 +1,85 @@
+id: zwhy149__bead-grid-studio
+name: bead-grid-studio
+owner: zwhy149
+repo: zwhy149/bead-grid-studio
+url: https://github.com/zwhy149/bead-grid-studio
+homepage: https://zwhy149.github.io/bead-grid-studio/
+description: 拼豆图纸生成器｜图片转拼豆、拼豆像素画与可编辑施工图｜逐格色号、辅助线、底板布局、用量统计｜Local-first fuse-bead pattern generator
+kind: app
+platforms:
+  - web
+categories:
+  - media
+  - design
+stack:
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 214
+  forks: 25
+  openIssues: 7
+  pushedAt: 2026-11-09T22:45:47Z
+  createdAt: 2026-08-15T10:13:30Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v1.3.0
+    publishedAt: 2026-09-19T06:05:35Z
+  defaultBranch: main
+  headSha: f2b43375877e4286127087b4bb1b46e138754c11
+  isTemplate: false
+  topics:
+    - bead-pattern
+    - canvas
+    - color-quantization
+    - fuse-beads
+    - image-quantization
+    - javascript
+    - local-first
+    - offline-first
+    - pixel-art
+    - printable
+    - pwa
+    - bead-art
+    - craft-tools
+    - image-to-pixel-art
+    - pattern-generator
+    - pindou
+    - bead-pattern-generator
+    - pindou-pattern
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 7
+    deps: 43
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 5.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:57:06.942Z

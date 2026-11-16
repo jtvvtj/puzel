@@ -1,0 +1,77 @@
+id: webadderallorg__recordly
+name: Recordly
+owner: webadderallorg
+repo: webadderallorg/Recordly
+url: https://github.com/webadderallorg/Recordly
+homepage: https://recordly.dev
+description: Create polished demo videos without editing skills. Mac/Windows/Linux
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - electron
+  - supabase
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 36692
+  forks: 3009
+  openIssues: 279
+  pushedAt: 2026-11-13T14:23:43Z
+  createdAt: 2026-03-12T23:38:32Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - C++
+    - HTML
+    - CSS
+    - Cuda
+  latestRelease:
+    tag: v1.4.0
+    publishedAt: 2026-09-08T04:34:51Z
+  defaultBranch: main
+  headSha: 3bb3dd22377a4f7c3a2a082280bc2784537b2458
+  isTemplate: false
+  topics:
+    - electron
+    - free
+    - linux
+    - macos
+    - open-source
+    - screen-recorder
+    - screen-studio
+    - windows
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 23.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:42.418Z

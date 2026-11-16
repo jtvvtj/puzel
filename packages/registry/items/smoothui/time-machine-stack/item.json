@@ -1,0 +1,67 @@
+{
+  "name": "time-machine-stack",
+  "title": "Time Machine Stack",
+  "description": "A TimeMachineStack component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "time-machine-stack.tsx",
+    "cast.ts",
+    "scenes.ts",
+    "next-image.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "depth": {
+      "type": "number"
+    },
+    "index": {
+      "type": "number"
+    },
+    "offsetY": {
+      "type": "number"
+    },
+    "perspective": {
+      "type": "number"
+    },
+    "scaleStep": {
+      "type": "number"
+    },
+    "visibleCount": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/time-machine-stack",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

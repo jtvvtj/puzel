@@ -1,0 +1,49 @@
+{
+  "name": "card-souravbandyopadhyay-giant-squid-24",
+  "title": "Tarjeta Giant Squid",
+  "description": "Tarjeta de Uiverse.io creado por SouravBandyopadhyay. Etiquetas: card, transition, business card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "transition",
+    "business card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSouravbandyopadhyayGiantSquid24",
+  "files": [
+    "card-souravbandyopadhyay-giant-squid-24.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quaerat veritatis nobis saepe itaque rerum nostrum aliquid obcaecati odio officia deleniti. Expedita iste et illum, quaerat pariatur consequatur eum nihil itaque!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SouravBandyopadhyay/giant-squid-24",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SouravBandyopadhyay",
+    "attribution": "From Uiverse.io by SouravBandyopadhyay"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

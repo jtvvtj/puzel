@@ -1,0 +1,78 @@
+id: humhub__humhub
+name: humhub
+owner: humhub
+repo: humhub/humhub
+url: https://github.com/humhub/humhub
+homepage: https://www.humhub.com
+description: HumHub is an Open Source Enterprise Social Network. Easy to install, intuitive to use and extendable with countless freely available modules.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6785
+  forks: 1679
+  openIssues: 743
+  pushedAt: 2026-11-14T00:23:15Z
+  createdAt: 2014-02-10T05:31:03Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - SCSS
+    - CSS
+    - HTML
+    - Batchfile
+  latestRelease:
+    tag: v1.19.4
+    publishedAt: 2026-11-09T09:24:24Z
+  defaultBranch: master
+  headSha: b5cc8408446bf28868fd27228f8b00616ab596c9
+  isTemplate: false
+  topics:
+    - social-network
+    - php
+    - awesome
+    - humhub
+    - enterprise-social-networks
+    - social-networks
+    - yii2
+    - social-networking
+    - ldap
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 18
+    total: 27
+    deps: 425
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 17.8
+  recency: 20
+  scorecard: 8.9
+  ci: 10
+  license: 3
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:03.999Z

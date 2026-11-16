@@ -1,0 +1,37 @@
+.tgh-uiverse-loader-z4drus-cowardly-deer-31 .container {
+  --uib-size: 100px;
+  --uib-color: rgb(51, 172, 241);
+  --uib-speed: 1.4s;
+  --uib-bg-opacity: 0.1;
+  height: var(--uib-size);
+  width: var(--uib-size);
+  transform-origin: center;
+  overflow: visible;
+}
+
+.tgh-uiverse-loader-z4drus-cowardly-deer-31 .car {
+  fill: none;
+  stroke: var(--uib-color);
+  stroke-dasharray: 15, 85;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  animation: travel-tgh-uiverse-loader-z4drus-cowardly-deer-31 var(--uib-speed) linear infinite;
+  will-change: stroke-dasharray, stroke-dashoffset;
+  transition: stroke 0.5s ease;
+}
+
+.tgh-uiverse-loader-z4drus-cowardly-deer-31 .track {
+  stroke: var(--uib-color);
+  opacity: var(--uib-bg-opacity);
+  transition: stroke 0.5s ease;
+}
+
+@keyframes travel-tgh-uiverse-loader-z4drus-cowardly-deer-31 {
+  0% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: -100;
+  }
+}

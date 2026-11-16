@@ -1,0 +1,61 @@
+{
+  "name": "swipe-button",
+  "title": "Swipe Button",
+  "description": "Swipe-to-confirm button with sliding fill and label transition.",
+  "library": "animata",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "animata",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwipeButton",
+  "files": [
+    "swipe-button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "secondText": {
+      "type": "text",
+      "label": "Second Text",
+      "default": "Obtener acceso"
+    },
+    "firstText": {
+      "type": "text",
+      "label": "First Text",
+      "default": "Obtener acceso"
+    },
+    "firstClass": {
+      "type": "text",
+      "label": "First Class",
+      "default": "bg-orange-500 text-white"
+    },
+    "secondClass": {
+      "type": "text",
+      "label": "Second Class",
+      "default": "bg-red-500 text-white"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/button/swipe-button",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (SuminGurung9)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

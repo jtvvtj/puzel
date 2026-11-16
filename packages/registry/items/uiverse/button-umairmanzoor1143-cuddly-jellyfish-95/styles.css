@@ -1,0 +1,46 @@
+.tgh-uiverse-button-umairmanzoor1143-cuddly-jellyfish-95 .button {
+  background: #fff;
+  position: relative;
+  border: none;
+  padding: 10px 20px;
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.5s;
+}
+.tgh-uiverse-button-umairmanzoor1143-cuddly-jellyfish-95 .span {
+  display: inline-block;
+}
+.tgh-uiverse-button-umairmanzoor1143-cuddly-jellyfish-95 .button:hover {
+  font-size: 20px;
+  transform: skew(-5deg);
+  padding-right: 30px;
+}
+.tgh-uiverse-button-umairmanzoor1143-cuddly-jellyfish-95 .button::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: 50%;
+  left: 70%;
+  width: 15px;
+  height: 15px;
+  margin-top: -8px;
+  margin-left: -5px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  border-top-color: #000;
+  opacity: 0;
+  animation: spinner-tgh-uiverse-button-umairmanzoor1143-cuddly-jellyfish-95 0.6s linear infinite;
+  transition: 0.5s;
+}
+.tgh-uiverse-button-umairmanzoor1143-cuddly-jellyfish-95 .button:hover::before {
+  opacity: 1;
+  left: 85%;
+}
+@keyframes spinner-tgh-uiverse-button-umairmanzoor1143-cuddly-jellyfish-95 {
+  to {
+    transform: rotate(360deg);
+  }
+}

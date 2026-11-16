@@ -1,0 +1,79 @@
+id: ng-native__ng-native
+name: ng-native
+owner: ng-native
+repo: ng-native/ng-native
+url: https://github.com/ng-native/ng-native
+homepage: https://ng-native.com
+description: Angular apps, rendered as real native iOS and Android views, on React Native's Fabric renderer.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - angular
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 624
+  forks: 27
+  openIssues: 9
+  pushedAt: 2026-11-12T18:36:39Z
+  createdAt: 2026-09-27T19:15:46Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+    - Kotlin
+    - Swift
+  latestRelease:
+    tag: v0.22.2
+    publishedAt: 2026-11-06T17:29:58Z
+  defaultBranch: main
+  headSha: 98636e6f2f6082f9d31b25130b9479d2c504b2c6
+  isTemplate: false
+  topics:
+    - android
+    - angular
+    - expo
+    - fabric
+    - ios
+    - mobile
+    - native
+    - react-native
+    - signals
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 9.1
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:19.384Z

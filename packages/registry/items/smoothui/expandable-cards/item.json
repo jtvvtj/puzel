@@ -1,0 +1,52 @@
+{
+  "name": "expandable-cards",
+  "title": "Expandable Cards",
+  "description": "A ExpandableCards component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "card",
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "expandable-cards.tsx",
+    "demo-fixtures.ts",
+    "smoothui-data.ts",
+    "people.ts",
+    "scenes.ts",
+    "component-meta.ts",
+    "smoothui-schema.ts",
+    "cast.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "cardClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/expandable-cards",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

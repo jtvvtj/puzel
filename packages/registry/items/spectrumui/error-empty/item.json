@@ -1,0 +1,70 @@
+{
+  "name": "error-empty",
+  "title": "Failed to Load",
+  "description": "A load failure with a copyable request id and a details panel that opens to fit.",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ErrorEmpty",
+  "files": [
+    "error-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Usage"
+    },
+    "title": {
+      "type": "text",
+      "default": "This did not load"
+    },
+    "description": {
+      "type": "text",
+      "default": "The request came back with a 503 from the metrics service. It is not something you did, and retrying is usually enough."
+    },
+    "errorId": {
+      "type": "text",
+      "default": "req_8c21fa04e7"
+    },
+    "detail": {
+      "type": "text",
+      "default": "UpstreamTimeout: metrics.read exceeded 10s budget (attempt 3 of 3)"
+    },
+    "retryLabel": {
+      "type": "text",
+      "default": "Try again"
+    },
+    "reportLabel": {
+      "type": "text",
+      "default": "Report this"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

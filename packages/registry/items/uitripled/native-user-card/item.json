@@ -1,0 +1,65 @@
+{
+  "name": "native-user-card",
+  "title": "Native User Card",
+  "description": "Compact user profile card with avatar, name, handle, and action button with spring animations",
+  "library": "uitripled",
+  "categories": [
+    "button",
+    "avatar",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeUserCard",
+  "files": [
+    "native-user-card.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar"
+  ],
+  "props": {
+    "imageSrc": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://i.pravatar.cc/160?img=47"
+    },
+    "name": {
+      "type": "text",
+      "label": "Nombre",
+      "default": "Lucía Fernández"
+    },
+    "handle": {
+      "type": "text",
+      "label": "Usuario",
+      "default": "@luciadiseña"
+    },
+    "href": {
+      "type": "text",
+      "label": "Enlace",
+      "default": "#"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

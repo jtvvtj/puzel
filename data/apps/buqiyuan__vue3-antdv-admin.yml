@@ -1,0 +1,82 @@
+id: buqiyuan__vue3-antdv-admin
+name: vue3-antdv-admin
+owner: buqiyuan
+repo: buqiyuan/vue3-antdv-admin
+url: https://github.com/buqiyuan/vue3-antdv-admin
+homepage: https://vue3-antdv-admin.pages.dev/
+description: 基于 vite+ (vp) + vue3.x + ant-design-vue4.x + typescript hooks 的基础后台管理系统  RBAC的权限系统, JSON Schema动态表单,动态表格,锁屏界面
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - vue
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4112
+  forks: 987
+  openIssues: 33
+  pushedAt: 2026-11-02T09:18:46Z
+  createdAt: 2020-08-24T09:33:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - Less
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v1.2
+    publishedAt: 2024-01-30T01:13:22Z
+  defaultBranch: main
+  headSha: 41846b3b14bde8dcc7d91bc9dcc2578cc0ca8c7e
+  isTemplate: false
+  topics:
+    - vue3
+    - typescript
+    - vite
+    - ant-design-vue
+    - admin-template
+    - vite-vue3
+    - tsx
+    - vite-template
+    - vite-starter-template
+    - vue-cli
+    - vue-router
+    - vuex
+    - vue-next
+    - webpack5
+    - mock
+    - vite-plus
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 16
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:24.462Z

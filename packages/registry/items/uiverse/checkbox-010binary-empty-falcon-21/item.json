@@ -1,0 +1,46 @@
+{
+  "name": "checkbox-010binary-empty-falcon-21",
+  "title": "Checkbox Empty Falcon",
+  "description": "Checkbox de Uiverse.io creado por 010binary. Etiquetas: simple, material design, icon, active, checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "icon",
+    "active",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "Checkbox010binaryEmptyFalcon21",
+  "files": [
+    "checkbox-010binary-empty-falcon-21.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/010binary/empty-falcon-21",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "010binary",
+    "attribution": "From Uiverse.io by 010binary"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "input-jubayer-10-cowardly-sloth-72",
+  "title": "Campo Cowardly Sloth",
+  "description": "Campo de Uiverse.io creado por jubayer-10.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputJubayer10CowardlySloth72",
+  "files": [
+    "input-jubayer-10-cowardly-sloth-72.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/jubayer-10/cowardly-sloth-72",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "jubayer-10",
+    "attribution": "From Uiverse.io by jubayer-10"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

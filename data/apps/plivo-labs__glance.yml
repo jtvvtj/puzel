@@ -1,0 +1,84 @@
+id: plivo-labs__glance
+name: glance
+owner: plivo-labs
+repo: plivo-labs/glance
+url: https://github.com/plivo-labs/glance
+homepage: null
+description: Open-source alternative to Claude Artifacts for every coding agent. Any agent ships a self-contained page or app to a live URL — Claude Code, Cursor, Codex, Cline, any harness — then you review in the browser and it fixes. Self-hosted, $0 on Cloudflare's free tier.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - hono
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 56
+  forks: 10
+  openIssues: 5
+  pushedAt: 2026-11-13T18:17:55Z
+  createdAt: 2026-06-29T06:28:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.14.0
+    publishedAt: 2026-08-21T05:32:27Z
+  defaultBranch: main
+  headSha: ec5c0487cccfa25b487e11574595f91b71f14e67
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude-code
+    - cloudflare-workers
+    - coding-agents
+    - cursor
+    - devtools
+    - hono
+    - human-in-the-loop
+    - llm-tools
+    - react-router
+    - self-hosted
+    - static-hosting
+    - agent-agnostic
+    - aider
+    - artifacts
+    - claude-artifacts
+    - cline
+    - codex
+    - open-source
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:50.369Z

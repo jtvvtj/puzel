@@ -1,0 +1,51 @@
+{
+  "name": "form-andrew-demchenk0-yellow-cheetah-66",
+  "title": "Formulario Yellow Cheetah",
+  "description": "Formulario de Uiverse.io creado por andrew-demchenk0. Etiquetas: email, form, submit, outlined, subscribe.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "email",
+    "form",
+    "submit",
+    "outlined",
+    "subscribe"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormAndrewDemchenk0YellowCheetah66",
+  "files": [
+    "form-andrew-demchenk0-yellow-cheetah-66.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Submit"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/andrew-demchenk0/yellow-cheetah-66",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "andrew-demchenk0",
+    "attribution": "From Uiverse.io by andrew-demchenk0"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

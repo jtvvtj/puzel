@@ -1,0 +1,43 @@
+{
+  "name": "card-rozheennm-tough-impala-7",
+  "title": "Tarjeta Tough Impala",
+  "description": "Tarjeta de Uiverse.io creado por RozheenNM. Etiquetas: button, card, day.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "card",
+    "day"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardRozheennmToughImpala7",
+  "files": [
+    "card-rozheennm-tough-impala-7.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/RozheenNM/tough-impala-7",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "RozheenNM",
+    "attribution": "From Uiverse.io by RozheenNM"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

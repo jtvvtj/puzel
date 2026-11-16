@@ -1,0 +1,51 @@
+{
+  "name": "card-sujitadroja-big-treefrog-20",
+  "title": "Tarjeta Big Treefrog",
+  "description": "Tarjeta de Uiverse.io creado por SujitAdroja. Etiquetas: card, cardgift, cool card, card animation, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "cardgift",
+    "cool card",
+    "card animation",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSujitadrojaBigTreefrog20",
+  "files": [
+    "card-sujitadroja-big-treefrog-20.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "RED FLAG"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SujitAdroja/big-treefrog-20",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SujitAdroja",
+    "attribution": "From Uiverse.io by SujitAdroja"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

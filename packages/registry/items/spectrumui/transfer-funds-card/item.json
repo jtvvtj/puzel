@@ -1,0 +1,81 @@
+{
+  "name": "transfer-funds-card",
+  "title": "Transfer Funds Card",
+  "description": "A money transfer form card with account pickers, a summary and a confirm action.",
+  "library": "spectrumui",
+  "categories": [
+    "form",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TransferFundsCard",
+  "files": [
+    "transfer-funds-card.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "default": "Transfer Funds"
+    },
+    "description": {
+      "type": "text",
+      "default": "Move money between your connected accounts."
+    },
+    "amountLabel": {
+      "type": "text",
+      "default": "Amount to Transfer"
+    },
+    "currencySymbol": {
+      "type": "text",
+      "default": "$"
+    },
+    "amount": {
+      "type": "text",
+      "default": "1,200.00"
+    },
+    "fromLabel": {
+      "type": "text",
+      "default": "From Account"
+    },
+    "fromAccount": {
+      "type": "text",
+      "default": "Main Checking (··8402) — $12,450.00"
+    },
+    "toLabel": {
+      "type": "text",
+      "default": "To Account"
+    },
+    "toAccount": {
+      "type": "text",
+      "default": "High Yield Savings (··1192) — $42,100.00"
+    },
+    "buttonLabel": {
+      "type": "text",
+      "default": "Confirm Transfer"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

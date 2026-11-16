@@ -1,0 +1,78 @@
+id: arkeep-io__arkeep
+name: arkeep
+owner: arkeep-io
+repo: arkeep-io/arkeep
+url: https://github.com/arkeep-io/arkeep
+homepage: https://arkeep.io
+description: Self-hosted backup management for multiple servers. Built on Restic and Rclone, with Docker volume discovery and a central web UI.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 198
+  forks: 11
+  openIssues: 5
+  pushedAt: 2026-11-13T13:59:42Z
+  createdAt: 2026-02-20T17:36:49Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - TypeScript
+    - Shell
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.11.0
+    publishedAt: 2026-11-13T08:53:07Z
+  defaultBranch: main
+  headSha: c5d71f3211298badac6427b23b5cf9ed9408dc5e
+  isTemplate: false
+  topics:
+    - backup
+    - backup-manager
+    - docker
+    - golang
+    - rclone
+    - self-hosted
+    - backup-automation
+    - database-backup
+    - disaster-recovery
+    - docker-volume
+    - resitc
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:32.043Z

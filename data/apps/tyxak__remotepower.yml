@@ -1,0 +1,86 @@
+id: tyxak__remotepower
+name: remotepower
+owner: tyxak
+repo: tyxak/remotepower
+url: https://github.com/tyxak/remotepower
+homepage: https://remotepower.tvipper.com
+description: "Feature-rich all-in-one self-hosted server & server fleet management (Web UI): patching, monitoring (agent + agentless/SNMP), CVE scanning, CMDB, RMM, alerts & webhooks, Proxmox/VMware, Ansible, compliance & more — the Swiss-army knife to keep your servers healthy."
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - analytics
+  - ai
+  - health
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 78
+  forks: 5
+  openIssues: 0
+  pushedAt: 2026-11-11T08:36:34Z
+  createdAt: 2026-04-14T19:39:50Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: v8.0.0
+    publishedAt: 2026-11-11T00:10:06Z
+  defaultBranch: main
+  headSha: f08333becf0798262a53880cb14cf5e4af35ec08
+  isTemplate: false
+  topics:
+    - monitoring
+    - cve
+    - mcp
+    - patch
+    - proxmox
+    - homelab
+    - ansible
+    - cmbd
+    - compliance
+    - fleet
+    - ai
+    - drift
+    - management
+    - security
+    - rmm
+    - rag
+    - terraform
+    - devops
+    - sysadmin
+    - snmp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:35.449Z

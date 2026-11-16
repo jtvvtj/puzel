@@ -1,0 +1,92 @@
+id: rackulalives__rackula
+name: Rackula
+owner: RackulaLives
+repo: RackulaLives/Rackula
+url: https://github.com/RackulaLives/Rackula
+homepage: https://racku.la
+description: rack layout designer
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - ai
+  - design
+stack:
+  - sveltekit
+  - svelte
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1790
+  forks: 100
+  openIssues: 153
+  pushedAt: 2026-11-13T19:02:31Z
+  createdAt: 2025-12-25T21:02:28Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - Shell
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v26.11.1
+    publishedAt: 2026-11-08T05:54:58Z
+  defaultBranch: main
+  headSha: 14a2b607e64421d4d5b2c4f92573233b3654bfea
+  isTemplate: false
+  topics:
+    - drag-and-drop
+    - homelab
+    - rack
+    - self-host
+    - server-rack
+    - svelte
+    - rack-diagram
+    - visualization
+    - dcim
+    - network-infrastructure
+    - typescript
+    - rack-layout
+    - av-rack
+    - netbox
+    - sysadmin
+    - capacity-planning
+    - nice-rack
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 444
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 12.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:16.049Z

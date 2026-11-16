@@ -1,0 +1,53 @@
+{
+  "name": "radio-yaya12085-wonderful-owl-52",
+  "title": "Radio Wonderful Owl",
+  "description": "Radio de Uiverse.io creado por Yaya12085. Etiquetas: button, input, radio, select, animated, design.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "input",
+    "radio",
+    "select",
+    "animated",
+    "design"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioYaya12085WonderfulOwl52",
+  "files": [
+    "radio-yaya12085-wonderful-owl-52.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Value 1"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Yaya12085/wonderful-owl-52",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Yaya12085",
+    "attribution": "From Uiverse.io by Yaya12085"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

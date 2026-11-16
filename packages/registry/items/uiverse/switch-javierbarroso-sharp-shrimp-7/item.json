@@ -1,0 +1,43 @@
+{
+  "name": "switch-javierbarroso-sharp-shrimp-7",
+  "title": "Interruptor Sharp Shrimp",
+  "description": "Interruptor de Uiverse.io creado por javierBarroso. Etiquetas: animation, switch, toggle.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "switch",
+    "toggle"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchJavierbarrosoSharpShrimp7",
+  "files": [
+    "switch-javierbarroso-sharp-shrimp-7.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/javierBarroso/sharp-shrimp-7",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "javierBarroso",
+    "attribution": "From Uiverse.io by javierBarroso"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,87 @@
+id: iamsrikanthnani__pluely
+name: pluely
+owner: iamsrikanthnani
+repo: iamsrikanthnani/pluely
+url: https://github.com/iamsrikanthnani/pluely
+homepage: https://pluely.com
+description: The Open Source Alternative to Cluely - A lightning-fast, privacy-first AI assistant that works seamlessly during meetings, interviews, and conversations without anyone knowing. Built with Tauri for native performance, just 10MB. Completely undetectable in video calls, screen shares, and recordings.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+  - media
+stack:
+  - react
+  - tauri
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2775
+  forks: 543
+  openIssues: 0
+  pushedAt: 2026-10-26T14:29:19Z
+  createdAt: 2025-08-16T11:57:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - HTML
+  latestRelease:
+    tag: app-v1.2.0
+    publishedAt: 2026-10-26T14:29:19Z
+  defaultBranch: master
+  headSha: dc35e936e36b7fe2b03119df268cb1b02d35cf5b
+  isTemplate: false
+  topics:
+    - ai-assistant
+    - claude
+    - cluely-alternative
+    - desktop-app
+    - gemini
+    - grok
+    - grok-4
+    - llm
+    - openai
+    - react
+    - rust
+    - shadcn
+    - speech-to-text
+    - stealth
+    - tailwindcss
+    - tauri
+    - typescript
+    - undetectable
+    - voice-activity-detection
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:06.074Z

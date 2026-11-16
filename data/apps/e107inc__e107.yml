@@ -1,0 +1,85 @@
+id: e107inc__e107
+name: e107
+owner: e107inc
+repo: e107inc/e107
+url: https://github.com/e107inc/e107
+homepage: https://e107.org
+description: "e107 Bootstrap CMS (Content Management System) v2 with PHP, MySQL, HTML5, jQuery and Twitter Bootstrap. Issue Discussion Room: https://gitter.im/e107inc/e107"
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - social
+stack: []
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 333
+  forks: 209
+  openIssues: 761
+  pushedAt: 2026-11-10T18:57:33Z
+  createdAt: 2012-11-16T19:49:01Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - Shell
+    - Scala
+    - HTML
+  latestRelease:
+    tag: v2.3.13
+    publishedAt: 2026-10-21T08:02:30Z
+  defaultBranch: master
+  headSha: 1d2face06586550c31636056443b82e32434c032
+  isTemplate: false
+  topics:
+    - php
+    - cms
+    - mysql
+    - twitter-bootstrap
+    - jquery
+    - content-management
+    - fast
+    - bootstrap
+    - e107
+    - bootstrap4
+    - bootstrap5
+    - php8
+    - mariadb
+    - installation-wizard
+    - newer
+    - html
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.3
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 105
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 6.9
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:07:03.633Z

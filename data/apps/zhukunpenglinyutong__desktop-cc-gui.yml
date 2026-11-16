@@ -1,0 +1,77 @@
+id: zhukunpenglinyutong__desktop-cc-gui
+name: desktop-cc-gui
+owner: zhukunpenglinyutong
+repo: zhukunpenglinyutong/desktop-cc-gui
+url: https://github.com/zhukunpenglinyutong/desktop-cc-gui
+homepage: https://www.mossx.ai/download
+description: Multi-engine AI coding desktop client (Tauri). Claude Code, Codex, Gemini, OpenCode, DeepSeek Harness and more in one GUI.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4599
+  forks: 427
+  openIssues: 342
+  pushedAt: 2026-11-14T03:38:48Z
+  createdAt: 2026-02-03T15:08:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - HTML
+    - PowerShell
+  latestRelease:
+    tag: v1.2.3
+    publishedAt: 2026-11-11T13:08:14Z
+  defaultBranch: main
+  headSha: 6b00543ac9fba7435930c771b5a185c9c1de9109
+  isTemplate: false
+  topics:
+    - ai-coding
+    - claude-code
+    - codex
+    - deepseek-harness
+    - desktop-app
+    - dsh
+    - tauri
+    - vibe-coding
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 16.4
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:06.073Z

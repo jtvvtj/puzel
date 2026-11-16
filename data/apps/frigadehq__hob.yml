@@ -1,0 +1,84 @@
+id: frigadehq__hob
+name: hob
+owner: FrigadeHQ
+repo: FrigadeHQ/hob
+url: https://github.com/FrigadeHQ/hob
+homepage: https://hob.chat
+description: An easier way to use AI on your own computer. A free, open-source alternative to Claude and ChatGPT that runs open-weight models like Gemma and gpt-oss locally on Mac, Windows and Linux. Private, and works offline.
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+stack:
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 535
+  forks: 45
+  openIssues: 1
+  pushedAt: 2026-10-30T18:23:49Z
+  createdAt: 2026-10-14T22:11:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Swift
+    - HTML
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.2.6
+    publishedAt: 2026-10-30T18:36:18Z
+  defaultBranch: main
+  headSha: 74a09d6a69b87eb3297e19107c6410998c53ee79
+  isTemplate: false
+  topics:
+    - ai-agent
+    - ai-assistant
+    - chatgpt-alternative
+    - claude-alternative
+    - desktop-app
+    - electron
+    - gemma
+    - gpt-oss
+    - linux
+    - llama-cpp
+    - llm
+    - local-ai
+    - local-llm
+    - macos
+    - mcp
+    - offline-ai
+    - open-source
+    - privacy
+    - private-ai
+    - windows
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:43.071Z

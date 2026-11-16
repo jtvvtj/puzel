@@ -1,0 +1,106 @@
+.tgh-uiverse-loader-elijahgummer-slippery-puma-80 .analyze svg path.stick {
+  transform: translate(0);
+  animation: stick-tgh-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite;
+  /* Change wand color */
+}
+
+.tgh-uiverse-loader-elijahgummer-slippery-puma-80 .analyze svg path.star-1 {
+  fill: #ff4500; /* OrangeRed color */
+  animation: sparkles-tgh-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite, scaleStars-tgh-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite,
+    colorChange-tgh-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite;
+  animation-delay: 150ms;
+}
+
+.tgh-uiverse-loader-elijahgummer-slippery-puma-80 .analyze svg path.star-2 {
+  fill: #00ff00; /* Lime color */
+  animation: sparkles-tgh-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite, scaleStars-tgh-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite,
+    colorChange-tgh-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite;
+}
+
+.tgh-uiverse-loader-elijahgummer-slippery-puma-80 .board {
+  animation: bounce-tgh-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite;
+}
+
+@keyframes sparkles-tgh-uiverse-loader-elijahgummer-slippery-puma-80 {
+  0% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes stick-tgh-uiverse-loader-elijahgummer-slippery-puma-80 {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  25% {
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  50% {
+    transform: translate3d(3px, -2px, 0) rotate(8deg);
+  }
+  75% {
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+}
+
+@keyframes scaleStars-tgh-uiverse-loader-elijahgummer-slippery-puma-80 {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce-tgh-uiverse-loader-elijahgummer-slippery-puma-80 {
+  0% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(-1px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes colorChange-tgh-uiverse-loader-elijahgummer-slippery-puma-80 {
+  0% {
+    fill: #ff4500; /* OrangeRed */
+  }
+  25% {
+    fill: #ffd700; /* Gold */
+  }
+  50% {
+    fill: #00ff00; /* Lime */
+  }
+  75% {
+    fill: #1e90ff; /* DodgerBlue */
+  }
+  100% {
+    fill: #ff4500; /* OrangeRed */
+  }
+}

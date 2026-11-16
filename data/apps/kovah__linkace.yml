@@ -1,0 +1,83 @@
+id: kovah__linkace
+name: LinkAce
+owner: Kovah
+repo: Kovah/LinkAce
+url: https://github.com/Kovah/LinkAce
+homepage: https://www.linkace.org
+description: LinkAce is a self-hosted archive to collect links of your favorite websites.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - laravel
+  - vite
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 3355
+  forks: 212
+  openIssues: 47
+  pushedAt: 2026-11-09T01:04:44Z
+  createdAt: 2018-08-22T18:43:26Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - Dockerfile
+    - Go Template
+    - HTML
+  latestRelease:
+    tag: v2.6.3
+    publishedAt: 2026-10-21T18:58:19Z
+  defaultBranch: 2.x
+  headSha: ebdcb38ea40b578c3678603bb2eb1096d77cb534
+  isTemplate: false
+  topics:
+    - bookmarks
+    - bookmark-manager
+    - bookmarking
+    - php
+    - docker
+    - laravel
+    - selfhosted
+    - archiving
+    - bookmark-managers
+    - archive
+    - self-hosted
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 4
+    deps: 281
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:49.706Z

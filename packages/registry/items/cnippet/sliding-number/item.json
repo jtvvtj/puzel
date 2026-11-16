@@ -1,0 +1,51 @@
+{
+  "name": "sliding-number",
+  "title": "Sliding Number",
+  "description": "Digits slide up or down independently when value changes (odometer style)",
+  "library": "cnippet",
+  "categories": [
+    "text-animation",
+    "carousel"
+  ],
+  "tags": [
+    "text animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SlidingNumber",
+  "files": [
+    "sliding-number.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "value": {
+      "type": "number"
+    },
+    "padStart": {
+      "type": "boolean"
+    },
+    "decimalSeparator": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/sliding-number",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "button-nawsome-unlucky-mayfly-5",
+  "title": "Botón Unlucky Mayfly",
+  "description": "Botón de Uiverse.io creado por Nawsome. Etiquetas: icon, animation, button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "animation",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonNawsomeUnluckyMayfly5",
+  "files": [
+    "button-nawsome-unlucky-mayfly-5.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Continue Application"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Nawsome/unlucky-mayfly-5",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nawsome",
+    "attribution": "From Uiverse.io by Nawsome"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

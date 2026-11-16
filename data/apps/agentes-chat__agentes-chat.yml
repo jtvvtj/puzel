@@ -1,0 +1,95 @@
+id: agentes-chat__agentes-chat
+name: agentes-chat
+owner: agentes-chat
+repo: agentes-chat/agentes-chat
+url: https://github.com/agentes-chat/agentes-chat
+homepage: https://agentes.chat
+description: Open-source, self-hosted Slack alternative where your team and AI agents work together in channels and DMs. Agents run on Claude, ChatGPT/Codex, Gemini or Grok, with MCP tools, their own computer and browser, routines, memory and approvals. Web, desktop and phone apps. Docker Compose + Postgres. AGPL-3.0.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - react
+  - postgres
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1342
+  forks: 227
+  openIssues: 69
+  pushedAt: 2026-11-14T01:01:39Z
+  createdAt: 2026-11-09T00:50:28Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Rust
+    - JavaScript
+    - Python
+    - HTML
+  latestRelease:
+    tag: desktop-v0.8.5
+    publishedAt: 2026-11-13T13:41:21Z
+  defaultBranch: main
+  headSha: 99c096e1a476707763f4b22b82fe00e2d0f20413
+  isTemplate: false
+  topics:
+    - agentic-ai
+    - ai-agents
+    - browser-automation
+    - chat
+    - claude
+    - claude-code
+    - codex
+    - collaboration
+    - computer-use
+    - docker-compose
+    - gemini
+    - grok
+    - human-in-the-loop
+    - llm
+    - mcp
+    - multi-agent
+    - openai
+    - self-hosted
+    - slack-alternative
+    - team-chat
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 28
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 11.9
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 8
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:48.259Z

@@ -1,0 +1,74 @@
+id: dsh-tauri__deepseek-harness-desktop
+name: deepseek-harness-desktop
+owner: dsh-tauri
+repo: dsh-tauri/deepseek-harness-desktop
+url: https://github.com/dsh-tauri/deepseek-harness-desktop
+homepage: https://dshtauri.mintlify.site
+description: DSH Tauri 桌面版 | Better DSH desktop, zero environment setup, preset plugins, Windows / macOS / Linux.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3622
+  forks: 240
+  openIssues: 15
+  pushedAt: 2026-11-14T06:43:10Z
+  createdAt: 2026-08-14T02:36:29Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Python
+    - JavaScript
+    - HTML
+    - NSIS
+  latestRelease:
+    tag: v0.31.6
+    publishedAt: 2026-11-14T07:30:55Z
+  defaultBranch: main
+  headSha: a3a6a6baee8d0429d3ede47f02f1a96dba00db15
+  isTemplate: false
+  topics:
+    - deepseek
+    - deepseek-harness
+    - desktop
+    - dsh
+    - tauri
+    - dsh-plugin
+    - dsh-desktop
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 15.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:06.074Z

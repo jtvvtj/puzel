@@ -1,0 +1,81 @@
+{
+  "name": "number-field",
+  "title": "Number Field",
+  "description": "Numeric input with stepper buttons, min/max/step, keyboard control and Intl number formatting",
+  "library": "boldkit",
+  "categories": [
+    "button",
+    "text-animation",
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NumberField",
+  "files": [
+    "number-field.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "defaultValue": {
+      "type": "number"
+    },
+    "min": {
+      "type": "number"
+    },
+    "max": {
+      "type": "number"
+    },
+    "step": {
+      "type": "number"
+    },
+    "locale": {
+      "type": "text"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "readOnly": {
+      "type": "boolean"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "name": {
+      "type": "text"
+    },
+    "id": {
+      "type": "text"
+    },
+    "disableWheelChange": {
+      "type": "boolean"
+    },
+    "invertWheelChange": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/number-field",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

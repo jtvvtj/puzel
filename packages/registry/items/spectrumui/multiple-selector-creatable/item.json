@@ -1,0 +1,38 @@
+{
+  "name": "multiple-selector-creatable",
+  "title": "Multiple Selector Creatable",
+  "description": "component for the Multiple Selector Creatable",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MultipleSelectorCreatable",
+  "files": [
+    "multiple-selector-creatable.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "spectrumui/multiple-selector-dependencies"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,89 @@
+id: paca-ai__paca
+name: paca
+owner: Paca-AI
+repo: Paca-AI/paca
+url: https://github.com/Paca-AI/paca
+homepage: https://paca-ai.org
+description: AI-native, free, open-source alternative to Jira, Trello, ClickUp & Monday. Built for Scrum teams where humans and AI agents collaborate as equals — on the same board, the same sprints, the same goals. Self-hosted. Fully customizable via config and plugins.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - ai
+stack:
+  - react
+  - go
+  - tailwind
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2063
+  forks: 193
+  openIssues: 10
+  pushedAt: 2026-11-13T18:46:10Z
+  createdAt: 2026-03-20T03:35:40Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Gherkin
+    - PLpgSQL
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.20.3
+    publishedAt: 2026-11-09T06:28:04Z
+  defaultBranch: master
+  headSha: 4396ec64a9fd76a751c01fa709896705a78bb3e9
+  isTemplate: false
+  topics:
+    - bdd
+    - open-source
+    - scrumban
+    - ai-agent
+    - clickup-alternative
+    - jira-alternative
+    - mcp
+    - openhands
+    - project-management
+    - scrum
+    - self-hosted
+    - trello-alternative
+    - wasm-plugins
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 13
+    deps: 227
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:42.715Z

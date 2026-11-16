@@ -1,0 +1,68 @@
+id: meerkatcrm__meerkat-crm
+name: meerkat-crm
+owner: meerkatcrm
+repo: meerkatcrm/meerkat-crm
+url: https://github.com/meerkatcrm/meerkat-crm
+homepage: https://meerkatcrm.github.io/meerkat-crm/
+description: CRM for the personal life
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm-erp
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 310
+  forks: 26
+  openIssues: 20
+  pushedAt: 2026-11-13T18:49:57Z
+  createdAt: 2024-10-06T15:25:58Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - HTML
+    - Shell
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v1.8.0
+    publishedAt: 2026-11-10T10:12:53Z
+  defaultBranch: main
+  headSha: 5eac4e67a93bbc17c8068c4a82b14449069f6c28
+  isTemplate: false
+  topics:
+    - contact-management
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:26.596Z

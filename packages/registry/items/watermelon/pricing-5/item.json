@@ -1,0 +1,57 @@
+{
+  "name": "pricing-5",
+  "title": "Pricing 5",
+  "description": "Componente Pricing 5 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "pricing"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Pricing5",
+  "files": [
+    "pricing-5.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/label",
+    "watermelon/switch"
+  ],
+  "props": {
+    "heading": {
+      "type": "text"
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "monthlyLabel": {
+      "type": "text"
+    },
+    "yearlyLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

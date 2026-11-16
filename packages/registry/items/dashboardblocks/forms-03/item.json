@@ -1,0 +1,53 @@
+{
+  "name": "forms-03",
+  "title": "Forms 03",
+  "description": "A form in steps that checks each step before moving on and reviews everything on the last one.",
+  "library": "dashboardblocks",
+  "categories": [
+    "testimonial",
+    "form",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Forms3",
+  "files": [
+    "forms-03.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/forms",
+    "dashboardblocks/option-select",
+    "shadcn/button",
+    "shadcn/field",
+    "shadcn/input",
+    "shadcn/switch",
+    "shadcn/textarea"
+  ],
+  "props": {
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

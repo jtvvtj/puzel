@@ -1,0 +1,43 @@
+{
+  "name": "badge-6",
+  "title": "Success badge",
+  "description": "Particle de Badge de coss ui.",
+  "library": "coss",
+  "categories": [
+    "badge"
+  ],
+  "tags": [
+    "badge",
+    "success",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Badge6",
+  "files": [
+    "p-badge-6.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/badge"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

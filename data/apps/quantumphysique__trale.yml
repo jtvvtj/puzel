@@ -1,0 +1,80 @@
+id: quantumphysique__trale
+name: trale
+owner: QuantumPhysique
+repo: QuantumPhysique/trale
+url: https://github.com/QuantumPhysique/trale
+homepage: https://quantumphysique.de/
+description: trale – a simple body weight diary app respecting your privacy
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - health
+stack:
+  - flutter
+  - kotlin-android
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 252
+  forks: 23
+  openIssues: 13
+  pushedAt: 2026-11-09T06:45:13Z
+  createdAt: 2023-10-11T14:31:58Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Makefile
+    - Kotlin
+  latestRelease:
+    tag: v1.5.2
+    publishedAt: 2026-10-31T20:14:00Z
+  defaultBranch: main
+  headSha: 23e8c5c942c805dae918b5e91d793fa684e9793d
+  isTemplate: false
+  topics:
+    - fitness-app
+    - flutter-app
+    - body-weight-tracking
+    - material-expressive
+    - material-you
+    - android
+    - dart
+    - fdroid
+    - health
+    - material-design
+    - privacy-first
+    - weight-tracker
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 171
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 5.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:26.565Z

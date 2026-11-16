@@ -1,0 +1,83 @@
+{
+  "name": "not-found-brick-breaker",
+  "title": "8-bit Brick Breaker 404",
+  "description": "A playable brick-breaker 404 page with keyboard, pointer, and touch controls.",
+  "library": "8bitcn",
+  "categories": [
+    "cursor",
+    "layout"
+  ],
+  "tags": [
+    "layout",
+    "gaming"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NotFoundBrickBreaker",
+  "files": [
+    "not-found-brick-breaker.tsx",
+    "badge.tsx",
+    "brick-breaker.ts",
+    "button.tsx",
+    "card.tsx",
+    "kbd.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "badge": {
+      "type": "text",
+      "default": "LOST ROUTE"
+    },
+    "cta": {
+      "type": "text",
+      "default": "RETURN HOME"
+    },
+    "description": {
+      "type": "text",
+      "default": "The route is gone. Clear the 404 wall or return home."
+    },
+    "headingAs": {
+      "type": "select",
+      "options": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "default": "h1"
+    },
+    "href": {
+      "type": "text",
+      "default": "/"
+    },
+    "title": {
+      "type": "text",
+      "default": "BREAK OUT OF HERE"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/not-found-brick-breaker",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

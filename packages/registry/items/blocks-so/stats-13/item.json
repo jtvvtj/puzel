@@ -1,0 +1,42 @@
+{
+  "name": "stats-13",
+  "title": "Stats with Segmented Progress",
+  "description": "A stats with segmented progress block.",
+  "library": "blocks-so",
+  "categories": [
+    "tabs",
+    "dashboard",
+    "feedback"
+  ],
+  "tags": [
+    "stats"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Stats13",
+  "files": [
+    "stats-13.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

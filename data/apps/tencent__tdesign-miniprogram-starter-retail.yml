@@ -1,0 +1,67 @@
+id: tencent__tdesign-miniprogram-starter-retail
+name: tdesign-miniprogram-starter-retail
+owner: Tencent
+repo: Tencent/tdesign-miniprogram-starter-retail
+url: https://github.com/Tencent/tdesign-miniprogram-starter-retail
+homepage: null
+description: TDesign - 微信小程序 - 零售行业模板
+kind: template
+platforms:
+  - web
+categories: []
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 876
+  forks: 217
+  openIssues: 0
+  pushedAt: 2026-11-01T02:53:25Z
+  createdAt: 2022-03-30T12:05:01Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 7b94edbf9892d3a2856b0f1387c3bf3b1d47c768
+  isTemplate: true
+  topics:
+    - miniprogram
+    - tdesign
+    - wechat
+    - template
+    - retail
+    - tencent
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 1
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:42.271Z

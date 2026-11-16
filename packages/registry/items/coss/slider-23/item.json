@@ -1,0 +1,48 @@
+{
+  "name": "slider-23",
+  "title": "Slider in form",
+  "description": "Particle de Slider de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "slider",
+    "form",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Slider23",
+  "files": [
+    "p-slider-23.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/button",
+    "coss/field",
+    "coss/fieldset",
+    "coss/form",
+    "coss/slider"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

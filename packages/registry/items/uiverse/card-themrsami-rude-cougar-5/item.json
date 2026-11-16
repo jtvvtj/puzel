@@ -1,0 +1,48 @@
+{
+  "name": "card-themrsami-rude-cougar-5",
+  "title": "Tarjeta Rude Cougar",
+  "description": "Tarjeta de Uiverse.io creado por themrsami. Etiquetas: card, dark, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "dark",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardThemrsamiRudeCougar5",
+  "files": [
+    "card-themrsami-rude-cougar-5.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Confirm"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/themrsami/rude-cougar-5",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "themrsami",
+    "attribution": "From Uiverse.io by themrsami"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

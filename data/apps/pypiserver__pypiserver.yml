@@ -1,0 +1,73 @@
+id: pypiserver__pypiserver
+name: pypiserver
+owner: pypiserver
+repo: pypiserver/pypiserver
+url: https://github.com/pypiserver/pypiserver
+homepage: https://hub.docker.com/r/pypiserver/pypiserver
+description: Minimal PyPI server for uploading & downloading packages with pip/easy_install
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 2079
+  forks: 345
+  openIssues: 79
+  pushedAt: 2026-11-08T22:17:10Z
+  createdAt: 2011-07-29T00:02:35Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Makefile
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v2.4.3
+    publishedAt: 2026-11-08T22:06:20Z
+  defaultBranch: main
+  headSha: 70648dbe7193a3687fb48650b0c67287cc69d6b6
+  isTemplate: false
+  topics:
+    - pypi
+    - pypi-server
+    - package-management
+    - self-hosted
+    - pip
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.6
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 4
+    deps: 83
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 6.9
+  ci: 10
+  license: 3
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:27.422Z

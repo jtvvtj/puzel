@@ -1,0 +1,75 @@
+id: game1024__openspeedy
+name: OpenSpeedy
+owner: game1024
+repo: game1024/OpenSpeedy
+url: https://github.com/game1024/OpenSpeedy
+homepage: https://game1024.github.io/OpenSpeedy/
+description: 🎮 An open-source game speed modifier.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - games
+stack:
+  - react
+  - tauri
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 20958
+  forks: 1521
+  openIssues: 3
+  pushedAt: 2026-11-13T23:31:55Z
+  createdAt: 2025-05-16T16:25:43Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - C++
+    - CMake
+    - CSS
+    - C
+  latestRelease:
+    tag: 3.3.18
+    publishedAt: 2026-11-10T00:53:41Z
+  defaultBranch: master
+  headSha: 59c2e1e837122e2be06797e710b702990f93dad6
+  isTemplate: false
+  topics:
+    - windows
+    - gamedev
+    - toolkit
+    - speed-engine
+    - gamemod
+    - pc
+    - rust
+    - tauri
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 21.9
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 4.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:57.503Z

@@ -1,0 +1,41 @@
+{
+  "name": "cursor-name-message",
+  "title": "Cursor · Name Message",
+  "description": "Variante «Name Message» de Cursor (Kibo UI).",
+  "library": "kibo-ui",
+  "categories": [
+    "cursor"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Example",
+  "files": [
+    "cursor-name-message.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "kibo-ui/cursor"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/cursor",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

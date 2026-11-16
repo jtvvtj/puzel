@@ -1,0 +1,44 @@
+{
+  "name": "chart-tooltip-label-custom",
+  "title": "Tooltip de gráfico con etiquetas personalizadas",
+  "description": "Tooltip de gráfico con etiquetas personalizadas (Recharts) dentro de una tarjeta, con tema claro/oscuro.",
+  "library": "shadcn",
+  "categories": [
+    "chart",
+    "feedback"
+  ],
+  "tags": [
+    "chart",
+    "recharts",
+    "tooltip"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartTooltipLabelCustom",
+  "files": [
+    "chart-tooltip-label-custom.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/card",
+    "shadcn/chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/charts/tooltip#chart-tooltip-label-custom",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

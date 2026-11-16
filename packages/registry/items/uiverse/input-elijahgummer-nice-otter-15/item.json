@@ -1,0 +1,47 @@
+{
+  "name": "input-elijahgummer-nice-otter-15",
+  "title": "Campo Nice Otter",
+  "description": "Campo de Uiverse.io creado por elijahgummer. Etiquetas: animation, blue, input, glow, transition, hover effect, box-shadow.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "blue",
+    "input",
+    "glow",
+    "transition",
+    "hover effect",
+    "box-shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputElijahgummerNiceOtter15",
+  "files": [
+    "input-elijahgummer-nice-otter-15.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahgummer/nice-otter-15",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahgummer",
+    "attribution": "From Uiverse.io by elijahgummer"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,78 @@
+id: rommapp__romm
+name: romm
+owner: rommapp
+repo: rommapp/romm
+url: https://github.com/rommapp/romm
+homepage: https://romm.app
+description: A beautiful, powerful, self-hosted ROM manager and player.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - games
+stack:
+  - vue
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 14364
+  forks: 818
+  openIssues: 181
+  pushedAt: 2026-11-13T19:43:37Z
+  createdAt: 2023-03-08T16:11:01Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Vue
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: 5.4.1
+    publishedAt: 2026-10-22T22:49:36Z
+  defaultBranch: master
+  headSha: eb10d95813a832ece0219b495a30400ad5a993c1
+  isTemplate: false
+  topics:
+    - retrogaming
+    - self-hosted
+    - open-source
+    - emulation
+    - rommapp
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 11
+    deps: 1182
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 20.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:35.258Z

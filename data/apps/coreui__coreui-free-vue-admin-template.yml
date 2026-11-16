@@ -1,0 +1,89 @@
+id: coreui__coreui-free-vue-admin-template
+name: coreui-free-vue-admin-template
+owner: coreui
+repo: coreui/coreui-free-vue-admin-template
+url: https://github.com/coreui/coreui-free-vue-admin-template
+homepage: https://coreui.io/product/free-vue-admin-template/
+description: Free Vue Admin & Dashboard Template Built for AI-Assisted Development
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+  - ai
+stack:
+  - vue
+  - vite
+license: MIT
+sources:
+  - awesome-vue
+  - github-search
+metrics:
+  stars: 3410
+  forks: 964
+  openIssues: 0
+  pushedAt: 2026-10-20T19:10:42Z
+  createdAt: 2017-08-15T09:29:16Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - JavaScript
+    - SCSS
+    - HTML
+  latestRelease:
+    tag: v5.6.0
+    publishedAt: 2026-08-10T20:34:47Z
+  defaultBranch: main
+  headSha: 81cc2aef4f2c6a195558fcc414820f2f4fef359f
+  isTemplate: false
+  topics:
+    - vue
+    - admin
+    - admin-dashboard
+    - admin-panel
+    - admin-template
+    - coreui
+    - dashboard
+    - dashboard-templates
+    - bootstrap
+    - bootstrap-theme
+    - scss
+    - css
+    - bootstrap5
+    - vue3
+    - vue3-admin
+    - vue-admin
+    - vue-admin-panel
+    - vue-admin-template
+    - vue-admin-dashboard
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 8
+    deps: 223
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 15.3
+  recency: 20
+  scorecard: 4.5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:06.851Z

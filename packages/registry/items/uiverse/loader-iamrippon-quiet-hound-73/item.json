@@ -1,0 +1,41 @@
+{
+  "name": "loader-iamrippon-quiet-hound-73",
+  "title": "Loader Quiet Hound",
+  "description": "Loader de Uiverse.io creado por iamrippon. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderIamripponQuietHound73",
+  "files": [
+    "loader-iamrippon-quiet-hound-73.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/iamrippon/quiet-hound-73",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "iamrippon",
+    "attribution": "From Uiverse.io by iamrippon"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

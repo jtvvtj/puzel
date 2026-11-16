@@ -1,0 +1,46 @@
+{
+  "name": "pricing-widget",
+  "title": "Pricing Widget",
+  "description": "An animated pricing widget with smooth transitions and dynamic value updates.",
+  "library": "watermelon",
+  "categories": [
+    "pricing",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PricingWidget",
+  "files": [
+    "pricing-widget.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@number-flow/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "initialActivePlanId": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

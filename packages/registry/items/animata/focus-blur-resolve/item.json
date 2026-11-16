@@ -1,0 +1,71 @@
+{
+  "name": "focus-blur-resolve",
+  "title": "Focus Blur Resolve",
+  "description": "A premium focus pull from heavy blur to crisp text, then a soft blur-out exit.",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FocusBlurResolve",
+  "files": [
+    "focus-blur-resolve.tsx",
+    "text-animator-demo.ts",
+    "text-animator-preset-stories-shared.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "animata/text-animator"
+  ],
+  "props": {
+    "speed": {
+      "type": "number",
+      "label": "Velocidad"
+    },
+    "holdMs": {
+      "type": "number",
+      "label": "Pausa (ms)"
+    },
+    "gapMs": {
+      "type": "number",
+      "label": "Intervalo (ms)"
+    },
+    "yTravel": {
+      "type": "number",
+      "label": "Recorrido vertical"
+    },
+    "stageClassName": {
+      "type": "text",
+      "label": "Stage Class Name"
+    },
+    "titleClassName": {
+      "type": "text",
+      "label": "Title Class Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/focus-blur-resolve",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (pixelpoint)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

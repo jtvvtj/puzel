@@ -1,0 +1,29 @@
+.tgh-uiverse-input-elijahgummer-nice-otter-15 .input {
+  width: 200px;
+  padding: 12px;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  outline: none;
+  font-size: 18px;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  background-color: #fff;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.tgh-uiverse-input-elijahgummer-nice-otter-15 .input:focus {
+  border-color: #2980b9;
+  box-shadow: 0 0 15px rgba(52, 152, 219, 0.5);
+  transform: scale(1.02);
+}
+
+/* Placeholder Styling */
+.tgh-uiverse-input-elijahgummer-nice-otter-15 .input::placeholder {
+  color: #aaa;
+  font-style: italic;
+}
+
+/* Hover Effect */
+.tgh-uiverse-input-elijahgummer-nice-otter-15 .input:hover {
+  background-color: #f0f8ff;
+}

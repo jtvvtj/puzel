@@ -1,0 +1,80 @@
+id: mhajder__iina-jellyfin
+name: iina-jellyfin
+owner: mhajder
+repo: mhajder/iina-jellyfin
+url: https://github.com/mhajder/iina-jellyfin
+homepage: null
+description: "IINA plugin for Jellyfin: browse movies, TV shows and music in a sidebar and play them in IINA, auto-download subtitles in your languages, sync playback progress and watched status, and autoplay the next episode. Multiple servers and Quick Connect login."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack: []
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 90
+  forks: 10
+  openIssues: 1
+  pushedAt: 2026-11-13T12:06:38Z
+  createdAt: 2025-09-18T13:49:10Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v0.9.0
+    publishedAt: 2026-11-07T11:52:59Z
+  defaultBranch: main
+  headSha: e136661df33b88e0fab6bf01d3e2f2151d146b66
+  isTemplate: false
+  topics:
+    - iina
+    - iina-plugin
+    - jellyfin
+    - jellyfin-client
+    - home-media
+    - javascript
+    - macos
+    - media-player
+    - media-server
+    - mpv
+    - self-hosted
+    - streaming
+    - subtitles
+    - video-player
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 80
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 2.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:44.426Z

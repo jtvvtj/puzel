@@ -1,0 +1,77 @@
+{
+  "name": "coverflow-carousel",
+  "title": "Coverflow Carousel",
+  "description": "A CoverflowCarousel component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "coverflow-carousel.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "autoplay": {
+      "type": "boolean",
+      "default": false
+    },
+    "autoplayDelay": {
+      "type": "number",
+      "default": 4000
+    },
+    "depth": {
+      "type": "number",
+      "default": 180
+    },
+    "index": {
+      "type": "number"
+    },
+    "inverted": {
+      "type": "boolean",
+      "default": false
+    },
+    "loop": {
+      "type": "boolean",
+      "default": false
+    },
+    "rotation": {
+      "type": "number",
+      "default": 45
+    },
+    "scaleStep": {
+      "type": "number",
+      "default": 0.15
+    },
+    "spacing": {
+      "type": "number",
+      "default": 220
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/coverflow-carousel",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

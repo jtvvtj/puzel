@@ -1,0 +1,42 @@
+{
+  "name": "galleries-05",
+  "title": "Galería 5",
+  "description": "Bloque «Galería» de TailGrids (HTML + Tailwind, versión libre), convertido a React; la interactividad Alpine la aporta AlpineScope.",
+  "library": "tailgrids",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "tailgrids",
+    "galleries",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Galleries05",
+  "files": [
+    "galleries-05.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "tailgrids/alpine-scope"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/TailGrids/tailgrids/blob/legacy/core-components/galleries/gallery-05.html",
+    "repo": "https://github.com/TailGrids/tailgrids",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TailGrids"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

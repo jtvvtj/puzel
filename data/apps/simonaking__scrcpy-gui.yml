@@ -1,0 +1,81 @@
+id: simonaking__scrcpy-gui
+name: scrcpy-gui
+owner: SimonAKing
+repo: SimonAKing/scrcpy-gui
+url: https://github.com/SimonAKing/scrcpy-gui
+homepage: http://simonaking.com/scrcpy-gui/
+description: 👻 A simple & beautiful GUI application for scrcpy.
+kind: app
+platforms:
+  - web
+  - android
+  - desktop
+categories: []
+stack:
+  - vue
+  - electron
+  - kotlin-android
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4187
+  forks: 435
+  openIssues: 5
+  pushedAt: 2026-11-11T06:49:35Z
+  createdAt: 2019-08-26T05:35:50Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - PowerShell
+    - HTML
+  latestRelease:
+    tag: v2.5.0
+    publishedAt: 2026-10-27T05:34:35Z
+  defaultBranch: master
+  headSha: 01fd942f16e2230d90d0fffc4ec27d73e4da3b5c
+  isTemplate: false
+  topics:
+    - scrcpy
+    - gui
+    - electron
+    - vuejs
+    - android
+    - adb
+    - mirroring
+    - recording
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 457
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 16
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:46.109Z

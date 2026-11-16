@@ -1,0 +1,42 @@
+{
+  "name": "loader-werlynrodriguez-hard-fox-45",
+  "title": "Loader Hard Fox",
+  "description": "Loader de Uiverse.io creado por WerlynRodriguez. Etiquetas: loader, butterfly.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "butterfly"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderWerlynrodriguezHardFox45",
+  "files": [
+    "loader-werlynrodriguez-hard-fox-45.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/WerlynRodriguez/hard-fox-45",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "WerlynRodriguez",
+    "attribution": "From Uiverse.io by WerlynRodriguez"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

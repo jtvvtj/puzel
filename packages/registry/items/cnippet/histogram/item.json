@@ -1,0 +1,75 @@
+{
+  "name": "histogram",
+  "title": "Histogram",
+  "description": "Distribution of raw values in equal-width buckets, drawn as touching bars",
+  "library": "cnippet",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "histogram"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Histogram",
+  "files": [
+    "histogram.tsx",
+    "chart-utils.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "cnippet/bar-chart",
+    "cnippet/chart"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "bins": {
+      "type": "number"
+    },
+    "label": {
+      "type": "text"
+    },
+    "color": {
+      "type": "color"
+    },
+    "showXAxis": {
+      "type": "boolean"
+    },
+    "showYAxis": {
+      "type": "boolean"
+    },
+    "showGrid": {
+      "type": "boolean"
+    },
+    "showTooltip": {
+      "type": "boolean"
+    },
+    "yAxisWidth": {
+      "type": "number"
+    },
+    "loading": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/histogram",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

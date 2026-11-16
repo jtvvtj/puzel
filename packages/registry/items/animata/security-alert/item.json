@@ -1,0 +1,71 @@
+{
+  "name": "security-alert",
+  "title": "Security Alert",
+  "description": "This widget notifies the user about a security alert in the system.",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "feedback"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SecurityAlert",
+  "files": [
+    "security-alert.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Seguridad en riesgo"
+    },
+    "riskValue": {
+      "type": "text",
+      "label": "Risk Value",
+      "default": "139,532"
+    },
+    "timeAgo": {
+      "type": "text",
+      "label": "Time Ago",
+      "default": "30m"
+    },
+    "scanLabel": {
+      "type": "text",
+      "label": "Etiqueta del escaneo",
+      "default": "Escaneo rápido"
+    },
+    "issueCount": {
+      "type": "number",
+      "label": "Issue Count",
+      "default": 2
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/security-alert",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (sanjaya22780)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

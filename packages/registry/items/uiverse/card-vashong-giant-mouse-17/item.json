@@ -1,0 +1,51 @@
+{
+  "name": "card-vashong-giant-mouse-17",
+  "title": "Tarjeta Giant Mouse",
+  "description": "Tarjeta de Uiverse.io creado por VashonG. Etiquetas: card, line, line loader, fintech, loan, interest.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "line",
+    "line loader",
+    "fintech",
+    "loan",
+    "interest"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardVashongGiantMouse17",
+  "files": [
+    "card-vashong-giant-mouse-17.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Accured interest"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/VashonG/giant-mouse-17",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "VashonG",
+    "attribution": "From Uiverse.io by VashonG"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

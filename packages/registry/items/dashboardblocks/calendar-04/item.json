@@ -1,0 +1,55 @@
+{
+  "name": "calendar-04",
+  "title": "Calendar 04",
+  "description": "A day of meeting room bookings with a column per room and whether each is free right now.",
+  "library": "dashboardblocks",
+  "categories": [
+    "input",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Calendar4",
+  "files": [
+    "calendar-04.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/calendar",
+    "dashboardblocks/schedule",
+    "dashboardblocks/status-label"
+  ],
+  "props": {
+    "endHour": {
+      "type": "number"
+    },
+    "startHour": {
+      "type": "number"
+    },
+    "timeZone": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

@@ -1,0 +1,70 @@
+id: onedr0p__home-ops
+name: home-ops
+owner: onedr0p
+repo: onedr0p/home-ops
+url: https://github.com/onedr0p/home-ops
+homepage: https://deepwiki.com/onedr0p/home-ops
+description: Wife approved HomeOps driven by Kubernetes and GitOps using Flux
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - kubernetes
+license: WTFPL
+sources:
+  - github-search
+metrics:
+  stars: 2921
+  forks: 218
+  openIssues: 2
+  pushedAt: 2026-11-13T16:32:04Z
+  createdAt: 2019-12-31T00:42:46Z
+  primaryLanguage: YAML
+  languages:
+    - YAML
+    - TOML
+    - Markdown
+    - Shell
+    - JSON5
+    - Go Template
+  latestRelease: null
+  defaultBranch: main
+  headSha: 134bb56367f51b4502124fd9f82e7c5021eae9d8
+  isTemplate: false
+  topics:
+    - kubernetes
+    - gitops
+    - flux
+    - renovate
+    - selfhosted
+    - kubesearch
+    - talos
+    - mise
+    - justfile
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:55.477Z

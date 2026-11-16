@@ -1,0 +1,72 @@
+id: striderza__opencodegamestudios
+name: OpenCodeGameStudios
+owner: striderZA
+repo: striderZA/OpenCodeGameStudios
+url: https://github.com/striderZA/OpenCodeGameStudios
+homepage: null
+description: "Agentic game development taken to the next level: plan, build and test across major engines with any coding agent🤖"
+kind: template
+platforms:
+  - web
+categories:
+  - ai
+  - games
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 123
+  forks: 14
+  openIssues: 0
+  pushedAt: 2026-11-13T04:39:16Z
+  createdAt: 2026-04-29T19:17:19Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Shell
+  latestRelease:
+    tag: v0.14.1
+    publishedAt: 2026-11-13T04:39:31Z
+  defaultBranch: master
+  headSha: 85aa449a0cbc2ca44916455185c9d3b4a23a7429
+  isTemplate: true
+  topics:
+    - ai-agents
+    - claude-code
+    - game-development
+    - gamedev
+    - godot
+    - opencode
+    - skill-md
+    - unity
+    - aseprite
+    - pi
+    - pixel-art
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:09:16.482Z

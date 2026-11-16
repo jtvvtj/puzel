@@ -1,0 +1,54 @@
+{
+  "name": "button-elijahgummer-fluffy-gecko-12",
+  "title": "Botón Fluffy Gecko",
+  "description": "Botón de Uiverse.io creado por elijahgummer. Etiquetas: simple, animation, link, purple, button, hover, modern, copy.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "link",
+    "purple",
+    "button",
+    "hover",
+    "modern",
+    "copy"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonElijahgummerFluffyGecko12",
+  "files": [
+    "button-elijahgummer-fluffy-gecko-12.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "C"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahgummer/fluffy-gecko-12",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahgummer",
+    "attribution": "From Uiverse.io by elijahgummer"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

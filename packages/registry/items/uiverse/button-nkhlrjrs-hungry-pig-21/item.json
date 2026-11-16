@@ -1,0 +1,50 @@
+{
+  "name": "button-nkhlrjrs-hungry-pig-21",
+  "title": "Botón Hungry Pig",
+  "description": "Botón de Uiverse.io creado por nkhlrjrs. Etiquetas: button, accept call, call us, schedule a call.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "accept call",
+    "call us",
+    "schedule a call"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonNkhlrjrsHungryPig21",
+  "files": [
+    "button-nkhlrjrs-hungry-pig-21.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Schedule a Call"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/nkhlrjrs/hungry-pig-21",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "nkhlrjrs",
+    "attribution": "From Uiverse.io by nkhlrjrs"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

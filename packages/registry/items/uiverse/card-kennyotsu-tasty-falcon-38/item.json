@@ -1,0 +1,50 @@
+{
+  "name": "card-kennyotsu-tasty-falcon-38",
+  "title": "Tarjeta Tasty Falcon",
+  "description": "Tarjeta de Uiverse.io creado por kennyotsu. Etiquetas: subscription, action, alert, card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "subscription",
+    "action",
+    "alert",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardKennyotsuTastyFalcon38",
+  "files": [
+    "card-kennyotsu-tasty-falcon-38.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "*at the expense of your sanity"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/kennyotsu/tasty-falcon-38",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "kennyotsu",
+    "attribution": "From Uiverse.io by kennyotsu"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

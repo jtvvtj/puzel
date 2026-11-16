@@ -1,0 +1,47 @@
+{
+  "name": "button-priyanshugupta28-nasty-wasp-10",
+  "title": "Botón Nasty Wasp",
+  "description": "Botón de Uiverse.io creado por PriyanshuGupta28. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonPriyanshugupta28NastyWasp10",
+  "files": [
+    "button-priyanshugupta28-nasty-wasp-10.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Click Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/PriyanshuGupta28/nasty-wasp-10",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "PriyanshuGupta28",
+    "attribution": "From Uiverse.io by PriyanshuGupta28"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

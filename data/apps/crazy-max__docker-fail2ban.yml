@@ -1,0 +1,65 @@
+id: crazy-max__docker-fail2ban
+name: docker-fail2ban
+owner: crazy-max
+repo: crazy-max/docker-fail2ban
+url: https://github.com/crazy-max/docker-fail2ban
+homepage: null
+description: Fail2ban Docker image
+kind: app
+platforms:
+  - web
+categories:
+  - media
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 764
+  forks: 87
+  openIssues: 1
+  pushedAt: 2026-11-09T20:42:35Z
+  createdAt: 2018-04-24T19:14:31Z
+  primaryLanguage: Dockerfile
+  languages:
+    - Dockerfile
+    - HCL
+  latestRelease:
+    tag: 1.1.1-r1
+    publishedAt: 2026-10-21T11:00:26Z
+  defaultBranch: master
+  headSha: 263c0b72fabfe49b2996f2759baa8d382a6e1202
+  isTemplate: false
+  topics:
+    - fail2ban
+    - docker
+    - docker-compose
+    - alpine-linux
+    - iptables
+    - firewall
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 9.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:13.231Z

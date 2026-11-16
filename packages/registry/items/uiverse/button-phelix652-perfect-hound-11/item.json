@@ -1,0 +1,47 @@
+{
+  "name": "button-phelix652-perfect-hound-11",
+  "title": "Botón Perfect Hound",
+  "description": "Botón de Uiverse.io creado por Phelix652. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonPhelix652PerfectHound11",
+  "files": [
+    "button-phelix652-perfect-hound-11.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Phelix652/perfect-hound-11",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Phelix652",
+    "attribution": "From Uiverse.io by Phelix652"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

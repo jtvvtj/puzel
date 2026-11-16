@@ -1,0 +1,71 @@
+id: itshover__itshover
+name: itshover
+owner: itshover
+repo: itshover/itshover
+url: https://github.com/itshover/itshover
+homepage: https://itshover.com
+description: Icons that move with intent
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - mongodb
+  - tailwind
+  - shadcn
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2727
+  forks: 161
+  openIssues: 46
+  pushedAt: 2026-11-11T16:40:36Z
+  createdAt: 2025-12-29T06:34:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: 0.2.0
+    publishedAt: 2026-02-13T09:32:17Z
+  defaultBranch: master
+  headSha: 98237f797ee2bae270ca61d95527b14e201f69e8
+  isTemplate: false
+  topics:
+    - animation
+    - icons
+    - motion
+    - shadcn
+    - shadcn-ui
+    - svg
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:29.577Z

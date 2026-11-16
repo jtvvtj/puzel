@@ -1,0 +1,91 @@
+id: gymcoach-app__gymcoach
+name: gymcoach
+owner: gymcoach-app
+repo: gymcoach-app/gymcoach
+url: https://github.com/gymcoach-app/gymcoach
+homepage: https://demo-gymcoach.mesureprivee.com
+description: Self-hosted workout tracker with an AI coach that knows your training. Bring your own LLM (Claude or any OpenRouter model). Strength + cardio, offline PWA, one-command Docker install. A free, open-source alternative to Strong, Hevy and Fitbod.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - health
+stack:
+  - nextjs
+  - react
+  - prisma
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 184
+  forks: 54
+  openIssues: 19
+  pushedAt: 2026-11-10T13:59:40Z
+  createdAt: 2026-05-27T08:09:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-10-05T14:52:51Z
+  defaultBranch: main
+  headSha: af12e8a2080b0c8dcd5257e2ab8d0aa9be22dc46
+  isTemplate: false
+  topics:
+    - anthropic
+    - claude
+    - fitness
+    - llm
+    - nextjs
+    - openrouter
+    - pwa
+    - self-hosted
+    - typescript
+    - workout-tracker
+    - ai-coach
+    - docker
+    - fitness-tracker
+    - gym
+    - homelab
+    - mcp
+    - open-source
+    - selfhosted
+    - strength-training
+    - weightlifting
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:45.894Z

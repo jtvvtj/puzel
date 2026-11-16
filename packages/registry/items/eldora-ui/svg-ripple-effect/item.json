@@ -1,0 +1,56 @@
+{
+  "name": "svg-ripple-effect",
+  "title": "SVG Ripple Effect",
+  "description": "An SVG ripple effect component.",
+  "library": "eldora-ui",
+  "categories": [
+    "background",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "svg-ripple-effect.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "duration": {
+      "type": "number"
+    },
+    "repeat": {
+      "type": "number"
+    },
+    "repeatDelay": {
+      "type": "number"
+    },
+    "whileHover": {
+      "type": "boolean"
+    },
+    "image": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/svg-ripple-effect",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

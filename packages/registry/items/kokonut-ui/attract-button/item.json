@@ -1,0 +1,53 @@
+{
+  "name": "attract-button",
+  "title": "Magnet Button",
+  "description": "A call-to-action button wrapped in a field of iron filings that align to its magnetic field and lean toward your cursor.",
+  "library": "kokonut-ui",
+  "categories": [
+    "button",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AttractButton",
+  "files": [
+    "attract-button.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "density": {
+      "type": "number"
+    },
+    "radius": {
+      "type": "number"
+    },
+    "containerClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/attract-button",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "card-shoh2008-little-termite-6",
+  "title": "Tarjeta Little Termite",
+  "description": "Tarjeta de Uiverse.io creado por Shoh2008. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardShoh2008LittleTermite6",
+  "files": [
+    "card-shoh2008-little-termite-6.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Apply Now"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Shoh2008/little-termite-6",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Shoh2008",
+    "attribution": "From Uiverse.io by Shoh2008"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

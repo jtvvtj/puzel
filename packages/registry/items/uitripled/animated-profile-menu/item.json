@@ -1,0 +1,43 @@
+{
+  "name": "animated-profile-menu",
+  "title": "Animated Profile Menu",
+  "description": "Floating profile avatar that reveals quick action cards with smooth motion",
+  "library": "uitripled",
+  "categories": [
+    "menu",
+    "avatar",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedProfileMenu",
+  "files": [
+    "animated-profile-menu.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

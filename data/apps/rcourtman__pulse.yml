@@ -1,0 +1,97 @@
+id: rcourtman__pulse
+name: Pulse
+owner: rcourtman
+repo: rcourtman/Pulse
+url: https://github.com/rcourtman/Pulse
+homepage: https://pulserelay.pro
+description: Real-time monitoring dashboard for Proxmox VE, PBS, Docker, Kubernetes, TrueNAS and vSphere. Self-hosted, with alerts for failed backups, full disks, unhealthy containers and offline nodes.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - ai
+  - files
+  - health
+stack:
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 7103
+  forks: 291
+  openIssues: 87
+  pushedAt: 2026-11-14T01:00:32Z
+  createdAt: 2025-02-14T15:36:13Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Python
+    - JavaScript
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v6.8.0
+    publishedAt: 2026-11-13T02:55:36Z
+  defaultBranch: main
+  headSha: 29949202ce66d2181dd3b57fbc287022cab8c9ec
+  isTemplate: false
+  topics:
+    - monitoring
+    - proxmox
+    - alerts
+    - docker
+    - docker-monitoring
+    - go
+    - homelab
+    - infrastructure-monitoring
+    - proxmox-backup-server
+    - proxmox-mail-gateway
+    - proxmox-ve
+    - self-hosted
+    - typescript
+    - webhooks
+    - ai
+    - dashboard
+    - kubernetes
+    - truenas
+    - vsphere
+    - msp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 625
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 17.9
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:51.975Z

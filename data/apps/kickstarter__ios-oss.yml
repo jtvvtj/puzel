@@ -1,0 +1,75 @@
+id: kickstarter__ios-oss
+name: ios-oss
+owner: kickstarter
+repo: kickstarter/ios-oss
+url: https://github.com/kickstarter/ios-oss
+homepage: https://www.kickstarter.com/mobile
+description: Kickstarter for iOS. Bring new ideas to life, anywhere.
+kind: app
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: Apache-2.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 8674
+  forks: 1231
+  openIssues: 5
+  pushedAt: 2026-11-12T21:39:16Z
+  createdAt: 2016-12-02T21:24:40Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Ruby
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: 5.38.0
+    publishedAt: 2026-09-28T17:39:47Z
+  defaultBranch: main
+  headSha: 8a9f360615b45bf9ae8f7ce97a49f82df7a228f5
+  isTemplate: false
+  topics:
+    - reactivecocoa
+    - reactiveswift
+    - ios
+    - swift
+    - functional-programming
+    - ios-app
+    - swift-language
+    - functional-reactive-programming
+    - frp
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 7
+    deps: 159
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 18.7
+  recency: 20
+  scorecard: 7.5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:19.147Z

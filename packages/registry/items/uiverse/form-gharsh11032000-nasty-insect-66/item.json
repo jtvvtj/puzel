@@ -1,0 +1,50 @@
+{
+  "name": "form-gharsh11032000-nasty-insect-66",
+  "title": "Formulario Nasty Insect",
+  "description": "Formulario de Uiverse.io creado por gharsh11032000. Etiquetas: form, login, login form, signin.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "login",
+    "login form",
+    "signin"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormGharsh11032000NastyInsect66",
+  "files": [
+    "form-gharsh11032000-nasty-insect-66.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Sign in with Facebook"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gharsh11032000/nasty-insect-66",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gharsh11032000",
+    "attribution": "From Uiverse.io by gharsh11032000"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

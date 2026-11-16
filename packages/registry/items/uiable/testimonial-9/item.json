@@ -1,0 +1,42 @@
+{
+  "name": "testimonial-9",
+  "title": "Testimonial 9",
+  "description": "Testimonial 9 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [
+    "testimonial"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Testimonial9",
+  "files": [
+    "testimonial-9.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "loader-philibertgentien-smart-pug-99",
+  "title": "Loader Smart Pug",
+  "description": "Loader de Uiverse.io creado por PhilibertGentien. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderPhilibertgentienSmartPug99",
+  "files": [
+    "loader-philibertgentien-smart-pug-99.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/PhilibertGentien/smart-pug-99",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "PhilibertGentien",
+    "attribution": "From Uiverse.io by PhilibertGentien"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

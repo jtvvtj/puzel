@@ -1,0 +1,48 @@
+{
+  "name": "card-saad3092003-angry-wombat-84",
+  "title": "Tarjeta Angry Wombat",
+  "description": "Tarjeta de Uiverse.io creado por Saad3092003. Etiquetas: animation, card, shadow, animated, creative, box, css, css effect.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "card",
+    "shadow",
+    "animated",
+    "creative",
+    "box",
+    "css",
+    "css effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSaad3092003AngryWombat84",
+  "files": [
+    "card-saad3092003-angry-wombat-84.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Saad3092003/angry-wombat-84",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Saad3092003",
+    "attribution": "From Uiverse.io by Saad3092003"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

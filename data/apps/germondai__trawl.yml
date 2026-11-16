@@ -1,0 +1,92 @@
+id: germondai__trawl
+name: trawl
+owner: germondai
+repo: germondai/trawl
+url: https://github.com/germondai/trawl
+homepage: https://trawl.germondai.com
+description: "Self-hosted scraping engine — bypasses any JS challenge & captcha: Cloudflare, Turnstile, reCAPTCHA, hCaptcha, GeeTest. FlareSolverr & Byparr alternative and drop-in replacement for your *arr stack."
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - nuxt
+  - vue
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1166
+  forks: 68
+  openIssues: 3
+  pushedAt: 2026-11-12T14:36:09Z
+  createdAt: 2026-06-26T12:01:51Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - Python
+    - Rust
+    - Dockerfile
+    - Go
+  latestRelease:
+    tag: v1.11.1
+    publishedAt: 2026-11-11T23:53:22Z
+  defaultBranch: dev
+  headSha: 47c14b738e16068e2f3690111f6af5bd6433f2c2
+  isTemplate: false
+  topics:
+    - bun
+    - byparr
+    - flaresolverr
+    - scraper
+    - scraping
+    - self-hosted
+    - selfhosted
+    - typescript
+    - captcha-bypass
+    - arr
+    - camoufox
+    - jackett
+    - prowlarr
+    - radarr
+    - web-scraping
+    - anti-bot
+    - anti-detection
+    - captcha-solver
+    - cloudflare
+    - sonarr
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 56
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:52.753Z

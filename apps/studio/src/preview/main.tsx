@@ -8,6 +8,12 @@ import { Component, StrictMode, useEffect, useState, type ComponentType, type Re
 import { createRoot } from 'react-dom/client'
 import { itemsById, initialProps, loadComponent, loadDemo, loadSource, sanitizeProps } from '../lib/registry'
 import type { FromPreview, ToPreview, PreviewMode } from './protocol'
+// modo playground (editor en vivo del libro): runtime aparte, cargado bajo demanda
+import { lazy, Suspense } from 'react'
+const PlaygroundRoot = lazy(() => import('./playground'))
+
+// runtime react-native: Animated de react-native-web referencia el `global` de Node
+;(globalThis as { global?: unknown }).global ??= globalThis
 
 const params = new URLSearchParams(location.search)
 const id = params.get('id') ?? ''
@@ -70,6 +76,7 @@ function Preview() {
     return { ...initialProps(item), ...sanitizeProps(item, parsed) }
   })
   const [resetKey, setResetKey] = useState(0)
+  const [loadError, setLoadError] = useState<string | null>(null)
   useIsolatedCss()
 
   useEffect(() => {
@@ -79,7 +86,11 @@ function Preview() {
       const comp = demo ?? (await loadComponent(item))
       setC(() => comp as ComponentType<Record<string, unknown>>)
     }
-    load().catch((e) => post({ type: 'tgh:error', id, message: String(e?.message ?? e) }))
+    load().catch((e) => {
+      const message = String(e?.message ?? e)
+      setLoadError(message)
+      post({ type: 'tgh:error', id, message })
+    })
     const onMsg = (e: MessageEvent<ToPreview>) => {
       if (e.origin !== location.origin || e.source !== window.parent) return
       const m = e.data
@@ -102,11 +113,31 @@ function Preview() {
   }, [C])
 
   if (!item) return <div className="p-4 font-mono text-sm">Componente no encontrado: {id}</div>
+  // sin esto un import roto (p. ej. un export que no existe) deja el preview en «cargando…» para siempre
+  if (loadError)
+    return (
+      <div className="m-4 rounded-md border border-red-500/40 bg-red-500/10 p-3 font-mono text-xs text-red-600 dark:text-red-400">
+        <b>Error al renderizar {id}</b>
+        <pre className="mt-1 whitespace-pre-wrap">{loadError}</pre>
+      </div>
+    )
   if (!C) return <div className="grid h-full place-items-center text-xs text-muted-foreground">cargando…</div>
 
   const layout = item.preview.layout
   const { children, ...rest } = props
-  const node = mode === 'demo' && item.demo ? <C /> : <C {...rest}>{children as ReactNode}</C>
+  const rendered = mode === 'demo' && item.demo ? <C /> : <C {...rest}>{children as ReactNode}</C>
+  // runtime react-native (vía react-native-web, alias en vite.config): contenedor columna con ancho de teléfono
+  const node =
+    item.runtime === 'react-native' ? (
+      <div
+        data-runtime="react-native"
+        style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', width: '100%', ...(layout === 'fill' ? { height: '100%' } : { maxWidth: 420 }) }}
+      >
+        {rendered}
+      </div>
+    ) : (
+      rendered
+    )
   return (
     <Boundary resetKey={resetKey}>
       <div
@@ -130,6 +161,12 @@ const container = document.getElementById('root')! as HTMLElement & { __root?: R
 container.__root ??= createRoot(container)
 container.__root.render(
   <StrictMode>
-    <Preview />
+    {mode === 'playground' ? (
+      <Suspense fallback={null}>
+        <PlaygroundRoot />
+      </Suspense>
+    ) : (
+      <Preview />
+    )}
   </StrictMode>,
 )

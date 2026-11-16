@@ -1,0 +1,88 @@
+id: zoonk__zoonk
+name: zoonk
+owner: zoonk
+repo: zoonk/zoonk
+url: https://github.com/zoonk/zoonk
+homepage: https://zoonk.com
+description: Turn your goal into a daily learning plan
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+  - auth
+  - education
+stack:
+  - nextjs
+  - prisma
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 156
+  forks: 14
+  openIssues: 258
+  pushedAt: 2026-11-14T08:59:04Z
+  createdAt: 2025-01-30T16:45:53Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Kotlin
+    - Swift
+    - MDX
+    - JavaScript
+    - Mustache
+  latestRelease:
+    tag: v2.3.3
+    publishedAt: 2026-11-14T04:30:55Z
+  defaultBranch: main
+  headSha: 4e5ba57a3ea9723187efdcf76f714a5b0593caee
+  isTemplate: false
+  topics:
+    - education
+    - postgres
+    - tailwindcss
+    - learning
+    - ai
+    - nextjs
+    - prisma
+    - vercel
+    - vercel-ai-sdk
+    - better-auth
+    - shadcn-ui
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 1701
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:59:17.470Z

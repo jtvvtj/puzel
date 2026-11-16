@@ -1,0 +1,68 @@
+id: supabase__pg_net
+name: pg_net
+owner: supabase
+repo: supabase/pg_net
+url: https://github.com/supabase/pg_net
+homepage: https://supabase.github.io/pg_net
+description: A PostgreSQL extension that enables asynchronous (non-blocking) HTTP/HTTPS requests with SQL
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - supabase
+  - postgres
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 377
+  forks: 44
+  openIssues: 29
+  pushedAt: 2026-11-14T03:23:52Z
+  createdAt: 2021-07-13T00:52:44Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C
+    - PLpgSQL
+    - Nix
+    - Makefile
+  latestRelease:
+    tag: v0.20.5
+    publishedAt: 2026-07-09T17:03:35Z
+  defaultBranch: master
+  headSha: ce4470b41bd53312b05e34bbd047cde24bee6760
+  isTemplate: false
+  topics:
+    - postgres
+    - postgresql
+    - supabase
+    - http-client
+    - postgresql-extension
+    - sql
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 7.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:41.477Z

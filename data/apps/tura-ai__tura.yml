@@ -1,0 +1,77 @@
+id: tura-ai__tura
+name: tura
+owner: Tura-AI
+repo: Tura-AI/tura
+url: https://github.com/Tura-AI/tura
+homepage: https://turaai.net/
+description: Build agent that uses 80% less token and delivers better results.
+kind: app
+platforms:
+  - web
+categories:
+  - devtools
+  - ai
+stack:
+  - rust
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 667
+  forks: 36
+  openIssues: 2
+  pushedAt: 2026-10-07T03:43:32Z
+  createdAt: 2026-07-06T13:58:44Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - Python
+    - PowerShell
+    - CSS
+  latestRelease:
+    tag: v0.1.37
+    publishedAt: 2026-08-16T23:34:50Z
+  defaultBranch: main
+  headSha: a6d1364f0876fd564efee9503c0be8d7cd7a926d
+  isTemplate: false
+  topics:
+    - agent
+    - agentic-ai
+    - coding-agent
+    - context-engineering
+    - developer-tools
+    - developer-tools-ai-agent
+    - harness-engineering
+    - llm
+    - terminal-based
+    - token-optimization
+    - token-usage
+    - mcp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 9.4
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:00.451Z

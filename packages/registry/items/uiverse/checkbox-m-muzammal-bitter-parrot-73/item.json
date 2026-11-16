@@ -1,0 +1,49 @@
+{
+  "name": "checkbox-m-muzammal-bitter-parrot-73",
+  "title": "Checkbox Bitter Parrot",
+  "description": "Checkbox de Uiverse.io creado por m-muzammal. Etiquetas: material design, icon, animation, minimalist, button, checkbox, radio, click animation.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "icon",
+    "animation",
+    "minimalist",
+    "button",
+    "checkbox",
+    "radio",
+    "click animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxMMuzammalBitterParrot73",
+  "files": [
+    "checkbox-m-muzammal-bitter-parrot-73.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/m-muzammal/bitter-parrot-73",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "m-muzammal",
+    "attribution": "From Uiverse.io by m-muzammal"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

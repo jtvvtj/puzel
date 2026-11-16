@@ -1,0 +1,43 @@
+{
+  "name": "switch-creatlydev-white-vampirebat-27",
+  "title": "Interruptor White Vampirebat",
+  "description": "Interruptor de Uiverse.io creado por Creatlydev. Etiquetas: switch, creative, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "creative",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchCreatlydevWhiteVampirebat27",
+  "files": [
+    "switch-creatlydev-white-vampirebat-27.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Creatlydev/white-vampirebat-27",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Creatlydev",
+    "attribution": "From Uiverse.io by Creatlydev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

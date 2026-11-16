@@ -1,0 +1,49 @@
+{
+  "name": "button-arturcodecraft-afraid-fish-22",
+  "title": "Botón Afraid Fish",
+  "description": "Botón de Uiverse.io creado por ArturCodeCraft. Etiquetas: button, scroll, scroll to bottom.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "scroll",
+    "scroll to bottom"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonArturcodecraftAfraidFish22",
+  "files": [
+    "button-arturcodecraft-afraid-fish-22.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Scroll"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ArturCodeCraft/afraid-fish-22",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ArturCodeCraft",
+    "attribution": "From Uiverse.io by ArturCodeCraft"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

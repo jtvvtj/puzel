@@ -1,0 +1,54 @@
+{
+  "name": "button-kinghendrie-heavy-wombat-40",
+  "title": "Botón Heavy Wombat",
+  "description": "Botón de Uiverse.io creado por KingHendrie. Etiquetas: simple, icon, animation, action, button, rounded, social media, button hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "icon",
+    "animation",
+    "action",
+    "button",
+    "rounded",
+    "social media",
+    "button hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonKinghendrieHeavyWombat40",
+  "files": [
+    "button-kinghendrie-heavy-wombat-40.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/KingHendrie/heavy-wombat-40",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "KingHendrie",
+    "attribution": "From Uiverse.io by KingHendrie"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

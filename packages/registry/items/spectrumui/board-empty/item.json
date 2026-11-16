@@ -1,0 +1,63 @@
+{
+  "name": "board-empty",
+  "title": "Empty Board Column",
+  "description": "A kanban column that accepts real drags from its neighbours and composes cards inline.",
+  "library": "spectrumui",
+  "categories": [
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BoardEmpty",
+  "files": [
+    "board-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Sprint 14"
+    },
+    "title": {
+      "type": "text",
+      "default": "Nothing in progress"
+    },
+    "description": {
+      "type": "text",
+      "default": "Drag a card in from the backlog, or write one straight into the column."
+    },
+    "emptyColumnId": {
+      "type": "text",
+      "default": "doing"
+    },
+    "addLabel": {
+      "type": "text",
+      "default": "Add card"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

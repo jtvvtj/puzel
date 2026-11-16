@@ -1,0 +1,81 @@
+id: icewhaletech__casaos
+name: CasaOS
+owner: IceWhaleTech
+repo: IceWhaleTech/CasaOS
+url: https://github.com/IceWhaleTech/CasaOS
+homepage: https://casaos.zimaspace.com
+description: CasaOS - A simple, easy-to-use, elegant open-source Personal Cloud system.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - iot
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 37643
+  forks: 2223
+  openIssues: 826
+  pushedAt: 2026-11-09T09:38:55Z
+  createdAt: 2021-09-26T02:33:09Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - HTML
+    - Makefile
+  latestRelease:
+    tag: v0.4.15
+    publishedAt: 2024-12-19T03:19:49Z
+  defaultBranch: main
+  headSha: e099dd6b4982a264663df2536a55bfea2ae5448a
+  isTemplate: false
+  topics:
+    - docker
+    - golang
+    - vuejs
+    - home-automation
+    - home-server
+    - raspberry
+    - self-hosted
+    - iot
+    - home-cloud
+    - casaos
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 10
+    criticalUnfixed: 0
+    high: 18
+    total: 152
+    deps: 118
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 24
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.4
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:41.053Z

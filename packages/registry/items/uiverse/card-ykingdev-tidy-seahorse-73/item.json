@@ -1,0 +1,53 @@
+{
+  "name": "card-ykingdev-tidy-seahorse-73",
+  "title": "Tarjeta Tidy Seahorse",
+  "description": "Tarjeta de Uiverse.io creado por Ykingdev. Etiquetas: simple, white, card, dark, light, card template, lig, tail.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "white",
+    "card",
+    "dark",
+    "light",
+    "card template",
+    "lig",
+    "tail"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardYkingdevTidySeahorse73",
+  "files": [
+    "card-ykingdev-tidy-seahorse-73.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Great Experience!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Ykingdev/tidy-seahorse-73",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ykingdev",
+    "attribution": "From Uiverse.io by Ykingdev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

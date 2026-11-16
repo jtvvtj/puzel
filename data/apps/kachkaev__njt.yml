@@ -1,0 +1,82 @@
+id: kachkaev__njt
+name: njt
+owner: kachkaev
+repo: kachkaev/njt
+url: https://github.com/kachkaev/njt
+homepage: https://njt.vercel.app
+description: "njt (npm jump to): a quick navigation tool for npm packages"
+kind: app
+platforms:
+  - web
+categories:
+  - productivity
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+license: BSD-3-Clause
+sources:
+  - awesome-nextjs
+metrics:
+  stars: 318
+  forks: 9
+  openIssues: 2
+  pushedAt: 2026-11-09T00:50:00Z
+  createdAt: 2019-12-05T19:34:22Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: cli@4.0.1
+    publishedAt: 2026-02-12T00:49:53Z
+  defaultBranch: main
+  headSha: 14d0fa65dbdcb070e5f07b04b82ccd6f7071f9cd
+  isTemplate: false
+  topics:
+    - npm
+    - productivity
+    - shortcuts
+    - jump
+    - meta
+    - frog
+    - search
+    - vercel
+    - vercel-deployment
+    - njt
+    - search-engine
+    - npmjs
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: 5.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 597
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 6.7
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 10
+  forks: 0.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:35:46.699Z

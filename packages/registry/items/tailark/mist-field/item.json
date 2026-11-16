@@ -1,0 +1,47 @@
+{
+  "name": "mist-field",
+  "title": "Field (Mist)",
+  "description": "Componente base \"field\" con el estilo del kit Mist de Tailark; lo usan sus bloques.",
+  "library": "tailark",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "tailark",
+    "mist",
+    "ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Field",
+  "files": [
+    "field.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "tailark/mist-label",
+    "tailark/mist-separator"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 240,
+    "layout": "centered",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailark.com",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

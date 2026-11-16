@@ -1,0 +1,70 @@
+id: soulteary__certs-maker
+name: certs-maker
+owner: soulteary
+repo: soulteary/certs-maker
+url: https://github.com/soulteary/certs-maker
+homepage: https://soulteary.com/2022/10/22/make-docker-tools-image-with-only-3md-self-signed-certificate-certs-maker.html
+description: Generate self-signed TLS certificates or a local CA with signed server certificates using OpenSSL, as a Go CLI or one-shot Docker container.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories: []
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 243
+  forks: 41
+  openIssues: 0
+  pushedAt: 2026-10-13T11:13:10Z
+  createdAt: 2021-02-03T14:29:24Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Dockerfile
+  latestRelease:
+    tag: v3.8.2
+    publishedAt: 2026-10-13T11:14:08Z
+  defaultBranch: main
+  headSha: 681012334ffb88052c062a29b2f6e2128ce438e1
+  isTemplate: false
+  topics:
+    - docker
+    - self-hosted
+    - certs
+    - certificate
+    - openssl
+    - ssl
+    - certificate-authority
+    - self-signed-certificate
+    - tls
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 5.7
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:59.982Z

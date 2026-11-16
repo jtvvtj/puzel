@@ -1,0 +1,45 @@
+{
+  "name": "pattern-uiverse-astronaut-tall-vampirebat-56",
+  "title": "Patrón Tall Vampirebat",
+  "description": "Patrón de Uiverse.io creado por uiverse-astronaut. Etiquetas: colorful, grid, pattern, checkered, boxes.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "colorful",
+    "grid",
+    "pattern",
+    "checkered",
+    "boxes"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternUiverseAstronautTallVampirebat56",
+  "files": [
+    "pattern-uiverse-astronaut-tall-vampirebat-56.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/uiverse-astronaut/tall-vampirebat-56",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "uiverse-astronaut",
+    "attribution": "From Uiverse.io by uiverse-astronaut"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

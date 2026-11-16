@@ -1,0 +1,90 @@
+id: stffnb__edentext
+name: edentext
+owner: stffnb
+repo: stffnb/edentext
+url: https://github.com/stffnb/edentext
+homepage: https://edentext.app/
+description: Powerful web-based Word Processor for docx and odt.  Free, Open Source, Private by Design
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - typescript
+  - vite
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 633
+  forks: 45
+  openIssues: 2
+  pushedAt: 2026-11-13T17:51:08Z
+  createdAt: 2026-06-18T19:49:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.14.0
+    publishedAt: 2026-11-07T11:12:35Z
+  defaultBranch: main
+  headSha: 15cb2e926d0da797e630fb6e59a7debd076062a8
+  isTemplate: false
+  topics:
+    - private
+    - self-hosted
+    - svelte
+    - wordprocessor
+    - docx
+    - local-first
+    - odt
+    - prosemirror
+    - texteditor
+    - tiptap
+    - typescript
+    - vite
+    - office
+    - ooxml
+    - open-source
+    - client-side
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 5
+    deps: 495
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:30.799Z

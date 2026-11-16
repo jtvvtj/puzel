@@ -1,0 +1,41 @@
+{
+  "name": "input-benjimich-lucky-baboon-4",
+  "title": "Campo Lucky Baboon",
+  "description": "Campo de Uiverse.io creado por benjimich. Etiquetas: input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputBenjimichLuckyBaboon4",
+  "files": [
+    "input-benjimich-lucky-baboon-4.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/benjimich/lucky-baboon-4",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "benjimich",
+    "attribution": "From Uiverse.io by benjimich"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "switch-mohammad-rahme-576-weak-deer-13",
+  "title": "Interruptor Weak Deer",
+  "description": "Interruptor de Uiverse.io creado por Mohammad-Rahme-576. Etiquetas: switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchMohammadRahme576WeakDeer13",
+  "files": [
+    "switch-mohammad-rahme-576-weak-deer-13.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Mohammad-Rahme-576/weak-deer-13",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mohammad-Rahme-576",
+    "attribution": "From Uiverse.io by Mohammad-Rahme-576"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

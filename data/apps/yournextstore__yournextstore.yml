@@ -1,0 +1,82 @@
+id: yournextstore__yournextstore
+name: yournextstore
+owner: yournextstore
+repo: yournextstore/yournextstore
+url: https://github.com/yournextstore/yournextstore
+homepage: https://demo.yournextstore.com
+description: AI-Native Open-Source Next.js commerce. Powered by Stripe. Ultra fast with typesafe Commerce SDK. Built for AI development (Claude, Codex,   Cursor).
+kind: template
+platforms:
+  - web
+categories:
+  - ecommerce
+  - ai
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - stripe
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 5538
+  forks: 675
+  openIssues: 2
+  pushedAt: 2026-11-12T20:52:54Z
+  createdAt: 2024-08-05T19:31:52Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-01-26T13:24:31Z
+  defaultBranch: main
+  headSha: 699a77ef7fbf59e9e8545007eac7ed4c99b4405d
+  isTemplate: true
+  topics:
+    - nextjs
+    - stripe
+    - commerce
+    - typescript
+    - reactjs
+    - ai-friendly
+    - bun
+    - tailwindcss
+    - ai-native
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 32
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 17
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:04.485Z

@@ -1,0 +1,95 @@
+id: triliumnext__trilium
+name: Trilium
+owner: TriliumNext
+repo: TriliumNext/Trilium
+url: https://github.com/TriliumNext/Trilium
+homepage: https://triliumnotes.org
+description: Build your personal knowledge base with Trilium Notes
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - blog-cms
+  - docs
+stack:
+  - electron
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 38921
+  forks: 2629
+  openIssues: 545
+  pushedAt: 2026-11-13T23:43:50Z
+  createdAt: 2017-05-23T00:30:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Fluent
+    - CSS
+    - HTML
+    - JavaScript
+    - Java
+  latestRelease:
+    tag: v0.107.0
+    publishedAt: 2026-11-08T22:06:59Z
+  defaultBranch: main
+  headSha: 94e34a41ff7e88a902ced85a8b4cfd4f1f422e91
+  isTemplate: false
+  topics:
+    - knowledge-graph
+    - note-taking
+    - notebook
+    - knowledge-base
+    - knowledge-management
+    - knowledge-management-graph
+    - electron
+    - electron-app
+    - local-first
+    - self-hosted
+    - self-hosting
+    - personal-knowledge-base
+    - personal-wiki
+    - wiki
+    - note-managment
+    - note-taker
+    - notes
+    - notes-app
+    - scriptable
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 5
+    total: 21
+    deps: 2372
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 24.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -5
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:44.618Z

@@ -1,0 +1,68 @@
+{
+  "name": "video-modal",
+  "title": "Video Modal",
+  "description": "A video thumbnail that morphs into a full accessible player inside a modal, with a custom keyboard-operable control bar.",
+  "library": "smoothui",
+  "categories": [
+    "dialog",
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "video-modal.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "autoPlayOnOpen": {
+      "type": "boolean",
+      "default": true
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "poster": {
+      "type": "text"
+    },
+    "showCustomControls": {
+      "type": "boolean",
+      "default": true
+    },
+    "src": {
+      "type": "text"
+    },
+    "thumbnailAspect": {
+      "type": "text",
+      "default": "16/9"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/video-modal",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

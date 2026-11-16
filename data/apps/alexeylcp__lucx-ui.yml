@@ -1,0 +1,85 @@
+id: alexeylcp__lucx-ui
+name: lucx-ui
+owner: AlexeyLCP
+repo: AlexeyLCP/lucx-ui
+url: https://github.com/AlexeyLCP/lucx-ui
+homepage: https://t.me/Lucx_soft
+description: "Xray panel fork of 3x-ui: native AmneziaWG (up to 3.1), anti-DPI tunnel sidecars (NaiveProxy, olcRTC, qWDTT, CSQTT, mieru, TrustTunnel, AnyTLS, AIVPN), Clash/Amnezia vpn:// / Happ subs, geodata browser & RoscomVPN routing."
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 322
+  forks: 27
+  openIssues: 0
+  pushedAt: 2026-11-13T17:54:53Z
+  createdAt: 2026-05-16T04:35:02Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v3.11.0-lucx.360
+    publishedAt: 2026-11-12T08:34:24Z
+  defaultBranch: main
+  headSha: 9559f6bd5c2bebc72e95e01a5a79bb621f5c0307
+  isTemplate: false
+  topics:
+    - 3x-ui
+    - amneziawg
+    - mtproto
+    - vpn
+    - vpn-panel
+    - xray
+    - self-hosted
+    - vless
+    - clash-meta
+    - hysteria2
+    - naiveproxy
+    - lucx-ui
+    - reality
+    - wireguard
+    - x-ui
+    - xray-panel
+    - mieru
+    - trusttunnel
+    - openflux
+    - aivpn
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 6.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:21.890Z

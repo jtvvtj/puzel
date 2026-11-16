@@ -1,0 +1,67 @@
+id: mtlynch__picoshare
+name: picoshare
+owner: mtlynch
+repo: mtlynch/picoshare
+url: https://github.com/mtlynch/picoshare
+homepage: null
+description: A minimalist, easy-to-host service for sharing images and other files
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - go
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3069
+  forks: 229
+  openIssues: 25
+  pushedAt: 2026-11-13T15:57:48Z
+  createdAt: 2022-02-14T02:33:38Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - TypeScript
+    - Shell
+    - JavaScript
+    - Nix
+  latestRelease:
+    tag: v1.5.4
+    publishedAt: 2026-05-26T17:58:29Z
+  defaultBranch: master
+  headSha: 94aaf4de50872f9dc38a8e498f66002bfe41bf9d
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:51.978Z

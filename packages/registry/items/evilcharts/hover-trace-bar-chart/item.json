@@ -1,0 +1,43 @@
+{
+  "name": "hover-trace-bar-chart",
+  "title": "Hover Trace Bar Chart",
+  "description": "Bar chart with active value line and animated marker",
+  "library": "evilcharts",
+  "categories": [
+    "chart",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilHoverTraceBarChart",
+  "files": [
+    "hover-trace-bar-chart.tsx"
+  ],
+  "dependencies": [
+    "@number-flow/react",
+    "motion",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "evilcharts/recharts-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

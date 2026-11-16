@@ -1,0 +1,55 @@
+{
+  "name": "activity-feed-04",
+  "title": "Activity Feed 04",
+  "description": "A week of activity as daily bars with the busiest day labelled, by kind, with the most active people.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ActivityFeed4",
+  "files": [
+    "activity-feed-04.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/change-amount",
+    "dashboardblocks/chart",
+    "dashboardblocks/kpi",
+    "dashboardblocks/team",
+    "shadcn/card"
+  ],
+  "props": {
+    "range": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

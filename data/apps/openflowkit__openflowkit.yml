@@ -1,0 +1,91 @@
+id: openflowkit__openflowkit
+name: openflowkit
+owner: openflowkit
+repo: openflowkit/openflowkit
+url: https://github.com/openflowkit/openflowkit
+homepage: https://openflowkit.com/
+description: Free, open-source diagram canvas. Draw it, write it as code (Mermaid, D2, Structurizr in), ask any AI model or a local one, let Claude Code edit it live over MCP, or map a GitHub repo with every arrow cited to a file and line. MIT, local-first, no account.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - devtools
+  - ai
+  - design
+stack:
+  - react
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 975
+  forks: 183
+  openIssues: 4
+  pushedAt: 2026-11-07T14:36:44Z
+  createdAt: 2026-02-10T10:15:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Astro
+    - HTML
+    - ASL
+  latestRelease:
+    tag: v2.2.0
+    publishedAt: 2026-11-07T14:36:27Z
+  defaultBranch: main
+  headSha: 1e87d40c7e55797a09c3c407308b95a5912c8571
+  isTemplate: false
+  topics:
+    - flowchart
+    - ai
+    - architecture-diagrams
+    - diagramming
+    - local-first
+    - open-source
+    - mermaid
+    - self-hosted
+    - developer-tools
+    - code-to-diagram
+    - infinite-canvas
+    - mcp
+    - ai-agents
+    - cli
+    - diagrams-as-code
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 9
+    deps: 974
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 10.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:05.096Z

@@ -1,0 +1,84 @@
+id: bookorbit__bookorbit
+name: bookorbit
+owner: bookorbit
+repo: bookorbit/bookorbit
+url: https://github.com/bookorbit/bookorbit
+homepage: https://bookorbit.app
+description: "BookOrbit: Your Reading Space"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - vue
+  - nestjs
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 6463
+  forks: 445
+  openIssues: 628
+  pushedAt: 2026-11-13T15:26:10Z
+  createdAt: 2026-05-09T00:04:37Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - Lua
+    - JavaScript
+    - CSS
+    - Python
+  latestRelease:
+    tag: v3.8.0
+    publishedAt: 2026-11-11T06:50:30Z
+  defaultBranch: main
+  headSha: c77966cc529423e993fae8a298aa77048b43bba2
+  isTemplate: false
+  topics:
+    - library-management
+    - audiobook-player
+    - digital-library
+    - docker
+    - ebook-reader
+    - metadata-management
+    - nestjs
+    - oidc-single-sign-on
+    - opds
+    - self-hosted
+    - vue
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.1
+  scorecardDate: 2026-08-15T23:57:57Z
+  scorecardVulns: 5
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 12
+    deps: 1965
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 17.6
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:56.974Z

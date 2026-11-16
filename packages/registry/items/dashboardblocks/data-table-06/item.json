@@ -1,0 +1,57 @@
+{
+  "name": "data-table-06",
+  "title": "Data Table 06",
+  "description": "A searchable table with status and plan filters, a column menu, page sizes and row selection to export or email.",
+  "library": "dashboardblocks",
+  "categories": [
+    "pricing",
+    "menu",
+    "table"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DataTable6",
+  "files": [
+    "data-table-06.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/data-table",
+    "dashboardblocks/details",
+    "dashboardblocks/status-label",
+    "shadcn/button"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "pageSize": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

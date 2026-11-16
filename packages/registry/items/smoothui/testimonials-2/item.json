@@ -1,0 +1,51 @@
+{
+  "name": "testimonials-2",
+  "title": "Testimonials 2",
+  "description": "Grid testimonials block with navigation arrows",
+  "library": "smoothui",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "testimonials-2.tsx",
+    "smoothui-data.ts",
+    "component-meta.ts",
+    "smoothui-schema.ts",
+    "people.ts",
+    "cast.ts",
+    "scenes.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/avatar",
+    "smoothui/smooth-button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/blocks",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

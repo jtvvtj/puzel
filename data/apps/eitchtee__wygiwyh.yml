@@ -1,0 +1,78 @@
+id: eitchtee__wygiwyh
+name: WYGIWYH
+owner: eitchtee
+repo: eitchtee/WYGIWYH
+url: https://github.com/eitchtee/WYGIWYH
+homepage: https://wygiwyh.herculino.com
+description: A simple but powerful self-hosted finance tracker
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finance
+stack:
+  - django
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 913
+  forks: 51
+  openIssues: 12
+  pushedAt: 2026-11-13T21:56:54Z
+  createdAt: 2024-09-26T13:56:20Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - SCSS
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: 0.26.1
+    publishedAt: 2026-11-08T22:24:09Z
+  defaultBranch: main
+  headSha: 9714df882078dea06b90b62c251af23b98c988fb
+  isTemplate: false
+  topics:
+    - expense-tracker
+    - finance
+    - money
+    - django
+    - self-hosted
+    - dollar-cost-averaging
+    - multi-currency
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 238
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:29.374Z

@@ -1,0 +1,86 @@
+id: thebguy__gitdesktop
+name: GitDesktop
+owner: theBGuy
+repo: theBGuy/GitDesktop
+url: https://github.com/theBGuy/GitDesktop
+homepage: https://gitdesktop.app
+description: AI-native, keyboard-first Git desktop client combining GitHub Desktop's ease with advanced Git, PR, issue, discussion, Actions, and notification management; integrates GitLab, Bitbucket, Jira, agentic workflows, multi-provider AI, CLI-first privacy, and self-updating via Tauri + React
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - tauri
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 248
+  forks: 29
+  openIssues: 14
+  pushedAt: 2026-11-14T08:25:53Z
+  createdAt: 2026-06-19T07:24:46Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - Astro
+    - CSS
+    - PowerShell
+  latestRelease:
+    tag: v0.14.0
+    publishedAt: 2026-11-08T01:59:18Z
+  defaultBranch: master
+  headSha: 47f6992a8d8a14287480df3b3e2e7ebbd0fd787e
+  isTemplate: false
+  topics:
+    - ai
+    - git
+    - react
+    - tauri
+    - bitbucket
+    - desktop-client
+    - github
+    - github-cli
+    - gitlab
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 34
+    deps: 1545
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:34.646Z

@@ -1,0 +1,81 @@
+id: alshedivat__al-folio
+name: al-folio
+owner: alshedivat
+repo: alshedivat/al-folio
+url: https://github.com/alshedivat/al-folio
+homepage: https://alshedivat.github.io/al-folio/
+description: A beautiful, simple, clean, and responsive Jekyll theme for academics
+kind: template
+platforms:
+  - web
+categories:
+  - landing
+  - blog-cms
+  - analytics
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 16344
+  forks: 13034
+  openIssues: 12
+  pushedAt: 2026-11-13T16:50:33Z
+  createdAt: 2016-05-30T16:32:46Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - JavaScript
+    - Shell
+    - Python
+    - TeX
+    - Dockerfile
+  latestRelease:
+    tag: v1.2
+    publishedAt: 2026-08-09T11:52:29Z
+  defaultBranch: main
+  headSha: 8158dd07b40eda745da47a55a8a711332286dbf5
+  isTemplate: true
+  topics:
+    - jekyll
+    - jekyll-theme
+    - academic
+    - academic-website
+    - personal-website
+    - portfolio-website
+    - theme
+    - github-pages
+    - jekyll-blog
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 18
+    deps: 133
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 21
+  recency: 20
+  scorecard: 8.3
+  ci: 0
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:52.386Z

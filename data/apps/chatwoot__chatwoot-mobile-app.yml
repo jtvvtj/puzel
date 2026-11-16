@@ -1,0 +1,82 @@
+id: chatwoot__chatwoot-mobile-app
+name: chatwoot-mobile-app
+owner: chatwoot
+repo: chatwoot/chatwoot-mobile-app
+url: https://github.com/chatwoot/chatwoot-mobile-app
+homepage: https://www.chatwoot.com/mobile-apps
+description: Mobile app for Chatwoot - React Native
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - crm-erp
+stack:
+  - react-native
+  - expo
+  - react
+  - kotlin-android
+  - firebase
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - open-source-ios-apps
+  - awesome-react-native
+metrics:
+  stars: 1091
+  forks: 564
+  openIssues: 52
+  pushedAt: 2026-11-13T10:54:23Z
+  createdAt: 2019-11-25T18:21:15Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Kotlin
+    - Swift
+    - JavaScript
+    - Ruby
+  latestRelease:
+    tag: v4.11.3
+    publishedAt: 2026-11-12T13:45:27Z
+  defaultBranch: develop
+  headSha: d7396e5faf4f152f645e71ac32fc55d3e5065381
+  isTemplate: false
+  topics:
+    - react-native
+    - conversations
+    - chatwoot
+    - customer-support
+    - android
+    - ios
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 85
+    total: 169
+    deps: 1561
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:30.437Z

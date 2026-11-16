@@ -1,0 +1,77 @@
+id: farmos__farmos
+name: farmOS
+owner: farmOS
+repo: farmOS/farmOS
+url: https://github.com/farmOS/farmOS
+homepage: https://farmOS.org
+description: "farmOS: A web-based farm record keeping application."
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1389
+  forks: 372
+  openIssues: 33
+  pushedAt: 2026-11-05T17:38:25Z
+  createdAt: 2014-02-04T10:05:10Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - YAML
+    - JavaScript
+    - Twig
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: 3.5.9
+    publishedAt: 2026-10-21T20:21:52Z
+  defaultBranch: 4.x
+  headSha: 414a671338bebc22eea7dd942108092cfebb8c4a
+  isTemplate: false
+  topics:
+    - drupal
+    - farm
+    - agriculture
+    - mapping
+    - livestock
+    - crops
+    - equipment
+    - soil
+    - sensors
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 6
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 7.1
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:00.491Z

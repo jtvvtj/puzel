@@ -1,0 +1,55 @@
+{
+  "name": "slide-arrow-button",
+  "title": "Slide Arrow Button",
+  "description": "Arrow CTA with sliding chevron and label shift on hover.",
+  "library": "animata",
+  "categories": [
+    "button",
+    "cta",
+    "carousel"
+  ],
+  "tags": [
+    "animata",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SlideArrowButton",
+  "files": [
+    "slide-arrow-button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Empezar"
+    },
+    "primaryColor": {
+      "type": "color",
+      "label": "Color primario",
+      "default": "#6f3cff"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/button/slide-arrow-button",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (wolfofdalalst)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

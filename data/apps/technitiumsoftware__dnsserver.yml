@@ -1,0 +1,82 @@
+id: technitiumsoftware__dnsserver
+name: DnsServer
+owner: TechnitiumSoftware
+repo: TechnitiumSoftware/DnsServer
+url: https://github.com/TechnitiumSoftware/DnsServer
+homepage: https://technitium.com/dns/
+description: Technitium DNS Server
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - dotnet
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 10348
+  forks: 824
+  openIssues: 168
+  pushedAt: 2026-11-04T07:20:04Z
+  createdAt: 2017-10-29T10:56:47Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - JavaScript
+    - HTML
+    - Inno Setup
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v15.6.2
+    publishedAt: 2026-10-17T10:47:40Z
+  defaultBranch: master
+  headSha: c11fec68b7d64b728d74028b754c94f2ef9b36b1
+  isTemplate: false
+  topics:
+    - dns-server
+    - privacy
+    - dns-over-https
+    - dns-over-tls
+    - dns
+    - dns-client
+    - dns-over-tor
+    - dhcp-server
+    - technitium-dns-server
+    - dotnet
+    - cross-platform
+    - dns-over-quic
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 17
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 19.3
+  recency: 20
+  scorecard: 6.1
+  ci: 0
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:38.836Z

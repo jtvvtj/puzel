@@ -1,0 +1,84 @@
+id: ovumcy__ovumcy-web
+name: ovumcy-web
+owner: ovumcy
+repo: ovumcy/ovumcy-web
+url: https://github.com/ovumcy/ovumcy-web
+homepage: https://ovumcy.com
+description: Self-hosted menstrual cycle tracker. Privacy-first, Docker-ready, beautiful. Track periods, predict cycles, own your health data.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - health
+stack:
+  - go
+  - tailwind
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 136
+  forks: 14
+  openIssues: 1
+  pushedAt: 2026-11-13T19:43:37Z
+  createdAt: 2026-02-16T20:07:01Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - TypeScript
+    - HTML
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v2.2.1
+    publishedAt: 2026-11-13T00:48:09Z
+  defaultBranch: main
+  headSha: dce255e681d886e6b2151863f3d1ed3bab1b1da4
+  isTemplate: false
+  topics:
+    - docker
+    - go
+    - health
+    - htmx
+    - menstrual-cycle
+    - period-tracker
+    - privacy
+    - pwa
+    - self-hosted
+    - ovumcy
+    - foss
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.3
+  scorecardDate: 2026-11-13T19:43:47Z
+  scorecardVulns: 10
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 254
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 3.6
+  recency: 20
+  scorecard: 12.5
+  ci: 10
+  license: 8
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:02.755Z

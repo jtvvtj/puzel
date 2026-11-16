@@ -1,0 +1,77 @@
+{
+  "name": "wizard-expandable",
+  "title": "Wizard Expandable",
+  "description": "Expandable multi-step wizard with optional forward validation, scrollable step rail, and Motion height transitions",
+  "library": "cult-ui",
+  "categories": [
+    "form",
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "wizard-expandable.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@radix-ui/react-use-controllable-state",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/input",
+    "shadcn/label",
+    "shadcn/textarea"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "badgeText": {
+      "type": "text"
+    },
+    "expanded": {
+      "type": "boolean"
+    },
+    "skipValidationForBackward": {
+      "type": "boolean"
+    },
+    "canGoNext": {
+      "type": "boolean"
+    },
+    "showNavigation": {
+      "type": "boolean"
+    },
+    "backLabel": {
+      "type": "text"
+    },
+    "nextLabel": {
+      "type": "text"
+    },
+    "completeLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/wizard-expandable",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

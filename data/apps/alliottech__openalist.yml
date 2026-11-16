@@ -1,0 +1,73 @@
+id: alliottech__openalist
+name: openalist
+owner: AlliotTech
+repo: AlliotTech/openalist
+url: https://github.com/AlliotTech/openalist
+homepage: https://alist.iots.vip
+description: OpenAList is a community-driven fork of Alist (based on v3.45.0), aiming to provide a more secure, customizable, and user-friendly file listing and management solution.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 258
+  forks: 18
+  openIssues: 0
+  pushedAt: 2026-10-22T10:21:14Z
+  createdAt: 2025-05-01T13:45:57Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v3.45.31
+    publishedAt: 2026-10-22T10:21:22Z
+  defaultBranch: main
+  headSha: f440f918e8e8c1b8fb067c401b98bac09917dc53
+  isTemplate: false
+  topics:
+    - alist
+    - openalist
+    - file-browser
+    - homelab
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 15
+    deps: 304
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 5.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:50.892Z

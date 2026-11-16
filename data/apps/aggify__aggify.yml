@@ -1,0 +1,65 @@
+id: aggify__aggify
+name: aggify
+owner: Aggify
+repo: Aggify/aggify
+url: https://github.com/Aggify/aggify
+homepage: https://aggify.org/
+description: Aggify is a Python library to generate MongoDB aggregation pipelines
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - mongodb
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 75
+  forks: 6
+  openIssues: 0
+  pushedAt: 2026-10-17T18:31:11Z
+  createdAt: 2023-10-22T07:53:28Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-10-17T18:31:12Z
+  defaultBranch: main
+  headSha: bedc0706cf923a902d0de7d92f501964472d7f38
+  isTemplate: true
+  topics:
+    - aggregate
+    - mongodb
+    - mongoengine
+    - easy
+    - easy-to-use
+    - python
+    - aggify
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:45.361Z

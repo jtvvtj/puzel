@@ -1,0 +1,57 @@
+{
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "Indicador de carga giratorio.",
+  "library": "coss",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "spinner",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Spinner",
+  "files": [
+    "spinner.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "number",
+      "label": "Tamaño (px)",
+      "default": 24,
+      "min": 12,
+      "max": 96,
+      "step": 1
+    },
+    "color": {
+      "type": "color",
+      "label": "Color",
+      "default": "#737373"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/spinner",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

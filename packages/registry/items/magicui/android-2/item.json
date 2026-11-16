@@ -1,0 +1,43 @@
+{
+  "name": "android-2",
+  "title": "Android · variante 2",
+  "description": "Second example showing a mockup of an Android device.",
+  "library": "magicui",
+  "categories": [
+    "media",
+    "mobile-screen"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "android"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AndroidDemo",
+  "files": [
+    "android-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/android"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/android",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

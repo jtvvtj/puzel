@@ -1,0 +1,47 @@
+{
+  "name": "form-guilhermeyohan-yellow-badger-63",
+  "title": "Formulario Yellow Badger",
+  "description": "Formulario de Uiverse.io creado por guilhermeyohan. Etiquetas: form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormGuilhermeyohanYellowBadger63",
+  "files": [
+    "form-guilhermeyohan-yellow-badger-63.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Clear"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/guilhermeyohan/yellow-badger-63",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "guilhermeyohan",
+    "attribution": "From Uiverse.io by guilhermeyohan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "switch-uncannypotato69-unlucky-sheep-74",
+  "title": "Interruptor Unlucky Sheep",
+  "description": "Interruptor de Uiverse.io creado por Uncannypotato69. Etiquetas: neumorphism, black, switch, toggle, toggle switch, tailwindcss, fdmm, founddesignmademine.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "black",
+    "switch",
+    "toggle",
+    "toggle switch",
+    "tailwindcss",
+    "fdmm",
+    "founddesignmademine"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchUncannypotato69UnluckySheep74",
+  "files": [
+    "switch-uncannypotato69-unlucky-sheep-74.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Uncannypotato69/unlucky-sheep-74",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Uncannypotato69",
+    "attribution": "From Uiverse.io by Uncannypotato69"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,76 @@
+id: offen__docker-volume-backup
+name: docker-volume-backup
+owner: offen
+repo: offen/docker-volume-backup
+url: https://github.com/offen/docker-volume-backup
+homepage: https://offen.github.io/docker-volume-backup/
+description: Backup Docker volumes locally or to any S3, WebDAV, Azure Blob Storage, Dropbox, Google Drive or SSH compatible storage
+kind: app
+platforms:
+  - web
+categories:
+  - files
+stack:
+  - go
+  - docker
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 4074
+  forks: 161
+  openIssues: 23
+  pushedAt: 2026-11-13T17:24:52Z
+  createdAt: 2021-04-02T11:45:32Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Go Template
+    - Dockerfile
+  latestRelease:
+    tag: v2.50.1
+    publishedAt: 2026-10-30T16:11:14Z
+  defaultBranch: main
+  headSha: 975460bfebc5f3210d945c486b944acb6a4c54be
+  isTemplate: false
+  topics:
+    - docker
+    - docker-volume
+    - backup
+    - docker-compose
+    - docker-swarm
+    - s3
+    - ssh
+    - webdav
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 5
+    deps: 138
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:53.563Z

@@ -1,0 +1,29 @@
+.tgh-uiverse-button-vishal2231179-giant-frog-58 .button {
+  cursor: pointer;
+  /* padding: 15px; */
+  padding: 20px;
+  width: 190px;
+  /* background-color: rgb(43, 43, 43); */
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 20px;
+  border-style: double;
+  border-color: rgba(74, 61, 255, 0.753);
+
+  color: rgba(126, 185, 236, 0.968);
+  background-image: linear-gradient(to right, rgb(14, 15, 58), rgb(49, 3, 118));
+  /* border-color: rgb(67, 67, 67); */
+  transition: 300ms;
+}
+.tgh-uiverse-button-vishal2231179-giant-frog-58 .button:hover {
+  border-color: rgb(100, 43, 215);
+  border-top-right-radius: 5%;
+  border-bottom-left-radius: 5%;
+
+  box-shadow: 0px 5px 10px 1px rgb(0, 0, 0);
+  font-size: 22px;
+  transition: 400px;
+}
+.tgh-uiverse-button-vishal2231179-giant-frog-58 .svg {
+  height: 20px;
+}

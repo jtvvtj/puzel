@@ -1,0 +1,79 @@
+id: passbolt__passbolt_api
+name: passbolt_api
+owner: passbolt
+repo: passbolt/passbolt_api
+url: https://github.com/passbolt/passbolt_api
+homepage: https://passbolt.com
+description: Passbolt Community Edition (CE) API. The JSON API for the open source password manager for teams!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - auth
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6236
+  forks: 408
+  openIssues: 21
+  pushedAt: 2026-11-12T11:21:48Z
+  createdAt: 2016-02-23T01:14:59Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - Shell
+    - Starlark
+    - Hack
+    - Batchfile
+  latestRelease:
+    tag: v5.18.0
+    publishedAt: 2026-11-12T13:17:43Z
+  defaultBranch: master
+  headSha: 87281294c234653b9872b58e3bbcbab42493a71d
+  isTemplate: false
+  topics:
+    - password-manager
+    - passbolt
+    - security
+    - cakephp
+    - productivity
+    - php
+    - credentials
+    - password
+    - cakephp5
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 4.1
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 265
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 17.5
+  recency: 20
+  scorecard: 6.1
+  ci: 0
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:42.715Z

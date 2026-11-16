@@ -1,0 +1,87 @@
+id: luckjiawei__frpc-desktop
+name: frpc-desktop
+owner: luckjiawei
+repo: luckjiawei/frpc-desktop
+url: https://github.com/luckjiawei/frpc-desktop
+homepage: https://jwinks.com/p/frp/
+description: Cross-platform desktop client for FRP, visual configuration, easily achieve intranet penetration!
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - vue
+  - electron
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 6972
+  forks: 507
+  openIssues: 17
+  pushedAt: 2026-11-13T10:30:10Z
+  createdAt: 2023-11-27T06:53:22Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - Rust
+    - TypeScript
+    - SCSS
+    - JavaScript
+    - Python
+  latestRelease:
+    tag: v2.0.1
+    publishedAt: 2026-11-13T10:36:17Z
+  defaultBranch: main
+  headSha: e89ef3fc76fca419cb03c3554306d4bf8417ecc0
+  isTemplate: false
+  topics:
+    - frp
+    - frpc
+    - frp-desktop
+    - frp-linux
+    - frp-macos
+    - frp-window
+    - desktop
+    - electron
+    - javascript
+    - vue
+    - tailwindcss
+    - typescript
+    - vite
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 8
+    total: 44
+    deps: 943
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 17.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:37.346Z

@@ -1,0 +1,70 @@
+id: alextnetto__res
+name: res
+owner: alextnetto
+repo: alextnetto/res
+url: https://github.com/alextnetto/res
+homepage: https://alextnetto.github.io/res/examples/pipedrive/REPORT.html
+description: "Agent skill to reverse engineer a SaaS product through the browser into a knowledge base for rebuilding it: screens, rules, data model, design tokens and production barriers, without touching production data."
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - docs
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 297
+  forks: 66
+  openIssues: 2
+  pushedAt: 2026-10-17T18:20:42Z
+  createdAt: 2026-10-15T15:48:07Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - TypeScript
+    - Mermaid
+  latestRelease:
+    tag: v0.4.0
+    publishedAt: 2026-10-17T18:20:43Z
+  defaultBranch: main
+  headSha: 1d05d9c4a9f96d3cd94e9fa49609f98d7e4b4563
+  isTemplate: false
+  topics:
+    - agent-skills
+    - ai-agents
+    - browser-automation
+    - claude-code
+    - knowledge-base
+    - reverse-engineering
+    - saas
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:47.795Z

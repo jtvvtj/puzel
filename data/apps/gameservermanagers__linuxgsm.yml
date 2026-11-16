@@ -1,0 +1,78 @@
+id: gameservermanagers__linuxgsm
+name: LinuxGSM
+owner: GameServerManagers
+repo: GameServerManagers/LinuxGSM
+url: https://github.com/GameServerManagers/LinuxGSM
+homepage: https://linuxgsm.com
+description: The command-line tool for quick, simple deployment and management of Linux dedicated game servers.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - games
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4919
+  forks: 869
+  openIssues: 170
+  pushedAt: 2026-11-13T22:01:01Z
+  createdAt: 2013-08-09T12:37:43Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Python
+  latestRelease:
+    tag: v26.6.0
+    publishedAt: 2026-11-08T23:09:58Z
+  defaultBranch: master
+  headSha: 98be8a9808465f9ad7b8329344704e8808d834c3
+  isTemplate: false
+  topics:
+    - shell
+    - gaming
+    - bash
+    - linux
+    - game
+    - gameserver
+    - game-server
+    - game-servers
+    - dedicated-game-servers
+    - linuxgsm
+    - multiplayer-game-server
+    - server
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 68
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 16.6
+  recency: 20
+  scorecard: 6.6
+  ci: 10
+  license: 3
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:57.992Z

@@ -1,0 +1,41 @@
+{
+  "name": "switch-subaashbala-quiet-ape-66",
+  "title": "Interruptor Quiet Ape",
+  "description": "Interruptor de Uiverse.io creado por Subaashbala. Etiquetas: switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchSubaashbalaQuietApe66",
+  "files": [
+    "switch-subaashbala-quiet-ape-66.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Subaashbala/quiet-ape-66",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Subaashbala",
+    "attribution": "From Uiverse.io by Subaashbala"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

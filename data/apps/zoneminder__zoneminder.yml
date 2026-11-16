@@ -1,0 +1,79 @@
+id: zoneminder__zoneminder
+name: zoneminder
+owner: ZoneMinder
+repo: ZoneMinder/zoneminder
+url: https://github.com/ZoneMinder/zoneminder
+homepage: http://www.zoneminder.com/
+description: ZoneMinder is a free, open source Closed-circuit television software application developed for Linux which supports IP, USB and Analog cameras.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - media
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5990
+  forks: 1314
+  openIssues: 157
+  pushedAt: 2026-11-13T23:18:55Z
+  createdAt: 2013-04-12T14:21:36Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Perl
+    - C++
+    - JavaScript
+    - Objective-C
+    - CSS
+  latestRelease:
+    tag: 1.38.6
+    publishedAt: 2026-10-05T23:15:24Z
+  defaultBranch: master
+  headSha: 985180b79fd7c304085e1722ecefee0d73e1f9fd
+  isTemplate: false
+  topics:
+    - zoneminder
+    - cctv
+    - video
+    - vms
+    - h264
+    - h265
+    - scalable
+    - distributed
+    - zmninja
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 24
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 17.3
+  recency: 20
+  scorecard: 8.9
+  ci: 2
+  license: 8
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:20.828Z

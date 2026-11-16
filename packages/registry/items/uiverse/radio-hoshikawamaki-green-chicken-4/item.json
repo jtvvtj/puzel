@@ -1,0 +1,53 @@
+{
+  "name": "radio-hoshikawamaki-green-chicken-4",
+  "title": "Radio Green Chicken",
+  "description": "Radio de Uiverse.io creado por hoshikawamaki. Etiquetas: simple, purple, button, radio, colorful, border, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "purple",
+    "button",
+    "radio",
+    "colorful",
+    "border",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadioHoshikawamakiGreenChicken4",
+  "files": [
+    "radio-hoshikawamaki-green-chicken-4.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "React"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/hoshikawamaki/green-chicken-4",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "hoshikawamaki",
+    "attribution": "From Uiverse.io by hoshikawamaki"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

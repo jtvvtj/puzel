@@ -1,0 +1,84 @@
+id: open-wanderer__wanderer
+name: wanderer
+owner: open-wanderer
+repo: open-wanderer/wanderer
+url: https://github.com/open-wanderer/wanderer
+homepage: https://wanderer.to
+description: wanderer is a self-hosted trail database. Save your adventures!
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - flutter
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 4067
+  forks: 208
+  openIssues: 44
+  pushedAt: 2026-11-12T22:51:48Z
+  createdAt: 2024-01-27T15:11:51Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Go
+    - TypeScript
+    - Svelte
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v0.21.2
+    publishedAt: 2026-10-24T16:41:15Z
+  defaultBranch: dev
+  headSha: 1a997b5b1a1236138203a2c15f6592ce0cafcde9
+  isTemplate: false
+  topics:
+    - gps
+    - meilisearch
+    - pocketbase
+    - selfhosted
+    - sveltekit
+    - biking
+    - hiking
+    - maps
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 33
+    deps: 1231
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:52.984Z

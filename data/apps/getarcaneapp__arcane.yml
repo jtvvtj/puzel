@@ -1,0 +1,85 @@
+id: getarcaneapp__arcane
+name: arcane
+owner: getarcaneapp
+repo: getarcaneapp/arcane
+url: https://github.com/getarcaneapp/arcane
+homepage: https://getarcane.app
+description: Modern Docker Management, Designed for Everyone
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - go
+  - typescript
+  - vite
+  - docker
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 8344
+  forks: 350
+  openIssues: 3
+  pushedAt: 2026-11-14T00:46:37Z
+  createdAt: 2025-04-19T00:43:29Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Svelte
+    - TypeScript
+    - Shell
+    - CSS
+    - Just
+  latestRelease:
+    tag: v2.17.3
+    publishedAt: 2026-11-04T03:47:36Z
+  defaultBranch: main
+  headSha: 156c9871e8df77e74df961f9be0f13ee60056e3f
+  isTemplate: false
+  topics:
+    - docker
+    - docker-management
+    - self-hosted
+    - sveltekit
+    - typescript
+    - go
+    - compose
+    - docker-compose
+    - container-management
+    - containers
+    - web-ui
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 1101
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 18.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:49.037Z

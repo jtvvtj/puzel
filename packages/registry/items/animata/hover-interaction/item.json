@@ -1,0 +1,57 @@
+{
+  "name": "hover-interaction",
+  "title": "Hover Interaction",
+  "description": "This is a component which shows icon based on text hovered by user. By default it has alreay imported Twitter/x, Framer, Figma, Instagram, GitHub, LinkedIn, and it shows Square-Box icon by default it user tries to get other icons without importing. Importing steps are provided below.",
+  "library": "animata",
+  "categories": [
+    "icon",
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "icon"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HoverInteraction",
+  "files": [
+    "hover-interaction.tsx",
+    "brand-icons.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "instagram"
+    },
+    "size": {
+      "type": "text",
+      "label": "Tamaño",
+      "default": "4"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/icon/hover-interaction",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (MEbandhan)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

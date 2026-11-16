@@ -1,0 +1,84 @@
+id: rocketchat__rocket.chat.electron
+name: Rocket.Chat.Electron
+owner: RocketChat
+repo: RocketChat/Rocket.Chat.Electron
+url: https://github.com/RocketChat/Rocket.Chat.Electron
+homepage: https://rocket.chat/
+description: The Secure CommsOS™ for mission-critical operations
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - chat
+stack:
+  - react
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1705
+  forks: 848
+  openIssues: 85
+  pushedAt: 2026-11-13T16:54:20Z
+  createdAt: 2015-07-08T16:56:41Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - HTML
+    - PowerShell
+    - Python
+  latestRelease:
+    tag: 4.19.3
+    publishedAt: 2026-11-12T17:05:22Z
+  defaultBranch: dev
+  headSha: 3464c10bff4cc615100b31c3fa5d82c084a8c7fe
+  isTemplate: false
+  topics:
+    - electron
+    - chat
+    - desktop
+    - collaboration
+    - foss
+    - mit
+    - opensource
+    - windows
+    - linux
+    - macos
+    - hacktoberfest
+    - rocketchat
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 6
+    criticalUnfixed: 0
+    high: 104
+    total: 234
+    deps: 1628
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 12.8
+  recency: 20
+  scorecard: 9.8
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:02.639Z

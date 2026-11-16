@@ -1,0 +1,84 @@
+id: getgrav__grav
+name: grav
+owner: getgrav
+repo: getgrav/grav
+url: https://github.com/getgrav/grav
+homepage: https://getgrav.org
+description: Modern, Crazy Fast, Ridiculously Easy and Amazingly Powerful Flat-File CMS powered by PHP, Markdown, Twig, and Symfony
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - symfony
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 15724
+  forks: 1430
+  openIssues: 397
+  pushedAt: 2026-11-11T00:46:33Z
+  createdAt: 2014-08-02T18:29:10Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - CSS
+    - Dockerfile
+    - Shell
+    - Logos
+    - Twig
+  latestRelease:
+    tag: 2.2.29
+    publishedAt: 2026-11-11T00:46:34Z
+  defaultBranch: develop
+  headSha: ae7dae8b4186cbffe469ff231d8cb606caffcbc1
+  isTemplate: false
+  topics:
+    - php
+    - cms
+    - flat-file
+    - content
+    - website
+    - grav
+    - content-management
+    - twig
+    - yaml
+    - symfony
+    - doctrine
+    - php7
+    - website-builder
+    - website-generation
+    - markdown
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.1
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 109
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 20.8
+  recency: 20
+  scorecard: 6.1
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:20.481Z

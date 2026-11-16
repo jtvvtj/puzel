@@ -1,0 +1,82 @@
+id: reactnativecn__react-native-update
+name: react-native-update
+owner: reactnativecn
+repo: reactnativecn/react-native-update
+url: https://github.com/reactnativecn/react-native-update
+homepage: https://cresc.dev
+description: 🚀 Blazing fast hot updates (OTA) for React Native — Hermes-optimized diff patches, crash rollback, staged rollout. A CodePush alternative for iOS / Android / HarmonyOS.
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1988
+  forks: 283
+  openIssues: 0
+  pushedAt: 2026-11-12T04:15:37Z
+  createdAt: 2016-02-06T14:16:37Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - C++
+    - Java
+    - Objective-C++
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v10.63.0
+    publishedAt: 2026-11-04T08:01:29Z
+  defaultBranch: master
+  headSha: b80885832b182330114326e540f3103df408463a
+  isTemplate: false
+  topics:
+    - codepush
+    - hotfix
+    - ota
+    - react-native
+    - codepush-alternative
+    - expo
+    - harmonyos
+    - hermes
+    - hot-update
+    - over-the-air
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 34
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:02.573Z

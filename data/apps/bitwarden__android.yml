@@ -1,0 +1,74 @@
+id: bitwarden__android
+name: android
+owner: bitwarden
+repo: bitwarden/android
+url: https://github.com/bitwarden/android
+homepage: https://bitwarden.com
+description: Bitwarden mobile apps (Password Manager and Authenticator) for Android.
+kind: app
+platforms:
+  - android
+categories:
+  - auth
+stack:
+  - kotlin-android
+  - typescript
+license: GPL-3.0
+sources:
+  - top
+metrics:
+  stars: 9629
+  forks: 1106
+  openIssues: 125
+  pushedAt: 2026-11-14T00:13:18Z
+  createdAt: 2016-04-30T16:43:17Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - TypeScript
+    - Ruby
+    - Shell
+    - AIDL
+  latestRelease:
+    tag: v2026.10.1-bwpm
+    publishedAt: 2026-10-29T18:34:26Z
+  defaultBranch: main
+  headSha: 6366dd5b848eeef3206501d42040302ad0be1042
+  isTemplate: false
+  topics:
+    - android
+    - bitwarden
+    - compose
+    - jetpack
+    - kotlin
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 5
+    total: 9
+    deps: 110
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 19
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:14.948Z

@@ -1,0 +1,82 @@
+{
+  "name": "game-cta1",
+  "title": "8-bit game-cta1",
+  "description": "Boss fight CTA with problem vs solution.",
+  "library": "8bitcn",
+  "categories": [
+    "cta"
+  ],
+  "tags": [
+    "game"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GameCTA1",
+  "files": [
+    "game-cta1.tsx",
+    "badge.tsx",
+    "button.tsx",
+    "card.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "bossDescription": {
+      "type": "text",
+      "default": "Building landing pages from scratch. Hours of layout work. Generic templates that all look the same. Wasted time."
+    },
+    "bossTitle": {
+      "type": "text",
+      "default": "THE PROBLEM"
+    },
+    "ctaHref": {
+      "type": "text",
+      "default": "/docs"
+    },
+    "ctaLabel": {
+      "type": "text",
+      "default": "EQUIP POWER-UP"
+    },
+    "description": {
+      "type": "text",
+      "default": "Every builder faces the same enemy. Here is your power-up."
+    },
+    "powerUpDescription": {
+      "type": "text",
+      "default": "27 copy-paste blocks. Retro aesthetic that stands out. Dark mode built-in. Ship in minutes, not days."
+    },
+    "powerUpTitle": {
+      "type": "text",
+      "default": "THE POWER-UP"
+    },
+    "title": {
+      "type": "text",
+      "default": "Face the Final Boss"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/game-cta1",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

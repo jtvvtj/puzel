@@ -1,0 +1,74 @@
+id: opengeos__geolibre
+name: GeoLibre
+owner: opengeos
+repo: opengeos/GeoLibre
+url: https://github.com/opengeos/GeoLibre
+homepage: https://geolibre.app
+description: A lightweight, cloud-native GIS platform for visualizing, exploring, and analyzing geospatial data. It runs in the web browser, on the desktop, on mobile, and inside Jupyter notebooks.
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - tauri
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 8602
+  forks: 961
+  openIssues: 18
+  pushedAt: 2026-11-13T23:06:03Z
+  createdAt: 2026-05-27T19:34:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - Rust
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v3.7.0
+    publishedAt: 2026-11-08T05:25:32Z
+  defaultBranch: main
+  headSha: 98c910f73174f552ad0ed1dcc66dbbf97e66a621
+  isTemplate: false
+  topics:
+    - data-science
+    - geospatial
+    - maplibre
+    - maplibre-gl-js
+    - tauri-app
+    - duckdb
+    - geolibre
+    - gis
+    - cesium
+    - mapbox
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 18.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:37.093Z

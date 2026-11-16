@@ -1,0 +1,63 @@
+{
+  "name": "native-avatar-expand",
+  "title": "Native Avatar Expand",
+  "description": "Avatar component that expands to reveal the name on click with smooth animations.",
+  "library": "uitripled",
+  "categories": [
+    "avatar",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeAvatarExpand",
+  "files": [
+    "native-avatar-expand.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar"
+  ],
+  "props": {
+    "src": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://i.pravatar.cc/160?img=47"
+    },
+    "name": {
+      "type": "text",
+      "label": "Nombre",
+      "default": "Lucía Fernández"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "default": "lg"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,68 @@
+id: markshust__docker-magento
+name: docker-magento
+owner: markshust
+repo: markshust/docker-magento
+url: https://github.com/markshust/docker-magento
+homepage: https://m.academy/courses/set-up-magento-2-development-environment-docker/
+description: Mark Shust's Docker Configuration for Magento
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2867
+  forks: 1060
+  openIssues: 0
+  pushedAt: 2026-11-10T13:55:56Z
+  createdAt: 2015-10-22T20:36:53Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Dockerfile
+    - Makefile
+    - VCL
+  latestRelease:
+    tag: 53.2.0
+    publishedAt: 2026-10-28T19:56:46Z
+  defaultBranch: release/next
+  headSha: 484dbd12e1bfa91b2a0dd46761ee7488aa2ba247
+  isTemplate: false
+  topics:
+    - magento
+    - magento2
+    - magento-2
+    - docker-magento
+    - docker
+    - docker-compose
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:53.563Z

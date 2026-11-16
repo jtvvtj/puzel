@@ -1,0 +1,41 @@
+{
+  "name": "loader-charly-t-swift-bulldog-26",
+  "title": "Loader Swift Bulldog",
+  "description": "Loader de Uiverse.io creado por Charly-T. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderCharlyTSwiftBulldog26",
+  "files": [
+    "loader-charly-t-swift-bulldog-26.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Charly-T/swift-bulldog-26",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Charly-T",
+    "attribution": "From Uiverse.io by Charly-T"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

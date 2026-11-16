@@ -1,0 +1,78 @@
+id: dream-num__univer-workspace
+name: univer-workspace
+owner: dream-num
+repo: dream-num/univer-workspace
+url: https://github.com/dream-num/univer-workspace
+homepage: https://space.univer.ai
+description: Manage the Office content your agents create. An open-source, self-hosted workspace where people and AI agents edit, collaborate, and review changes. Built with Univer Office SDK.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2278
+  forks: 229
+  openIssues: 16
+  pushedAt: 2026-11-14T00:44:23Z
+  createdAt: 2026-08-14T09:24:34Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: agent-v0.1.0
+    publishedAt: 2026-09-30T06:29:12Z
+  defaultBranch: main
+  headSha: 74cc99e2bfe9dad8375e592510a38b78bd294bc9
+  isTemplate: false
+  topics:
+    - board
+    - docx
+    - excel
+    - local-first
+    - notion-database
+    - office
+    - pptx
+    - self-hosted
+    - xlsx
+    - dsh-plugin
+    - agent-artifacts
+    - workspace
+    - univer
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:22.098Z

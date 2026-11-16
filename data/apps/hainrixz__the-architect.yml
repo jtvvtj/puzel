@@ -1,0 +1,74 @@
+id: hainrixz__the-architect
+name: the-architect
+owner: Hainrixz
+repo: Hainrixz/the-architect
+url: https://github.com/Hainrixz/the-architect
+homepage: https://tododeia.com
+description: A Claude Code plugin that interviews you, designs the whole architecture, and writes a self-contained blueprint another Claude Code instance builds from with zero context — EARS acceptance criteria and a runnable verify command on every build step. 14 project shapes, greenfield and brownfield. EN/ES.
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - devtools
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 581
+  forks: 106
+  openIssues: 0
+  pushedAt: 2026-10-25T06:01:41Z
+  createdAt: 2026-03-31T04:18:20Z
+  primaryLanguage: null
+  languages: []
+  latestRelease:
+    tag: v2.6.0
+    publishedAt: 2026-10-17T15:56:34Z
+  defaultBranch: main
+  headSha: cfa739a24ee0ea8bbb36a73e404ed9d59236b4ec
+  isTemplate: false
+  topics:
+    - ai-agent
+    - anthropic
+    - automation
+    - blueprint
+    - claude
+    - claude-code
+    - developer-tools
+    - meta-agent
+    - saas
+    - software-architecture
+    - agentic-coding
+    - ai-coding-assistant
+    - claude-code-plugin
+    - claude-plugin
+    - spec-driven-development
+    - technical-specification
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 8.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:47.794Z

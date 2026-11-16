@@ -1,0 +1,97 @@
+id: openathleteorg__openathlete
+name: openathlete
+owner: openathleteorg
+repo: openathleteorg/openathlete
+url: https://github.com/openathleteorg/openathlete
+homepage: https://openathlete.org
+description: The open-source alternative to TrainingPeaks. Self-hostable endurance training platform. Your data stays yours.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - react
+  - nestjs
+  - firebase
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 137
+  forks: 47
+  openIssues: 11
+  pushedAt: 2026-11-13T16:41:56Z
+  createdAt: 2025-03-08T21:32:51Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+    - Shell
+    - Ruby
+  latestRelease:
+    tag: v1.6.0
+    publishedAt: 2026-11-12T12:00:40Z
+  defaultBranch: main
+  headSha: 96478a75673437d8cca6219304037a3580163a1c
+  isTemplate: false
+  topics:
+    - ai
+    - cycling
+    - docker
+    - nestjs
+    - privacy
+    - quantified-self
+    - react
+    - running
+    - self-hosted
+    - sports-analytics
+    - triathlon
+    - typescript
+    - agplv3
+    - endurance-training
+    - gdpr
+    - open-source
+    - strava-alternative
+    - trail-running
+    - training-load
+    - training-peaks-alternative
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 18
+    deps: 2212
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 3.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:02.754Z

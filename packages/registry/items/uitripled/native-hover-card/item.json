@@ -1,0 +1,95 @@
+{
+  "name": "native-hover-card",
+  "title": "Native Hover Card",
+  "description": "Avatar card that expands on hover to reveal profile information with smooth animations.",
+  "library": "uitripled",
+  "categories": [
+    "avatar",
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeHoverCard",
+  "files": [
+    "native-hover-card.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar",
+    "shadcn/button"
+  ],
+  "props": {
+    "imageSrc": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://i.pravatar.cc/160?img=47"
+    },
+    "imageAlt": {
+      "type": "text",
+      "label": "Texto alternativo",
+      "default": "Foto de perfil"
+    },
+    "name": {
+      "type": "text",
+      "label": "Nombre",
+      "default": "Lucía Fernández"
+    },
+    "username": {
+      "type": "text",
+      "label": "Usuario",
+      "default": "@luciadiseña"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Diseñadora de producto. Construyo sistemas de diseño y prototipos con movimiento."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Ver perfil"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "default": "md"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "glass",
+        "bordered"
+      ],
+      "default": "default"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

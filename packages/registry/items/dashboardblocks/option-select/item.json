@@ -1,0 +1,64 @@
+{
+  "name": "option-select",
+  "title": "Option Select",
+  "description": "A select for one value from a list of options, each with an optional icon such as a flag, with a placeholder, built on the shadcn Select so its menu follows your style and font.",
+  "library": "dashboardblocks",
+  "categories": [
+    "input",
+    "menu",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "OptionSelect",
+  "files": [
+    "option-select.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/select"
+  ],
+  "props": {
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "id": {
+      "type": "text"
+    },
+    "name": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "default",
+        "sm"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

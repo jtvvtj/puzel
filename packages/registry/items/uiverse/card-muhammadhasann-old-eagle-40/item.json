@@ -1,0 +1,50 @@
+{
+  "name": "card-muhammadhasann-old-eagle-40",
+  "title": "Tarjeta Old Eagle",
+  "description": "Tarjeta de Uiverse.io creado por MuhammadHasann. Etiquetas: card, product, card template, cool card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "product",
+    "card template",
+    "cool card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardMuhammadhasannOldEagle40",
+  "files": [
+    "card-muhammadhasann-old-eagle-40.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Add to cart"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MuhammadHasann/old-eagle-40",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MuhammadHasann",
+    "attribution": "From Uiverse.io by MuhammadHasann"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

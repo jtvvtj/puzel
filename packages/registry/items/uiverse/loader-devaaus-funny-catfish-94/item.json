@@ -1,0 +1,47 @@
+{
+  "name": "loader-devaaus-funny-catfish-94",
+  "title": "Loader Funny Catfish",
+  "description": "Loader de Uiverse.io creado por devAaus. Etiquetas: loading, loader, spinner, colorful, circle loader, spin, multicolor, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "loader",
+    "spinner",
+    "colorful",
+    "circle loader",
+    "spin",
+    "multicolor",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderDevaausFunnyCatfish94",
+  "files": [
+    "loader-devaaus-funny-catfish-94.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/devAaus/funny-catfish-94",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "devAaus",
+    "attribution": "From Uiverse.io by devAaus"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

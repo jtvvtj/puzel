@@ -1,0 +1,75 @@
+.tgh-uiverse-card-bastiennnn-wicked-dog-68 .card {
+  width: 300px;
+  height: 400px;
+  margin: 0 auto;
+  background-color: #24233b;
+  border-radius: 8px;
+  z-index: 1;
+  box-shadow: 0px 10px 10px rgb(73, 70, 92);
+  transition: 0.5s;
+}
+
+.tgh-uiverse-card-bastiennnn-wicked-dog-68 .card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0px 10px 10px black;
+}
+
+.tgh-uiverse-card-bastiennnn-wicked-dog-68 .top {
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+}
+
+.tgh-uiverse-card-bastiennnn-wicked-dog-68 .circle {
+  padding: 0 4px;
+}
+
+.tgh-uiverse-card-bastiennnn-wicked-dog-68 .circle2 {
+  display: inline-block;
+  align-items: center;
+  width: 10px;
+  height: 10px;
+  padding: 1px;
+  border-radius: 5px;
+}
+
+.tgh-uiverse-card-bastiennnn-wicked-dog-68 .red {
+  background-color: #ff605c;
+}
+
+.tgh-uiverse-card-bastiennnn-wicked-dog-68 .yellow {
+  background-color: #ffbd44;
+}
+
+.tgh-uiverse-card-bastiennnn-wicked-dog-68 .green {
+  background-color: #00ca4e;
+}
+
+.tgh-uiverse-card-bastiennnn-wicked-dog-68 .header {
+  margin: 5px;
+  margin-top: 5px;
+  border-radius: 5px;
+}
+
+.tgh-uiverse-card-bastiennnn-wicked-dog-68 #title2 {
+  color: white;
+  padding-left: 50px;
+  font-size: 15px;
+}
+
+.tgh-uiverse-card-bastiennnn-wicked-dog-68 .code-container {
+  text-align: center;
+}
+.tgh-uiverse-card-bastiennnn-wicked-dog-68 #code {
+  width: 270px;
+  height: 350px;
+  resize: none;
+  background-color: rgb(73, 70, 92);
+  border-radius: 5px;
+  border: none;
+  color: white;
+  padding: 10px;
+}
+.tgh-uiverse-card-bastiennnn-wicked-dog-68 #code:focus {
+  outline: none !important;
+}

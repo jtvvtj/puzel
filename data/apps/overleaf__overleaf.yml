@@ -1,0 +1,71 @@
+id: overleaf__overleaf
+name: overleaf
+owner: overleaf
+repo: overleaf/overleaf
+url: https://github.com/overleaf/overleaf
+homepage: null
+description: A web-based collaborative LaTeX editor
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 18340
+  forks: 2109
+  openIssues: 153
+  pushedAt: 2026-09-17T13:21:12Z
+  createdAt: 2014-02-08T20:20:34Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - SCSS
+    - Java
+    - Pug
+    - Shell
+  latestRelease:
+    tag: v0.1.3
+    publishedAt: 2015-02-26T12:00:42Z
+  defaultBranch: main
+  headSha: e039ad26c5bf5422eb57b89fc7e57c75055e631d
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 8
+    criticalUnfixed: 0
+    high: 66
+    total: 190
+    deps: 3205
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 21.4
+  recency: 16
+  scorecard: 6
+  ci: 10
+  license: 8
+  forks: 4.4
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:42.714Z

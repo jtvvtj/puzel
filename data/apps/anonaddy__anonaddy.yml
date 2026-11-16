@@ -1,0 +1,76 @@
+id: anonaddy__anonaddy
+name: anonaddy
+owner: anonaddy
+repo: anonaddy/anonaddy
+url: https://github.com/anonaddy/anonaddy
+homepage: https://addy.io
+description: Anonymous email forwarding
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack:
+  - vue
+  - laravel
+  - tailwind
+  - vite
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4952
+  forks: 270
+  openIssues: 57
+  pushedAt: 2026-10-29T14:54:24Z
+  createdAt: 2019-06-21T13:38:57Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Vue
+    - Blade
+    - Dockerfile
+    - JavaScript
+    - HCL
+  latestRelease:
+    tag: v1.7.4
+    publishedAt: 2026-10-29T14:55:41Z
+  defaultBranch: master
+  headSha: 0315a78015ae8a0f0f5fbeccf1d53bae7b3d27cc
+  isTemplate: false
+  topics:
+    - privacy
+    - email
+    - pgp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 435
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 16.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:26.596Z

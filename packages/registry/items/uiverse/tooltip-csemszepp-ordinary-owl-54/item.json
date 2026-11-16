@@ -1,0 +1,49 @@
+{
+  "name": "tooltip-csemszepp-ordinary-owl-54",
+  "title": "Tooltip Ordinary Owl",
+  "description": "Tooltip de Uiverse.io creado por csemszepp. Etiquetas: tooltip, animation, minimalist.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "animation",
+    "minimalist"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipCsemszeppOrdinaryOwl54",
+  "files": [
+    "tooltip-csemszepp-ordinary-owl-54.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Notifications"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/csemszepp/ordinary-owl-54",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "csemszepp",
+    "attribution": "From Uiverse.io by csemszepp"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,83 @@
+id: pierre-emmanuelj__iptv-proxy
+name: iptv-proxy
+owner: pierre-emmanuelJ
+repo: pierre-emmanuelJ/iptv-proxy
+url: https://github.com/pierre-emmanuelJ/iptv-proxy
+homepage: null
+description: IPTV reverse proxy for M3U/M3U8 playlists and Xtream Codes accounts, with HLS. One binary or Docker container.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 753
+  forks: 212
+  openIssues: 1
+  pushedAt: 2026-11-09T09:32:14Z
+  createdAt: 2019-02-26T16:39:35Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Dockerfile
+  latestRelease:
+    tag: v4.7.3
+    publishedAt: 2026-11-09T09:37:37Z
+  defaultBranch: master
+  headSha: 7f93cc2721843382035bc18784e6635498c9ee6d
+  isTemplate: false
+  topics:
+    - golang
+    - go
+    - iptv
+    - m3u
+    - m3u8
+    - proxy
+    - iptv-smarter
+    - iptv-proxy
+    - xtream
+    - xtream-codes
+    - xtream-proxy
+    - docker
+    - docker-compose
+    - m3u-proxy
+    - hls
+    - reverse-proxy
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 8
+    deps: 43
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 9.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:20.170Z

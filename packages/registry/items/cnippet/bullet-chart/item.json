@@ -1,0 +1,54 @@
+{
+  "name": "bullet-chart",
+  "title": "Bullet Chart",
+  "description": "Compact bar comparing a value with a target over qualitative ranges",
+  "library": "cnippet",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "bullet chart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BulletChart",
+  "files": [
+    "bullet-chart.tsx",
+    "chart-utils.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "cnippet/chart"
+  ],
+  "props": {
+    "value": {
+      "type": "number"
+    },
+    "target": {
+      "type": "number"
+    },
+    "max": {
+      "type": "number"
+    },
+    "color": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/bullet-chart",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

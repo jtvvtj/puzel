@@ -1,0 +1,90 @@
+.tgh-uiverse-loader-lissy2019-fat-wasp-24 .absolute {
+  position: absolute;
+}
+
+.tgh-uiverse-loader-lissy2019-fat-wasp-24 .inline-block {
+  display: inline-block;
+}
+
+.tgh-uiverse-loader-lissy2019-fat-wasp-24 .loader {
+  display: flex;
+  margin: 0.25em 0;
+}
+
+.tgh-uiverse-loader-lissy2019-fat-wasp-24 .w-2 {
+  width: 0.5em;
+}
+
+.tgh-uiverse-loader-lissy2019-fat-wasp-24 .dash {
+  animation: dashArray-tgh-uiverse-loader-lissy2019-fat-wasp-24 2s ease-in-out infinite, dashOffset-tgh-uiverse-loader-lissy2019-fat-wasp-24 2s linear infinite;
+}
+
+.tgh-uiverse-loader-lissy2019-fat-wasp-24 .spin {
+  animation: spinDashArray-tgh-uiverse-loader-lissy2019-fat-wasp-24 2s ease-in-out infinite, spin-tgh-uiverse-loader-lissy2019-fat-wasp-24 8s ease-in-out infinite,
+    dashOffset-tgh-uiverse-loader-lissy2019-fat-wasp-24 2s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes dashArray-tgh-uiverse-loader-lissy2019-fat-wasp-24 {
+  0% {
+    stroke-dasharray: 0 1 359 0;
+  }
+
+  50% {
+    stroke-dasharray: 0 359 1 0;
+  }
+
+  100% {
+    stroke-dasharray: 359 1 0 0;
+  }
+}
+
+@keyframes spinDashArray-tgh-uiverse-loader-lissy2019-fat-wasp-24 {
+  0% {
+    stroke-dasharray: 270 90;
+  }
+
+  50% {
+    stroke-dasharray: 0 360;
+  }
+
+  100% {
+    stroke-dasharray: 250 90;
+  }
+}
+
+@keyframes dashOffset-tgh-uiverse-loader-lissy2019-fat-wasp-24 {
+  0% {
+    stroke-dashoffset: 385;
+  }
+
+  100% {
+    stroke-dashoffset: 5;
+  }
+}
+
+@keyframes spin-tgh-uiverse-loader-lissy2019-fat-wasp-24 {
+  0% {
+    rotate: 0deg;
+  }
+
+  12.5%,
+  25% {
+    rotate: 270deg;
+  }
+
+  37.5%,
+  50% {
+    rotate: 540deg;
+  }
+
+  62.5%,
+  75% {
+    rotate: 810deg;
+  }
+
+  87.5%,
+  100% {
+    rotate: 1080deg;
+  }
+}

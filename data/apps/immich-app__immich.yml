@@ -1,0 +1,98 @@
+id: immich-app__immich
+name: immich
+owner: immich-app
+repo: immich-app/immich
+url: https://github.com/immich-app/immich
+homepage: https://immich.app
+description: High performance self-hosted photo and video management solution.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories:
+  - media
+  - files
+stack:
+  - sveltekit
+  - svelte
+  - flutter
+  - nestjs
+  - typescript
+license: AGPL-3.0
+sources:
+  - top
+  - awesome-selfhosted
+  - awesome-sveltekit
+  - open-source-ios-apps
+  - github-search
+  - awesome-flutter
+metrics:
+  stars: 119109
+  forks: 7589
+  openIssues: 495
+  pushedAt: 2026-11-13T21:51:33Z
+  createdAt: 2022-02-03T15:56:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Dart
+    - Svelte
+    - Python
+    - Kotlin
+    - Swift
+  latestRelease:
+    tag: v3.4.1
+    publishedAt: 2026-11-11T18:27:16Z
+  defaultBranch: main
+  headSha: e5d6eb7be67834f59d90e4b7a86f5dec7ac9af86
+  isTemplate: false
+  topics:
+    - backup-tool
+    - mobile-app
+    - photo-gallery
+    - photos
+    - self-hosted
+    - videos
+    - flutter
+    - nestjs
+    - nodejs
+    - google-photos-alternative
+    - svelte
+    - sveltekit
+    - google-photos
+    - photos-management
+    - typescript
+    - javascript
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 42
+    total: 98
+    deps: 3346
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.842Z

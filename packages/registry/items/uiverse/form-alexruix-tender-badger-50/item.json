@@ -1,0 +1,48 @@
+{
+  "name": "form-alexruix-tender-badger-50",
+  "title": "Formulario Tender Badger",
+  "description": "Formulario de Uiverse.io creado por alexruix. Etiquetas: form, sign-up.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "sign-up"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormAlexruixTenderBadger50",
+  "files": [
+    "form-alexruix-tender-badger-50.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Sign up"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/alexruix/tender-badger-50",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "alexruix",
+    "attribution": "From Uiverse.io by alexruix"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

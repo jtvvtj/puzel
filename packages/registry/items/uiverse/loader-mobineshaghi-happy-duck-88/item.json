@@ -1,0 +1,43 @@
+{
+  "name": "loader-mobineshaghi-happy-duck-88",
+  "title": "Loader Happy Duck",
+  "description": "Loader de Uiverse.io creado por mobineshaghi. Etiquetas: loading, loader, mobile.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "loader",
+    "mobile"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderMobineshaghiHappyDuck88",
+  "files": [
+    "loader-mobineshaghi-happy-duck-88.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mobineshaghi/happy-duck-88",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mobineshaghi",
+    "attribution": "From Uiverse.io by mobineshaghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

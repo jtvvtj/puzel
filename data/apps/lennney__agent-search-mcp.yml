@@ -1,0 +1,84 @@
+id: lennney__agent-search-mcp
+name: agent-search-mcp
+owner: lennney
+repo: lennney/agent-search-mcp
+url: https://github.com/lennney/agent-search-mcp
+homepage: https://take-a-deep-breath0.com/en/agent-search-mcp
+description: Free-first Chinese and English web search MCP using zero-key sources and inspectable evidence.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 113
+  forks: 14
+  openIssues: 0
+  pushedAt: 2026-11-10T14:29:27Z
+  createdAt: 2026-06-22T11:54:37Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v3.2.1
+    publishedAt: 2026-08-11T19:30:36Z
+  defaultBranch: main
+  headSha: 95f4bd3159a415925b6afe2c288f834decb73adf
+  isTemplate: false
+  topics:
+    - mcp
+    - ai-agent
+    - chinese-search
+    - mcp-server
+    - self-hosted
+    - typescript
+    - web-search
+    - model-context-protocol
+    - claude
+    - codex
+    - cursor
+    - streamable-http
+    - token-efficient
+    - zero-api-key
+    - metasearch
+    - privacy-first
+    - search-aggregator
+    - web-scraping
+    - zero-config
+    - evidence-first
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:39.824Z

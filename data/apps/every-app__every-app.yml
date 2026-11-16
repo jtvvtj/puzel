@@ -1,0 +1,77 @@
+id: every-app__every-app
+name: every-app
+owner: every-app
+repo: every-app/every-app
+url: https://github.com/every-app/every-app
+homepage: https://everyapp.com
+description: Every app your business needs to grow.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 822
+  forks: 74
+  openIssues: 3
+  pushedAt: 2026-11-13T09:01:28Z
+  createdAt: 2025-11-13T16:39:38Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Swift
+    - MDX
+    - CSS
+    - Shell
+  latestRelease:
+    tag: gateway-v0.3.3
+    publishedAt: 2026-11-13T04:38:42Z
+  defaultBranch: main
+  headSha: 3ec9581af93121ead8cc86c8992db85858649f87
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude-code
+    - cloudflare-workers
+    - mcp
+    - saas-alternatives
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 19
+    deps: 1816
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 10.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:16.577Z

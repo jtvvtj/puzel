@@ -1,0 +1,93 @@
+id: matthiasn__lotti
+name: lotti
+owner: matthiasn
+repo: matthiasn/lotti
+url: https://github.com/matthiasn/lotti
+homepage: https://matthiasn.github.io/lotti/
+description: A private logbook with a staff of personal AI assistants. Agents read what you record and propose what to do next — you approve the changes. End-to-end encrypted sync between your own devices — servers only ever see ciphertext. Local AI optional.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - productivity
+  - ai
+  - health
+stack:
+  - flutter
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 1208
+  forks: 121
+  openIssues: 8
+  pushedAt: 2026-11-14T00:01:54Z
+  createdAt: 2016-03-16T15:01:59Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - MDX
+    - Python
+    - TLA
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: 1.1.98+4488
+    publishedAt: 2026-11-11T22:42:38Z
+  defaultBranch: main
+  headSha: f1c06323fe9f05879cdb36ba935c70f9d44df377
+  isTemplate: false
+  topics:
+    - time-tracker
+    - flutter
+    - ios
+    - linux-app
+    - macos
+    - android-app
+    - health
+    - speech-recognition
+    - ai
+    - local-first
+    - privacy
+    - task-management
+    - task-manager
+    - agentic-ai
+    - agentic-workflow
+    - matrix
+    - journaling
+    - agentic
+    - ai-agents
+    - end-to-end-encryption
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 4
+    deps: 1908
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 11.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:31.343Z

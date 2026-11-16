@@ -1,0 +1,52 @@
+{
+  "name": "button-cherie05-yellow-bobcat-58",
+  "title": "Botón Yellow Bobcat",
+  "description": "Botón de Uiverse.io creado por Cherie05. Etiquetas: simple, button, message, btn, #button, tailwind, tailwindbutton.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "button",
+    "message",
+    "btn",
+    "#button",
+    "tailwind",
+    "tailwindbutton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonCherie05YellowBobcat58",
+  "files": [
+    "button-cherie05-yellow-bobcat-58.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Cherie05/yellow-bobcat-58",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Cherie05",
+    "attribution": "From Uiverse.io by Cherie05"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

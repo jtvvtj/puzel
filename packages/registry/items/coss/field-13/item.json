@@ -1,0 +1,49 @@
+{
+  "name": "field-13",
+  "title": "Field with checkbox group",
+  "description": "Particle de Field de coss ui.",
+  "library": "coss",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "field",
+    "checkbox",
+    "checkbox group",
+    "fieldset",
+    "label",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Field13",
+  "files": [
+    "p-field-13.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/checkbox",
+    "coss/checkbox-group",
+    "coss/field",
+    "coss/fieldset"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

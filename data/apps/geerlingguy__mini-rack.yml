@@ -1,0 +1,57 @@
+id: geerlingguy__mini-rack
+name: mini-rack
+owner: geerlingguy
+repo: geerlingguy/mini-rack
+url: https://github.com/geerlingguy/mini-rack
+homepage: http://mini-rack.jeffgeerling.com/
+description: Miniature rack builds, for portable or compact Homelabs.
+kind: app
+platforms:
+  - web
+categories: []
+stack: []
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 4091
+  forks: 105
+  openIssues: 253
+  pushedAt: 2026-11-12T16:21:05Z
+  createdAt: 2024-12-18T02:18:25Z
+  primaryLanguage: null
+  languages: []
+  latestRelease: null
+  defaultBranch: master
+  headSha: 980d67cdaa4cae7abd2ef77b4b056f47bfcbcea6
+  isTemplate: false
+  topics:
+    - cluster
+    - edge
+    - homelab
+    - rackmount
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:16.049Z

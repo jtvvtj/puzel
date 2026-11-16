@@ -1,0 +1,85 @@
+id: modelflare-ai__anymodelbot
+name: AnyModelBot
+owner: modelflare-ai
+repo: modelflare-ai/AnyModelBot
+url: https://github.com/modelflare-ai/AnyModelBot
+homepage: https://anymodel.bot/
+description: "🤖 Open-source, local-first alternative to Grok Bot, OpenAI dots and Claude Duet. Your own AI bots on any model: GPT, Claude, Gemini, Grok, DeepSeek, Kimi, GLM and 70+ more through one Modelflare key. Reach them in the app, WeChat or Feishu; they remember you, work in the background, run commands and use your computer. Pay per use."
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+stack:
+  - electron
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3711
+  forks: 51
+  openIssues: 2
+  pushedAt: 2026-11-14T05:05:36Z
+  createdAt: 2026-10-27T08:51:18Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Astro
+    - HTML
+  latestRelease:
+    tag: v0.1.34
+    publishedAt: 2026-11-14T05:20:22Z
+  defaultBranch: master
+  headSha: 2e81f0ce96ddc4a29feb5b9d62eaf54f18439aba
+  isTemplate: false
+  topics:
+    - ai-agent
+    - computer-use
+    - desktop-app
+    - electron
+    - feishu
+    - llm
+    - local-first
+    - modelflare
+    - openai-compatible
+    - wechat
+    - ai-assistant
+    - chatbot
+    - claude
+    - deepseek
+    - gemini
+    - gpt
+    - grok
+    - multi-model
+    - personal-ai-agent
+    - dsh
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:46.109Z

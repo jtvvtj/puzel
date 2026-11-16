@@ -1,0 +1,83 @@
+id: artokun__comfyui-mcp
+name: comfyui-mcp
+owner: artokun
+repo: artokun/comfyui-mcp
+url: https://github.com/artokun/comfyui-mcp
+homepage: https://comfyui-mcp.artokun.io/docs
+description: Local-first, agent-native control plane for ComfyUI — MCP server + sidebar agent that generates images, video & audio, authors and runs workflows, and edits your live graph in natural language on ANY LLM (Claude, ChatGPT, Gemini, offline Ollama, or any hosted model). 178 tools, 36 AI skills, 55 installer packs. Local, LAN, VPS, or Comfy Cloud.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 924
+  forks: 147
+  openIssues: 78
+  pushedAt: 2026-11-09T09:32:15Z
+  createdAt: 2026-02-15T17:08:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Batchfile
+    - Shell
+  latestRelease:
+    tag: v0.52.206
+    publishedAt: 2026-10-14T15:39:15Z
+  defaultBranch: main
+  headSha: 707474d24d0d251ba04a1bebdf86620cef2eaa8b
+  isTemplate: false
+  topics:
+    - agent-skills
+    - ai-agent
+    - claude-code
+    - claude-plugin
+    - comfyui
+    - comfyui-extension
+    - flux
+    - image-generation
+    - mcp
+    - mcp-server
+    - model-context-protocol
+    - stable-diffusion
+    - video-generation
+    - local-first
+    - wan
+    - comfyui-mcp
+    - comfyui-mcp-server
+    - offline
+    - ollama
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:09.603Z

@@ -1,0 +1,84 @@
+id: mxsm__rocketmq-rust
+name: rocketmq-rust
+owner: mxsm
+repo: mxsm/rocketmq-rust
+url: https://github.com/mxsm/rocketmq-rust
+homepage: https://rocketmqrust.com
+description: 🚀 Apache RocketMQ built in Rust 🦀 — faster, safer, and more memory-efficient. Powering high-performance messaging for the AI era, with AI Agent, MCP, and AI-SRE capabilities.
+kind: app
+platforms:
+  - desktop
+categories:
+  - chat
+  - ai
+stack:
+  - tauri
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1545
+  forks: 298
+  openIssues: 16
+  pushedAt: 2026-11-14T02:06:55Z
+  createdAt: 2023-12-13T09:39:05Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Python
+    - PowerShell
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-10-01T00:20:30Z
+  defaultBranch: main
+  headSha: 759635451b032a1b0a22be9c933b82f2e0516fb6
+  isTemplate: false
+  topics:
+    - rocketmq
+    - rust
+    - cloud-native
+    - rocketmq-rust
+    - messaging
+    - rocketmq-rust-client
+    - rocketmq-rust-sdk
+    - tauri
+    - ai-sre
+    - mcp
+    - mcp-server
+    - mcp-tools
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 44
+    total: 205
+    deps: 3635
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 12.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:15.344Z

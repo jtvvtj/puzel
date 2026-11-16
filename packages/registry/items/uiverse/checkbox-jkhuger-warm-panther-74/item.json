@@ -1,0 +1,49 @@
+{
+  "name": "checkbox-jkhuger-warm-panther-74",
+  "title": "Checkbox Warm Panther",
+  "description": "Checkbox de Uiverse.io creado por JkHuger. Etiquetas: checkbox, todo.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "todo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxJkhugerWarmPanther74",
+  "files": [
+    "checkbox-jkhuger-warm-panther-74.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Cheese"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JkHuger/warm-panther-74",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JkHuger",
+    "attribution": "From Uiverse.io by JkHuger"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

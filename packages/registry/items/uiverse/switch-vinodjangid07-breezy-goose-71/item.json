@@ -1,0 +1,47 @@
+{
+  "name": "switch-vinodjangid07-breezy-goose-71",
+  "title": "Interruptor Breezy Goose",
+  "description": "Interruptor de Uiverse.io creado por vinodjangid07. Etiquetas: animation, switch, toggle, click, save, pin, bookmark.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "switch",
+    "toggle",
+    "click",
+    "save",
+    "pin",
+    "bookmark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchVinodjangid07BreezyGoose71",
+  "files": [
+    "switch-vinodjangid07-breezy-goose-71.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vinodjangid07/breezy-goose-71",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vinodjangid07",
+    "attribution": "From Uiverse.io by vinodjangid07"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

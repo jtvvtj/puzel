@@ -1,0 +1,67 @@
+{
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "Placeholder pulsante (rounded / sharp / circular) y SkeletonText.",
+  "library": "gluestack",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Skeleton",
+  "files": [
+    "skeleton.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box"
+  ],
+  "props": {
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "rounded",
+        "sharp",
+        "circular"
+      ],
+      "default": "rounded"
+    },
+    "width": {
+      "type": "text",
+      "label": "Ancho",
+      "default": "100%"
+    },
+    "height": {
+      "type": "number",
+      "label": "Alto",
+      "default": 80
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/skeleton",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,74 @@
+{
+  "name": "hero-18",
+  "title": "Hero 18",
+  "description": "Componente Hero 18 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "hero"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero18",
+  "files": [
+    "hero-18.tsx",
+    "logo-icon.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "brandName": {
+      "type": "text"
+    },
+    "headingPrefix": {
+      "type": "text"
+    },
+    "headingMiddle": {
+      "type": "text"
+    },
+    "headingHighlight": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "searchPlaceholder": {
+      "type": "text"
+    },
+    "searchButtonLabel": {
+      "type": "text"
+    },
+    "searchAction": {
+      "type": "text"
+    },
+    "ctaLabel": {
+      "type": "text"
+    },
+    "ctaHref": {
+      "type": "text"
+    },
+    "backgroundImage": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

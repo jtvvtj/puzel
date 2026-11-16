@@ -1,0 +1,79 @@
+id: ythx-101__ask-search
+name: ask-search
+owner: ythx-101
+repo: ythx-101/ask-search
+url: https://github.com/ythx-101/ask-search
+homepage: null
+description: "Self-hosted web search for AI agents: a CLI + MCP server that wraps SearxNG to aggregate Google, Bing, DuckDuckGo, Brave and more — no API key, no paid search API. Works with Claude Code, OpenClaw, Antigravity and any shell; optional Tavily backend. 给 AI Agent 用的自托管联网搜索（SearxNG）。"
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 540
+  forks: 46
+  openIssues: 1
+  pushedAt: 2026-11-12T18:58:47Z
+  createdAt: 2026-03-09T12:35:42Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-03-09T12:35:58Z
+  defaultBranch: master
+  headSha: 901c1ec1f80704a0b0556c9281826d8b047ac581
+  isTemplate: false
+  topics:
+    - agent-skills
+    - ai-agent-tools
+    - ai-agents
+    - claude-code
+    - docker-compose
+    - llm-tools
+    - mcp
+    - mcp-server
+    - metasearch
+    - model-context-protocol
+    - openclaw
+    - privacy
+    - python
+    - search-cli
+    - searxng
+    - self-hosted
+    - tavily
+    - web-search
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:42.239Z

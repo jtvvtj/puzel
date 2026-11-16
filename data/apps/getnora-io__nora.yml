@@ -1,0 +1,91 @@
+id: getnora-io__nora
+name: nora
+owner: getnora-io
+repo: getnora-io/nora
+url: https://github.com/getnora-io/nora
+homepage: https://getnora.dev
+description: "Self-hosted artifact registry and pull-through cache in one binary. 17 formats: Docker/OCI, Maven, npm, PyPI, Cargo, Go, Raw, RubyGems, Terraform, Ansible Galaxy, NuGet, Pub, Conan, CPAN, RPM, Debian/APT, Hugging Face. No database, about 15 MB RAM idle, supply-chain curation built in."
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rust
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 382
+  forks: 47
+  openIssues: 50
+  pushedAt: 2026-11-13T07:39:07Z
+  createdAt: 2026-01-25T16:13:37Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - TypeScript
+    - Python
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v1.4.4
+    publishedAt: 2026-11-07T12:19:32Z
+  defaultBranch: main
+  headSha: 6faa5fbd37249256f839c1c98e58013eb530bb60
+  isTemplate: false
+  topics:
+    - artifact-registry
+    - artifactory-alternative
+    - docker-registry
+    - maven-repository
+    - nexus-alternative
+    - npm-registry
+    - air-gapped
+    - supply-chain-security
+    - cargo-registry
+    - oci-registry
+    - self-hosted
+    - pypi-registry
+    - nuget
+    - terraform-registry
+    - goproxy
+    - container-registry
+    - huggingface
+    - package-registry
+    - pull-through-cache
+    - rust
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 8.3
+  scorecardDate: 2026-11-13T07:39:18Z
+  scorecardVulns: 6
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 5
+    deps: 495
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 7.4
+  recency: 20
+  scorecard: 12.5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:06.496Z

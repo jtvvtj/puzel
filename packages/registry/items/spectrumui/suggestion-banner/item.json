@@ -1,0 +1,51 @@
+{
+  "name": "suggestion-banner",
+  "title": "Suggestion Banner",
+  "description": "An inline AI suggestion with apply and dismiss.",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SuggestionBanner",
+  "files": [
+    "suggestion-banner.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "suggestion": {
+      "type": "text",
+      "default": "Flag Meridian Lines in the weekly carrier report"
+    },
+    "detail": {
+      "type": "text",
+      "default": "Based on the SLA breach found on the Rotterdam–Felixstowe lane."
+    },
+    "applyLabel": {
+      "type": "text",
+      "default": "Apply"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

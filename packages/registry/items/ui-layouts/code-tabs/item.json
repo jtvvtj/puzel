@@ -1,0 +1,46 @@
+{
+  "name": "code-tabs",
+  "title": "Code Tabs",
+  "description": "Adaptado sin shiki: el código se muestra sin resaltado de sintaxis.",
+  "library": "ui-layouts",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CodeTabs",
+  "files": [
+    "code-tabs.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/tabs",
+    "ui-layouts/code-block-comp"
+  ],
+  "props": {
+    "defaultValue": {
+      "type": "text",
+      "label": "Pestaña inicial",
+      "default": "npm"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/code-tabs",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

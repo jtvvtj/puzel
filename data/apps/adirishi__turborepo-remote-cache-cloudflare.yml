@@ -1,0 +1,75 @@
+id: adirishi__turborepo-remote-cache-cloudflare
+name: turborepo-remote-cache-cloudflare
+owner: AdiRishi
+repo: AdiRishi/turborepo-remote-cache-cloudflare
+url: https://github.com/AdiRishi/turborepo-remote-cache-cloudflare
+homepage: https://turborepo-remote-cache.dev
+description: A Turborepo remote cache that you host on Cloudflare Workers, AWS Lambda, Vercel, Netlify, Node.js, Bun, or Deno. Artifacts stay in your storage, and a dashboard shows the build time the cache saves.
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 247
+  forks: 80
+  openIssues: 0
+  pushedAt: 2026-11-11T12:56:56Z
+  createdAt: 2023-04-03T13:53:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - Astro
+    - Shell
+  latestRelease:
+    tag: "@turborepo-remote-cache/api@5.3.2"
+    publishedAt: 2026-11-11T12:56:57Z
+  defaultBranch: master
+  headSha: 835d33d7522fc66d290e9109352a0c5ed3f40d06
+  isTemplate: false
+  topics:
+    - cloudflare-r2
+    - cloudflare-workers
+    - remote-caching
+    - serverless
+    - turborepo
+    - vercel
+    - cloudflare-kv
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 6
+    deps: 1349
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:43:33.798Z

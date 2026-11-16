@@ -1,0 +1,83 @@
+id: lutzroeder__netron
+name: netron
+owner: lutzroeder
+repo: lutzroeder/netron
+url: https://github.com/lutzroeder/netron
+homepage: https://netron.app
+description: Visualizer for neural network, deep learning and machine learning models
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - analytics
+  - ai
+  - education
+stack:
+  - electron
+license: MIT
+sources:
+  - awesome-selfhosted
+  - awesome-electron
+metrics:
+  stars: 33691
+  forks: 3200
+  openIssues: 16
+  pushedAt: 2026-11-13T19:13:24Z
+  createdAt: 2010-12-26T12:53:43Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - Shell
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v9.3.5
+    publishedAt: 2026-11-06T20:08:43Z
+  defaultBranch: main
+  headSha: 37db770f8e19f5bb30599734ccfa8b0db42dc01a
+  isTemplate: false
+  topics:
+    - neural-network
+    - deep-learning
+    - machine-learning
+    - deeplearning
+    - machinelearning
+    - ai
+    - ml
+    - visualizer
+    - onnx
+    - keras
+    - tensorflow
+    - tensorflow-lite
+    - coreml
+    - pytorch
+    - numpy
+    - safetensors
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 23.6
+  recency: 20
+  scorecard: 6.1
+  ci: 10
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:51.735Z

@@ -1,0 +1,55 @@
+{
+  "name": "menubar",
+  "title": "Menubar",
+  "description": "Barra de menús (Archivo, Editar, Ver…) con un menú abierto a la vez, atajos, casillas y radios.",
+  "library": "rn-reusables",
+  "categories": [
+    "menu",
+    "navigation"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Menubar",
+  "files": [
+    "menubar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "rn-reusables/text",
+    "rn-reusables/popover",
+    "rn-reusables/dropdown-menu"
+  ],
+  "props": {
+    "defaultValue": {
+      "type": "text",
+      "label": "Menú abierto al inicio",
+      "default": "archivo"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactnativereusables.com/docs/components/menubar",
+    "repo": "https://github.com/founded-labs/react-native-reusables",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Founded Labs (React Native Reusables)",
+    "attribution": "Port a StyleSheet (sin NativeWind) de Founded Labs (React Native Reusables), licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

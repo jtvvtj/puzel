@@ -1,0 +1,80 @@
+id: oldwinter__knowledge-garden
+name: knowledge-garden
+owner: oldwinter
+repo: oldwinter/knowledge-garden
+url: https://github.com/oldwinter/knowledge-garden
+homepage: https://oldwinter.top
+description: 我的第二大脑 second brain，我的数字花园 digital garden，用obsidian双链笔记软件写作而成
+kind: template
+platforms:
+  - web
+categories:
+  - docs
+  - design
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2466
+  forks: 136
+  openIssues: 0
+  pushedAt: 2026-11-08T16:45:57Z
+  createdAt: 2022-05-10T13:16:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: v2.0
+    publishedAt: 2025-07-11T09:03:05Z
+  defaultBranch: main
+  headSha: f37f4db8d1a7f59ca46923132f0a4eb63fa6d701
+  isTemplate: true
+  topics:
+    - digital-garden
+    - logseq
+    - obsidian
+    - second-brain
+    - markdown
+    - notes
+    - vscode
+    - pkm
+    - knowledge-base
+    - local-first
+    - privacy-first
+    - anki-cards
+    - evergreen-notes
+    - spaced-repetition
+    - base
+    - canvas
+    - moc
+    - para
+    - tana
+    - focus
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 14.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:09.823Z

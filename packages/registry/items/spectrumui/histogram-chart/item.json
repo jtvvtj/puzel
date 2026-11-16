@@ -1,0 +1,54 @@
+{
+  "name": "histogram-chart",
+  "title": "Histogram",
+  "description": "A distribution of raw samples binned on nice edges, with p50 / p95 / p99 pinned onto the plot — the chart that shows the tail your average hides.",
+  "library": "spectrumui",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HistogramChart",
+  "files": [
+    "histogram-chart.tsx",
+    "chart-engine.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text",
+      "default": "API latency"
+    },
+    "tailCutoff": {
+      "type": "number",
+      "default": 99
+    },
+    "bins": {
+      "type": "number",
+      "default": 26
+    },
+    "height": {
+      "type": "number",
+      "default": 320
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

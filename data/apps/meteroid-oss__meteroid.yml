@@ -1,0 +1,87 @@
+id: meteroid-oss__meteroid
+name: meteroid
+owner: meteroid-oss
+repo: meteroid-oss/meteroid
+url: https://github.com/meteroid-oss/meteroid
+homepage: https://meteroid.com
+description: Open-source Pricing and Billing Infrastructure 🚀 Subscription management, Invoicing, Pricing, Usage-based billing, Cost limiting, Grandfathering, Experiments, Revenue analytics & Actionable insights
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - analytics
+  - finance
+stack:
+  - rust
+  - stripe
+  - typescript
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1360
+  forks: 87
+  openIssues: 4
+  pushedAt: 2026-11-13T21:42:02Z
+  createdAt: 2023-07-13T16:30:42Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - PLpgSQL
+    - Fluent
+    - Typst
+    - Dockerfile
+  latestRelease:
+    tag: v2.2.3
+    publishedAt: 2026-11-13T19:34:29Z
+  defaultBranch: main
+  headSha: 8c427f96eb1083c8828982df09acac1a2e8921dc
+  isTemplate: false
+  topics:
+    - billing
+    - invoicing
+    - plg
+    - revenue
+    - saas
+    - stripe
+    - analytics
+    - api
+    - clickhouse
+    - metering
+    - payments
+    - pricing
+    - rust
+    - self-hosted
+    - typescript
+    - usage-based-billing
+    - subscriptions
+    - modern-data-stack
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:43.299Z

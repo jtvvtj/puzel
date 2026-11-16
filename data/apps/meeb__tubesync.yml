@@ -1,0 +1,71 @@
+id: meeb__tubesync
+name: tubesync
+owner: meeb
+repo: meeb/tubesync
+url: https://github.com/meeb/tubesync
+homepage: null
+description: Syncs YouTube channels and playlists to a locally hosted media server
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2811
+  forks: 178
+  openIssues: 56
+  pushedAt: 2026-11-10T15:20:32Z
+  createdAt: 2020-11-22T06:33:42Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - SCSS
+    - CSS
+    - HTML
+    - TypeScript
+    - Dockerfile
+  latestRelease:
+    tag: v0.19.0
+    publishedAt: 2026-11-03T13:45:18Z
+  defaultBranch: main
+  headSha: 5b38cb5270805613bac4475e66f03d2cf0eecee4
+  isTemplate: false
+  topics:
+    - youtube
+    - youtube-dl
+    - pvr
+    - media-server
+    - plex
+    - tubesync
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 14.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:44.619Z

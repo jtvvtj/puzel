@@ -1,0 +1,48 @@
+{
+  "name": "loader-smit-prajapati-tricky-turtle-16",
+  "title": "Loader Tricky Turtle",
+  "description": "Loader de Uiverse.io creado por Smit-Prajapati. Etiquetas: loader, dark, animated, loader, black, minimalist, circle, modern.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "dark",
+    "animated",
+    "loader",
+    "black",
+    "minimalist",
+    "circle",
+    "modern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSmitPrajapatiTrickyTurtle16",
+  "files": [
+    "loader-smit-prajapati-tricky-turtle-16.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Smit-Prajapati/tricky-turtle-16",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Smit-Prajapati",
+    "attribution": "From Uiverse.io by Smit-Prajapati"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

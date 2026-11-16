@@ -1,0 +1,92 @@
+id: friesi23__mhabit
+name: mhabit
+owner: FriesI23
+repo: FriesI23/mhabit
+url: https://github.com/FriesI23/mhabit
+homepage: https://github.com/FriesI23/mhabit
+description: Open-source Flutter habit tracker with smart scoring, WebDAV sync, local-first storage, privacy-focused design, and support for Android, iOS, Windows, macOS, and Linux.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - productivity
+stack:
+  - flutter
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - open-source-ios-apps
+  - awesome-flutter
+metrics:
+  stars: 1693
+  forks: 106
+  openIssues: 94
+  pushedAt: 2026-11-13T16:01:06Z
+  createdAt: 2023-04-26T00:03:15Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - C++
+    - Swift
+    - Python
+    - Shell
+    - C
+  latestRelease:
+    tag: v1.27.18+207
+    publishedAt: 2026-11-02T00:45:29Z
+  defaultBranch: main
+  headSha: 55cb09181cff2ce582278a861590a476cfe5d929
+  isTemplate: false
+  topics:
+    - android
+    - dart
+    - flutter
+    - habit-tracking
+    - micro-habit
+    - cross-platform
+    - goal-tracking
+    - habit-tracker
+    - ios
+    - linux
+    - local-first
+    - macos
+    - material3
+    - offline-first
+    - open-source
+    - privacy-focused
+    - productivity
+    - self-improvement
+    - webdav
+    - windows
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 13
+    deps: 395
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:48.726Z

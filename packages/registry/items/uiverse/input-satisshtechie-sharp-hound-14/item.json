@@ -1,0 +1,50 @@
+{
+  "name": "input-satisshtechie-sharp-hound-14",
+  "title": "Campo Sharp Hound",
+  "description": "Campo de Uiverse.io creado por satisshTechie. Etiquetas: slider, progress bar, input, range.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "slider",
+    "progress bar",
+    "input",
+    "range"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputSatisshtechieSharpHound14",
+  "files": [
+    "input-satisshtechie-sharp-hound-14.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "50px"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/satisshTechie/sharp-hound-14",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "satisshTechie",
+    "attribution": "From Uiverse.io by satisshTechie"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,71 @@
+id: stepaniah__port-light
+name: port-light
+owner: StepaniaH
+repo: StepaniaH/port-light
+url: https://github.com/StepaniaH/port-light
+homepage: https://portlight.stepaniah.me/
+description: A web dashboard that shows your server's port usage as a traffic-light grid. Built for homelabbers who run many Docker Compose stacks and keep forgetting which port is taken.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+stack:
+  - fastapi
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 66
+  forks: 2
+  openIssues: 0
+  pushedAt: 2026-11-01T19:27:14Z
+  createdAt: 2026-07-21T14:38:21Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v0.8.5
+    publishedAt: 2026-10-03T07:49:36Z
+  defaultBranch: main
+  headSha: bb25515f2e48f79c52ea9e174e6f0d1fe39e49ef
+  isTemplate: false
+  topics:
+    - dashboard
+    - docker
+    - docker-compose
+    - fastapi
+    - homelab
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:00.165Z

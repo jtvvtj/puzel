@@ -1,0 +1,216 @@
+{
+  "name": "tracker",
+  "title": "Tracker",
+  "description": "Barra de bloques de estado (uptime) con tooltip por bloque.",
+  "library": "tremor",
+  "categories": [
+    "chart",
+    "dashboard",
+    "feedback"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tracker",
+  "files": [
+    "tracker.tsx",
+    "tremor-utils.ts"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "hoverEffect": {
+      "type": "boolean",
+      "label": "Efecto hover",
+      "default": true
+    }
+  },
+  "defaultProps": {
+    "data": [
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-red-500",
+        "tooltip": "Caída"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-red-500",
+        "tooltip": "Caída"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-amber-500",
+        "tooltip": "Degradado"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      },
+      {
+        "color": "bg-emerald-500",
+        "tooltip": "Operativo"
+      }
+    ],
+    "className": "w-96"
+  },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/visualizations/tracker",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

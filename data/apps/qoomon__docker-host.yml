@@ -1,0 +1,77 @@
+id: qoomon__docker-host
+name: docker-host
+owner: qoomon
+repo: qoomon/docker-host
+url: https://github.com/qoomon/docker-host
+homepage: null
+description: A docker sidecar container to forward all traffic to local docker host or any other host
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1166
+  forks: 87
+  openIssues: 0
+  pushedAt: 2026-10-28T07:37:28Z
+  createdAt: 2017-10-20T12:44:11Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v3.5.2
+    publishedAt: 2026-09-22T14:43:06Z
+  defaultBranch: master
+  headSha: f4581d7c7a661dc0956d570accb0c8d887e72fc8
+  isTemplate: false
+  topics:
+    - docker
+    - host
+    - connection
+    - access
+    - firewall
+    - port-forwarding
+    - tunnel
+    - docker-compose
+    - macos
+    - linux
+    - dockerhost
+    - localhost
+    - egress
+    - nat
+    - iptables
+    - polyfill
+    - internal
+    - sidecar
+    - nftables
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 3.3
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 4.9
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:09.374Z

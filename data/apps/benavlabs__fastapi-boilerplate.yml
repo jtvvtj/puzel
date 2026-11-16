@@ -1,0 +1,83 @@
+id: benavlabs__fastapi-boilerplate
+name: FastAPI-boilerplate
+owner: benavlabs
+repo: benavlabs/FastAPI-boilerplate
+url: https://github.com/benavlabs/FastAPI-boilerplate
+homepage: https://benavlabs.github.io/FastAPI-boilerplate/
+description: An extendable async API using FastAPI, Pydantic V2, SQLAlchemy 2.0, PostgreSQL and Redis.
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - fastapi
+  - postgres
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2112
+  forks: 314
+  openIssues: 1
+  pushedAt: 2026-11-04T20:05:26Z
+  createdAt: 2023-09-21T21:57:50Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jinja
+    - Dockerfile
+    - Mako
+  latestRelease:
+    tag: v0.20.0
+    publishedAt: 2026-10-25T05:55:03Z
+  defaultBranch: main
+  headSha: 2d0ca1a79a09f6b4ec2c23520d6d63496536489a
+  isTemplate: true
+  topics:
+    - alembic
+    - api
+    - async
+    - docker
+    - fastapi
+    - fastapi-boilerplate
+    - postgres
+    - pydantic-v2
+    - python
+    - sqlalchemy
+    - uvicorn
+    - cache
+    - redis
+    - arq
+    - docker-compose
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 2
+    deps: 121
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:00.460Z

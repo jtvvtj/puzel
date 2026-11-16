@@ -1,0 +1,90 @@
+id: liberusoftware__project-ecommerce-laravel-filament
+name: project-ecommerce-laravel-filament
+owner: liberusoftware
+repo: liberusoftware/project-ecommerce-laravel-filament
+url: https://github.com/liberusoftware/project-ecommerce-laravel-filament
+homepage: https://www.facebook.com/liberusoftware
+description: Ecommerce system written in Laravel 13 / PHP 8.5 using Filament 5 and Livewire 4. Online shop system alternative to Magento or WooCommerce or Shopify or CubeCart etc
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+  - ai
+stack:
+  - laravel
+  - tailwind
+  - vite
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 194
+  forks: 72
+  openIssues: 75
+  pushedAt: 2026-11-13T14:18:37Z
+  createdAt: 2024-02-04T14:39:44Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - Shell
+    - CSS
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v2.1.2
+    publishedAt: 2026-11-06T01:30:56Z
+  defaultBranch: main
+  headSha: 70335f47d159b9343cacaf1ea8a1c01d8e1697d6
+  isTemplate: false
+  topics:
+    - ecommerce
+    - ecommerce-api
+    - ecommerce-application
+    - ecommerce-framework
+    - ecommerce-platform
+    - ecommerce-shopping-solution
+    - ecommerce-site
+    - ecommerce-store
+    - ecommerce-website
+    - laravel
+    - livewire
+    - livewire3
+    - php
+    - php8
+    - laravel13x
+    - php85
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 370
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 4.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:05:22.550Z

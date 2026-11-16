@@ -1,0 +1,98 @@
+id: matt1398__claude-devtools
+name: claude-devtools
+owner: matt1398
+repo: matt1398/claude-devtools
+url: https://github.com/matt1398/claude-devtools
+homepage: https://claude-dev.tools
+description: The missing DevTools for Claude Code — inspect session logs, tool calls, token usage, subagents, and context window in a visual UI. Free, open source.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - analytics
+  - devtools
+  - ai
+stack:
+  - react
+  - electron
+  - fastify
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4039
+  forks: 310
+  openIssues: 36
+  pushedAt: 2026-09-26T07:43:48Z
+  createdAt: 2026-02-07T13:17:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v0.5.0
+    publishedAt: 2026-05-13T09:10:52Z
+  defaultBranch: main
+  headSha: 1486f2042c87bb547a4e34808ab54ab34a33f132
+  isTemplate: false
+  topics:
+    - ai
+    - ai-tools
+    - claude
+    - claude-code
+    - desktop-app
+    - developer-tools
+    - electron
+    - typescript
+    - ai-agent
+    - ai-debugging
+    - anthropic
+    - claude-code-tools
+    - debugging
+    - devtools
+    - llm
+    - macos-app
+    - observability
+    - open-source
+    - session-viewer
+    - token-usage
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 7
+    criticalUnfixed: 0
+    high: 78
+    total: 177
+    deps: 1236
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 15.9
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:46.109Z

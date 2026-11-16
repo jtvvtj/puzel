@@ -1,0 +1,70 @@
+id: openlistteam__openlist-desktop
+name: OpenList-Desktop
+owner: OpenListTeam
+repo: OpenListTeam/OpenList-Desktop
+url: https://github.com/OpenListTeam/OpenList-Desktop
+homepage: null
+description: A desktop application for OpenList
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - vue
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1570
+  forks: 78
+  openIssues: 8
+  pushedAt: 2026-11-13T23:44:18Z
+  createdAt: 2025-06-25T07:07:36Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - Rust
+    - TypeScript
+    - NSIS
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v0.9.1
+    publishedAt: 2026-07-26T03:49:04Z
+  defaultBranch: main
+  headSha: bc3389cb247e44b6c9ab963794b70e5e22551cc3
+  isTemplate: false
+  topics:
+    - openlist
+    - tauri
+    - vuejs
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:15.344Z

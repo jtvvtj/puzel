@@ -1,0 +1,74 @@
+id: touchai-org__touchai
+name: TouchAI
+owner: TouchAI-org
+repo: TouchAI-org/TouchAI
+url: https://github.com/TouchAI-org/TouchAI
+homepage: https://Touch-AI.org
+description: Your desktop AI agent, always ready
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - vue
+  - tauri
+  - typescript
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 63
+  forks: 26
+  openIssues: 56
+  pushedAt: 2026-11-14T08:38:49Z
+  createdAt: 2025-12-15T07:55:21Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Vue
+    - JavaScript
+    - HTML
+    - Astro
+  latestRelease:
+    tag: v1.2.2
+    publishedAt: 2026-10-07T17:45:07Z
+  defaultBranch: main
+  headSha: ae6aadc68610c8d320678ce2e42e380191a015ab
+  isTemplate: false
+  topics:
+    - agent
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 24
+    deps: 2279
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 0.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:01.926Z

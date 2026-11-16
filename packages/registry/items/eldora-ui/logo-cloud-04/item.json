@@ -1,0 +1,43 @@
+{
+  "name": "logo-cloud-04",
+  "title": "Logo Cloud 04",
+  "description": "A logo cloud with motion.",
+  "library": "eldora-ui",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LogoCloud04",
+  "files": [
+    "logo-cloud-04.tsx",
+    "logo-cloud-04-2.tsx",
+    "animated-logo-column.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [
+    "motion/react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/blocks",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

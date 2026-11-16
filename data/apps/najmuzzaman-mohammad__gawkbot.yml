@@ -1,0 +1,80 @@
+id: najmuzzaman-mohammad__gawkbot
+name: gawkbot
+owner: najmuzzaman-mohammad
+repo: najmuzzaman-mohammad/gawkbot
+url: https://github.com/najmuzzaman-mohammad/gawkbot
+homepage: https://gawk.bot
+description: open source grok bot. gawk bots automate your menial work via AI models and build you microapps to manage the outcome, so that you have a false sense of control.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - go
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1573
+  forks: 145
+  openIssues: 42
+  pushedAt: 2026-11-01T18:46:46Z
+  createdAt: 2026-03-25T13:27:01Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - CSS
+    - Shell
+    - HTML
+    - Swift
+  latestRelease:
+    tag: v0.240.1
+    publishedAt: 2026-10-10T23:05:52Z
+  defaultBranch: main
+  headSha: 84af42b16651a63efc2d95f9f401d2c4918bbde5
+  isTemplate: false
+  topics:
+    - agents
+    - autonomous-agents
+    - claude-code
+    - knowledge-graph
+    - grokbot
+    - ai-agents
+    - ai-teammates
+    - codex
+    - grok-bot
+    - grok-bot-alternative
+    - local-llm
+    - microapps
+    - open-source
+    - self-hosted
+    - workflow-automation
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:35.562Z

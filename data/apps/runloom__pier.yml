@@ -1,0 +1,83 @@
+id: runloom__pier
+name: pier
+owner: runloom
+repo: runloom/pier
+url: https://github.com/runloom/pier
+homepage: https://pier.codes
+description: 几个 AI 终端开着，谁在等你一眼能看见。Claude Code、Codex 还在原来的终端里，旁边就能改文件、看 Git。macOS 本地工作台。
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+  - ai
+stack:
+  - svelte
+  - react
+  - vue
+  - solid
+  - electron
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 694
+  forks: 79
+  openIssues: 0
+  pushedAt: 2026-11-12T05:17:32Z
+  createdAt: 2026-06-22T07:31:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Swift
+    - Shell
+    - CSS
+    - Objective-C++
+  latestRelease:
+    tag: v0.1.59
+    publishedAt: 2026-11-12T05:37:41Z
+  defaultBranch: main
+  headSha: a5ae14a464b3a5acd4305739ef5d5c728d847de0
+  isTemplate: false
+  topics:
+    - ai
+    - claude-code
+    - developer-tools
+    - electron
+    - ghostty
+    - git
+    - macos
+    - terminal
+    - codex
+    - runloom
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 9.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:32.744Z

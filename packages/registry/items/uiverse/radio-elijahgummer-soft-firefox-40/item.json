@@ -1,0 +1,55 @@
+{
+  "name": "radio-elijahgummer-soft-firefox-40",
+  "title": "Radio Soft Firefox",
+  "description": "Radio de Uiverse.io creado por elijahgummer. Etiquetas: simple, animation, jelly, shadow, modern, radio, stretch, alignment.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "jelly",
+    "shadow",
+    "modern",
+    "radio",
+    "stretch",
+    "alignment"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioElijahgummerSoftFirefox40",
+  "files": [
+    "radio-elijahgummer-soft-firefox-40.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Middle"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahgummer/soft-firefox-40",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahgummer",
+    "attribution": "From Uiverse.io by elijahgummer"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

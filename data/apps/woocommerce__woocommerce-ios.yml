@@ -1,0 +1,72 @@
+id: woocommerce__woocommerce-ios
+name: woocommerce-ios
+owner: woocommerce
+repo: woocommerce/woocommerce-ios
+url: https://github.com/woocommerce/woocommerce-ios
+homepage: https://www.woocommerce.com/mobile
+description: WooCommerce iOS app
+kind: app
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: GPL-2.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 358
+  forks: 133
+  openIssues: 13
+  pushedAt: 2026-11-13T17:21:13Z
+  createdAt: 2018-01-24T13:49:56Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Objective-C
+    - Ruby
+    - Python
+    - Shell
+    - CSS
+  latestRelease:
+    tag: "25.9"
+    publishedAt: 2026-11-02T07:59:06Z
+  defaultBranch: trunk
+  headSha: 05090e75eecd225cbccf2e28dbdd67f1e6516eca
+  isTemplate: false
+  topics:
+    - woocommerce
+    - ios
+    - swift
+    - mobile-app
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 158
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 7.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:48.725Z

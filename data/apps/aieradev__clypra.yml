@@ -1,0 +1,78 @@
+id: aieradev__clypra
+name: Clypra
+owner: AIEraDev
+repo: AIEraDev/Clypra
+url: https://github.com/AIEraDev/Clypra
+homepage: https://clypra.abdulkabirmusa.com
+description: A hardware-accelerated video editor built on Rust, Tauri v2, and React 19. Sub-10ms frame decoding, GPU-native rendering, and a frame-accurate timeline — all free and open source under MIT.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - tauri
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3360
+  forks: 345
+  openIssues: 21
+  pushedAt: 2026-11-13T23:04:38Z
+  createdAt: 2026-04-26T14:31:10Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - WGSL
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v1.6.2
+    publishedAt: 2026-11-13T01:08:42Z
+  defaultBranch: master
+  headSha: 4e674c877d132137a37e4e44dd35938e76fa25fe
+  isTemplate: false
+  topics:
+    - clypra
+    - video-editor
+    - editor
+    - tauri-app
+    - tauri-react
+    - tauri-v2
+    - wgpu
+    - wgpu-native
+    - wgpu-rs
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:38.764Z

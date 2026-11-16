@@ -1,0 +1,91 @@
+id: owncast__owncast
+name: owncast
+owner: owncast
+repo: owncast/owncast
+url: https://github.com/owncast/owncast
+homepage: https://owncast.online
+description: Take control over your live stream video by running it yourself.  Streaming + chat out of the box.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - social
+  - media
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 11657
+  forks: 1203
+  openIssues: 154
+  pushedAt: 2026-11-11T12:10:41Z
+  createdAt: 2020-05-24T00:58:13Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+    - SCSS
+  latestRelease:
+    tag: v0.3.0
+    publishedAt: 2026-09-03T16:31:05Z
+  defaultBranch: develop
+  headSha: c3a9ac1c46c043358fe7382a6d62d5227e4b2efe
+  isTemplate: false
+  topics:
+    - video
+    - streaming-video
+    - livestream
+    - hls
+    - chat
+    - rtmp
+    - broadcasting
+    - self-hosted
+    - golang
+    - live
+    - owncast
+    - activitypub
+    - decentralized
+    - federation
+    - fediverse
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 4.5
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 8
+    criticalUnfixed: 0
+    high: 91
+    total: 230
+    deps: 3402
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 19.7
+  recency: 20
+  scorecard: 6.8
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:42.715Z

@@ -1,0 +1,43 @@
+{
+  "name": "checkbox-eddybel-smart-insect-43",
+  "title": "Checkbox Smart Insect",
+  "description": "Checkbox de Uiverse.io creado por EddyBel. Etiquetas: gradient, checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxEddybelSmartInsect43",
+  "files": [
+    "checkbox-eddybel-smart-insect-43.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/EddyBel/smart-insect-43",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "EddyBel",
+    "attribution": "From Uiverse.io by EddyBel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

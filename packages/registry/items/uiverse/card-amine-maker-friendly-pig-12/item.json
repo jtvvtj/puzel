@@ -1,0 +1,47 @@
+{
+  "name": "card-amine-maker-friendly-pig-12",
+  "title": "Tarjeta Friendly Pig",
+  "description": "Tarjeta de Uiverse.io creado por Amine-maker. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAmineMakerFriendlyPig12",
+  "files": [
+    "card-amine-maker-friendly-pig-12.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "• Dashboards"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Amine-maker/friendly-pig-12",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Amine-maker",
+    "attribution": "From Uiverse.io by Amine-maker"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

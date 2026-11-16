@@ -1,0 +1,81 @@
+id: nigh__show-me-the-story
+name: show-me-the-story
+owner: Nigh
+repo: Nigh/show-me-the-story
+url: https://github.com/Nigh/show-me-the-story
+homepage: null
+description: <10 MB — self-hosted AI novel writer in a single Go binary with a web UI. Turn ideas into outlines and chapters with review, foreshadowing, fact-checking, and full-book polish. OpenAI-compatible APIs; Chinese & English.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - svelte
+  - go
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 645
+  forks: 80
+  openIssues: 4
+  pushedAt: 2026-11-10T08:46:34Z
+  createdAt: 2026-06-03T04:26:27Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Svelte
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v4.0.2
+    publishedAt: 2026-10-04T06:04:30Z
+  defaultBranch: main
+  headSha: f790187373f23dbaaffa0838197e972a394960d3
+  isTemplate: false
+  topics:
+    - agent
+    - ai-writing
+    - creative-writing
+    - fiction-writing
+    - foreshadowing
+    - generative-ai
+    - go
+    - golang
+    - llm
+    - novel-generator
+    - openai-compatible
+    - self-hosted
+    - single-binary
+    - storytelling
+    - svelte
+    - web-novel
+    - writing-assistant
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 9.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:30.798Z

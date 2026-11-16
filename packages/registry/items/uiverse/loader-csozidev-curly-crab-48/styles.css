@@ -1,0 +1,40 @@
+/* SVG loader made by: csozi | Website: www.csozi.hu*/
+
+/*You dont need this "p" style*/
+.tgh-uiverse-loader-csozidev-curly-crab-48 .text {
+  font-weight: bolder;
+  font-size: 17px;
+  color: black;
+  position: absolute;
+  translate: -50% 0px;
+  top: 20px;
+  left: 50%;
+  text-align: center;
+}
+
+.tgh-uiverse-loader-csozidev-curly-crab-48 .loader {
+  overflow: visible;
+  height: fit-content;
+  width: fit-content;
+  padding: 20px;
+  display: flex;
+}
+
+.tgh-uiverse-loader-csozidev-curly-crab-48 .logo {
+  fill: none;
+  stroke-dasharray: 20px;
+  /*<-- Play with this number until it look cool */
+  stroke: black;
+  animation: load-tgh-uiverse-loader-csozidev-curly-crab-48 15s infinite linear;
+}
+
+@keyframes load-tgh-uiverse-loader-csozidev-curly-crab-48 {
+  0% {
+    stroke-dashoffset: 0px;
+  }
+
+  100% {
+    stroke-dashoffset: 200px;
+    /* <-- This number should always be 10 times the number up there*/
+  }
+}

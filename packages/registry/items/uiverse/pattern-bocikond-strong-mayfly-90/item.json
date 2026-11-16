@@ -1,0 +1,44 @@
+{
+  "name": "pattern-bocikond-strong-mayfly-90",
+  "title": "Patrón Strong Mayfly",
+  "description": "Patrón de Uiverse.io creado por bociKond. Etiquetas: simple, pink, white, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "pink",
+    "white",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternBocikondStrongMayfly90",
+  "files": [
+    "pattern-bocikond-strong-mayfly-90.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/bociKond/strong-mayfly-90",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "bociKond",
+    "attribution": "From Uiverse.io by bociKond"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

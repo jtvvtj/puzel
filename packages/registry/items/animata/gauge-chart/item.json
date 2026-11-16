@@ -1,0 +1,91 @@
+{
+  "name": "gauge-chart",
+  "title": "Gauge Chart",
+  "description": "This graph shows the progress in a donut chart with a gap at bottom.",
+  "library": "animata",
+  "categories": [
+    "chart",
+    "feedback"
+  ],
+  "tags": [
+    "animata",
+    "graphs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GaugeChart",
+  "files": [
+    "gauge-chart.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "gap": {
+      "type": "number",
+      "label": "Separación",
+      "default": 100
+    },
+    "progress": {
+      "type": "number",
+      "label": "Progreso",
+      "default": 70
+    },
+    "size": {
+      "type": "number",
+      "label": "Tamaño",
+      "default": 150
+    },
+    "progressWidth": {
+      "type": "number",
+      "label": "Progress Width",
+      "default": 10
+    },
+    "circleWidth": {
+      "type": "number",
+      "label": "Circle Width",
+      "default": 10
+    },
+    "rounded": {
+      "type": "boolean",
+      "label": "Redondeado",
+      "default": true
+    },
+    "showValue": {
+      "type": "boolean",
+      "label": "Mostrar valor",
+      "default": true
+    },
+    "progressClassName": {
+      "type": "text",
+      "label": "Progress Class Name",
+      "default": "text-green-500"
+    },
+    "trackClassName": {
+      "type": "text",
+      "label": "Track Class Name",
+      "default": "text-black/10 dark:text-white/10"
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/graphs/gauge-chart",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (sanjaya22780)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

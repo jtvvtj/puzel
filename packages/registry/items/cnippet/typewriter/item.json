@@ -1,0 +1,66 @@
+{
+  "name": "typewriter",
+  "title": "Typewriter",
+  "description": "Characters appear one by one with an optional blinking cursor",
+  "library": "cnippet",
+  "categories": [
+    "text-animation",
+    "cursor"
+  ],
+  "tags": [
+    "text animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Typewriter",
+  "files": [
+    "typewriter.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "speed": {
+      "type": "number"
+    },
+    "initialDelay": {
+      "type": "number"
+    },
+    "waitTime": {
+      "type": "number"
+    },
+    "deleteSpeed": {
+      "type": "number"
+    },
+    "loop": {
+      "type": "boolean"
+    },
+    "showCursor": {
+      "type": "boolean"
+    },
+    "hideCursorOnType": {
+      "type": "boolean"
+    },
+    "cursorClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/typewriter",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

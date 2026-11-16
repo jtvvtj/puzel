@@ -1,0 +1,44 @@
+{
+  "name": "pattern-themrsami-dull-moose-46",
+  "title": "Patrón Dull Moose",
+  "description": "Patrón de Uiverse.io creado por themrsami. Etiquetas: material design, green, themrsami, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "green",
+    "themrsami",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternThemrsamiDullMoose46",
+  "files": [
+    "pattern-themrsami-dull-moose-46.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/themrsami/dull-moose-46",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "themrsami",
+    "attribution": "From Uiverse.io by themrsami"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

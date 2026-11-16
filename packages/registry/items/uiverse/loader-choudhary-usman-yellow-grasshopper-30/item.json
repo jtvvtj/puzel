@@ -1,0 +1,46 @@
+{
+  "name": "loader-choudhary-usman-yellow-grasshopper-30",
+  "title": "Loader Yellow Grasshopper",
+  "description": "Loader de Uiverse.io creado por choudhary-usman. Etiquetas: simple, material design, icon, animation, loader, animated.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "icon",
+    "animation",
+    "loader",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderChoudharyUsmanYellowGrasshopper30",
+  "files": [
+    "loader-choudhary-usman-yellow-grasshopper-30.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/choudhary-usman/yellow-grasshopper-30",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "choudhary-usman",
+    "attribution": "From Uiverse.io by choudhary-usman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

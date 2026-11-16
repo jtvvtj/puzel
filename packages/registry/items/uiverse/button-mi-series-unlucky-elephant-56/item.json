@@ -1,0 +1,54 @@
+{
+  "name": "button-mi-series-unlucky-elephant-56",
+  "title": "Botón Unlucky Elephant",
+  "description": "Botón de Uiverse.io creado por mi-series. Etiquetas: simple, material design, 3d, purple, minimalist, button, hover effect, hover button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "3d",
+    "purple",
+    "minimalist",
+    "button",
+    "hover effect",
+    "hover button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonMiSeriesUnluckyElephant56",
+  "files": [
+    "button-mi-series-unlucky-elephant-56.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "HOVER"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mi-series/unlucky-elephant-56",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mi-series",
+    "attribution": "From Uiverse.io by mi-series"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

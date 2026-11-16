@@ -1,0 +1,39 @@
+{
+  "name": "echarts-dot",
+  "title": "Echarts Dot",
+  "description": "Componente Echarts Dot de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DOT_SIZES",
+  "files": [
+    "echarts-dot.tsx"
+  ],
+  "dependencies": [
+    "echarts"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15",
+  "demo": "demo.tsx"
+}

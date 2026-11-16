@@ -1,0 +1,46 @@
+{
+  "name": "input-arush221617-fresh-bear-10",
+  "title": "Campo Fresh Bear",
+  "description": "Campo de Uiverse.io creado por ARUSH221617. Etiquetas: input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputArush221617FreshBear10",
+  "files": [
+    "input-arush221617-fresh-bear-10.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Search"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ARUSH221617/fresh-bear-10",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ARUSH221617",
+    "attribution": "From Uiverse.io by ARUSH221617"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

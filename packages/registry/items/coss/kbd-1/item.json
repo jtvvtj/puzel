@@ -1,0 +1,42 @@
+{
+  "name": "kbd-1",
+  "title": "Keyboard shortcuts display",
+  "description": "Particle de Kbd de coss ui.",
+  "library": "coss",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "kbd",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Kbd1",
+  "files": [
+    "p-kbd-1.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/kbd"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

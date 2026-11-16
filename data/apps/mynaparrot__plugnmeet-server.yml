@@ -1,0 +1,82 @@
+id: mynaparrot__plugnmeet-server
+name: plugNmeet-server
+owner: mynaparrot
+repo: mynaparrot/plugNmeet-server
+url: https://github.com/mynaparrot/plugNmeet-server
+homepage: https://www.plugnmeet.org
+description: The open-source, self-hosted video conferencing software. Scalable, customizable, and with a powerful AI Meeting Agent.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+  - media
+stack:
+  - go
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 579
+  forks: 127
+  openIssues: 2
+  pushedAt: 2026-11-12T17:06:08Z
+  createdAt: 2022-02-25T07:30:32Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v2.5.7
+    publishedAt: 2026-11-03T09:58:30Z
+  defaultBranch: main
+  headSha: c80d1d9085406883498316aa2ee7e14df870aa96
+  isTemplate: false
+  topics:
+    - webrtc
+    - communication
+    - web-conferencing
+    - livekit
+    - webrtc-call
+    - webrtc-meetings
+    - webrtc-video
+    - video-chat
+    - video-chat-meetings
+    - video-conferencing
+    - pion
+    - ai
+    - ai-agent
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 140
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 8.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:01.536Z

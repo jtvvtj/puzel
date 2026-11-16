@@ -1,0 +1,69 @@
+id: gurusabarish__hugo-profile
+name: hugo-profile
+owner: gurusabarish
+repo: gurusabarish/hugo-profile
+url: https://github.com/gurusabarish/hugo-profile
+homepage: https://hugo-profile.netlify.app
+description: A highly customizable and mobile first Hugo template for personal portfolio and blog.
+kind: template
+platforms:
+  - web
+categories:
+  - landing
+  - blog-cms
+  - analytics
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1091
+  forks: 573
+  openIssues: 27
+  pushedAt: 2026-10-11T16:07:10Z
+  createdAt: 2020-08-16T07:19:04Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v4.06
+    publishedAt: 2026-02-08T06:46:40Z
+  defaultBranch: master
+  headSha: 5fc40a91d6bab447e6e8685e05bbf47f39b214dd
+  isTemplate: true
+  topics:
+    - hugo-theme
+    - hugo
+    - portfolio
+    - website-template
+    - hugo-template
+    - portfolio-template
+    - personal-website
+    - github-pages
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11.2
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:56.075Z

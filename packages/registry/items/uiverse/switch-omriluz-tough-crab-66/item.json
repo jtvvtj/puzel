@@ -1,0 +1,42 @@
+{
+  "name": "switch-omriluz-tough-crab-66",
+  "title": "Interruptor Tough Crab",
+  "description": "Interruptor de Uiverse.io creado por omriluz. Etiquetas: switch, tailwind, tailwindbutton.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "tailwind",
+    "tailwindbutton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchOmriluzToughCrab66",
+  "files": [
+    "switch-omriluz-tough-crab-66.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/omriluz/tough-crab-66",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "omriluz",
+    "attribution": "From Uiverse.io by omriluz"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

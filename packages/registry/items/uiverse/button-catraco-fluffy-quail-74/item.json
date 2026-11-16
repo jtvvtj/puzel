@@ -1,0 +1,47 @@
+{
+  "name": "button-catraco-fluffy-quail-74",
+  "title": "Botón Fluffy Quail",
+  "description": "Botón de Uiverse.io creado por catraco. Etiquetas: icon, button, svg, add, create, plus, tailwind css, new.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "button",
+    "svg",
+    "add",
+    "create",
+    "plus",
+    "tailwind css",
+    "new"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonCatracoFluffyQuail74",
+  "files": [
+    "button-catraco-fluffy-quail-74.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/catraco/fluffy-quail-74",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "catraco",
+    "attribution": "From Uiverse.io by catraco"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

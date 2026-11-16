@@ -1,0 +1,56 @@
+{
+  "name": "area-chart-kpi-02",
+  "title": "Area Chart Kpi 02",
+  "description": "A large total with an area chart along the bottom, as a hero number at the top of a dashboard.",
+  "library": "dashboardblocks",
+  "categories": [
+    "hero",
+    "text-animation",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AreaChartKPI2",
+  "files": [
+    "area-chart-kpi-02.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/chart",
+    "dashboardblocks/kpi",
+    "shadcn/card"
+  ],
+  "props": {
+    "comparison": {
+      "type": "text"
+    },
+    "height": {
+      "type": "number"
+    },
+    "previous": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

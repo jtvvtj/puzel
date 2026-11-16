@@ -1,0 +1,50 @@
+{
+  "name": "card-jaydipprajapati1910-popular-walrus-75",
+  "title": "Tarjeta Popular Walrus",
+  "description": "Tarjeta de Uiverse.io creado por JaydipPrajapati1910. Etiquetas: 3d, card, shadow, box-shadow.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "card",
+    "shadow",
+    "box-shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardJaydipprajapati1910PopularWalrus75",
+  "files": [
+    "card-jaydipprajapati1910-popular-walrus-75.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JaydipPrajapati1910/popular-walrus-75",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JaydipPrajapati1910",
+    "attribution": "From Uiverse.io by JaydipPrajapati1910"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

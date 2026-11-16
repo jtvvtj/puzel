@@ -1,0 +1,78 @@
+{
+  "name": "audio-player",
+  "title": "Audio Player",
+  "description": "Componente Audio Player de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AudioPlayer",
+  "files": [
+    "audio-player.tsx",
+    "use-audio-playback.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "artist": {
+      "type": "text"
+    },
+    "coverImage": {
+      "type": "text"
+    },
+    "showTitle": {
+      "type": "boolean"
+    },
+    "showProgress": {
+      "type": "boolean"
+    },
+    "showControls": {
+      "type": "boolean"
+    },
+    "showVolume": {
+      "type": "boolean"
+    },
+    "allowSeek": {
+      "type": "boolean"
+    },
+    "autoPlay": {
+      "type": "boolean"
+    },
+    "loop": {
+      "type": "boolean"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "minimal",
+        "compact"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

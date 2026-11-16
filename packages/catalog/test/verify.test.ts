@@ -1,0 +1,284 @@
+import { describe, expect, it, vi } from 'vitest'
+import type { CloneTarget } from '../src/clone'
+import {
+  buildScript,
+  composeAllHealthy,
+  composeRisks,
+  decideTier,
+  dockerRunArgs,
+  hasRealTest,
+  hostifyScript,
+  installCmd,
+  parseGitleaks,
+  parseOsv,
+  parseSemgrep,
+  parseStages,
+  pickRotation,
+  verifyTarget,
+  DEFAULT_VERIFY_OPTS,
+  type ExecFn,
+  type VerifyEnv,
+} from '../src/verify'
+
+const SHA = 'a'.repeat(40)
+const target: CloneTarget = { id: 'acme__app', repo: 'acme/app', url: 'https://github.com/acme/app.git', sha: SHA, pinned: true }
+
+const OSV_CLEAN = JSON.stringify({ results: [{ packages: [{ vulnerabilities: [], groups: [] }] }] })
+const OSV_CRIT = JSON.stringify({ results: [{ packages: [{ vulnerabilities: [{}, {}], groups: [{ max_severity: '9.8' }, { max_severity: '5.0' }] }] }] })
+
+interface MockOpts {
+  files?: string[]
+  pkg?: object | null
+  docker?: boolean
+  tools?: string[]
+  exec?: ExecFn
+}
+
+function mockEnv(o: MockOpts = {}) {
+  const files = o.files ?? ['package.json', 'pnpm-lock.yaml']
+  const tools = new Set(o.tools ?? ['osv-scanner', 'gitleaks'])
+  const calls: { cmd: string; args: string[]; env?: Record<string, string> }[] = []
+  const exec: ExecFn =
+    o.exec ??
+    ((cmd, args) => {
+      if (cmd === 'osv-scanner') return { status: 0, out: OSV_CLEAN, timedOut: false }
+      if (cmd === 'gitleaks') return { status: 0, out: '[]', timedOut: false }
+      if (cmd === 'docker' && args[0] === 'info') return { status: o.docker === false ? 1 : 0, out: '27.0', timedOut: false }
+      if (cmd === 'docker' && args[0] === 'run') return { status: 0, out: '::install-ok\n::build-ok\n::test-ok', timedOut: false }
+      return { status: 0, out: '', timedOut: false }
+    })
+  const copies: [string, string][] = []
+  const env: VerifyEnv = {
+    exec: (cmd, args, opts) => {
+      calls.push({ cmd, args, env: opts?.env })
+      return exec(cmd, args, opts)
+    },
+    which: (b) => (b === 'docker' ? o.docker !== false : tools.has(b)),
+    listDir: () => files,
+    readText: (p) => (p.endsWith('package.json') ? (o.pkg === null ? null : JSON.stringify(o.pkg ?? { scripts: { build: 'vite build', test: 'vitest run' } })) : null),
+    exists: () => true,
+    copyFile: (a, b) => void copies.push([a, b]),
+    clone: vi.fn(() => '/vendor/acme__app'),
+    uidGid: () => '1000:1000',
+    now: () => 1_700_000_000_000,
+    log: () => {},
+    hostEnv: { PATH: '/usr/bin' },
+  }
+  return { env, calls, copies }
+}
+
+describe('comandos del sandbox', () => {
+  it('install congelado por gestor', () => {
+    expect(installCmd('pnpm', true)).toContain('--frozen-lockfile')
+    expect(installCmd('pnpm', true)).toContain('--config.strict-dep-builds=false')
+    expect(installCmd('npm', true)).toMatch(/^npm ci/)
+    expect(installCmd('npm', false)).toMatch(/^npm install/)
+    expect(installCmd('yarn', true)).toContain('--immutable')
+  })
+  it('detecta tests reales', () => {
+    expect(hasRealTest({ test: 'vitest run' })).toBe(true)
+    expect(hasRealTest({ test: 'echo "Error: no test specified" && exit 1' })).toBe(false)
+    expect(hasRealTest({ test: 'jest --watch' })).toBe(false)
+    expect(hasRealTest(undefined)).toBe(false)
+  })
+  it('el script marca etapas y reintenta sin lockfile congelado', () => {
+    const s = buildScript('pnpm', { hasBuild: true, runTests: true })
+    expect(s).toContain('::install-ok')
+    expect(s).toContain('::build-ok')
+    expect(s).toContain('::test-ok')
+    expect(s).toContain('--no-frozen-lockfile')
+    expect(buildScript('npm', { hasBuild: false, runTests: false })).toContain('::no-build-script')
+  })
+  it('--host nunca ejecuta scripts de instalación', () => {
+    const s = hostifyScript(buildScript('npm', { hasBuild: true, runTests: false }))
+    expect(s).toContain('npm ci --ignore-scripts')
+    expect(s).toContain('npm install --ignore-scripts')
+    expect(hostifyScript(installCmd('pnpm', true))).toContain('--ignore-scripts')
+  })
+  it('docker run sin privilegios ni variables del host', () => {
+    const a = dockerRunArgs('n', '/d', '1000:1000', 'echo')
+    expect(a).toContain('--cap-drop')
+    expect(a).toContain('no-new-privileges')
+    expect(a.join(' ')).toContain('/d:/app')
+    expect(a.join(' ')).not.toMatch(/TOKEN|SECRET/)
+  })
+  it('parsea etapas', () => {
+    expect(parseStages('::install-ok\n::build-ok', true, false)).toEqual({ installOk: true, buildOk: true, testOk: null })
+    expect(parseStages('::install-ok\n::build-fail', true, true)).toEqual({ installOk: true, buildOk: false, testOk: null })
+    expect(parseStages('npm ERR!', true, false)).toEqual({ installOk: false, buildOk: null, testOk: null })
+    expect(parseStages('::install-ok\n::no-build-script\n::test-fail', false, true)).toEqual({ installOk: true, buildOk: null, testOk: false })
+  })
+})
+
+describe('parsers de escáneres', () => {
+  it('osv: cuenta vulnerabilidades y críticas (CVSS ≥ 9)', () => {
+    expect(parseOsv(OSV_CRIT)).toEqual({ vulns: 2, critical: 1 })
+    expect(parseOsv(`Scanning...\n${OSV_CLEAN}`)).toEqual({ vulns: 0, critical: 0 })
+    expect(parseOsv('No package sources found')).toBeNull()
+  })
+  it('gitleaks: separa hallazgos en tests/ejemplos', () => {
+    const out = JSON.stringify([{ File: 'src/config.ts' }, { File: 'test/fixtures/key.pem' }, { File: 'examples/demo/.env' }])
+    expect(parseGitleaks(out)).toEqual({ total: 3, real: 1 })
+    expect(parseGitleaks('nada')).toBeNull()
+  })
+  it('semgrep: solo cuenta ERROR fuera de tests', () => {
+    const out = JSON.stringify({ results: [{ path: 'src/a.ts', extra: { severity: 'ERROR' } }, { path: 'tests/b.ts', extra: { severity: 'ERROR' } }, { path: 'src/c.ts', extra: { severity: 'WARNING' } }] })
+    expect(parseSemgrep(out)).toEqual({ total: 3, errors: 1 })
+  })
+})
+
+describe('docker compose', () => {
+  it('detecta configuraciones riesgosas', () => {
+    const cfg = JSON.stringify({
+      services: {
+        a: { privileged: true },
+        b: { volumes: [{ type: 'bind', source: '/var/run/docker.sock' }] },
+        c: { network_mode: 'host' },
+        d: { volumes: [{ type: 'volume', source: 'data' }] },
+      },
+    })
+    const r = composeRisks(cfg)
+    expect(r).toHaveLength(3)
+    expect(r.join()).toContain('docker.sock')
+    expect(composeRisks('basura')).toEqual(['config ilegible'])
+  })
+  it('health check: todos running y healthy', () => {
+    expect(composeAllHealthy('[{"Service":"db","State":"running","Health":"healthy"},{"Service":"web","State":"running","Health":""}]').healthy).toBe(true)
+    expect(composeAllHealthy('{"Service":"db","State":"running","Health":"unhealthy"}\n{"Service":"web","State":"exited"}').healthy).toBe(false)
+    expect(composeAllHealthy('').healthy).toBe(false)
+  })
+})
+
+describe('decisión de tier (solo T2/T3 = verificado)', () => {
+  const ok = { strategy: 'node' as const, buildOk: true, composeHealthy: null, osv: { ran: true, critical: 0 }, gitleaks: { ran: true, leaks: 0 }, semgrep: { ran: false, findings: null } }
+  it('compila + escáneres limpios → T2', () => expect(decideTier(ok).tier).toBe('T2'))
+  it('sin escáneres no hay verificado', () => {
+    expect(decideTier({ ...ok, osv: { ran: false, critical: 0 } }).tier).toBe('T1')
+    expect(decideTier({ ...ok, gitleaks: { ran: false, leaks: null } }).tier).toBe('T1')
+  })
+  it('críticas, secretos o semgrep ERROR bloquean', () => {
+    expect(decideTier({ ...ok, osv: { ran: true, critical: 1 } }).reasons[0]).toMatch(/críticas/)
+    expect(decideTier({ ...ok, gitleaks: { ran: true, leaks: 2 } }).tier).toBe('T1')
+    expect(decideTier({ ...ok, semgrep: { ran: true, findings: 1 } }).tier).toBe('T1')
+  })
+  it('compose solo cuenta si quedó healthy', () => {
+    expect(decideTier({ ...ok, strategy: 'docker-compose', buildOk: null, composeHealthy: true }).tier).toBe('T2')
+    expect(decideTier({ ...ok, strategy: 'docker-compose', buildOk: null, composeHealthy: null }).tier).toBe('T1')
+  })
+})
+
+describe('verifyTarget (entorno simulado)', () => {
+  it('proyecto node en docker que compila → T2', () => {
+    const { env, calls } = mockEnv({ files: ['package.json', 'pnpm-lock.yaml', '.env.example'] })
+    const v = verifyTarget(target, DEFAULT_VERIFY_OPTS, env)
+    expect(env.clone).toHaveBeenCalledWith(target)
+    expect(v).toMatchObject({ sha: SHA, packageManager: 'pnpm', strategy: 'node', sandbox: 'docker', installOk: true, buildOk: true, testOk: true, tier: 'T2' })
+    const run = calls.find((c) => c.cmd === 'docker' && c.args[0] === 'run')!
+    expect(run.args).toContain('node:24-bookworm-slim')
+    // al proceso docker solo le llega el entorno mínimo del host
+    expect(run.env).toEqual({ PATH: '/usr/bin' })
+  })
+  it('copia .env.example a .env', () => {
+    const { env, copies } = mockEnv({ files: ['package.json', '.env.example'] })
+    verifyTarget(target, DEFAULT_VERIFY_OPTS, env)
+    expect(copies).toEqual([['/vendor/acme__app/.env.example', '/vendor/acme__app/.env']])
+  })
+  it('build que falla → T1 con log', () => {
+    const { env } = mockEnv({
+      exec: (cmd, args) => {
+        if (cmd === 'docker' && args[0] === 'run') return { status: 1, out: '::install-ok\n::build-fail\nError: boom', timedOut: false }
+        if (cmd === 'osv-scanner') return { status: 0, out: OSV_CLEAN, timedOut: false }
+        if (cmd === 'gitleaks') return { status: 0, out: '[]', timedOut: false }
+        return { status: 0, out: '', timedOut: false }
+      },
+    })
+    const v = verifyTarget(target, DEFAULT_VERIFY_OPTS, env)
+    expect(v.buildOk).toBe(false)
+    expect(v.tier).toBe('T1')
+    expect(v.log).toContain('Error: boom')
+  })
+  it('osv con vulnerabilidades (exit 1 y progreso en stderr) bloquea T2: se parsea solo stdout', () => {
+    const { env } = mockEnv({
+      exec: (cmd, args) => {
+        if (cmd === 'osv-scanner') return { status: 1, out: OSV_CRIT + '\nScanned /src/pnpm-lock.yaml file and found 596 packages\n', stdout: OSV_CRIT, timedOut: false }
+        if (cmd === 'gitleaks') return { status: 0, out: '[]', timedOut: false }
+        if (cmd === 'docker' && args[0] === 'run') return { status: 0, out: '::install-ok\n::build-ok\n::test-ok', timedOut: false }
+        return { status: 0, out: '', timedOut: false }
+      },
+    })
+    const v = verifyTarget(target, DEFAULT_VERIFY_OPTS, env)
+    expect(v.scans.osv).toMatchObject({ ran: true, vulns: 2 })
+    expect(v.tier).toBe('T1')
+  })
+  it('sin escáneres instalados no sube a T2 aunque compile', () => {
+    const { env } = mockEnv({ tools: [] })
+    const v = verifyTarget(target, DEFAULT_VERIFY_OPTS, env)
+    expect(v.buildOk).toBe(true)
+    expect(v.scans.osv.ran).toBe(false)
+    expect(v.tier).toBe('T1')
+  })
+  it('--host: bash con entorno vacío e --ignore-scripts', () => {
+    const { env, calls } = mockEnv({
+      exec: (cmd) => {
+        if (cmd === 'bash') return { status: 0, out: '::install-ok\n::build-ok', timedOut: false }
+        if (cmd === 'osv-scanner') return { status: 0, out: OSV_CLEAN, timedOut: false }
+        if (cmd === 'gitleaks') return { status: 0, out: '[]', timedOut: false }
+        return { status: 0, out: '', timedOut: false }
+      },
+    })
+    const v = verifyTarget(target, { ...DEFAULT_VERIFY_OPTS, host: true, runTests: false }, env)
+    const bash = calls.find((c) => c.cmd === 'bash')!
+    expect(bash.args[1]).toContain('--ignore-scripts')
+    expect(Object.keys(bash.env!).some((k) => /TOKEN/.test(k))).toBe(false)
+    expect(v.sandbox).toBe('host')
+    expect(v.tier).toBe('T2')
+  })
+  it('compose sin --compose-up queda en T1; con --compose-up healthy → T2', () => {
+    const composeExec: ExecFn = (cmd, args) => {
+      if (cmd === 'osv-scanner') return { status: 0, out: OSV_CLEAN, timedOut: false }
+      if (cmd === 'gitleaks') return { status: 0, out: '[]', timedOut: false }
+      if (args.includes('config')) return { status: 0, out: JSON.stringify({ services: { web: { image: 'nginx' } } }), timedOut: false }
+      if (args.includes('ps')) return { status: 0, out: '[{"Service":"web","State":"running","Health":"healthy"}]', timedOut: false }
+      return { status: 0, out: '', timedOut: false }
+    }
+    const a = mockEnv({ files: ['compose.yaml'], pkg: null, exec: composeExec })
+    expect(verifyTarget(target, DEFAULT_VERIFY_OPTS, a.env)).toMatchObject({ strategy: 'docker-compose', composeOk: true, composeHealthy: null, tier: 'T1' })
+    const b = mockEnv({ files: ['compose.yaml'], pkg: null, exec: composeExec })
+    const v = verifyTarget(target, { ...DEFAULT_VERIFY_OPTS, composeUp: true }, b.env)
+    expect(v).toMatchObject({ composeHealthy: true, tier: 'T2' })
+    // siempre se baja el stack al terminar
+    expect(b.calls.some((c) => c.args.includes('down'))).toBe(true)
+  })
+  it('compose riesgoso no se levanta', () => {
+    const { env, calls } = mockEnv({
+      files: ['docker-compose.yml'],
+      pkg: null,
+      exec: (cmd, args) => {
+        if (cmd === 'osv-scanner') return { status: 0, out: OSV_CLEAN, timedOut: false }
+        if (cmd === 'gitleaks') return { status: 0, out: '[]', timedOut: false }
+        if (args.includes('config')) return { status: 0, out: JSON.stringify({ services: { x: { privileged: true } } }), timedOut: false }
+        return { status: 0, out: '', timedOut: false }
+      },
+    })
+    const v = verifyTarget(target, { ...DEFAULT_VERIFY_OPTS, composeUp: true }, env)
+    expect(v.composeHealthy).toBe(false)
+    expect(calls.some((c) => c.args.includes('up'))).toBe(false)
+  })
+  it('sin package.json ni compose: estrategia none', () => {
+    const { env } = mockEnv({ files: ['main.go', 'go.mod'], pkg: null })
+    expect(verifyTarget(target, DEFAULT_VERIFY_OPTS, env)).toMatchObject({ strategy: 'none', packageManager: 'none', tier: 'T1' })
+  })
+})
+
+describe('tandas rotativas', () => {
+  it('primero nunca verificados, luego los más viejos', () => {
+    const items = [
+      { id: 'a', verifiedAt: '2026-10-01' },
+      { id: 'b', verifiedAt: null },
+      { id: 'c', verifiedAt: '2026-01-01' },
+      { id: 'd', verifiedAt: null },
+    ]
+    expect(pickRotation(items, 3)).toEqual(['b', 'd', 'c'])
+    expect(pickRotation(items, 0)).toEqual([])
+  })
+})

@@ -1,0 +1,70 @@
+id: openhab__openhab-core
+name: openhab-core
+owner: openhab
+repo: openhab/openhab-core
+url: https://github.com/openhab/openhab-core
+homepage: https://www.openhab.org/
+description: Core framework of openHAB
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - iot
+stack: []
+license: EPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1161
+  forks: 476
+  openIssues: 327
+  pushedAt: 2026-11-13T09:35:24Z
+  createdAt: 2015-12-20T21:23:20Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Xtend
+    - HTML
+    - Groovy
+  latestRelease: null
+  defaultBranch: main
+  headSha: 1b389ed5deb990b05580d44c72e1c81d288a6922
+  isTemplate: false
+  topics:
+    - openhab
+    - java
+    - home-automation
+    - internet-of-things
+    - iot
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.7
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 6
+    criticalUnfixed: 0
+    high: 6
+    total: 17
+    deps: 473
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:00.138Z

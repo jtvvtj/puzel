@@ -1,0 +1,81 @@
+id: b310-digital__teammapper
+name: teammapper
+owner: b310-digital
+repo: b310-digital/teammapper
+url: https://github.com/b310-digital/teammapper
+homepage: https://teammapper.org
+description: "Mindmapping made simple: Host and create your own mindmaps. Share your mindmap sessions with your team and collaborate on mindmaps."
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - nestjs
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 522
+  forks: 44
+  openIssues: 23
+  pushedAt: 2026-11-06T07:14:01Z
+  createdAt: 2021-12-05T07:54:22Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - SCSS
+    - JavaScript
+    - Yacc
+    - Dockerfile
+  latestRelease:
+    tag: v0.4.1-1
+    publishedAt: 2026-11-06T07:11:38Z
+  defaultBranch: main
+  headSha: c7ee1de724c27f01fccf3a6ac0d482e2de0db2bc
+  isTemplate: false
+  topics:
+    - javascript
+    - nestjs
+    - mindmapping
+    - mindmap
+    - brainstorming
+    - school
+    - collaboration
+    - mindmaps
+    - collaborative
+    - multi-user
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 12
+    deps: 1784
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 8.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:38.836Z

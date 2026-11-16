@@ -1,0 +1,79 @@
+{
+  "name": "web3-dashboard",
+  "title": "Web3 Dashboard",
+  "description": "Componente Web3 Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AssetBadge",
+  "files": [
+    "web3-dashboard.tsx",
+    "asset-table-card.tsx",
+    "charts.tsx",
+    "dashboard-layout.tsx",
+    "dashboardView.tsx",
+    "data.ts",
+    "logo-icons.tsx",
+    "markets-panel.tsx",
+    "portfolio-panel.tsx",
+    "sidebar.tsx",
+    "stat-card.tsx",
+    "theme-toggle.tsx",
+    "topbar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "next-themes",
+    "react-icons",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "watermelon/avatar",
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/dropdown-menu",
+    "watermelon/input",
+    "watermelon/select",
+    "watermelon/table",
+    "watermelon/tabs",
+    "shadcn/sidebar"
+  ],
+  "props": {
+    "symbol": {
+      "type": "text"
+    },
+    "color": {
+      "type": "color"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

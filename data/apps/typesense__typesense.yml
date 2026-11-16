@@ -1,0 +1,90 @@
+id: typesense__typesense
+name: typesense
+owner: typesense
+repo: typesense/typesense
+url: https://github.com/typesense/typesense
+homepage: https://typesense.org
+description: Open Source alternative to Algolia + Pinecone and an Easier-to-Use alternative to ElasticSearch ⚡ 🔍 ✨ Fast, typo tolerant, in-memory fuzzy Search Engine for building delightful search experiences
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+stack:
+  - typescript
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 27131
+  forks: 1030
+  openIssues: 809
+  pushedAt: 2026-11-13T10:01:09Z
+  createdAt: 2017-01-18T08:01:47Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - TypeScript
+    - CMake
+    - Starlark
+    - Dockerfile
+  latestRelease:
+    tag: v30.2
+    publishedAt: 2026-04-19T16:00:09Z
+  defaultBranch: v31
+  headSha: 208890d3127683873ca8476dedf01a7ec3589241
+  isTemplate: false
+  topics:
+    - search-engine
+    - search
+    - typo-tolerance
+    - site-search
+    - instantsearch
+    - fuzzy-search
+    - full-text-search
+    - enterprise-search
+    - synonyms
+    - faceting
+    - geosearch
+    - algolia
+    - elasticsearch
+    - merchandising
+    - datastore
+    - in-memory
+    - vector-search
+    - pinecone
+    - semantic-search
+    - similarity-search
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 7
+    criticalUnfixed: 0
+    high: 64
+    total: 148
+    deps: 709
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 22.8
+  recency: 20
+  scorecard: 9.9
+  ci: 10
+  license: 8
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:44.619Z

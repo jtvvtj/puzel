@@ -1,0 +1,43 @@
+{
+  "name": "loader-priyanshugupta28-green-rat-73",
+  "title": "Loader Green Rat",
+  "description": "Loader de Uiverse.io creado por PriyanshuGupta28. Etiquetas: loader, car loader, 3d loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "car loader",
+    "3d loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderPriyanshugupta28GreenRat73",
+  "files": [
+    "loader-priyanshugupta28-green-rat-73.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/PriyanshuGupta28/green-rat-73",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "PriyanshuGupta28",
+    "attribution": "From Uiverse.io by PriyanshuGupta28"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,92 @@
+id: mouredev__python-web
+name: python-web
+owner: mouredev
+repo: mouredev/python-web
+url: https://github.com/mouredev/python-web
+homepage: https://moure.dev
+description: Curso para aprender desarrollo frontend Web con Python puro desde cero. Elaborado durante las emisiones en directo desde Twitch de MoureDev.
+kind: example
+platforms:
+  - web
+categories: []
+stack:
+  - react
+  - supabase
+  - postgres
+  - tailwind
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 4809
+  forks: 249
+  openIssues: 3
+  pushedAt: 2026-10-30T06:54:54Z
+  createdAt: 2023-10-03T11:35:14Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - Python
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v3.0.0
+    publishedAt: 2025-03-21T16:02:28Z
+  defaultBranch: main
+  headSha: f732469c2d3e0fae80ce893417c82220730f5bb0
+  isTemplate: false
+  topics:
+    - frontend
+    - pynecone
+    - python
+    - python3
+    - reflex
+    - tutorial
+    - web
+    - website
+    - chackra-ui
+    - css
+    - tailwindcss
+    - radix-ui
+    - docker
+    - postgresql
+    - railway
+    - react
+    - supabase
+    - vercel
+    - api-rest
+    - github-actions
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 8
+    deps: 27
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 16.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:18.210Z

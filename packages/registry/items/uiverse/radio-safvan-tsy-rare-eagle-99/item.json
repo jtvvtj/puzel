@@ -1,0 +1,46 @@
+{
+  "name": "radio-safvan-tsy-rare-eagle-99",
+  "title": "Radio Rare Eagle",
+  "description": "Radio de Uiverse.io creado por Safvan-tsy.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadioSafvanTsyRareEagle99",
+  "files": [
+    "radio-safvan-tsy-rare-eagle-99.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "female"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Safvan-tsy/rare-eagle-99",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Safvan-tsy",
+    "attribution": "From Uiverse.io by Safvan-tsy"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

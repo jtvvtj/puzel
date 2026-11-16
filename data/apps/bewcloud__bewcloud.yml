@@ -1,0 +1,78 @@
+id: bewcloud__bewcloud
+name: bewcloud
+owner: bewcloud
+repo: bewcloud/bewcloud
+url: https://github.com/bewcloud/bewcloud
+homepage: https://bewcloud.com
+description: A simpler alternative to Nextcloud and ownCloud, built with TypeScript and Deno. 🦕
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - media
+  - files
+stack:
+  - tailwind
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1254
+  forks: 61
+  openIssues: 12
+  pushedAt: 2026-11-13T08:56:59Z
+  createdAt: 2024-03-16T08:28:53Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - PLpgSQL
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v4.23.1
+    publishedAt: 2026-11-13T08:56:59Z
+  defaultBranch: main
+  headSha: b81569faa35695ea1a627be70dc411d32ee8ee9b
+  isTemplate: false
+  topics:
+    - deno
+    - javascript
+    - nextcloud
+    - open-source
+    - owncloud
+    - preact
+    - tailwindcss
+    - typescript
+    - vanilla-javascript
+    - vanilla-js
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 11.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:51.251Z

@@ -1,0 +1,46 @@
+{
+  "name": "checkbox-javierrocadev-itchy-shrimp-52",
+  "title": "Checkbox Itchy Shrimp",
+  "description": "Checkbox de Uiverse.io creado por Javierrocadev. Etiquetas: green, gradient, checkbox, rounded, blur filter, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "green",
+    "gradient",
+    "checkbox",
+    "rounded",
+    "blur filter",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CheckboxJavierrocadevItchyShrimp52",
+  "files": [
+    "checkbox-javierrocadev-itchy-shrimp-52.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Javierrocadev/itchy-shrimp-52",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Javierrocadev",
+    "attribution": "From Uiverse.io by Javierrocadev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

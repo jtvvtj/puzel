@@ -1,0 +1,79 @@
+{
+  "name": "form-control",
+  "title": "Form Control",
+  "description": "Etiqueta + campo + ayuda + error, con asterisco de requerido.",
+  "library": "gluestack",
+  "categories": [
+    "form",
+    "input"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "FormControl",
+  "files": [
+    "form-control.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box",
+    "gluestack/input"
+  ],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Correo electrónico"
+    },
+    "placeholder": {
+      "type": "text",
+      "label": "Placeholder",
+      "default": "tu@correo.com"
+    },
+    "helperText": {
+      "type": "text",
+      "label": "Ayuda",
+      "default": "Te enviaremos la confirmación a este correo."
+    },
+    "errorText": {
+      "type": "text",
+      "label": "Error",
+      "default": "Ingresa un correo válido."
+    },
+    "isRequired": {
+      "type": "boolean",
+      "label": "Requerido",
+      "default": true
+    },
+    "isInvalid": {
+      "type": "boolean",
+      "label": "Inválido",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/form-control",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

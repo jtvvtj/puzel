@@ -1,0 +1,89 @@
+id: hasura__graphql-engine
+name: graphql-engine
+owner: hasura
+repo: hasura/graphql-engine
+url: https://github.com/hasura/graphql-engine
+homepage: https://hasura.io
+description: Blazing fast, instant realtime GraphQL APIs on all your data with fine grained access control, also trigger webhooks on database events.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - graphql
+  - postgres
+  - mongodb
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - awesome-nextjs
+metrics:
+  stars: 32123
+  forks: 2971
+  openIssues: 2217
+  pushedAt: 2026-11-12T12:42:19Z
+  createdAt: 2018-06-18T07:57:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Haskell
+    - Rust
+    - Go
+    - Python
+    - JavaScript
+  latestRelease:
+    tag: v2.51.6
+    publishedAt: 2026-11-11T00:28:51Z
+  defaultBranch: master
+  headSha: 96f68d0a35a2b3ee153ce67585d37efb3cfa6598
+  isTemplate: false
+  topics:
+    - graphql
+    - graphql-server
+    - postgres
+    - hasura
+    - access-control
+    - automatic-api
+    - api
+    - rest-api
+    - graphql-api
+    - sql-server
+    - bigquery
+    - haskell
+    - mongodb
+    - subgraph
+    - supergraph
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 14
+    criticalUnfixed: 0
+    high: 86
+    total: 353
+    deps: 5090
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 23.4
+  recency: 20
+  scorecard: 7.8
+  ci: 2
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:44.614Z

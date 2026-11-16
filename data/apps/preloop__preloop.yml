@@ -1,0 +1,91 @@
+id: preloop__preloop
+name: preloop
+owner: preloop
+repo: preloop/preloop
+url: https://github.com/preloop/preloop
+homepage: https://preloop.ai
+description: "The open-source AI agent control plane and software factory: govern every tool and model call."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 96
+  forks: 24
+  openIssues: 128
+  pushedAt: 2026-11-14T00:38:16Z
+  createdAt: 2026-01-09T19:41:47Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Go
+    - JavaScript
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v1.0.2
+    publishedAt: 2026-11-12T11:03:37Z
+  defaultBranch: main
+  headSha: 6e96803d7c165f55ac4cbcaa84a27889adedeed3
+  isTemplate: false
+  topics:
+    - ai-agents
+    - automation
+    - human-in-the-loop
+    - mcp
+    - mcp-proxy
+    - firewall
+    - governance
+    - agentops
+    - ai-agent-control-plane
+    - ai-gateway
+    - ai-safety
+    - claude-code
+    - guardrails
+    - llm
+    - llm-gateway
+    - observability
+    - policy-as-code
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 9.3
+  scorecardDate: 2026-11-14T00:08:20Z
+  scorecardVulns: 8
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 6
+    deps: 1530
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 2.4
+  recency: 20
+  scorecard: 14
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:58:22.303Z

@@ -1,0 +1,44 @@
+{
+  "name": "grid-list-03",
+  "title": "Grid List with Icons",
+  "description": "A grid list with icons block.",
+  "library": "blocks-so",
+  "categories": [
+    "icon",
+    "list",
+    "layout"
+  ],
+  "tags": [
+    "grid-list"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GridList03",
+  "files": [
+    "grid-list-03.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

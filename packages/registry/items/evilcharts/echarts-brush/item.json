@@ -1,0 +1,44 @@
+{
+  "name": "echarts-brush",
+  "title": "Echarts Brush",
+  "description": "Componente Echarts Brush de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Brush",
+  "files": [
+    "echarts-brush.tsx"
+  ],
+  "dependencies": [
+    "echarts"
+  ],
+  "registryDependencies": [
+    "evilcharts/echarts-chart"
+  ],
+  "props": {
+    "height": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

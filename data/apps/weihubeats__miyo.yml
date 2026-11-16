@@ -1,0 +1,79 @@
+id: weihubeats__miyo
+name: Miyo
+owner: weihubeats
+repo: weihubeats/Miyo
+url: https://github.com/weihubeats/Miyo
+homepage: https://weihubeats.github.io/Miyo/
+description: A high-performance, local-first API client & Postman alternative built with Rust, Tauri 2, and Vue 3.高性能、本地优先的 API 调试与测试客户端 (Postman/Insomnia/ApiFox 替代品)，基于 Rust + Tauri 2 + Vue 3 打造。
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+stack:
+  - vue
+  - tauri
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 63
+  forks: 10
+  openIssues: 0
+  pushedAt: 2026-11-14T06:21:29Z
+  createdAt: 2026-08-08T04:53:35Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Vue
+    - HTML
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v0.0.58
+    publishedAt: 2026-11-13T04:24:41Z
+  defaultBranch: main
+  headSha: c6a6cad7d3fdb32082569e9661723cf1f7b91cb8
+  isTemplate: false
+  topics:
+    - api-client
+    - api-testing
+    - apifox
+    - developer-tools
+    - http-client
+    - insomnia-alternative
+    - local-first
+    - mock-server
+    - postman-alternative
+    - rust
+    - tauri
+    - vue3
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:01.927Z

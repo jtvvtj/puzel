@@ -1,0 +1,54 @@
+.tgh-uiverse-button-vikas7754-honest-falcon-30 .container {
+  background: #ff6f6f;
+  border-radius: 15px;
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  box-shadow: 3px 5px 10px #ff7a7a, inset 3px 0 0 #ff5751d6,
+    inset -3px 0 0 #ff5751d6, inset 0 3px 0 #ffffff23, inset 0 -3px 0 #00000023;
+}
+.tgh-uiverse-button-vikas7754-honest-falcon-30 .btn {
+  text-decoration: none;
+  border: none;
+  outline: none;
+  background: #ff6f6f;
+  padding: 10px;
+  box-shadow: 0 0 5px #0000005a, 2px 2px 3px #00000078,
+    inset 1px 1px 2px #ffffff9d;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tgh-uiverse-button-vikas7754-honest-falcon-30 .btn:focus {
+  animation: 0.3s clicked-tgh-uiverse-button-vikas7754-honest-falcon-30 linear;
+}
+.tgh-uiverse-button-vikas7754-honest-falcon-30 .cmd {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+}
+.tgh-uiverse-button-vikas7754-honest-falcon-30 .c {
+  width: 75px;
+  font-size: 1.5rem;
+}
+@keyframes clicked-tgh-uiverse-button-vikas7754-honest-falcon-30 {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+    box-shadow: 0 0 5px #00000067, inset 0 0 3px #ffffff78;
+  }
+  100% {
+    transform: scale(1);
+  }
+}

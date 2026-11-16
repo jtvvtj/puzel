@@ -1,0 +1,80 @@
+id: lichess-org__lila
+name: lila
+owner: lichess-org
+repo: lichess-org/lila
+url: https://github.com/lichess-org/lila
+homepage: https://lichess.org
+description: "♞ lichess.org: the forever free, adless and open source chess server ♞"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - games
+stack:
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 18981
+  forks: 2811
+  openIssues: 1243
+  pushedAt: 2026-11-14T00:20:46Z
+  createdAt: 2012-02-21T19:46:55Z
+  primaryLanguage: Scala
+  languages:
+    - Scala
+    - TypeScript
+    - SCSS
+    - JavaScript
+    - Python
+    - HTML
+  latestRelease:
+    tag: v1.1.0
+    publishedAt: 2017-08-31T13:15:36Z
+  defaultBranch: master
+  headSha: 27c7f8d9fb1a04a2d8a23d8c3378a15e21ee9a54
+  isTemplate: false
+  topics:
+    - scala
+    - chess
+    - play-framework
+    - non-profit
+    - functional-programming
+    - type-safe
+    - typescript
+    - free-software
+    - game
+    - lichess
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 5
+    total: 30
+    deps: 439
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 21.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.6
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -5
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:49.706Z

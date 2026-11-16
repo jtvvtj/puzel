@@ -1,0 +1,75 @@
+{
+  "name": "glitch-text",
+  "title": "Glitch text",
+  "description": "RGB-split glitch on text — two colored ghosts jitter on a loop while the label stays sharp on top.",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "layout"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlitchText",
+  "files": [
+    "glitch-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "intensity": {
+      "type": "number",
+      "label": "Intensidad"
+    },
+    "step": {
+      "type": "text",
+      "label": "Paso"
+    },
+    "baseColor": {
+      "type": "text",
+      "label": "Base Color"
+    },
+    "colorA": {
+      "type": "text",
+      "label": "Color A"
+    },
+    "colorB": {
+      "type": "text",
+      "label": "Color B"
+    },
+    "blendMode": {
+      "type": "select",
+      "label": "Blend Mode",
+      "options": [
+        "screen",
+        "normal"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/glitch-text",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

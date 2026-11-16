@@ -1,0 +1,69 @@
+id: firebase__quickstart-ios
+name: quickstart-ios
+owner: firebase
+repo: firebase/quickstart-ios
+url: https://github.com/firebase/quickstart-ios
+homepage: https://firebase.google.com
+description: Firebase Quickstart Samples for iOS
+kind: app
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+  - firebase
+license: Apache-2.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 3038
+  forks: 1540
+  openIssues: 21
+  pushedAt: 2026-10-30T21:13:47Z
+  createdAt: 2016-04-26T17:13:37Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Objective-C
+    - Shell
+    - HTML
+    - Ruby
+    - C
+  latestRelease: null
+  defaultBranch: main
+  headSha: 892ecac8dee09313b5b0c18b8313484ef4651c23
+  isTemplate: false
+  topics:
+    - firebase
+    - ios
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 7
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.1
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:14.430Z

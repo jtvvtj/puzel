@@ -1,0 +1,78 @@
+id: tryghost__ghost-cli
+name: Ghost-CLI
+owner: TryGhost
+repo: TryGhost/Ghost-CLI
+url: https://github.com/TryGhost/Ghost-CLI
+homepage: https://ghost.org
+description: CLI Tool for installing & updating Ghost
+kind: app
+platforms:
+  - cli
+categories:
+  - blog-cms
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 502
+  forks: 238
+  openIssues: 3
+  pushedAt: 2026-11-14T04:56:16Z
+  createdAt: 2016-08-10T15:56:04Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+    - TypeScript
+  latestRelease:
+    tag: v1.34.1
+    publishedAt: 2026-11-02T19:16:39Z
+  defaultBranch: main
+  headSha: 64270c66a3325e65857c0a4d0d9c0480c8a0ac7f
+  isTemplate: false
+  topics:
+    - ghost
+    - ghost-cli
+    - nodejs
+    - cms
+    - publishing
+    - headless-cms
+    - jamstack
+    - journalism
+    - blogging
+    - javascript
+    - cli
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 401
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 10.5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:07:09.836Z

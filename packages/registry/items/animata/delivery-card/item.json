@@ -1,0 +1,70 @@
+{
+  "name": "delivery-card",
+  "title": "Delivery Card",
+  "description": "Show delivery ETA, status, and route progress on a single home-screen tile.",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "feedback"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DeliveryCard",
+  "files": [
+    "delivery-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "progress": {
+      "type": "number",
+      "label": "Progreso",
+      "default": 62
+    },
+    "arrivalTime": {
+      "type": "text",
+      "label": "Arrival Time",
+      "default": "12:40"
+    },
+    "location": {
+      "type": "text",
+      "label": "Ubicación",
+      "default": "Mission District"
+    },
+    "timeAgo": {
+      "type": "text",
+      "label": "Time Ago",
+      "default": "8 min"
+    },
+    "simulateProgress": {
+      "type": "boolean",
+      "label": "Simulate Progress",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/delivery-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (sanjaya22780)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,88 @@
+id: jeremylongshore__tons-of-skills-marketplace
+name: tons-of-skills-marketplace
+owner: jeremylongshore
+repo: jeremylongshore/tons-of-skills-marketplace
+url: https://github.com/jeremylongshore/tons-of-skills-marketplace
+homepage: https://tonsofskills.com
+description: Model-agnostic agent-skills platform with a harness-free canonical layer, verified adapters, and the ccpi package manager. Explore at tonsofskills.com.
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - ecommerce
+  - devtools
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2919
+  forks: 430
+  openIssues: 46
+  pushedAt: 2026-11-14T05:32:50Z
+  createdAt: 2025-10-10T01:01:00Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - TypeScript
+    - Shell
+    - Astro
+    - HTML
+  latestRelease:
+    tag: "@intentsolutionsio/intent-labs-pack@0.1.0"
+    publishedAt: 2026-07-23T15:38:16Z
+  defaultBranch: main
+  headSha: 28ffcb8945fb26b9ac50cc6c8e4fd88a9d799a48
+  isTemplate: false
+  topics:
+    - ai
+    - automation
+    - claude-code
+    - devops
+    - mcp
+    - ai-agents
+    - anthropic
+    - claude-code-plugins
+    - developer-tools
+    - llm
+    - plugin-marketplace
+    - skills
+    - agent-skills
+    - marketplace
+    - plugin-system
+    - saas
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 16
+    deps: 1334
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:28.914Z

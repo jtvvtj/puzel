@@ -1,0 +1,78 @@
+id: dani-garcia__vaultwarden
+name: vaultwarden
+owner: dani-garcia
+repo: dani-garcia/vaultwarden
+url: https://github.com/dani-garcia/vaultwarden
+homepage: null
+description: Unofficial Bitwarden compatible server written in Rust, formerly known as bitwarden_rs
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - auth
+stack:
+  - rust
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 70701
+  forks: 3449
+  openIssues: 13
+  pushedAt: 2026-11-13T23:14:56Z
+  createdAt: 2018-02-17T22:40:20Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Handlebars
+    - TypeScript
+    - Shell
+    - Jinja
+    - HCL
+  latestRelease:
+    tag: 1.37.5
+    publishedAt: 2026-11-01T22:16:50Z
+  defaultBranch: main
+  headSha: df1e918c79b3bfcbd85b659819f1d1d6b1bcd009
+  isTemplate: false
+  topics:
+    - vaultwarden
+    - bitwarden
+    - rust
+    - docker
+    - rocket
+    - bitwarden-rs
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 23
+    total: 81
+    deps: 854
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:46.670Z

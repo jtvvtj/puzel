@@ -1,0 +1,86 @@
+id: seerr-team__seerr
+name: seerr
+owner: seerr-team
+repo: seerr-team/seerr
+url: https://github.com/seerr-team/seerr
+homepage: https://docs.seerr.dev
+description: Open-source media request and discovery manager for Jellyfin, Plex, and Emby.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - nextjs
+  - react
+  - express
+  - postgres
+  - tailwind
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 13217
+  forks: 1148
+  openIssues: 274
+  pushedAt: 2026-11-13T09:26:58Z
+  createdAt: 2022-03-09T09:18:22Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Pug
+    - Dockerfile
+    - Go Template
+  latestRelease:
+    tag: v3.5.2
+    publishedAt: 2026-11-12T11:03:01Z
+  defaultBranch: develop
+  headSha: e59ffce72dcde43105fb53cfc9eee9e5d0bfa34c
+  isTemplate: false
+  topics:
+    - docker
+    - emby
+    - jellyfin
+    - movie
+    - notifications
+    - nzb
+    - plex
+    - radarr
+    - sonarr
+    - tv
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 6
+    criticalUnfixed: 0
+    high: 78
+    total: 194
+    deps: 2627
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 20.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:53.911Z

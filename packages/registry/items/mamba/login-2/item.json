@@ -1,0 +1,48 @@
+{
+  "name": "login-2",
+  "title": "Login 2",
+  "description": "Login de Mamba UI (componente login2), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "auth",
+    "form"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "login"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Login2",
+  "files": [
+    "login-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Login"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/login",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

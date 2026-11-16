@@ -1,0 +1,71 @@
+id: orchardcms__orchardcore.commerce
+name: OrchardCore.Commerce
+owner: OrchardCMS
+repo: OrchardCMS/OrchardCore.Commerce
+url: https://github.com/OrchardCMS/OrchardCore.Commerce
+homepage: null
+description: The commerce module for Orchard Core.
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+stack:
+  - dotnet
+  - stripe
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 230
+  forks: 95
+  openIssues: 61
+  pushedAt: 2026-11-06T12:57:38Z
+  createdAt: 2018-10-24T20:21:15Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - JavaScript
+    - CSS
+    - Dockerfile
+    - PowerShell
+  latestRelease:
+    tag: v4.0.0
+    publishedAt: 2026-08-30T22:43:26Z
+  defaultBranch: main
+  headSha: 25f5882c17919695bf4cbed7ae07ac453ae4c9e2
+  isTemplate: false
+  topics:
+    - orchard
+    - orchard-core
+    - ecommerce
+    - ecommerce-platform
+    - orchard-module
+    - stripe
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 5.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:05:20.283Z

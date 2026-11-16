@@ -1,0 +1,38 @@
+{
+  "name": "scroll-animation-translate-x-demo",
+  "title": "Scroll Trigger inset Animations Demo",
+  "description": "Demo showing how to implement scroll triggred animations.",
+  "library": "systaliko-ui",
+  "categories": [
+    "scroll"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollAnimationTranslateXDemo",
+  "files": [
+    "scroll-animation-translate-x-demo.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "systaliko-ui/scroll-animation"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

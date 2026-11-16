@@ -11,7 +11,7 @@
  */
 import { chromium, type Browser } from '@playwright/test'
 import { spawn, type ChildProcess } from 'node:child_process'
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, rmSync, statfsSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -25,6 +25,23 @@ const one = (k: string) => all(k)[0]
 const write = !argv.includes('--no-write')
 const concurrency = Number(one('--concurrency') ?? 3)
 
+// Guardia de disco: en WSL el disco virtual vive en C: y crece con cada escritura.
+// Si C: (o / fuera de WSL) tiene menos de TGH_MIN_FREE_GB libres, no corremos.
+const MIN_FREE_GB = Number(process.env.TGH_MIN_FREE_GB ?? 6)
+for (const mount of ['/mnt/c', '/']) {
+  try {
+    const s = statfsSync(mount)
+    const freeGb = (s.bavail * s.bsize) / 1024 ** 3
+    if (freeGb < MIN_FREE_GB) {
+      console.error(`✖ Disco casi lleno en ${mount}: ${freeGb.toFixed(1)} GB libres (< ${MIN_FREE_GB} GB). Smoke cancelado.`)
+      process.exit(2)
+    }
+    break
+  } catch {
+    // ese punto de montaje no existe: probar el siguiente
+  }
+}
+
 type Entry = { id: string; dir: string; status: string; library: string; preview: { height: number } }
 const manifest = JSON.parse(readFileSync(join(reg, 'dist', 'manifest.json'), 'utf8')) as { items: Entry[] }
 let list = manifest.items
@@ -36,7 +53,23 @@ const only = one('--only')
 if (only) list = list.filter((i) => i.status === only)
 
 // errores de consola que no indican un componente roto
-const IGNORE = [/Download the React DevTools/, /\[vite\]/, /favicon/, /THREE\.WebGLRenderer: A WebGL context could not be created/, /WebGL/i, /GPU stall/, /ResizeObserver loop/]
+// Avisos de React en desarrollo y recursos externos (imágenes/fuentes de CDNs): no impiden el render.
+// Siguen siendo "rotos" las excepciones, el ErrorBoundary y los fallos al cargar el módulo.
+const NON_FATAL = [
+  /cannot be a descendant of|cannot contain a nested|cannot appear as a child of|cannot be a child of/,
+  /An empty string \(""\) was passed to the %s attribute/,
+  /Invalid DOM property/,
+  /Encountered two children with the same key/,
+  /Each child in a list should have a unique "key"/,
+  /React does not recognize the .* prop/,
+  /for a non-boolean attribute/,
+  /Unknown event handler property/,
+  /Failed to load resource: net::ERR_(NAME_NOT_RESOLVED|INTERNET_DISCONNECTED|CONNECTION|BLOCKED|CERT)/,
+  /Failed to load resource: the server responded with a status of (403|404)/,
+]
+const IGNORE = [...NON_FATAL, /Download the React DevTools/, /\[vite\]/, /favicon/, /THREE\.WebGLRenderer: A WebGL context could not be created/, /WebGL/i, /GPU stall/, /ResizeObserver loop/]
+
+const TRANSIENT = /Invalid hook call|Outdated Optimize Dep|Failed to fetch dynamically imported module|error loading dynamically imported module/
 
 async function startServer(): Promise<{ url: string; proc?: ChildProcess }> {
   const given = one('--url')
@@ -61,7 +94,22 @@ async function test(browser: Browser, url: string, item: Entry) {
   const ctx = await browser.newContext({ viewport: { width: 640, height: Math.min(Math.max(item.preview.height, 320), 640) }, deviceScaleFactor: 1 })
   const page = await ctx.newPage()
   const errors: string[] = []
-  page.on('console', (m) => m.type() === 'error' && !IGNORE.some((r) => r.test(m.text())) && errors.push(m.text().slice(0, 300)))
+  // console.error('%o', err): reemplaza los %s/%o con los argumentos reales para ver el error de verdad
+  const pending: Promise<void>[] = []
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return
+    pending.push(
+      (async () => {
+        let text = m.text()
+        if (/%[sodif]/.test(text)) {
+          const args = await Promise.all(m.args().slice(1).map((a) => a.evaluate((v: unknown) => (v instanceof Error ? `${v.name}: ${v.message}` : typeof v === 'object' ? JSON.stringify(v)?.slice(0, 200) : String(v))).catch(() => '?')))
+          let i = 0
+          text = text.replace(/%[sodif]/g, () => String(args[i++] ?? ''))
+        }
+        if (!IGNORE.some((r) => r.test(text)) && !IGNORE.some((r) => r.test(m.text()))) errors.push(text.slice(0, 300))
+      })(),
+    )
+  })
   page.on('pageerror', (e) => !IGNORE.some((r) => r.test(e.message)) && errors.push(e.message.slice(0, 300)))
   try {
     await page.addInitScript(() => {
@@ -87,6 +135,7 @@ async function test(browser: Browser, url: string, item: Entry) {
   } finally {
     await ctx.close()
   }
+  await Promise.all(pending)
   return errors
 }
 
@@ -127,7 +176,13 @@ let idx = 0
 async function worker() {
   while (idx < list.length) {
     const item = list[idx++]!
-    const errors = await test(browser, url, item)
+    let errors = await test(browser, url, item)
+    // Vite dev re-optimiza dependencias la primera vez que las ve y la página carga una 2ª copia de React:
+    // esos fallos son transitorios, así que reintentamos una vez con la caché ya caliente.
+    if (errors.some((e) => TRANSIENT.test(e))) {
+      await new Promise((r) => setTimeout(r, 3000))
+      errors = await test(browser, url, item)
+    }
     results.push({ id: item.id, errors })
     process.stdout.write(errors.length ? `✖ ${item.id}: ${errors[0]}\n` : `✔ ${item.id}\n`)
     if (write) {

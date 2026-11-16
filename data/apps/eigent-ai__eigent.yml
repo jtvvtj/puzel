@@ -1,0 +1,78 @@
+id: eigent-ai__eigent
+name: eigent
+owner: eigent-ai
+repo: eigent-ai/eigent
+url: https://github.com/eigent-ai/eigent
+homepage: https://www.eigent.ai
+description: "Eigent: The Open Source Cowork Desktop - Local and Free Alternative to Claude Cowork and Codex"
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 15816
+  forks: 1891
+  openIssues: 173
+  pushedAt: 2026-11-13T19:27:12Z
+  createdAt: 2025-07-29T15:56:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - JavaScript
+    - CSS
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v1.0.7
+    publishedAt: 2026-10-30T13:54:17Z
+  defaultBranch: main
+  headSha: 07c602aabf74f4e302d22fd141e2f778cba78fe0
+  isTemplate: false
+  topics:
+    - agent-framework
+    - agent-skills
+    - agentic-ai
+    - agentic-workflow
+    - claude-cowork
+    - claude-cowork-alternative
+    - claude-cowork-free
+    - desktop-agent
+    - multi-agent-systems
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 20.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:31.343Z

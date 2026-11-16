@@ -1,0 +1,34 @@
+.tgh-uiverse-button-akshat-patel28-brown-panther-60 .button-container {
+  display: flex;
+  background-color: rgba(245, 73, 144);
+  width: 250px;
+  height: 40px;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 10px;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px,
+        rgba(245, 73, 144, 0.5) 5px 10px 15px;
+}
+
+.tgh-uiverse-button-akshat-patel28-brown-panther-60 .button {
+  outline: 0 !important;
+  border: 0 !important;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: all ease-in-out 0.3s;
+  cursor: pointer;
+}
+
+.tgh-uiverse-button-akshat-patel28-brown-panther-60 .button:hover {
+  transform: translateY(-3px);
+}
+
+.tgh-uiverse-button-akshat-patel28-brown-panther-60 .icon {
+  font-size: 20px;
+}

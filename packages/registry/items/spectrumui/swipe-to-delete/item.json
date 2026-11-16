@@ -1,0 +1,70 @@
+{
+  "name": "swipe-to-delete",
+  "title": "Swipe to Delete",
+  "description": "An iOS-style swipeable list-item wrapper that reveals a delete action on drag, pops the icon at the commit threshold, and collapses the row before firing onDelete",
+  "library": "spectrumui",
+  "categories": [
+    "icon",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwipeToDelete",
+  "files": [
+    "swipe-to-delete.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "label": {
+      "type": "text",
+      "default": "item"
+    },
+    "actionWidth": {
+      "type": "number",
+      "default": 96
+    },
+    "threshold": {
+      "type": "number",
+      "default": 0.6
+    },
+    "revealOnHover": {
+      "type": "boolean",
+      "default": true
+    },
+    "hoverPeek": {
+      "type": "number",
+      "default": 56
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

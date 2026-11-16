@@ -1,0 +1,57 @@
+{
+  "name": "receipt-tiers",
+  "title": "Receipt Tiers",
+  "description": "Plans printed as thermal receipts with torn edges, dotted leaders, and a rubber stamp.",
+  "library": "spectrumui",
+  "categories": [
+    "pricing"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ReceiptTiers",
+  "files": [
+    "receipt-tiers.tsx",
+    "reveal.ts",
+    "types.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "eyebrow": {
+      "type": "text"
+    },
+    "heading": {
+      "type": "text"
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "merchant": {
+      "type": "text",
+      "default": "PORTSIDE FREIGHT CO."
+    },
+    "merchantLine": {
+      "type": "text",
+      "default": "TERMINAL 4 · DOCK 12 · ROTTERDAM"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

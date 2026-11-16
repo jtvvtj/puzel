@@ -1,0 +1,45 @@
+{
+  "name": "checkbox-group-3",
+  "title": "Checkbox group with parent checkbox",
+  "description": "Particle de Checkbox Group de coss ui.",
+  "library": "coss",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "checkbox group",
+    "checkbox",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CheckboxGroup3",
+  "files": [
+    "p-checkbox-group-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/checkbox",
+    "coss/checkbox-group",
+    "coss/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

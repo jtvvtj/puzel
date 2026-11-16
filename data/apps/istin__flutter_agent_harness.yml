@@ -1,0 +1,85 @@
+id: istin__flutter_agent_harness
+name: flutter_agent_harness
+owner: IstiN
+repo: IstiN/flutter_agent_harness
+url: https://github.com/IstiN/flutter_agent_harness
+homepage: https://fa1.dev
+description: "Fa - Factory Agent. Cross-platform AI agent harness for Dart and Flutter — streaming providers, agent loop with tools, session persistence, compaction; backend agent mode: fa behind product Go backends"
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - ai
+  - media
+stack:
+  - flutter
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 90
+  forks: 11
+  openIssues: 30
+  pushedAt: 2026-11-14T00:52:22Z
+  createdAt: 2026-07-13T19:36:19Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Python
+    - Shell
+    - JavaScript
+    - HTML
+    - Ruby
+  latestRelease:
+    tag: v1.0.720
+    publishedAt: 2026-11-13T21:08:02Z
+  defaultBranch: main
+  headSha: 89416a3a06b7d5c31eb9376324d8df046601609b
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agent
+    - ai-agents
+    - ai-coding
+    - ai-governance
+    - ai-tools
+    - dart
+    - factory
+    - flutter
+    - flutter-app
+    - harness
+    - harness-ai
+    - harness-ci
+    - harness-framework
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 242
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:32.947Z

@@ -1,0 +1,92 @@
+id: warp-tech__warpgate
+name: warpgate
+owner: warp-tech
+repo: warp-tech/warpgate
+url: https://github.com/warp-tech/warpgate
+homepage: https://warpgate.null.page
+description: Fully transparent SSH, HTTPS, Kubernetes, database and RDP/VNC bastion/PAM that doesn't need additional client-side software
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - svelte
+  - rust
+  - typescript
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 8256
+  forks: 449
+  openIssues: 242
+  pushedAt: 2026-11-11T10:42:20Z
+  createdAt: 2022-02-05T13:30:51Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Svelte
+    - TypeScript
+    - Shell
+    - SCSS
+  latestRelease:
+    tag: v0.30.4
+    publishedAt: 2026-11-03T07:22:59Z
+  defaultBranch: main
+  headSha: 5aca27f8de4355345fdadc87d773841a803860dc
+  isTemplate: false
+  topics:
+    - bastion
+    - bastion-host
+    - infrastructure
+    - ssh
+    - ssh-server
+    - proxy
+    - rust
+    - https
+    - https-proxy
+    - mysql
+    - mysql-proxy
+    - postgresql-proxy
+    - pam
+    - privileged-access-management
+    - kubectl
+    - kubernetes
+    - rdp
+    - rdp-access
+    - rdp-gateway
+    - vnc-server
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.6
+  scorecardDate: 2026-11-11T10:42:32Z
+  scorecardVulns: 0
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 22
+    total: 84
+    deps: 1298
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 18.5
+  recency: 20
+  scorecard: 9.9
+  ci: 2
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:52.984Z

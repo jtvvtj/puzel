@@ -1,0 +1,72 @@
+id: namannn04__veronica
+name: Veronica
+owner: namannn04
+repo: namannn04/Veronica
+url: https://github.com/namannn04/Veronica
+homepage: null
+description: Native Ubuntu control center for agent usage, system utilities, media, clipboard, emoji and GNOME integration.
+kind: app
+platforms:
+  - desktop
+categories:
+  - productivity
+  - ai
+stack:
+  - tauri
+  - rust
+  - typescript
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1053
+  forks: 182
+  openIssues: 0
+  pushedAt: 2026-11-13T23:10:59Z
+  createdAt: 2026-08-20T08:51:05Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.1.23
+    publishedAt: 2026-11-13T23:22:56Z
+  defaultBranch: main
+  headSha: f3c2d7888b0c9b1f4a27896fe0ddb53329966f28
+  isTemplate: false
+  topics:
+    - gnome
+    - linux
+    - productivity
+    - rust
+    - tauri
+    - ubuntu
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 11
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:24.189Z

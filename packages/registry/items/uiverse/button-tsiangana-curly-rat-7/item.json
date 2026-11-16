@@ -1,0 +1,54 @@
+{
+  "name": "button-tsiangana-curly-rat-7",
+  "title": "Botón Curly Rat",
+  "description": "Botón de Uiverse.io creado por Tsiangana. Etiquetas: animation, button, hover, space, download, futuristic, gradients, hover button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "button",
+    "hover",
+    "space",
+    "download",
+    "futuristic",
+    "gradients",
+    "hover button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonTsianganaCurlyRat7",
+  "files": [
+    "button-tsiangana-curly-rat-7.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Download"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Tsiangana/curly-rat-7",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Tsiangana",
+    "attribution": "From Uiverse.io by Tsiangana"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,82 @@
+id: alextselegidis__easyappointments
+name: easyappointments
+owner: alextselegidis
+repo: alextselegidis/easyappointments
+url: https://github.com/alextselegidis/easyappointments
+homepage: https://easyappointments.org
+description: ":date: Easy!Appointments - Self Hosted Appointment Scheduler"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4491
+  forks: 1589
+  openIssues: 151
+  pushedAt: 2026-11-13T20:38:05Z
+  createdAt: 2014-11-26T20:51:50Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - SCSS
+    - HTML
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: 1.6.1
+    publishedAt: 2026-10-19T08:45:26Z
+  defaultBranch: main
+  headSha: b81e68d732db079dea595b3a94cdb3ad2420c340
+  isTemplate: false
+  topics:
+    - appointments
+    - scheduler
+    - events
+    - time
+    - google-calendar
+    - sync
+    - php
+    - javascript
+    - mysql
+    - web
+    - rest-api
+    - codeigniter
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 1
+    deps: 498
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 16.3
+  recency: 20
+  scorecard: 6.1
+  ci: 2
+  license: 8
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:50.810Z

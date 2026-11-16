@@ -1,0 +1,50 @@
+{
+  "name": "badge-11",
+  "title": "Badge with icon",
+  "description": "Particle de Badge de coss ui.",
+  "library": "coss",
+  "categories": [
+    "badge"
+  ],
+  "tags": [
+    "badge",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Badge11",
+  "files": [
+    "p-badge-11.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/badge"
+  ],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Verificado"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "pinned-list",
+  "title": "Pinned List",
+  "description": "A list where selected items pin to the top and animate out of the flow into a pinned section.",
+  "library": "smoothui",
+  "categories": [
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "pinned-list.tsx",
+    "brand-icons.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "emptyPinnedMessage": {
+      "type": "text",
+      "default": "Pin an item to keep it at the top."
+    },
+    "label": {
+      "type": "text",
+      "default": "Pinnable items"
+    },
+    "maxPinned": {
+      "type": "number",
+      "default": 5
+    },
+    "showDivider": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/pinned-list",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,70 @@
+{
+  "name": "offline-empty",
+  "title": "Offline",
+  "description": "An offline panel that counts down, retries itself and recovers on screen.",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "OfflineEmpty",
+  "files": [
+    "offline-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Dashboard"
+    },
+    "title": {
+      "type": "text",
+      "default": "You are offline"
+    },
+    "description": {
+      "type": "text",
+      "default": "The last data you saw is still on screen and still yours to read. Anything you change is queued and sent the moment the connection is back."
+    },
+    "retryIn": {
+      "type": "number",
+      "default": 5
+    },
+    "attempts": {
+      "type": "number",
+      "default": 2
+    },
+    "cachedNote": {
+      "type": "text",
+      "default": "Showing data cached 4 minutes ago"
+    },
+    "retryLabel": {
+      "type": "text",
+      "default": "Retry now"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

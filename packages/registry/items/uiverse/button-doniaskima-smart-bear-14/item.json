@@ -1,0 +1,49 @@
+{
+  "name": "button-doniaskima-smart-bear-14",
+  "title": "Botón Smart Bear",
+  "description": "Botón de Uiverse.io creado por doniaskima. Etiquetas: button, design, button design.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "design",
+    "button design"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonDoniaskimaSmartBear14",
+  "files": [
+    "button-doniaskima-smart-bear-14.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/doniaskima/smart-bear-14",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "doniaskima",
+    "attribution": "From Uiverse.io by doniaskima"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

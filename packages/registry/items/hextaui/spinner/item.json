@@ -1,0 +1,62 @@
+{
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "A loading indicator with Apple-style ticks or a breathing ring that can wait before showing and stay long enough not to flicker.",
+  "library": "hextaui",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "feedback"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Spinner",
+  "files": [
+    "spinner.tsx",
+    "use-delayed-loading.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "label": {
+      "type": "text"
+    },
+    "animated": {
+      "type": "boolean"
+    },
+    "loading": {
+      "type": "boolean"
+    },
+    "delay": {
+      "type": "number"
+    },
+    "minDuration": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/spinner",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

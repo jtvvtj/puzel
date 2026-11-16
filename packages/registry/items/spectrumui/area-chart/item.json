@@ -1,0 +1,41 @@
+{
+  "name": "area-chart",
+  "title": "Area Chart",
+  "description": "Filled areas with gradient, hatch, dotted, stacked, and dashed-stroke variants.",
+  "library": "spectrumui",
+  "categories": [
+    "background",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AreaChart",
+  "files": [
+    "area-chart.tsx",
+    "chart-kit.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "recharts"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

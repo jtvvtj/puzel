@@ -1,0 +1,69 @@
+{
+  "name": "bold-copy",
+  "title": "Bold Copy",
+  "description": "A text effect with bold text as background",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "background",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BoldCopy",
+  "files": [
+    "bold-copy.tsx",
+    "next-font.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Animata"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "xl"
+      ],
+      "default": "md"
+    },
+    "backgroundTextClassName": {
+      "type": "text",
+      "label": "Background Text Class Name",
+      "default": ""
+    },
+    "textClassName": {
+      "type": "text",
+      "label": "Text Class Name",
+      "default": ""
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/bold-copy",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

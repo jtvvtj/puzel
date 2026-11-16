@@ -1,0 +1,79 @@
+id: ec-cube__ec-cube
+name: ec-cube
+owner: EC-CUBE
+repo: EC-CUBE/ec-cube
+url: https://github.com/EC-CUBE/ec-cube
+homepage: https://www.ec-cube.net
+description: EC-CUBE is the most popular e-commerce solution in Japan
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+stack:
+  - symfony
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 792
+  forks: 713
+  openIssues: 481
+  pushedAt: 2026-11-08T22:05:14Z
+  createdAt: 2014-11-28T02:58:26Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Twig
+    - SCSS
+    - TypeScript
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: 4.3.1-p1
+    publishedAt: 2026-03-04T05:31:47Z
+  defaultBranch: "4.4"
+  headSha: e797384278b5e5588bc14dbf75a3318578deaec6
+  isTemplate: false
+  topics:
+    - php
+    - symfony
+    - ec-cube
+    - doctrine-orm
+    - ecommerce
+    - ecommerce-platform
+    - symfony-application
+    - twig
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 6.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 2
+    deps: 382
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 10
+  recency: 20
+  scorecard: 9.9
+  ci: 10
+  license: 3
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:05:04.681Z

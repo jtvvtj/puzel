@@ -1,0 +1,44 @@
+{
+  "name": "loader-lesimpleliott-purple-dragon-56",
+  "title": "Loader Purple Dragon",
+  "description": "Loader de Uiverse.io creado por lesimpleliott. Etiquetas: loader, ball, funny, jump.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "ball",
+    "funny",
+    "jump"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderLesimpleliottPurpleDragon56",
+  "files": [
+    "loader-lesimpleliott-purple-dragon-56.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/lesimpleliott/purple-dragon-56",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "lesimpleliott",
+    "attribution": "From Uiverse.io by lesimpleliott"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

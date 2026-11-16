@@ -1,0 +1,48 @@
+{
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "Marcador de posición mientras carga el contenido.",
+  "library": "coss",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "skeleton",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Skeleton",
+  "files": [
+    "skeleton.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/avatar",
+    "coss/button"
+  ],
+  "props": {},
+  "defaultProps": {
+    "className": "h-24 w-64"
+  },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/skeleton",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

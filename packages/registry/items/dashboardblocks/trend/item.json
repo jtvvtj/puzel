@@ -1,0 +1,64 @@
+{
+  "name": "trend",
+  "title": "Trend",
+  "description": "A trend indicator component.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Trend",
+  "files": [
+    "trend.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/animated-number"
+  ],
+  "props": {
+    "animated": {
+      "type": "boolean"
+    },
+    "goodDirection": {
+      "type": "select",
+      "options": [
+        "up",
+        "down"
+      ]
+    },
+    "trend": {
+      "type": "number"
+    },
+    "trendIcon": {
+      "type": "select",
+      "options": [
+        "arrow",
+        "trend"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

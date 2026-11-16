@@ -1,0 +1,86 @@
+id: sync-in__server
+name: server
+owner: Sync-in
+repo: Sync-in/server
+url: https://github.com/Sync-in/server
+homepage: https://sync-in.com
+description: Sync-in · Sovereign platform for file storage, sharing, synchronization, and collaboration.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1969
+  forks: 160
+  openIssues: 15
+  pushedAt: 2026-11-13T13:58:36Z
+  createdAt: 2025-07-13T16:25:43Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - SCSS
+    - Rich Text Format
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v2.6.3
+    publishedAt: 2026-11-09T21:35:08Z
+  defaultBranch: main
+  headSha: a1129851fc0516a94bcb963a60145c6993defa4b
+  isTemplate: false
+  topics:
+    - self-hosted
+    - cloud-alternative
+    - collaboration
+    - collaborative-editing
+    - dropbox
+    - file-server
+    - file-sharing
+    - file-storage
+    - file-sync
+    - full-text-search
+    - homelab
+    - nextcloud
+    - on-premise
+    - open-source
+    - privacy-first
+    - private-cloud
+    - realtime
+    - secure
+    - storage-server
+    - webdav
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:24.801Z

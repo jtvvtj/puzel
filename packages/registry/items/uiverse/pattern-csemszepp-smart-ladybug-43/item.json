@@ -1,0 +1,44 @@
+{
+  "name": "pattern-csemszepp-smart-ladybug-43",
+  "title": "Patrón Smart Ladybug",
+  "description": "Patrón de Uiverse.io creado por csemszepp. Etiquetas: simple, material design, pattern, honeycomb.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "pattern",
+    "honeycomb"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternCsemszeppSmartLadybug43",
+  "files": [
+    "pattern-csemszepp-smart-ladybug-43.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/csemszepp/smart-ladybug-43",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "csemszepp",
+    "attribution": "From Uiverse.io by csemszepp"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

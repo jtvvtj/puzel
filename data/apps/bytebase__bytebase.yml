@@ -1,0 +1,87 @@
+id: bytebase__bytebase
+name: bytebase
+owner: bytebase
+repo: bytebase/bytebase
+url: https://github.com/bytebase/bytebase
+homepage: https://www.bytebase.com
+description: Database governance built for humans and agents — controlling changes and access across every major database.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - go
+  - postgres
+  - mongodb
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 14715
+  forks: 1012
+  openIssues: 153
+  pushedAt: 2026-11-13T22:24:01Z
+  createdAt: 2021-01-27T04:33:50Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - HTML
+    - JavaScript
+    - PLpgSQL
+    - Shell
+  latestRelease:
+    tag: 3.24.1
+    publishedAt: 2026-11-05T14:38:33Z
+  defaultBranch: main
+  headSha: ed8bd3942cf5f3ae9d5156d0362c9eb0dce6665b
+  isTemplate: false
+  topics:
+    - mysql
+    - tidb
+    - postgresql
+    - cicd
+    - sql-client
+    - oracle
+    - sqlserver
+    - schema-migrations
+    - gitops
+    - flyway
+    - liquibase
+    - devsecops
+    - data-masking
+    - data-security
+    - security
+    - database-access
+    - mongodb
+    - database-governance
+    - data-governance
+    - devops
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: 5.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 20.6
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 3
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:55.264Z

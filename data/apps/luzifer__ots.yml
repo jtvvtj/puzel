@@ -1,0 +1,76 @@
+id: luzifer__ots
+name: ots
+owner: Luzifer
+repo: Luzifer/ots
+url: https://github.com/Luzifer/ots
+homepage: https://ots.fyi
+description: One-Time-Secret sharing platform with a symmetric 256bit AES encryption in the browser
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 814
+  forks: 98
+  openIssues: 10
+  pushedAt: 2026-11-13T21:59:01Z
+  createdAt: 2017-08-03T16:32:59Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - JavaScript
+    - TypeScript
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v1.23.1
+    publishedAt: 2026-10-23T12:37:57Z
+  defaultBranch: master
+  headSha: 4402cdb011e065baeb945edb18fe70aea6c629a3
+  isTemplate: false
+  topics:
+    - one-time-secret
+    - golang
+    - encryption
+    - aes256
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 4
+    deps: 327
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 10.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:19.459Z

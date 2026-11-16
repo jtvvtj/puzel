@@ -1,0 +1,84 @@
+id: pomerium__pomerium
+name: pomerium
+owner: pomerium
+repo: pomerium/pomerium
+url: https://github.com/pomerium/pomerium
+homepage: https://www.pomerium.com
+description: Pomerium is an identity and context-aware access proxy.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - auth
+stack:
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5104
+  forks: 371
+  openIssues: 92
+  pushedAt: 2026-11-13T18:38:16Z
+  createdAt: 2019-01-01T08:04:37Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Jsonnet
+    - Makefile
+  latestRelease:
+    tag: v0.34.1
+    publishedAt: 2026-11-11T17:32:29Z
+  defaultBranch: main
+  headSha: 294482e93c4c074fee6e974b72431b817f181477
+  isTemplate: false
+  topics:
+    - reverse-proxy
+    - iam
+    - beyondcorp
+    - identity
+    - go
+    - identity-aware-proxy
+    - zero-trust
+    - gateway
+    - pomerium
+    - vpn
+    - aigateway
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 23
+    deps: 864
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 16.7
+  recency: 20
+  scorecard: 10.5
+  ci: 2
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:01.537Z

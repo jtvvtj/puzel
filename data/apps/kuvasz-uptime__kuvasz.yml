@@ -1,0 +1,90 @@
+id: kuvasz-uptime__kuvasz
+name: kuvasz
+owner: kuvasz-uptime
+repo: kuvasz-uptime/kuvasz
+url: https://github.com/kuvasz-uptime/kuvasz
+homepage: https://kuvasz-uptime.dev/
+description: Kuvasz (pronounce as [ˈkuvɒs]) is an open-source uptime and SSL monitoring service, with multiple notification channels, status pages, IAC support via YAML, Prometheus integration, a complete REST API and many more!
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - analytics
+stack:
+  - kotlin-android
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 674
+  forks: 42
+  openIssues: 9
+  pushedAt: 2026-11-13T17:38:11Z
+  createdAt: 2020-07-17T14:00:47Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - JavaScript
+    - Python
+    - Shell
+    - PLpgSQL
+    - CSS
+  latestRelease:
+    tag: 4.7.0
+    publishedAt: 2026-11-06T06:39:23Z
+  defaultBranch: main
+  headSha: 2bd7fe475761c009b202850f53a738f10a6e215f
+  isTemplate: false
+  topics:
+    - monitoring
+    - cloud-native
+    - ssl-monitor
+    - uptime-checker
+    - uptime
+    - ssl-checker
+    - homelab
+    - self-hosted
+    - kotlin
+    - uptime-monitoring
+    - uptime-monitor
+    - metrics-exporter
+    - observability
+    - status-page
+    - containerized
+    - iac-managed
+    - mcp-server
+    - micronaut
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 56
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:27.261Z

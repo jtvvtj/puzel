@@ -1,0 +1,78 @@
+id: turbowarp__packager
+name: packager
+owner: TurboWarp
+repo: TurboWarp/packager
+url: https://github.com/TurboWarp/packager
+homepage: https://packager.turbowarp.org/
+description: Converts Scratch projects into HTML files, zip archives, or executable programs for Windows, macOS, and Linux.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - svelte
+  - electron
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 357
+  forks: 273
+  openIssues: 62
+  pushedAt: 2026-11-08T06:09:46Z
+  createdAt: 2020-09-29T18:37:41Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Svelte
+    - HTML
+    - CSS
+    - Swift
+    - EJS
+  latestRelease:
+    tag: v3.14.0
+    publishedAt: 2026-10-25T18:59:38Z
+  defaultBranch: master
+  headSha: d690225b9f326c98be617a51c7c65f76758048ee
+  isTemplate: false
+  topics:
+    - scratch
+    - scratch3
+    - windows
+    - linux
+    - macos
+    - electron
+    - nwjs
+    - javascript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 7
+    criticalUnfixed: 0
+    high: 62
+    total: 150
+    deps: 1255
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 7.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:55.478Z

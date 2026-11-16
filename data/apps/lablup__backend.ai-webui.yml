@@ -1,0 +1,79 @@
+id: lablup__backend.ai-webui
+name: backend.ai-webui
+owner: lablup
+repo: lablup/backend.ai-webui
+url: https://github.com/lablup/backend.ai-webui
+homepage: https://www.backend.ai
+description: Backend.AI Web UI for web / desktop app (Windows/Linux/macOS). Backend.AI Web UI provides a convenient environment for users, while allowing various commands to be executed without CLI. It also provides some visual features that are not provided by the CLI, such as dashboards and statistics.
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - dashboard
+  - ai
+stack:
+  - react
+  - electron
+  - express
+  - graphql
+  - typescript
+  - docker
+license: LGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 135
+  forks: 82
+  openIssues: 191
+  pushedAt: 2026-11-14T06:51:30Z
+  createdAt: 2018-10-10T04:17:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+    - Handlebars
+  latestRelease:
+    tag: v26.9.8
+    publishedAt: 2026-11-13T08:26:12Z
+  defaultBranch: main
+  headSha: 93d5b87b2111e99f2d2602541ac2c2e7cb678c8f
+  isTemplate: false
+  topics:
+    - electron
+    - websocket-proxy
+    - backend
+    - desktop
+    - backendai
+    - reactjs
+    - graphql
+    - relay
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:52:16.701Z

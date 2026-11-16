@@ -1,0 +1,83 @@
+id: apache__answer
+name: answer
+owner: apache
+repo: apache/answer
+url: https://github.com/apache/answer
+homepage: https://answer.apache.org
+description: A Q&A platform software for teams at any scales. Whether it's a community forum, help center, or knowledge management platform, you can always count on Apache Answer.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack:
+  - react
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 15711
+  forks: 1386
+  openIssues: 99
+  pushedAt: 2026-11-12T10:06:06Z
+  createdAt: 2022-09-29T05:16:19Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - HTML
+    - SCSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v2.0.3
+    publishedAt: 2026-10-09T03:21:07Z
+  defaultBranch: main
+  headSha: 6744295fa888e0621fc9f9a8ace04f1a4daf8554
+  isTemplate: false
+  topics:
+    - community
+    - golang
+    - react
+    - forum
+    - question
+    - go
+    - q-and-a
+    - hacktoberfest
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 60
+    total: 161
+    deps: 892
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 20.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:26.596Z

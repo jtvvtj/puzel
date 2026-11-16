@@ -1,0 +1,104 @@
+.tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 .option-input {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  -o-appearance: none;
+  appearance: none;
+  position: relative;
+  top: 13.33333px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 40px;
+  width: 40px;
+  transition: all 0.15s ease-out 0s;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+  margin-right: 0.5rem;
+  outline: none;
+  z-index: 1000;
+}
+
+.tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 .option-input:hover {
+  background: #fa9115;
+}
+
+.tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 .option-input:checked {
+  background: #faa91b;
+}
+
+.tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 .option-input:checked::before {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  font-weight: bold;
+  position: absolute;
+  align-items: center;
+  justify-content: center;
+}
+
+.tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 .option-input:checked::after {
+  -webkit-animation: click-wave-tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 0.65s;
+  -moz-animation: click-wave-tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 0.65s;
+  animation: click-wave-tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 0.65s;
+  content: '';
+  display: block;
+  position: relative;
+  z-index: 100;
+}
+
+.tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 .option-input.radio {
+  border-radius: 50%;
+}
+
+.tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 .option-input.radio::after {
+  border-radius: 50%;
+}
+
+@keyframes click-wave-tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 {
+  0% {
+    height: 40px;
+    width: 40px;
+    opacity: 0.35;
+    position: relative;
+  }
+
+  100% {
+    height: 200px;
+    width: 200px;
+    margin-left: -80px;
+    margin-top: -80px;
+    opacity: 0;
+  }
+}
+
+.tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 .circlegg {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, transparent, transparent 40%, yellow),
+    linear-gradient(#040404, #0b0707);
+  animation: rotate-tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 1.5s linear infinite;
+}
+
+.tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 .circlegg:before, .tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 .circlegg:after {
+  content: " ";
+  position: absolute;
+  inset: 4px;
+  background: linear-gradient(#181818, #1f1c1c);
+  border-radius: inherit;
+}
+
+.tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 .circlegg:before {
+  background: linear-gradient(45deg, transparent, transparent 40%, rgb(206, 91, 49));
+  filter: blur(25px);
+}
+
+@keyframes rotate-tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 {
+  100% {
+    transform: rotate(360deg);
+    filter: hue-rotate(360deg);
+  }
+}

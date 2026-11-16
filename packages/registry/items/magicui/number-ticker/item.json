@@ -1,0 +1,80 @@
+{
+  "name": "number-ticker",
+  "title": "Number Ticker",
+  "description": "Animate numbers to count up or down to a target number",
+  "library": "magicui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NumberTicker",
+  "files": [
+    "number-ticker.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "value": {
+      "type": "number",
+      "label": "Valor",
+      "default": 100,
+      "min": -1000000000,
+      "max": 1000000000
+    },
+    "startValue": {
+      "type": "number",
+      "label": "Valor inicial",
+      "default": 0
+    },
+    "direction": {
+      "type": "select",
+      "label": "Dirección",
+      "options": [
+        "up",
+        "down"
+      ],
+      "default": "up"
+    },
+    "delay": {
+      "type": "number",
+      "label": "Retraso (s)",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "step": 0.1
+    },
+    "decimalPlaces": {
+      "type": "number",
+      "label": "Decimales",
+      "default": 0,
+      "min": 0,
+      "max": 6
+    }
+  },
+  "defaultProps": {
+    "className": "text-6xl font-semibold tracking-tighter whitespace-pre-wrap"
+  },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/number-ticker",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

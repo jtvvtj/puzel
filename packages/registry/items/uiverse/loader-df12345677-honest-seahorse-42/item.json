@@ -1,0 +1,41 @@
+{
+  "name": "loader-df12345677-honest-seahorse-42",
+  "title": "Loader Honest Seahorse",
+  "description": "Loader de Uiverse.io creado por Df12345677. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderDf12345677HonestSeahorse42",
+  "files": [
+    "loader-df12345677-honest-seahorse-42.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Df12345677/honest-seahorse-42",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Df12345677",
+    "attribution": "From Uiverse.io by Df12345677"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,93 @@
+id: boxyhq__saas-starter-kit
+name: saas-starter-kit
+owner: boxyhq
+repo: boxyhq/saas-starter-kit
+url: https://github.com/boxyhq/saas-starter-kit
+homepage: https://boxyhq.com/blog/enterprise-ready-saas-starter-kit
+description: 🔥 Enterprise SaaS Starter Kit - Kickstart your enterprise app development with the Next.js SaaS boilerplate 🚀
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - saas
+  - auth
+stack:
+  - nextjs
+  - react
+  - prisma
+  - tailwind
+  - stripe
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - top
+  - awesome-saas-boilerplates
+  - github-search
+metrics:
+  stars: 4977
+  forks: 1241
+  openIssues: 24
+  pushedAt: 2026-07-20T08:15:05Z
+  createdAt: 2022-07-13T12:41:52Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Procfile
+  latestRelease:
+    tag: v1.6.0
+    publishedAt: 2024-12-24T20:40:43Z
+  defaultBranch: main
+  headSha: abc9b686823cbfb4973c79bc36fea37a3244be6c
+  isTemplate: false
+  topics:
+    - nextjs
+    - saas-boilerplate
+    - saas-kit
+    - saas
+    - boilerplate
+    - js-boilerplate
+    - starter-template
+    - react
+    - starter-kit
+    - tailwindcss
+    - typescript
+    - boilerplates
+    - next-auth
+    - saas-application
+    - nodejs
+    - saas-app
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 8
+    criticalUnfixed: 0
+    high: 136
+    total: 292
+    deps: 1664
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 55
+scoreBreakdown:
+  stars: 16.6
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T0
+top: true
+updatedAt: 2026-11-14T00:22:52.227Z

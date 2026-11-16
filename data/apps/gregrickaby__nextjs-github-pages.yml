@@ -1,0 +1,74 @@
+id: gregrickaby__nextjs-github-pages
+name: nextjs-github-pages
+owner: gregrickaby
+repo: gregrickaby/nextjs-github-pages
+url: https://github.com/gregrickaby/nextjs-github-pages
+homepage: https://gregrickaby.github.io/nextjs-github-pages/
+description: 🚀 Deploy a Next.js app to GitHub Pages via GitHub Actions
+kind: template
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 563
+  forks: 73
+  openIssues: 0
+  pushedAt: 2026-11-09T17:56:55Z
+  createdAt: 2020-03-21T12:24:21Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v15.1.0
+    publishedAt: 2024-12-10T22:58:19Z
+  defaultBranch: main
+  headSha: 1b096f1902cde10d29c606d79668f63a6cc02c11
+  isTemplate: true
+  topics:
+    - nextjs
+    - github-pages
+    - github-actions
+    - static-site
+    - github
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 447
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 8.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:32.507Z

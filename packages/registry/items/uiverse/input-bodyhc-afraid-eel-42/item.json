@@ -1,0 +1,50 @@
+{
+  "name": "input-bodyhc-afraid-eel-42",
+  "title": "Campo Afraid Eel",
+  "description": "Campo de Uiverse.io creado por Bodyhc. Etiquetas: input, search, input effect, search bar.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "search",
+    "input effect",
+    "search bar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputBodyhcAfraidEel42",
+  "files": [
+    "input-bodyhc-afraid-eel-42.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Go"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Bodyhc/afraid-eel-42",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Bodyhc",
+    "attribution": "From Uiverse.io by Bodyhc"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

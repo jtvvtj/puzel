@@ -1,0 +1,70 @@
+{
+  "name": "score-board",
+  "title": "Score Board",
+  "description": "A widget that shows progress and score",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "feedback"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScoreBoard",
+  "files": [
+    "score-board.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "animata/bar-chart"
+  ],
+  "props": {
+    "statusLabel": {
+      "type": "text",
+      "label": "Etiqueta de estado",
+      "default": "Good"
+    },
+    "statusTone": {
+      "type": "select",
+      "label": "Status Tone",
+      "options": [
+        "good",
+        "warning",
+        "neutral"
+      ],
+      "default": "good"
+    },
+    "overallPercent": {
+      "type": "number",
+      "label": "Overall Percent",
+      "default": 80
+    },
+    "overallCaption": {
+      "type": "text",
+      "label": "Overall Caption",
+      "default": "score, progress"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/score-board",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (ll4xmii)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

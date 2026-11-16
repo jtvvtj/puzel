@@ -1,0 +1,79 @@
+id: wikimedia__apps-android-wikipedia
+name: apps-android-wikipedia
+owner: wikimedia
+repo: wikimedia/apps-android-wikipedia
+url: https://github.com/wikimedia/apps-android-wikipedia
+homepage: https://www.mediawiki.org/wiki/Wikimedia_Apps/Team/Android/App_hacking
+description: 📱The official Wikipedia app for Android!
+kind: app
+platforms:
+  - android
+categories:
+  - blog-cms
+stack:
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - top
+metrics:
+  stars: 3065
+  forks: 868
+  openIssues: 0
+  pushedAt: 2026-11-14T00:17:11Z
+  createdAt: 2013-10-25T14:31:39Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Python
+    - Ruby
+    - Jinja
+  latestRelease:
+    tag: latest
+    publishedAt: 2026-11-13T20:30:07Z
+  defaultBranch: main
+  headSha: 5875c4eeae254bc35432eed1f08c362c29274365
+  isTemplate: false
+  topics:
+    - wikipedia
+    - java
+    - mediawiki
+    - wiki
+    - android
+    - android-app
+    - kotlin
+    - wikipedia-android
+    - rest-api
+    - mediawiki-api
+    - coroutines
+    - viewmodel
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 7
+    deps: 101
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 6.8
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:14.948Z

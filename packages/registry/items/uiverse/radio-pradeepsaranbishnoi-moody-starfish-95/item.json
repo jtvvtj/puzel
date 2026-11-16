@@ -1,0 +1,44 @@
+{
+  "name": "radio-pradeepsaranbishnoi-moody-starfish-95",
+  "title": "Radio Moody Starfish",
+  "description": "Radio de Uiverse.io creado por Pradeepsaranbishnoi. Etiquetas: simple, button, radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "button",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioPradeepsaranbishnoiMoodyStarfish95",
+  "files": [
+    "radio-pradeepsaranbishnoi-moody-starfish-95.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Pradeepsaranbishnoi/moody-starfish-95",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pradeepsaranbishnoi",
+    "attribution": "From Uiverse.io by Pradeepsaranbishnoi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

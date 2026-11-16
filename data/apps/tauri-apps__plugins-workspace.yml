@@ -1,0 +1,73 @@
+id: tauri-apps__plugins-workspace
+name: plugins-workspace
+owner: tauri-apps
+repo: tauri-apps/plugins-workspace
+url: https://github.com/tauri-apps/plugins-workspace
+homepage: https://tauri.app
+description: All of the official Tauri plugins in one place!
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - tauri
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1844
+  forks: 638
+  openIssues: 397
+  pushedAt: 2026-11-12T17:44:50Z
+  createdAt: 2022-01-22T17:40:21Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Kotlin
+    - Swift
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: persisted-scope-v2.4.3
+    publishedAt: 2026-11-10T14:14:47Z
+  defaultBranch: v2
+  headSha: 9aa4f717152cdeceed4bada9c849ad68a9dc402c
+  isTemplate: false
+  topics:
+    - tauri
+    - tauri-plugin
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 3
+    total: 52
+    deps: 2046
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 13.1
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -8
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:18.737Z

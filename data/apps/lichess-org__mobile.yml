@@ -1,0 +1,77 @@
+id: lichess-org__mobile
+name: mobile
+owner: lichess-org
+repo: lichess-org/mobile
+url: https://github.com/lichess-org/mobile
+homepage: null
+description: Lichess mobile app
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - flutter
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - top
+metrics:
+  stars: 2663
+  forks: 551
+  openIssues: 454
+  pushedAt: 2026-11-13T17:50:02Z
+  createdAt: 2022-05-01T10:26:50Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Swift
+    - Kotlin
+    - JavaScript
+    - CMake
+    - C++
+  latestRelease:
+    tag: v0.30.3
+    publishedAt: 2026-10-23T08:12:49Z
+  defaultBranch: main
+  headSha: 44fbd5d6281971dfe084c8ac50ae5f3b092cc19f
+  isTemplate: false
+  topics:
+    - android
+    - chess
+    - dart
+    - flutter
+    - ios
+    - lichess
+    - mobile
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 13
+    deps: 540
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 14.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:17.282Z

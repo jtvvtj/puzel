@@ -1,0 +1,65 @@
+{
+  "name": "invoice-03",
+  "title": "Invoice 03",
+  "description": "A quote with optional items to tick before accepting, totals that follow and an expiry date.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Invoice3",
+  "files": [
+    "invoice-03.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/billing",
+    "dashboardblocks/block-state",
+    "dashboardblocks/invoice",
+    "dashboardblocks/status-label",
+    "shadcn/button"
+  ],
+  "props": {
+    "currency": {
+      "type": "text"
+    },
+    "discountRate": {
+      "type": "number"
+    },
+    "notes": {
+      "type": "text"
+    },
+    "number": {
+      "type": "text"
+    },
+    "preparedBy": {
+      "type": "text"
+    },
+    "terms": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

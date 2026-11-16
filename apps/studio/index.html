@@ -2,15 +2,26 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Libro de componentes UI: miles de componentes en vivo con su código, licencia y un canvas para armar proyectos." />
+    <meta name="theme-color" content="#faf9f5" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>tgh · UI Book</title>
+    <title>tgh · Libro de componentes</title>
     <script>
-      try { const t = localStorage.getItem('tgh-theme'); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark') } catch {}
+      try {
+        var t = localStorage.getItem('tgh-theme')
+        var dark = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)
+        var r = document.documentElement
+        if (dark) r.classList.add('dark')
+        r.style.colorScheme = dark ? 'dark' : 'light'
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#1f1e1c' : '#faf9f5')
+      } catch (e) {}
     </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Esta app necesita JavaScript.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

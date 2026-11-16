@@ -1,0 +1,76 @@
+id: indico__indico
+name: indico
+owner: indico
+repo: indico/indico
+url: https://github.com/indico/indico
+homepage: https://getindico.io
+description: Indico - A feature-rich event management system, made @ CERN, the place where the Web was born.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - flask
+  - typescript
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2128
+  forks: 564
+  openIssues: 813
+  pushedAt: 2026-11-14T00:21:32Z
+  createdAt: 2011-07-27T13:56:30Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - SCSS
+    - TypeScript
+    - CSS
+  latestRelease:
+    tag: v3.3.14
+    publishedAt: 2026-10-13T15:11:40Z
+  defaultBranch: master
+  headSha: 6594731433a5a1b22b4c46fa49b6f03544d69e42
+  isTemplate: false
+  topics:
+    - python
+    - events
+    - conferences
+    - sqlalchemy
+    - flask
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.6
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 51
+    total: 105
+    deps: 1472
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 13.6
+  recency: 20
+  scorecard: 9.9
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:53.630Z

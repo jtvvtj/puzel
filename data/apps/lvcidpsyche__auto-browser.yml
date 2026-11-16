@@ -1,0 +1,83 @@
+id: lvcidpsyche__auto-browser
+name: auto-browser
+owner: LvcidPsyche
+repo: LvcidPsyche/auto-browser
+url: https://github.com/LvcidPsyche/auto-browser
+homepage: https://github.com/LvcidPsyche/auto-browser
+description: Give your AI agent a real browser — with a human in the loop. Open-source MCP-native browser agent.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - fastapi
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 927
+  forks: 154
+  openIssues: 0
+  pushedAt: 2026-11-14T01:01:32Z
+  createdAt: 2026-03-09T06:16:49Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - JavaScript
+    - Dockerfile
+    - HTML
+    - Makefile
+  latestRelease:
+    tag: v1.17.0
+    publishedAt: 2026-11-09T04:32:28Z
+  defaultBranch: main
+  headSha: fae8b905a370edce3225948affb7624e1591eb88
+  isTemplate: false
+  topics:
+    - ai-agent
+    - browser-automation
+    - claude
+    - docker
+    - fastapi
+    - llm
+    - local-first
+    - mcp
+    - playwright
+    - self-hosted
+    - ai-agents
+    - novnc
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 21
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:06.013Z

@@ -1,0 +1,74 @@
+id: alex8088__electron-vite
+name: electron-vite
+owner: alex8088
+repo: alex8088/electron-vite
+url: https://github.com/alex8088/electron-vite
+homepage: https://electron-vite.org
+description: Next generation Electron build tooling based on Vite 新一代 Electron 开发构建工具，支持源代码保护
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 5641
+  forks: 249
+  openIssues: 59
+  pushedAt: 2026-10-14T16:28:56Z
+  createdAt: 2022-02-09T08:54:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: v6.0.0
+    publishedAt: 2026-10-14T16:29:04Z
+  defaultBranch: master
+  headSha: 23d7bfc8ba4a0f877ed4ef8ab193f2baedea50c2
+  isTemplate: false
+  topics:
+    - electron
+    - source-code-protection
+    - vite
+    - hmr
+    - hot-reloading
+    - node-worker
+    - typescript-decorator
+    - bytecode
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 12
+    deps: 262
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 17.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:45.229Z

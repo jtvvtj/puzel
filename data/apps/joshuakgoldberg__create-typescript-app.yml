@@ -1,0 +1,71 @@
+id: joshuakgoldberg__create-typescript-app
+name: create-typescript-app
+owner: JoshuaKGoldberg
+repo: JoshuaKGoldberg/create-typescript-app
+url: https://github.com/JoshuaKGoldberg/create-typescript-app
+homepage: null
+description: Quickstart-friendly TypeScript template with comprehensive, configurable, opinionated tooling. 🎁
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1389
+  forks: 91
+  openIssues: 43
+  pushedAt: 2026-11-12T20:12:22Z
+  createdAt: 2022-10-01T06:32:37Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: 2.75.0
+    publishedAt: 2026-11-09T23:23:50Z
+  defaultBranch: main
+  headSha: b07ede84d04f6a1ce5889e7be71733131245444e
+  isTemplate: true
+  topics:
+    - eslint
+    - node
+    - template
+    - typescript
+    - javascript
+    - package
+    - prettier
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 8
+    total: 25
+    deps: 976
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -8
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:36.708Z

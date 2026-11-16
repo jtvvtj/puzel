@@ -1,0 +1,52 @@
+{
+  "name": "form-ammarsaa-chatty-firefox-25",
+  "title": "Formulario Chatty Firefox",
+  "description": "Formulario de Uiverse.io creado por ammarsaa. Etiquetas: simple, blue, black, form, dark, sign-up.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "blue",
+    "black",
+    "form",
+    "dark",
+    "sign-up"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormAmmarsaaChattyFirefox25",
+  "files": [
+    "form-ammarsaa-chatty-firefox-25.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Submit"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ammarsaa/chatty-firefox-25",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ammarsaa",
+    "attribution": "From Uiverse.io by ammarsaa"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

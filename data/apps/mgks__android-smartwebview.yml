@@ -1,0 +1,82 @@
+id: mgks__android-smartwebview
+name: Android-SmartWebView
+owner: mgks
+repo: mgks/Android-SmartWebView
+url: https://github.com/mgks/Android-SmartWebView
+homepage: https://mgks.github.io/Android-SmartWebView/documentation
+description: A simple use webview integrated w/ native features & plugin support for building hybrid apps.
+kind: app
+platforms:
+  - android
+categories:
+  - analytics
+stack:
+  - kotlin-android
+  - firebase
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 670
+  forks: 334
+  openIssues: 1
+  pushedAt: 2026-10-22T05:52:45Z
+  createdAt: 2017-02-10T10:59:02Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: 8.1.1
+    publishedAt: 2026-09-23T08:25:35Z
+  defaultBranch: master
+  headSha: a63babd2feaa89a7161ef1975148a6db218a0aff
+  isTemplate: false
+  topics:
+    - android
+    - smartwebview
+    - webview
+    - pwa
+    - plugins
+    - admob
+    - biometrics
+    - file-upload
+    - firebase
+    - hybrid
+    - java
+    - javascript
+    - location
+    - offline
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.1
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 2
+    deps: 85
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 6.1
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:10.937Z

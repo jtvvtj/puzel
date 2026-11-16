@@ -1,0 +1,88 @@
+{
+  "name": "youtube-video-player",
+  "title": "Youtube Video Player",
+  "description": "YouTube video player component with custom controls and smooth animations",
+  "library": "cult-ui",
+  "categories": [
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "YouTubePlayer",
+  "files": [
+    "youtube-video-player.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "videoId": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "defaultExpanded": {
+      "type": "boolean"
+    },
+    "customThumbnail": {
+      "type": "text"
+    },
+    "containerClassName": {
+      "type": "text"
+    },
+    "expandedClassName": {
+      "type": "text"
+    },
+    "thumbnailClassName": {
+      "type": "text"
+    },
+    "thumbnailImageClassName": {
+      "type": "text"
+    },
+    "playButtonClassName": {
+      "type": "text"
+    },
+    "playIconClassName": {
+      "type": "text"
+    },
+    "titleClassName": {
+      "type": "text"
+    },
+    "controlsClassName": {
+      "type": "text"
+    },
+    "expandButtonClassName": {
+      "type": "text"
+    },
+    "backdropClassName": {
+      "type": "text"
+    },
+    "playerClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/youtube-video-player",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

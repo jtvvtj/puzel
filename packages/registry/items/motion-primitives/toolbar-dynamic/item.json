@@ -1,0 +1,48 @@
+{
+  "name": "toolbar-dynamic",
+  "title": "Toolbar Dynamic",
+  "description": "A toolbar component with dynamic appearance based on user interaction.",
+  "library": "motion-primitives",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "toolbar-dynamic.tsx",
+    "use-click-outside.tsx",
+    "use-click-outside-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/toolbar-dynamic",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

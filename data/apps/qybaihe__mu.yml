@@ -1,0 +1,82 @@
+id: qybaihe__mu
+name: mu
+owner: qybaihe
+repo: qybaihe/mu
+url: https://github.com/qybaihe/mu
+homepage: https://usemu.dev
+description: "mu (μ): most of what a coding agent decides isn't code. mu hands 40 kinds of yes/no calls to a small model: fewer wasted tokens, fewer approvals on autopilot, fewer runs that stop halfway. Built on pi."
+kind: app
+platforms:
+  - desktop
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 603
+  forks: 68
+  openIssues: 4
+  pushedAt: 2026-11-13T18:30:02Z
+  createdAt: 2026-09-22T11:56:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+    - Python
+    - NSIS
+  latestRelease:
+    tag: v0.3.12
+    publishedAt: 2026-11-13T18:58:22Z
+  defaultBranch: main
+  headSha: 724d719f9404dc18ff88bd4e2030f0af8779ec40
+  isTemplate: false
+  topics:
+    - agent-harness
+    - ai-agent
+    - ai-coding
+    - cli
+    - coding-agent
+    - context-engineering
+    - desktop-app
+    - developer-tools
+    - electron
+    - jev
+    - llm
+    - multi-agent
+    - pi-coding-agent
+    - prompt-injection
+    - typesafe
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:42.417Z

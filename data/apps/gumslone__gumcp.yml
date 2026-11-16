@@ -1,0 +1,84 @@
+id: gumslone__gumcp
+name: GumCP
+owner: gumslone
+repo: gumslone/GumCP
+url: https://github.com/gumslone/GumCP
+homepage: https://github.com/gumslone/GumCP
+description: Lightweight self-hosted web control panel & dashboard for Raspberry Pi — system monitoring, GPIO, services, processes, command buttons with HTTP API, and SSH execution. Open-source Webmin/Cockpit alternative for homelab.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - iot
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 172
+  forks: 46
+  openIssues: 0
+  pushedAt: 2026-11-05T19:14:33Z
+  createdAt: 2016-05-25T19:55:26Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Shell
+    - CSS
+    - JavaScript
+    - Python
+  latestRelease:
+    tag: 2.9.0
+    publishedAt: 2026-11-05T19:14:50Z
+  defaultBranch: master
+  headSha: 314eaefe123571a38389358aa181ffde536e802c
+  isTemplate: false
+  topics:
+    - control-panel
+    - raspberry-pi
+    - php
+    - apache
+    - automation
+    - bootstrap
+    - dashboard
+    - gpio
+    - home-automation
+    - iot
+    - raspberry-pi-os
+    - self-hosted
+    - ssh
+    - system-monitor
+    - web-interface
+    - homelab
+    - monitoring
+    - server-management
+    - webmin-alternative
+    - raspberry-pi-monitoring
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:23.236Z

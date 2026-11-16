@@ -1,0 +1,42 @@
+{
+  "name": "button-itskrish01-chatty-lionfish-23",
+  "title": "Botón Chatty Lionfish",
+  "description": "Botón de Uiverse.io creado por Itskrish01. Etiquetas: file, fileupload, upload].",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "file",
+    "fileupload",
+    "upload]"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonItskrish01ChattyLionfish23",
+  "files": [
+    "button-itskrish01-chatty-lionfish-23.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Itskrish01/chatty-lionfish-23",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Itskrish01",
+    "attribution": "From Uiverse.io by Itskrish01"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

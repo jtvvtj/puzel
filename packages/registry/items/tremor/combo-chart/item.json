@@ -1,0 +1,118 @@
+{
+  "name": "combo-chart",
+  "title": "Combo Chart",
+  "description": "Combina barras y líneas en un mismo gráfico, con eje Y doble opcional.",
+  "library": "tremor",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard",
+    "recharts",
+    "gráfico"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ComboChart",
+  "files": [
+    "combo-chart.tsx",
+    "tremor-utils.ts"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "lucide-react",
+    "recharts"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "enableBiaxial": {
+      "type": "boolean",
+      "label": "Eje Y doble",
+      "default": true
+    },
+    "showLegend": {
+      "type": "boolean",
+      "label": "Leyenda",
+      "default": true
+    }
+  },
+  "defaultProps": {
+    "data": [
+      {
+        "mes": "Ene",
+        "Ventas": 2890,
+        "Gastos": 2338
+      },
+      {
+        "mes": "Feb",
+        "Ventas": 2756,
+        "Gastos": 2103
+      },
+      {
+        "mes": "Mar",
+        "Ventas": 3322,
+        "Gastos": 2194
+      },
+      {
+        "mes": "Abr",
+        "Ventas": 3470,
+        "Gastos": 2108
+      },
+      {
+        "mes": "May",
+        "Ventas": 3475,
+        "Gastos": 1812
+      },
+      {
+        "mes": "Jun",
+        "Ventas": 3129,
+        "Gastos": 1726
+      },
+      {
+        "mes": "Jul",
+        "Ventas": 3490,
+        "Gastos": 1982
+      },
+      {
+        "mes": "Ago",
+        "Ventas": 2903,
+        "Gastos": 2012
+      }
+    ],
+    "index": "mes",
+    "enableBiaxial": true,
+    "barSeries": {
+      "categories": [
+        "Ventas"
+      ]
+    },
+    "lineSeries": {
+      "categories": [
+        "Gastos"
+      ],
+      "colors": [
+        "amber"
+      ]
+    },
+    "className": "h-72 w-full"
+  },
+  "preview": {
+    "height": 360,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/visualizations/combo-chart",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

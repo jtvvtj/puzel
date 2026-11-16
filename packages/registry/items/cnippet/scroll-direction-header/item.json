@@ -1,0 +1,63 @@
+{
+  "name": "scroll-direction-header",
+  "title": "Scroll Direction Header",
+  "description": "Header that hides while scrolling one way and returns when scrolling back",
+  "library": "cnippet",
+  "categories": [
+    "navigation",
+    "scroll"
+  ],
+  "tags": [
+    "scroll animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollDirectionHeader",
+  "files": [
+    "scroll-direction-header.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "threshold": {
+      "type": "number"
+    },
+    "hideOn": {
+      "type": "select",
+      "options": [
+        "down",
+        "up"
+      ]
+    },
+    "side": {
+      "type": "select",
+      "options": [
+        "top",
+        "bottom"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/scroll-direction-header",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

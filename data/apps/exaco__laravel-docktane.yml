@@ -1,0 +1,71 @@
+id: exaco__laravel-docktane
+name: laravel-docktane
+owner: exaco
+repo: exaco/laravel-docktane
+url: https://github.com/exaco/laravel-docktane
+homepage: null
+description: Production-ready Docker setup for Laravel powered web services and microservices. Done right.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - laravel
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 938
+  forks: 130
+  openIssues: 7
+  pushedAt: 2026-11-13T10:12:16Z
+  createdAt: 2021-07-11T12:38:28Z
+  primaryLanguage: Dockerfile
+  languages:
+    - Dockerfile
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: v6.0
+    publishedAt: 2026-01-29T11:38:23Z
+  defaultBranch: main
+  headSha: 2b976f4bd2194225dd352091ac594459bcfa2f26
+  isTemplate: true
+  topics:
+    - laravel
+    - swoole
+    - octane
+    - dockerfile
+    - microservice
+    - docker
+    - horizon
+    - frankenphp
+    - roadrunner
+    - reverb
+    - docker-compose
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:09.375Z

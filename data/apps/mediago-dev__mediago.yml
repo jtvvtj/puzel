@@ -1,0 +1,80 @@
+id: mediago-dev__mediago
+name: mediago
+owner: mediago-dev
+repo: mediago-dev/mediago
+url: https://github.com/mediago-dev/mediago
+homepage: https://downloader.caorushizi.cn/guides.html?form=github
+description: Cross-platform video downloader — sniff and grab m3u8/HLS streams, Bilibili, YouTube and more. Desktop + Docker + 🦞.
+kind: app
+platforms:
+  - desktop
+categories:
+  - media
+stack:
+  - electron
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 9386
+  forks: 831
+  openIssues: 4
+  pushedAt: 2026-11-14T04:03:47Z
+  createdAt: 2021-01-30T18:39:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - CSS
+    - NSIS
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v3.5.0
+    publishedAt: 2026-04-21T16:38:05Z
+  defaultBranch: master
+  headSha: c4a1cac40800b9754cf4305283442031ea835ba0
+  isTemplate: false
+  topics:
+    - m3u8
+    - m3u8-downloader
+    - electron
+    - video
+    - hls
+    - downloader
+    - m3u8download
+    - bilibili
+    - youtube
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 1063
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:52.279Z

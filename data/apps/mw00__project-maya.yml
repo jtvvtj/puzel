@@ -1,0 +1,84 @@
+id: mw00__project-maya
+name: project-maya
+owner: mw00
+repo: mw00/project-maya
+url: https://github.com/mw00/project-maya
+homepage: https://huggingface.co/peasantsmith
+description: Run GLM-5.3 (744B), GLM-5.3-Flash (321B), DeepSeek-V4.1-Flash (748B) and MiniMax-M3.1-Flash (428B) on your own GPUs - one engine, one dashboard, OpenAI- and Anthropic-compatible API.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2874
+  forks: 400
+  openIssues: 72
+  pushedAt: 2026-11-14T00:48:50Z
+  createdAt: 2026-10-06T22:55:13Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Cuda
+    - Python
+    - JavaScript
+    - C
+    - CMake
+  latestRelease:
+    tag: v1.1.63
+    publishedAt: 2026-11-14T00:48:50Z
+  defaultBranch: main
+  headSha: 6651b5b1a3bf6fdff61f24ee2e5b331b1fd5b793
+  isTemplate: false
+  topics:
+    - cuda
+    - glm
+    - glm-5
+    - llm
+    - llm-inference
+    - local-llm
+    - mixture-of-experts
+    - moe
+    - openai-api
+    - quantization
+    - rocm
+    - self-hosted
+    - deepseek
+    - deepseek-v4
+    - minimax
+    - minimax-m3
+    - anthropic-api
+    - gguf
+    - offline
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:14.780Z

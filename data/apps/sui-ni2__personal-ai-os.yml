@@ -1,0 +1,86 @@
+id: sui-ni2__personal-ai-os
+name: personal-ai-os
+owner: sui-ni2
+repo: sui-ni2/personal-ai-os
+url: https://github.com/sui-ni2/personal-ai-os
+homepage: null
+description: A privacy-first, provider-neutral personal AI workbench with chat, memory, auditable tools, MCP, and isolated project plugins.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - devtools
+  - ai
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 58
+  forks: 14
+  openIssues: 5
+  pushedAt: 2026-11-02T16:11:36Z
+  createdAt: 2026-08-11T12:38:07Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - PowerShell
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v0.3.0
+    publishedAt: 2026-08-31T02:43:56Z
+  defaultBranch: main
+  headSha: 30f8624b3eb99065ba71c267e89286c623c807c5
+  isTemplate: false
+  topics:
+    - ai-workbench
+    - anthropic
+    - developer-tools
+    - mcp
+    - ollama
+    - personal-ai
+    - privacy
+    - self-hosted
+    - openai
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 1
+    deps: 341
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 0.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:38.559Z

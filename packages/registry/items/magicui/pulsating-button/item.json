@@ -1,0 +1,70 @@
+{
+  "name": "pulsating-button",
+  "title": "Pulsating Button",
+  "description": "An animated pulsating button useful for capturing attention of users.",
+  "library": "magicui",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PulsatingButton",
+  "files": [
+    "pulsating-button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Únete ahora"
+    },
+    "pulseColor": {
+      "type": "color",
+      "label": "Color del pulso",
+      "default": "#808080"
+    },
+    "duration": {
+      "type": "text",
+      "label": "Duración",
+      "default": "1.5s"
+    },
+    "distance": {
+      "type": "text",
+      "label": "Distancia",
+      "default": "8px"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "pulse",
+        "ripple"
+      ],
+      "default": "pulse"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/pulsating-button",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

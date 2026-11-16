@@ -1,0 +1,71 @@
+id: jordan-dalby__bytestash
+name: ByteStash
+owner: jordan-dalby
+repo: jordan-dalby/ByteStash
+url: https://github.com/jordan-dalby/ByteStash
+homepage: null
+description: A code snippet storage solution written in React & node.js
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2575
+  forks: 128
+  openIssues: 56
+  pushedAt: 2026-11-10T11:33:27Z
+  createdAt: 2024-10-16T15:43:18Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - Shell
+    - CSS
+    - Go Template
+  latestRelease:
+    tag: v1.6.2
+    publishedAt: 2026-11-10T11:33:28Z
+  defaultBranch: main
+  headSha: eb4ecdfc30f2e7d1424137fa7fe3a9eed663218b
+  isTemplate: false
+  topics:
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 34
+    deps: 768
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:55.264Z

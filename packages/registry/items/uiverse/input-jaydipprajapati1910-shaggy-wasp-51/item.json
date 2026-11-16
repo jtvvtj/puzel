@@ -1,0 +1,44 @@
+{
+  "name": "input-jaydipprajapati1910-shaggy-wasp-51",
+  "title": "Campo Shaggy Wasp",
+  "description": "Campo de Uiverse.io creado por JaydipPrajapati1910. Etiquetas: input, transparent, input effect, box-shadow.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "transparent",
+    "input effect",
+    "box-shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputJaydipprajapati1910ShaggyWasp51",
+  "files": [
+    "input-jaydipprajapati1910-shaggy-wasp-51.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JaydipPrajapati1910/shaggy-wasp-51",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JaydipPrajapati1910",
+    "attribution": "From Uiverse.io by JaydipPrajapati1910"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

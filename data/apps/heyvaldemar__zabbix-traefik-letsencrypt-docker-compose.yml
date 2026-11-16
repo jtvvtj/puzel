@@ -1,0 +1,80 @@
+id: heyvaldemar__zabbix-traefik-letsencrypt-docker-compose
+name: zabbix-traefik-letsencrypt-docker-compose
+owner: heyvaldemar
+repo: heyvaldemar/zabbix-traefik-letsencrypt-docker-compose
+url: https://github.com/heyvaldemar/zabbix-traefik-letsencrypt-docker-compose
+homepage: https://www.heyvaldemar.com
+description: Zabbix with Let's Encrypt Using Docker Compose
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+  - media
+  - health
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 54
+  forks: 39
+  openIssues: 0
+  pushedAt: 2026-11-14T04:34:34Z
+  createdAt: 2021-05-09T03:46:12Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+  latestRelease:
+    tag: v1.10.19
+    publishedAt: 2026-11-14T00:25:50Z
+  defaultBranch: main
+  headSha: ec84e354328d40db30b2296171402c4aaa8d3442
+  isTemplate: false
+  topics:
+    - containers
+    - devops
+    - docker
+    - docker-compose
+    - docker-container
+    - docker-hub
+    - docker-image
+    - docker-registry
+    - dockerfile
+    - healthcheck
+    - letsencrypt
+    - traefik
+    - yaml
+    - zabbix
+    - zabbix-agent
+    - zabbix-frontend
+    - zabbix-server
+    - letsencrypt-certificates
+    - zabbix-proxy
+    - zabbix-api
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8
+  scorecardDate: 2026-11-14T04:47:11Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 0.3
+  recency: 20
+  scorecard: 12
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:04:31.001Z

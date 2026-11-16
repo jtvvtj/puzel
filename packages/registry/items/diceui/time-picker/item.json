@@ -1,0 +1,119 @@
+{
+  "name": "time-picker",
+  "title": "Time Picker",
+  "description": "Componente Time Picker de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TimePicker",
+  "files": [
+    "time-picker.tsx",
+    "use-ref-with-init.ts",
+    "use-value-as-ref.ts",
+    "visually-hidden-input.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/popover"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "value": {
+      "type": "text"
+    },
+    "defaultValue": {
+      "type": "text"
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "openOnFocus": {
+      "type": "boolean",
+      "default": false
+    },
+    "inputGroupClickAction": {
+      "type": "select",
+      "options": [
+        "focus",
+        "open"
+      ],
+      "default": "focus"
+    },
+    "min": {
+      "type": "text"
+    },
+    "max": {
+      "type": "text"
+    },
+    "hourStep": {
+      "type": "number",
+      "default": 1
+    },
+    "minuteStep": {
+      "type": "number",
+      "default": 1
+    },
+    "secondStep": {
+      "type": "number",
+      "default": 1
+    },
+    "locale": {
+      "type": "text"
+    },
+    "name": {
+      "type": "text"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "invalid": {
+      "type": "boolean",
+      "default": false
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "showSeconds": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/time-picker",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

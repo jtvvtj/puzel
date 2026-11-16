@@ -1,0 +1,72 @@
+id: supabase__supabase-swift
+name: supabase-swift
+owner: supabase
+repo: supabase/supabase-swift
+url: https://github.com/supabase/supabase-swift
+homepage: https://supabase.com/docs/reference/swift
+description: A Swift SDK for Supabase. Query your Supabase database, subscribe to realtime events, upload and download files, browse Swift examples, invoke postgres functions via rpc, invoke supabase edge functions, query pgvector.
+kind: example
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+  - supabase
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1309
+  forks: 272
+  openIssues: 7
+  pushedAt: 2026-11-13T14:13:48Z
+  createdAt: 2021-05-23T07:46:26Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Shell
+    - PLpgSQL
+    - TypeScript
+  latestRelease:
+    tag: v2.55.6
+    publishedAt: 2026-10-30T15:08:32Z
+  defaultBranch: main
+  headSha: cf850aff9e924c97fc31d91d9559c05efc717ac3
+  isTemplate: false
+  topics:
+    - ios
+    - supabase
+    - swift
+    - database
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 153
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:18.212Z

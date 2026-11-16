@@ -1,0 +1,79 @@
+id: arhamkhnz__next-shadcn-admin-dashboard
+name: next-shadcn-admin-dashboard
+owner: arhamkhnz
+repo: arhamkhnz/next-shadcn-admin-dashboard
+url: https://github.com/arhamkhnz/next-shadcn-admin-dashboard
+homepage: https://studio-admin.arhamkhnz.com
+description: Modern Admin Dashboard Template built with Shadcn UI and Next.js 16
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - curated
+  - github-search
+metrics:
+  stars: 3280
+  forks: 673
+  openIssues: 1
+  pushedAt: 2026-11-10T08:22:37Z
+  createdAt: 2024-08-01T09:35:59Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 3d1d6f4abf4231b258c81da25da1ccbc38d9b954
+  isTemplate: false
+  topics:
+    - admin-dashboard
+    - shadcn-admin
+    - nextjs-admin
+    - admin-dashboard-ui
+    - admin-panel
+    - dashboard
+    - nextjs-starter
+    - nextjs-template
+    - shadcn
+    - admin-ui
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 554
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 15.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:14.948Z

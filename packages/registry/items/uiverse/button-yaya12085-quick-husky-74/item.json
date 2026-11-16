@@ -1,0 +1,51 @@
+{
+  "name": "button-yaya12085-quick-husky-74",
+  "title": "Botón Quick Husky",
+  "description": "Botón de Uiverse.io creado por Yaya12085. Etiquetas: 3d, button, dark, key, keyboard.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "button",
+    "dark",
+    "key",
+    "keyboard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonYaya12085QuickHusky74",
+  "files": [
+    "button-yaya12085-quick-husky-74.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "command"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Yaya12085/quick-husky-74",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Yaya12085",
+    "attribution": "From Uiverse.io by Yaya12085"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

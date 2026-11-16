@@ -1,0 +1,79 @@
+id: thebadfella__pinchflat-ngx
+name: Pinchflat-NGX
+owner: TheBadFella
+repo: TheBadFella/Pinchflat-NGX
+url: https://github.com/TheBadFella/Pinchflat-NGX
+homepage: null
+description: An enhanced, self-hosted YouTube media manager built on Pinchflat with Material design UI, PostgreSQL support, OIDC SSO, and disk staging.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - auth
+stack:
+  - phoenix
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 276
+  forks: 12
+  openIssues: 1
+  pushedAt: 2026-11-13T14:29:48Z
+  createdAt: 2026-06-16T21:28:51Z
+  primaryLanguage: Elixir
+  languages:
+    - Elixir
+    - HTML
+    - Python
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: 2026.11.2
+    publishedAt: 2026-11-08T02:56:24Z
+  defaultBranch: master
+  headSha: 989a031a2c2ae9adcf49f1f8455f5d2c3be090bd
+  isTemplate: false
+  topics:
+    - docker
+    - elixir
+    - media-manager
+    - phoenix-liveview
+    - self-hosted
+    - youtube
+    - yt-dlp
+    - pinchflat-ngx
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 43
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 6.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:43.833Z

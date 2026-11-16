@@ -1,0 +1,43 @@
+{
+  "name": "images-reveal",
+  "title": "Images Reveal",
+  "description": "An image reveal animation",
+  "library": "animata",
+  "categories": [
+    "media",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "image"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ImagesReveal",
+  "files": [
+    "images-reveal.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/image/images-reveal",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (mansidhamne)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

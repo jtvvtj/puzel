@@ -1,0 +1,53 @@
+{
+  "name": "button-floki1250-purple-otter-34",
+  "title": "Botón Purple Otter",
+  "description": "Botón de Uiverse.io creado por floki1250. Etiquetas: simple, icon, animation, action, minimalist, button, rounded, smooth.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "icon",
+    "animation",
+    "action",
+    "minimalist",
+    "button",
+    "rounded",
+    "smooth"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonFloki1250PurpleOtter34",
+  "files": [
+    "button-floki1250-purple-otter-34.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/floki1250/purple-otter-34",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "floki1250",
+    "attribution": "From Uiverse.io by floki1250"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

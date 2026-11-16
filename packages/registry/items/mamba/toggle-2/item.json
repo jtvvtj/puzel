@@ -1,0 +1,47 @@
+{
+  "name": "toggle-2",
+  "title": "Interruptor 2",
+  "description": "Interruptor de Mamba UI (componente toggle2), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "toggle"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Toggle2",
+  "files": [
+    "toggle-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "This"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/toggle",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

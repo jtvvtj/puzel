@@ -1,0 +1,88 @@
+{
+  "name": "footer-2",
+  "title": "Footer 2",
+  "description": "Complex footer block with newsletter and extended links",
+  "library": "smoothui",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "footer-2.tsx",
+    "shared.ts",
+    "animated-group.tsx",
+    "animated-text.tsx",
+    "hero-header.tsx",
+    "logos.tsx",
+    "newsletter-form.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/field",
+    "smoothui/input",
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "companyName": {
+      "type": "text",
+      "default": "SmoothUI"
+    },
+    "copyright": {
+      "type": "text",
+      "default": "© 2024 SmoothUI. All rights reserved."
+    },
+    "description": {
+      "type": "text",
+      "default": "Build beautiful UIs, effortlessly. The modern way to create stunning interfaces with smooth animations."
+    },
+    "title": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "buttonText": {
+      "type": "text"
+    },
+    "twitter": {
+      "type": "text"
+    },
+    "linkedin": {
+      "type": "text"
+    },
+    "github": {
+      "type": "text"
+    },
+    "discord": {
+      "type": "text"
+    },
+    "youtube": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/blocks",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

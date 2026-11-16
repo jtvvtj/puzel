@@ -1,0 +1,78 @@
+id: qianshuixia__shrimpreel
+name: shrimpreel
+owner: qianshuixia
+repo: qianshuixia/shrimpreel
+url: https://github.com/qianshuixia/shrimpreel
+homepage: null
+description: Open-source template for "one photo → AI video that follows a viral template" SaaS sites, one site per trending keyword. Cloudflare Workers + D1/R2/KV/Queues, TanStack Start + Hono, Google sign-in, credit packs (Waffo/Dodo), fal.ai video generation, admin console.
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - saas
+  - dashboard
+  - ai
+  - media
+stack:
+  - react
+  - hono
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 438
+  forks: 180
+  openIssues: 0
+  pushedAt: 2026-11-12T07:29:26Z
+  createdAt: 2026-10-20T18:08:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: d585ca18f3af4eff103d27d3767483d97ab96a8b
+  isTemplate: false
+  topics:
+    - ai-video
+    - cloudflare-d1
+    - cloudflare-r2
+    - cloudflare-workers
+    - fal-ai
+    - hono
+    - image-to-video
+    - react
+    - saas-boilerplate
+    - saas-template
+    - tanstack-start
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 7.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:55.500Z

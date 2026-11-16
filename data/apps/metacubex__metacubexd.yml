@@ -1,0 +1,84 @@
+id: metacubex__metacubexd
+name: metacubexd
+owner: MetaCubeX
+repo: MetaCubeX/metacubexd
+url: https://github.com/MetaCubeX/metacubexd
+homepage: https://metacubex.github.io/metacubexd/
+description: Mihomo Dashboard, The Official One, XD
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - dashboard
+stack:
+  - vue
+  - solid
+  - electron
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4695
+  forks: 557
+  openIssues: 7
+  pushedAt: 2026-11-10T22:13:47Z
+  createdAt: 2023-07-11T04:04:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - CSS
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v1.274.6
+    publishedAt: 2026-11-09T05:14:37Z
+  defaultBranch: main
+  headSha: 3cbbaa327969134468a9417e407f650ce9512093
+  isTemplate: false
+  topics:
+    - dashboard
+    - solidjs
+    - docker
+    - daisyui
+    - clash
+    - electron
+    - mihomo
+    - proxy
+    - tailwindcss
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 49
+    total: 111
+    deps: 1860
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 16.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:46.108Z

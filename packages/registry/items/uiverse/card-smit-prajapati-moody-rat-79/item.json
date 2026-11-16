@@ -1,0 +1,52 @@
+{
+  "name": "card-smit-prajapati-moody-rat-79",
+  "title": "Tarjeta Moody Rat",
+  "description": "Tarjeta de Uiverse.io creado por Smit-Prajapati. Etiquetas: card, cool card, card animation, card hover, simple cards, card design.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "cool card",
+    "card animation",
+    "card hover",
+    "simple cards",
+    "card design"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSmitPrajapatiMoodyRat79",
+  "files": [
+    "card-smit-prajapati-moody-rat-79.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Et hic praesentium nobis cumque, dolores adipisci?"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Smit-Prajapati/moody-rat-79",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Smit-Prajapati",
+    "attribution": "From Uiverse.io by Smit-Prajapati"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

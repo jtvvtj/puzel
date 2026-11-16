@@ -1,0 +1,76 @@
+id: antoinezambelli__forge
+name: forge
+owner: antoinezambelli
+repo: antoinezambelli/forge
+url: https://github.com/antoinezambelli/forge
+homepage: null
+description: A Python framework for self-hosted LLM tool-calling and multi-step agentic workflows
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2269
+  forks: 174
+  openIssues: 3
+  pushedAt: 2026-11-12T06:10:52Z
+  createdAt: 2026-02-16T16:59:06Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - PowerShell
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v0.10.1
+    publishedAt: 2026-11-02T01:21:25Z
+  defaultBranch: main
+  headSha: 8871a3c1a7dcf46f6bb70ebade55b1d30bd3936c
+  isTemplate: false
+  topics:
+    - agentic-ai
+    - agentic-workflow
+    - agents
+    - function-calling
+    - llama-cpp
+    - llamafile
+    - llm
+    - ollama
+    - python
+    - self-hosted
+    - tool-calling
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:22.098Z

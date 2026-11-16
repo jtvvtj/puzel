@@ -1,0 +1,67 @@
+id: tarow__nix-podman-stacks
+name: nix-podman-stacks
+owner: Tarow
+repo: Tarow/nix-podman-stacks
+url: https://github.com/Tarow/nix-podman-stacks
+homepage: https://tarow.github.io/nix-podman-stacks/docs
+description: Home Manager Modules for integrated Podman Stacks
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 203
+  forks: 16
+  openIssues: 10
+  pushedAt: 2026-11-13T20:38:36Z
+  createdAt: 2025-06-27T08:34:38Z
+  primaryLanguage: Nix
+  languages:
+    - Nix
+    - Shell
+    - Python
+  latestRelease:
+    tag: v0.19.0
+    publishedAt: 2026-10-31T12:42:32Z
+  defaultBranch: main
+  headSha: bf6d0e61a594b3e5668af284a0d5b419f2d8a474
+  isTemplate: false
+  topics:
+    - containers
+    - home-manager
+    - nix
+    - nixos
+    - podman
+    - quadlet
+    - rootless
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:25.447Z

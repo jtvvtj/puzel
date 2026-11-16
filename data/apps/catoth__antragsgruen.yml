@@ -1,0 +1,74 @@
+id: catoth__antragsgruen
+name: antragsgruen
+owner: CatoTH
+repo: CatoTH/antragsgruen
+url: https://github.com/CatoTH/antragsgruen
+homepage: https://motion.tools
+description: Motions, resolutions and amendments for NGOs and political conventions
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 151
+  forks: 40
+  openIssues: 89
+  pushedAt: 2026-11-07T23:49:20Z
+  createdAt: 2012-09-24T20:05:38Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - Vue
+    - SCSS
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v4.18.1
+    publishedAt: 2026-11-02T21:32:52Z
+  defaultBranch: main
+  headSha: 82053825873eb95b77ca517f7e41b36c3a147386
+  isTemplate: false
+  topics:
+    - motion
+    - amendments
+    - politics
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 435
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:03.179Z

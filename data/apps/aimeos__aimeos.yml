@@ -1,0 +1,91 @@
+id: aimeos__aimeos
+name: aimeos
+owner: aimeos
+repo: aimeos/aimeos
+url: https://github.com/aimeos/aimeos
+homepage: https://aimeos.org/Laravel
+description: "Integrated online shop based on Laravel and the Aimeos e-commerce framework for ultra-fast online shops, scalable marketplaces, complex B2B applications and #gigacommerce"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ecommerce
+stack:
+  - vue
+  - laravel
+  - tailwind
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - awesome-vue
+  - github-search
+metrics:
+  stars: 5476
+  forks: 334
+  openIssues: 1
+  pushedAt: 2026-11-13T18:31:40Z
+  createdAt: 2017-09-10T08:36:51Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - PHP
+    - Blade
+    - CSS
+  latestRelease: null
+  defaultBranch: master
+  headSha: ecafc628b0b0e9edca5792d540760b129fd77637
+  isTemplate: false
+  topics:
+    - aimeos
+    - laravel
+    - shop
+    - e-commerce
+    - ecommerce
+    - performance
+    - php
+    - e-commerce-platform
+    - b2b
+    - shopping-cart
+    - cart
+    - ecommerce-platform
+    - laravel-admin
+    - seo
+    - seo-optimization
+    - seo-friendly
+    - vue
+    - vuejs
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 138
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 17
+  recency: 20
+  scorecard: 6
+  ci: 0
+  license: 10
+  forks: 3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:25.489Z

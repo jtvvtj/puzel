@@ -1,0 +1,47 @@
+{
+  "name": "faq-6",
+  "title": "FAQ 6",
+  "description": "FAQ de Mamba UI (componente faq6), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "faq"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "faq"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Faq6",
+  "files": [
+    "faq-6.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Frequently asked questions"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/faq",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

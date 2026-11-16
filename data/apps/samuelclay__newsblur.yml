@@ -1,0 +1,85 @@
+id: samuelclay__newsblur
+name: NewsBlur
+owner: samuelclay
+repo: samuelclay/NewsBlur
+url: https://github.com/samuelclay/NewsBlur
+homepage: http://www.newsblur.com
+description: NewsBlur is a personal news reader that brings people together to talk about the world. A new sound of an old instrument.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories: []
+stack:
+  - kotlin-android
+  - django
+  - postgres
+  - mongodb
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 7692
+  forks: 1048
+  openIssues: 120
+  pushedAt: 2026-11-13T17:56:35Z
+  createdAt: 2009-01-05T14:00:43Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - Python
+    - Swift
+    - JavaScript
+    - Kotlin
+    - Objective-C
+  latestRelease:
+    tag: v0.2.2
+    publishedAt: 2026-08-11T22:18:02Z
+  defaultBranch: main
+  headSha: 1b8fb1ace4d20f1e750b3bbdfb6f127d6a0d74d9
+  isTemplate: false
+  topics:
+    - rss-reader
+    - ios
+    - android
+    - mongodb
+    - postgresql
+    - redis
+    - elasticsearch
+    - python
+    - rss
+    - feed-reader
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 30
+    criticalUnfixed: 0
+    high: 174
+    total: 543
+    deps: 1082
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 18.2
+  recency: 20
+  scorecard: 5.3
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:51.735Z

@@ -1,0 +1,86 @@
+{
+  "name": "native-magnetic",
+  "title": "Native Magnetic",
+  "description": "Magnetic wrapper that applies a cursor-following effect to any content.",
+  "library": "uitripled",
+  "categories": [
+    "cursor",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeMagnetic",
+  "files": [
+    "native-magnetic.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Contenido",
+      "default": "Pasa el cursor"
+    },
+    "strength": {
+      "type": "number",
+      "label": "Fuerza",
+      "default": 0.3,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "stiffness": {
+      "type": "number",
+      "label": "Rigidez",
+      "default": 300,
+      "min": 10,
+      "max": 800,
+      "step": 10
+    },
+    "damping": {
+      "type": "number",
+      "label": "Amortiguación",
+      "default": 30,
+      "min": 1,
+      "max": 80,
+      "step": 1
+    },
+    "scaleOnHover": {
+      "type": "boolean",
+      "label": "Escalar al pasar",
+      "default": true
+    },
+    "as": {
+      "type": "select",
+      "label": "Elemento",
+      "options": [
+        "div",
+        "button",
+        "a"
+      ],
+      "default": "button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

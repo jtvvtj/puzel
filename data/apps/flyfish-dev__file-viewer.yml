@@ -1,0 +1,92 @@
+id: flyfish-dev__file-viewer
+name: file-viewer
+owner: flyfish-dev
+repo: flyfish-dev/file-viewer
+url: https://github.com/flyfish-dev/file-viewer
+homepage: https://file-viewer.app
+description: "Preview 275+ file formats in the browser: Office, PDF, OFD, CAD, 3D, archives. Pure frontend, no server conversion. Vue / React / Svelte / Web Components."
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - svelte
+  - react
+  - vue
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2914
+  forks: 297
+  openIssues: 14
+  pushedAt: 2026-11-14T00:30:50Z
+  createdAt: 2026-05-18T08:59:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Vue
+    - CSS
+    - Rust
+  latestRelease:
+    tag: v3.3.3
+    publishedAt: 2026-10-31T11:03:03Z
+  defaultBranch: main
+  headSha: d264009ca6efb3daed79a39d1ae63133e0f25558
+  isTemplate: false
+  topics:
+    - file-viewer
+    - cad-viewer
+    - document-viewer
+    - docx
+    - office-viewer
+    - pdf-viewer
+    - pptx
+    - react
+    - vue
+    - xlsx
+    - document-preview
+    - dwg
+    - dxf
+    - file-preview
+    - private-deployment
+    - self-hosted
+    - web-components
+    - 3d-viewer
+    - ofd
+    - vue3
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 5
+    deps: 1433
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:14.779Z

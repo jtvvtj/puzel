@@ -1,0 +1,48 @@
+{
+  "name": "toolbar-1",
+  "title": "Toolbar with toggles, buttons, and select",
+  "description": "Particle de Toolbar de coss ui.",
+  "library": "coss",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "toolbar",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Toolbar1",
+  "files": [
+    "p-toolbar-1.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/select",
+    "coss/toggle-group",
+    "coss/toolbar",
+    "coss/tooltip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

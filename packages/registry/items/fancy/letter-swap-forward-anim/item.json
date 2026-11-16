@@ -1,0 +1,82 @@
+{
+  "name": "letter-swap-forward-anim",
+  "title": "Letter Swap Forward Anim",
+  "description": "Texto cuyas letras se desplazan y reemplazan al pasar el cursor.",
+  "library": "fancy",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LetterSwapForward",
+  "files": [
+    "letter-swap-forward-anim.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Pasa el cursor"
+    },
+    "reverse": {
+      "type": "boolean",
+      "label": "Invertir dirección",
+      "default": true
+    },
+    "staggerDuration": {
+      "type": "number",
+      "label": "Escalonado (s)",
+      "default": 0.03,
+      "min": 0,
+      "max": 0.3,
+      "step": 0.01
+    },
+    "className": {
+      "type": "text",
+      "label": "Clases",
+      "default": "text-5xl font-semibold cursor-pointer"
+    },
+    "staggerFrom": {
+      "type": "select",
+      "label": "Escalonar desde",
+      "options": [
+        {
+          "label": "Primera",
+          "value": "first"
+        },
+        {
+          "label": "Última",
+          "value": "last"
+        },
+        {
+          "label": "Centro",
+          "value": "center"
+        }
+      ],
+      "default": "first"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/letter-swap-forward-anim",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

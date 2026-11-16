@@ -1,0 +1,68 @@
+id: misterunknown__ifm
+name: ifm
+owner: misterunknown
+repo: misterunknown/ifm
+url: https://github.com/misterunknown/ifm
+homepage: null
+description: Improved File Manager
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 373
+  forks: 71
+  openIssues: 5
+  pushedAt: 2026-08-20T09:03:13Z
+  createdAt: 2013-12-16T13:20:50Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - HTML
+    - CSS
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v4.1.2
+    publishedAt: 2026-08-20T08:54:43Z
+  defaultBranch: master
+  headSha: a2e96bc053115c0e4f25b6e3cc7ffa3f4465a4a1
+  isTemplate: false
+  topics:
+    - ifm
+    - php
+    - filemanager
+    - html
+    - javascript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 7.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:53.630Z

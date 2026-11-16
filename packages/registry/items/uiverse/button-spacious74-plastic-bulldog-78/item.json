@@ -1,0 +1,50 @@
+{
+  "name": "button-spacious74-plastic-bulldog-78",
+  "title": "Botón Plastic Bulldog",
+  "description": "Botón de Uiverse.io creado por Spacious74. Etiquetas: neumorphism, button, shadow, 3d button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "button",
+    "shadow",
+    "3d button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonSpacious74PlasticBulldog78",
+  "files": [
+    "button-spacious74-plastic-bulldog-78.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Spacious74/plastic-bulldog-78",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Spacious74",
+    "attribution": "From Uiverse.io by Spacious74"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,89 @@
+id: fb208__openbidkit_yibiao
+name: OpenBidKit_Yibiao
+owner: FB208
+repo: FB208/OpenBidKit_Yibiao
+url: https://github.com/FB208/OpenBidKit_Yibiao
+homepage: https://yibiao.pro
+description: 开箱即用的AI标书编写工具，标书AI生成工具，投标工具箱、知识库、标书查重、废标项检查，完全开源免费，欢迎使用
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 3327
+  forks: 858
+  openIssues: 49
+  pushedAt: 2026-11-14T07:52:37Z
+  createdAt: 2025-08-04T03:22:17Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - C#
+    - CSS
+    - HTML
+    - Python
+  latestRelease:
+    tag: v2.32.3
+    publishedAt: 2026-11-12T12:05:08Z
+  defaultBranch: main
+  headSha: 51619d06ef807773da9828234a015a5e8b553a94
+  isTemplate: false
+  topics:
+    - services
+    - ai
+    - document-ai
+    - electron
+    - llm
+    - office-automation
+    - proposal-generator
+    - react
+    - tender
+    - typescript
+    - ai-writing
+    - bid
+    - bidding
+    - proposal-writing
+    - rag
+    - tender-document
+    - service
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 77
+    total: 188
+    deps: 978
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:53.859Z

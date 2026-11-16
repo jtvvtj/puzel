@@ -1,0 +1,49 @@
+{
+  "name": "vertical-menu-6",
+  "title": "Menú vertical: Accordion menu",
+  "description": "Menú vertical de HyperUI (Vertical Menu). Accordion menu",
+  "library": "hyperui",
+  "categories": [
+    "navigation",
+    "menu"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "vertical-menu"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VerticalMenu6",
+  "files": [
+    "vertical-menu-6.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "General"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/vertical-menu",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

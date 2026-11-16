@@ -1,0 +1,41 @@
+{
+  "name": "loader-darrylnoakes-cuddly-falcon-18",
+  "title": "Loader Cuddly Falcon",
+  "description": "Loader de Uiverse.io creado por DarrylNoakes. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderDarrylnoakesCuddlyFalcon18",
+  "files": [
+    "loader-darrylnoakes-cuddly-falcon-18.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/DarrylNoakes/cuddly-falcon-18",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "DarrylNoakes",
+    "attribution": "From Uiverse.io by DarrylNoakes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,95 @@
+{
+  "name": "illustration-fluid-rendering",
+  "title": "Illustration Fluid Rendering",
+  "description": "Fluid rendering illustration",
+  "library": "cult-ui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FluidRenderingShopifyIcon",
+  "files": [
+    "illustration-fluid-rendering.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "width": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "cardFill": {
+      "type": "color"
+    },
+    "cardStroke": {
+      "type": "color"
+    },
+    "browserDotColor": {
+      "type": "color"
+    },
+    "placeholderFill": {
+      "type": "color"
+    },
+    "placeholderStroke": {
+      "type": "color"
+    },
+    "dashedStroke": {
+      "type": "color"
+    },
+    "imagePlaceholderFill": {
+      "type": "color"
+    },
+    "lineColorTeal": {
+      "type": "color"
+    },
+    "lineColorBlue": {
+      "type": "color"
+    },
+    "lineColorOrange": {
+      "type": "color"
+    },
+    "lineColorRed": {
+      "type": "color"
+    },
+    "connectorFill": {
+      "type": "color"
+    },
+    "connectorStroke": {
+      "type": "color"
+    },
+    "connectorLineColor": {
+      "type": "color"
+    },
+    "logoColor": {
+      "type": "color"
+    },
+    "textColor": {
+      "type": "color"
+    },
+    "mutedTextColor": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/illustration-fluid-rendering",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

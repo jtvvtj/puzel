@@ -1,0 +1,81 @@
+id: answeroverflow__answeroverflow
+name: AnswerOverflow
+owner: AnswerOverflow
+repo: AnswerOverflow/AnswerOverflow
+url: https://github.com/AnswerOverflow/AnswerOverflow
+homepage: https://www.answeroverflow.com/
+description: Powering Discord content discovery by making web pages from threads for some of the largest servers, including Valorant, Cloudflare, C#, and Nuxt.
+kind: app
+platforms:
+  - web
+categories:
+  - chat
+stack:
+  - nextjs
+  - nuxt
+  - stripe
+  - typescript
+  - react
+  - vue
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2024
+  forks: 102
+  openIssues: 24
+  pushedAt: 2026-11-11T00:20:11Z
+  createdAt: 2022-09-06T23:46:06Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - MDX
+    - CSS
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v1.5
+    publishedAt: 2024-10-28T04:01:30Z
+  defaultBranch: main
+  headSha: 6d8786f2526652fe5d9a52c13940fb29903429bb
+  isTemplate: false
+  topics:
+    - discord
+    - discord-bot
+    - help
+    - nextjs
+    - sapphire
+    - typescript
+    - t3-stack
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 8
+    deps: 10
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 13.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:43:42.807Z

@@ -1,0 +1,42 @@
+{
+  "name": "tweet-grid",
+  "title": "Tweet Grid",
+  "description": "Grid layout component for displaying tweet-like content cards",
+  "library": "cult-ui",
+  "categories": [
+    "background",
+    "testimonial"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TweetGrid",
+  "files": [
+    "tweet-grid.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "cult-ui/gradient-heading"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/tweet-grid",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

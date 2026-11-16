@@ -1,0 +1,43 @@
+{
+  "name": "faq",
+  "title": "Faq",
+  "description": "Faq variant for block.",
+  "library": "uiable",
+  "categories": [
+    "faq"
+  ],
+  "tags": [
+    "landing"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FAQ",
+  "files": [
+    "faq.tsx",
+    "SectionHeader.tsx",
+    "branding.json.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/accordion"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

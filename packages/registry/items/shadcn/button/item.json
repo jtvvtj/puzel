@@ -1,7 +1,7 @@
 {
   "name": "button",
   "title": "Button",
-  "description": "",
+  "description": "Botón con variantes y tamaños.",
   "library": "shadcn",
   "categories": [
     "button"
@@ -20,7 +20,42 @@
     "radix-ui"
   ],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Continuar"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "secondary",
+        "outline",
+        "ghost",
+        "destructive",
+        "link"
+      ],
+      "default": "default"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "xs",
+        "sm",
+        "default",
+        "lg"
+      ],
+      "default": "default"
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,
@@ -28,9 +63,11 @@
     "theme": "both"
   },
   "source": {
-    "url": "https://ui.shadcn.com/r/styles/new-york-v4/button.json",
+    "url": "https://ui.shadcn.com/docs/components/button",
     "license": "MIT",
-    "licenseKind": "permissive"
+    "licenseKind": "permissive",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "author": "shadcn"
   },
   "status": "ok",
   "addedAt": "2026-11-13"

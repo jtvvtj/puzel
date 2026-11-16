@@ -1,0 +1,83 @@
+{
+  "name": "echarts-sankey-chart",
+  "title": "Echarts Sankey Chart",
+  "description": "Sankey chart component rendered with Apache ECharts",
+  "library": "evilcharts",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsSankeyChart",
+  "files": [
+    "echarts-sankey-chart.tsx"
+  ],
+  "dependencies": [
+    "echarts",
+    "motion"
+  ],
+  "registryDependencies": [
+    "evilcharts/echarts-chart",
+    "evilcharts/echarts-tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "nodeWidth": {
+      "type": "number"
+    },
+    "nodePadding": {
+      "type": "number"
+    },
+    "linkCurvature": {
+      "type": "number"
+    },
+    "iterations": {
+      "type": "number"
+    },
+    "sort": {
+      "type": "boolean"
+    },
+    "align": {
+      "type": "select",
+      "options": [
+        "left",
+        "justify"
+      ]
+    },
+    "verticalAlign": {
+      "type": "select",
+      "options": [
+        "justify",
+        "top"
+      ]
+    },
+    "isLoading": {
+      "type": "boolean"
+    },
+    "animation": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15",
+  "demo": "demo.tsx"
+}

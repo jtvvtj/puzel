@@ -1,0 +1,66 @@
+id: realworld-apps__vue-realworld-example-app
+name: vue-realworld-example-app
+owner: realworld-apps
+repo: realworld-apps/vue-realworld-example-app
+url: https://github.com/realworld-apps/vue-realworld-example-app
+homepage: https://vue-vuex-realworld.netlify.com
+description: An exemplary real-world application built with Vue.js, Vuex, axios and different other technologies. This is a good example to discover Vue for beginners.
+kind: example
+platforms:
+  - web
+categories: []
+stack:
+  - vue
+  - typescript
+  - vite
+license: MIT
+sources:
+  - realworld
+metrics:
+  stars: 4071
+  forks: 1315
+  openIssues: 34
+  pushedAt: 2026-11-02T20:24:56Z
+  createdAt: 2017-12-19T00:42:57Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - JavaScript
+    - HTML
+    - TypeScript
+  latestRelease:
+    tag: build-3
+    publishedAt: 2026-11-02T20:24:56Z
+  defaultBranch: master
+  headSha: db749e3bb1a45755e0a3f4065abaf7346f004f36
+  isTemplate: false
+  topics:
+    - realworld
+    - vue
+    - vuejs
+    - vue-cli
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:14.949Z

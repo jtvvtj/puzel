@@ -1,0 +1,43 @@
+{
+  "name": "switch-ercnersoy-evil-eel-92",
+  "title": "Interruptor Evil Eel",
+  "description": "Interruptor de Uiverse.io creado por ercnersoy. Etiquetas: simple, switch, creative.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "switch",
+    "creative"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchErcnersoyEvilEel92",
+  "files": [
+    "switch-ercnersoy-evil-eel-92.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ercnersoy/evil-eel-92",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ercnersoy",
+    "attribution": "From Uiverse.io by ercnersoy"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

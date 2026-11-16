@@ -1,0 +1,53 @@
+{
+  "name": "activity-feed-03",
+  "title": "Activity Feed 03",
+  "description": "Notifications in All, Mentions and Unread tabs, with each marked read when opened or all at once.",
+  "library": "dashboardblocks",
+  "categories": [
+    "tabs",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ActivityFeed3",
+  "files": [
+    "activity-feed-03.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/activity-feed",
+    "dashboardblocks/block-state",
+    "dashboardblocks/tag",
+    "dashboardblocks/team",
+    "shadcn/card",
+    "shadcn/tabs"
+  ],
+  "props": {
+    "timeZone": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

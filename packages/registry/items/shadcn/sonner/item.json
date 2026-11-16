@@ -1,0 +1,40 @@
+{
+  "name": "sonner",
+  "title": "Sonner",
+  "description": "Notificaciones tipo toast (Sonner).",
+  "library": "shadcn",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Toaster",
+  "files": [
+    "sonner.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "sonner",
+    "next-themes"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/sonner",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

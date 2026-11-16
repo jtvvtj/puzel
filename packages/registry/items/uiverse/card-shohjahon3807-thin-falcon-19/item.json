@@ -1,0 +1,43 @@
+{
+  "name": "card-shohjahon3807-thin-falcon-19",
+  "title": "Tarjeta Thin Falcon",
+  "description": "Tarjeta de Uiverse.io creado por Shohjahon3807. Etiquetas: card, hover, follow me.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover",
+    "follow me"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardShohjahon3807ThinFalcon19",
+  "files": [
+    "card-shohjahon3807-thin-falcon-19.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Shohjahon3807/thin-falcon-19",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Shohjahon3807",
+    "attribution": "From Uiverse.io by Shohjahon3807"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

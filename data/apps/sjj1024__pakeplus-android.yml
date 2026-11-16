@@ -1,0 +1,80 @@
+id: sjj1024__pakeplus-android
+name: PakePlus-Android
+owner: Sjj1024
+repo: Sjj1024/PakePlus-Android
+url: https://github.com/Sjj1024/PakePlus-Android
+homepage: https://pakeplus.com
+description: Turn any webpage/HTML/Vue/React and so on into desktop and mobile app under 5M with easy in few minutes. 轻松将任意网站/HTML/Vue/React等项目构建为轻量级(小于5M)多端桌面应用和手机应用仅需几分钟. https://ppofficial.netlify.app
+kind: template
+platforms:
+  - web
+  - android
+  - desktop
+categories: []
+stack:
+  - react
+  - vue
+  - tauri
+  - kotlin-android
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 11075
+  forks: 7406
+  openIssues: 2
+  pushedAt: 2026-09-16T11:16:06Z
+  createdAt: 2025-03-28T14:47:48Z
+  primaryLanguage: Lua
+  languages:
+    - Lua
+    - Kotlin
+    - HTML
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: PakePlus
+    publishedAt: 2026-05-07T13:20:36Z
+  defaultBranch: main
+  headSha: 5d1e3011b0ab428ffc0490acff1b460fa3b5018e
+  isTemplate: true
+  topics:
+    - pake
+    - pakeplus
+    - tauri
+    - tauri2
+    - build
+    - pacbao
+    - pack
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 3
+    deps: 36
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 19.5
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:57.503Z

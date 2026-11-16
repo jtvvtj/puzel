@@ -1,0 +1,39 @@
+{
+  "name": "spotlight-card-cruip",
+  "title": "Spotlight Card Cruip",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SpotlightPage",
+  "files": [
+    "spotlight-card-cruip.tsx",
+    "next-image.tsx",
+    "spam-spotlight.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/spotlight-card-cruip",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

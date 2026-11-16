@@ -1,0 +1,89 @@
+id: geiserx__vpn-bypass
+name: VPN-Bypass
+owner: GeiserX
+repo: GeiserX/VPN-Bypass
+url: https://github.com/GeiserX/VPN-Bypass
+homepage: https://geiserx.github.io/VPN-Bypass/
+description: "macOS menu-bar app for fine-grained VPN routing: bypass the VPN for chosen domains/services, force others through it, or (Custom mode) route each domain/subnet out a specific egress — direct, a specific VPN, an HTTP/SOCKS5 proxy, or a Tailscale peer. Includes a vpnb CLI."
+kind: app
+platforms:
+  - ios
+  - cli
+categories: []
+stack:
+  - swiftui
+license: GPL-3.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 138
+  forks: 13
+  openIssues: 1
+  pushedAt: 2026-11-13T11:36:32Z
+  createdAt: 2026-01-14T17:37:03Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Shell
+    - Python
+    - Makefile
+    - C
+    - Objective-C
+  latestRelease:
+    tag: v6.2.2
+    publishedAt: 2026-11-13T12:13:10Z
+  defaultBranch: main
+  headSha: 2a6584950296c7b226a2431bb86b7c757eadbb1c
+  isTemplate: false
+  topics:
+    - macos
+    - menu-bar-app
+    - networking
+    - split-tunneling
+    - vpn
+    - cisco
+    - corporate-vpn
+    - dns
+    - globalprotect
+    - homebrew
+    - macos-app
+    - macos-menubar
+    - network-tools
+    - privacy
+    - routing
+    - security
+    - swiftui
+    - vpn-bypass
+    - socks5
+    - tailscale
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 2
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 3.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:55.037Z

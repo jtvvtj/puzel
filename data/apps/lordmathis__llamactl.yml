@@ -1,0 +1,85 @@
+id: lordmathis__llamactl
+name: llamactl
+owner: lordmathis
+repo: lordmathis/llamactl
+url: https://github.com/lordmathis/llamactl
+homepage: http://llamactl.org/
+description: Unified management and routing for llama.cpp, MLX and vLLM models with web dashboard.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ai
+stack:
+  - go
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 161
+  forks: 35
+  openIssues: 1
+  pushedAt: 2026-11-10T08:18:54Z
+  createdAt: 2025-07-16T18:02:27Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - CSS
+    - Python
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v0.23.0
+    publishedAt: 2026-11-07T21:32:52Z
+  defaultBranch: main
+  headSha: 1ed5c17ddef05b953aed53ae753a1cbc43d2c361
+  isTemplate: false
+  topics:
+    - llama-cpp
+    - llama-server
+    - llamacpp
+    - llm
+    - llm-inference
+    - openai-api
+    - localllama
+    - localllm
+    - self-hosted
+    - mlx
+    - mlx-lm
+    - llm-router
+    - vllm
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 12
+    deps: 321
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:34.366Z

@@ -1,0 +1,61 @@
+id: realworld-apps__realworld
+name: realworld
+owner: realworld-apps
+repo: realworld-apps/realworld
+url: https://github.com/realworld-apps/realworld
+homepage: https://docs.realworld.show
+description: '"The mother of all demo apps" — Exemplary fullstack Medium.com clone powered by React, Angular, Node, Django, and many more'
+kind: example
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - top
+  - realworld
+metrics:
+  stars: 84379
+  forks: 7704
+  openIssues: 25
+  pushedAt: 2026-11-02T07:05:35Z
+  createdAt: 2016-02-26T20:49:53Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Bru
+    - Hurl
+    - CSS
+    - JavaScript
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: 25588846c314b15a5e427ffe816e6b4af7be68c7
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:17.280Z

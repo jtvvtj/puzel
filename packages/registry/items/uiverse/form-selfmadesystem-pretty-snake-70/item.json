@@ -1,0 +1,53 @@
+{
+  "name": "form-selfmadesystem-pretty-snake-70",
+  "title": "Formulario Pretty Snake",
+  "description": "Formulario de Uiverse.io creado por SelfMadeSystem. Etiquetas: simple, animation, login, purple, form, card, sign-up.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "login",
+    "purple",
+    "form",
+    "card",
+    "sign-up"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormSelfmadesystemPrettySnake70",
+  "files": [
+    "form-selfmadesystem-pretty-snake-70.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Sign Up"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SelfMadeSystem/pretty-snake-70",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SelfMadeSystem",
+    "attribution": "From Uiverse.io by SelfMadeSystem"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

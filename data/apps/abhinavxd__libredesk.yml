@@ -1,0 +1,94 @@
+id: abhinavxd__libredesk
+name: libredesk
+owner: abhinavxd
+repo: abhinavxd/libredesk
+url: https://github.com/abhinavxd/libredesk
+homepage: https://libredesk.io
+description: Open-source, self-hosted customer support desk in a single binary. A lightweight alternative to Intercom, Zendesk, Chatwoot.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - chat
+  - ai
+  - crm-erp
+stack:
+  - vue
+  - go
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 3150
+  forks: 335
+  openIssues: 83
+  pushedAt: 2026-11-13T19:08:06Z
+  createdAt: 2024-05-12T12:14:24Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - JavaScript
+    - HTML
+    - CSS
+    - PLpgSQL
+  latestRelease:
+    tag: v2.9.2
+    publishedAt: 2026-10-31T19:47:17Z
+  defaultBranch: main
+  headSha: 2d0617d79932d45f2b1cc8c538d7efe8be73b448
+  isTemplate: false
+  topics:
+    - customer-support
+    - helpdesk
+    - ticketing-system
+    - customer-support-automation
+    - support
+    - golang
+    - vue
+    - customer-service
+    - customer-success
+    - intercom
+    - livechat
+    - chat-widget
+    - omnichannel
+    - self-hosted
+    - helpcenter
+    - knowledge-base
+    - zendesk
+    - ai-agent
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 12
+    deps: 949
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 15
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:49.705Z

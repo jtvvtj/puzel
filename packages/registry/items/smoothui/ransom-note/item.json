@@ -1,0 +1,59 @@
+{
+  "name": "ransom-note",
+  "title": "Ransom Note",
+  "description": "A RansomNote component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "ransom-note.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "intensity": {
+      "type": "number",
+      "default": 0.6
+    },
+    "rotation": {
+      "type": "number",
+      "default": 8
+    },
+    "seed": {
+      "type": "number",
+      "default": 1
+    },
+    "stagger": {
+      "type": "number",
+      "default": 0.03
+    },
+    "text": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/ransom-note",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

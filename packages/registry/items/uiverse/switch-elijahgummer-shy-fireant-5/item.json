@@ -1,0 +1,46 @@
+{
+  "name": "switch-elijahgummer-shy-fireant-5",
+  "title": "Interruptor Shy Fireant",
+  "description": "Interruptor de Uiverse.io creado por elijahgummer. Etiquetas: simple, gradient, switch, glow, modern, hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "gradient",
+    "switch",
+    "glow",
+    "modern",
+    "hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchElijahgummerShyFireant5",
+  "files": [
+    "switch-elijahgummer-shy-fireant-5.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahgummer/shy-fireant-5",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahgummer",
+    "attribution": "From Uiverse.io by elijahgummer"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,86 @@
+id: habitrpg__habitica
+name: habitica
+owner: HabitRPG
+repo: HabitRPG/habitica
+url: https://github.com/HabitRPG/habitica
+homepage: https://habitica.com
+description: A habit tracker app which treats your goals like a Role Playing Game.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - games
+stack:
+  - vue
+  - express
+  - firebase
+  - mongodb
+  - stripe
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 14307
+  forks: 4460
+  openIssues: 98
+  pushedAt: 2026-11-13T12:51:34Z
+  createdAt: 2012-06-06T22:49:48Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Vue
+    - CSS
+    - SCSS
+    - CoffeeScript
+    - HTML
+  latestRelease:
+    tag: v5.52.1
+    publishedAt: 2026-11-12T23:25:54Z
+  defaultBranch: develop
+  headSha: c13c5f783546d3e3df514d9c3c2efbab6ea59b3b
+  isTemplate: false
+  topics:
+    - habitica
+    - javascript
+    - node
+    - nodejs
+    - mongodb
+    - vue
+    - vuejs
+    - express
+    - css
+    - html
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 20
+    criticalUnfixed: 0
+    high: 136
+    total: 280
+    deps: 2119
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 20.5
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 3
+  forks: 4.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:40.197Z

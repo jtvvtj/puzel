@@ -1,0 +1,83 @@
+id: oinkvm__oink
+name: oink
+owner: oinkvm
+repo: oinkvm/oink
+url: https://github.com/oinkvm/oink
+homepage: null
+description: Your computers, working as one. Share keyboard, mouse, trackpad, clipboard, drag and drop and audio across Macs and PCs.
+kind: app
+platforms:
+  - desktop
+categories:
+  - productivity
+  - ai
+  - media
+stack:
+  - tauri
+  - rust
+  - typescript
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1640
+  forks: 136
+  openIssues: 23
+  pushedAt: 2026-11-13T22:07:40Z
+  createdAt: 2026-10-19T21:08:57Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Python
+    - Swift
+    - C++
+    - Objective-C
+  latestRelease:
+    tag: v0.3.6
+    publishedAt: 2026-11-11T23:20:54Z
+  defaultBranch: main
+  headSha: c15f2754f0469a25920eb389c97eacbe9b2c529a
+  isTemplate: false
+  topics:
+    - audio-sharing
+    - barrier-alternative
+    - clipboard-sync
+    - cross-platform
+    - drag-and-drop
+    - keyboard-sharing
+    - kvm
+    - macos
+    - mouse-sharing
+    - productivity
+    - rust
+    - software-kvm
+    - synergy-alternative
+    - tauri
+    - universal-control
+    - windows
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:15.344Z

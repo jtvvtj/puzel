@@ -1,0 +1,91 @@
+id: yjid__kensaku
+name: kensaku
+owner: yjid
+repo: yjid/kensaku
+url: https://github.com/yjid/kensaku
+homepage: null
+description: Search inside documents, code, and even screenshots - instantly and locally. A free, open-source file launcher with OCR, semantic search, and MCP agent access.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1771
+  forks: 117
+  openIssues: 15
+  pushedAt: 2026-11-10T14:06:14Z
+  createdAt: 2026-10-24T21:00:26Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - CSS
+    - PowerShell
+    - Makefile
+    - NSIS
+  latestRelease:
+    tag: v1.0.17
+    publishedAt: 2026-11-09T18:48:25Z
+  defaultBranch: master
+  headSha: 9585797888e8b7260daf9d1334ea1c8282dee2f3
+  isTemplate: false
+  topics:
+    - desktop
+    - file-search
+    - full-text-search
+    - local-first
+    - mcp
+    - rust
+    - search
+    - semantic-search
+    - tauri
+    - ai-agents
+    - ocr
+    - desktop-search
+    - launcher
+    - open-source
+    - privacy
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 23
+    deps: 1068
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 12.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:15.344Z

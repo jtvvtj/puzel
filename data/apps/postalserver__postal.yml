@@ -1,0 +1,76 @@
+id: postalserver__postal
+name: postal
+owner: postalserver
+repo: postalserver/postal
+url: https://github.com/postalserver/postal
+homepage: https://postalserver.io
+description: 📮 A fully featured open source mail delivery platform for incoming & outgoing e-mail
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack:
+  - rails
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 16956
+  forks: 1324
+  openIssues: 51
+  pushedAt: 2026-11-13T14:39:24Z
+  createdAt: 2017-04-19T12:04:57Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - Haml
+    - SCSS
+    - CoffeeScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: 3.3.7
+    publishedAt: 2026-06-03T15:25:03Z
+  defaultBranch: main
+  headSha: d96eddbadeda600595d6247486f9ceb8e99cbc15
+  isTemplate: false
+  topics:
+    - ruby
+    - mail
+    - smtp
+    - postal
+    - mail-server
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 13
+    total: 87
+    deps: 162
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 21.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:01.537Z

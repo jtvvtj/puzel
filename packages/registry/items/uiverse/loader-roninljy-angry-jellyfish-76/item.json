@@ -1,0 +1,43 @@
+{
+  "name": "loader-roninljy-angry-jellyfish-76",
+  "title": "Loader Angry Jellyfish",
+  "description": "Loader de Uiverse.io creado por RoninLJY. Etiquetas: loader, css, easy to use.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "css",
+    "easy to use"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderRoninljyAngryJellyfish76",
+  "files": [
+    "loader-roninljy-angry-jellyfish-76.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/RoninLJY/angry-jellyfish-76",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "RoninLJY",
+    "attribution": "From Uiverse.io by RoninLJY"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

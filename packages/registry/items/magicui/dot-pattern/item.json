@@ -1,0 +1,67 @@
+{
+  "name": "dot-pattern",
+  "title": "Dot Pattern",
+  "description": "A background dot pattern made with SVGs, fully customizable using Tailwind CSS.",
+  "library": "magicui",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DotPattern",
+  "files": [
+    "dot-pattern.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "width": {
+      "type": "number",
+      "label": "Ancho de celda",
+      "default": 16,
+      "min": 4,
+      "max": 64
+    },
+    "height": {
+      "type": "number",
+      "label": "Alto de celda",
+      "default": 16,
+      "min": 4,
+      "max": 64
+    },
+    "cr": {
+      "type": "number",
+      "label": "Radio del punto",
+      "default": 1,
+      "min": 0.5,
+      "max": 6,
+      "step": 0.5
+    },
+    "glow": {
+      "type": "boolean",
+      "label": "Brillo animado",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/dot-pattern",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

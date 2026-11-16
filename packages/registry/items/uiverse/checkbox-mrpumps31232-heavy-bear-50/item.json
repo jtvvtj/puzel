@@ -1,0 +1,47 @@
+{
+  "name": "checkbox-mrpumps31232-heavy-bear-50",
+  "title": "Checkbox Heavy Bear",
+  "description": "Checkbox de Uiverse.io creado por mrpumps31232. Etiquetas: green, minimalist, checkbox, circle, animated, clean.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "green",
+    "minimalist",
+    "checkbox",
+    "circle",
+    "animated",
+    "clean"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxMrpumps31232HeavyBear50",
+  "files": [
+    "checkbox-mrpumps31232-heavy-bear-50.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mrpumps31232/heavy-bear-50",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mrpumps31232",
+    "attribution": "From Uiverse.io by mrpumps31232"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

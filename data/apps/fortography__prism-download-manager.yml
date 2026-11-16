@@ -1,0 +1,75 @@
+id: fortography__prism-download-manager
+name: prism-download-manager
+owner: FortoGraphy
+repo: FortoGraphy/prism-download-manager
+url: https://github.com/FortoGraphy/prism-download-manager
+homepage: https://prismdl.site
+description: The fast, beautiful, open-source download manager for Windows, macOS and Linux — up to 32 connections, browser integration, video & MP3 downloads, crash-safe resume.
+kind: app
+platforms:
+  - desktop
+categories:
+  - media
+stack:
+  - tauri
+  - rust
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 935
+  forks: 69
+  openIssues: 35
+  pushedAt: 2026-11-01T09:14:09Z
+  createdAt: 2026-10-15T10:11:39Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - HTML
+    - JavaScript
+    - CSS
+    - Python
+  latestRelease:
+    tag: v1.2.4
+    publishedAt: 2026-11-01T09:12:17Z
+  defaultBranch: main
+  headSha: 60898a726f38172559aa29836fb7940e81176eab
+  isTemplate: false
+  topics:
+    - bittorrent
+    - browser-extension
+    - cross-platform
+    - download-manager
+    - downloader
+    - idm-alternative
+    - open-source
+    - rust
+    - tauri
+    - youtube-downloader
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:29.102Z

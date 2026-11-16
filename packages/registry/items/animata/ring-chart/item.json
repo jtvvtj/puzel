@@ -1,0 +1,58 @@
+{
+  "name": "ring-chart",
+  "title": "Ring Chart",
+  "description": "A simple ring-chart chart as seen in iOS apps",
+  "library": "animata",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "animata",
+    "graphs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RingChart",
+  "files": [
+    "ring-chart.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "animata/donut-chart"
+  ],
+  "props": {
+    "size": {
+      "type": "number",
+      "label": "Tamaño",
+      "default": 96
+    },
+    "gap": {
+      "type": "number",
+      "label": "Separación",
+      "default": 4
+    },
+    "width": {
+      "type": "number",
+      "label": "Ancho",
+      "default": 20
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/graphs/ring-chart",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

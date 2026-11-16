@@ -1,0 +1,75 @@
+id: prasathmani__tinyfilemanager
+name: tinyfilemanager
+owner: prasathmani
+repo: prasathmani/tinyfilemanager
+url: https://github.com/prasathmani/tinyfilemanager
+homepage: https://tinyfilemanager.github.io
+description: Single-file PHP file manager, browser and manage your files efficiently and easily with tinyfilemanager
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6008
+  forks: 1820
+  openIssues: 239
+  pushedAt: 2026-07-20T03:40:58Z
+  createdAt: 2017-07-05T06:31:58Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Dockerfile
+  latestRelease:
+    tag: "2.6"
+    publishedAt: 2024-11-05T00:22:30Z
+  defaultBranch: master
+  headSha: 41491439a6b243c55502581e53fad20bc4c6e777
+  isTemplate: false
+  topics:
+    - php
+    - filemanager
+    - file-upload
+    - folder-viewer
+    - file-manager
+    - file-explorer
+    - file-browser
+    - web-file-storage
+    - file-management-system
+    - ftp-client
+    - url-upload
+    - online-ide
+    - code-editor
+    - zero-configuration
+    - tinyfilemanager
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.9
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 17.3
+  recency: 12
+  scorecard: 7.4
+  ci: 10
+  license: 8
+  forks: 4.3
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:35.698Z

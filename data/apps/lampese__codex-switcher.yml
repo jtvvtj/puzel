@@ -1,0 +1,77 @@
+id: lampese__codex-switcher
+name: codex-switcher
+owner: Lampese
+repo: Lampese/codex-switcher
+url: https://github.com/Lampese/codex-switcher
+homepage: null
+description: A Desktop Application for Managing Multiple OpenAI Codex CLI Accounts
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 926
+  forks: 165
+  openIssues: 34
+  pushedAt: 2026-11-13T15:33:49Z
+  createdAt: 2026-01-14T02:44:13Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v0.2.21
+    publishedAt: 2026-11-12T21:19:49Z
+  defaultBranch: main
+  headSha: e972361c3f6006f33b96b407547a0095370aeb2e
+  isTemplate: false
+  topics:
+    - codex
+    - openai
+    - tauri
+    - vibe
+    - vibe-coding
+    - agent
+    - openai-codex
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:29.102Z

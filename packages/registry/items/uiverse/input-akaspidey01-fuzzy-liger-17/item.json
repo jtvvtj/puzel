@@ -1,0 +1,47 @@
+{
+  "name": "input-akaspidey01-fuzzy-liger-17",
+  "title": "Campo Fuzzy Liger",
+  "description": "Campo de Uiverse.io creado por AKAspidey01. Etiquetas: simple, flashy, animation, hover, input, smooth, hover effect, button hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "flashy",
+    "animation",
+    "hover",
+    "input",
+    "smooth",
+    "hover effect",
+    "button hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputAkaspidey01FuzzyLiger17",
+  "files": [
+    "input-akaspidey01-fuzzy-liger-17.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AKAspidey01/fuzzy-liger-17",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AKAspidey01",
+    "attribution": "From Uiverse.io by AKAspidey01"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

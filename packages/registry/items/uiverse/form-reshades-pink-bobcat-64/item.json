@@ -1,0 +1,52 @@
+{
+  "name": "form-reshades-pink-bobcat-64",
+  "title": "Formulario Pink Bobcat",
+  "description": "Formulario de Uiverse.io creado por reshades. Etiquetas: otp, form, animated, clean, verify, verification.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "otp",
+    "form",
+    "animated",
+    "clean",
+    "verify",
+    "verification"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormReshadesPinkBobcat64",
+  "files": [
+    "form-reshades-pink-bobcat-64.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Verify"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/reshades/pink-bobcat-64",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "reshades",
+    "attribution": "From Uiverse.io by reshades"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

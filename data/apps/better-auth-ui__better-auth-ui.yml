@@ -1,0 +1,71 @@
+id: better-auth-ui__better-auth-ui
+name: better-auth-ui
+owner: better-auth-ui
+repo: better-auth-ui/better-auth-ui
+url: https://github.com/better-auth-ui/better-auth-ui
+homepage: https://better-auth-ui.com
+description: Beautiful UI components built for Better Auth.
+kind: app
+platforms:
+  - web
+categories:
+  - auth
+  - mobile-ui
+stack:
+  - shadcn
+  - typescript
+  - vite
+  - tailwind
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1731
+  forks: 170
+  openIssues: 17
+  pushedAt: 2026-11-11T09:34:05Z
+  createdAt: 2024-12-29T04:32:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v1.7.34
+    publishedAt: 2026-11-11T09:34:06Z
+  defaultBranch: main
+  headSha: 2b028ec5256d6f04879c1a6a1d83822ac23e896f
+  isTemplate: false
+  topics:
+    - authentication
+    - better-auth
+    - heroui
+    - shadcn-registry
+    - shadcn-ui
+    - solid
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 12.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:31.587Z

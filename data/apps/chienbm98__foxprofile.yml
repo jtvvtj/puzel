@@ -1,0 +1,82 @@
+id: chienbm98__foxprofile
+name: foxprofile
+owner: chienbm98
+repo: chienbm98/foxprofile
+url: https://github.com/chienbm98/foxprofile
+homepage: https://github.com/chienbm98/foxprofile/releases/latest
+description: "Free, open-source anti-detect browser profile manager: per-profile fingerprint, cookies and proxy, Camoufox and Chrome engines, desktop app, REST API and MCP server for AI agents. Self-hosted alternative to GoLogin / MoreLogin."
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+stack:
+  - fastapi
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 198
+  forks: 85
+  openIssues: 0
+  pushedAt: 2026-11-11T22:45:07Z
+  createdAt: 2026-10-07T19:48:26Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Batchfile
+  latestRelease:
+    tag: v2.4.0
+    publishedAt: 2026-10-30T04:04:58Z
+  defaultBranch: main
+  headSha: 530b993ff3a7d211aaa0904fba0817b77c75d4c9
+  isTemplate: false
+  topics:
+    - anti-detect-browser
+    - browser-profiles
+    - camoufox
+    - cookies
+    - fastapi
+    - fingerprint
+    - flet
+    - proxy
+    - python
+    - vietnamese
+    - antidetect
+    - browser-automation
+    - chromium
+    - mcp
+    - multi-account
+    - playwright
+    - ai-agents
+    - gologin-alternative
+    - self-hosted
+    - web-scraping
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:32.043Z

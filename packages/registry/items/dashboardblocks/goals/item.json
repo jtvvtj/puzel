@@ -1,0 +1,69 @@
+{
+  "name": "goals",
+  "title": "Goals",
+  "description": "Primitives for goals and targets: pace against a straight line to the target, a progress bar with an expected-by-now marker and the projection hatched, and the pace as a coloured word.",
+  "library": "dashboardblocks",
+  "categories": [
+    "text-animation",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GoalProgress",
+  "files": [
+    "goals.tsx",
+    "use-in-view.tsx",
+    "use-reveal.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/status-label"
+  ],
+  "props": {
+    "animated": {
+      "type": "boolean"
+    },
+    "color": {
+      "type": "color"
+    },
+    "current": {
+      "type": "number"
+    },
+    "expected": {
+      "type": "number"
+    },
+    "projected": {
+      "type": "number"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md"
+      ]
+    },
+    "target": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,70 @@
+id: electron-vite__vite-plugin-electron
+name: vite-plugin-electron
+owner: electron-vite
+repo: electron-vite/vite-plugin-electron
+url: https://github.com/electron-vite/vite-plugin-electron
+homepage: https://github.com/electron-vite
+description: ":electron: Electron⚡️Vite core repo"
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 922
+  forks: 76
+  openIssues: 0
+  pushedAt: 2026-10-31T08:20:50Z
+  createdAt: 2022-04-04T22:21:38Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v1.2.0
+    publishedAt: 2026-10-31T08:21:40Z
+  defaultBranch: main
+  headSha: d09b3454e308f8d20ff7a76a2884dd62e0a17b4e
+  isTemplate: false
+  topics:
+    - electron
+    - vite
+    - plugin
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 15
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:23.185Z

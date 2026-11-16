@@ -1,0 +1,90 @@
+id: espocrm__espocrm
+name: espocrm
+owner: espocrm
+repo: espocrm/espocrm
+url: https://github.com/espocrm/espocrm
+homepage: https://www.espocrm.com
+description: EspoCRM – Open Source CRM Application
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - email
+  - crm-erp
+stack:
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3610
+  forks: 1039
+  openIssues: 51
+  pushedAt: 2026-11-13T19:28:14Z
+  createdAt: 2014-09-25T13:38:46Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - TypeScript
+    - Less
+    - Go Template
+    - CSS
+  latestRelease:
+    tag: 10.1.1
+    publishedAt: 2026-11-10T12:32:22Z
+  defaultBranch: master
+  headSha: a694c6f0d51902bd901f7687e4ce3c84c6c949b4
+  isTemplate: false
+  topics:
+    - crm
+    - php
+    - single-page-application
+    - customer-portal
+    - calendar
+    - kanban
+    - open-source
+    - platform
+    - sales-automation
+    - customizable
+    - email-marketing
+    - contacts
+    - leads
+    - support
+    - crm-platform
+    - documents
+    - customer-support
+    - crm-system
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.6
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 6
+    deps: 772
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 15.5
+  recency: 20
+  scorecard: 6.9
+  ci: 10
+  license: 8
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:04.265Z

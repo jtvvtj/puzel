@@ -1,0 +1,74 @@
+id: httptoolkit__httptoolkit-desktop
+name: httptoolkit-desktop
+owner: httptoolkit
+repo: httptoolkit/httptoolkit-desktop
+url: https://github.com/httptoolkit/httptoolkit-desktop
+homepage: https://httptoolkit.com
+description: Electron wrapper to build and distribute HTTP Toolkit for the desktop
+kind: app
+platforms:
+  - desktop
+categories:
+  - devtools
+stack:
+  - electron
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 742
+  forks: 111
+  openIssues: 14
+  pushedAt: 2026-10-28T19:19:33Z
+  createdAt: 2018-11-26T12:52:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Batchfile
+  latestRelease:
+    tag: v1.27.4
+    publishedAt: 2026-10-28T21:12:48Z
+  defaultBranch: main
+  headSha: 4494a2cf1b30c9490a955b48aa69b86a38b46339
+  isTemplate: false
+  topics:
+    - developer-tools
+    - tools
+    - electron
+    - electron-forge
+    - desktop-app
+    - http
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 416
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 9.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:32.744Z

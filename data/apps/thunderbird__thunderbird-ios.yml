@@ -1,0 +1,60 @@
+id: thunderbird__thunderbird-ios
+name: thunderbird-ios
+owner: thunderbird
+repo: thunderbird/thunderbird-ios
+url: https://github.com/thunderbird/thunderbird-ios
+homepage: null
+description: Thunderbird for iOS – Open Source Email App for iOS
+kind: app
+platforms:
+  - ios
+categories:
+  - email
+stack:
+  - swiftui
+license: MPL-2.0
+sources:
+  - open-source-ios-apps
+  - awesome-flutter
+metrics:
+  stars: 1297
+  forks: 51
+  openIssues: 133
+  pushedAt: 2026-11-12T16:51:13Z
+  createdAt: 2025-01-20T14:50:57Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Ruby
+    - HTML
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: a8de4c481a1ce692f3961960d4019251c4f57444
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.6
+  scorecardDate: 2026-11-12T16:52:46Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 12.9
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:23.361Z

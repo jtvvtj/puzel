@@ -1,0 +1,86 @@
+id: firezone__firezone
+name: firezone
+owner: firezone
+repo: firezone/firezone
+url: https://github.com/firezone/firezone
+homepage: https://www.firezone.dev
+description: Blazing-fast remote access
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - phoenix
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 9184
+  forks: 467
+  openIssues: 296
+  pushedAt: 2026-11-13T22:15:42Z
+  createdAt: 2020-04-22T04:05:12Z
+  primaryLanguage: Elixir
+  languages:
+    - Elixir
+    - Rust
+    - Swift
+    - Kotlin
+    - Shell
+    - HTML
+  latestRelease:
+    tag: headless-client-1.5.16
+    publishedAt: 2026-11-10T02:43:22Z
+  defaultBranch: main
+  headSha: 97186e20ad2c9ef3184460a0f3038438e9616215
+  isTemplate: false
+  topics:
+    - cloud
+    - vpn
+    - security
+    - wireguard
+    - wireguard-vpn
+    - vpn-server
+    - network-security
+    - virtual-network
+    - network
+    - networking
+    - devsecops
+    - elixir
+    - elixir-lang
+    - rust-lang
+    - liveview
+    - phoenix
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 15
+    deps: 1267
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:00.492Z

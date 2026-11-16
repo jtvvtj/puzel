@@ -1,0 +1,73 @@
+id: holyarrs__holyarrs
+name: HolyArrs
+owner: HolyArrs
+repo: HolyArrs/HolyArrs
+url: https://github.com/HolyArrs/HolyArrs
+homepage: https://holyarrs.com
+description: One self-hosted app for your shows, movies and music.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - svelte
+  - go
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1102
+  forks: 57
+  openIssues: 77
+  pushedAt: 2026-11-13T22:50:17Z
+  createdAt: 2026-11-09T23:53:25Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Svelte
+    - TypeScript
+    - Python
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: 1.1.3
+    publishedAt: 2026-11-13T22:59:24Z
+  defaultBranch: main
+  headSha: 5aacb1d1469a9e4f39ce3d38cb5757df856cd7a6
+  isTemplate: false
+  topics:
+    - docker
+    - homelab
+    - jellyfin
+    - media-server
+    - plex
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.8
+  scorecardDate: 2026-11-13T22:50:28Z
+  scorecardVulns: 7
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 10.2
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:57.334Z

@@ -1,0 +1,45 @@
+{
+  "name": "loader-santhoshsj-dev-slippery-eel-89",
+  "title": "Loader Slippery Eel",
+  "description": "Loader de Uiverse.io creado por SanthoshSJ-Dev. Etiquetas: loader, big, battery, mobile, charger.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "big",
+    "battery",
+    "mobile",
+    "charger"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSanthoshsjDevSlipperyEel89",
+  "files": [
+    "loader-santhoshsj-dev-slippery-eel-89.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SanthoshSJ-Dev/slippery-eel-89",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SanthoshSJ-Dev",
+    "attribution": "From Uiverse.io by SanthoshSJ-Dev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

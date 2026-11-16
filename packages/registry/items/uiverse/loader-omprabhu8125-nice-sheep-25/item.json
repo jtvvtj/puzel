@@ -1,0 +1,45 @@
+{
+  "name": "loader-omprabhu8125-nice-sheep-25",
+  "title": "Loader Nice Sheep",
+  "description": "Loader de Uiverse.io creado por OMPRABHU8125. Etiquetas: animation, loader, cool, atom, sc-fi.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loader",
+    "cool",
+    "atom",
+    "sc-fi"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderOmprabhu8125NiceSheep25",
+  "files": [
+    "loader-omprabhu8125-nice-sheep-25.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/OMPRABHU8125/nice-sheep-25",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "OMPRABHU8125",
+    "attribution": "From Uiverse.io by OMPRABHU8125"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,87 @@
+id: kubero-dev__kubero
+name: kubero
+owner: kubero-dev
+repo: kubero-dev/kubero
+url: https://github.com/kubero-dev/kubero
+homepage: https://demo.kubero.dev
+description: A free and self-hosted PaaS alternative to Heroku / Netlify / Coolify / Vercel / Dokku / Portainer running on Kubernetes
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - devtools
+stack:
+  - vue
+  - typescript
+  - docker
+  - kubernetes
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 4473
+  forks: 217
+  openIssues: 76
+  pushedAt: 2026-10-13T06:31:12Z
+  createdAt: 2022-05-17T14:42:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - Dockerfile
+    - HTML
+    - SCSS
+  latestRelease:
+    tag: v3.1.1
+    publishedAt: 2025-09-17T09:26:34Z
+  defaultBranch: main
+  headSha: 11c5abf6bdb8d6147a63539d03f57a9b063ab55b
+  isTemplate: false
+  topics:
+    - kubernetes
+    - hosting
+    - ci-cd
+    - operator
+    - developer-tools
+    - heroku
+    - infrastructure
+    - productivity
+    - gitops
+    - internal-developer-platform
+    - self-hosted
+    - paas
+    - cloud
+    - hacktoberfest
+    - nodejs
+    - netlify
+    - vercel
+    - coolify
+    - dokku
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 16.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:02.813Z

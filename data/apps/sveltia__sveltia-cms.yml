@@ -1,0 +1,91 @@
+id: sveltia__sveltia-cms
+name: sveltia-cms
+owner: sveltia
+repo: sveltia/sveltia-cms
+url: https://github.com/sveltia/sveltia-cms
+homepage: https://sveltiacms.app/en/
+description: Leading Git-based headless CMS. Successor to Netlify/Decap CMS. Modern UX, first-class i18n support, mobile support + numerous improvements. Framework-agnostic, open source & free.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - devtools
+  - media
+stack:
+  - sveltekit
+  - svelte
+  - react
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3090
+  forks: 233
+  openIssues: 30
+  pushedAt: 2026-11-14T04:35:55Z
+  createdAt: 2023-03-06T15:09:55Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Svelte
+    - HTML
+  latestRelease:
+    tag: v0.265.2
+    publishedAt: 2026-11-14T04:36:08Z
+  defaultBranch: main
+  headSha: 33ee23c3a076f572e7f324737da232ec54971804
+  isTemplate: false
+  topics:
+    - cms
+    - content-management-system
+    - decap-cms
+    - headless-cms
+    - netlify-cms
+    - svelte
+    - sveltia-cms
+    - dark-mode
+    - pexels-api
+    - pixabay-api
+    - unsplash-api
+    - content-management
+    - github-api
+    - jamstack
+    - stock-photos
+    - git-based-cms
+    - static-site-generator
+    - digital-asset-management
+    - dam
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 849
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:28.298Z

@@ -1,0 +1,87 @@
+id: psysonic__psysonic
+name: psysonic
+owner: Psysonic
+repo: Psysonic/psysonic
+url: https://github.com/Psysonic/psysonic
+homepage: https://www.psysonic.de
+description: "Native desktop music player for Navidrome and other Subsonic servers: a fast local library, smart playlists, lyrics, scrobbling, themes and Orbit for listening together with friends. No telemetry, 16 languages."
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - react
+  - tauri
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 580
+  forks: 66
+  openIssues: 42
+  pushedAt: 2026-11-13T23:06:47Z
+  createdAt: 2026-03-09T17:58:53Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - Shell
+    - HTML
+  latestRelease:
+    tag: app-v1.56.0
+    publishedAt: 2026-10-26T00:01:03Z
+  defaultBranch: main
+  headSha: be7b61e5718b411f5e206db7c5da32ea76b23daf
+  isTemplate: false
+  topics:
+    - desktop-app
+    - music-player
+    - react
+    - rust
+    - audiomuse-ai
+    - cross-platform
+    - linux
+    - listen-together
+    - lyrics
+    - macos
+    - navidrome
+    - opensubsonic
+    - scrobbling
+    - self-hosted
+    - subsonic
+    - tauri
+    - typescript
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 8.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:38.902Z

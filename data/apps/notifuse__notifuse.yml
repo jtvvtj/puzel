@@ -1,0 +1,92 @@
+id: notifuse__notifuse
+name: notifuse
+owner: Notifuse
+repo: Notifuse/notifuse
+url: https://github.com/Notifuse/notifuse
+homepage: https://www.notifuse.com
+description: Open-source, self-hosted newsletter, email marketing and transactional email platform. Visual MJML editor, Liquid templating, 7 sending providers.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack:
+  - go
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 2281
+  forks: 243
+  openIssues: 15
+  pushedAt: 2026-11-13T21:23:27Z
+  createdAt: 2025-03-15T12:39:25Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - HTML
+    - CSS
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v43.0
+    publishedAt: 2026-11-10T14:26:27Z
+  defaultBranch: main
+  headSha: f075a7fbfe5074554bb8764c45f40a5f01967010
+  isTemplate: false
+  topics:
+    - mailing-list
+    - newsletter
+    - self-hosted
+    - amazon-ses
+    - bulk-email
+    - campaign-management
+    - email-api
+    - email-automation
+    - email-builder
+    - email-marketing
+    - email-templates
+    - mailchimp-alternative
+    - mailgun
+    - marketing-automation
+    - mjml
+    - newsletter-management
+    - newsletter-software
+    - postmark
+    - sendgrid
+    - transactional-email
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 8
+    deps: 1430
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:22.098Z

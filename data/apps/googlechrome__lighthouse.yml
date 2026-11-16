@@ -1,0 +1,78 @@
+id: googlechrome__lighthouse
+name: lighthouse
+owner: GoogleChrome
+repo: GoogleChrome/lighthouse
+url: https://github.com/GoogleChrome/lighthouse
+homepage: https://developer.chrome.com/docs/lighthouse/overview/
+description: Automated auditing, performance metrics, and best practices for the web.
+kind: app
+platforms:
+  - web
+categories:
+  - analytics
+  - devtools
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 31077
+  forks: 9789
+  openIssues: 390
+  pushedAt: 2026-11-13T01:36:56Z
+  createdAt: 2016-03-08T01:03:11Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - TypeScript
+    - Shell
+    - HTML
+    - Python
+  latestRelease:
+    tag: v13.6.0
+    publishedAt: 2026-10-27T21:32:12Z
+  defaultBranch: main
+  headSha: 4875928438c01b39abbd4bc1f9923c16d23ab32d
+  isTemplate: false
+  topics:
+    - audit
+    - best-practices
+    - performance-metrics
+    - pwa
+    - web
+    - performance-analysis
+    - developer-tools
+    - chrome-devtools
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 8
+    criticalUnfixed: 0
+    high: 29
+    total: 70
+    deps: 1019
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 23.3
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:55.434Z

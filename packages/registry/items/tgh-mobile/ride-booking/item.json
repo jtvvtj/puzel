@@ -1,0 +1,76 @@
+{
+  "name": "ride-booking",
+  "title": "Pedir viaje",
+  "description": "Solicitud de viaje tipo Uber: origen/destino sobre mapa, tipos de vehículo y pago.",
+  "library": "tgh-mobile",
+  "categories": [
+    "mobile-screen",
+    "form"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "viaje",
+    "taxi",
+    "mapa",
+    "transporte"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "RideBooking",
+  "files": [
+    "ride-booking.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "tgh-mobile/kit"
+  ],
+  "props": {
+    "origin": {
+      "type": "text",
+      "label": "Origen",
+      "default": "Mi ubicación · Metro Tobalaba"
+    },
+    "destination": {
+      "type": "text",
+      "label": "Destino",
+      "default": "Aeropuerto Arturo Merino Benítez"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#111827"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    },
+    "ctaLabel": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Confirmar viaje"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/tgh-mobile/ride-booking",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tgh"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

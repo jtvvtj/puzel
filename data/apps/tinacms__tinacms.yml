@@ -1,0 +1,82 @@
+id: tinacms__tinacms
+name: tinacms
+owner: tinacms
+repo: tinacms/tinacms
+url: https://github.com/tinacms/tinacms
+homepage: https://tina.io
+description: TinaCMS is the leading open-source headless CMS that supports Markdown and Visual Editing. Your content is stored in your own GitHub repo 🦙 ❤️
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - nextjs
+  - svelte
+  - react
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 13872
+  forks: 771
+  openIssues: 478
+  pushedAt: 2026-11-14T01:40:24Z
+  createdAt: 2019-07-23T18:37:47Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Astro
+    - Svelte
+    - HTML
+  latestRelease:
+    tag: tinacms@3.15.2
+    publishedAt: 2026-11-09T01:30:55Z
+  defaultBranch: main
+  headSha: 64e3517ec2959ca11484c35799c4f6eee2056acb
+  isTemplate: false
+  topics:
+    - cms
+    - nextjs
+    - react
+    - content-management-system
+    - tinacms
+    - markdown
+    - typescript
+    - tina
+    - forestry
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 12
+    criticalUnfixed: 0
+    high: 85
+    total: 192
+    deps: 2833
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 20.4
+  recency: 20
+  scorecard: 12.9
+  ci: 2
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:20.481Z

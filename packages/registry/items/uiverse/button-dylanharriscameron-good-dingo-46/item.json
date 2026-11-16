@@ -1,0 +1,43 @@
+{
+  "name": "button-dylanharriscameron-good-dingo-46",
+  "title": "Botón Good Dingo",
+  "description": "Botón de Uiverse.io creado por dylanharriscameron. Etiquetas: button, delete, keyboard.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "delete",
+    "keyboard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonDylanharriscameronGoodDingo46",
+  "files": [
+    "button-dylanharriscameron-good-dingo-46.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/dylanharriscameron/good-dingo-46",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "dylanharriscameron",
+    "attribution": "From Uiverse.io by dylanharriscameron"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

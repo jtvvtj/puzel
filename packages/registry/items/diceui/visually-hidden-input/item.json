@@ -1,0 +1,44 @@
+{
+  "name": "visually-hidden-input",
+  "title": "Visually Hidden Input",
+  "description": "Componente Visually Hidden Input de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VisuallyHiddenInput",
+  "files": [
+    "visually-hidden-input.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "checked": {
+      "type": "boolean"
+    },
+    "bubbles": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/visually-hidden-input",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

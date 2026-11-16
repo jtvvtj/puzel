@@ -1,0 +1,89 @@
+id: iuliandita__digarr
+name: digarr
+owner: iuliandita
+repo: iuliandita/digarr
+url: https://github.com/iuliandita/digarr
+homepage: https://github.com/iuliandita/digarr#readme
+description: Self-hosted music discovery for your library. Find artists and albums, review recommendations, and send them to Lidarr, slskd, or playlists. Bring your own AI provider or local model. Works without Lidarr.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - react
+  - hono
+  - drizzle
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 335
+  forks: 11
+  openIssues: 5
+  pushedAt: 2026-11-14T01:00:08Z
+  createdAt: 2026-03-17T21:53:32Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PLpgSQL
+    - CSS
+    - Shell
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v2.3.0
+    publishedAt: 2026-11-14T01:00:01Z
+  defaultBranch: develop
+  headSha: fd98e728c1f610be7d2bab5cd3f44be3177f829a
+  isTemplate: false
+  topics:
+    - ai
+    - docker
+    - lastfm
+    - lidarr
+    - listenbrainz
+    - music-discovery
+    - musicbrainz
+    - recommendations
+    - self-hosted
+    - albums
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 4
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 6.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:20.664Z

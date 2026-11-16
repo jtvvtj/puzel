@@ -1,0 +1,80 @@
+id: btcpayserver__btcpayserver
+name: btcpayserver
+owner: btcpayserver
+repo: btcpayserver/btcpayserver
+url: https://github.com/btcpayserver/btcpayserver
+homepage: https://btcpayserver.org/
+description: Accept Bitcoin payments. Free, open-source & self-hosted, Bitcoin payment processor.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finance
+stack:
+  - dotnet
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 7920
+  forks: 2065
+  openIssues: 36
+  pushedAt: 2026-11-12T18:25:40Z
+  createdAt: 2017-08-18T12:57:05Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - JavaScript
+    - CSS
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v2.4.7
+    publishedAt: 2026-10-29T13:48:38Z
+  defaultBranch: master
+  headSha: 95218020a69f8020325021dd6953fb99e1c9a534
+  isTemplate: false
+  topics:
+    - bitcoin
+    - bitcoin-payment-gateway
+    - lightning-network
+    - payment-gateway
+    - bitcoin-payment-processor
+    - crowdfunding
+    - point-of-sale
+    - selfhosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 48
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 18.3
+  recency: 20
+  scorecard: 9.6
+  ci: 10
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:44.800Z

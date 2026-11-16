@@ -1,0 +1,96 @@
+id: croffasia__itsaplan
+name: itsaplan
+owner: croffasia
+repo: croffasia/itsaplan
+url: https://github.com/croffasia/itsaplan
+homepage: https://itsaplan.dev/
+description: ⭐️⭐️⭐️ Open-source, self-hosted alternative to Linear and Plane. Project management and issue tracking where teams and AI agents work side by side to plan and ship products.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - ai
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - github-search
+  - awesome-flutter
+metrics:
+  stars: 2303
+  forks: 307
+  openIssues: 49
+  pushedAt: 2026-11-13T21:15:14Z
+  createdAt: 2026-07-14T22:24:55Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Dockerfile
+    - Go Template
+  latestRelease:
+    tag: v1.10.0
+    publishedAt: 2026-11-05T00:50:33Z
+  defaultBranch: main
+  headSha: f0dc15e67c8860632bdc078b7deda8f499a5dfe1
+  isTemplate: false
+  topics:
+    - agentic
+    - agile
+    - ai-agents
+    - issue-tracker
+    - jira-alternative
+    - kanban
+    - linear-alternative
+    - open-source
+    - product-management
+    - project-management
+    - roadmap
+    - self-hosted
+    - sprint-planning
+    - team-collaboration
+    - trello-alternative
+    - bug-reporting
+    - bug-tracker
+    - gantt
+    - jira
+    - linear
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 26
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 13.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:22.098Z

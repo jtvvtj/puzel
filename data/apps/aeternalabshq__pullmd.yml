@@ -1,0 +1,81 @@
+id: aeternalabshq__pullmd
+name: pullmd
+owner: AeternaLabsHQ
+repo: AeternaLabsHQ/pullmd
+url: https://github.com/AeternaLabsHQ/pullmd
+homepage: https://aeternalabshq.github.io/pullmd/
+description: Self-hosted URL- and file-to-Markdown service for humans and AI agents - web pages, documents, images, audio, YouTube. PWA + REST + MCP + Claude Code skill, Reddit-aware, refreshable share links.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - express
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 521
+  forks: 44
+  openIssues: 0
+  pushedAt: 2026-11-13T16:13:42Z
+  createdAt: 2026-04-27T07:32:25Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - MDX
+    - TypeScript
+    - Python
+    - CSS
+  latestRelease:
+    tag: v3.19.2
+    publishedAt: 2026-11-13T11:22:55Z
+  defaultBranch: main
+  headSha: ae082f67c4495de7717c9859ff5d6a502ffeec63
+  isTemplate: false
+  topics:
+    - claude
+    - claude-code
+    - docker
+    - document-conversion
+    - html-to-markdown
+    - markdown
+    - markitdown
+    - mcp
+    - mcp-server
+    - ocr
+    - pdf-to-markdown
+    - self-hosted
+    - web-scraping
+    - youtube-transcript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 8.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:45.206Z

@@ -1,0 +1,69 @@
+{
+  "name": "letter-3d-swap",
+  "title": "Letter 3d Swap",
+  "description": "Letters rotate in 3D space on hover revealing a second face",
+  "library": "cnippet",
+  "categories": [
+    "text-animation",
+    "3d",
+    "effect"
+  ],
+  "tags": [
+    "text animation",
+    "hover animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Letter3DSwap",
+  "files": [
+    "letter-3d-swap.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "mainClassName": {
+      "type": "text"
+    },
+    "frontFaceClassName": {
+      "type": "text"
+    },
+    "secondFaceClassName": {
+      "type": "text"
+    },
+    "staggerDuration": {
+      "type": "number"
+    },
+    "rotateDirection": {
+      "type": "select",
+      "options": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/letter-3d-swap",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

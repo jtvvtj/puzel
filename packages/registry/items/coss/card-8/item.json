@@ -1,0 +1,53 @@
+{
+  "name": "card-8",
+  "title": "Card within a frame and footer",
+  "description": "Particle de Card de coss ui.",
+  "library": "coss",
+  "categories": [
+    "card",
+    "form"
+  ],
+  "tags": [
+    "card",
+    "form",
+    "frame",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Card8",
+  "files": [
+    "p-card-8.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/card",
+    "coss/field",
+    "coss/form",
+    "coss/frame",
+    "coss/input",
+    "coss/select"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

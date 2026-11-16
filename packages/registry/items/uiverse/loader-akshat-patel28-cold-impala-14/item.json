@@ -1,0 +1,51 @@
+{
+  "name": "loader-akshat-patel28-cold-impala-14",
+  "title": "Loader Cold Impala",
+  "description": "Loader de Uiverse.io creado por akshat-patel28. Etiquetas: animation, loader, text animation, animated, typewriter.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loader",
+    "text animation",
+    "animated",
+    "typewriter"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAkshatPatel28ColdImpala14",
+  "files": [
+    "loader-akshat-patel28-cold-impala-14.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Loading..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/akshat-patel28/cold-impala-14",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "akshat-patel28",
+    "attribution": "From Uiverse.io by akshat-patel28"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

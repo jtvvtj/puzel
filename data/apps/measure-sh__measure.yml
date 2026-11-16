@@ -1,0 +1,96 @@
+id: measure-sh__measure
+name: measure
+owner: measure-sh
+repo: measure-sh/measure
+url: https://github.com/measure-sh/measure
+homepage: https://measure.sh
+description: Measure helps mobile teams monitor and fix crashes, ANRs, bugs, and performance issues. The open source alternative to Firebase Crashlytics.
+kind: app
+platforms:
+  - ios
+  - android
+  - server
+categories:
+  - analytics
+stack:
+  - react-native
+  - flutter
+  - swiftui
+  - kotlin-android
+  - typescript
+  - react
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1445
+  forks: 92
+  openIssues: 76
+  pushedAt: 2026-11-13T17:43:18Z
+  createdAt: 2023-08-10T09:07:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - Kotlin
+    - Swift
+    - Dart
+    - MDX
+  latestRelease:
+    tag: kmp-v0.4.0
+    publishedAt: 2026-11-13T17:37:52Z
+  defaultBranch: main
+  headSha: 787ddd9e75dbba0e3c31595e9d21860a7fdee5c4
+  isTemplate: false
+  topics:
+    - android
+    - flutter
+    - ios
+    - react-native
+    - kotlin
+    - swift
+    - crash-reporting
+    - open-source
+    - apm
+    - dart
+    - error-tracking
+    - javascript
+    - performance-monitoring
+    - self-hosted
+    - crashlytics
+    - mobile
+    - observability
+    - analytics
+    - crash-reports
+    - error-monitoring
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 16
+    deps: 2641
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.2
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:42.038Z

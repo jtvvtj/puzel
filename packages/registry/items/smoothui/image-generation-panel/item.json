@@ -1,0 +1,78 @@
+{
+  "name": "image-generation-panel",
+  "title": "Image Generation Panel",
+  "description": "A text-to-image generation console — prompt and settings up top, a full-width 2x2 batch resolving from low-res mosaic to sharp below.",
+  "library": "smoothui",
+  "categories": [
+    "dialog",
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "image-generation-panel.tsx",
+    "animation.ts",
+    "springs.ts",
+    "scenes.ts",
+    "cast.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/ai-core",
+    "smoothui/ai-loader",
+    "smoothui/ai-prompt-input"
+  ],
+  "props": {
+    "aspectRatio": {
+      "type": "text"
+    },
+    "count": {
+      "type": "number",
+      "default": 4
+    },
+    "error": {
+      "type": "text"
+    },
+    "model": {
+      "type": "text",
+      "default": "smoothui-diffusion v2"
+    },
+    "progress": {
+      "type": "number",
+      "default": 0
+    },
+    "prompt": {
+      "type": "text"
+    },
+    "seed": {
+      "type": "text"
+    },
+    "typing": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/image-generation-panel",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

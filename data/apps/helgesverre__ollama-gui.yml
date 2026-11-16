@@ -1,0 +1,79 @@
+id: helgesverre__ollama-gui
+name: ollama-gui
+owner: HelgeSverre
+repo: HelgeSverre/ollama-gui
+url: https://github.com/HelgeSverre/ollama-gui
+homepage: https://ollama-gui.vercel.app/
+description: A Web Interface for chatting with your local LLMs via the ollama API
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - vue
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1270
+  forks: 164
+  openIssues: 0
+  pushedAt: 2026-11-09T15:06:04Z
+  createdAt: 2023-10-08T10:59:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - CSS
+    - JavaScript
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v2.0.5
+    publishedAt: 2026-10-23T00:55:17Z
+  defaultBranch: main
+  headSha: 0c871708f327b51f80c2cd3f4e285ea474704dcb
+  isTemplate: false
+  topics:
+    - ai
+    - gui
+    - ollama
+    - chat-ui
+    - llm
+    - local-llm
+    - privacy
+    - self-hosted
+    - typescript
+    - vue
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 11.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:47.660Z

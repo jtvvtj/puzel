@@ -1,0 +1,66 @@
+id: internet-development__www-sacred
+name: www-sacred
+owner: internet-development
+repo: internet-development/www-sacred
+url: https://github.com/internet-development/www-sacred
+homepage: https://sacred.computer
+description: SRCL is an open-source React component and style repository that helps you build web applications, desktop applications, and static websites with terminal aesthetics.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1569
+  forks: 82
+  openIssues: 2
+  pushedAt: 2026-11-04T09:17:59Z
+  createdAt: 2024-11-14T21:29:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: b952df19c237d0c820a9cb0639c55b6fa44319bb
+  isTemplate: true
+  topics:
+    - component-library
+    - design-system
+    - monospace
+    - nextjs
+    - react
+    - scss
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:16.002Z

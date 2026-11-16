@@ -1,0 +1,86 @@
+id: fancydirty__mediary-scout
+name: mediary-scout
+owner: fancydirty
+repo: fancydirty/mediary-scout
+url: https://github.com/fancydirty/mediary-scout
+homepage: https://mediaryscout.app
+description: 巡影 · 开源 AI 影视自动追更与多网盘媒体库整理工具 / Open-source AI agent for cloud drive media tracking & NAS (夸克 Quark / UC / 115 / 123 / 光鸭 Guangya / 天翼 Tianyi)
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+  - media
+  - files
+stack:
+  - nextjs
+  - react
+  - electron
+  - typescript
+  - docker
+license: 0BSD
+sources:
+  - github-search
+metrics:
+  stars: 1790
+  forks: 139
+  openIssues: 27
+  pushedAt: 2026-11-09T05:42:37Z
+  createdAt: 2026-06-21T01:25:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+    - Python
+    - Shell
+  latestRelease:
+    tag: v2026.11.05
+    publishedAt: 2026-11-05T03:54:50Z
+  defaultBranch: main
+  headSha: 282ef781edf876d2c7ecbadbc8d2bd147759006e
+  isTemplate: false
+  topics:
+    - ai-agent
+    - docker
+    - media-automation
+    - self-hosted
+    - typescript
+    - cloud-drive
+    - electron
+    - emby
+    - homelab
+    - infuse
+    - jellyfin
+    - media-server
+    - nas
+    - nextjs
+    - vidhub
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 12.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:29.762Z

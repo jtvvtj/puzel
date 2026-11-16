@@ -1,0 +1,50 @@
+{
+  "name": "input-amit-dasit-weak-donkey-85",
+  "title": "Campo Weak Donkey",
+  "description": "Campo de Uiverse.io creado por AmIt-DasIT. Etiquetas: neumorphism, skeuomorphism, 3d, input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "skeuomorphism",
+    "3d",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputAmitDasitWeakDonkey85",
+  "files": [
+    "input-amit-dasit-weak-donkey-85.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Username"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AmIt-DasIT/weak-donkey-85",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AmIt-DasIT",
+    "attribution": "From Uiverse.io by AmIt-DasIT"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

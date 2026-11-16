@@ -1,0 +1,93 @@
+id: markrai__scrumboy
+name: scrumboy
+owner: markrai
+repo: markrai/scrumboy
+url: https://github.com/markrai/scrumboy
+homepage: https://scrumboy.com
+description: Self-hosted project management • Customizable boards • Cross-project workload and flow analytics • Calendar/Agenda • Sticky-note wall • Imports/Backups • Email notifications • MCP/Agent automation
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - productivity
+  - analytics
+  - ai
+  - files
+stack:
+  - go
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 450
+  forks: 43
+  openIssues: 10
+  pushedAt: 2026-11-13T23:55:32Z
+  createdAt: 2026-03-22T00:37:42Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - HTML
+    - Java
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v3.42.0
+    publishedAt: 2026-11-13T23:53:25Z
+  defaultBranch: main
+  headSha: f0c0123532c7a259b613da3fa96a14e5cf4df6b8
+  isTemplate: false
+  topics:
+    - agile
+    - kanban
+    - project-management
+    - scrum
+    - go
+    - golang
+    - pwa
+    - sqlite
+    - self-hosted
+    - ai-integration
+    - mcp-server
+    - oidc
+    - collaboration
+    - docker
+    - mcp
+    - i18n
+    - pixel
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 9.5
+  scorecardDate: 2026-11-13T22:28:28Z
+  scorecardVulns: 10
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 427
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 8
+  recency: 20
+  scorecard: 14.3
+  ci: 10
+  license: 8
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:53.033Z

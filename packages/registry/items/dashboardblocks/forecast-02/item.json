@@ -1,0 +1,62 @@
+{
+  "name": "forecast-02",
+  "title": "Forecast 02",
+  "description": "The running total heading for a goal line, with the forecast, its 80% range, the deadline and the date it gets there.",
+  "library": "dashboardblocks",
+  "categories": [
+    "text-animation",
+    "input",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Forecast2",
+  "files": [
+    "forecast-02.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/chart",
+    "dashboardblocks/chart-panel",
+    "dashboardblocks/forecast",
+    "dashboardblocks/kpi",
+    "shadcn/card"
+  ],
+  "props": {
+    "metric": {
+      "type": "text"
+    },
+    "stepDays": {
+      "type": "number"
+    },
+    "target": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

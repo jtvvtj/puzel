@@ -1,0 +1,89 @@
+id: dvgamerr-app__hentai-downloader
+name: hentai-downloader
+owner: dvgamerr-app
+repo: dvgamerr-app/hentai-downloader
+url: https://github.com/dvgamerr-app/hentai-downloader
+homepage: https://dvgamerr.app/hentai-downloader/
+description: Desktop app that queues e-hentai.org / exhentai.org gallery links and saves the images into tidy folders. Clipboard watching, history, auto update.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - svelte
+  - electron
+  - tailwind
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 83
+  forks: 13
+  openIssues: 0
+  pushedAt: 2026-10-26T00:05:04Z
+  createdAt: 2017-08-01T09:18:50Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Svelte
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v3.1.0
+    publishedAt: 2026-10-12T06:43:42Z
+  defaultBranch: main
+  headSha: 817d07d3a02fdf21fd8a7c63a55fce2018210092
+  isTemplate: false
+  topics:
+    - e-hentai
+    - manga
+    - downloader
+    - hentai
+    - windows
+    - linux
+    - exhentai
+    - exhentai-api
+    - doujin
+    - open-source
+    - auto-update
+    - bun
+    - clipboard
+    - desktop-app
+    - download-manager
+    - electron
+    - svelte
+    - tailwindcss
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 2
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 1.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:53:22.835Z

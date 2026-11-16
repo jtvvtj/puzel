@@ -1,0 +1,77 @@
+id: binaricat__netcatty
+name: Netcatty
+owner: binaricat
+repo: binaricat/Netcatty
+url: https://github.com/binaricat/Netcatty
+homepage: https://netcatty.app
+description: SSH workspace, SFTP, and terminals in one
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 7358
+  forks: 668
+  openIssues: 130
+  pushedAt: 2026-11-13T10:28:37Z
+  createdAt: 2025-12-06T19:22:10Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - Python
+    - HTML
+  latestRelease:
+    tag: v1.1.90
+    publishedAt: 2026-10-26T05:51:24Z
+  defaultBranch: main
+  headSha: 3096f86889a34f1a96aaf9732e3a15bba1b2a06e
+  isTemplate: false
+  topics:
+    - electron
+    - electron-app
+    - radix-ui
+    - react
+    - sftp-client
+    - ssh
+    - ssh-client
+    - terminal
+    - terminal-emulator
+    - xterm
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:10.976Z

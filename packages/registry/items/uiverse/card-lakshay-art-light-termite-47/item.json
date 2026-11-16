@@ -1,0 +1,48 @@
+{
+  "name": "card-lakshay-art-light-termite-47",
+  "title": "Tarjeta Light Termite",
+  "description": "Tarjeta de Uiverse.io creado por Lakshay-art. Etiquetas: animation, minimalist, card, hover, realistic, cartoon, shinchan, boochan.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "minimalist",
+    "card",
+    "hover",
+    "realistic",
+    "cartoon",
+    "shinchan",
+    "boochan"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardLakshayArtLightTermite47",
+  "files": [
+    "card-lakshay-art-light-termite-47.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Lakshay-art/light-termite-47",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Lakshay-art",
+    "attribution": "From Uiverse.io by Lakshay-art"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

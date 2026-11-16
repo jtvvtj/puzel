@@ -1,0 +1,84 @@
+id: fast-crud__fast-crud
+name: fast-crud
+owner: fast-crud
+repo: fast-crud/fast-crud
+url: https://github.com/fast-crud/fast-crud
+homepage: http://fast-crud.docmirror.cn/
+description: 面向配置的crud框架，开发crud 快如闪电，超级表格；Options-oriented crud framework,  develop crud as fast as lightning；based on vue3；super table
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - vue
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1154
+  forks: 108
+  openIssues: 38
+  pushedAt: 2026-11-03T02:24:44Z
+  createdAt: 2021-02-11T05:51:33Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - Less
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v1.29.2
+    publishedAt: 2026-11-03T02:11:21Z
+  defaultBranch: main
+  headSha: 3968fe016aeb1f1b76b4395feef2eb2ceb805927
+  isTemplate: false
+  topics:
+    - antdv
+    - crud
+    - vue3
+    - d2-crud-plus
+    - element-plus
+    - vite
+    - fs-admin
+    - admin
+    - vue
+    - ant-design
+    - admin-template
+    - super-table
+    - native-ui
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 5
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:24.462Z

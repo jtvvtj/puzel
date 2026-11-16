@@ -1,0 +1,79 @@
+{
+  "name": "action-bar",
+  "title": "Action Bar",
+  "description": "Componente Action Bar de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ActionBar",
+  "files": [
+    "action-bar.tsx",
+    "use-value-as-ref.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/checkbox",
+    "shadcn/label"
+  ],
+  "props": {
+    "open": {
+      "type": "boolean",
+      "default": false
+    },
+    "align": {
+      "type": "select",
+      "options": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "center"
+    },
+    "alignOffset": {
+      "type": "number",
+      "default": 0
+    },
+    "side": {
+      "type": "select",
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "default": "bottom"
+    },
+    "sideOffset": {
+      "type": "number",
+      "default": 16
+    },
+    "loop": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/action-bar",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

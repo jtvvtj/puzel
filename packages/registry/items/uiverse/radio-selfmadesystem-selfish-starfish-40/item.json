@@ -1,0 +1,47 @@
+{
+  "name": "radio-selfmadesystem-selfish-starfish-40",
+  "title": "Radio Selfish Starfish",
+  "description": "Radio de Uiverse.io creado por SelfMadeSystem. Etiquetas: star, radio, animated, rate, stars, rating.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "star",
+    "radio",
+    "animated",
+    "rate",
+    "stars",
+    "rating"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioSelfmadesystemSelfishStarfish40",
+  "files": [
+    "radio-selfmadesystem-selfish-starfish-40.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SelfMadeSystem/selfish-starfish-40",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SelfMadeSystem",
+    "attribution": "From Uiverse.io by SelfMadeSystem"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,91 @@
+id: delexw__claude-code-trace
+name: claude-code-trace
+owner: delexw
+repo: delexw/claude-code-trace
+url: https://github.com/delexw/claude-code-trace
+homepage: null
+description: Claude Code session log viewer for JSONL files in ~/.claude/projects. Browse conversations, tool calls, tokens, and live tail sessions on desktop, web, and TUI.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - analytics
+  - devtools
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 390
+  forks: 27
+  openIssues: 2
+  pushedAt: 2026-11-12T08:46:34Z
+  createdAt: 2026-03-11T10:41:19Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Python
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.19.0
+    publishedAt: 2026-10-24T05:25:03Z
+  defaultBranch: main
+  headSha: a889d88a72ca64dabb452a1a8a0b56786892b337
+  isTemplate: false
+  topics:
+    - claude-code
+    - jsonl
+    - react
+    - claude
+    - developer-tools
+    - log-viewer
+    - rust
+    - tauri
+    - tui
+    - ai-tools
+    - anthropic
+    - desktop-app
+    - llm-tools
+    - session-viewer
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 25
+    deps: 914
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 7.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:24.433Z

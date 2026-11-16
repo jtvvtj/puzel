@@ -1,0 +1,56 @@
+{
+  "name": "feature2",
+  "title": "8-bit Feature 2",
+  "description": "Step-by-step feature list with numbered icons and separators.",
+  "library": "8bitcn",
+  "categories": [
+    "feature",
+    "icon",
+    "list"
+  ],
+  "tags": [
+    "features"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Feature2",
+  "files": [
+    "feature2.tsx",
+    "badge.tsx",
+    "separator.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/badge"
+  ],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "Four steps to retro glory"
+    },
+    "title": {
+      "type": "text",
+      "default": "How It Works"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/feature2",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

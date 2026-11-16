@@ -1,0 +1,85 @@
+id: alice39s__kuma-mieru
+name: kuma-mieru
+owner: Alice39s
+repo: Alice39s/kuma-mieru
+url: https://github.com/Alice39s/kuma-mieru
+homepage: https://kuma-mieru.vercel.app/?r=gh
+description: A 3rd-party Uptime Kuma monitoring dashboard built on Next.js 16, TypeScript and Recharts.
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+  - analytics
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+  - docker
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 826
+  forks: 354
+  openIssues: 2
+  pushedAt: 2026-11-12T00:08:20Z
+  createdAt: 2025-03-19T23:47:38Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v1.7.6
+    publishedAt: 2026-10-23T23:59:37Z
+  defaultBranch: main
+  headSha: f7ecfe284e1e2e9b178346594690c05e4973c5cb
+  isTemplate: true
+  topics:
+    - heroui
+    - nextjs
+    - nextjs15
+    - react
+    - reactjs
+    - recharts
+    - typescript
+    - uptime-kuma
+    - react16
+    - dashboard
+    - monitoring
+    - react19
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 11
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 10.2
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:23.957Z

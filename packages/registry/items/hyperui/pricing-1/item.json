@@ -1,0 +1,48 @@
+{
+  "name": "pricing-1",
+  "title": "Precios: Options with tier, description, price, call to action and features",
+  "description": "Precios de HyperUI (Pricing). Options with tier, description, price, call to action and features",
+  "library": "hyperui",
+  "categories": [
+    "pricing"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "pricing"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Pricing1",
+  "files": [
+    "pricing-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Get Started"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/pricing",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

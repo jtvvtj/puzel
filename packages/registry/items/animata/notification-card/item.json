@@ -1,0 +1,54 @@
+{
+  "name": "notification-card",
+  "title": "Notification Card",
+  "description": "Simple notification like componenet that beautiully expands to show its contents.",
+  "library": "animata",
+  "categories": [
+    "card",
+    "feedback"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NotificationCard",
+  "files": [
+    "notification-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Rosetta AI"
+    },
+    "message": {
+      "type": "textarea",
+      "label": "Mensaje",
+      "default": "Tu conjunto de datos sobre eficiencia de energías renovables acaba de ser citado por la Dra. A. Scott"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/notification-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (m_jinprince)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,46 @@
+{
+  "name": "checkbox-manish-tamang-quick-bulldog-81",
+  "title": "Checkbox Quick Bulldog",
+  "description": "Checkbox de Uiverse.io creado por Manish-Tamang.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CheckboxManishTamangQuickBulldog81",
+  "files": [
+    "checkbox-manish-tamang-quick-bulldog-81.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Manish-Tamang/quick-bulldog-81",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Manish-Tamang",
+    "attribution": "From Uiverse.io by Manish-Tamang"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

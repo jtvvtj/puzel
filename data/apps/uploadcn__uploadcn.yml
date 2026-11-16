@@ -1,0 +1,74 @@
+id: uploadcn__uploadcn
+name: uploadcn
+owner: uploadcn
+repo: uploadcn/uploadcn
+url: https://github.com/uploadcn/uploadcn
+homepage: https://uploadcn.dev
+description: Production-ready file uploads, built for shadcn. Blocks, hooks and an upload engine for S3, R2, Cloudinary and more.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 100
+  forks: 4
+  openIssues: 0
+  pushedAt: 2026-11-10T13:56:22Z
+  createdAt: 2026-10-09T09:43:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - MDX
+    - JavaScript
+  latestRelease:
+    tag: "@uploadcn/server@0.1.5"
+    publishedAt: 2026-11-10T13:56:29Z
+  defaultBranch: main
+  headSha: 76ac08b392a0a7942c54c2d21235a4b022217c28
+  isTemplate: false
+  topics:
+    - cloudflare-r2
+    - dropzone
+    - file-upload
+    - nextjs
+    - react
+    - registry
+    - s3
+    - shadcn
+    - shadcn-ui
+    - tailwindcss
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:59:34.842Z

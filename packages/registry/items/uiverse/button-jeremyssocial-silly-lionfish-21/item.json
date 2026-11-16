@@ -1,0 +1,54 @@
+{
+  "name": "button-jeremyssocial-silly-lionfish-21",
+  "title": "Botón Silly Lionfish",
+  "description": "Botón de Uiverse.io creado por jeremyssocial. Etiquetas: 3d, red, button, hover, hover effect, hoverme, hover button, 3d button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "red",
+    "button",
+    "hover",
+    "hover effect",
+    "hoverme",
+    "hover button",
+    "3d button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonJeremyssocialSillyLionfish21",
+  "files": [
+    "button-jeremyssocial-silly-lionfish-21.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "3D Hover"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/jeremyssocial/silly-lionfish-21",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "jeremyssocial",
+    "attribution": "From Uiverse.io by jeremyssocial"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

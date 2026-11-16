@@ -1,0 +1,86 @@
+id: puikinsh__adminator-admin-dashboard
+name: Adminator-admin-dashboard
+owner: puikinsh
+repo: puikinsh/Adminator-admin-dashboard
+url: https://github.com/puikinsh/Adminator-admin-dashboard
+homepage: https://adminator.colorlib.com/
+description: Adminator is easy to use and well design admin dashboard template with dark mode for web apps, websites, services and more
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4692
+  forks: 1747
+  openIssues: 0
+  pushedAt: 2026-10-30T05:49:29Z
+  createdAt: 2017-11-17T17:37:30Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - JavaScript
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: v4.4.0
+    publishedAt: 2026-10-13T13:29:21Z
+  defaultBranch: master
+  headSha: 4c768545ad0c981c77669a7bf84de75b94d082e0
+  isTemplate: false
+  topics:
+    - admin-dashboard
+    - admin-panel
+    - admin-template
+    - bootstrap5
+    - dashboard
+    - dashboard-template
+    - admin-dashboard-ui
+    - admin-ui
+    - bootstrap
+    - dashboards
+    - html
+    - website-template
+    - bootstrap-5
+    - bootstrap-5-admin-template
+    - bootstrap-5-dashboard
+    - bootstrap-5-template
+    - bootstrap-dashboard
+    - bootstrap-theme
+    - free-admin-template
+    - free-admin-dashboard
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 19
+    deps: 761
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 16.4
+  recency: 20
+  scorecard: 6.3
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:22.805Z

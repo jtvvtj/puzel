@@ -1,0 +1,96 @@
+id: kestra-io__kestra
+name: kestra
+owner: kestra-io
+repo: kestra-io/kestra
+url: https://github.com/kestra-io/kestra
+homepage: https://go.kestra.io/home
+description: Orchestrate everything, everywhere. The open-source control plane for workflows across data, infrastructure, business processes and AI agents. Declarative YAML, event-driven, any language, Git-versioned, scalable to millions of executions.
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - vue
+  - kotlin-android
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 30223
+  forks: 3522
+  openIssues: 392
+  pushedAt: 2026-11-13T21:11:05Z
+  createdAt: 2019-08-24T13:56:15Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - TypeScript
+    - Vue
+    - JavaScript
+    - CSS
+    - PLpgSQL
+  latestRelease:
+    tag: v2.0.10
+    publishedAt: 2026-11-10T15:08:29Z
+  defaultBranch: develop
+  headSha: 5fb3dbd466de93e89da98a134fb386183b76d8fa
+  isTemplate: false
+  topics:
+    - orchestration
+    - data-orchestration
+    - high-availability
+    - infrastructure-as-code
+    - automation
+    - devops
+    - java
+    - low-code
+    - pipeline
+    - pipeline-as-code
+    - workflow
+    - hacktoberfest
+    - ai-agents
+    - control-plane
+    - data-engineering
+    - data-orchestrator
+    - etl
+    - infra-automation
+    - infra-ops
+    - scheduler
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 13
+    deps: 2258
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 23.2
+  recency: 20
+  scorecard: 9.5
+  ci: 2
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:48.915Z

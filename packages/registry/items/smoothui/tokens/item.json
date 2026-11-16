@@ -1,0 +1,51 @@
+{
+  "name": "tokens",
+  "title": "Tokens de diseño",
+  "description": "Paleta y utilidades globales de SmoothUI (brand, estados, escala neutra smooth, focus-ring, overlay-surface). Necesario para el resto de componentes de SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "tokens",
+    "theme"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SmoothuiTokens",
+  "files": [
+    "tokens.tsx"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Tokens de SmoothUI"
+    },
+    "showNeutrals": {
+      "type": "boolean",
+      "label": "Mostrar neutros",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/r/tokens.json",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

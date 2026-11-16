@@ -1,0 +1,81 @@
+id: cypht-org__cypht
+name: cypht
+owner: cypht-org
+repo: cypht-org/cypht
+url: https://github.com/cypht-org/cypht
+homepage: http://cypht.org
+description: "Cypht: Lightweight Open Source webmail aggregator [PHP, JS].  Supports IMAP/SMTP, JMAP and EWS (Exchange Web Services)"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack: []
+license: LGPL-2.1
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1801
+  forks: 259
+  openIssues: 115
+  pushedAt: 2026-11-12T10:50:24Z
+  createdAt: 2014-02-14T16:45:00Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v2.14.0
+    publishedAt: 2026-11-06T05:54:32Z
+  defaultBranch: master
+  headSha: a2cdb16fe66482a546918f043309fa7936eb4f45
+  isTemplate: false
+  topics:
+    - php
+    - webmail
+    - webmail-client
+    - imap
+    - pop3
+    - smtp
+    - news-reader
+    - rss
+    - atom
+    - e-mail
+    - jmap
+    - ews
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 87
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 13
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:29.808Z

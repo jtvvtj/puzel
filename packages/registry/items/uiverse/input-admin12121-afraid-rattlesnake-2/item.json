@@ -1,0 +1,44 @@
+{
+  "name": "input-admin12121-afraid-rattlesnake-2",
+  "title": "Campo Afraid Rattlesnake",
+  "description": "Campo de Uiverse.io creado por Admin12121. Etiquetas: input, toggle, futuristic, input effect.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "toggle",
+    "futuristic",
+    "input effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputAdmin12121AfraidRattlesnake2",
+  "files": [
+    "input-admin12121-afraid-rattlesnake-2.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Admin12121/afraid-rattlesnake-2",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Admin12121",
+    "attribution": "From Uiverse.io by Admin12121"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

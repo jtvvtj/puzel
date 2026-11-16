@@ -1,0 +1,53 @@
+{
+  "name": "card-jvcrz-quiet-robin-20",
+  "title": "Tarjeta Quiet Robin",
+  "description": "Tarjeta de Uiverse.io creado por jvcrz. Etiquetas: simple, material design, black, card, hover, dark, theme.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "black",
+    "card",
+    "hover",
+    "dark",
+    "theme"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardJvcrzQuietRobin20",
+  "files": [
+    "card-jvcrz-quiet-robin-20.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "ui/ux designer trying to be an fullstack devolper"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/jvcrz/quiet-robin-20",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "jvcrz",
+    "attribution": "From Uiverse.io by jvcrz"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

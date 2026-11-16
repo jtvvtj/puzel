@@ -1,0 +1,86 @@
+id: kenkaiii__gg-framework
+name: gg-framework
+owner: KenKaiii
+repo: KenKaiii/gg-framework
+url: https://github.com/KenKaiii/gg-framework
+homepage: https://www.skool.com/raid
+description: The coding agent that gets more out of your AI subscription. Fastest and leanest of 20 agents tested, with unlimited local search of real open-source code.
+kind: app
+platforms:
+  - desktop
+  - cli
+categories:
+  - saas
+  - devtools
+  - ai
+stack:
+  - tauri
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 300
+  forks: 51
+  openIssues: 1
+  pushedAt: 2026-11-14T01:30:36Z
+  createdAt: 2026-03-04T03:41:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Rust
+    - Python
+  latestRelease:
+    tag: v0.112.0
+    publishedAt: 2026-11-14T01:31:06Z
+  defaultBranch: main
+  headSha: 0bb651bde75ed0fedeb3cf970c6b0af43cc3d6ca
+  isTemplate: false
+  topics:
+    - ai-agent
+    - anthropic
+    - claude
+    - cli
+    - coding-agent
+    - llm
+    - openai
+    - typescript
+    - agentic-ai
+    - ai
+    - ai-coding-assistant
+    - claude-code
+    - desktop-app
+    - developer-tools
+    - gemini
+    - local-llm
+    - ollama
+    - rust
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 6.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:28.481Z

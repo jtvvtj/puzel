@@ -1,0 +1,52 @@
+{
+  "name": "card-akshat-patel28-smart-termite-33",
+  "title": "Tarjeta Smart Termite",
+  "description": "Tarjeta de Uiverse.io creado por akshat-patel28. Etiquetas: card, video, html5, css3, button hover effect, card design.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "video",
+    "html5",
+    "css3",
+    "button hover effect",
+    "card design"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAkshatPatel28SmartTermite33",
+  "files": [
+    "card-akshat-patel28-smart-termite-33.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Veniam inventore natus modi repellendus dolorem unde odio sequi! Porro, cum maiores tempore suscipit laudantium perspiciatis, illo sunt, reprehenderit quae est blanditiis."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/akshat-patel28/smart-termite-33",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "akshat-patel28",
+    "attribution": "From Uiverse.io by akshat-patel28"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

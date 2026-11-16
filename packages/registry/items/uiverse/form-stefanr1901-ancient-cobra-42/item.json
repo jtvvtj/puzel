@@ -1,0 +1,49 @@
+{
+  "name": "form-stefanr1901-ancient-cobra-42",
+  "title": "Formulario Ancient Cobra",
+  "description": "Formulario de Uiverse.io creado por StefanR1901. Etiquetas: form, input, discount form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "input",
+    "discount form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormStefanr1901AncientCobra42",
+  "files": [
+    "form-stefanr1901-ancient-cobra-42.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Submit"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/StefanR1901/ancient-cobra-42",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "StefanR1901",
+    "attribution": "From Uiverse.io by StefanR1901"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

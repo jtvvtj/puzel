@@ -1,0 +1,45 @@
+{
+  "name": "checkbox-jack17432-shaggy-earwig-15",
+  "title": "Checkbox Shaggy Earwig",
+  "description": "Checkbox de Uiverse.io creado por Jack17432. Etiquetas: glassmorphism, checkbox, hamburger, shadow.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "checkbox",
+    "hamburger",
+    "shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxJack17432ShaggyEarwig15",
+  "files": [
+    "checkbox-jack17432-shaggy-earwig-15.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Jack17432/shaggy-earwig-15",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Jack17432",
+    "attribution": "From Uiverse.io by Jack17432"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

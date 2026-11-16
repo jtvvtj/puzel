@@ -1,0 +1,54 @@
+{
+  "name": "file-upload-5",
+  "title": "File Upload 5",
+  "description": "Componente File Upload 5 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DocumentUploader",
+  "files": [
+    "file-upload-5.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/card"
+  ],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "uploadLabel": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "maxFileSizeMb": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

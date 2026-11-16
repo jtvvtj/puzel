@@ -1,0 +1,43 @@
+{
+  "name": "button-cybrejon-old-termite-43",
+  "title": "Botón Old Termite",
+  "description": "Botón de Uiverse.io creado por cybrejon. Etiquetas: glassmorphism, button, download.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "button",
+    "download"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonCybrejonOldTermite43",
+  "files": [
+    "button-cybrejon-old-termite-43.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/cybrejon/old-termite-43",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "cybrejon",
+    "attribution": "From Uiverse.io by cybrejon"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

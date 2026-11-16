@@ -1,0 +1,92 @@
+id: openartifact__openartifact
+name: openartifact
+owner: openartifact
+repo: openartifact/openartifact
+url: https://github.com/openartifact/openartifact
+homepage: https://openartifact.github.io
+description: "Self-hosted artifact repository for many package formats: Maven, npm, PyPI, Docker/OCI, Helm, Debian, RPM, Go, Cargo, NuGet, RubyGems, Conda, Conan, Ivy, sbt and more."
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - go
+  - typescript
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 125
+  forks: 17
+  openIssues: 12
+  pushedAt: 2026-11-13T22:21:11Z
+  createdAt: 2026-04-21T08:47:09Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Vue
+    - PLpgSQL
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.24.0
+    publishedAt: 2026-11-13T17:34:22Z
+  defaultBranch: main
+  headSha: a9bd052104574a4a8c3854e8d24101b6598cf7de
+  isTemplate: false
+  topics:
+    - artifact-repository
+    - binary-repository
+    - cargo
+    - conan
+    - conda
+    - container-registry
+    - debian
+    - go-modules
+    - golang
+    - helm
+    - maven
+    - npm
+    - nuget
+    - oci
+    - package-registry
+    - pypi
+    - rpm
+    - rubygems
+    - sbom
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.6
+  scorecardDate: 2026-11-13T22:21:27Z
+  scorecardVulns: 7
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 207
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 3.3
+  recency: 20
+  scorecard: 12.9
+  ci: 10
+  license: 8
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:26.260Z

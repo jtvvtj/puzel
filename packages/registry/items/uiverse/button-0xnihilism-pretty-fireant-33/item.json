@@ -1,0 +1,51 @@
+{
+  "name": "button-0xnihilism-pretty-fireant-33",
+  "title": "Botón Pretty Fireant",
+  "description": "Botón de Uiverse.io creado por 0xnihilism. Etiquetas: button, button hover effect, brutalism, minimalism, openai.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "button hover effect",
+    "brutalism",
+    "minimalism",
+    "openai"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "Button0xnihilismPrettyFireant33",
+  "files": [
+    "button-0xnihilism-pretty-fireant-33.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Powered By"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/0xnihilism/pretty-fireant-33",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "0xnihilism",
+    "attribution": "From Uiverse.io by 0xnihilism"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,92 @@
+id: unslothai__unsloth
+name: unsloth
+owner: unslothai
+repo: unslothai/unsloth
+url: https://github.com/unslothai/unsloth
+homepage: https://unsloth.ai/docs
+description: Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen3.8, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+  - education
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 79459
+  forks: 7407
+  openIssues: 168
+  pushedAt: 2026-11-14T00:43:12Z
+  createdAt: 2023-11-29T16:50:09Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - PowerShell
+    - Shell
+    - Rust
+    - CSS
+  latestRelease:
+    tag: v0.1.917-beta
+    publishedAt: 2026-11-11T16:00:56Z
+  defaultBranch: main
+  headSha: 03e91f586822dc5bd31c78a9dc85e7d55d6b21a9
+  isTemplate: false
+  topics:
+    - fine-tuning
+    - llama
+    - llms
+    - gemma
+    - unsloth
+    - llm
+    - deepseek
+    - text-to-speech
+    - tts
+    - qwen
+    - agent
+    - openai
+    - reinforcement-learning
+    - self-hosted
+    - ui
+    - image-generation
+    - stable-diffusion
+    - chatgpt
+    - ai
+    - python
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.9
+  scorecardDate: 2026-09-01T08:38:39Z
+  scorecardVulns: 0
+  osv:
+    critical: 7
+    criticalUnfixed: 0
+    high: 62
+    total: 247
+    deps: 2247
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 7.4
+  ci: 6
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:37.865Z

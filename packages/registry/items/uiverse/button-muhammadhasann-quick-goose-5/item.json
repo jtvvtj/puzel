@@ -1,0 +1,44 @@
+{
+  "name": "button-muhammadhasann-quick-goose-5",
+  "title": "Botón Quick Goose",
+  "description": "Botón de Uiverse.io creado por MuhammadHasann. Etiquetas: complex, 3d, button, hover.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "complex",
+    "3d",
+    "button",
+    "hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonMuhammadhasannQuickGoose5",
+  "files": [
+    "button-muhammadhasann-quick-goose-5.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MuhammadHasann/quick-goose-5",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MuhammadHasann",
+    "attribution": "From Uiverse.io by MuhammadHasann"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

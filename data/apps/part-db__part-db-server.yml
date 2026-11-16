@@ -1,0 +1,82 @@
+id: part-db__part-db-server
+name: Part-DB-server
+owner: Part-DB
+repo: Part-DB/Part-DB-server
+url: https://github.com/Part-DB/Part-DB-server
+homepage: https://docs.part-db.de/
+description: Part-DB is an Open source inventory management system for your electronic components
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - symfony
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1846
+  forks: 255
+  openIssues: 187
+  pushedAt: 2026-11-13T21:18:55Z
+  createdAt: 2019-02-23T21:42:20Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Twig
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v2.20.5
+    publishedAt: 2026-11-06T23:45:01Z
+  defaultBranch: master
+  headSha: eddccadacf3aaf8508fc6eef1b117c70fe23e161
+  isTemplate: false
+  topics:
+    - part-db
+    - symfony
+    - electronics
+    - php
+    - mysql
+    - database
+    - symfony-application
+    - inventory
+    - inventory-management
+    - inventory-management-system
+    - inventory-system
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 945
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 13.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:42.715Z

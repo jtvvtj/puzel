@@ -1,0 +1,94 @@
+id: openbyteinc__quantdinger
+name: QuantDinger
+owner: OpenByteInc
+repo: OpenByteInc/QuantDinger
+url: https://github.com/OpenByteInc/QuantDinger
+homepage: https://ai.quantdinger.com
+description: The most complete open-source, self-hosted Agentic Trading OS—AI research, Python strategies, factor discovery, backtesting, optimization, paper/live multi-asset execution, risk controls, monitoring, MCP, and multi-tenant SaaS in one auditable stack.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - landing
+  - analytics
+  - ai
+  - finance
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 13739
+  forks: 2799
+  openIssues: 26
+  pushedAt: 2026-11-13T15:36:25Z
+  createdAt: 2025-12-28T18:39:26Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - PLpgSQL
+    - Shell
+    - PowerShell
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v5.8.8
+    publishedAt: 2026-11-13T10:40:31Z
+  defaultBranch: main
+  headSha: 1a82e54ea52bfba8a070f7b05fa104be0344c186
+  isTemplate: false
+  topics:
+    - quantitative-finance
+    - quant
+    - python
+    - fintech
+    - backtesting
+    - finance
+    - crypto
+    - mcp-server
+    - agentic-ai
+    - ai-agents
+    - investment
+    - llm
+    - market-data
+    - mcp
+    - multi-agent
+    - portfolio-management
+    - risk-management
+    - self-hosted
+    - stock-market
+    - technical-analysis
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.1
+  scorecardDate: 2026-11-13T10:12:47Z
+  scorecardVulns: 10
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 4
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 92
+scoreBreakdown:
+  stars: 20.3
+  recency: 20
+  scorecard: 12.1
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:42.923Z

@@ -1,0 +1,97 @@
+id: ajnart__self-host
+name: self-host
+owner: ajnart
+repo: ajnart/self-host
+url: https://github.com/ajnart/self-host
+homepage: https://self-host.fyi
+description: Replace the SaaS you pay for. One binary installs and runs self-hosted apps at home, no Docker knowledge needed. Terminal dashboard for you, plain commands for your agent.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - saas
+  - dashboard
+  - ai
+  - files
+  - iot
+stack:
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1592
+  forks: 72
+  openIssues: 4
+  pushedAt: 2026-11-09T16:11:13Z
+  createdAt: 2025-03-18T15:45:55Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - Python
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v1.3.2
+    publishedAt: 2026-11-04T15:24:49Z
+  defaultBranch: main
+  headSha: aea01e90507beb385d795df99c132e5dbe47f714
+  isTemplate: false
+  topics:
+    - docker-compose
+    - self-hosted
+    - selfhosted
+    - agent-skills
+    - ai-agents
+    - claude-code
+    - cli
+    - golang
+    - homarr
+    - home-assistant
+    - home-server
+    - homelab
+    - immich
+    - jellyfin
+    - nextcloud
+    - privacy
+    - selfhosting
+    - servarr
+    - tui
+    - vaultwarden
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 7
+    criticalUnfixed: 0
+    high: 61
+    total: 126
+    deps: 505
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:35.561Z

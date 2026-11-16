@@ -1,0 +1,53 @@
+{
+  "name": "pricing-2",
+  "title": "Pricing 2",
+  "description": "Pricing 2 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "pricing"
+  ],
+  "tags": [
+    "pricing"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Pricing2",
+  "files": [
+    "pricing-2.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "theme": {
+      "type": "select",
+      "options": [
+        "light",
+        "dark"
+      ]
+    },
+    "showActions": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

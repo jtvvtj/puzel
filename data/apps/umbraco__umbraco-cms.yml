@@ -1,0 +1,79 @@
+id: umbraco__umbraco-cms
+name: Umbraco-CMS
+owner: umbraco
+repo: umbraco/Umbraco-CMS
+url: https://github.com/umbraco/Umbraco-CMS
+homepage: https://umbraco.com
+description: Umbraco is a free and open source .NET content management system helping you deliver delightful digital experiences.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack:
+  - dotnet
+  - typescript
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 5285
+  forks: 2951
+  openIssues: 423
+  pushedAt: 2026-11-13T19:52:25Z
+  createdAt: 2013-06-10T13:50:46Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+    - MDX
+  latestRelease:
+    tag: release-18.3.1
+    publishedAt: 2026-11-05T10:07:30Z
+  defaultBranch: main
+  headSha: 07f53603f0d81110fe6b8a006c4e209c3be7dd99
+  isTemplate: false
+  topics:
+    - umbraco-cms
+    - cms
+    - umbraco
+    - csharp
+    - hacktoberfest
+    - dotnet-core
+    - asp-net-core
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 30
+    total: 89
+    deps: 1388
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 16.9
+  recency: 20
+  scorecard: 9.8
+  ci: 2
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:46.670Z

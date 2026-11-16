@@ -1,0 +1,82 @@
+id: trc-loop__crondns
+name: CronDNS
+owner: TRC-Loop
+repo: TRC-Loop/CronDNS
+url: https://github.com/TRC-Loop/CronDNS
+homepage: null
+description: 🧬 Selfhosted Webinterface DynDNS Manager. (Update IP on A, AAAA and DynDNS records)
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 75
+  forks: 6
+  openIssues: 0
+  pushedAt: 2026-10-26T17:13:02Z
+  createdAt: 2025-10-11T11:33:14Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - CSS
+    - Jinja
+    - Python
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v1.3.0.3
+    publishedAt: 2026-05-30T09:51:36Z
+  defaultBranch: main
+  headSha: b2a70a3334ef58b58c8a5f96efc66189c5839bc6
+  isTemplate: false
+  topics:
+    - a
+    - aaaa
+    - dns
+    - dyndns
+    - self-hosted
+    - webinterface
+    - docker
+    - ip
+    - jinja2
+    - php
+    - poetry
+    - python
+    - sqlite
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 17
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 1.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:26.813Z

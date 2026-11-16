@@ -1,0 +1,43 @@
+{
+  "name": "combobox-fixed-width",
+  "title": "Combobox · Fixed Width",
+  "description": "Variante «Fixed Width» de Combobox (Kibo UI).",
+  "library": "kibo-ui",
+  "categories": [
+    "input",
+    "menu",
+    "list"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Example",
+  "files": [
+    "combobox-fixed-width.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "kibo-ui/combobox"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/combobox",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

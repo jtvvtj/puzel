@@ -1,0 +1,44 @@
+{
+  "name": "veil-logo-cloud-1",
+  "title": "Nube de logos 1 (Veil)",
+  "description": "Bloque \"Logo Cloud 1\" del kit Veil de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "tailark",
+    "veil",
+    "block",
+    "logo-cloud"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LogoCloud",
+  "files": [
+    "one.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "tailark/brand-logos"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tailark.com/veil/logo-cloud",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

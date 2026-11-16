@@ -1,0 +1,94 @@
+id: aixisstudio__snitch
+name: Snitch
+owner: aixisstudio
+repo: aixisstudio/Snitch
+url: https://github.com/aixisstudio/Snitch
+homepage: https://aixisstudio.github.io/Snitch/
+description: Real-time network monitor + outbound firewall — see & block every connection. Privacy-first, local-first, Rust fleet agent, SIEM exports, 8 languages. / Moniteur réseau temps réel + pare-feu sortant, agent de flotte Rust, exports SIEM. 100 % local.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - fastapi
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 799
+  forks: 54
+  openIssues: 8
+  pushedAt: 2026-11-12T13:03:42Z
+  createdAt: 2026-10-01T15:47:55Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Rust
+    - Inno Setup
+    - HTML
+    - C
+  latestRelease:
+    tag: v1.6.4
+    publishedAt: 2026-10-23T10:58:15Z
+  defaultBranch: main
+  headSha: 204412eb9c3041dd2dab0c27a157d50eec1a66ac
+  isTemplate: false
+  topics:
+    - cybersecurity
+    - d3js
+    - electron
+    - fastapi
+    - network-monitor
+    - privacy
+    - react
+    - linux
+    - little-snitch-alternative
+    - macos
+    - network-security
+    - self-hosted
+    - windows
+    - firewall
+    - ebpf
+    - edr
+    - fleet-management
+    - rust
+    - siem
+    - packet-capture
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 446
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 10
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:16.577Z

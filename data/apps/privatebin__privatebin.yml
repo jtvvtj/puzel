@@ -1,0 +1,82 @@
+id: privatebin__privatebin
+name: PrivateBin
+owner: PrivateBin
+repo: PrivateBin/PrivateBin
+url: https://github.com/PrivateBin/PrivateBin
+homepage: https://privatebin.info/
+description: A minimalist, open source online pastebin where the server has zero knowledge of pasted data. Data is encrypted/decrypted in the browser using 256 bits AES.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finance
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 8744
+  forks: 1060
+  openIssues: 117
+  pushedAt: 2026-11-13T18:13:05Z
+  createdAt: 2016-07-09T07:03:25Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - Makefile
+    - Shell
+    - Procfile
+  latestRelease:
+    tag: 2.1.1
+    publishedAt: 2026-11-04T23:20:26Z
+  defaultBranch: master
+  headSha: 5cca3ae9fdddb9842a3a63db476c851b93129858
+  isTemplate: false
+  topics:
+    - self-hosted
+    - self-hosting
+    - pastebin
+    - security
+    - one-time
+    - self-destroy
+    - encrypted
+    - php
+    - paste
+    - crypto
+    - cryptography
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 4
+    total: 7
+    deps: 324
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 18.7
+  recency: 20
+  scorecard: 11.7
+  ci: 2
+  license: 3
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -4
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:01.537Z

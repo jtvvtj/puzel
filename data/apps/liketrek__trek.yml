@@ -1,0 +1,95 @@
+id: liketrek__trek
+name: TREK
+owner: liketrek
+repo: liketrek/TREK
+url: https://github.com/liketrek/TREK
+homepage: https://demo.liketrek.com
+description: "The most complete open-source travel planner: real-time collaboration, bookings, budgets, packing lists, journals, offline PWA, SSO and an AI-ready MCP server, with planet-wide place search and routing built in."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+  - finance
+  - auth
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 15534
+  forks: 1332
+  openIssues: 6
+  pushedAt: 2026-11-13T23:30:43Z
+  createdAt: 2026-03-19T11:51:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Swift
+    - CSS
+    - Kotlin
+    - Java
+  latestRelease:
+    tag: v5.1.4
+    publishedAt: 2026-11-12T19:56:12Z
+  defaultBranch: main
+  headSha: 2bcfc1bfcbbff0affd097c0f789c835396389572
+  isTemplate: false
+  topics:
+    - budget-tracker
+    - collaborative
+    - open-source
+    - packing-list
+    - real-time
+    - self-hosted
+    - travel
+    - travel-planner
+    - travel-app
+    - wanderlog
+    - tripit
+    - docker
+    - itinerary
+    - mcp-server
+    - offline-first
+    - openstreetmap
+    - pwa
+    - selfhosted
+    - travel-journal
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 10
+    deps: 1788
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 20.8
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:44.618Z

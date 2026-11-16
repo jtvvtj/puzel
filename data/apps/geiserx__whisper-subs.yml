@@ -1,0 +1,91 @@
+id: geiserx__whisper-subs
+name: whisper-subs
+owner: GeiserX
+repo: GeiserX/whisper-subs
+url: https://github.com/GeiserX/whisper-subs
+homepage: https://geiserx.github.io/whisper-subs/
+description: Jellyfin plugin for local AI-powered subtitle generation using Whisper - all processing stays on your server
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - dotnet
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 126
+  forks: 12
+  openIssues: 0
+  pushedAt: 2026-11-06T20:49:13Z
+  createdAt: 2025-12-05T21:24:26Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - Python
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v4.18.0.0
+    publishedAt: 2026-10-26T01:37:38Z
+  defaultBranch: main
+  headSha: dde7d52033e39f9eb61e7fd9a7cf915727cd992f
+  isTemplate: false
+  topics:
+    - accessibility
+    - ai
+    - automation
+    - homelab
+    - jellyfin
+    - jellyfin-plugin
+    - media-management
+    - media-server
+    - parakeet
+    - self-hosted
+    - speech-to-text
+    - subtitles
+    - transcription
+    - whisper
+    - whisper-cpp
+    - ai-subtitles
+    - auto-subtitles
+    - crispasr
+    - subtitle-generator
+    - subtitle-translation
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 4
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 3.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:20.309Z

@@ -1,0 +1,73 @@
+id: corebunch__instatic
+name: Instatic
+owner: CoreBunch
+repo: CoreBunch/Instatic
+url: https://github.com/CoreBunch/Instatic
+homepage: https://instatic.com
+description: The open-source alternative to Webflow, Framer and WordPress. Agentic self-hosted visual CMS outputting clean static pages. Users, roles, plugins, content, database, it's all there.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - ai
+stack:
+  - react
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 9118
+  forks: 874
+  openIssues: 110
+  pushedAt: 2026-11-13T11:58:54Z
+  createdAt: 2026-04-30T15:48:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Python
+    - HTML
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.0.21
+    publishedAt: 2026-10-12T17:53:45Z
+  defaultBranch: main
+  headSha: 59f51cb2d803e2ddc9a3d0564b29305ba42fc7b1
+  isTemplate: false
+  topics:
+    - cms
+    - css
+    - css-framework
+    - page-builder
+    - static
+    - website
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 18.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:20.481Z

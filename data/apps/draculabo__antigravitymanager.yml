@@ -1,0 +1,89 @@
+id: draculabo__antigravitymanager
+name: AntigravityManager
+owner: Draculabo
+repo: Draculabo/AntigravityManager
+url: https://github.com/Draculabo/AntigravityManager
+homepage: null
+description: Antigravity Manager is a desktop application for managing the Google accounts used by Antigravity clients (including Classic, Antigravity IDE and agy CLI). View model quota in real time, switch client accounts seamlessly, and connect AI coding tools like Claude Code, Codex and OpenCode through a high-performance local API gateway.
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - nestjs
+  - fastify
+  - drizzle
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 2498
+  forks: 299
+  openIssues: 8
+  pushedAt: 2026-11-14T04:48:54Z
+  createdAt: 2025-11-29T15:50:32Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - CSS
+    - Shell
+    - Batchfile
+  latestRelease:
+    tag: v0.31.0
+    publishedAt: 2026-11-14T04:25:34Z
+  defaultBranch: main
+  headSha: b0003550e069855daf450e548522ddb1eeab4e36
+  isTemplate: false
+  topics:
+    - antigravity
+    - antigravity-ai
+    - antigravity-ide
+    - electron
+    - account-manager
+    - antigravity-tools
+    - antigravity2api
+    - gemini
+    - gemini-api
+    - gemini-pro
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 120
+    total: 260
+    deps: 2200
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 14.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:54.646Z

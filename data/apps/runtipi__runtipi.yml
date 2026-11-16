@@ -1,0 +1,75 @@
+id: runtipi__runtipi
+name: runtipi
+owner: runtipi
+repo: runtipi/runtipi
+url: https://github.com/runtipi/runtipi
+homepage: https://www.runtipi.io/
+description: Runtipi is a homeserver for everyone! One command setup, one click installs for your favorites self-hosted apps. ✨
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - drizzle
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 9741
+  forks: 376
+  openIssues: 62
+  pushedAt: 2026-11-13T20:41:54Z
+  createdAt: 2022-03-26T15:16:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - JavaScript
+    - CSS
+    - Mermaid
+    - PLpgSQL
+  latestRelease:
+    tag: v4.12.0
+    publishedAt: 2026-10-31T13:57:02Z
+  defaultBranch: develop
+  headSha: a8f22ed8bae48af0bce99a218c902261ea472d45
+  isTemplate: false
+  topics:
+    - homeserver
+    - linux
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 5
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 19.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:35.698Z

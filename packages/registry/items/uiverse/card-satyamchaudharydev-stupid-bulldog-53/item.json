@@ -1,0 +1,47 @@
+{
+  "name": "card-satyamchaudharydev-stupid-bulldog-53",
+  "title": "Tarjeta Stupid Bulldog",
+  "description": "Tarjeta de Uiverse.io creado por satyamchaudharydev. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSatyamchaudharydevStupidBulldog53",
+  "files": [
+    "card-satyamchaudharydev-stupid-bulldog-53.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "watch"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/satyamchaudharydev/stupid-bulldog-53",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "satyamchaudharydev",
+    "attribution": "From Uiverse.io by satyamchaudharydev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

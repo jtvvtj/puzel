@@ -1,0 +1,48 @@
+{
+  "name": "split-to-edit",
+  "title": "Split To edit",
+  "description": "An animated input field that smoothly splits into editable segments during interaction",
+  "library": "watermelon",
+  "categories": [
+    "input",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SplitToEdit",
+  "files": [
+    "split-to-edit.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "initialHours": {
+      "type": "number"
+    },
+    "initialMinutes": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,78 @@
+id: baranacikgoz__modular-monolith-ddd-vsa-webapi
+name: modular-monolith-ddd-vsa-webapi
+owner: baranacikgoz
+repo: baranacikgoz/modular-monolith-ddd-vsa-webapi
+url: https://github.com/baranacikgoz/modular-monolith-ddd-vsa-webapi
+homepage: https://baranacikgoz.github.io/modular-monolith-ddd-vsa-webapi/
+description: A .NET 10 Webapi boilerplate with Modular Monolith approach, Domain-Driven Design and Vertical Slices architecture along with Clean Architecture principles per feature.
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - dotnet
+  - postgres
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 167
+  forks: 16
+  openIssues: 1
+  pushedAt: 2026-11-14T04:53:51Z
+  createdAt: 2023-10-26T19:20:31Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - JavaScript
+    - PLpgSQL
+    - CSS
+    - Standard ML
+  latestRelease: null
+  defaultBranch: main
+  headSha: 0d32bf0255fa068e7fe99d1e7ff9a94a1c914fb7
+  isTemplate: false
+  topics:
+    - aspnet-core
+    - clean-architecture
+    - domain-driven-design
+    - dotnet
+    - dotnet-10
+    - entity-framework-core
+    - event-driven-architecture
+    - keycloak
+    - masstransit
+    - minimal-api
+    - modular-monolith
+    - outbox-pattern
+    - postgresql
+    - rabbitmq
+    - starter-template
+    - vertical-slice-architecture
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:09.947Z

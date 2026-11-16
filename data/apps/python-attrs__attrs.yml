@@ -1,0 +1,62 @@
+id: python-attrs__attrs
+name: attrs
+owner: python-attrs
+repo: python-attrs/attrs
+url: https://github.com/python-attrs/attrs
+homepage: https://www.attrs.org/
+description: Python Classes Without Boilerplate
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 5862
+  forks: 517
+  openIssues: 136
+  pushedAt: 2026-11-13T18:13:47Z
+  createdAt: 2015-01-27T15:01:01Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jinja
+  latestRelease:
+    tag: 26.1.0
+    publishedAt: 2026-03-19T14:21:42Z
+  defaultBranch: main
+  headSha: 7d631343d6bd70dad648c6c7a6d6cd7f2d585b91
+  isTemplate: false
+  topics:
+    - python
+    - boilerplate
+    - classes
+    - oop
+    - attributes
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.9
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 89
+scoreBreakdown:
+  stars: 17.2
+  recency: 20
+  scorecard: 13.4
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:28.190Z

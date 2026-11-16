@@ -1,0 +1,42 @@
+{
+  "name": "radio-andretellao-nasty-horse-50",
+  "title": "Radio Nasty Horse",
+  "description": "Radio de Uiverse.io creado por andretellao. Etiquetas: radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioAndretellaoNastyHorse50",
+  "files": [
+    "radio-andretellao-nasty-horse-50.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/andretellao/nasty-horse-50",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "andretellao",
+    "attribution": "From Uiverse.io by andretellao"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

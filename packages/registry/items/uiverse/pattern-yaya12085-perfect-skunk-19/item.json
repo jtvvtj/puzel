@@ -1,0 +1,43 @@
+{
+  "name": "pattern-yaya12085-perfect-skunk-19",
+  "title": "Patrón Perfect Skunk",
+  "description": "Patrón de Uiverse.io creado por Yaya12085. Etiquetas: black, pattern, hexagonal.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "black",
+    "pattern",
+    "hexagonal"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternYaya12085PerfectSkunk19",
+  "files": [
+    "pattern-yaya12085-perfect-skunk-19.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Yaya12085/perfect-skunk-19",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Yaya12085",
+    "attribution": "From Uiverse.io by Yaya12085"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}
