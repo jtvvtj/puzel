@@ -1,0 +1,40 @@
+{
+  "name": "sortable-placeholder-overlay",
+  "title": "Sortable Placeholder Overlay",
+  "description": "Variante de Sortable (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SortablePlaceholderOverlayDemo",
+  "files": [
+    "sortable-placeholder-overlay.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/sortable"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/sortable",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
