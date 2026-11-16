@@ -25,8 +25,7 @@
     "sidebar.tsx",
     "stat-card.tsx",
     "theme-toggle.tsx",
-    "topbar.tsx",
-    "web3-dashboard.mdx.tsx"
+    "topbar.tsx"
   ],
   "demo": "demo.tsx",
   "dependencies": [
