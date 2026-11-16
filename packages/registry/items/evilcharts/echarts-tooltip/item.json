@@ -36,8 +36,7 @@
     "licenseKind": "permissive",
     "author": "Gurbinder"
   },
-  "status": "broken",
+  "status": "ok",
   "addedAt": "2026-11-15",
-  "smokeError": "ErrorBoundary: evilcharts/echarts-tooltip: el export \"EchartsTooltip\" no existe en echarts-tooltip.tsx",
   "demo": "demo.tsx"
 }
