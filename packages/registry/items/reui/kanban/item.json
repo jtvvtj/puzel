@@ -1,0 +1,46 @@
+{
+  "name": "kanban",
+  "title": "Kanban",
+  "description": "Componente Kanban de ReUI.",
+  "library": "reui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Kanban",
+  "files": [
+    "kanban.tsx"
+  ],
+  "dependencies": [
+    "@dnd-kit/core",
+    "@dnd-kit/sortable",
+    "@dnd-kit/utilities",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reui.io/docs/components/kanban",
+    "repo": "https://github.com/keenthemes/reui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Keenthemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
