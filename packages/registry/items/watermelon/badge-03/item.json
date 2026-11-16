@@ -15,6 +15,7 @@
   "files": [
     "badge-03.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "react-router-dom"
   ],
@@ -35,7 +36,6 @@
     "licenseKind": "permissive",
     "author": "Watermelon Platform Contributors"
   },
-  "status": "broken",
-  "addedAt": "2026-11-16",
-  "smokeError": "TypeError: Cannot destructure property 'basename' of 'import_react.useContext(...)' as it is null.\n\nThe above error occurred in the <Link> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot destructure property "
+  "status": "ok",
+  "addedAt": "2026-11-16"
 }

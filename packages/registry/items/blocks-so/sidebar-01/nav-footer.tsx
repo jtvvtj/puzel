@@ -47,12 +47,11 @@ export function NavFooter({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <DropdownMenu>
-                <DropdownMenuTrigger
-                  nativeButton={false}
-                  render={<Avatar className="h-8 w-8 rounded-full" />}
-                >
-                  <AvatarImage alt={user.name} src={user.avatar} />
-                  <AvatarFallback className="rounded-full">CN</AvatarFallback>
+                <DropdownMenuTrigger asChild>
+                  <Avatar className="h-8 w-8 cursor-pointer rounded-full">
+                    <AvatarImage alt={user.name} src={user.avatar} />
+                    <AvatarFallback className="rounded-full">CN</AvatarFallback>
+                  </Avatar>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="m-2">
                   <DropdownMenuItem>
@@ -78,17 +77,15 @@ export function NavFooter({
                 </DropdownMenuContent>
               </DropdownMenu>
 
-              <TooltipProvider delay={0}>
+              <TooltipProvider delayDuration={0}>
                 <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <CircleHelp
-                        aria-hidden="true"
-                        className="cursor-pointer opacity-60 hover:opacity-100"
-                        size={16}
-                      />
-                    }
-                  />
+                  <TooltipTrigger asChild>
+                    <CircleHelp
+                      aria-hidden="true"
+                      className="cursor-pointer opacity-60 hover:opacity-100"
+                      size={16}
+                    />
+                  </TooltipTrigger>
                   <TooltipContent
                     className="m-2 max-w-[150px] border bg-popover px-2 py-1 text-popover-foreground"
                     side="top"
@@ -105,17 +102,15 @@ export function NavFooter({
               </TooltipProvider>
             </div>
             <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <Button
-                    aria-label="Open edit menu"
-                    className="rounded-full shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
-                    size="icon"
-                    variant="ghost"
-                  />
-                }
-              >
-                <Plus aria-hidden="true" size={16} />
+              <DropdownMenuTrigger asChild>
+                <Button
+                  aria-label="Open edit menu"
+                  className="rounded-full shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                  size="icon"
+                  variant="ghost"
+                >
+                  <Plus aria-hidden="true" size={16} />
+                </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="pb-2">
                 <DropdownMenuLabel>Add New</DropdownMenuLabel>

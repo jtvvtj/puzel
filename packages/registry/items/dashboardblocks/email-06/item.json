@@ -18,6 +18,7 @@
     "email-06.tsx",
     "format.ts"
   ],
+  "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [
     "dashboardblocks/email"
@@ -67,7 +68,6 @@
     "licenseKind": "permissive",
     "author": "LGLabGreg"
   },
-  "status": "broken",
-  "addedAt": "2026-11-16",
-  "smokeError": "RangeError: Invalid time value\n\nThe above error occurred in the <Email6> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n RangeError: Invalid time value\n    at formatDate (http://localhost:5376/@fs/ruta/al/proyecto/packages/regi"
+  "status": "ok",
+  "addedAt": "2026-11-16"
 }
