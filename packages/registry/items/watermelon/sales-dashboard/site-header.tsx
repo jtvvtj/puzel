@@ -2,7 +2,7 @@
 import { useState, useMemo } from 'react';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '@reg/watermelon/breadcrumb/breadcrumb';
 import { Separator } from '@reg/watermelon/separator/separator';
-import { SidebarTrigger } from '@reg/watermelon/agndex-dashboard/sidebar';
+import { SidebarTrigger } from '@reg/shadcn/sidebar/sidebar';
 import { Badge } from '@reg/watermelon/badge/badge';
 import {
   Bell,

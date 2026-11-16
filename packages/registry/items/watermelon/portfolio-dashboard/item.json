@@ -38,7 +38,8 @@
     "watermelon/button",
     "watermelon/card",
     "watermelon/dropdown-menu",
-    "watermelon/input"
+    "watermelon/input",
+    "shadcn/sidebar"
   ],
   "props": {},
   "defaultProps": {},

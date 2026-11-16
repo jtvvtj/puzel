@@ -1,7 +1,7 @@
 import { AppSidebar } from "./app-sidebar";
 import { SiteHeader } from "./site-header";
 
-import { SidebarInset, SidebarProvider } from "@reg/watermelon/agndex-dashboard/sidebar";
+import { SidebarInset, SidebarProvider } from "@reg/shadcn/sidebar/sidebar";
 
 const DashboardLayout = ({ children, onNavigate, currentView }: { children: React.ReactNode; onNavigate?: (view: string) => void; currentView?: string }) => {
   return (
