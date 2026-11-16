@@ -1,0 +1,99 @@
+{
+  "name": "code-block",
+  "title": "Shadcn code block with Shiki highlighting, streaming, diffs, folding and per-line interaction for AI chat UIs.",
+  "description": "Shadcn code block with Shiki highlighting, streaming, diffs, folding and per-line interaction for AI chat UIs.",
+  "library": "reui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CodeBlock",
+  "files": [
+    "code-block.tsx",
+    "code-block-highlight.tsx"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "shiki"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "code": {
+      "type": "text"
+    },
+    "language": {
+      "type": "text"
+    },
+    "highlight": {
+      "type": "boolean"
+    },
+    "showLineNumbers": {
+      "type": "boolean"
+    },
+    "startLine": {
+      "type": "number"
+    },
+    "wrap": {
+      "type": "boolean"
+    },
+    "defaultWrap": {
+      "type": "boolean"
+    },
+    "maxLines": {
+      "type": "number"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "ghost"
+      ]
+    },
+    "label": {
+      "type": "text"
+    },
+    "streaming": {
+      "type": "boolean"
+    },
+    "selectable": {
+      "type": "boolean"
+    },
+    "completeAnnouncement": {
+      "type": "text"
+    },
+    "expanded": {
+      "type": "boolean"
+    },
+    "defaultExpanded": {
+      "type": "boolean"
+    },
+    "foldable": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reui.io/docs/components/code-block",
+    "repo": "https://github.com/keenthemes/reui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Keenthemes"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
