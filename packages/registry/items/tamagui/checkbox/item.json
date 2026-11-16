@@ -1,0 +1,73 @@
+{
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "Checkbox de Tamagui con Label e indicador.",
+  "library": "tamagui",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "tamagui",
+    "universal"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "TamaguiCheckbox",
+  "files": [
+    "checkbox.tsx"
+  ],
+  "dependencies": [
+    "react-native-web",
+    "tamagui"
+  ],
+  "registryDependencies": [
+    "tamagui/provider"
+  ],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Recordarme en este dispositivo"
+    },
+    "checked": {
+      "type": "boolean",
+      "label": "Marcado",
+      "default": true
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tamagui.dev/ui/checkbox",
+    "repo": "https://github.com/tamagui/tamagui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nate Wienert (Tamagui)",
+    "attribution": "Usa el paquete npm tamagui (y @tamagui/config) de Tamagui, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,72 @@
+{
+  "name": "sheet",
+  "title": "Sheet",
+  "description": "Bottom sheet modal arrastrable (Overlay, Handle, Container) con snap points.",
+  "library": "tamagui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "tamagui",
+    "universal"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "TamaguiSheet",
+  "files": [
+    "sheet.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "tamagui"
+  ],
+  "registryDependencies": [
+    "tamagui/provider"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Compartir ubicación"
+    },
+    "message": {
+      "type": "textarea",
+      "label": "Mensaje",
+      "default": "Tus contactos verán dónde estás durante la próxima hora."
+    },
+    "snapPoint": {
+      "type": "number",
+      "label": "Alto (%)",
+      "default": 45,
+      "min": 20,
+      "max": 95,
+      "step": 5
+    },
+    "open": {
+      "type": "boolean",
+      "label": "Abierto",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tamagui.dev/ui/sheet",
+    "repo": "https://github.com/tamagui/tamagui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nate Wienert (Tamagui)",
+    "attribution": "Usa el paquete npm tamagui (y @tamagui/config) de Tamagui, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

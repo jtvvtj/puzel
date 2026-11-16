@@ -1,0 +1,78 @@
+{
+  "name": "select",
+  "title": "Select",
+  "description": "Select personalizado de Tamagui (Trigger, Content, Viewport, Item, ItemIndicator).",
+  "library": "tamagui",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "tamagui",
+    "universal"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "TamaguiSelect",
+  "files": [
+    "select.tsx"
+  ],
+  "dependencies": [
+    "react-native-web",
+    "tamagui"
+  ],
+  "registryDependencies": [
+    "tamagui/provider"
+  ],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Región"
+    },
+    "options": {
+      "type": "text",
+      "label": "Opciones (coma)",
+      "default": "Metropolitana, Valparaíso, Biobío, Araucanía, Los Lagos"
+    },
+    "value": {
+      "type": "text",
+      "label": "Seleccionada",
+      "default": "Valparaíso"
+    },
+    "placeholder": {
+      "type": "text",
+      "label": "Placeholder",
+      "default": "Elige una región"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tamagui.dev/ui/select",
+    "repo": "https://github.com/tamagui/tamagui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nate Wienert (Tamagui)",
+    "attribution": "Usa el paquete npm tamagui (y @tamagui/config) de Tamagui, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,88 @@
+{
+  "name": "slider",
+  "title": "Slider",
+  "description": "Slider de Tamagui de uno o dos thumbs (rango) con valor visible.",
+  "library": "tamagui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "tamagui",
+    "universal"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "TamaguiSlider",
+  "files": [
+    "slider.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "tamagui"
+  ],
+  "registryDependencies": [
+    "tamagui/provider"
+  ],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Volumen"
+    },
+    "value": {
+      "type": "number",
+      "label": "Valor",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "max": {
+      "type": "number",
+      "label": "Máximo",
+      "default": 100,
+      "min": 1,
+      "max": 1000,
+      "step": 1
+    },
+    "step": {
+      "type": "number",
+      "label": "Paso",
+      "default": 1,
+      "min": 1,
+      "max": 50,
+      "step": 1
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tamagui.dev/ui/slider",
+    "repo": "https://github.com/tamagui/tamagui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nate Wienert (Tamagui)",
+    "attribution": "Usa el paquete npm tamagui (y @tamagui/config) de Tamagui, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

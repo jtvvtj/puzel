@@ -1,0 +1,80 @@
+{
+  "name": "popover",
+  "title": "Popover",
+  "description": "Popover con flecha y posicionamiento automático (floating-ui), anclado a un botón.",
+  "library": "tamagui",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "tamagui",
+    "universal"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "TamaguiPopover",
+  "files": [
+    "popover.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "tamagui"
+  ],
+  "registryDependencies": [
+    "tamagui/provider"
+  ],
+  "props": {
+    "trigger": {
+      "type": "text",
+      "label": "Botón",
+      "default": "Ver detalles"
+    },
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Despacho programado"
+    },
+    "body": {
+      "type": "textarea",
+      "label": "Texto",
+      "default": "Tu pedido llegará el jueves entre 10:00 y 14:00."
+    },
+    "placement": {
+      "type": "select",
+      "label": "Posición",
+      "options": [
+        "bottom",
+        "top",
+        "left",
+        "right"
+      ],
+      "default": "bottom"
+    },
+    "open": {
+      "type": "boolean",
+      "label": "Abierto",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tamagui.dev/ui/popover",
+    "repo": "https://github.com/tamagui/tamagui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nate Wienert (Tamagui)",
+    "attribution": "Usa el paquete npm tamagui (y @tamagui/config) de Tamagui, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
