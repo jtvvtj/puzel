@@ -134,7 +134,7 @@ function DrawerOverride() {
       </label>
       {groups.map(([cat, list]) => (
         <section key={cat}>
-          <h3 className="mb-1 text-xs font-semibold tracking-wide text-neutral-500 uppercase">{PRIMITIVE_CATEGORY_LABELS[cat]}</h3>
+          <h3 className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{PRIMITIVE_CATEGORY_LABELS[cat]}</h3>
           <Drawer>
             {list.map((p) => (
               <Drawer.Item key={p.name} name={p.name} label={p.label} />
@@ -143,7 +143,7 @@ function DrawerOverride() {
         </section>
       ))}
       <section>
-        <h3 className="mb-1 text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+        <h3 className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
           Del libro {terms.length ? `· ${results.length}${results.length === MAX_RESULTS ? '+' : ''} resultados` : '· probados'}
         </h3>
         {results.length === 0 ? (
@@ -462,6 +462,23 @@ export function CanvasPage() {
     }
   }, [session, busy, openNew, onViewport])
 
+  const ready = !!session && !!actions
+  // accesibilidad: Puck deja su selector de zoom sin nombre y su loader sin rol; se corrigen (y en cada re-render)
+  const canvasRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const root = canvasRef.current
+    if (!root) return
+    const label = () => {
+      root.querySelectorAll<HTMLSelectElement>('select[class*="zoomSelect"]:not([aria-label])').forEach((s) => s.setAttribute('aria-label', 'Zoom del lienzo'))
+      // el loader de Puck es un <span aria-label="cargando"> sin rol (aria-label no permitido en un genérico)
+      root.querySelectorAll('span[class*="_Loader_"][aria-label]:not([role])').forEach((s) => s.setAttribute('role', 'status'))
+    }
+    label()
+    const mo = new MutationObserver(label)
+    mo.observe(root, { childList: true, subtree: true })
+    return () => mo.disconnect()
+  }, [ready])
+
   if (!session || !actions) {
     return <div className="grid h-[calc(100dvh-57px)] place-items-center text-sm text-muted-foreground">Abriendo proyecto…</div>
   }
@@ -469,7 +486,7 @@ export function CanvasPage() {
   const vp = viewportFor(session.viewport)
 
   return (
-    <div className="tgh-canvas h-[calc(100dvh-57px)]" data-device={device}>
+    <div ref={canvasRef} className="tgh-canvas h-[calc(100dvh-57px)]" data-device={device}>
       <ActionsContext.Provider value={actions}>
         <Puck
           key={session.key}

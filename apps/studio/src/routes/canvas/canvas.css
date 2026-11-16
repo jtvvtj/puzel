@@ -127,3 +127,9 @@
   height: 100%;
   max-height: 100%;
 }
+
+/* oscuro: el azul interactivo de Puck (#0158ad) no llega a 4.5:1 sobre fondo oscuro */
+.dark .tgh-canvas {
+  --puck-color-interactive: #7cb4ff;
+  --puck-color-interactive-subtle: #1b2a40;
+}

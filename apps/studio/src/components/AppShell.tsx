@@ -96,7 +96,6 @@ export function AppShell() {
           <button
             type="button"
             onClick={openPalette}
-            aria-label="Buscar (paleta de comandos)"
             aria-keyshortcuts="Control+K Meta+K"
             className={cn(
               'flex h-9 items-center gap-2 rounded-lg text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
@@ -104,8 +103,9 @@ export function AppShell() {
             )}
           >
             <Search className="size-4 shrink-0" aria-hidden />
-            <span className="hidden flex-1 text-left md:inline">Buscar…</span>
-            <span className="hidden items-center gap-0.5 md:flex">
+            <span className="sr-only md:not-sr-only md:flex-1 md:text-left">Buscar…</span>
+            {/* el atajo ya va en aria-keyshortcuts: las teclas no forman parte del nombre */}
+            <span className="hidden items-center gap-0.5 md:flex" aria-hidden>
               <Kbd>{modKey}</Kbd>
               <Kbd>K</Kbd>
             </span>
