@@ -1,0 +1,51 @@
+{
+  "name": "item",
+  "title": "Item",
+  "description": "A row of media, text and actions for lists, settings and pickers, with a grouped surface and a hover highlight that glides between rows.",
+  "library": "hextaui",
+  "categories": [
+    "text-animation",
+    "media",
+    "effect"
+  ],
+  "tags": [
+    "data-display"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Item",
+  "files": [
+    "item.tsx",
+    "motion.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/item",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

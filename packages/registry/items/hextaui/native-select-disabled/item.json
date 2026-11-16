@@ -1,0 +1,40 @@
+{
+  "name": "native-select-disabled",
+  "title": "Native select: Disabled",
+  "description": "The Disabled example from the Native select docs.",
+  "library": "hextaui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeSelectDisabled",
+  "files": [
+    "native-select-disabled.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/native-select"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/native-select",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

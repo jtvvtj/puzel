@@ -1,0 +1,43 @@
+{
+  "name": "badge-counts",
+  "title": "Badge: Counts",
+  "description": "The Counts example from the Badge docs.",
+  "library": "hextaui",
+  "categories": [
+    "badge"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BadgeCounts",
+  "files": [
+    "badge-counts.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "hextaui/badge",
+    "hextaui/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/badge",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

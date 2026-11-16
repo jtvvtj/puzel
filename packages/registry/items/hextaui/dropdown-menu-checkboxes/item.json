@@ -1,0 +1,43 @@
+{
+  "name": "dropdown-menu-checkboxes",
+  "title": "Dropdown menu: Checkboxes",
+  "description": "The Checkboxes example from the Dropdown menu docs.",
+  "library": "hextaui",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DropdownMenuCheckboxes",
+  "files": [
+    "dropdown-menu-checkboxes.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/dropdown-menu"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/dropdown-menu",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

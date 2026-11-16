@@ -1,0 +1,41 @@
+{
+  "name": "button-group-fieldset",
+  "title": "Button group: As a fieldset",
+  "description": "The As a fieldset example from the Button group docs.",
+  "library": "hextaui",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonGroupFieldset",
+  "files": [
+    "button-group-fieldset.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/button-group"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/button-group",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

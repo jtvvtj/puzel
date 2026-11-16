@@ -1,0 +1,41 @@
+{
+  "name": "data-table-pinned-columns",
+  "title": "Data table: Pinned columns",
+  "description": "The Pinned columns example from the Data table docs.",
+  "library": "hextaui",
+  "categories": [
+    "table"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DataTablePinnedColumns",
+  "files": [
+    "data-table-pinned-columns.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/badge",
+    "hextaui/data-table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/data-table",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

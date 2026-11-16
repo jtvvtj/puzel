@@ -1,0 +1,54 @@
+{
+  "name": "aspect-ratio",
+  "title": "Aspect ratio",
+  "description": "A box that holds its shape before media loads, shimmers while loading, fades the media in and falls back when it fails.",
+  "library": "hextaui",
+  "categories": [
+    "loader",
+    "media",
+    "layout"
+  ],
+  "tags": [
+    "layout"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AspectRatio",
+  "files": [
+    "aspect-ratio.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "hextaui/skeleton"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "placeholder": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/aspect-ratio",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

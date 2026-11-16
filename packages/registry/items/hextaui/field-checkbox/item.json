@@ -1,0 +1,40 @@
+{
+  "name": "field-checkbox",
+  "title": "Field: Checkboxes",
+  "description": "The Checkboxes example from the Field docs.",
+  "library": "hextaui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FieldCheckbox",
+  "files": [
+    "field-checkbox.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/field"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/field",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

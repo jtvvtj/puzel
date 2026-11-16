@@ -1,0 +1,40 @@
+{
+  "name": "toggle-group-disabled",
+  "title": "Toggle group: Disabled",
+  "description": "The Disabled example from the Toggle group docs.",
+  "library": "hextaui",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ToggleGroupDisabled",
+  "files": [
+    "toggle-group-disabled.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/toggle-group"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/toggle-group",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

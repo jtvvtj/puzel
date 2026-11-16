@@ -1,0 +1,43 @@
+{
+  "name": "tooltip-arrow",
+  "title": "Tooltip: With an arrow",
+  "description": "The With an arrow example from the Tooltip docs.",
+  "library": "hextaui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TooltipWithArrow",
+  "files": [
+    "tooltip-arrow.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/tooltip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/tooltip",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

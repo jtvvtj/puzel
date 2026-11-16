@@ -1,0 +1,50 @@
+{
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "Stacked headings that each reveal a panel, with height motion you can reverse mid-way and panels that stay searchable while closed.",
+  "library": "hextaui",
+  "categories": [
+    "faq",
+    "effect",
+    "layout"
+  ],
+  "tags": [
+    "layout"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Accordion",
+  "files": [
+    "accordion.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/accordion",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

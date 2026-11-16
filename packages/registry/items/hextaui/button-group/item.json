@@ -1,0 +1,52 @@
+{
+  "name": "button-group",
+  "title": "Button group",
+  "description": "Buttons joined into one control, with shared seams, separators, text addons, nesting and vertical stacks.",
+  "library": "hextaui",
+  "categories": [
+    "button",
+    "text-animation"
+  ],
+  "tags": [
+    "actions"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonGroup",
+  "files": [
+    "button-group.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/separator"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/button-group",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

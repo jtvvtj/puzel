@@ -1,0 +1,40 @@
+{
+  "name": "label-checkbox",
+  "title": "Label: Checkbox",
+  "description": "The Checkbox example from the Label docs.",
+  "library": "hextaui",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LabelCheckbox",
+  "files": [
+    "label-checkbox.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/label",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

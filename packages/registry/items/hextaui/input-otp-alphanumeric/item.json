@@ -1,0 +1,41 @@
+{
+  "name": "input-otp-alphanumeric",
+  "title": "Input OTP: Letters and numbers",
+  "description": "The Letters and numbers example from the Input OTP docs.",
+  "library": "hextaui",
+  "categories": [
+    "text-animation",
+    "input"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputOTPAlphanumeric",
+  "files": [
+    "input-otp-alphanumeric.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/input-otp"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/input-otp",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "sidebar-collapsible",
+  "title": "Sidebar: Collapsible",
+  "description": "The Collapsible example from the Sidebar docs.",
+  "library": "hextaui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SidebarCollapsible",
+  "files": [
+    "sidebar-collapsible.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "hextaui/sidebar",
+    "hextaui/toggle-group"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/sidebar",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

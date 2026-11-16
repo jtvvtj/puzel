@@ -1,0 +1,40 @@
+{
+  "name": "progress-circle",
+  "title": "Progress: Circle",
+  "description": "The Circle example from the Progress docs.",
+  "library": "hextaui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ProgressCircleDemo",
+  "files": [
+    "progress-circle.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/progress"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/progress",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

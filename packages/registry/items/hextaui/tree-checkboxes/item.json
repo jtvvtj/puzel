@@ -1,0 +1,40 @@
+{
+  "name": "tree-checkboxes",
+  "title": "Tree: Checkboxes",
+  "description": "The Checkboxes example from the Tree docs.",
+  "library": "hextaui",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TreeCheckboxes",
+  "files": [
+    "tree-checkboxes.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/tree"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/tree",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

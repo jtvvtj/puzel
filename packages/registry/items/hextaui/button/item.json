@@ -1,0 +1,64 @@
+{
+  "name": "button",
+  "title": "Button",
+  "description": "Buttons in every variant and size, with a built-in loading, success and error flow that skips the spinner for fast requests.",
+  "library": "hextaui",
+  "categories": [
+    "button",
+    "loader"
+  ],
+  "tags": [
+    "actions"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Button",
+  "files": [
+    "button.tsx",
+    "use-button-feedback.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "hextaui/spinner"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "feedback": {
+      "type": "boolean"
+    },
+    "loading": {
+      "type": "boolean"
+    },
+    "success": {
+      "type": "select",
+      "options": [
+        "text-success hover:text-success"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/button",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

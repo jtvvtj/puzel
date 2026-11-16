@@ -1,0 +1,41 @@
+{
+  "name": "input-otp-basic",
+  "title": "Input OTP: Joined",
+  "description": "The Joined example from the Input OTP docs.",
+  "library": "hextaui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputOTPBasic",
+  "files": [
+    "input-otp-basic.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/input-otp",
+    "hextaui/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/input-otp",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

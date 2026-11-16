@@ -1,0 +1,44 @@
+{
+  "name": "chart-icons",
+  "title": "Chart: Icons",
+  "description": "The Icons example from the Chart docs.",
+  "library": "hextaui",
+  "categories": [
+    "chart",
+    "icon"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartIcons",
+  "files": [
+    "chart-icons.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "hextaui/chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/chart",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
