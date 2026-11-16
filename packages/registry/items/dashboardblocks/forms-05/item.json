@@ -1,0 +1,54 @@
+{
+  "name": "forms-05",
+  "title": "Forms 05",
+  "description": "Several values picked from a searchable list and shown as removable chips, with a limit checked on save.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "badge"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Forms5",
+  "files": [
+    "forms-05.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/country-flag",
+    "dashboardblocks/forms",
+    "dashboardblocks/multi-select",
+    "shadcn/field"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "maxMetrics": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}
