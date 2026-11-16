@@ -70,6 +70,7 @@ function mockEnv(o: MockOpts = {}) {
 describe('comandos del sandbox', () => {
   it('install congelado por gestor', () => {
     expect(installCmd('pnpm', true)).toContain('--frozen-lockfile')
+    expect(installCmd('pnpm', true)).toContain('--config.strict-dep-builds=false')
     expect(installCmd('npm', true)).toMatch(/^npm ci/)
     expect(installCmd('npm', false)).toMatch(/^npm install/)
     expect(installCmd('yarn', true)).toContain('--immutable')
@@ -195,6 +196,19 @@ describe('verifyTarget (entorno simulado)', () => {
     expect(v.buildOk).toBe(false)
     expect(v.tier).toBe('T1')
     expect(v.log).toContain('Error: boom')
+  })
+  it('osv con vulnerabilidades (exit 1 y progreso en stderr) bloquea T2: se parsea solo stdout', () => {
+    const { env } = mockEnv({
+      exec: (cmd, args) => {
+        if (cmd === 'osv-scanner') return { status: 1, out: OSV_CRIT + '\nScanned /src/pnpm-lock.yaml file and found 596 packages\n', stdout: OSV_CRIT, timedOut: false }
+        if (cmd === 'gitleaks') return { status: 0, out: '[]', timedOut: false }
+        if (cmd === 'docker' && args[0] === 'run') return { status: 0, out: '::install-ok\n::build-ok\n::test-ok', timedOut: false }
+        return { status: 0, out: '', timedOut: false }
+      },
+    })
+    const v = verifyTarget(target, DEFAULT_VERIFY_OPTS, env)
+    expect(v.scans.osv).toMatchObject({ ran: true, vulns: 2 })
+    expect(v.tier).toBe('T1')
   })
   it('sin escáneres instalados no sube a T2 aunque compile', () => {
     const { env } = mockEnv({ tools: [] })
