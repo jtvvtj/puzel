@@ -60,3 +60,70 @@
 .tgh-canvas[data-device='tablet'] [class*='_PuckCanvas-inner_'] {
   padding-bottom: 24px;
 }
+
+/*
+ * Modo oscuro de la interfaz de Puck (paneles, barra, campos). Puck define una escala de grises
+ * (01 oscuro → 12 claro) y sus tokens semánticos apuntan a ella; en oscuro se invierte la escala y
+ * se intercambian blanco/negro. El contenido del iframe (la página que se diseña) no se ve afectado.
+ */
+.dark .tgh-canvas {
+  --puck-color-white: #111113;
+  --puck-color-black: #fafafa;
+  --puck-color-grey-01: #f4f4f5;
+  --puck-color-grey-02: #e4e4e7;
+  --puck-color-grey-03: #c9c9cf;
+  --puck-color-grey-04: #a6a6ae;
+  --puck-color-grey-05: #8a8a93;
+  --puck-color-grey-06: #6e6e77;
+  --puck-color-grey-07: #55555d;
+  --puck-color-grey-08: #404047;
+  --puck-color-grey-09: #303036;
+  --puck-color-grey-10: #26262b;
+  --puck-color-grey-11: #1c1c20;
+  --puck-color-grey-12: #161619;
+
+  /* los tokens semánticos se resuelven en :root; se redeclaran aquí para que usen la escala invertida */
+  --puck-color-surface: var(--puck-color-white);
+  --puck-color-surface-muted: var(--puck-color-grey-11);
+  --puck-color-surface-subtle: var(--puck-color-grey-12);
+  --puck-color-surface-inverse: var(--puck-color-grey-01);
+  --puck-color-border: var(--puck-color-grey-09);
+  --puck-color-border-hover: var(--puck-color-grey-05);
+  --puck-color-border-muted: var(--puck-color-grey-10);
+  --puck-color-border-inverse: var(--puck-color-grey-05);
+  --puck-color-text: var(--puck-color-black);
+  --puck-color-text-secondary: var(--puck-color-grey-04);
+  --puck-color-text-muted: var(--puck-color-grey-05);
+  --puck-color-text-subtle: var(--puck-color-grey-07);
+  --puck-color-text-inverse: var(--puck-color-white);
+  --puck-color-interactive: var(--puck-color-azure-04);
+  --puck-color-interactive-hover: var(--puck-color-azure-03);
+  --puck-color-interactive-active: var(--puck-color-azure-02);
+  --puck-color-interactive-subtle: var(--puck-color-azure-10);
+  --puck-color-interactive-soft: var(--puck-color-azure-11);
+  --puck-color-interactive-soft-hover: var(--puck-color-azure-12);
+  --puck-color-interactive-neutral-hover: var(--puck-color-grey-10);
+  --puck-color-interactive-inverse-hover: var(--puck-color-azure-06);
+  --puck-color-interactive-inverse-active: var(--puck-color-azure-07);
+  --puck-color-focus-ring: var(--puck-color-azure-05);
+  --puck-color-selection-bg: color-mix( in srgb, var(--puck-color-azure-09) 30%, transparent );
+  --puck-color-selection-border: var(--puck-color-azure-08);
+  --puck-color-line-placeholder: var(--puck-color-azure-06);
+  --puck-color-highlight: var(--puck-color-rose-07);
+  --puck-color-bg-disabled: var(--puck-color-grey-07);
+  --puck-color-text-disabled: var(--puck-color-grey-03);
+  --puck-color-overlay-backdrop: color-mix( in srgb, var(--puck-color-black) 75%, transparent );
+  color-scheme: dark;
+}
+
+/* Puck dimensiona su layout con 100dvh; dentro del Studio debe ocupar solo el alto bajo la barra superior
+   (si no, la página desborda 56px y al abrir menús el documento se desplaza y esconde la barra) */
+.tgh-canvas {
+  overflow: hidden;
+}
+.tgh-canvas > .Puck,
+.tgh-canvas [class*='_PuckLayout_'],
+.tgh-canvas [class*='_PuckLayout-inner_'] {
+  height: 100%;
+  max-height: 100%;
+}
