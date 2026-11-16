@@ -3,7 +3,7 @@
 <!-- Archivo generado por packages/registry/scripts/notices.ts — no editar a mano. -->
 <!-- Regenerar: pnpm --filter @tgh/registry notices -->
 
-Este repositorio incluye código de **43 librerías de terceros** (8.321 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
+Este repositorio incluye código de **43 librerías de terceros** (8.863 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
 
 > [!WARNING]
 > **Aceternity UI**, **Animate UI**, **React Bits** tienen licencias **restringidas**: se pueden usar dentro de aplicaciones, pero no redistribuir ni vender los componentes en sí. Por eso el Studio los marca como «Uso privado» y el exportador del canvas advierte y los señala en el README y THIRD_PARTY_NOTICES del proyecto exportado.
@@ -23,10 +23,10 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | [Cnippet UI](#cnippet-ui) | 163 | MIT | Permisiva | <https://github.com/cnippet-dev/ui-cnippet> |
 | [coss ui](#coss-ui) | 586 | MIT | Permisiva | <https://github.com/cosscom/ui> |
 | [Cult UI](#cult-ui) | 114 | MIT | Permisiva | <https://github.com/nolly-studio/cult-ui> |
-| [Dashboard Blocks](#dashboard-blocks) | 325 | MIT | Permisiva | <https://github.com/LGLabGreg/dashboardblocks> |
+| [Dashboard Blocks](#dashboard-blocks) | 335 | MIT | Permisiva | <https://github.com/LGLabGreg/dashboardblocks> |
 | [Dice UI](#dice-ui) | 139 | MIT | Permisiva | <https://github.com/sadmann7/diceui> |
 | [Eldora UI](#eldora-ui) | 51 | MIT | Permisiva | <https://github.com/karthikmudunuri/eldoraui> |
-| [EvilCharts](#evilcharts) | 141 | MIT | Permisiva | <https://github.com/legions-developer/evilcharts> |
+| [EvilCharts](#evilcharts) | 302 | MIT | Permisiva | <https://github.com/legions-developer/evilcharts> |
 | [Fancy Components](#fancy-components) | 39 | MIT | Permisiva | <https://github.com/danielpetho/fancy> |
 | [Flowbite](#flowbite) | 554 | MIT | Permisiva | <https://github.com/themesberg/flowbite> |
 | [gluestack-ui](#gluestack-ui) | 44 | MIT | Permisiva | <https://github.com/gluestack/gluestack-ui> |
@@ -55,7 +55,7 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | [Uiable](#uiable) | 127 | MIT | Permisiva | <https://github.com/codedthemes/uiable> |
 | [UI TripleD](#ui-tripled) | 152 | MIT | Permisiva | <https://github.com/moumen-soliman/uitripled> |
 | [Uiverse](#uiverse) | 1310 | MIT | Permisiva | <https://github.com/uiverse-io/galaxy> |
-| [Watermelon UI](#watermelon-ui) | 556 | MIT | Permisiva | <https://github.com/WatermelonCorp/watermelon-platform> |
+| [Watermelon UI](#watermelon-ui) | 927 | MIT | Permisiva | <https://github.com/WatermelonCorp/watermelon-platform> |
 | [Wigggle UI](#wigggle-ui) | 86 | MIT | Permisiva | <https://github.com/wigggle-ui/ui> |
 
 ## Librerías vendorizadas
@@ -408,7 +408,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### Dashboard Blocks
 
-- **Carpeta:** `packages/registry/items/dashboardblocks/` (325 componentes)
+- **Carpeta:** `packages/registry/items/dashboardblocks/` (335 componentes)
 - **Sitio:** <https://www.dashboardblocks.com>
 - **Repositorio:** <https://github.com/LGLabGreg/dashboardblocks>
 - **Licencia:** MIT — Permisiva
@@ -520,7 +520,7 @@ SOFTWARE.
 
 ### EvilCharts
 
-- **Carpeta:** `packages/registry/items/evilcharts/` (141 componentes)
+- **Carpeta:** `packages/registry/items/evilcharts/` (302 componentes)
 - **Sitio:** <https://evilcharts.com>
 - **Repositorio:** <https://github.com/legions-developer/evilcharts>
 - **Licencia:** MIT — Permisiva
@@ -1993,7 +1993,7 @@ SOFTWARE.
 
 ### Watermelon UI
 
-- **Carpeta:** `packages/registry/items/watermelon/` (556 componentes)
+- **Carpeta:** `packages/registry/items/watermelon/` (927 componentes)
 - **Sitio:** <https://ui.watermelon.sh>
 - **Repositorio:** <https://github.com/WatermelonCorp/watermelon-platform>
 - **Licencia:** MIT — Permisiva
@@ -2061,23 +2061,39 @@ Paquetes que los componentes importan en tiempo de ejecución (`packages/registr
 | Paquete | Versión | Licencia | Repositorio |
 | --- | --- | --- | --- |
 | `@base-ui/react` | 1.9.0 | MIT | <https://github.com/mui/base-ui> |
+| `@dnd-kit/core` | 6.3.1 | MIT | <https://github.com/clauderic/dnd-kit> |
+| `@dnd-kit/sortable` | 10.0.0 | MIT | <https://github.com/clauderic/dnd-kit> |
+| `@dnd-kit/utilities` | 3.2.2 | MIT | <https://github.com/clauderic/dnd-kit> |
 | `@hookform/resolvers` | 7.0.6 | MIT | <https://github.com/react-hook-form/resolvers> |
+| `@hugeicons/core-free-icons` | 4.4.0 | MIT | <https://github.com/hugeicons/hugeicons> |
+| `@hugeicons/react` | 1.1.10 | MIT | <https://github.com/hugeicons/hugeicons> |
 | `@iconify/react` | 6.0.4 | MIT | <https://github.com/iconify/iconify> |
+| `@number-flow/react` | 0.6.2 | MIT | <https://github.com/barvian/number-flow> |
 | `@react-three/drei` | 10.7.9 | MIT | <https://github.com/pmndrs/drei> |
 | `@react-three/fiber` | 9.8.2 | MIT | <https://github.com/pmndrs/react-three-fiber> |
+| `@tabler/icons-react` | 3.52.0 | MIT | <https://github.com/tabler/tabler-icons> |
+| `@tailwindcss/forms` | 0.5.11 | MIT | <https://github.com/tailwindlabs/tailwindcss-forms> |
+| `@tailwindcss/typography` | 0.5.20 | MIT | <https://github.com/tailwindlabs/tailwindcss-typography> |
 | `@tanstack/react-table` | 9.3.1 | MIT | <https://github.com/TanStack/table> |
 | `@tsparticles/engine` | 4.6.0 | MIT | <https://github.com/tsparticles/tsparticles> |
 | `@tsparticles/react` | 4.6.0 | MIT | <https://github.com/tsparticles/tsparticles> |
 | `@tsparticles/slim` | 4.6.0 | MIT | <https://github.com/tsparticles/tsparticles> |
 | `@use-gesture/react` | 10.3.1 | MIT | <https://github.com/pmndrs/use-gesture> |
+| `@xyflow/react` | 12.12.1 | MIT | <https://github.com/xyflow/xyflow> |
 | `canvas-confetti` | 1.9.4 | ISC | <https://github.com/catdad/canvas-confetti> |
 | `class-variance-authority` | 0.7.1 | Apache-2.0 | <https://github.com/joe-bell/cva> |
 | `clsx` | 2.1.1 | MIT | <lukeed/clsx> |
 | `cmdk` | 1.1.1 | MIT | <https://github.com/pacocoursey/cmdk> |
 | `cobe` | 2.0.1 | MIT | <shuding/cobe> |
+| `country-flag-icons` | 1.6.20 | MIT | <https://gitlab.com/catamphetamine/country-flag-icons> |
+| `daisyui` | 5.8.1 | MIT | <https://github.com/saadeghi/daisyui> |
 | `date-fns` | 4.4.0 | MIT | <https://github.com/date-fns/date-fns> |
+| `dotted-map` | 3.1.0 | MIT | <https://github.com/NTag/dotted-map> |
+| `echarts` | 6.1.0 | Apache-2.0 | <https://github.com/apache/echarts> |
+| `embla-carousel-autoplay` | 8.6.0 | MIT | <https://github.com/davidjerleke/embla-carousel> |
 | `embla-carousel-react` | 8.6.0 | MIT | <https://github.com/davidjerleke/embla-carousel> |
 | `gsap` | 3.15.1 | Standard 'no charge' license: https://gsap.com/standard-license. | <https://github.com/greensock/GSAP> |
+| `hugeicons-react` | 0.4.0 | CC0-1.0 | <ssh://git@github.com:hugeicons/hugeicons-react> |
 | `input-otp` | 1.5.0 | MIT | <https://github.com/guilhermerodz/input-otp> |
 | `lottie-react` | 3.1.2 | MIT | <https://github.com/Gamote/lottie-react> |
 | `lucide-react` | 1.72.0 | ISC | <https://github.com/lucide-icons/lucide> |
@@ -2092,8 +2108,11 @@ Paquetes que los componentes importan en tiempo de ejecución (`packages/registr
 | `react-day-picker` | 10.0.2 | MIT | <https://github.com/gpbl/react-day-picker> |
 | `react-dom` | 19.3.1 | MIT | <https://github.com/react/react> |
 | `react-hook-form` | 7.92.0 | MIT | <https://github.com/react-hook-form/react-hook-form> |
+| `react-icons` | 5.7.0 | MIT | <ssh://git@github.com:react-icons/react-icons> |
 | `react-native-web` | 0.21.4 | MIT | <https://github.com/necolas/react-native-web> |
+| `react-qr-code` | 2.2.0 | MIT | <git@github.com:rosskhanas/react-qr-code> |
 | `react-resizable-panels` | 4.22.1 | MIT | <https://github.com/bvaughn/react-resizable-panels> |
+| `react-use-measure` | 2.1.7 | MIT | <https://github.com/pmndrs/react-use-measure> |
 | `recharts` | 3.10.1 | MIT | <https://github.com/recharts/recharts> |
 | `sonner` | 2.0.8 | MIT | <https://github.com/emilkowalski/sonner> |
 | `tailwind-merge` | 3.7.0 | MIT | <https://github.com/dcastil/tailwind-merge> |
