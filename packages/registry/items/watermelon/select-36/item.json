@@ -1,0 +1,42 @@
+{
+  "name": "select-36",
+  "title": "Select 36",
+  "description": "Select 36. A versatile selection component that provides a sleek, accessible way to choose options from a list.",
+  "library": "watermelon",
+  "categories": [
+    "input",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Select36",
+  "files": [
+    "select-36.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "watermelon/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

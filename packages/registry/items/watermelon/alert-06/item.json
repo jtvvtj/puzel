@@ -1,0 +1,40 @@
+{
+  "name": "alert-06",
+  "title": "Alert 06",
+  "description": "Componente Alert 06 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Alert06",
+  "files": [
+    "alert-06.tsx"
+  ],
+  "dependencies": [
+    "@aliimam/icons"
+  ],
+  "registryDependencies": [
+    "watermelon/alert"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

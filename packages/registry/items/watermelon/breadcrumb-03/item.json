@@ -1,0 +1,40 @@
+{
+  "name": "breadcrumb-03",
+  "title": "Breadcrumb 03",
+  "description": "Componente Breadcrumb 03 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Breadcrumb03",
+  "files": [
+    "breadcrumb-03.tsx"
+  ],
+  "dependencies": [
+    "@aliimam/icons"
+  ],
+  "registryDependencies": [
+    "watermelon/breadcrumb"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
