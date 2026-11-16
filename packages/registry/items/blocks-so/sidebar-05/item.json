@@ -42,6 +42,7 @@
     "licenseKind": "permissive",
     "author": "Ephraim Duncan"
   },
-  "status": "untested",
-  "addedAt": "2026-11-16"
+  "status": "broken",
+  "addedAt": "2026-11-16",
+  "smokeError": "Error: useSidebar must be used within a SidebarProvider.\n\nThe above error occurred in the <TeamSwitcher> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n Error: useSidebar must be used within a SidebarProvider.\n    at useSideba"
 }
