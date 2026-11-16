@@ -1,9 +1,4 @@
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldLabel,
-} from "./switch-field"
+import { Field, FieldContent, FieldDescription, FieldLabel } from "@reg/hextaui/field/field"
 import { Switch } from "@reg/hextaui/switch/switch"
 
 export function SwitchField() {

@@ -21,7 +21,9 @@
   "dependencies": [
     "@tabler/icons-react"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "hextaui/button"
+  ],
   "props": {},
   "defaultProps": {},
   "preview": {

@@ -19,7 +19,8 @@
   ],
   "dependencies": [],
   "registryDependencies": [
-    "hextaui/switch"
+    "hextaui/switch",
+    "hextaui/field"
   ],
   "props": {},
   "defaultProps": {},

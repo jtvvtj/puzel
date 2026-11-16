@@ -21,7 +21,8 @@
     "@tabler/icons-react"
   ],
   "registryDependencies": [
-    "hextaui/kbd"
+    "hextaui/kbd",
+    "hextaui/button"
   ],
   "props": {},
   "defaultProps": {},

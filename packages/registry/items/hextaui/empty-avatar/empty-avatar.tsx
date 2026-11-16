@@ -1,4 +1,4 @@
-import { Avatar, AvatarBadge, AvatarFallback } from "./empty-avatar"
+import { Avatar, AvatarBadge, AvatarFallback } from "@reg/hextaui/avatar/avatar"
 import { Button } from "@reg/hextaui/button/button"
 import {
   Empty,

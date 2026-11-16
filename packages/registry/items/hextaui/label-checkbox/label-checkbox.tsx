@@ -1,4 +1,4 @@
-import { Checkbox } from "./label-checkbox"
+import { Checkbox } from "@reg/hextaui/checkbox/checkbox"
 import { Label } from "@reg/hextaui/label/label"
 
 export function LabelCheckbox() {

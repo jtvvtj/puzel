@@ -1,11 +1,6 @@
 import { IconPlus } from "@tabler/icons-react"
 
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarImage,
-} from "./item-avatar"
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@reg/hextaui/avatar/avatar"
 import { Button } from "@reg/hextaui/button/button"
 import {
   Item,

@@ -3,12 +3,7 @@
 import { Form } from "@base-ui/react/form"
 
 import { Button } from "@reg/hextaui/button/button"
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from "./select-field"
+import { Field, FieldDescription, FieldError, FieldLabel } from "@reg/hextaui/field/field"
 import {
   Select,
   SelectContent,

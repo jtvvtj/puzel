@@ -22,7 +22,8 @@
   ],
   "registryDependencies": [
     "hextaui/button",
-    "hextaui/item"
+    "hextaui/item",
+    "hextaui/avatar"
   ],
   "props": {},
   "defaultProps": {},

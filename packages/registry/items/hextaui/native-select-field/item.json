@@ -22,7 +22,8 @@
   ],
   "registryDependencies": [
     "hextaui/button",
-    "hextaui/native-select"
+    "hextaui/native-select",
+    "hextaui/field"
   ],
   "props": {},
   "defaultProps": {},

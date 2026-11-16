@@ -19,7 +19,8 @@
   ],
   "dependencies": [],
   "registryDependencies": [
-    "hextaui/label"
+    "hextaui/label",
+    "hextaui/checkbox"
   ],
   "props": {},
   "defaultProps": {},
