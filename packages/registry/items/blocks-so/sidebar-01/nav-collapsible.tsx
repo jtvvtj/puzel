@@ -32,27 +32,24 @@ export function NavCollapsible({
         <Collapsible className="group/collapsible" defaultOpen>
           <SidebarGroup>
             <SidebarGroupLabel
+              asChild
               className="text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-              render={<CollapsibleTrigger />}
             >
-              Favorites
-              <ChevronDown className="ml-auto transition-transform group-data-open/collapsible:rotate-180" />
+              <CollapsibleTrigger>
+                Favorites
+                <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
+              </CollapsibleTrigger>
             </SidebarGroupLabel>
             <CollapsibleContent>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {favorites.map((item) => (
                     <SidebarMenuItem key={item.id}>
-                      <SidebarMenuButton
-                        render={
-                          <a
-                            className="flex items-center gap-3"
-                            href={item.href}
-                          />
-                        }
-                      >
-                        <div className={`h-3 w-3 rounded ${item.color}`} />
-                        <span>{item.title}</span>
+                      <SidebarMenuButton asChild>
+                        <a className="flex items-center gap-3" href={item.href}>
+                          <div className={`h-3 w-3 rounded ${item.color}`} />
+                          <span>{item.title}</span>
+                        </a>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}
@@ -73,11 +70,13 @@ export function NavCollapsible({
             <Collapsible className="group/collapsible" key={label}>
               <SidebarGroup>
                 <SidebarGroupLabel
+                  asChild
                   className="text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                  render={<CollapsibleTrigger />}
                 >
-                  {label}
-                  <ChevronDown className="ml-auto transition-transform group-data-open/collapsible:rotate-180" />
+                  <CollapsibleTrigger>
+                    {label}
+                    <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
+                  </CollapsibleTrigger>
                 </SidebarGroupLabel>
                 <CollapsibleContent>
                   <SidebarGroupContent>

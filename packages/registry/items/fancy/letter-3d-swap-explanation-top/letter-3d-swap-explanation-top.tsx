@@ -14,7 +14,7 @@ interface AxisHelperProps {
   axisLength: number
 }
 
-export const AxisHelper = ({ axisLength }: AxisHelperProps) => {
+export const AxisHelper = ({ axisLength = 200 }: Partial<AxisHelperProps>) => {
   // Arrowhead size
   const arrowSize = 12
 
