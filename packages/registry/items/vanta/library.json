@@ -1,0 +1,9 @@
+{
+  "library": "vanta",
+  "title": "Vanta.js",
+  "url": "https://www.vantajs.com",
+  "repo": "https://github.com/tengbao/vanta",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Fondos animados 3D/WebGL de Vanta.js (three.js) envueltos en componentes React. topology y trunk quedan fuera: dependen de p5, que no está instalado."
+}

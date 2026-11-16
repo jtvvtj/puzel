@@ -1,0 +1,72 @@
+{
+  "name": "rings",
+  "title": "Vanta Anillos",
+  "description": "Anillos concéntricos de colores que giran en 3D.",
+  "library": "vanta",
+  "categories": [
+    "background",
+    "effect",
+    "3d"
+  ],
+  "tags": [
+    "vanta",
+    "three",
+    "webgl",
+    "fondo animado",
+    "anillos",
+    "círculos",
+    "geométrico"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VantaRings",
+  "files": [
+    "rings.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "vanta",
+    "three"
+  ],
+  "registryDependencies": [
+    "vanta/use-vanta"
+  ],
+  "props": {
+    "backgroundColor": {
+      "type": "color",
+      "label": "Color de fondo",
+      "default": "#202428"
+    },
+    "color": {
+      "type": "color",
+      "label": "Color",
+      "default": "#88ff00"
+    },
+    "mouseControls": {
+      "type": "boolean",
+      "label": "Reacciona al mouse",
+      "default": true
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.vantajs.com/?effect=rings",
+    "repo": "https://github.com/tengbao/vanta",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Teng Bao"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,106 @@
+{
+  "name": "clouds",
+  "title": "Vanta Nubes",
+  "description": "Cielo con nubes volumétricas y sol, renderizado con raymarching en un shader.",
+  "library": "vanta",
+  "categories": [
+    "background",
+    "effect",
+    "3d"
+  ],
+  "tags": [
+    "vanta",
+    "three",
+    "webgl",
+    "fondo animado",
+    "nubes",
+    "cielo",
+    "sol",
+    "shader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VantaClouds",
+  "files": [
+    "clouds.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "vanta",
+    "three"
+  ],
+  "registryDependencies": [
+    "vanta/use-vanta"
+  ],
+  "props": {
+    "backgroundColor": {
+      "type": "color",
+      "label": "Color de fondo",
+      "default": "#ffffff"
+    },
+    "skyColor": {
+      "type": "color",
+      "label": "Cielo",
+      "default": "#68b8d7"
+    },
+    "cloudColor": {
+      "type": "color",
+      "label": "Nubes",
+      "default": "#adc1de"
+    },
+    "cloudShadowColor": {
+      "type": "color",
+      "label": "Sombra de nubes",
+      "default": "#183550"
+    },
+    "sunColor": {
+      "type": "color",
+      "label": "Sol",
+      "default": "#ff9919"
+    },
+    "sunGlareColor": {
+      "type": "color",
+      "label": "Destello del sol",
+      "default": "#ff6633"
+    },
+    "sunlightColor": {
+      "type": "color",
+      "label": "Luz solar",
+      "default": "#ff9933"
+    },
+    "speed": {
+      "type": "number",
+      "label": "Velocidad",
+      "default": 1,
+      "min": 0,
+      "max": 5,
+      "step": 0.1
+    },
+    "mouseControls": {
+      "type": "boolean",
+      "label": "Reacciona al mouse",
+      "default": true
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.vantajs.com/?effect=clouds",
+    "repo": "https://github.com/tengbao/vanta",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Teng Bao"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
