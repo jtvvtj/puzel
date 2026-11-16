@@ -5,7 +5,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from '@reg/watermelon/pagination/pagination';
+} from '@reg/shadcn/pagination/pagination';
 
 const Pagination1 = () => {
   return (

@@ -13,7 +13,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from "@reg/watermelon/agndex-dashboard/sidebar"
+} from "@reg/shadcn/sidebar/sidebar"
 
 import {
   IconMailFilled,

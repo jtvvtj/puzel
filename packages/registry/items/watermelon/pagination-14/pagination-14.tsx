@@ -9,7 +9,7 @@ import {
   PaginationContent,
   PaginationItem,
   PaginationLink,
-} from '@reg/watermelon/pagination/pagination';
+} from '@reg/shadcn/pagination/pagination';
 import {
   Select,
   SelectContent,

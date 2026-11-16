@@ -1,5 +1,5 @@
 import { AppSidebar } from "./project-management-dashboard";
-import { SidebarInset, SidebarProvider, SidebarTrigger, useSidebar } from "@reg/watermelon/agndex-dashboard/sidebar";
+import { SidebarInset, SidebarProvider, SidebarTrigger, useSidebar } from "@reg/shadcn/sidebar/sidebar";
 
 const DashboardHeader = () => {
   const { open, isMobile, openMobile } = useSidebar();

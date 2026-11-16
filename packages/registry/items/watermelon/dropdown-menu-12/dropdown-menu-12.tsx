@@ -28,7 +28,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from '@reg/watermelon/dropdown-menu/dropdown-menu';
+} from '@reg/shadcn/dropdown-menu/dropdown-menu';
 
 const DropdownMenu12 = () => {
   return (

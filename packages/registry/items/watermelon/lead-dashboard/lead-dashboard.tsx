@@ -12,7 +12,7 @@ import {
   SidebarFooter,
   SidebarHeader,
   SidebarTrigger,
-} from "@reg/watermelon/agndex-dashboard/sidebar"
+} from "@reg/shadcn/sidebar/sidebar"
 import {
   Collapsible,
   CollapsibleContent,
@@ -27,7 +27,7 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
-} from "@reg/watermelon/agndex-dashboard/sidebar"
+} from "@reg/shadcn/sidebar/sidebar"
 
 import { data } from "./data"
 

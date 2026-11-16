@@ -15,7 +15,7 @@ import {
     SelectSeparator,
     SelectValue,
 } from "@reg/watermelon/select/select"
-import { SidebarTrigger } from "@reg/watermelon/agndex-dashboard/sidebar"
+import { SidebarTrigger } from "@reg/shadcn/sidebar/sidebar"
 import { ModeToggle } from "./mode-toggle"
 import {
     Dialog,

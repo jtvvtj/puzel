@@ -45,7 +45,7 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@reg/watermelon/dropdown-menu/dropdown-menu"
-import { SidebarTrigger, useSidebar } from "@reg/watermelon/agndex-dashboard/sidebar"
+import { SidebarTrigger, useSidebar } from "@reg/shadcn/sidebar/sidebar"
 import { InvoiceCard } from "./invoice-card"
 import { Separator } from '@reg/watermelon/separator/separator'
 import { invoices } from "./data"

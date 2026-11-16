@@ -18,7 +18,7 @@
   "dependencies": [],
   "registryDependencies": [
     "watermelon/button",
-    "watermelon/pagination"
+    "shadcn/pagination"
   ],
   "props": {},
   "defaultProps": {},

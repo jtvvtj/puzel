@@ -1,5 +1,5 @@
 import { Separator } from "@reg/watermelon/separator/separator"
-import { SidebarTrigger } from "@reg/watermelon/agndex-dashboard/sidebar"
+import { SidebarTrigger } from "@reg/shadcn/sidebar/sidebar"
 
 export function SiteHeader() {
   return (

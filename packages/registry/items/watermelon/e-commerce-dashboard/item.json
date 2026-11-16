@@ -30,14 +30,14 @@
     "sonner"
   ],
   "registryDependencies": [
-    "watermelon/agndex-dashboard",
     "watermelon/avatar",
     "watermelon/badge",
     "watermelon/card",
     "watermelon/dropdown-menu",
     "watermelon/select",
     "watermelon/separator",
-    "watermelon/table"
+    "watermelon/table",
+    "shadcn/sidebar"
   ],
   "props": {
     "currentView": {

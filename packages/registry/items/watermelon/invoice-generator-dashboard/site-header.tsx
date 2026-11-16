@@ -8,7 +8,7 @@ import {
 } from "@reg/watermelon/breadcrumb/breadcrumb";
 import { Button } from "@reg/watermelon/button/button";
 import { Separator } from "@reg/watermelon/separator/separator";
-import { SidebarTrigger } from "@reg/watermelon/agndex-dashboard/sidebar";
+import { SidebarTrigger } from "@reg/shadcn/sidebar/sidebar";
 import { Eye, EyeOff, Save, Send } from "lucide-react";
 import { ModeToggle } from "./mode-toggle";
 import {

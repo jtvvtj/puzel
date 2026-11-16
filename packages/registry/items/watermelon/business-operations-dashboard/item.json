@@ -29,7 +29,6 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "watermelon/agndex-dashboard",
     "watermelon/avatar",
     "watermelon/button",
     "watermelon/card",
@@ -40,7 +39,8 @@
     "watermelon/popover",
     "watermelon/separator",
     "watermelon/tabs",
-    "watermelon/textarea"
+    "watermelon/textarea",
+    "shadcn/sidebar"
   ],
   "props": {},
   "defaultProps": {},

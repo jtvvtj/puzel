@@ -28,7 +28,6 @@
     "next-themes"
   ],
   "registryDependencies": [
-    "watermelon/agndex-dashboard",
     "watermelon/breadcrumb",
     "watermelon/button",
     "watermelon/dialog",
@@ -38,7 +37,8 @@
     "watermelon/popover",
     "watermelon/select",
     "watermelon/separator",
-    "watermelon/textarea"
+    "watermelon/textarea",
+    "shadcn/sidebar"
   ],
   "props": {
     "currentView": {

@@ -30,7 +30,6 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "watermelon/agndex-dashboard",
     "watermelon/avatar",
     "watermelon/breadcrumb",
     "watermelon/button",
@@ -40,10 +39,11 @@
     "watermelon/dropdown-menu",
     "watermelon/input",
     "watermelon/label",
-    "watermelon/pagination",
     "watermelon/popover",
     "watermelon/select",
-    "watermelon/table"
+    "watermelon/table",
+    "shadcn/sidebar",
+    "shadcn/pagination"
   ],
   "props": {},
   "defaultProps": {},

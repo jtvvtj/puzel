@@ -19,7 +19,7 @@
     "@tabler/icons-react"
   ],
   "registryDependencies": [
-    "watermelon/pagination"
+    "shadcn/pagination"
   ],
   "props": {},
   "defaultProps": {},

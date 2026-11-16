@@ -21,7 +21,7 @@ import {
     LogOut,
 } from "lucide-react"
 import React from "react"
-import { SidebarTrigger } from "@reg/watermelon/agndex-dashboard/sidebar"
+import { SidebarTrigger } from "@reg/shadcn/sidebar/sidebar"
 import {
     Popover,
     PopoverContent,

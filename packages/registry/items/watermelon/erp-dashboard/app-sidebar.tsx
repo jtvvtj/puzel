@@ -30,7 +30,7 @@ import {
   SidebarMenuItem,
   SidebarRail,
   SidebarTrigger,
-} from "@reg/watermelon/agndex-dashboard/sidebar"
+} from "@reg/shadcn/sidebar/sidebar"
 import { sidebarData } from "./data"
 import { Button } from "@reg/watermelon/button/button"
 import { Input } from "@reg/watermelon/input/input"

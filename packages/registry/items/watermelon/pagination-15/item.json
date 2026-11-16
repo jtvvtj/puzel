@@ -20,9 +20,9 @@
   ],
   "registryDependencies": [
     "watermelon/label",
-    "watermelon/pagination",
     "watermelon/select",
-    "watermelon/tooltip"
+    "watermelon/tooltip",
+    "shadcn/pagination"
   ],
   "props": {},
   "defaultProps": {},

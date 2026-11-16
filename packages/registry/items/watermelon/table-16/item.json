@@ -19,8 +19,8 @@
   "dependencies": [],
   "registryDependencies": [
     "watermelon/badge",
-    "watermelon/pagination",
-    "watermelon/table"
+    "watermelon/table",
+    "shadcn/pagination"
   ],
   "props": {},
   "defaultProps": {},

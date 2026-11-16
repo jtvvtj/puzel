@@ -4,7 +4,7 @@ import { AppSidebar } from "./issue-tracking"
 import {
     SidebarInset,
     SidebarProvider,
-} from "@reg/watermelon/agndex-dashboard/sidebar"
+} from "@reg/shadcn/sidebar/sidebar"
 
 export const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
     return (

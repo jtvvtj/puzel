@@ -27,7 +27,6 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "watermelon/agndex-dashboard",
     "watermelon/avatar",
     "watermelon/badge",
     "watermelon/button",
@@ -40,7 +39,8 @@
     "watermelon/radio-group",
     "watermelon/select",
     "watermelon/sheet",
-    "watermelon/tabs"
+    "watermelon/tabs",
+    "shadcn/sidebar"
   ],
   "props": {
     "children": {
