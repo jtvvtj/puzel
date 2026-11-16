@@ -24,7 +24,7 @@ import {
   SidebarHeader,
   SidebarMenuButton,
   SidebarRail,
-} from "@reg/watermelon/agndex-dashboard/sidebar";
+} from "@reg/shadcn/sidebar/sidebar";
 import { NavReporting } from "./nav-reporting";
 import { NavSecondary } from "./nav-secondary";
 import { NavTeams } from "./nav-teams";

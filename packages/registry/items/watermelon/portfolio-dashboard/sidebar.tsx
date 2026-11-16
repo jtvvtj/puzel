@@ -28,7 +28,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from "./sidebar";
+} from "@reg/shadcn/sidebar/sidebar";
 import { Button } from "@reg/watermelon/button/button";
 import { Card } from "@reg/watermelon/card/card";
 import { ThemeToggle } from "./theme-toggle";

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { MemoryRouter } from 'react-router-dom'
 import DashboardLayout from '@reg/watermelon/sales-dashboard/dashboardLayout'
 import { DealsBoardView } from '@reg/watermelon/sales-dashboard/dealsboardView'
 import { CompanyView } from '@reg/watermelon/sales-dashboard/sales-dashboard'
@@ -17,9 +18,12 @@ export default function SalesDashboardDemo() {
         }
     };
 
+    // el dashboard usa useLocation (react-router): fuera de una app necesita un router en memoria
     return (
-        <DashboardLayout onNavigate={setCurrentView} currentView={currentView}>
-            {renderContent()}
-        </DashboardLayout>
+        <MemoryRouter>
+            <DashboardLayout onNavigate={setCurrentView} currentView={currentView}>
+                {renderContent()}
+            </DashboardLayout>
+        </MemoryRouter>
     )
 }

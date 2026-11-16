@@ -1,5 +1,5 @@
 import { Bell, ChevronDown, CommandIcon, Search } from "lucide-react";
-import { SidebarTrigger } from "./sidebar";
+import { SidebarTrigger } from "@reg/shadcn/sidebar/sidebar";
 import { Input } from "@reg/watermelon/input/input";
 import { Button } from "@reg/watermelon/button/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@reg/watermelon/avatar/avatar";

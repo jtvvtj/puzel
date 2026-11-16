@@ -40,7 +40,6 @@
     "licenseKind": "permissive",
     "author": "Preet Suthar"
   },
-  "status": "broken",
-  "addedAt": "2026-11-16",
-  "smokeError": "ErrorBoundary: The requested module '/@fs/ruta/al/proyecto/packages/registry/items/hextaui/select-field/select-field.tsx' does not provide an export named 'Field'"
+  "status": "ok",
+  "addedAt": "2026-11-16"
 }

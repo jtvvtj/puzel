@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { MemoryRouter } from 'react-router-dom'
 import { DashboardLayout } from '@reg/watermelon/incident-management/dashboardLayout'
 import { ActiveStreamViews } from '@reg/watermelon/incident-management/incident-management'
 
@@ -14,9 +15,12 @@ export default function IncidentManagementDashboardDemo() {
         }
     };
 
+    // el dashboard usa useLocation (react-router): fuera de una app necesita un router en memoria
     return (
-        <DashboardLayout onNavigate={setCurrentView} currentView={currentView}>
-            {renderContent()}
-        </DashboardLayout>
+        <MemoryRouter>
+            <DashboardLayout onNavigate={setCurrentView} currentView={currentView}>
+                {renderContent()}
+            </DashboardLayout>
+        </MemoryRouter>
     )
 }

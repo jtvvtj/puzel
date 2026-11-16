@@ -2,7 +2,7 @@
 
 import { Wallet } from 'lucide-react';
 
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@reg/watermelon/agndex-dashboard/sidebar';
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@reg/shadcn/sidebar/sidebar';
 import { Button } from '@reg/watermelon/button/button';
 import {
   Dialog,
