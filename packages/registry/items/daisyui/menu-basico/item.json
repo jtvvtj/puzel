@@ -1,0 +1,49 @@
+{
+  "name": "menu-basico",
+  "title": "Menú: Menu",
+  "description": "Menú de daisyUI (Menu). Menu is used to display a list of links vertically or horizontally.",
+  "library": "daisyui",
+  "categories": [
+    "menu",
+    "navigation"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "menu"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "MenuBasico",
+  "files": [
+    "menu-basico.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Item 1"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/menu/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

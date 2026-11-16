@@ -1,0 +1,42 @@
+{
+  "name": "avatar-in-custom-sizes",
+  "title": "Avatar: Avatar in custom sizes",
+  "description": "Avatar de daisyUI (Avatar). Avatars are used to show a thumbnail representation of an individual or business in the interface.",
+  "library": "daisyui",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "avatar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "AvatarInCustomSizes",
+  "files": [
+    "avatar-in-custom-sizes.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/avatar/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

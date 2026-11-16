@@ -1,0 +1,48 @@
+{
+  "name": "countdown-clock-countdown",
+  "title": "Cuenta regresiva: Clock countdown",
+  "description": "Cuenta regresiva de daisyUI (Countdown). Countdown gives you a transition effect when you change a number between 0 to 999.",
+  "library": "daisyui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "countdown"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CountdownClockCountdown",
+  "files": [
+    "countdown-clock-countdown.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "10"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/countdown/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

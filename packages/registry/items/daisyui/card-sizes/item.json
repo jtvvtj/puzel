@@ -1,0 +1,58 @@
+{
+  "name": "card-sizes",
+  "title": "Tarjeta: Card sizes",
+  "description": "Tarjeta de daisyUI (Card). Cards are used to group and display content in a way that is easily readable.",
+  "library": "daisyui",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSizes",
+  "files": [
+    "card-sizes.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Xsmall Card"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "A card component has a figure, a body part, and inside body there are title and actions parts"
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Buy Now"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/card/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

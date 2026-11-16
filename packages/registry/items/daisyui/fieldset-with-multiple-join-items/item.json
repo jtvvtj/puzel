@@ -1,0 +1,48 @@
+{
+  "name": "fieldset-with-multiple-join-items",
+  "title": "Fieldset: Fieldset with multiple join items",
+  "description": "Fieldset de daisyUI (Fieldset). Fieldset is a container for grouping related form elements. It includes fieldset-legend as a title and label as a description.",
+  "library": "daisyui",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "fieldset"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FieldsetWithMultipleJoinItems",
+  "files": [
+    "fieldset-with-multiple-join-items.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "save"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/fieldset/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

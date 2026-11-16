@@ -1,0 +1,48 @@
+{
+  "name": "mockup-window-window-mockup-with-border",
+  "title": "Maqueta de ventana: window mockup with border",
+  "description": "Maqueta de ventana de daisyUI (Window mockup). Window mockup shows a box that looks like an operating system window.",
+  "library": "daisyui",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "mockup-window"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "MockupWindowWindowMockupWithBorder",
+  "files": [
+    "mockup-window-window-mockup-with-border.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hello!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/mockup-window/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

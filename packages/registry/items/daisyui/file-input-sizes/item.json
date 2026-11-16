@@ -1,0 +1,42 @@
+{
+  "name": "file-input-sizes",
+  "title": "Selector de archivo: Sizes",
+  "description": "Selector de archivo de daisyUI (File Input). File Input is an input field for uploading files.",
+  "library": "daisyui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "file-input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FileInputSizes",
+  "files": [
+    "file-input-sizes.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/file-input/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

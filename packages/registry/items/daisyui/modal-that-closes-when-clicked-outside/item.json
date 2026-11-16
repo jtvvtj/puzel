@@ -1,0 +1,53 @@
+{
+  "name": "modal-that-closes-when-clicked-outside",
+  "title": "Modal: Modal that closes when clicked outside",
+  "description": "Modal de daisyUI (Modal). Modal works with a hidden checkbox and labels can toggle the checkbox so we can use another label tag with 'modal-backdrop' class that covers the screen so we can close the modal when clicked outside. Modal is used to show a dialog or a box when you click a button.",
+  "library": "daisyui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "modal"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ModalThatClosesWhenClickedOutside",
+  "files": [
+    "modal-that-closes-when-clicked-outside.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Hello!"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "This modal works with a hidden checkbox!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/modal/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

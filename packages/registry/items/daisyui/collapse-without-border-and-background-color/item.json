@@ -1,0 +1,49 @@
+{
+  "name": "collapse-without-border-and-background-color",
+  "title": "Colapsable: Without border and background color",
+  "description": "Colapsable de daisyUI (Collapse). Collapse is used for showing and hiding content.",
+  "library": "daisyui",
+  "categories": [
+    "faq",
+    "list"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "collapse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CollapseWithoutBorderAndBackgroundColor",
+  "files": [
+    "collapse-without-border-and-background-color.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Click the \"Sign Up\" button in the top right corner and follow the registration process."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/collapse/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

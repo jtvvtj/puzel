@@ -1,0 +1,48 @@
+{
+  "name": "badge-with-soft-style",
+  "title": "Badge: Badge with soft style",
+  "description": "Badge de daisyUI (Badge). Badges are used to inform the user of the status of specific data.",
+  "library": "daisyui",
+  "categories": [
+    "badge"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "badge"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "BadgeWithSoftStyle",
+  "files": [
+    "badge-with-soft-style.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Secondary"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/badge/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

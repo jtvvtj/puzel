@@ -1,0 +1,48 @@
+{
+  "name": "list-third-column-wraps-to-next-row",
+  "title": "Lista: List (third column wraps to next row)",
+  "description": "Lista de daisyUI (List). List is a vertical layout to display information in rows.",
+  "library": "daisyui",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "list"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ListThirdColumnWrapsToNextRow",
+  "files": [
+    "list-third-column-wraps-to-next-row.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "\"Remaining Reason\" became an instant hit, praised for its haunting sound and emotional depth. A viral performance brought it widespread recognition, making it one of Dio Lupa’s most iconic tracks."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/list/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

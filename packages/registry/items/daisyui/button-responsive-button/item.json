@@ -1,0 +1,48 @@
+{
+  "name": "button-responsive-button",
+  "title": "Botón: Responsive button",
+  "description": "Botón de daisyUI (Button). This button will have different sizes on different browser viewpoints. Buttons allow the user to take actions or make choices.",
+  "library": "daisyui",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonResponsiveButton",
+  "files": [
+    "button-responsive-button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Responsive"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/button/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

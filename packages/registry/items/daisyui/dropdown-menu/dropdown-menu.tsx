@@ -1,0 +1,26 @@
+export interface DropdownMenuProps {
+  /** Texto */
+  text?: string
+  /** Clase CSS */
+  className?: string
+}
+
+export function DropdownMenu({ text = "Item 1", className }: DropdownMenuProps) {
+  return (
+    <div
+      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      style={{ display: "contents" }}
+    >
+      <div className="dropdown">
+        <div tabIndex={0} role="button" className="btn m-1">Click</div>
+        <ul
+          tabIndex={-1}
+          className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm"
+        >
+          <li><a>{text}</a></li>
+          <li><a>Item 2</a></li>
+        </ul>
+      </div>
+    </div>
+  )
+}

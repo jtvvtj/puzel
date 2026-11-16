@@ -1,0 +1,48 @@
+{
+  "name": "modal-using-anchor-link",
+  "title": "Modal: Modal using anchor link",
+  "description": "Modal de daisyUI (Modal). Modal is used to show a dialog or a box when you click a button.",
+  "library": "daisyui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "modal"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ModalUsingAnchorLink",
+  "files": [
+    "modal-using-anchor-link.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Hello!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/modal/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

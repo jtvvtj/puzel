@@ -1,0 +1,49 @@
+{
+  "name": "accordion-using-accordion-and-join-together",
+  "title": "Acordeón: Using Accordion and Join together",
+  "description": "Acordeón de daisyUI (Accordion). To join the items together and handle border radius automatically. Accordion is used for showing and hiding content but only one item can stay open at a time.",
+  "library": "daisyui",
+  "categories": [
+    "faq",
+    "list"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "accordion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "AccordionUsingAccordionAndJoinTogether",
+  "files": [
+    "accordion-using-accordion-and-join-together.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Click on \"Forgot Password\" on the login page and follow the instructions sent to your email."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/accordion/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

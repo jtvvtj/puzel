@@ -1,0 +1,49 @@
+{
+  "name": "validator-phone-number-requirement-validator",
+  "title": "Validador: Phone Number requirement validator",
+  "description": "Validador de daisyUI (Validator). Validator class changes the color of form elements to error or success based on input's validation rules.",
+  "library": "daisyui",
+  "categories": [
+    "form",
+    "input"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "validator"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ValidatorPhoneNumberRequirementValidator",
+  "files": [
+    "validator-phone-number-requirement-validator.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Must be 10 digits"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/validator/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

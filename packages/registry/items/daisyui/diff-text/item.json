@@ -1,0 +1,48 @@
+{
+  "name": "diff-text",
+  "title": "Comparador: Diff text",
+  "description": "Comparador de daisyUI (Diff). Diff component shows a side-by-side comparison of two items.",
+  "library": "daisyui",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "diff"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "DiffText",
+  "files": [
+    "diff-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "DAISY"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/diff/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

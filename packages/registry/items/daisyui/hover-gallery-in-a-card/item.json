@@ -1,0 +1,48 @@
+{
+  "name": "hover-gallery-in-a-card",
+  "title": "Galería hover: Hover Gallery in a card",
+  "description": "Galería hover de daisyUI (Hover Gallery). Hover Gallery is container of images. The first image is visible by default and when we hover it horizontally, other images show up. Hover Gallery is useful for product cards in ecommerce sites, portfolios or in image galleries. Hover Gallery can include up to 10 images.",
+  "library": "daisyui",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "hover-gallery"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "HoverGalleryInACard",
+  "files": [
+    "hover-gallery-in-a-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "High Quality classic cap hat with stitch logo"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/hover-gallery/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
