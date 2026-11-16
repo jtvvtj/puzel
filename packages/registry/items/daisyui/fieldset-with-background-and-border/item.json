@@ -1,0 +1,48 @@
+{
+  "name": "fieldset-with-background-and-border",
+  "title": "Fieldset: Fieldset with background and border",
+  "description": "Fieldset de daisyUI (Fieldset). Fieldset is a container for grouping related form elements. It includes fieldset-legend as a title and label as a description.",
+  "library": "daisyui",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "fieldset"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FieldsetWithBackgroundAndBorder",
+  "files": [
+    "fieldset-with-background-and-border.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "You can edit page title later on from settings"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/fieldset/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

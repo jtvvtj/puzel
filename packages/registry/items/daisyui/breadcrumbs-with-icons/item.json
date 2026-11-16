@@ -1,0 +1,48 @@
+{
+  "name": "breadcrumbs-with-icons",
+  "title": "Migas de pan: Breadcrumbs with icons",
+  "description": "Migas de pan de daisyUI (Breadcrumbs). Breadcrumbs helps users to navigate through the website.",
+  "library": "daisyui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "breadcrumbs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "BreadcrumbsWithIcons",
+  "files": [
+    "breadcrumbs-with-icons.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Documents"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/breadcrumbs/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

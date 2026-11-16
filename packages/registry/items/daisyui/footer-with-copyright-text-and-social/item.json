@@ -1,0 +1,48 @@
+{
+  "name": "footer-with-copyright-text-and-social",
+  "title": "Footer: Footer with copyright text and social icons",
+  "description": "Footer de daisyUI (Footer). Footer can contain logo, copyright notice, and links to other pages.",
+  "library": "daisyui",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "footer"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FooterWithCopyrightTextAndSocial",
+  "files": [
+    "footer-with-copyright-text-and-social.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Copyright © {new Date().getFullYear()} - All right reserved"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/footer/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

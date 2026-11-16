@@ -1,0 +1,48 @@
+{
+  "name": "fieldset-login-form-with-fieldset",
+  "title": "Fieldset: Login form with fieldset",
+  "description": "Fieldset de daisyUI (Fieldset). Add proper id and for attributes for accessibility. The id must be unique and depends on your context.. Fieldset is a container for grouping related form elements. It includes fieldset-legend as a title and label as a description.",
+  "library": "daisyui",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "fieldset"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FieldsetLoginFormWithFieldset",
+  "files": [
+    "fieldset-login-form-with-fieldset.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Login"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/fieldset/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

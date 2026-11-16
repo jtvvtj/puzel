@@ -1,0 +1,43 @@
+{
+  "name": "filter-using-html-form-checkboxes-and-a",
+  "title": "Filtro: Filter using HTML form, checkboxes, and a reset button",
+  "description": "Filtro de daisyUI (Filter). For having multiple choices, use checkboxes.. Filter is a group of radio buttons. Choosing one of the options will hide the others and shows a reset button next to the chosen option.",
+  "library": "daisyui",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "filter"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FilterUsingHtmlFormCheckboxesAndA",
+  "files": [
+    "filter-using-html-form-checkboxes-and-a.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/filter/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

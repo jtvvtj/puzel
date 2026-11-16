@@ -1,0 +1,42 @@
+{
+  "name": "textarea-basico",
+  "title": "Área de texto: Textarea",
+  "description": "Área de texto de daisyUI (Textarea). Textarea allows users to enter text in multiple lines.",
+  "library": "daisyui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "textarea"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TextareaBasico",
+  "files": [
+    "textarea-basico.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/textarea/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

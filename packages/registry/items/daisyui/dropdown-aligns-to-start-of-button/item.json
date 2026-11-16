@@ -1,0 +1,48 @@
+{
+  "name": "dropdown-aligns-to-start-of-button",
+  "title": "Desplegable: Dropdown / aligns to start of button horizontally",
+  "description": "Desplegable de daisyUI (Dropdown). Dropdown can open a menu or any other element when the button is clicked.",
+  "library": "daisyui",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "dropdown"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "DropdownAlignsToStartOfButton",
+  "files": [
+    "dropdown-aligns-to-start-of-button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Item 1"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/dropdown/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "timeline-with-text-on-both-sides-and",
+  "title": "Línea de tiempo: Timeline with text on both sides and icon",
+  "description": "Línea de tiempo de daisyUI (Timeline). Timeline component shows a list of events in chronological order.",
+  "library": "daisyui",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "timeline"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TimelineWithTextOnBothSidesAnd",
+  "files": [
+    "timeline-with-text-on-both-sides-and.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "First Macintosh computer"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/timeline/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

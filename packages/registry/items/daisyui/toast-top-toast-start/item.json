@@ -1,0 +1,48 @@
+{
+  "name": "toast-top-toast-start",
+  "title": "Toast: toast-top toast-start",
+  "description": "Toast de daisyUI (Toast). Toast is a wrapper to stack elements, positioned on the corner of page.",
+  "library": "daisyui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "toast"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ToastTopToastStart",
+  "files": [
+    "toast-top-toast-start.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Message sent successfully."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/toast/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

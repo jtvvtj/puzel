@@ -1,0 +1,42 @@
+{
+  "name": "hover-gallery-basico",
+  "title": "Galería hover: Hover Gallery",
+  "description": "Galería hover de daisyUI (Hover Gallery). Move your mouse on the image horizontally. Hover Gallery is container of images. The first image is visible by default and when we hover it horizontally, other images show up. Hover Gallery is useful for product cards in ecommerce sites, portfolios or in image galleries. Hover Gallery can include up to 10 images.",
+  "library": "daisyui",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "hover-gallery"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "HoverGalleryBasico",
+  "files": [
+    "hover-gallery-basico.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/hover-gallery/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

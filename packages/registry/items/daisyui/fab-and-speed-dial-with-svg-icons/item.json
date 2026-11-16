@@ -1,0 +1,42 @@
+{
+  "name": "fab-and-speed-dial-with-svg-icons",
+  "title": "Botón flotante: FAB and Speed Dial with SVG icons",
+  "description": "Botón flotante de daisyUI (FAB / Speed Dial). FAB (Floating Action Button) stays in the bottom corner of screen. It includes a focusable and accessible element with button role. Clicking or focusing it shows additional buttons (known as Speed Dial buttons) in a vertical arrangement or a flower shape (quarter circle).",
+  "library": "daisyui",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "fab"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FabAndSpeedDialWithSvgIcons",
+  "files": [
+    "fab-and-speed-dial-with-svg-icons.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/fab/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

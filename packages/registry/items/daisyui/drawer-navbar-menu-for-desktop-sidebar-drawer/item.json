@@ -1,0 +1,49 @@
+{
+  "name": "drawer-navbar-menu-for-desktop-sidebar-drawer",
+  "title": "Panel lateral: Navbar menu for desktop + sidebar drawer for mobile",
+  "description": "Panel lateral de daisyUI (Drawer sidebar). Change screen size to show/hide menu. Drawer is a grid layout that can show/hide a sidebar on the left or right side of the page.",
+  "library": "daisyui",
+  "categories": [
+    "navigation",
+    "layout"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "drawer"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "DrawerNavbarMenuForDesktopSidebarDrawer",
+  "files": [
+    "drawer-navbar-menu-for-desktop-sidebar-drawer.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Sidebar Item 1"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/drawer/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

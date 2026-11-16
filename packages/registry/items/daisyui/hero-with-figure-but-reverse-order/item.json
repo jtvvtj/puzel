@@ -1,0 +1,58 @@
+{
+  "name": "hero-with-figure-but-reverse-order",
+  "title": "Hero: Hero with figure but reverse order",
+  "description": "Hero de daisyUI (Hero). Hero is a component for displaying a large box or image with a title and description.",
+  "library": "daisyui",
+  "categories": [
+    "hero"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "hero"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "HeroWithFigureButReverseOrder",
+  "files": [
+    "hero-with-figure-but-reverse-order.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Box Office News!"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Provident cupiditate voluptatem et in. Quaerat fugiat ut assumenda excepturi exercitationem quasi. In deleniti eaque aut repudiandae et a id nisi."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Get Started"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/hero/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

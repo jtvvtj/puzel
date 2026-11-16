@@ -1,0 +1,9 @@
+{
+  "library": "daisyui",
+  "title": "daisyUI",
+  "url": "https://daisyui.com",
+  "repo": "https://github.com/saadeghi/daisyui",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Ejemplos HTML de la documentación de daisyUI 5 convertidos a JSX con @tgh/html2jsx. Cada item lleva en styles.css el CSS de daisyUI que usa (compilado con el plugin de daisyUI y aislado bajo .tgh-daisyui, temas light/dark incluidos). Se omiten los ejemplos que dependen de JavaScript propio, el theme-controller y calendar (cally)."
+}

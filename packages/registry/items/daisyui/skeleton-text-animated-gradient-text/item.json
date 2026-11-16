@@ -1,0 +1,48 @@
+{
+  "name": "skeleton-text-animated-gradient-text",
+  "title": "Skeleton: skeleton-text - animated gradient text",
+  "description": "Skeleton de daisyUI (Skeleton). Skeleton is a component that can be used to show a loading state of a component.",
+  "library": "daisyui",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "skeleton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SkeletonTextAnimatedGradientText",
+  "files": [
+    "skeleton-text-animated-gradient-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "AI is thinking harder..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/skeleton/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

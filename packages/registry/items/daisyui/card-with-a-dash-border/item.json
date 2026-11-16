@@ -1,0 +1,58 @@
+{
+  "name": "card-with-a-dash-border",
+  "title": "Tarjeta: Card with a dash border",
+  "description": "Tarjeta de daisyUI (Card). Cards are used to group and display content in a way that is easily readable.",
+  "library": "daisyui",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardWithADashBorder",
+  "files": [
+    "card-with-a-dash-border.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Card Title"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "A card component has a figure, a body part, and inside body there are title and actions parts"
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Buy Now"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/card/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

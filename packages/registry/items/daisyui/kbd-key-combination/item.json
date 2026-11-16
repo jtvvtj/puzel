@@ -1,0 +1,48 @@
+{
+  "name": "kbd-key-combination",
+  "title": "Tecla: Key combination",
+  "description": "Tecla de daisyUI (Kbd). Kbd is used to display keyboard shortcuts.",
+  "library": "daisyui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "kbd"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "KbdKeyCombination",
+  "files": [
+    "kbd-key-combination.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "shift"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/kbd/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

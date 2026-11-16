@@ -1,0 +1,48 @@
+{
+  "name": "indicator-for-tab",
+  "title": "Indicador: for tab",
+  "description": "Indicador de daisyUI (Indicator). Indicators are used to place an element on the corner of another element.",
+  "library": "daisyui",
+  "categories": [
+    "badge"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "indicator"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "IndicatorForTab",
+  "files": [
+    "indicator-for-tab.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Notifications"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/indicator/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "mockup-code-with-color",
+  "title": "Maqueta de código: With color",
+  "description": "Maqueta de código de daisyUI (Code mockup). Code mockup is used to show a block of code in a box that looks like a code editor.",
+  "library": "daisyui",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "mockup-code"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "MockupCodeWithColor",
+  "files": [
+    "mockup-code-with-color.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/mockup-code/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "collapse-using-details-and-summary-tag",
+  "title": "Colapsable: Collapse using details and summary tag",
+  "description": "Colapsable de daisyUI (Collapse). Collapse-open and collapse-close doesn't work with this method. You can add/remove open attribute to the details instead. Collapse is used for showing and hiding content.",
+  "library": "daisyui",
+  "categories": [
+    "faq",
+    "list"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "collapse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CollapseUsingDetailsAndSummaryTag",
+  "files": [
+    "collapse-using-details-and-summary-tag.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "How do I create an account?"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/collapse/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
