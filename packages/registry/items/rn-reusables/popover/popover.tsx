@@ -6,9 +6,12 @@
  * También exporta las primitivas `FloatingRoot` / `FloatingContent` que reutilizan
  * Tooltip, HoverCard, DropdownMenu, Select, ContextMenu y Menubar.
  */
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react'
 import { Platform, Pressable, StyleSheet, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { RADIUS, useRnTheme } from '@reg/rn-reusables/text/theme'
+
+/** Rol ARIA solo-web: react-native-web lo emite tal cual, pero los tipos de RN no lo incluyen. */
+const webRole = (r?: string) => r as never
 
 export type Side = 'top' | 'bottom'
 export type Align = 'start' | 'center' | 'end'
@@ -37,7 +40,7 @@ export function FloatingRoot({
 }) {
   const [inner, setInner] = useState(defaultOpen)
   const open = openProp ?? inner
-  const rootRef = useRef<unknown>(null)
+  const rootRef = useRef<ComponentRef<typeof View>>(null)
   const setOpen = (o: boolean) => {
     setInner(o)
     onOpenChange?.(o)
@@ -108,7 +111,7 @@ export function FloatingContent({
       ]}
     >
       <View
-        role={role}
+        role={webRole(role)}
         pointerEvents={pointerEvents}
         style={[styles.panel, { backgroundColor: c.background, borderColor: c.border }, width ? { width } : null, style]}
       >

@@ -58,7 +58,7 @@ export function InputField({ placeholder, type = 'text', value, defaultValue, on
       onChangeText={onChangeText}
       onFocus={() => setFocus(true)}
       onBlur={() => setFocus(false)}
-      style={{ flex: 1, minWidth: 0, height: '100%', fontFamily: FONT, fontSize: FS[size], color: c.foreground, outlineStyle: 'none' }}
+      style={{ flex: 1, minWidth: 0, height: '100%', fontFamily: FONT, fontSize: FS[size], color: c.foreground, ...({ outlineStyle: 'none' } as object) }}
     />
   )
 }

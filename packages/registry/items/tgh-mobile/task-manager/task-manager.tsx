@@ -41,7 +41,7 @@ export function TaskManager({ title = 'Mis tareas', subtitle = 'Viernes, 14 de n
       footer={
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, paddingBottom: 8, borderTopWidth: 1, borderTopColor: p.border, backgroundColor: p.bg }}>
           <View style={{ flex: 1, height: 48, borderRadius: 14, backgroundColor: p.surface, paddingHorizontal: 14, justifyContent: 'center' }}>
-            <TextInput value={draft} onChangeText={setDraft} onSubmitEditing={add} placeholder="Nueva tarea…" placeholderTextColor={p.muted} style={{ fontSize: 15, color: p.text, fontFamily: FONT, outlineStyle: 'none' }} />
+            <TextInput value={draft} onChangeText={setDraft} onSubmitEditing={add} placeholder="Nueva tarea…" placeholderTextColor={p.muted} style={{ fontSize: 15, color: p.text, fontFamily: FONT, ...({ outlineStyle: 'none' } as object) }} />
           </View>
           <Pressable onPress={add} style={{ width: 48, height: 48, borderRadius: 14, backgroundColor: accent, alignItems: 'center', justifyContent: 'center' }}>
             <Sym c="＋" size={22} color="#ffffff" />

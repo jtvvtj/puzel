@@ -24,5 +24,5 @@ export function Textarea({ numberOfLines = 4, style, ...props }: TextareaProps) 
 }
 
 const styles = StyleSheet.create({
-  base: { width: '100%', borderWidth: 1, borderRadius: RADIUS.md, paddingHorizontal: 12, paddingVertical: 8, fontSize: 15, textAlignVertical: 'top', outlineStyle: 'none' },
+  base: { width: '100%', borderWidth: 1, borderRadius: RADIUS.md, paddingHorizontal: 12, paddingVertical: 8, fontSize: 15, textAlignVertical: 'top', ...({ outlineStyle: 'none' } as object) },
 })

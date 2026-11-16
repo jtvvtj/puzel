@@ -3,7 +3,7 @@
  * redondeadas, relación de aspecto y respaldo si la URL falla.
  */
 import { useState } from 'react'
-import { Image as RNImage, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
+import { Image as RNImage, Text as RNText, View, type ImageStyle, type StyleProp } from 'react-native-web'
 import { FONT, RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
 const SIZES = { '2xs': 24, xs: 40, sm: 64, md: 96, lg: 128, xl: 160, '2xl': 240, full: '100%' } as const
@@ -15,7 +15,7 @@ export type ImageProps = {
   rounded?: keyof typeof RADIUS | 'none'
   /** ancho / alto, ej. 1.5 para 3:2 */
   aspectRatio?: number
-  style?: StyleProp<TextStyle>
+  style?: StyleProp<ImageStyle>
 }
 
 export function Image({

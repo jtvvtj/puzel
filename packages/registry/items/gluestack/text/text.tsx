@@ -39,7 +39,7 @@ export function Text({ children, size = 'md', bold, italic, underline, strikeThr
           textDecorationLine: deco,
         },
         highlight && { backgroundColor: '#fef08a', color: '#0a0a0a' },
-        sub && { verticalAlign: 'sub' },
+        sub && { ...({ verticalAlign: 'sub' } as object) },
         style,
       ]}
     >

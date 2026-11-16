@@ -6,6 +6,9 @@ import { useState } from 'react'
 import { Pressable, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
+/** Rol ARIA solo-web: react-native-web lo emite tal cual, pero los tipos de RN no lo incluyen. */
+const webRole = (r?: string) => r as never
+
 export type SelectOption = { label: string; value: string; isDisabled?: boolean }
 
 export type SelectProps = {
@@ -51,7 +54,7 @@ export function Select({ options = DEFAULT, placeholder = 'Selecciona un país',
       </Pressable>
       {open && (
         <View
-          role="listbox"
+          role={webRole('listbox')}
           style={{ position: 'absolute', top: 46, left: 0, right: 0, backgroundColor: c.popover, borderRadius: RADIUS.lg, borderWidth: 1, borderColor: c.border, padding: 4, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 16, shadowOffset: { width: 0, height: 8 } }}
         >
           {options.map((o) => {

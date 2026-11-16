@@ -5,9 +5,12 @@
  * PopoverCloseButton, PopoverArrow). El contenido se ancla con posición absoluta al disparador
  * (sin portal), así funciona igual en react-native-web y en nativo. Menu reutiliza estas piezas.
  */
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react'
 import { Platform, Pressable, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
+
+/** Rol ARIA solo-web: react-native-web lo emite tal cual, pero los tipos de RN no lo incluyen. */
+const webRole = (r?: string) => r as never
 
 export type Placement = 'top' | 'bottom' | 'top left' | 'top right' | 'bottom left' | 'bottom right'
 
@@ -34,7 +37,7 @@ export type PopoverProps = {
 export function Popover({ isOpen, defaultIsOpen = false, onOpen, onClose, placement = 'bottom', offset = 8, trigger, kind = 'dialog', children, style }: PopoverProps) {
   const [inner, setInner] = useState(defaultIsOpen)
   const open = isOpen ?? inner
-  const rootRef = useRef<unknown>(null)
+  const rootRef = useRef<ComponentRef<typeof View>>(null)
   const setOpen = (o: boolean) => {
     setInner(o)
     if (o) onOpen?.()
@@ -81,7 +84,7 @@ export function PopoverContent({ children, width = 300, role = 'dialog', style }
       ]}
     >
       <View
-        role={role}
+        role={webRole(role)}
         style={[
           {
             backgroundColor: c.popover,

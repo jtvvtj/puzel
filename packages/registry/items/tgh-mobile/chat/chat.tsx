@@ -55,7 +55,7 @@ export function Chat({ contactName = 'Catalina Fuentes', status = 'en línea', a
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: p.bg, borderTopWidth: 1, borderTopColor: p.border }}>
           <IconButton icon="＋" color={p.muted} size={36} />
           <View style={{ flex: 1, height: 42, borderRadius: 21, backgroundColor: p.surface, justifyContent: 'center', paddingHorizontal: 16 }}>
-            <TextInput value={text} onChangeText={setText} onSubmitEditing={send} placeholder={placeholder} placeholderTextColor={p.muted} style={{ fontSize: 15, color: p.text, fontFamily: FONT, outlineStyle: 'none' }} />
+            <TextInput value={text} onChangeText={setText} onSubmitEditing={send} placeholder={placeholder} placeholderTextColor={p.muted} style={{ fontSize: 15, color: p.text, fontFamily: FONT, ...({ outlineStyle: 'none' } as object) }} />
           </View>
           <Pressable onPress={send} style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: accent, alignItems: 'center', justifyContent: 'center' }}>
             <Sym c={text ? '➤' : '🎤'} size={17} color="#ffffff" />

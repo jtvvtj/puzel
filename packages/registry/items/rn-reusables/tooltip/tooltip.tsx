@@ -53,7 +53,7 @@ export function TooltipContent({ side = 'top', sideOffset = 6, children, style }
       pointerEvents="none"
       style={[{ backgroundColor: c.primary, borderColor: c.primary, borderRadius: RADIUS.sm, paddingHorizontal: 10, paddingVertical: 6, shadowOpacity: 0 }, style]}
     >
-      {typeof children === 'string' ? <Text style={{ fontSize: 12, color: c.primaryForeground, whiteSpace: 'nowrap' }}>{children}</Text> : children}
+      {typeof children === 'string' ? <Text style={{ fontSize: 12, color: c.primaryForeground, ...({ whiteSpace: 'nowrap' } as object) }}>{children}</Text> : children}
     </FloatingContent>
   )
 }

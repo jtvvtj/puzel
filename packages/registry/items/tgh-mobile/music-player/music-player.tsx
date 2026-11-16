@@ -42,7 +42,7 @@ export function MusicPlayer({ song = 'Luz de Valparaíso', artist = 'Los Cerros'
             justifyContent: 'center',
             boxShadow: `0 30px 60px -10px ${alpha(accent, 0.6)}`,
             transform: [{ scale: playing ? 1 : 0.94 }],
-            transitionDuration: '300ms',
+            ...({ transitionDuration: '300ms' } as object),
           }}
         >
           <Sym c="🌙" size={90} />

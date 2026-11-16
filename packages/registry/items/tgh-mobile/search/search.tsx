@@ -32,7 +32,7 @@ export function Search({ placeholder = 'Restaurantes, platos o barrios', accent 
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, height: 48, borderRadius: 14, borderWidth: 1.5, borderColor: query ? accent : p.border, backgroundColor: p.surface, paddingHorizontal: 14 }}>
             <Sym c="⌕" size={18} color={query ? accent : p.muted} />
-            <TextInput value={q} onChangeText={setQ} placeholder={placeholder} placeholderTextColor={p.muted} style={{ flex: 1, fontSize: 15, color: p.text, fontFamily: FONT, outlineStyle: 'none' }} />
+            <TextInput value={q} onChangeText={setQ} placeholder={placeholder} placeholderTextColor={p.muted} style={{ flex: 1, fontSize: 15, color: p.text, fontFamily: FONT, ...({ outlineStyle: 'none' } as object) }} />
             {q ? (
               <Pressable onPress={() => setQ('')}>
                 <Sym c="✕" size={13} color={p.muted} />

@@ -9,6 +9,9 @@ import { Pressable, Text as RNText, View, type StyleProp, type TextStyle } from 
 import { Popover, PopoverContent, usePopover, type Placement, type TriggerProps } from '@reg/gluestack/popover/popover'
 import { FONT, RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
+/** Rol ARIA solo-web: react-native-web lo emite tal cual, pero los tipos de RN no lo incluyen. */
+const webRole = (r?: string) => r as never
+
 type SelCtx = { mode: 'none' | 'single' | 'multiple'; selected: string[]; toggle: (k: string) => void; closeOnSelect: boolean }
 const Sel = createContext<SelCtx>({ mode: 'none', selected: [], toggle: () => {}, closeOnSelect: true })
 
@@ -87,7 +90,7 @@ export function MenuItem({
   const checked = sel.mode !== 'none' && sel.selected.includes(k)
   return (
     <Pressable
-      role={sel.mode === 'none' ? 'menuitem' : sel.mode === 'single' ? 'menuitemradio' : 'menuitemcheckbox'}
+      role={webRole(sel.mode === 'none' ? 'menuitem' : sel.mode === 'single' ? 'menuitemradio' : 'menuitemcheckbox')}
       aria-checked={sel.mode === 'none' ? undefined : checked}
       aria-label={textValue}
       disabled={isDisabled}

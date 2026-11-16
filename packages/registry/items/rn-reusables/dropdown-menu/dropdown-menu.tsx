@@ -10,6 +10,9 @@ import { FloatingContent, FloatingRoot, useFloating, type Align, type Side } fro
 import { Text } from '@reg/rn-reusables/text/text'
 import { RADIUS, useRnTheme } from '@reg/rn-reusables/text/theme'
 
+/** Rol ARIA solo-web: react-native-web lo emite tal cual, pero los tipos de RN no lo incluyen. */
+const webRole = (r?: string) => r as never
+
 export type DropdownMenuProps = { open?: boolean; defaultOpen?: boolean; onOpenChange?: (o: boolean) => void; children?: ReactNode; style?: StyleProp<TextStyle> }
 
 export function DropdownMenu(props: DropdownMenuProps) {
@@ -52,7 +55,7 @@ export function DropdownMenuContent({
 function useRowStyle(active: boolean, disabled?: boolean) {
   const c = useRnTheme()
   return [
-    { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: RADIUS.sm, paddingHorizontal: 8, paddingVertical: 7, minHeight: 32 },
+    { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 8, borderRadius: RADIUS.sm, paddingHorizontal: 8, paddingVertical: 7, minHeight: 32 },
     active && !disabled ? { backgroundColor: c.accent } : null,
     disabled ? { opacity: 0.5 } : null,
   ]
@@ -138,7 +141,7 @@ export function DropdownMenuCheckboxItem({
   const row = useRowStyle(hover, disabled)
   return (
     <Pressable
-      role="menuitemcheckbox"
+      role={webRole('menuitemcheckbox')}
       aria-checked={on}
       disabled={disabled}
       onHoverIn={() => setHover(true)}
@@ -182,7 +185,7 @@ export function DropdownMenuRadioItem({ value, disabled, children }: { value: st
   const row = useRowStyle(hover, disabled)
   return (
     <Pressable
-      role="menuitemradio"
+      role={webRole('menuitemradio')}
       aria-checked={on}
       disabled={disabled}
       onHoverIn={() => setHover(true)}
