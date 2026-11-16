@@ -1,0 +1,40 @@
+{
+  "name": "payouts-echarts-line-chart",
+  "title": "Payouts Echarts Line Chart",
+  "description": "Payout trend card with a glowing gradient line and stat rows",
+  "library": "evilcharts",
+  "categories": [
+    "background",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsPayoutsLineChart",
+  "files": [
+    "payouts-echarts-line-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/echarts-line-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

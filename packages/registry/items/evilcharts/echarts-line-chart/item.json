@@ -1,0 +1,65 @@
+{
+  "name": "echarts-line-chart",
+  "title": "Echarts Line Chart",
+  "description": "Line chart component rendered with Apache ECharts",
+  "library": "evilcharts",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsLineChart",
+  "files": [
+    "echarts-line-chart.tsx"
+  ],
+  "dependencies": [
+    "echarts",
+    "motion"
+  ],
+  "registryDependencies": [
+    "evilcharts/echarts-brush",
+    "evilcharts/echarts-chart",
+    "evilcharts/echarts-dot",
+    "evilcharts/echarts-legend",
+    "evilcharts/echarts-tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "animation": {
+      "type": "boolean"
+    },
+    "enableHoverHighlight": {
+      "type": "boolean"
+    },
+    "enableHoverReveal": {
+      "type": "boolean"
+    },
+    "isLoading": {
+      "type": "boolean"
+    },
+    "loadingPoints": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

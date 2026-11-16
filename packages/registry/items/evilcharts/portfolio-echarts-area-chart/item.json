@@ -1,0 +1,40 @@
+{
+  "name": "portfolio-echarts-area-chart",
+  "title": "Portfolio Echarts Area Chart",
+  "description": "Portfolio comparison card with hover-reveal, on the ECharts area chart",
+  "library": "evilcharts",
+  "categories": [
+    "chart",
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsPortfolioAreaChart",
+  "files": [
+    "portfolio-echarts-area-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/echarts-area-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}
