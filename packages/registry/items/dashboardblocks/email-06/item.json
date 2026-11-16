@@ -1,0 +1,72 @@
+{
+  "name": "email-06",
+  "title": "Email 06",
+  "description": "A usage alert email with how much of a limit is used, a meter on a dark panel, when it resets, and the usage by project.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Email6",
+  "files": [
+    "email-06.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/email"
+  ],
+  "props": {
+    "limit": {
+      "type": "number"
+    },
+    "metric": {
+      "type": "text"
+    },
+    "plan": {
+      "type": "text"
+    },
+    "upgradeUrl": {
+      "type": "text"
+    },
+    "used": {
+      "type": "number"
+    },
+    "usageUrl": {
+      "type": "text"
+    },
+    "address": {
+      "type": "text"
+    },
+    "atLimit": {
+      "type": "text"
+    },
+    "sourcesTitle": {
+      "type": "text"
+    },
+    "timeZone": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

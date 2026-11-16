@@ -1,0 +1,53 @@
+{
+  "name": "email-01",
+  "title": "Email 01",
+  "description": "A sign-in code email with the code on a dark panel, how long it works and who asked for it.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Email1",
+  "files": [
+    "email-01.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/email"
+  ],
+  "props": {
+    "code": {
+      "type": "text"
+    },
+    "expiresInMinutes": {
+      "type": "number"
+    },
+    "address": {
+      "type": "text"
+    },
+    "timeZone": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
