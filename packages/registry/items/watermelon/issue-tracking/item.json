@@ -25,7 +25,6 @@
   ],
   "registryDependencies": [
     "shadcn/scroll-area",
-    "watermelon/agndex-dashboard",
     "watermelon/avatar",
     "watermelon/badge",
     "watermelon/button",
@@ -36,7 +35,8 @@
     "watermelon/label",
     "watermelon/popover",
     "watermelon/select",
-    "watermelon/separator"
+    "watermelon/separator",
+    "shadcn/sidebar"
   ],
   "props": {},
   "defaultProps": {},

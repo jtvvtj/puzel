@@ -23,9 +23,9 @@
     "watermelon/button",
     "watermelon/checkbox",
     "watermelon/label",
-    "watermelon/pagination",
     "watermelon/select",
-    "watermelon/table"
+    "watermelon/table",
+    "shadcn/pagination"
   ],
   "props": {},
   "defaultProps": {},

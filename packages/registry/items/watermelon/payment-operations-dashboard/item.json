@@ -35,7 +35,6 @@
     "recharts"
   ],
   "registryDependencies": [
-    "watermelon/agndex-dashboard",
     "watermelon/avatar",
     "watermelon/badge",
     "watermelon/button",
@@ -47,7 +46,8 @@
     "watermelon/popover",
     "watermelon/select",
     "watermelon/switch",
-    "watermelon/table"
+    "watermelon/table",
+    "shadcn/sidebar"
   ],
   "props": {},
   "defaultProps": {},

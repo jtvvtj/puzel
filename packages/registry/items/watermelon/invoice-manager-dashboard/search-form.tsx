@@ -5,7 +5,7 @@ import {
     SidebarGroup,
     SidebarGroupContent,
     SidebarInput,
-} from "@reg/watermelon/agndex-dashboard/sidebar"
+} from "@reg/shadcn/sidebar/sidebar"
 
 export function SearchForm({ ...props }: React.ComponentProps<"form">) {
     return (

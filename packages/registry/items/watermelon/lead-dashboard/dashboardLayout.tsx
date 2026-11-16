@@ -4,7 +4,7 @@ import { AppSidebar } from "./lead-dashboard"
 import {
     SidebarInset,
     SidebarProvider,
-} from "@reg/watermelon/agndex-dashboard/sidebar"
+} from "@reg/shadcn/sidebar/sidebar"
 import { SiteHeader } from "./site-header"
 
 export const DashboardLayout = ({ children }: { children: React.ReactNode }) => {

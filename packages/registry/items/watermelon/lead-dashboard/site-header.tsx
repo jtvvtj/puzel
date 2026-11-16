@@ -1,7 +1,7 @@
 import {
     SidebarTrigger,
     useSidebar,
-} from "@reg/watermelon/agndex-dashboard/sidebar"
+} from "@reg/shadcn/sidebar/sidebar"
 import {
     Breadcrumb,
     BreadcrumbItem,

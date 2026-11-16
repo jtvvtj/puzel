@@ -6,7 +6,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from '@reg/watermelon/pagination/pagination';
+} from '@reg/shadcn/pagination/pagination';
 
 import { cn } from '@reg/lib/utils';
 

@@ -1,5 +1,5 @@
 import { AppSidebar } from "./invoice-generator-dashboard";
-import { SidebarInset, SidebarProvider } from "@reg/watermelon/agndex-dashboard/sidebar";
+import { SidebarInset, SidebarProvider } from "@reg/shadcn/sidebar/sidebar";
 import { SiteHeader } from "./site-header";
 
 export const DashboardLayout = ({

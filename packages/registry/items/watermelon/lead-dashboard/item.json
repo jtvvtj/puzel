@@ -29,7 +29,6 @@
     "@tabler/icons-react"
   ],
   "registryDependencies": [
-    "watermelon/agndex-dashboard",
     "watermelon/avatar",
     "watermelon/breadcrumb",
     "watermelon/button",
@@ -41,7 +40,8 @@
     "watermelon/popover",
     "watermelon/select",
     "watermelon/separator",
-    "watermelon/tabs"
+    "watermelon/tabs",
+    "shadcn/sidebar"
   ],
   "props": {},
   "defaultProps": {},

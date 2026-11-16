@@ -1,6 +1,6 @@
 import { AppSidebar } from "./e-commerce-dashboard";
 import { SiteHeader } from "./site-header";
-import { SidebarInset, SidebarProvider } from "@reg/watermelon/agndex-dashboard/sidebar";
+import { SidebarInset, SidebarProvider } from "@reg/shadcn/sidebar/sidebar";
 
 export const DashboardLayout = ({
   children,

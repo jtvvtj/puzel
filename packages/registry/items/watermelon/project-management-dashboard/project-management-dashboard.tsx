@@ -16,7 +16,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@reg/watermelon/agndex-dashboard/sidebar";
+} from "@reg/shadcn/sidebar/sidebar";
 import { SearchForm } from "./search-form";
 import { NavSupport } from "./nav-support";
 import { NavApps } from "./nav-apps";

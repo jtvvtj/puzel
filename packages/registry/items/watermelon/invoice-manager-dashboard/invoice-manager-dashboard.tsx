@@ -27,7 +27,7 @@ import {
   SidebarContent,
   SidebarHeader,
   SidebarRail,
-} from "@reg/watermelon/agndex-dashboard/sidebar"
+} from "@reg/shadcn/sidebar/sidebar"
 import { NavTertiary } from "./nav-Tertiary"
 import { NavMain } from "./nav-main"
 import { NavSecondary } from "./nav-secondary"

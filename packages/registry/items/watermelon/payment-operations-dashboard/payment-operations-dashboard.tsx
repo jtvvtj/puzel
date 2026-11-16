@@ -28,7 +28,7 @@ import {
   SidebarMenuItem,
   SidebarTrigger,
   useSidebar,
-} from "@reg/watermelon/agndex-dashboard/sidebar";
+} from "@reg/shadcn/sidebar/sidebar";
 import { NavMain } from "./nav-main";
 import { NavUser } from "./nav-footer";
 import { NavSecondary } from "./nav-options";

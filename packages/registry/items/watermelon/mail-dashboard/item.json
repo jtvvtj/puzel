@@ -32,7 +32,6 @@
   ],
   "registryDependencies": [
     "shadcn/field",
-    "watermelon/agndex-dashboard",
     "watermelon/avatar",
     "watermelon/button",
     "watermelon/dialog",
@@ -41,7 +40,8 @@
     "watermelon/label",
     "watermelon/tabs",
     "watermelon/textarea",
-    "watermelon/tooltip"
+    "watermelon/tooltip",
+    "shadcn/sidebar"
   ],
   "props": {
     "children": {

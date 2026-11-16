@@ -27,7 +27,6 @@
     "next-themes"
   ],
   "registryDependencies": [
-    "watermelon/agndex-dashboard",
     "watermelon/avatar",
     "watermelon/badge",
     "watermelon/button",
@@ -39,7 +38,8 @@
     "watermelon/popover",
     "watermelon/separator",
     "watermelon/tabs",
-    "watermelon/textarea"
+    "watermelon/textarea",
+    "shadcn/sidebar"
   ],
   "props": {},
   "defaultProps": {},

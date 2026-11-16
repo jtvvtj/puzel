@@ -1,7 +1,7 @@
 "use client"
 
 import { IconBrandSlack, IconClockFilled, IconMailFilled, IconPlus, IconSearch } from "@tabler/icons-react"
-import { SidebarInput, SidebarTrigger } from "@reg/watermelon/agndex-dashboard/sidebar"
+import { SidebarInput, SidebarTrigger } from "@reg/shadcn/sidebar/sidebar"
 import { Avatar, AvatarFallback, AvatarImage } from "@reg/watermelon/avatar/avatar"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reg/watermelon/tabs/tabs"
 import { mails as mailData, pinnedUsers, type Mail } from "./data"

@@ -4,7 +4,7 @@ import { DashboardHeader } from "./header";
 import { PaymentsSummary } from "./payment-summary";
 import { RevenueChart } from "./revenue-charts";
 import { TransactionsTable } from "./transaction-table";
-import { SidebarTrigger, useSidebar } from "@reg/watermelon/agndex-dashboard/sidebar";
+import { SidebarTrigger, useSidebar } from "@reg/shadcn/sidebar/sidebar";
 
 export default function DashboardView() {
   const { isMobile } = useSidebar();

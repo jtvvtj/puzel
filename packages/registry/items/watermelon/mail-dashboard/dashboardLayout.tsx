@@ -4,7 +4,7 @@ import { AppSidebar } from "./mail-dashboard"
 import {
     SidebarInset,
     SidebarProvider,
-} from "@reg/watermelon/agndex-dashboard/sidebar"
+} from "@reg/shadcn/sidebar/sidebar"
 
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
     return (

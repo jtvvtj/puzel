@@ -46,7 +46,7 @@ import {
     TabsList,
     TabsTrigger,
 } from "@reg/watermelon/tabs/tabs"
-import { SidebarTrigger, useSidebar } from "@reg/watermelon/agndex-dashboard/sidebar"
+import { SidebarTrigger, useSidebar } from "@reg/shadcn/sidebar/sidebar"
 import { Badge } from "@reg/watermelon/badge/badge"
 import { Card, CardContent, CardHeader } from "@reg/watermelon/card/card"
 import { cn } from "@reg/lib/utils"

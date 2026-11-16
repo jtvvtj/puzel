@@ -24,7 +24,7 @@ import { Badge } from "@reg/watermelon/badge/badge"
 import { Button } from "@reg/watermelon/button/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@reg/watermelon/card/card"
 import { ScrollArea } from "@reg/shadcn/scroll-area/scroll-area"
-import { SidebarTrigger } from "@reg/watermelon/agndex-dashboard/sidebar"
+import { SidebarTrigger } from "@reg/shadcn/sidebar/sidebar"
 import { Avatar, AvatarFallback, AvatarImage } from "@reg/watermelon/avatar/avatar"
 import { Input } from "@reg/watermelon/input/input"
 import {

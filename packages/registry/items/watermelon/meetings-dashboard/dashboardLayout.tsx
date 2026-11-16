@@ -3,7 +3,7 @@ import {
     SidebarInset,
     SidebarProvider,
     SidebarTrigger,
-} from "@reg/watermelon/agndex-dashboard/sidebar"
+} from "@reg/shadcn/sidebar/sidebar"
 
 
 export const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
