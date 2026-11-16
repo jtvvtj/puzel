@@ -20,7 +20,8 @@
   "dependencies": [],
   "registryDependencies": [
     "hextaui/button",
-    "hextaui/empty"
+    "hextaui/empty",
+    "hextaui/avatar"
   ],
   "props": {},
   "defaultProps": {},

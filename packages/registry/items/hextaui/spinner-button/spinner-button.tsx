@@ -2,7 +2,7 @@
 
 import { IconRefresh } from "@tabler/icons-react"
 
-import { Button } from "./spinner-button"
+import { Button } from "@reg/hextaui/button/button"
 
 function save() {
   return new Promise((resolve) => setTimeout(resolve, 1600))

@@ -1,4 +1,4 @@
-import { Checkbox, CheckboxGroup } from "./field-checkbox"
+import { Checkbox, CheckboxGroup } from "@reg/hextaui/checkbox/checkbox"
 import {
   Field,
   FieldDescription,

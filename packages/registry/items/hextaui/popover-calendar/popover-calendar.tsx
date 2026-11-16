@@ -5,7 +5,7 @@ import { IconCalendar } from "@tabler/icons-react"
 import { format } from "date-fns"
 
 import { Button } from "@reg/hextaui/button/button"
-import { Calendar } from "./popover-calendar"
+import { Calendar } from "@reg/hextaui/calendar/calendar"
 import {
   Popover,
   PopoverContent,

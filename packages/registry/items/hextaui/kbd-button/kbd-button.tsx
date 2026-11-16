@@ -1,6 +1,6 @@
 import { IconSearch } from "@tabler/icons-react"
 
-import { Button } from "./kbd-button"
+import { Button } from "@reg/hextaui/button/button"
 import { Kbd } from "@reg/hextaui/kbd/kbd"
 
 export function KbdButton() {

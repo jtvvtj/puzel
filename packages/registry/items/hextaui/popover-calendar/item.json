@@ -24,7 +24,8 @@
   ],
   "registryDependencies": [
     "hextaui/button",
-    "hextaui/popover"
+    "hextaui/popover",
+    "hextaui/calendar"
   ],
   "props": {},
   "defaultProps": {},
