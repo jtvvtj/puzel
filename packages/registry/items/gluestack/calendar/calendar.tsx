@@ -5,7 +5,7 @@
  * fechas mín./máx., días deshabilitados, números de semana opcionales y nombres en español.
  */
 import { useMemo, useState } from 'react'
-import { Pressable, Text as RNText, View } from 'react-native-web'
+import { Pressable, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
 export type CalendarMode = 'single' | 'multiple' | 'range'
@@ -27,7 +27,7 @@ export type CalendarProps = {
   showWeekNumbers?: boolean
   locale?: string
   color?: string
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 const sameDay = (a?: Date, b?: Date) => !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()

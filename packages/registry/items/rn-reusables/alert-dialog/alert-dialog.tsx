@@ -4,7 +4,7 @@
  * no se cierra al tocar el fondo: el usuario debe elegir Cancelar o la acción.
  */
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { Modal, Pressable, StyleSheet, View } from 'react-native-web'
+import { Modal, Pressable, StyleSheet, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { Button, type ButtonVariant } from '@reg/rn-reusables/button/button'
 import { Text } from '@reg/rn-reusables/text/text'
 import { RADIUS, useRnTheme } from '@reg/rn-reusables/text/theme'
@@ -32,7 +32,7 @@ export function AlertDialogTrigger({ children }: { children?: ReactNode }) {
   )
 }
 
-export function AlertDialogContent({ children, style, animationType = 'fade' }: { children?: ReactNode; style?: unknown; animationType?: 'none' | 'fade' | 'slide' }) {
+export function AlertDialogContent({ children, style, animationType = 'fade' }: { children?: ReactNode; style?: StyleProp<TextStyle>; animationType?: 'none' | 'fade' | 'slide' }) {
   const c = useRnTheme()
   const { open, setOpen } = useContext(Ctx)
   return (

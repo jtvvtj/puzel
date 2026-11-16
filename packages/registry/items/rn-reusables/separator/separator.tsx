@@ -1,10 +1,10 @@
 /**
  * Separator — port de React Native Reusables (MIT, Founded Labs) a StyleSheet.
  */
-import { View } from 'react-native-web'
+import { View, type StyleProp, type TextStyle } from 'react-native-web'
 import { useRnTheme } from '@reg/rn-reusables/text/theme'
 
-export type SeparatorProps = { orientation?: 'horizontal' | 'vertical'; style?: unknown }
+export type SeparatorProps = { orientation?: 'horizontal' | 'vertical'; style?: StyleProp<TextStyle> }
 
 export function Separator({ orientation = 'horizontal', style }: SeparatorProps) {
   const c = useRnTheme()

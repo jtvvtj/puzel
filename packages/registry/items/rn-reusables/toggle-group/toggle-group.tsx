@@ -2,7 +2,7 @@
  * ToggleGroup — port de React Native Reusables (MIT, Founded Labs) a StyleSheet (selección única o múltiple).
  */
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { Pressable, StyleSheet, View } from 'react-native-web'
+import { Pressable, StyleSheet, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { Text, TextStyleContext } from '@reg/rn-reusables/text/text'
 import { RADIUS, useRnTheme } from '@reg/rn-reusables/text/theme'
 
@@ -15,7 +15,7 @@ export type ToggleGroupProps = {
   onValueChange?: (v: string[]) => void
   variant?: 'default' | 'outline'
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 export function ToggleGroup({ type = 'single', defaultValue = [], onValueChange, variant = 'outline', children, style }: ToggleGroupProps) {

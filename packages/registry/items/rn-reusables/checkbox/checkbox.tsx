@@ -3,11 +3,11 @@
  * (el original usa @rn-primitives/checkbox + lucide-react-native).
  */
 import { useState } from 'react'
-import { Pressable, StyleSheet } from 'react-native-web'
+import { Pressable, StyleSheet, type StyleProp, type TextStyle } from 'react-native-web'
 import { Text } from '@reg/rn-reusables/text/text'
 import { useRnTheme } from '@reg/rn-reusables/text/theme'
 
-export type CheckboxProps = { checked?: boolean; defaultChecked?: boolean; onCheckedChange?: (v: boolean) => void; disabled?: boolean; style?: unknown }
+export type CheckboxProps = { checked?: boolean; defaultChecked?: boolean; onCheckedChange?: (v: boolean) => void; disabled?: boolean; style?: StyleProp<TextStyle> }
 
 export function Checkbox({ checked, defaultChecked = false, onCheckedChange, disabled, style }: CheckboxProps) {
   const c = useRnTheme()

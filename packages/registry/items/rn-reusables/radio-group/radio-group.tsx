@@ -2,13 +2,13 @@
  * RadioGroup — port de React Native Reusables (MIT, Founded Labs) a StyleSheet (sin @rn-primitives/radio-group).
  */
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { Pressable, StyleSheet, View } from 'react-native-web'
+import { Pressable, StyleSheet, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { Text } from '@reg/rn-reusables/text/text'
 import { useRnTheme } from '@reg/rn-reusables/text/theme'
 
 const Ctx = createContext<{ value: string; set: (v: string) => void }>({ value: '', set: () => {} })
 
-export type RadioGroupProps = { value?: string; defaultValue?: string; onValueChange?: (v: string) => void; children?: ReactNode; style?: unknown }
+export type RadioGroupProps = { value?: string; defaultValue?: string; onValueChange?: (v: string) => void; children?: ReactNode; style?: StyleProp<TextStyle> }
 
 export function RadioGroup({ value, defaultValue = '', onValueChange, children, style }: RadioGroupProps) {
   const [inner, setInner] = useState(defaultValue)

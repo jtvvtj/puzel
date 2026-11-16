@@ -3,10 +3,10 @@
  * (el original usa @rn-primitives/switch).
  */
 import { useEffect, useRef, useState } from 'react'
-import { Animated, Pressable, StyleSheet } from 'react-native-web'
+import { Animated, Pressable, StyleSheet, type StyleProp, type TextStyle } from 'react-native-web'
 import { useRnTheme } from '@reg/rn-reusables/text/theme'
 
-export type SwitchProps = { checked?: boolean; defaultChecked?: boolean; onCheckedChange?: (v: boolean) => void; disabled?: boolean; style?: unknown }
+export type SwitchProps = { checked?: boolean; defaultChecked?: boolean; onCheckedChange?: (v: boolean) => void; disabled?: boolean; style?: StyleProp<TextStyle> }
 
 export function Switch({ checked, defaultChecked = false, onCheckedChange, disabled, style }: SwitchProps) {
   const c = useRnTheme()

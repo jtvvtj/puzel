@@ -5,7 +5,7 @@
  * siguiente, contador, acercar / alejar con botones y cierre. Funciona en web y en nativo.
  */
 import { useState } from 'react'
-import { Image as RNImage, Pressable, Text as RNText, View } from 'react-native-web'
+import { Image as RNImage, Pressable, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
 export type ViewerImage = { uri: string; alt?: string }
@@ -18,7 +18,7 @@ export type ImageViewerProps = {
   thumbSize?: number
   maxZoom?: number
   onIndexChange?: (i: number) => void
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 const DEFAULT: ViewerImage[] = [

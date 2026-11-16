@@ -2,13 +2,13 @@
  * Tabs — port de React Native Reusables (MIT, Founded Labs) a StyleSheet (sin @rn-primitives/tabs).
  */
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { Pressable, StyleSheet, View } from 'react-native-web'
+import { Pressable, StyleSheet, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { Text, TextStyleContext } from '@reg/rn-reusables/text/text'
 import { RADIUS, useRnTheme } from '@reg/rn-reusables/text/theme'
 
 const Ctx = createContext<{ value: string; set: (v: string) => void }>({ value: '', set: () => {} })
 
-export function Tabs({ defaultValue = '', value, onValueChange, children, style }: { defaultValue?: string; value?: string; onValueChange?: (v: string) => void; children?: ReactNode; style?: unknown }) {
+export function Tabs({ defaultValue = '', value, onValueChange, children, style }: { defaultValue?: string; value?: string; onValueChange?: (v: string) => void; children?: ReactNode; style?: StyleProp<TextStyle> }) {
   const [inner, setInner] = useState(defaultValue)
   const v = value ?? inner
   return (
@@ -18,7 +18,7 @@ export function Tabs({ defaultValue = '', value, onValueChange, children, style 
   )
 }
 
-export function TabsList({ children, style }: { children?: ReactNode; style?: unknown }) {
+export function TabsList({ children, style }: { children?: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useRnTheme()
   return <View role="tablist" style={[styles.list, { backgroundColor: c.muted }, style]}>{children}</View>
 }
@@ -36,7 +36,7 @@ export function TabsTrigger({ value, children }: { value: string; children?: Rea
   )
 }
 
-export function TabsContent({ value, children, style }: { value: string; children?: ReactNode; style?: unknown }) {
+export function TabsContent({ value, children, style }: { value: string; children?: ReactNode; style?: StyleProp<TextStyle> }) {
   const ctx = useContext(Ctx)
   if (ctx.value !== value) return null
   return <View role="tabpanel" style={style}>{children}</View>

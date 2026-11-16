@@ -3,7 +3,7 @@
  * info, muted), `variant` solid/outline y tamaños sm/md/lg. API: Badge, BadgeText, BadgeIcon.
  */
 import { createContext, useContext, type ReactNode } from 'react'
-import { Text as RNText, View } from 'react-native-web'
+import { Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { actionColors, FONT, RADIUS, useGsTheme, type GsAction } from '@reg/gluestack/box/tokens'
 
 const SZ = { sm: { fs: 10, px: 6, py: 1 }, md: { fs: 12, px: 8, py: 2 }, lg: { fs: 14, px: 10, py: 3 } }
@@ -14,7 +14,7 @@ export type BadgeProps = {
   action?: Exclude<GsAction, 'primary' | 'secondary'>
   variant?: 'solid' | 'outline'
   size?: 'sm' | 'md' | 'lg'
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 export function Badge({ children, action = 'muted', variant = 'solid', size = 'md', style }: BadgeProps) {

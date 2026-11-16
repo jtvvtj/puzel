@@ -3,7 +3,7 @@
  * requerido), campo, texto de ayuda y mensaje de error.
  */
 import type { ReactNode } from 'react'
-import { Text as RNText, View } from 'react-native-web'
+import { Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, useGsTheme } from '@reg/gluestack/box/tokens'
 import { Input, InputField } from '@reg/gluestack/input/input'
 
@@ -18,7 +18,7 @@ export type FormControlProps = {
   type?: 'text' | 'password'
   /** campo personalizado; si no se pasa, se usa un Input */
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 export function FormControl({

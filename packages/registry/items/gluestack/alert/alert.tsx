@@ -3,7 +3,7 @@
  * solid / outline / accent (barra lateral). API: Alert, AlertIcon, AlertText.
  */
 import { createContext, useContext, type ReactNode } from 'react'
-import { Text as RNText, View } from 'react-native-web'
+import { Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { actionColors, FONT, RADIUS, useGsTheme, type GsAction } from '@reg/gluestack/box/tokens'
 
 const ICONS: Record<string, string> = { error: '⚠', warning: '!', success: '✓', info: 'i', muted: '•' }
@@ -16,7 +16,7 @@ export type AlertProps = {
   title?: string
   description?: string
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 export function Alert({ action = 'info', variant = 'solid', title, description, children, style }: AlertProps) {

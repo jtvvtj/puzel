@@ -3,7 +3,7 @@
  * (sin @rn-primitives/accordion ni reanimated).
  */
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { Pressable, StyleSheet, View } from 'react-native-web'
+import { Pressable, StyleSheet, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { Text } from '@reg/rn-reusables/text/text'
 import { useRnTheme } from '@reg/rn-reusables/text/theme'
 
@@ -11,7 +11,7 @@ type Ctx = { open: string[]; toggle: (v: string) => void }
 const AccCtx = createContext<Ctx>({ open: [], toggle: () => {} })
 const ItemCtx = createContext('')
 
-export function Accordion({ type = 'single', defaultValue = [], children, style }: { type?: 'single' | 'multiple'; defaultValue?: string[]; children?: ReactNode; style?: unknown }) {
+export function Accordion({ type = 'single', defaultValue = [], children, style }: { type?: 'single' | 'multiple'; defaultValue?: string[]; children?: ReactNode; style?: StyleProp<TextStyle> }) {
   const [open, setOpen] = useState<string[]>(defaultValue)
   const toggle = (v: string) =>
     setOpen((o) => (o.includes(v) ? o.filter((x) => x !== v) : type === 'single' ? [v] : [...o, v]))

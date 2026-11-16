@@ -3,7 +3,7 @@
  * desplegable de opciones (en el original se abre como Actionsheet; aquí como menú anclado).
  */
 import { useState } from 'react'
-import { Pressable, Text as RNText, View } from 'react-native-web'
+import { Pressable, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
 export type SelectOption = { label: string; value: string; isDisabled?: boolean }
@@ -17,7 +17,7 @@ export type SelectProps = {
   isDisabled?: boolean
   isInvalid?: boolean
   onValueChange?: (v: string) => void
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 const DEFAULT: SelectOption[] = [

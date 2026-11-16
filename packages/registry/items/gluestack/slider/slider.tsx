@@ -3,10 +3,10 @@
  * (funciona igual en nativo y en react-native-web). Pista, relleno y thumb con color configurable.
  */
 import { useRef, useState } from 'react'
-import { View } from 'react-native-web'
+import { View, type StyleProp, type TextStyle } from 'react-native-web'
 import { useGsTheme } from '@reg/gluestack/box/tokens'
 
-export type SliderProps = { value?: number; defaultValue?: number; minValue?: number; maxValue?: number; step?: number; onChange?: (v: number) => void; color?: string; size?: 'sm' | 'md' | 'lg'; isDisabled?: boolean; style?: unknown }
+export type SliderProps = { value?: number; defaultValue?: number; minValue?: number; maxValue?: number; step?: number; onChange?: (v: number) => void; color?: string; size?: 'sm' | 'md' | 'lg'; isDisabled?: boolean; style?: StyleProp<TextStyle> }
 
 const TRACK = { sm: 4, md: 6, lg: 8 }
 const THUMB = { sm: 16, md: 20, lg: 24 }

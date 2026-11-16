@@ -2,11 +2,11 @@
  * Card — port de React Native Reusables (MIT, Founded Labs) a StyleSheet.
  */
 import type { ReactNode } from 'react'
-import { StyleSheet, View } from 'react-native-web'
+import { StyleSheet, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { Text, TextStyleContext } from '@reg/rn-reusables/text/text'
 import { RADIUS, useRnTheme } from '@reg/rn-reusables/text/theme'
 
-type P = { children?: ReactNode; style?: unknown }
+type P = { children?: ReactNode; style?: StyleProp<TextStyle> }
 
 export function Card({ children, style }: P) {
   const c = useRnTheme()

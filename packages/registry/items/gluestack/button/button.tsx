@@ -3,7 +3,7 @@
  * API compuesta como el original: Button, ButtonText, ButtonIcon, ButtonSpinner, ButtonGroup.
  */
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { ActivityIndicator, Pressable, Text as RNText, View } from 'react-native-web'
+import { ActivityIndicator, Pressable, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, RADIUS, useGsTheme, type GsColors } from '@reg/gluestack/box/tokens'
 
 export type ButtonVariant = 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
@@ -46,7 +46,7 @@ export type ButtonProps = {
   /** color de fondo personalizado (solo variante default) */
   color?: string
   fullWidth?: boolean
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 export function Button({ variant = 'default', size = 'default', isDisabled, onPress, children, color, fullWidth, style }: ButtonProps) {
@@ -93,13 +93,13 @@ export function Button({ variant = 'default', size = 'default', isDisabled, onPr
   )
 }
 
-export function ButtonText({ children, style }: { children?: ReactNode; style?: unknown }) {
+export function ButtonText({ children, style }: { children?: ReactNode; style?: StyleProp<TextStyle> }) {
   const { fg, fontSize, underline } = useContext(ButtonCtx)
   return <RNText style={[{ fontFamily: FONT, color: fg, fontSize, fontWeight: '500', textDecorationLine: underline ? 'underline' : 'none' }, style]}>{children}</RNText>
 }
 
 /** Ícono como glifo de texto (sin dependencias nativas de íconos). */
-export function ButtonIcon({ as, style }: { as: string; style?: unknown }) {
+export function ButtonIcon({ as, style }: { as: string; style?: StyleProp<TextStyle> }) {
   const { fg, fontSize } = useContext(ButtonCtx)
   return <RNText style={[{ color: fg, fontSize: fontSize + 2, lineHeight: fontSize + 4 }, style]}>{as}</RNText>
 }
@@ -109,6 +109,6 @@ export function ButtonSpinner() {
   return <ActivityIndicator size="small" color={fg} />
 }
 
-export function ButtonGroup({ children, flexDirection = 'row', isAttached, style }: { children?: ReactNode; flexDirection?: 'row' | 'column'; isAttached?: boolean; style?: unknown }) {
+export function ButtonGroup({ children, flexDirection = 'row', isAttached, style }: { children?: ReactNode; flexDirection?: 'row' | 'column'; isAttached?: boolean; style?: StyleProp<TextStyle> }) {
   return <View style={[{ flexDirection, gap: isAttached ? 0 : 8, flexWrap: 'wrap', alignItems: 'center' }, style]}>{children}</View>
 }

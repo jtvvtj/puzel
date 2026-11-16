@@ -83,7 +83,8 @@ export function PhoneScreen({
         borderRadius: frame ? 44 : 0,
         overflow: 'hidden',
         ...(frame ? { borderWidth: 8, borderColor: '#0a0a0a', boxShadow: '0 30px 60px -20px rgba(15,23,42,0.45)' } : null),
-        fontFamily: FONT,
+        // fontFamily en un View solo aplica en react-native-web (herencia CSS); fuera del tipo ViewStyle
+        ...({ fontFamily: FONT } as object),
       }}
     >
       <StatusBar color={fg} />
@@ -401,7 +402,7 @@ export function Field({ label, placeholder, value, onChangeText, secure, icon, r
           keyboardType={keyboardType}
           onFocus={() => setFocus(true)}
           onBlur={() => setFocus(false)}
-          style={{ flex: 1, fontSize: 15, color: p.text, fontFamily: FONT, outlineStyle: 'none', minHeight: multiline ? 72 : undefined, paddingVertical: multiline ? 0 : 14 }}
+          style={{ flex: 1, fontSize: 15, color: p.text, fontFamily: FONT, ...({ outlineStyle: 'none' } as object), minHeight: multiline ? 72 : undefined, paddingVertical: multiline ? 0 : 14 }}
         />
         {right}
       </View>

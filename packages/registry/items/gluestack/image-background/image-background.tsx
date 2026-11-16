@@ -4,7 +4,7 @@
  * Si la imagen no carga, queda un color de respaldo.
  */
 import { useState, type ReactNode } from 'react'
-import { Image as RNImage, View } from 'react-native-web'
+import { Image as RNImage, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
 export type ImageBackgroundProps = {
@@ -17,7 +17,7 @@ export type ImageBackgroundProps = {
   align?: 'flex-start' | 'center' | 'flex-end'
   justify?: 'flex-start' | 'center' | 'flex-end'
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 export function ImageBackground({

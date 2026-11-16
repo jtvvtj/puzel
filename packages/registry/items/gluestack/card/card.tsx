@@ -3,10 +3,10 @@
  * y tamaños sm / md / lg.
  */
 import type { ReactNode } from 'react'
-import { View } from 'react-native-web'
+import { View, type StyleProp, type TextStyle } from 'react-native-web'
 import { RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
-export type CardProps = { children?: ReactNode; variant?: 'elevated' | 'outline' | 'ghost' | 'filled'; size?: 'sm' | 'md' | 'lg'; style?: unknown }
+export type CardProps = { children?: ReactNode; variant?: 'elevated' | 'outline' | 'ghost' | 'filled'; size?: 'sm' | 'md' | 'lg'; style?: StyleProp<TextStyle> }
 
 const PAD = { sm: 12, md: 16, lg: 24 }
 

@@ -3,10 +3,10 @@
  * (el original usa react-native-reanimated).
  */
 import { useEffect, useRef } from 'react'
-import { Animated } from 'react-native-web'
+import { Animated, type StyleProp, type TextStyle } from 'react-native-web'
 import { useRnTheme } from '@reg/rn-reusables/text/theme'
 
-export type SkeletonProps = { width?: number | string; height?: number; radius?: number; style?: unknown }
+export type SkeletonProps = { width?: number | string; height?: number; radius?: number; style?: StyleProp<TextStyle> }
 
 export function Skeleton({ width = '100%', height = 16, radius = 6, style }: SkeletonProps) {
   const c = useRnTheme()

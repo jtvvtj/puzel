@@ -3,7 +3,7 @@
  * (varias líneas, la última más corta). Variantes rounded / sharp / circular.
  */
 import { useEffect, useRef, type ReactNode } from 'react'
-import { Animated, View } from 'react-native-web'
+import { Animated, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { useGsTheme } from '@reg/gluestack/box/tokens'
 
 function usePulse() {
@@ -21,7 +21,7 @@ function usePulse() {
   return a
 }
 
-export type SkeletonProps = { variant?: 'rounded' | 'sharp' | 'circular'; width?: number | string; height?: number; isLoaded?: boolean; children?: ReactNode; style?: unknown }
+export type SkeletonProps = { variant?: 'rounded' | 'sharp' | 'circular'; width?: number | string; height?: number; isLoaded?: boolean; children?: ReactNode; style?: StyleProp<TextStyle> }
 
 export function Skeleton({ variant = 'rounded', width = '100%', height = 16, isLoaded, children, style }: SkeletonProps) {
   const c = useGsTheme()

@@ -5,7 +5,7 @@
  * primitivas flotantes del Popover y reutiliza los ítems de DropdownMenu.
  */
 import { type ReactNode } from 'react'
-import { Platform, Pressable } from 'react-native-web'
+import { Platform, Pressable, type StyleProp, type TextStyle } from 'react-native-web'
 import { FloatingContent, FloatingRoot, useFloating, type Align } from '@reg/rn-reusables/popover/popover'
 import {
   DropdownMenuCheckboxItem,
@@ -20,13 +20,13 @@ import {
   DropdownMenuSub,
 } from '@reg/rn-reusables/dropdown-menu/dropdown-menu'
 
-export type ContextMenuProps = { open?: boolean; defaultOpen?: boolean; onOpenChange?: (o: boolean) => void; children?: ReactNode; style?: unknown }
+export type ContextMenuProps = { open?: boolean; defaultOpen?: boolean; onOpenChange?: (o: boolean) => void; children?: ReactNode; style?: StyleProp<TextStyle> }
 
 export function ContextMenu(props: ContextMenuProps) {
   return <FloatingRoot {...props} />
 }
 
-export function ContextMenuTrigger({ children, style }: { children?: ReactNode; style?: unknown }) {
+export function ContextMenuTrigger({ children, style }: { children?: ReactNode; style?: StyleProp<TextStyle> }) {
   const { setOpen } = useFloating()
   const webProps =
     Platform.OS === 'web'
@@ -55,7 +55,7 @@ export function ContextMenuContent({
   sideOffset?: number
   width?: number
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }) {
   return (
     <FloatingContent role="menu" side="bottom" align={align} sideOffset={sideOffset} width={width} style={[{ padding: 4 }, style]}>

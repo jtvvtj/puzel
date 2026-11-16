@@ -2,7 +2,7 @@
  * Table — port de gluestack-ui (MIT) a StyleSheet. Tabla con encabezado, filas alternadas,
  * columnas alineables y pie opcional.
  */
-import { Text as RNText, View } from 'react-native-web'
+import { Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
 export type TableColumn = { key: string; title: string; align?: 'left' | 'right' | 'center'; flex?: number }
@@ -12,7 +12,7 @@ export type TableProps = {
   rows?: Record<string, string | number>[]
   footer?: Record<string, string | number>
   striped?: boolean
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 const COLS: TableColumn[] = [

@@ -3,10 +3,10 @@
  * (el original usa @rn-primitives/progress + react-native-reanimated).
  */
 import { useEffect, useRef } from 'react'
-import { Animated, StyleSheet, View } from 'react-native-web'
+import { Animated, StyleSheet, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { useRnTheme } from '@reg/rn-reusables/text/theme'
 
-export type ProgressProps = { value?: number; color?: string; style?: unknown }
+export type ProgressProps = { value?: number; color?: string; style?: StyleProp<TextStyle> }
 
 export function Progress({ value = 60, color, style }: ProgressProps) {
   const c = useRnTheme()

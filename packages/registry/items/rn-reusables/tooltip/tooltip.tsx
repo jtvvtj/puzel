@@ -4,12 +4,12 @@
  * @rn-primitives/tooltip; aquí reutiliza las primitivas flotantes del Popover.
  */
 import { useRef, type ReactNode } from 'react'
-import { Pressable } from 'react-native-web'
+import { Pressable, type StyleProp, type TextStyle } from 'react-native-web'
 import { FloatingContent, FloatingRoot, useFloating, type Side } from '@reg/rn-reusables/popover/popover'
 import { Text } from '@reg/rn-reusables/text/text'
 import { RADIUS, useRnTheme } from '@reg/rn-reusables/text/theme'
 
-export type TooltipProps = { open?: boolean; defaultOpen?: boolean; onOpenChange?: (o: boolean) => void; children?: ReactNode; style?: unknown }
+export type TooltipProps = { open?: boolean; defaultOpen?: boolean; onOpenChange?: (o: boolean) => void; children?: ReactNode; style?: StyleProp<TextStyle> }
 
 export function Tooltip(props: TooltipProps) {
   return <FloatingRoot {...props} />
@@ -41,7 +41,7 @@ export function TooltipTrigger({ children, delayDuration = 150 }: { children?: R
   )
 }
 
-export function TooltipContent({ side = 'top', sideOffset = 6, children, style }: { side?: Side; sideOffset?: number; children?: ReactNode; style?: unknown }) {
+export function TooltipContent({ side = 'top', sideOffset = 6, children, style }: { side?: Side; sideOffset?: number; children?: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useRnTheme()
   return (
     <FloatingContent
