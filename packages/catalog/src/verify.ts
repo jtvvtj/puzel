@@ -27,9 +27,14 @@ export interface ExecOpts {
 }
 export interface ExecResult {
   status: number | null
+  /** stdout + stderr (para logs) */
   out: string
+  /** solo stdout: lo que se parsea como JSON (si falta, se usa `out`) */
+  stdout?: string
   timedOut: boolean
 }
+/** Salida parseable de un comando: stdout sin el ruido de stderr (los escáneres registran progreso en stderr). */
+const parseable = (r: ExecResult) => r.stdout ?? r.out
 export type ExecFn = (cmd: string, args: string[], opts?: ExecOpts) => ExecResult
 
 export interface VerifyEnv {
@@ -66,7 +71,8 @@ export const DEFAULT_VERIFY_OPTS: VerifyOpts = { timeout: 900, host: false, scan
 export function installCmd(pm: PM, frozen: boolean): string {
   switch (pm) {
     case 'pnpm':
-      return `corepack pnpm install ${frozen ? '--frozen-lockfile' : '--no-frozen-lockfile'}`
+      // pnpm ≥ 11 falla (ERR_PNPM_IGNORED_BUILDS) si hay scripts de build sin aprobar: se ignoran sin fallar
+      return `corepack pnpm install ${frozen ? '--frozen-lockfile' : '--no-frozen-lockfile'} --config.strict-dep-builds=false`
     case 'yarn':
       return frozen ? 'corepack yarn install --immutable 2>/dev/null || corepack yarn install --frozen-lockfile' : 'corepack yarn install'
     case 'bun':
@@ -274,9 +280,9 @@ const hostEnv = (env: VerifyEnv) => env.hostEnv
 function scanOsv(env: VerifyEnv, dir: string, docker: boolean): Scans['osv'] & { critical: number } {
   let out: string
   let via = ''
-  if (env.which('osv-scanner')) out = env.exec('osv-scanner', ['scan', 'source', '-r', '--format', 'json', dir], { timeoutSec: 600, env: hostEnv(env) }).out
+  if (env.which('osv-scanner')) out = parseable(env.exec('osv-scanner', ['scan', 'source', '-r', '--format', 'json', dir], { timeoutSec: 600, env: hostEnv(env) }))
   else if (docker) {
-    out = env.exec('docker', ['run', '--rm', '-v', `${dir}:/src:ro`, OSV_IMAGE, 'scan', 'source', '-r', '--format', 'json', '/src'], { timeoutSec: 600, env: hostEnv(env) }).out
+    out = parseable(env.exec('docker', ['run', '--rm', '-v', `${dir}:/src:ro`, OSV_IMAGE, 'scan', 'source', '-r', '--format', 'json', '/src'], { timeoutSec: 600, env: hostEnv(env) }))
     via = ' · vía docker'
   } else return { ran: false, vulns: null, critical: 0, note: 'osv-scanner no instalado en PATH' }
   const p = parseOsv(out)
@@ -288,9 +294,9 @@ function scanGitleaks(env: VerifyEnv, dir: string, docker: boolean): Scans['gitl
   const args = ['--no-banner', '--report-format', 'json', '--report-path', '/dev/stdout', '--exit-code', '0']
   let out: string
   let via = ''
-  if (env.which('gitleaks')) out = env.exec('gitleaks', ['dir', dir, ...args], { timeoutSec: 600, env: hostEnv(env) }).out
+  if (env.which('gitleaks')) out = parseable(env.exec('gitleaks', ['dir', dir, ...args], { timeoutSec: 600, env: hostEnv(env) }))
   else if (docker) {
-    out = env.exec('docker', ['run', '--rm', '-v', `${dir}:/src:ro`, GITLEAKS_IMAGE, 'dir', '/src', ...args], { timeoutSec: 600, env: hostEnv(env) }).out
+    out = parseable(env.exec('docker', ['run', '--rm', '-v', `${dir}:/src:ro`, GITLEAKS_IMAGE, 'dir', '/src', ...args], { timeoutSec: 600, env: hostEnv(env) }))
     via = ' · vía docker'
   } else return { ran: false, leaks: null, note: 'gitleaks no instalado en PATH' }
   const p = parseGitleaks(out)
@@ -302,9 +308,9 @@ function scanSemgrep(env: VerifyEnv, dir: string, docker: boolean): NonNullable<
   const args = ['scan', '--config', 'p/default', '--metrics', 'off', '--json', '--quiet', '--timeout', '30', '--max-target-bytes', '1000000']
   let out: string
   let via = ''
-  if (env.which('semgrep')) out = env.exec('semgrep', [...args, dir], { timeoutSec: 900, env: { ...hostEnv(env), SEMGREP_SEND_METRICS: 'off' } }).out
+  if (env.which('semgrep')) out = parseable(env.exec('semgrep', [...args, dir], { timeoutSec: 900, env: { ...hostEnv(env), SEMGREP_SEND_METRICS: 'off' } }))
   else if (docker) {
-    out = env.exec('docker', ['run', '--rm', '-v', `${dir}:/src:ro`, SEMGREP_IMAGE, 'semgrep', ...args, '/src'], { timeoutSec: 900, env: hostEnv(env) }).out
+    out = parseable(env.exec('docker', ['run', '--rm', '-v', `${dir}:/src:ro`, SEMGREP_IMAGE, 'semgrep', ...args, '/src'], { timeoutSec: 900, env: hostEnv(env) }))
     via = ' · vía docker'
   } else return { ran: false, findings: null, note: 'semgrep no instalado en PATH' }
   const p = parseSemgrep(out)
@@ -392,7 +398,7 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
       } else {
         const up = env.exec('docker', ['compose', '-p', proj, '-f', f, 'up', '-d', '--quiet-pull', '--wait', '--wait-timeout', String(Math.min(opts.timeout, 600))], { cwd: dir, timeoutSec: opts.timeout + 60, env: hostEnv(env) })
         const ps = env.exec('docker', ['compose', '-p', proj, '-f', f, 'ps', '--all', '--format', 'json'], { cwd: dir, timeoutSec: 60, env: hostEnv(env) })
-        const h = composeAllHealthy(ps.out)
+        const h = composeAllHealthy(parseable(ps))
         composeHealthy = up.status === 0 && h.healthy
         note(`docker compose up --wait: ${composeHealthy ? 'healthy' : 'falló'} (${h.detail})`)
         if (!composeHealthy) logLines.push(...up.out.trim().split('\n').slice(-15))

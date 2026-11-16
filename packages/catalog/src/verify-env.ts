@@ -25,7 +25,7 @@ export const realExec: ExecFn = (cmd, args, opts = {}) => {
     env: opts.env ?? minimalHostEnv(),
   })
   const timedOut = (r.error as NodeJS.ErrnoException | undefined)?.code === 'ETIMEDOUT' || (r.signal === 'SIGTERM' && r.status === null)
-  return { status: r.status, out: `${r.stdout ?? ''}${r.stderr ?? ''}`, timedOut }
+  return { status: r.status, out: `${r.stdout ?? ''}${r.stderr ?? ''}`, stdout: r.stdout ?? '', timedOut }
 }
 
 export function realVerifyEnv(cloneOpts: CloneOpts = {}, log: (m: string) => void = console.log): VerifyEnv {
