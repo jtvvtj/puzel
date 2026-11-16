@@ -32,6 +32,8 @@ import {
 } from 'lucide-react'
 import { PRIMITIVES, PRIMITIVE_CATEGORY_LABELS, slugify, type ExportResult, type PuckData } from '@tgh/exporter'
 import frameCss from '@/lib/canvas/frame.css?inline'
+// Tailwind en el navegador (solo dentro del iframe del canvas): genera las clases escritas a mano que no están en el CSS compilado
+import tailwindBrowserUrl from '@tailwindcss/browser?url'
 import { FrameDocContext } from '@/lib/canvas/frame-context'
 import { buildConfig, itemDefaultProps, sanitizeData } from '@/lib/canvas/config'
 import { buildProject, downloadBlob, pageSource, useExcludeRestricted } from '@/lib/canvas/export'
@@ -82,7 +84,12 @@ const IFRAME = { enabled: true, syncHostStyles: false, waitForStyles: false }
 
 /* ───────────── iframe: CSS propio (Tailwind + tema + registry) sin contaminar con el Studio ───────────── */
 
+/** ¿El proyecto tiene JSX propio o clases escritas a mano? Solo entonces se carga Tailwind en el navegador. */
+const needsRuntimeTailwind = (data: unknown): boolean => /"type":"CustomJSX"|"className":"[^"]/.test(JSON.stringify(data ?? null))
+
 function FrameOverride({ children, document: doc }: { children: ReactNode; document?: Document }) {
+  const data = usePuckSel((s) => s.appState.data)
+  const needTailwind = useMemo(() => needsRuntimeTailwind(data), [data])
   useEffect(() => {
     if (!doc || doc.head.querySelector('style[data-tgh-frame]')) return
     const el = doc.createElement('style')
@@ -90,6 +97,14 @@ function FrameOverride({ children, document: doc }: { children: ReactNode; docum
     el.textContent = frameCss
     doc.head.appendChild(el)
   }, [doc])
+  // una vez cargado se queda: observa el DOM del iframe y agrega las utilidades que falten
+  useEffect(() => {
+    if (!doc || !needTailwind || doc.head.querySelector('script[data-tgh-tailwind]')) return
+    const el = doc.createElement('script')
+    el.dataset.tghTailwind = ''
+    el.src = tailwindBrowserUrl
+    doc.head.appendChild(el)
+  }, [doc, needTailwind])
   return <FrameDocContext.Provider value={doc ?? null}>{children}</FrameDocContext.Provider>
 }
 
