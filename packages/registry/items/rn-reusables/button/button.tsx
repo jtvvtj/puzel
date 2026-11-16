@@ -3,7 +3,7 @@
  * Variantes y tamaños equivalentes a `buttonVariants` del original.
  */
 import { useState, type ReactNode } from 'react'
-import { Pressable, StyleSheet, View } from 'react-native-web'
+import { Pressable, StyleSheet, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { Text, TextStyleContext } from '@reg/rn-reusables/text/text'
 import { RADIUS, useRnTheme, type RnColors } from '@reg/rn-reusables/text/theme'
 
@@ -16,7 +16,7 @@ export type ButtonProps = {
   disabled?: boolean
   onPress?: () => void
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 const sizes = StyleSheet.create({

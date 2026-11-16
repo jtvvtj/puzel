@@ -5,12 +5,12 @@
  * ítems con casilla y grupos de radio. ContextMenu y Menubar reutilizan estos ítems.
  */
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { Pressable, View } from 'react-native-web'
+import { Pressable, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FloatingContent, FloatingRoot, useFloating, type Align, type Side } from '@reg/rn-reusables/popover/popover'
 import { Text } from '@reg/rn-reusables/text/text'
 import { RADIUS, useRnTheme } from '@reg/rn-reusables/text/theme'
 
-export type DropdownMenuProps = { open?: boolean; defaultOpen?: boolean; onOpenChange?: (o: boolean) => void; children?: ReactNode; style?: unknown }
+export type DropdownMenuProps = { open?: boolean; defaultOpen?: boolean; onOpenChange?: (o: boolean) => void; children?: ReactNode; style?: StyleProp<TextStyle> }
 
 export function DropdownMenu(props: DropdownMenuProps) {
   return <FloatingRoot {...props} />
@@ -38,7 +38,7 @@ export function DropdownMenuContent({
   sideOffset?: number
   width?: number
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }) {
   return (
     <FloatingContent role="menu" side={side} align={align} sideOffset={sideOffset} width={width} style={[{ padding: 4 }, style]}>

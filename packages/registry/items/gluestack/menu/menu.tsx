@@ -5,7 +5,7 @@
  * cierre al elegir. Reutiliza el anclaje del Popover.
  */
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { Pressable, Text as RNText, View } from 'react-native-web'
+import { Pressable, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { Popover, PopoverContent, usePopover, type Placement, type TriggerProps } from '@reg/gluestack/popover/popover'
 import { FONT, RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
@@ -27,7 +27,7 @@ export type MenuProps = {
   closeOnSelect?: boolean
   width?: number
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 export function Menu({

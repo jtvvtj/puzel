@@ -8,7 +8,7 @@
  *    funciona igual en react-native-web y en nativo.
  */
 import { type ComponentType } from 'react'
-import { Text as RNText, View } from 'react-native-web'
+import { Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { useRnTheme } from '@reg/rn-reusables/text/theme'
 
 export const ICON_GLYPHS = {
@@ -55,7 +55,7 @@ export type IconProps = {
   color?: string
   strokeWidth?: number
   accessibilityLabel?: string
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 export function Icon({ name = 'heart', as: As, size = 16, color, strokeWidth = 2, accessibilityLabel, style }: IconProps) {

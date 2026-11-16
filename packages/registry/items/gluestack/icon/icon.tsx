@@ -8,7 +8,7 @@
  * Exporta también los alias de gluestack: `AddIcon`, `CheckIcon`, `CloseIcon`, etc.
  */
 import { type ComponentType } from 'react'
-import { Text as RNText, View } from 'react-native-web'
+import { Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { useGsTheme } from '@reg/gluestack/box/tokens'
 
 export const GS_ICONS = {
@@ -67,7 +67,7 @@ export type IconProps = {
   size?: GsIconSize | number
   color?: string
   accessibilityLabel?: string
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 export function Icon({ name = 'favourite', as: As, size = 'md', color, accessibilityLabel, style }: IconProps) {

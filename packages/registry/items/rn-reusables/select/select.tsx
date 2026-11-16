@@ -5,7 +5,7 @@
  * SelectContent, SelectGroup, SelectLabel, SelectItem y SelectSeparator.
  */
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { Pressable, ScrollView, View } from 'react-native-web'
+import { Pressable, ScrollView, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FloatingContent, FloatingRoot, useFloating } from '@reg/rn-reusables/popover/popover'
 import { Text } from '@reg/rn-reusables/text/text'
 import { RADIUS, useRnTheme } from '@reg/rn-reusables/text/theme'
@@ -22,7 +22,7 @@ export type SelectProps = {
   defaultOpen?: boolean
   disabled?: boolean
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 export function Select({ value, defaultValue, onValueChange, defaultOpen, disabled, children, style }: SelectProps) {
@@ -45,7 +45,7 @@ export function Select({ value, defaultValue, onValueChange, defaultOpen, disabl
   )
 }
 
-export function SelectTrigger({ children, size = 'default', style }: { children?: ReactNode; size?: 'default' | 'sm'; style?: unknown }) {
+export function SelectTrigger({ children, size = 'default', style }: { children?: ReactNode; size?: 'default' | 'sm'; style?: StyleProp<TextStyle> }) {
   const c = useRnTheme()
   const { disabled } = useContext(Ctx)
   const { open, setOpen } = useFloating()
@@ -89,7 +89,7 @@ export function SelectValue({ placeholder = 'Selecciona…' }: { placeholder?: s
   )
 }
 
-export function SelectContent({ children, maxHeight = 240, width, style }: { children?: ReactNode; maxHeight?: number; width?: number; style?: unknown }) {
+export function SelectContent({ children, maxHeight = 240, width, style }: { children?: ReactNode; maxHeight?: number; width?: number; style?: StyleProp<TextStyle> }) {
   return (
     <FloatingContent role="listbox" side="bottom" align="start" sideOffset={4} width={width} style={[{ padding: 4, minWidth: 180 }, style]}>
       <ScrollView style={{ maxHeight }}>{children}</ScrollView>

@@ -6,6 +6,11 @@
 declare module 'react-native-web' {
   import type { ComponentType, ReactNode } from 'react'
   type AnyProps = { children?: ReactNode; style?: unknown; [k: string]: unknown }
+  // tipos de estilo: en Expo se resuelven con los reales de 'react-native'
+  export type ViewStyle = Record<string, unknown>
+  export type TextStyle = Record<string, unknown>
+  export type ImageStyle = Record<string, unknown>
+  export type StyleProp<T> = T | ReadonlyArray<StyleProp<T>> | null | undefined | false
   export const View: ComponentType<AnyProps>
   export const Text: ComponentType<AnyProps>
   export const TextInput: ComponentType<AnyProps>

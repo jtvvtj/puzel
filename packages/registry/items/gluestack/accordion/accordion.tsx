@@ -3,7 +3,7 @@
  * Tipo single / multiple, colapsable, variantes filled / unfilled.
  */
 import { useState, type ReactNode } from 'react'
-import { Pressable, Text as RNText, View } from 'react-native-web'
+import { Pressable, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
 export type AccordionEntry = { value: string; title: string; content: ReactNode; isDisabled?: boolean }
@@ -14,7 +14,7 @@ export type AccordionProps = {
   isCollapsible?: boolean
   defaultValue?: string[]
   variant?: 'filled' | 'unfilled'
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 const DEFAULT_ITEMS: AccordionEntry[] = [

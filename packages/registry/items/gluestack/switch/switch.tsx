@@ -2,12 +2,12 @@
  * Switch — port de gluestack-ui (MIT) a StyleSheet + Animated. Tamaños sm/md/lg y color de pista.
  */
 import { useEffect, useRef, useState } from 'react'
-import { Animated, Pressable } from 'react-native-web'
+import { Animated, Pressable, type StyleProp, type TextStyle } from 'react-native-web'
 import { useGsTheme } from '@reg/gluestack/box/tokens'
 
 const SZ = { sm: { w: 32, h: 18 }, md: { w: 44, h: 24 }, lg: { w: 56, h: 30 } }
 
-export type SwitchProps = { value?: boolean; defaultValue?: boolean; onToggle?: (v: boolean) => void; size?: 'sm' | 'md' | 'lg'; trackColor?: string; isDisabled?: boolean; style?: unknown }
+export type SwitchProps = { value?: boolean; defaultValue?: boolean; onToggle?: (v: boolean) => void; size?: 'sm' | 'md' | 'lg'; trackColor?: string; isDisabled?: boolean; style?: StyleProp<TextStyle> }
 
 export function Switch({ value, defaultValue = false, onToggle, size = 'md', trackColor, isDisabled, style }: SwitchProps) {
   const c = useGsTheme()

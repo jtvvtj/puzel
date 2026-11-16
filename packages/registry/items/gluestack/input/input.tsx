@@ -3,7 +3,7 @@
  * Input (contenedor con variantes outline / underlined / rounded), InputField, InputSlot, InputIcon.
  */
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { Pressable, Text as RNText, TextInput, View } from 'react-native-web'
+import { Pressable, Text as RNText, TextInput, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
 type Size = 'sm' | 'md' | 'lg' | 'xl'
@@ -19,7 +19,7 @@ export type InputProps = {
   /** atajo: placeholder si no hay hijos */
   placeholder?: string
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 export function Input({ variant = 'outline', size = 'md', isDisabled = false, isInvalid = false, placeholder, children, style }: InputProps) {

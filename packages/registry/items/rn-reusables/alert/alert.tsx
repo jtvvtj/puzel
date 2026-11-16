@@ -2,11 +2,11 @@
  * Alert — port de React Native Reusables (MIT, Founded Labs) a StyleSheet.
  */
 import type { ReactNode } from 'react'
-import { StyleSheet, View } from 'react-native-web'
+import { StyleSheet, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { Text } from '@reg/rn-reusables/text/text'
 import { RADIUS, useRnTheme } from '@reg/rn-reusables/text/theme'
 
-export type AlertProps = { variant?: 'default' | 'destructive'; title?: string; description?: string; icon?: string; children?: ReactNode; style?: unknown }
+export type AlertProps = { variant?: 'default' | 'destructive'; title?: string; description?: string; icon?: string; children?: ReactNode; style?: StyleProp<TextStyle> }
 
 export function Alert({ variant = 'default', title = 'Atención', description, icon = 'ⓘ', children, style }: AlertProps) {
   const c = useRnTheme()

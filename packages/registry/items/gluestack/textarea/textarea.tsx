@@ -2,10 +2,10 @@
  * Textarea — port de gluestack-ui (MIT) a StyleSheet: campo multilínea con foco y estado inválido.
  */
 import { useState } from 'react'
-import { TextInput } from 'react-native-web'
+import { TextInput, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
-export type TextareaProps = { placeholder?: string; defaultValue?: string; numberOfLines?: number; isInvalid?: boolean; isDisabled?: boolean; onChangeText?: (t: string) => void; style?: unknown }
+export type TextareaProps = { placeholder?: string; defaultValue?: string; numberOfLines?: number; isInvalid?: boolean; isDisabled?: boolean; onChangeText?: (t: string) => void; style?: StyleProp<TextStyle> }
 
 export function Textarea({ placeholder = 'Escribe aquí…', defaultValue, numberOfLines = 4, isInvalid, isDisabled, onChangeText, style }: TextareaProps) {
   const c = useGsTheme()

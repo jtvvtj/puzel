@@ -3,7 +3,7 @@
  * bold / italic / underline / strikeThrough / highlight / sub / isTruncated.
  */
 import type { ReactNode } from 'react'
-import { Text as RNText } from 'react-native-web'
+import { Text as RNText, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, FONT_SIZE, useGsTheme, type GsSize } from '@reg/gluestack/box/tokens'
 
 export type TextProps = {
@@ -18,7 +18,7 @@ export type TextProps = {
   isTruncated?: boolean
   muted?: boolean
   color?: string
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 export function Text({ children, size = 'md', bold, italic, underline, strikeThrough, highlight, sub, isTruncated, muted, color, style }: TextProps) {

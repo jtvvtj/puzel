@@ -3,7 +3,7 @@
  * También aloja los tokens compartidos de la librería (`./tokens`).
  */
 import type { ReactNode } from 'react'
-import { View } from 'react-native-web'
+import { View, type StyleProp, type TextStyle } from 'react-native-web'
 import { RADIUS, useGsTheme } from './tokens'
 
 export type BoxProps = {
@@ -14,7 +14,7 @@ export type BoxProps = {
   background?: 'none' | 'card' | 'muted' | 'primary' | string
   bordered?: boolean
   rounded?: keyof typeof RADIUS
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 export function Box({ children, padding = 0, background = 'none', bordered = false, rounded = 'lg', style }: BoxProps) {

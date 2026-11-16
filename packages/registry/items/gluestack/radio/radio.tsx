@@ -2,12 +2,12 @@
  * Radio — port de gluestack-ui (MIT) a StyleSheet. RadioGroup (selección única) + Radio con etiqueta.
  */
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { Pressable, Text as RNText, View } from 'react-native-web'
+import { Pressable, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, useGsTheme } from '@reg/gluestack/box/tokens'
 
 const Ctx = createContext<{ value: string; set: (v: string) => void; color?: string }>({ value: '', set: () => {} })
 
-export function RadioGroup({ value, defaultValue = '', onChange, color, direction = 'column', children, style }: { value?: string; defaultValue?: string; onChange?: (v: string) => void; color?: string; direction?: 'row' | 'column'; children?: ReactNode; style?: unknown }) {
+export function RadioGroup({ value, defaultValue = '', onChange, color, direction = 'column', children, style }: { value?: string; defaultValue?: string; onChange?: (v: string) => void; color?: string; direction?: 'row' | 'column'; children?: ReactNode; style?: StyleProp<TextStyle> }) {
   const [inner, setInner] = useState(defaultValue)
   const cur = value ?? inner
   return (

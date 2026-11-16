@@ -2,11 +2,11 @@
  * Badge — port de React Native Reusables (MIT, Founded Labs) a StyleSheet (sin NativeWind ni @rn-primitives/slot).
  */
 import type { ReactNode } from 'react'
-import { StyleSheet, View } from 'react-native-web'
+import { StyleSheet, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { Text, TextStyleContext } from '@reg/rn-reusables/text/text'
 import { useRnTheme } from '@reg/rn-reusables/text/theme'
 
-export type BadgeProps = { variant?: 'default' | 'secondary' | 'destructive' | 'outline'; children?: ReactNode; style?: unknown }
+export type BadgeProps = { variant?: 'default' | 'secondary' | 'destructive' | 'outline'; children?: ReactNode; style?: StyleProp<TextStyle> }
 
 export function Badge({ variant = 'default', children, style }: BadgeProps) {
   const c = useRnTheme()

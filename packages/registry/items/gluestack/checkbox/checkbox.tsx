@@ -3,7 +3,7 @@
  * (valor = arreglo de seleccionados), tamaños sm/md/lg y estados invalid/disabled.
  */
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { Pressable, Text as RNText, View } from 'react-native-web'
+import { Pressable, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
 const Group = createContext<{ value: string[]; toggle: (v: string) => void } | null>(null)
@@ -56,7 +56,7 @@ export function Checkbox({ value = '', label, size = 'md', isChecked, defaultIsC
   )
 }
 
-export function CheckboxGroup({ value, defaultValue = [], onChange, children, style }: { value?: string[]; defaultValue?: string[]; onChange?: (v: string[]) => void; children?: ReactNode; style?: unknown }) {
+export function CheckboxGroup({ value, defaultValue = [], onChange, children, style }: { value?: string[]; defaultValue?: string[]; onChange?: (v: string[]) => void; children?: ReactNode; style?: StyleProp<TextStyle> }) {
   const [inner, setInner] = useState(defaultValue)
   const cur = value ?? inner
   const toggle = (v: string) => {

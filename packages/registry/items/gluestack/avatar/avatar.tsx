@@ -3,7 +3,7 @@
  * (iniciales automáticas), AvatarBadge (indicador en línea) y AvatarGroup (superpuestos).
  */
 import { Children, createContext, useContext, useState, type ReactNode } from 'react'
-import { Image, Text as RNText, View } from 'react-native-web'
+import { Image, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, useGsTheme } from '@reg/gluestack/box/tokens'
 
 const SIZES = { xs: 24, sm: 32, md: 48, lg: 64, xl: 96, '2xl': 128 } as const
@@ -16,7 +16,7 @@ const Ctx = createContext<{ px: number; imgFailed: boolean; setImgFailed: (b: bo
   setHasImg: () => {},
 })
 
-export type AvatarProps = { children?: ReactNode; size?: AvatarSize; color?: string; /** atajo: nombre para las iniciales si no hay hijos */ name?: string; online?: boolean; style?: unknown }
+export type AvatarProps = { children?: ReactNode; size?: AvatarSize; color?: string; /** atajo: nombre para las iniciales si no hay hijos */ name?: string; online?: boolean; style?: StyleProp<TextStyle> }
 
 export function Avatar({ children, size = 'md', color = '#4f46e5', name, online, style }: AvatarProps) {
   const px = SIZES[size]

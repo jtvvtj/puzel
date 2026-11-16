@@ -3,12 +3,12 @@
  * contenido por pestaña.
  */
 import { useState, type ReactNode } from 'react'
-import { Pressable, Text as RNText, View } from 'react-native-web'
+import { Pressable, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
 export type TabEntry = { value: string; label: string; content?: ReactNode }
 
-export type TabsProps = { tabs?: TabEntry[]; defaultValue?: string; variant?: 'underlined' | 'pill'; style?: unknown }
+export type TabsProps = { tabs?: TabEntry[]; defaultValue?: string; variant?: 'underlined' | 'pill'; style?: StyleProp<TextStyle> }
 
 const DEFAULT: TabEntry[] = [
   { value: 'todo', label: 'Todo', content: 'Toda tu actividad reciente aparece aquí.' },

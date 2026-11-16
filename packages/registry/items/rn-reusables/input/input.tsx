@@ -2,7 +2,7 @@
  * Input — port de React Native Reusables (MIT, Founded Labs) a StyleSheet.
  */
 import { useState } from 'react'
-import { StyleSheet, TextInput } from 'react-native-web'
+import { StyleSheet, TextInput, type StyleProp, type TextStyle } from 'react-native-web'
 import { RADIUS, useRnTheme } from '@reg/rn-reusables/text/theme'
 
 export type InputProps = {
@@ -13,7 +13,7 @@ export type InputProps = {
   secureTextEntry?: boolean
   editable?: boolean
   keyboardType?: string
-  style?: unknown
+  style?: StyleProp<TextStyle>
   [k: string]: unknown
 }
 

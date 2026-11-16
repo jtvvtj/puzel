@@ -5,7 +5,7 @@
  * aquí cada menú usa las primitivas flotantes del Popover y los ítems de DropdownMenu.
  */
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { Pressable, View } from 'react-native-web'
+import { Pressable, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FloatingContent, FloatingRoot, useFloating, type Align } from '@reg/rn-reusables/popover/popover'
 import {
   DropdownMenuCheckboxItem,
@@ -31,7 +31,7 @@ export type MenubarProps = {
   defaultValue?: string
   onValueChange?: (v: string | undefined) => void
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 export function Menubar({ value, defaultValue, onValueChange, children, style }: MenubarProps) {
@@ -107,7 +107,7 @@ export function MenubarContent({
   sideOffset?: number
   width?: number
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }) {
   return (
     <FloatingContent role="menu" side="bottom" align={align} sideOffset={sideOffset} width={width} style={[{ padding: 4 }, style]}>

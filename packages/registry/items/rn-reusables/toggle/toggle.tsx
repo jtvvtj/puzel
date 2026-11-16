@@ -2,7 +2,7 @@
  * Toggle — port de React Native Reusables (MIT, Founded Labs) a StyleSheet (sin @rn-primitives/toggle).
  */
 import { useState, type ReactNode } from 'react'
-import { Pressable, StyleSheet } from 'react-native-web'
+import { Pressable, StyleSheet, type StyleProp, type TextStyle } from 'react-native-web'
 import { Text, TextStyleContext } from '@reg/rn-reusables/text/text'
 import { RADIUS, useRnTheme } from '@reg/rn-reusables/text/theme'
 
@@ -13,7 +13,7 @@ export type ToggleProps = {
   variant?: 'default' | 'outline'
   size?: 'default' | 'sm' | 'lg'
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 const H = { default: 36, sm: 32, lg: 40 }

@@ -2,7 +2,7 @@
  * Toast — port de gluestack-ui (MIT) a StyleSheet. Notificación con acción semántica
  * (success/error/warning/info/muted), variantes solid / outline, título, descripción y cierre.
  */
-import { Pressable, Text as RNText, View } from 'react-native-web'
+import { Pressable, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, RADIUS, actionColors, useGsTheme, type GsAction } from '@reg/gluestack/box/tokens'
 
 export type ToastProps = {
@@ -11,7 +11,7 @@ export type ToastProps = {
   title?: string
   description?: string
   onClose?: () => void
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 const ICON = { success: '✓', error: '✕', warning: '!', info: 'i', muted: '•' }

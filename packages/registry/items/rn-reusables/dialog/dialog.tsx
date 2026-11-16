@@ -3,7 +3,7 @@
  * (el original usa @rn-primitives/dialog + portal).
  */
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { Modal, Pressable, StyleSheet, View } from 'react-native-web'
+import { Modal, Pressable, StyleSheet, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { Text } from '@reg/rn-reusables/text/text'
 import { RADIUS, useRnTheme } from '@reg/rn-reusables/text/theme'
 
@@ -21,7 +21,7 @@ export function DialogClose({ children }: { children?: ReactNode }) {
   const { setOpen } = useContext(Ctx)
   return <Pressable onPress={() => setOpen(false)}>{children}</Pressable>
 }
-export function DialogContent({ children, style, animationType = 'fade' }: { children?: ReactNode; style?: unknown; animationType?: 'none' | 'fade' | 'slide' }) {
+export function DialogContent({ children, style, animationType = 'fade' }: { children?: ReactNode; style?: StyleProp<TextStyle>; animationType?: 'none' | 'fade' | 'slide' }) {
   const c = useRnTheme()
   const { open, setOpen } = useContext(Ctx)
   return (

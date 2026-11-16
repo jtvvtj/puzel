@@ -2,10 +2,10 @@
  * Textarea — port de React Native Reusables (MIT, Founded Labs) a StyleSheet.
  */
 import { useState } from 'react'
-import { StyleSheet, TextInput } from 'react-native-web'
+import { StyleSheet, TextInput, type StyleProp, type TextStyle } from 'react-native-web'
 import { RADIUS, useRnTheme } from '@reg/rn-reusables/text/theme'
 
-export type TextareaProps = { placeholder?: string; numberOfLines?: number; defaultValue?: string; style?: unknown; [k: string]: unknown }
+export type TextareaProps = { placeholder?: string; numberOfLines?: number; defaultValue?: string; style?: StyleProp<TextStyle>; [k: string]: unknown }
 
 export function Textarea({ numberOfLines = 4, style, ...props }: TextareaProps) {
   const c = useRnTheme()

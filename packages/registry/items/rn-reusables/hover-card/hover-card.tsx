@@ -4,10 +4,10 @@
  * (nativo). Reutiliza las primitivas flotantes del Popover.
  */
 import { useRef, type ReactNode } from 'react'
-import { Pressable, View } from 'react-native-web'
+import { Pressable, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FloatingContent, FloatingRoot, useFloating, type Align, type Side } from '@reg/rn-reusables/popover/popover'
 
-export type HoverCardProps = { open?: boolean; defaultOpen?: boolean; onOpenChange?: (o: boolean) => void; children?: ReactNode; style?: unknown }
+export type HoverCardProps = { open?: boolean; defaultOpen?: boolean; onOpenChange?: (o: boolean) => void; children?: ReactNode; style?: StyleProp<TextStyle> }
 
 export function HoverCard(props: HoverCardProps) {
   return <FloatingRoot {...props} />
@@ -40,7 +40,7 @@ export function HoverCardContent({
   sideOffset?: number
   width?: number
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }) {
   return (
     <FloatingContent side={side} align={align} sideOffset={sideOffset} width={width} style={[{ padding: 16 }, style]}>

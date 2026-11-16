@@ -7,7 +7,7 @@
  * Tooltip, HoverCard, DropdownMenu, Select, ContextMenu y Menubar.
  */
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Platform, Pressable, StyleSheet, View } from 'react-native-web'
+import { Platform, Pressable, StyleSheet, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { RADIUS, useRnTheme } from '@reg/rn-reusables/text/theme'
 
 export type Side = 'top' | 'bottom'
@@ -33,7 +33,7 @@ export function FloatingRoot({
   defaultOpen?: boolean
   onOpenChange?: (o: boolean) => void
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }) {
   const [inner, setInner] = useState(defaultOpen)
   const open = openProp ?? inner
@@ -91,7 +91,7 @@ export function FloatingContent({
   dismissible?: boolean
   role?: string
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
   pointerEvents?: 'auto' | 'none' | 'box-none'
 }) {
   const c = useRnTheme()
@@ -120,7 +120,7 @@ export function FloatingContent({
 
 /* ---------- API pública de Popover ---------- */
 
-export type PopoverProps = { open?: boolean; defaultOpen?: boolean; onOpenChange?: (o: boolean) => void; children?: ReactNode; style?: unknown }
+export type PopoverProps = { open?: boolean; defaultOpen?: boolean; onOpenChange?: (o: boolean) => void; children?: ReactNode; style?: StyleProp<TextStyle> }
 
 export function Popover(props: PopoverProps) {
   return <FloatingRoot {...props} />
@@ -148,7 +148,7 @@ export function PopoverContent({
   sideOffset?: number
   width?: number
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }) {
   return (
     <FloatingContent role="dialog" side={side} align={align} sideOffset={sideOffset} width={width} style={[{ padding: 16, gap: 12 }, style]}>

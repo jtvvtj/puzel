@@ -4,7 +4,7 @@
  * permite que Button/Badge/etc. definan el estilo de texto de sus hijos.
  */
 import { createContext, useContext, type ReactNode } from 'react'
-import { Text as RNText, StyleSheet } from 'react-native-web'
+import { Text as RNText, StyleSheet, type StyleProp, type TextStyle } from 'react-native-web'
 import { useRnTheme, type RnColors } from './theme'
 
 export type TextVariant = 'default' | 'h1' | 'h2' | 'h3' | 'h4' | 'p' | 'blockquote' | 'code' | 'lead' | 'large' | 'small' | 'muted'
@@ -45,7 +45,7 @@ function colorFor(variant: TextVariant, c: RnColors) {
 export type TextProps = {
   variant?: TextVariant
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
   numberOfLines?: number
   [k: string]: unknown
 }

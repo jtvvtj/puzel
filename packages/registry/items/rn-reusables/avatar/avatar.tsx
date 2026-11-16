@@ -3,11 +3,11 @@
  * Muestra la imagen si carga; si no, el fallback (iniciales).
  */
 import { useState, type ReactNode } from 'react'
-import { Image, StyleSheet, View } from 'react-native-web'
+import { Image, StyleSheet, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { Text } from '@reg/rn-reusables/text/text'
 import { useRnTheme } from '@reg/rn-reusables/text/theme'
 
-export type AvatarProps = { src?: string; alt?: string; fallback?: string; size?: number; children?: ReactNode; style?: unknown }
+export type AvatarProps = { src?: string; alt?: string; fallback?: string; size?: number; children?: ReactNode; style?: StyleProp<TextStyle> }
 
 export function Avatar({ src, alt = '', fallback = 'RN', size = 40, children, style }: AvatarProps) {
   const c = useRnTheme()

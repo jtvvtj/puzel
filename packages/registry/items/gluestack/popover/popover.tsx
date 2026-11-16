@@ -6,7 +6,7 @@
  * (sin portal), así funciona igual en react-native-web y en nativo. Menu reutiliza estas piezas.
  */
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Platform, Pressable, Text as RNText, View } from 'react-native-web'
+import { Platform, Pressable, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
 export type Placement = 'top' | 'bottom' | 'top left' | 'top right' | 'bottom left' | 'bottom right'
@@ -28,7 +28,7 @@ export type PopoverProps = {
   /** rol ARIA del disparador */
   kind?: 'dialog' | 'menu'
   children?: ReactNode
-  style?: unknown
+  style?: StyleProp<TextStyle>
 }
 
 export function Popover({ isOpen, defaultIsOpen = false, onOpen, onClose, placement = 'bottom', offset = 8, trigger, kind = 'dialog', children, style }: PopoverProps) {
@@ -66,7 +66,7 @@ export function Popover({ isOpen, defaultIsOpen = false, onOpen, onClose, placem
   )
 }
 
-export function PopoverContent({ children, width = 300, role = 'dialog', style }: { children?: ReactNode; width?: number; role?: string; style?: unknown }) {
+export function PopoverContent({ children, width = 300, role = 'dialog', style }: { children?: ReactNode; width?: number; role?: string; style?: StyleProp<TextStyle> }) {
   const c = useGsTheme()
   const { open, placement, offset } = usePopover()
   if (!open) return null
