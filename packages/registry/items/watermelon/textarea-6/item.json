@@ -1,0 +1,42 @@
+{
+  "name": "textarea-6",
+  "title": "Textarea 6",
+  "description": "Textarea 6. A multi-line input field that allows users to enter longer blocks of text, such as messages, descriptions, or comments.",
+  "library": "watermelon",
+  "categories": [
+    "text-animation",
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Textarea6",
+  "files": [
+    "textarea-6.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/label",
+    "watermelon/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

@@ -1,0 +1,64 @@
+{
+  "name": "auth-06",
+  "title": "Auth 06",
+  "description": "Componente Auth 06 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "auth"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Auth6",
+  "files": [
+    "auth-06.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/input",
+    "watermelon/separator"
+  ],
+  "props": {
+    "heading": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "dividerText": {
+      "type": "text"
+    },
+    "emailPlaceholder": {
+      "type": "text"
+    },
+    "emailButtonLabel": {
+      "type": "text"
+    },
+    "legalPrefix": {
+      "type": "text"
+    },
+    "legalConjunction": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

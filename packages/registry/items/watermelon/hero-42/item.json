@@ -1,0 +1,42 @@
+{
+  "name": "hero-42",
+  "title": "Hero 42",
+  "description": "Componente Hero 42 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "hero"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero42",
+  "files": [
+    "hero-42.tsx",
+    "logo-icon.tsx"
+  ],
+  "dependencies": [
+    "hugeicons-react",
+    "lucide-react",
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

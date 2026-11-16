@@ -1,0 +1,43 @@
+{
+  "name": "feedback",
+  "title": "Feedback",
+  "description": "A premium feedback component with morphing icons, smooth transitions, and a refined dark mode experience.",
+  "library": "watermelon",
+  "categories": [
+    "icon"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FeedbackComponent",
+  "files": [
+    "feedback.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react",
+    "lucide-react",
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

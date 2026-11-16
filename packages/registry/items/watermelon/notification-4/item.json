@@ -1,0 +1,50 @@
+{
+  "name": "notification-4",
+  "title": "Notification 4",
+  "description": "Componente Notification 4 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Notification4",
+  "files": [
+    "notification-4.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/avatar",
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/card"
+  ],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "countLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

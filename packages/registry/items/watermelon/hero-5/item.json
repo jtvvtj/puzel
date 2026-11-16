@@ -1,0 +1,77 @@
+{
+  "name": "hero-5",
+  "title": "Hero 5",
+  "description": "Componente Hero 5 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "hero"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero5",
+  "files": [
+    "hero-5.tsx",
+    "logo-icon.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "logoText": {
+      "type": "text"
+    },
+    "loginText": {
+      "type": "text"
+    },
+    "loginHref": {
+      "type": "text"
+    },
+    "titleLine1": {
+      "type": "text"
+    },
+    "titleLine2Accent": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "primaryCtaText": {
+      "type": "text"
+    },
+    "primaryCtaHref": {
+      "type": "text"
+    },
+    "secondaryCtaText": {
+      "type": "text"
+    },
+    "secondaryCtaHref": {
+      "type": "text"
+    },
+    "backgroundImage": {
+      "type": "color"
+    },
+    "trustedTitle": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

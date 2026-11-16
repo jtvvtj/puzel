@@ -1,0 +1,41 @@
+{
+  "name": "aave-swap-component",
+  "title": "Aave Swap Component",
+  "description": "Interactive cryptocurrency exchange interface with animated number inputs and value calculations.",
+  "library": "watermelon",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AaveSwapComponent",
+  "files": [
+    "aave-swap-component.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@number-flow/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

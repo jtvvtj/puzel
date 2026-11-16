@@ -1,0 +1,68 @@
+{
+  "name": "payment-operations-dashboard",
+  "title": "Payment Operations Dashboard",
+  "description": "Componente Payment Operations Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AppSidebar",
+  "files": [
+    "payment-operations-dashboard.tsx",
+    "dashboardLayout.tsx",
+    "dashboardView.tsx",
+    "demo.tsx",
+    "failed-payment.tsx",
+    "header.tsx",
+    "nav-footer.tsx",
+    "nav-main.tsx",
+    "nav-options.tsx",
+    "nav-products.tsx",
+    "payment-summary.tsx",
+    "revenue-charts.tsx",
+    "theme-toggle.tsx",
+    "transaction-table.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react",
+    "lucide-react",
+    "next-themes",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "watermelon/agndex-dashboard",
+    "watermelon/avatar",
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/chart",
+    "watermelon/dialog",
+    "watermelon/dropdown-menu",
+    "watermelon/input",
+    "watermelon/popover",
+    "watermelon/select",
+    "watermelon/switch",
+    "watermelon/table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

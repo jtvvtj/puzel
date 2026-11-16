@@ -1,0 +1,57 @@
+{
+  "name": "issue-tracking",
+  "title": "Issue Tracking",
+  "description": "Componente Issue Tracking de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AppSidebar",
+  "files": [
+    "issue-tracking.tsx",
+    "dashboardLayout.tsx",
+    "demo.tsx",
+    "queue-view.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react",
+    "lucide-react",
+    "next-themes"
+  ],
+  "registryDependencies": [
+    "shadcn/scroll-area",
+    "watermelon/agndex-dashboard",
+    "watermelon/avatar",
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/collapsible",
+    "watermelon/dialog",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/popover",
+    "watermelon/select",
+    "watermelon/separator"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

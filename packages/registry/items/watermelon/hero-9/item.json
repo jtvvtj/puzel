@@ -1,0 +1,71 @@
+{
+  "name": "hero-9",
+  "title": "Hero 9",
+  "description": "Componente Hero 9 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "hero"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero9",
+  "files": [
+    "hero-9.tsx",
+    "logo-icon.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "logoText": {
+      "type": "text"
+    },
+    "ctaText": {
+      "type": "text"
+    },
+    "ctaHref": {
+      "type": "text"
+    },
+    "eyebrowText": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "emailPlaceholder": {
+      "type": "text"
+    },
+    "formAction": {
+      "type": "text"
+    },
+    "submitText": {
+      "type": "text"
+    },
+    "backgroundImage": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

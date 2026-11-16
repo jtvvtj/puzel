@@ -1,0 +1,61 @@
+{
+  "name": "business-operations-dashboard",
+  "title": "Business Operations Dashboard",
+  "description": "Componente Business Operations Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AppSidebar",
+  "files": [
+    "business-operations-dashboard.tsx",
+    "dashboardLayout.tsx",
+    "data.ts",
+    "demo.tsx",
+    "invoice-card.tsx",
+    "invoicesPageView.tsx",
+    "nav-main.tsx",
+    "nav-projects.tsx",
+    "nav-user.tsx",
+    "team-switcher.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "watermelon/agndex-dashboard",
+    "watermelon/avatar",
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/dialog",
+    "watermelon/dropdown-menu",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/popover",
+    "watermelon/separator",
+    "watermelon/tabs",
+    "watermelon/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

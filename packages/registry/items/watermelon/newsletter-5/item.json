@@ -1,0 +1,62 @@
+{
+  "name": "newsletter-5",
+  "title": "Newsletter 5",
+  "description": "Componente Newsletter 5 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "cta"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Newsletter5",
+  "files": [
+    "newsletter-5.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/input"
+  ],
+  "props": {
+    "eyebrow": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "buttonText": {
+      "type": "text"
+    },
+    "reassurance": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

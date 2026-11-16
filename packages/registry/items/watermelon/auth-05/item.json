@@ -1,0 +1,66 @@
+{
+  "name": "auth-05",
+  "title": "Auth 05",
+  "description": "Componente Auth 05 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "auth"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Auth5",
+  "files": [
+    "auth-05.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/checkbox",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/separator"
+  ],
+  "props": {
+    "brandName": {
+      "type": "text"
+    },
+    "tagline": {
+      "type": "text"
+    },
+    "panelHeading": {
+      "type": "text"
+    },
+    "panelSubtext": {
+      "type": "text"
+    },
+    "submitLabel": {
+      "type": "text"
+    },
+    "signUpHref": {
+      "type": "text"
+    },
+    "forgotPasswordHref": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

@@ -1,0 +1,86 @@
+{
+  "name": "hero-4",
+  "title": "Hero 4",
+  "description": "Componente Hero 4 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "hero"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero4",
+  "files": [
+    "hero-4.tsx",
+    "logo-icon.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "logoText": {
+      "type": "text"
+    },
+    "signInText": {
+      "type": "text"
+    },
+    "signInHref": {
+      "type": "text"
+    },
+    "getStartedText": {
+      "type": "text"
+    },
+    "getStartedHref": {
+      "type": "text"
+    },
+    "badgeText": {
+      "type": "text"
+    },
+    "titleLine1": {
+      "type": "text"
+    },
+    "titleLine2Start": {
+      "type": "text"
+    },
+    "titleLine2Accent": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "primaryCtaText": {
+      "type": "text"
+    },
+    "primaryCtaHref": {
+      "type": "text"
+    },
+    "secondaryCtaText": {
+      "type": "text"
+    },
+    "secondaryCtaHref": {
+      "type": "text"
+    },
+    "backgroundImage": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "switch-mode",
+  "title": "Switch Mode",
+  "description": "A premium, animated theme toggle switch with smooth spring physics and sliding icon states.",
+  "library": "watermelon",
+  "categories": [
+    "toggle",
+    "icon"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchMode",
+  "files": [
+    "switch-mode.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "next-themes",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "width": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "darkColor": {
+      "type": "color"
+    },
+    "lightColor": {
+      "type": "color"
+    },
+    "knobDarkColor": {
+      "type": "color"
+    },
+    "knobLightColor": {
+      "type": "color"
+    },
+    "borderDarkColor": {
+      "type": "color"
+    },
+    "borderLightColor": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

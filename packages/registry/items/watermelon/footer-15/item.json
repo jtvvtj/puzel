@@ -1,0 +1,59 @@
+{
+  "name": "footer-15",
+  "title": "Footer 15",
+  "description": "Componente Footer 15 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "footer"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer15",
+  "files": [
+    "footer-15.tsx",
+    "logo-icon.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "brandName": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "ctaLabel": {
+      "type": "text"
+    },
+    "ctaHref": {
+      "type": "text"
+    },
+    "heroBrandName": {
+      "type": "text"
+    },
+    "copyrightYear": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

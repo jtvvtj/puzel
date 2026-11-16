@@ -1,0 +1,43 @@
+{
+  "name": "testimonials-4",
+  "title": "Testimonials 4",
+  "description": "Componente Testimonials 4 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Testimonials2",
+  "files": [
+    "testimonials-4.tsx"
+  ],
+  "dependencies": [
+    "embla-carousel-autoplay",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/carousel",
+    "watermelon/avatar",
+    "watermelon/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "mail-dashboard",
+  "title": "Mail Dashboard",
+  "description": "Componente Mail Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AppSidebar",
+  "files": [
+    "mail-dashboard.tsx",
+    "dashboardLayout.tsx",
+    "data.ts",
+    "demo.tsx",
+    "empty-state.tsx",
+    "inboxLayout.tsx",
+    "inboxView.tsx",
+    "mail-list.tsx",
+    "mail-viewer.tsx",
+    "mailView.tsx",
+    "nav-user.tsx",
+    "workspace-layout.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/field",
+    "watermelon/agndex-dashboard",
+    "watermelon/avatar",
+    "watermelon/button",
+    "watermelon/dialog",
+    "watermelon/dropdown-menu",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/tabs",
+    "watermelon/textarea",
+    "watermelon/tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

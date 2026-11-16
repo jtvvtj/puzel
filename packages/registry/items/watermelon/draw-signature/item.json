@@ -1,0 +1,61 @@
+{
+  "name": "draw-signature",
+  "title": "Draw Signature",
+  "description": "A premium interactive signature component that captures fluid strokes with a custom pen cursor and step-based workflow.",
+  "library": "watermelon",
+  "categories": [
+    "cursor"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DrawSignatureComponent",
+  "files": [
+    "draw-signature.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "next-themes",
+    "react-icons",
+    "react-use-measure"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "startLabel": {
+      "type": "text"
+    },
+    "finishLabel": {
+      "type": "text"
+    },
+    "doneLabel": {
+      "type": "text"
+    },
+    "defaultStep": {
+      "type": "select",
+      "options": [
+        "idle",
+        "drawing",
+        "done"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}
