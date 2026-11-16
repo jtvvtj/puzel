@@ -57,6 +57,7 @@
     "licenseKind": "permissive",
     "author": "Watermelon Platform Contributors"
   },
-  "status": "untested",
-  "addedAt": "2026-11-15"
+  "status": "broken",
+  "addedAt": "2026-11-15",
+  "smokeError": "ErrorBoundary: The requested module '/@fs/ruta/al/proyecto/packages/registry/items/watermelon/agndex-dashboard/sidebar.tsx' does not provide an export named 'Sidebar'"
 }
