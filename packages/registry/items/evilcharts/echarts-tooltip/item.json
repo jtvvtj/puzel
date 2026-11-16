@@ -12,7 +12,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "EchartsTooltip",
+  "exportName": "tooltipShell",
   "files": [
     "echarts-tooltip.tsx"
   ],
@@ -38,5 +38,6 @@
   },
   "status": "broken",
   "addedAt": "2026-11-15",
-  "smokeError": "ErrorBoundary: evilcharts/echarts-tooltip: el export \"EchartsTooltip\" no existe en echarts-tooltip.tsx"
+  "smokeError": "ErrorBoundary: evilcharts/echarts-tooltip: el export \"EchartsTooltip\" no existe en echarts-tooltip.tsx",
+  "demo": "demo.tsx"
 }
