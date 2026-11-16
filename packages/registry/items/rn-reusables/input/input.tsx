@@ -12,7 +12,7 @@ export type InputProps = {
   onChangeText?: (t: string) => void
   secureTextEntry?: boolean
   editable?: boolean
-  keyboardType?: string
+  keyboardType?: 'default' | 'email-address' | 'numeric' | 'phone-pad' | 'number-pad' | 'decimal-pad' | 'url'
   style?: StyleProp<TextStyle>
   [k: string]: unknown
 }
@@ -39,5 +39,5 @@ export function Input({ editable = true, style, ...props }: InputProps) {
 }
 
 const styles = StyleSheet.create({
-  base: { height: 40, width: '100%', minWidth: 0, borderWidth: 1, borderRadius: RADIUS.md, paddingHorizontal: 12, fontSize: 15, outlineStyle: 'none' },
+  base: { height: 40, width: '100%', minWidth: 0, borderWidth: 1, borderRadius: RADIUS.md, paddingHorizontal: 12, fontSize: 15, ...({ outlineStyle: 'none' } as object) },
 })

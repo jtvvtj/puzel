@@ -57,9 +57,7 @@ export function Meditation({ title = 'Respiración 4·4·6', subtitle = 'Para ba
                 borderRadius: 300,
                 backgroundColor: alpha(accent, 0.12 + i * 0.1),
                 transform: [{ scale: big ? 1 : 0.62 }],
-                transitionProperty: 'transform',
-                transitionDuration: `${ph.s}s`,
-                transitionTimingFunction: 'ease-in-out',
+                ...({ transitionProperty: 'transform', transitionDuration: `${ph.s}s`, transitionTimingFunction: 'ease-in-out' } as object),
               }}
             />
           ))}

@@ -41,7 +41,7 @@ export function Slider({ value, defaultValue = 50, minValue = 0, maxValue = 100,
         setFromX(e.nativeEvent.locationX)
       }}
       onResponderMove={(e: { nativeEvent: { pageX: number } }) => setFromX(ref.current.left0 + e.nativeEvent.pageX - ref.current.pageX0)}
-      style={[{ height: t + 12, justifyContent: 'center', alignSelf: 'stretch', opacity: isDisabled ? 0.5 : 1, cursor: 'pointer', userSelect: 'none' }, style]}
+      style={[{ height: t + 12, justifyContent: 'center', alignSelf: 'stretch', opacity: isDisabled ? 0.5 : 1, cursor: 'pointer', ...({ userSelect: 'none' } as object) }, style]}
     >
       <View pointerEvents="none" style={{ height: TRACK[size], borderRadius: 99, backgroundColor: c.muted, overflow: 'hidden' }}>
         <View style={{ width: `${pct * 100}%`, height: '100%', backgroundColor: fill }} />

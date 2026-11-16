@@ -35,7 +35,7 @@ export function ChatList({ title = 'Mensajes', accent = '#16a34a', dark = false 
       <View style={{ paddingHorizontal: 18, gap: 12 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, height: 42, borderRadius: 12, backgroundColor: p.surface, paddingHorizontal: 12 }}>
           <Sym c="⌕" size={18} color={p.muted} />
-          <TextInput value={q} onChangeText={setQ} placeholder="Buscar conversaciones" placeholderTextColor={p.muted} style={{ flex: 1, fontSize: 15, color: p.text, fontFamily: FONT, outlineStyle: 'none' }} />
+          <TextInput value={q} onChangeText={setQ} placeholder="Buscar conversaciones" placeholderTextColor={p.muted} style={{ flex: 1, fontSize: 15, color: p.text, fontFamily: FONT, ...({ outlineStyle: 'none' } as object) }} />
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
           {['Todos', 'No leídos', 'Grupos', 'Favoritos'].map((l, i) => (

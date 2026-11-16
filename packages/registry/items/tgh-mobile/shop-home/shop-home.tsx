@@ -56,7 +56,7 @@ export function ShopHome({
         <View style={{ flexDirection: 'row', gap: 10 }}>
           <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, height: 48, borderRadius: 14, backgroundColor: p.surface, paddingHorizontal: 14 }}>
             <Sym c="⌕" size={18} color={p.muted} />
-            <TextInput placeholder="Buscar productos" placeholderTextColor={p.muted} style={{ flex: 1, fontSize: 15, color: p.text, fontFamily: FONT, outlineStyle: 'none' }} />
+            <TextInput placeholder="Buscar productos" placeholderTextColor={p.muted} style={{ flex: 1, fontSize: 15, color: p.text, fontFamily: FONT, ...({ outlineStyle: 'none' } as object) }} />
           </View>
           <IconButton icon="⚙" color="#ffffff" bg={p.text} size={48} />
         </View>

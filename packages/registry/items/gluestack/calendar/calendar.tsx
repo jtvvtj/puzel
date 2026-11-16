@@ -8,6 +8,9 @@ import { useMemo, useState } from 'react'
 import { Pressable, Text as RNText, View, type StyleProp, type TextStyle } from 'react-native-web'
 import { FONT, RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
+/** Rol ARIA solo-web: react-native-web lo emite tal cual, pero los tipos de RN no lo incluyen. */
+const webRole = (r?: string) => r as never
+
 export type CalendarMode = 'single' | 'multiple' | 'range'
 export type DateRange = { start?: Date; end?: Date }
 
@@ -175,7 +178,7 @@ export function Calendar({
               return (
                 <Pressable
                   key={d.toISOString()}
-                  role="gridcell"
+                  role={webRole('gridcell')}
                   aria-selected={sel}
                   aria-disabled={off}
                   disabled={off}

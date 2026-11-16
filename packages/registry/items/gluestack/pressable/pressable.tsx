@@ -4,7 +4,7 @@
  * funciones que reciben el estado actual para cambiar el aspecto.
  */
 import { useState, type ReactNode } from 'react'
-import { Pressable as RNPressable, type StyleProp, type TextStyle } from 'react-native-web'
+import { Pressable as RNPressable, type StyleProp, type TextStyle, type ViewStyle } from 'react-native-web'
 import { RADIUS, useGsTheme } from '@reg/gluestack/box/tokens'
 
 export type PressableState = { hovered: boolean; pressed: boolean; focused: boolean; disabled: boolean }
@@ -17,7 +17,7 @@ export type PressableProps = {
   /** estilo por defecto con fondo y borde que reaccionan al estado */
   variant?: 'plain' | 'surface'
   accessibilityLabel?: string
-  style?: StyleProp<TextStyle> | ((s: PressableState) => unknown)
+  style?: StyleProp<TextStyle> | ((s: PressableState) => StyleProp<ViewStyle>)
 }
 
 export function Pressable({ children, onPress, onLongPress, isDisabled = false, variant = 'surface', accessibilityLabel, style }: PressableProps) {
@@ -50,7 +50,7 @@ export function Pressable({ children, onPress, onLongPress, isDisabled = false, 
       onPressOut={() => setPressed(false)}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
-      style={[surface, { opacity: isDisabled ? 0.45 : 1 }, typeof style === 'function' ? (style as (s: PressableState) => unknown)(state) : style]}
+      style={[surface, { opacity: isDisabled ? 0.45 : 1 }, typeof style === 'function' ? style(state) : style]}
     >
       {typeof children === 'function' ? children(state) : children}
     </RNPressable>

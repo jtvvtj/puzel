@@ -34,7 +34,7 @@ export function Textarea({ placeholder = 'Escribe aquí…', defaultValue, numbe
           color: c.foreground,
           backgroundColor: c.background,
           textAlignVertical: 'top',
-          outlineStyle: 'none',
+          ...({ outlineStyle: 'none' } as object),
           opacity: isDisabled ? 0.5 : 1,
           alignSelf: 'stretch',
         },
