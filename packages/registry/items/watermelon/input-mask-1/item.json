@@ -1,0 +1,44 @@
+{
+  "name": "input-mask-1",
+  "title": "Input Mask 1",
+  "description": "Input Mask 1. An input field that enforces a specific format as users type, such as phone numbers, dates, or credit card details, improving data consistency and user experience.",
+  "library": "watermelon",
+  "categories": [
+    "input",
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputMask1",
+  "files": [
+    "input-mask-1.tsx"
+  ],
+  "dependencies": [
+    "react-icons",
+    "use-mask-input"
+  ],
+  "registryDependencies": [
+    "watermelon/input",
+    "watermelon/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

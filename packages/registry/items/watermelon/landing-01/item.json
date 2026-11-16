@@ -1,0 +1,76 @@
+{
+  "name": "landing-01",
+  "title": "Landing 01",
+  "description": "Componente Landing 01 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Landing01Demo",
+  "files": [
+    "landing-01.tsx",
+    "animated-bento.tsx",
+    "bg-frame.tsx",
+    "breadcrumb-7.tsx",
+    "button-4.tsx",
+    "card.tsx",
+    "carousel-slider.tsx",
+    "checkbox-16.tsx",
+    "component-bento.tsx",
+    "container.tsx",
+    "feature-visuals.tsx",
+    "features.tsx",
+    "footer.tsx",
+    "heading.tsx",
+    "hero.tsx",
+    "knob-slider.tsx",
+    "logo-icon.tsx",
+    "morphing-button.tsx",
+    "navbar.tsx",
+    "select-ai-agent.tsx",
+    "stats.tsx",
+    "subheading.tsx",
+    "switch-3.tsx",
+    "template-bento.tsx",
+    "testimonial.tsx"
+  ],
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react",
+    "hugeicons-react",
+    "lucide-react",
+    "motion",
+    "react-icons",
+    "react-router-dom",
+    "react-use-measure"
+  ],
+  "registryDependencies": [
+    "watermelon/breadcrumb",
+    "watermelon/button",
+    "watermelon/checkbox",
+    "watermelon/dropdown-menu",
+    "watermelon/label",
+    "watermelon/switch"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
