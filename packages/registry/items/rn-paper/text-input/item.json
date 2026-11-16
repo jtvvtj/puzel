@@ -1,0 +1,88 @@
+{
+  "name": "text-input",
+  "title": "TextInput",
+  "description": "Campo de texto MD3 flat u outlined con etiqueta flotante, ícono para mostrar la contraseña y HelperText.",
+  "library": "rn-paper",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "material-design",
+    "md3"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "PaperTextInput",
+  "files": [
+    "text-input.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "react-native-paper"
+  ],
+  "registryDependencies": [
+    "rn-paper/provider"
+  ],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Correo electrónico"
+    },
+    "placeholder": {
+      "type": "text",
+      "label": "Placeholder",
+      "default": "nombre@correo.com"
+    },
+    "mode": {
+      "type": "select",
+      "label": "Modo",
+      "options": [
+        "outlined",
+        "flat"
+      ],
+      "default": "outlined"
+    },
+    "helper": {
+      "type": "text",
+      "label": "Ayuda",
+      "default": "Te enviaremos el recibo a este correo."
+    },
+    "secure": {
+      "type": "boolean",
+      "label": "Contraseña",
+      "default": false
+    },
+    "error": {
+      "type": "boolean",
+      "label": "Error",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://callstack.github.io/react-native-paper/docs/components/TextInput/",
+    "repo": "https://github.com/callstack/react-native-paper",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Callstack (React Native Paper)",
+    "attribution": "Usa el paquete npm react-native-paper de Callstack, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

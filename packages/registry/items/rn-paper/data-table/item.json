@@ -1,0 +1,56 @@
+{
+  "name": "data-table",
+  "title": "DataTable",
+  "description": "Tabla MD3 con orden por columna, paginación y selector de filas por página.",
+  "library": "rn-paper",
+  "categories": [
+    "table"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "material-design",
+    "md3"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "PaperDataTable",
+  "files": [
+    "data-table.tsx"
+  ],
+  "dependencies": [
+    "react-native-web",
+    "react-native-paper"
+  ],
+  "registryDependencies": [
+    "rn-paper/provider"
+  ],
+  "props": {
+    "rowsPerPage": {
+      "type": "number",
+      "label": "Filas por página",
+      "default": 4,
+      "min": 3,
+      "max": 7,
+      "step": 1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://callstack.github.io/react-native-paper/docs/components/DataTable/DataTable/",
+    "repo": "https://github.com/callstack/react-native-paper",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Callstack (React Native Paper)",
+    "attribution": "Usa el paquete npm react-native-paper de Callstack, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

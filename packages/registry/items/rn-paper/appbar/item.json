@@ -1,0 +1,75 @@
+{
+  "name": "appbar",
+  "title": "Appbar",
+  "description": "Barra superior MD3 (small, medium, large, centrada) con botón atrás y acciones.",
+  "library": "rn-paper",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "material-design",
+    "md3"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "PaperAppbar",
+  "files": [
+    "appbar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "react-native-paper"
+  ],
+  "registryDependencies": [
+    "rn-paper/provider"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Mis pedidos"
+    },
+    "mode": {
+      "type": "select",
+      "label": "Modo",
+      "options": [
+        "small",
+        "medium",
+        "large",
+        "center-aligned"
+      ],
+      "default": "small"
+    },
+    "back": {
+      "type": "boolean",
+      "label": "Botón atrás",
+      "default": true
+    },
+    "elevated": {
+      "type": "boolean",
+      "label": "Elevada",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://callstack.github.io/react-native-paper/docs/components/Appbar/",
+    "repo": "https://github.com/callstack/react-native-paper",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Callstack (React Native Paper)",
+    "attribution": "Usa el paquete npm react-native-paper de Callstack, licencia MIT."
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
