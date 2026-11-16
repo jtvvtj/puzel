@@ -74,7 +74,9 @@ const PHONE_DEFAULT = VIEWPORTS[1]!
 
 type Device = 'phone' | 'tablet' | 'desktop'
 const deviceOf = (w: number | '100%'): Device => (w === '100%' ? 'desktop' : w <= 480 ? 'phone' : w <= 1024 ? 'tablet' : 'desktop')
-const viewportFor = (w: CanvasProject['viewport']) => VIEWPORTS.find((v) => v.width === w) ?? DESKTOP
+/** Sin viewport guardado: en pantallas angostas (teléfono) se abre en iPhone, no en escritorio al 28 %. */
+const narrowScreen = () => typeof matchMedia === 'function' && matchMedia('(max-width: 639px)').matches
+const viewportFor = (w: CanvasProject['viewport']) => VIEWPORTS.find((v) => v.width === w) ?? (w == null && narrowScreen() ? PHONE_DEFAULT : DESKTOP)
 
 const IFRAME = { enabled: true, syncHostStyles: false, waitForStyles: false }
 
@@ -111,7 +113,7 @@ function DrawerOverride() {
 
   return (
     <div className="flex flex-col gap-3 p-3 text-sm">
-      <label className="flex items-center gap-2 rounded-md border bg-white px-2 py-1.5">
+      <label className="flex items-center gap-2 rounded-md border bg-background px-2 py-1.5">
         <Search size={14} className="opacity-60" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Buscar en ${webItems.length} componentes…`} className="w-full bg-transparent outline-none" />
       </label>
