@@ -1,0 +1,84 @@
+id: bazaarplusplus__bazaarplusplus
+name: BazaarPlusPlus
+owner: BazaarPlusPlus
+repo: BazaarPlusPlus/BazaarPlusPlus
+url: https://github.com/BazaarPlusPlus/BazaarPlusPlus
+homepage: https://bazaarplusplus.com
+description: A BepInEx mod for The Bazaar.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - games
+stack:
+  - react
+  - tauri
+  - dotnet
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 335
+  forks: 42
+  openIssues: 2
+  pushedAt: 2026-11-14T08:31:47Z
+  createdAt: 2026-03-12T04:16:41Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - TypeScript
+    - Rust
+    - Python
+    - HTML
+    - Java
+  latestRelease:
+    tag: 6.0.0
+    publishedAt: 2026-10-29T12:44:54Z
+  defaultBranch: master
+  headSha: d235f71c0007c53343e7603602bbd499e04223e2
+  isTemplate: false
+  topics:
+    - bepinex
+    - bepinex-plugin
+    - csharp
+    - game-mod
+    - harmony
+    - react
+    - rust
+    - tauri
+    - the-bazaar
+    - unity-mod
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 8
+    deps: 591
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 6.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:57.565Z

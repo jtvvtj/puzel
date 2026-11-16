@@ -1,0 +1,53 @@
+{
+  "name": "radio-neerajbaniwal-serious-sheep-31",
+  "title": "Radio Serious Sheep",
+  "description": "Radio de Uiverse.io creado por neerajbaniwal. Etiquetas: radio, submit, switcher, html, css, 3d button.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio",
+    "submit",
+    "switcher",
+    "html",
+    "css",
+    "3d button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioNeerajbaniwalSeriousSheep31",
+  "files": [
+    "radio-neerajbaniwal-serious-sheep-31.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "d) all of the above"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/neerajbaniwal/serious-sheep-31",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "neerajbaniwal",
+    "attribution": "From Uiverse.io by neerajbaniwal"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "upload-empty",
+  "title": "Drop Files",
+  "description": "A drop zone with real drag handling and per-file upload meters.",
+  "library": "spectrumui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "UploadEmpty",
+  "files": [
+    "upload-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Files"
+    },
+    "title": {
+      "type": "text",
+      "default": "Nothing uploaded yet"
+    },
+    "description": {
+      "type": "text",
+      "default": "Drop files anywhere on this panel, or pick them from your machine. Uploads resume if the connection drops."
+    },
+    "accept": {
+      "type": "text",
+      "default": ".csv,.parquet,.sql,.json"
+    },
+    "maxLabel": {
+      "type": "text",
+      "default": "CSV, Parquet, SQL or JSON up to 2 GB"
+    },
+    "browseLabel": {
+      "type": "text",
+      "default": "Choose files"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

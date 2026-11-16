@@ -1,0 +1,85 @@
+id: comet-ml__opik
+name: opik
+owner: comet-ml
+repo: comet-ml/opik
+url: https://github.com/comet-ml/opik
+homepage: https://www.comet.com/docs/opik/
+description: Debug, evaluate, and monitor your LLM applications, RAG systems, and agentic workflows with comprehensive tracing, automated evaluations, and production-ready dashboards.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - ai
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 23399
+  forks: 1949
+  openIssues: 76
+  pushedAt: 2026-11-14T00:21:13Z
+  createdAt: 2023-05-10T12:57:13Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - Jupyter Notebook
+    - PowerShell
+    - JavaScript
+  latestRelease:
+    tag: 2.2.143
+    publishedAt: 2026-11-06T08:48:18Z
+  defaultBranch: main
+  headSha: 5ea60d2633a022f0ddb31d2ec81ef21810e0fe52
+  isTemplate: false
+  topics:
+    - open-source
+    - langchain
+    - openai
+    - playground
+    - prompt-engineering
+    - llama-index
+    - llm
+    - llm-evaluation
+    - llm-observability
+    - llmops
+    - hacktoberfest
+    - hacktoberfest2025
+    - evaluation
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 94
+    total: 271
+    deps: 2581
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 22.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:19.459Z

@@ -1,0 +1,47 @@
+{
+  "name": "change-amount",
+  "title": "Change Amount",
+  "description": "A change written as an up or down arrow and its amount, with the direction read out to screen readers.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChangeAmount",
+  "files": [
+    "change-amount.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "change": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

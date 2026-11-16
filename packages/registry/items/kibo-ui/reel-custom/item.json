@@ -1,0 +1,46 @@
+{
+  "name": "reel-custom",
+  "title": "Reel · Custom",
+  "description": "Variante «Custom» de Reel (Kibo UI).",
+  "library": "kibo-ui",
+  "categories": [
+    "media",
+    "feedback",
+    "layout"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Example",
+  "files": [
+    "reel-custom.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "kibo-ui/reel",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/reel",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,46 @@
+{
+  "name": "input-vikramsinghnegi-selfish-octopus-83",
+  "title": "Campo Selfish Octopus",
+  "description": "Campo de Uiverse.io creado por vikramsinghnegi. Etiquetas: simple, material design, flashy, alert, input, modern.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "flashy",
+    "alert",
+    "input",
+    "modern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputVikramsinghnegiSelfishOctopus83",
+  "files": [
+    "input-vikramsinghnegi-selfish-octopus-83.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vikramsinghnegi/selfish-octopus-83",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vikramsinghnegi",
+    "attribution": "From Uiverse.io by vikramsinghnegi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

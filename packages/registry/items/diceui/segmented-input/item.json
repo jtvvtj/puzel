@@ -1,0 +1,60 @@
+{
+  "name": "segmented-input",
+  "title": "Segmented Input",
+  "description": "Componente Segmented Input de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "input",
+    "tabs"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SegmentedInput",
+  "files": [
+    "segmented-input.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/input"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "asChild": {
+      "type": "boolean"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "invalid": {
+      "type": "boolean"
+    },
+    "required": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/segmented-input",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

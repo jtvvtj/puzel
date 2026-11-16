@@ -1,0 +1,39 @@
+{
+  "name": "radio-group-1",
+  "title": "Radio Group 1",
+  "description": "Radio Group 1. A set of mutually exclusive options where only one choice can be selected at a time.",
+  "library": "watermelon",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadioGroup1",
+  "files": [
+    "radio-group-1.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/label",
+    "watermelon/radio-group"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

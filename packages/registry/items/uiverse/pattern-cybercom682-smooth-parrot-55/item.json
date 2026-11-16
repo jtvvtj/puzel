@@ -1,0 +1,45 @@
+{
+  "name": "pattern-cybercom682-smooth-parrot-55",
+  "title": "Patrón Smooth Parrot",
+  "description": "Patrón de Uiverse.io creado por Cybercom682. Etiquetas: simple, green, retro, pattern, analog.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "green",
+    "retro",
+    "pattern",
+    "analog"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternCybercom682SmoothParrot55",
+  "files": [
+    "pattern-cybercom682-smooth-parrot-55.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Cybercom682/smooth-parrot-55",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Cybercom682",
+    "attribution": "From Uiverse.io by Cybercom682"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

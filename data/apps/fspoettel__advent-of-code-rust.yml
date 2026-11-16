@@ -1,0 +1,68 @@
+id: fspoettel__advent-of-code-rust
+name: advent-of-code-rust
+owner: fspoettel
+repo: fspoettel/advent-of-code-rust
+url: https://github.com/fspoettel/advent-of-code-rust
+homepage: null
+description: 🎄Starter template for solving Advent of Code in Rust.
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - rust
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 829
+  forks: 72
+  openIssues: 5
+  pushedAt: 2026-11-01T10:40:32Z
+  createdAt: 2021-12-29T14:03:42Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+  latestRelease:
+    tag: v0.12.0
+    publishedAt: 2025-11-26T13:17:43Z
+  defaultBranch: main
+  headSha: 8608e5f32612f662c998ab4bd597a8e9c1fcddd5
+  isTemplate: true
+  topics:
+    - advent-of-code
+    - rust
+    - boilerplate
+    - starter
+    - template
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 70
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:45.106Z

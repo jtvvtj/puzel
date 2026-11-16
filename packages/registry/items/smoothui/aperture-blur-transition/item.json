@@ -1,0 +1,49 @@
+{
+  "name": "aperture-blur-transition",
+  "title": "Aperture Blur Transition",
+  "description": "Persistent WebGL shader transition wrapper that swaps content behind a cinematic aperture bloom.",
+  "library": "smoothui",
+  "categories": [
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "aperture-blur-transition.tsx",
+    "transition-demo-frame.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "duration": {
+      "type": "number",
+      "default": 760
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/aperture-blur-transition",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

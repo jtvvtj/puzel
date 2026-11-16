@@ -1,0 +1,45 @@
+{
+  "name": "mist-integrations-3",
+  "title": "Integraciones 3 (Mist)",
+  "description": "Bloque \"Integrations 3\" del kit Mist de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "feature"
+  ],
+  "tags": [
+    "tailark",
+    "mist",
+    "block",
+    "integrations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Integrations",
+  "files": [
+    "three.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "tailark/brand-logos",
+    "tailark/mist-card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailark.com/mist/integrations",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

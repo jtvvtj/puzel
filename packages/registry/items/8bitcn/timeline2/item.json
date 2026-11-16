@@ -1,0 +1,48 @@
+{
+  "name": "timeline2",
+  "title": "8-bit Timeline 2",
+  "description": "Horizontal progress steps with checkpoints.",
+  "library": "8bitcn",
+  "categories": [
+    "feedback",
+    "list"
+  ],
+  "tags": [
+    "timeline"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Timeline2",
+  "files": [
+    "timeline2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "Your path from idea to launch"
+    },
+    "title": {
+      "type": "text",
+      "default": "The Quest Line"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/timeline2",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

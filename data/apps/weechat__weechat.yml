@@ -1,0 +1,77 @@
+id: weechat__weechat
+name: weechat
+owner: weechat
+repo: weechat/weechat
+url: https://github.com/weechat/weechat
+homepage: https://weechat.org
+description: The extensible chat client.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3419
+  forks: 367
+  openIssues: 345
+  pushedAt: 2026-11-13T17:14:35Z
+  createdAt: 2014-03-03T08:08:02Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C++
+    - Python
+    - CMake
+    - Shell
+    - PHP
+  latestRelease:
+    tag: v4.10.4
+    publishedAt: 2026-11-09T12:26:53Z
+  defaultBranch: main
+  headSha: a7c135e8940590266eaa2f99ddff02ef85fd0c4c
+  isTemplate: false
+  topics:
+    - chat
+    - irc
+    - c
+    - extensible
+    - scripting
+    - python
+    - perl
+    - ruby
+    - lua
+    - tcl
+    - javascript
+    - scheme
+    - php
+    - client
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 15.3
+  recency: 20
+  scorecard: 9.8
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:56.950Z

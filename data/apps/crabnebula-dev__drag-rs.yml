@@ -1,0 +1,77 @@
+id: crabnebula-dev__drag-rs
+name: drag-rs
+owner: crabnebula-dev
+repo: crabnebula-dev/drag-rs
+url: https://github.com/crabnebula-dev/drag-rs
+homepage: https://crabnebula.dev
+description: Draggable for GUI apps
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+stack:
+  - tauri
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 121
+  forks: 34
+  openIssues: 18
+  pushedAt: 2026-11-02T12:50:03Z
+  createdAt: 2023-11-08T11:30:47Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: tauri-plugin-drag-as-window-v2.1.1
+    publishedAt: 2026-05-01T19:09:28Z
+  defaultBranch: v2
+  headSha: 6cd4c2fefdd0c0617833bec654694d603527769b
+  isTemplate: false
+  topics:
+    - draggable
+    - linux
+    - macos
+    - tauri
+    - windows
+    - rust
+    - tao
+    - winit
+    - wry
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 10
+    deps: 541
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:48:21.681Z

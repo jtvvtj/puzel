@@ -1,0 +1,45 @@
+{
+  "name": "default-toggle",
+  "title": "Interruptor · Toggle example",
+  "description": "Ejemplo «Toggle example» del componente interruptor de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "flowbite",
+    "toggle"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DefaultToggle",
+  "files": [
+    "default-toggle.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Toggle me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/forms/toggle/#default-toggle",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

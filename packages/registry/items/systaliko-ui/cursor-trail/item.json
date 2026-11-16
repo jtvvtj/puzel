@@ -1,0 +1,60 @@
+{
+  "name": "cursor-trail",
+  "title": "Cursor Trail",
+  "description": "Creates an effect where the mouse cursor leaves a trail. Supports squares, bubbles, and images variants.",
+  "library": "systaliko-ui",
+  "categories": [
+    "media",
+    "cursor",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CursorTrail",
+  "files": [
+    "cursor-trail.tsx",
+    "use-dimensions.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "pixelSize": {
+      "type": "number"
+    },
+    "fadeDuration": {
+      "type": "number"
+    },
+    "delay": {
+      "type": "number"
+    },
+    "pixelClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

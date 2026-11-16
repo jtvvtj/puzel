@@ -1,0 +1,86 @@
+id: neuralnomadsai__codenomad
+name: CodeNomad
+owner: NeuralNomadsAI
+repo: NeuralNomadsAI/CodeNomad
+url: https://github.com/NeuralNomadsAI/CodeNomad
+homepage: https://neuralnomadsai.github.io/CodeNomad/
+description: "CodeNomad: The command center that puts AI coding on steroids."
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+  - ai
+stack:
+  - solid
+  - electron
+  - tauri
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2672
+  forks: 181
+  openIssues: 12
+  pushedAt: 2026-11-14T07:56:51Z
+  createdAt: 2025-11-01T23:29:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Rust
+    - CSS
+    - C
+    - Python
+  latestRelease:
+    tag: v1.0.1
+    publishedAt: 2026-10-29T16:06:29Z
+  defaultBranch: dev
+  headSha: c8dae86ea74ce2250ccd6a84c606accfc3933314
+  isTemplate: false
+  topics:
+    - agentic-coding
+    - ai
+    - ai-coding
+    - coding-agent
+    - desktop-app
+    - developer-tools
+    - electron
+    - llm
+    - opencode
+    - solidjs
+    - tauri
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 8
+    deps: 1744
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 14.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:06.074Z

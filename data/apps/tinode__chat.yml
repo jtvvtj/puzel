@@ -1,0 +1,94 @@
+id: tinode__chat
+name: chat
+owner: tinode
+repo: tinode/chat
+url: https://github.com/tinode/chat
+homepage: null
+description: "Instant messaging platform. Backend in Go. Clients: Swift iOS, Java Android, JS webapp, scriptable command line; chatbots"
+kind: app
+platforms:
+  - web
+  - android
+  - server
+  - cli
+categories:
+  - chat
+  - ai
+  - media
+stack:
+  - go
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 13571
+  forks: 2097
+  openIssues: 38
+  pushedAt: 2026-11-13T18:23:15Z
+  createdAt: 2014-11-14T22:54:28Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Python
+    - templ
+    - Shell
+    - Scala
+    - Dockerfile
+  latestRelease:
+    tag: v0.25.3
+    publishedAt: 2026-07-04T14:36:42Z
+  defaultBranch: master
+  headSha: eb90ef83acae6542f52719377ee5a76d267a5618
+  isTemplate: false
+  topics:
+    - chat
+    - chat-application
+    - chatapp
+    - go
+    - golang
+    - instant-messaging
+    - messenger
+    - messaging
+    - messaging-api
+    - chatbots
+    - chatserver
+    - webchat-server
+    - whatsapp
+    - telegram
+    - xmpp
+    - video-call
+    - video-chat
+    - video-conferencing
+    - webrtc
+    - collaboration
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 15
+    deps: 109
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 20.3
+  recency: 20
+  scorecard: 6
+  ci: 10
+  license: 8
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:35.698Z

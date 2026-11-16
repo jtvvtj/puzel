@@ -1,0 +1,97 @@
+id: perpetualsoftware__pad
+name: pad
+owner: PerpetualSoftware
+repo: PerpetualSoftware/pad
+url: https://github.com/PerpetualSoftware/pad
+homepage: https://getpad.dev
+description: Project Management for the agent era
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - productivity
+  - devtools
+  - ai
+stack:
+  - sveltekit
+  - svelte
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 207
+  forks: 26
+  openIssues: 15
+  pushedAt: 2026-11-14T00:55:02Z
+  createdAt: 2026-03-26T13:39:22Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Svelte
+    - Shell
+    - JavaScript
+    - Python
+  latestRelease:
+    tag: v0.20.0
+    publishedAt: 2026-11-11T09:57:49Z
+  defaultBranch: main
+  headSha: 6e657009ae04618c209d09879e3c1cea34568213
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude-code
+    - cli
+    - cursor
+    - golang
+    - local-first
+    - mcp-server
+    - open-source
+    - project-management
+    - self-hosted
+    - sveltekit
+    - agent-era
+    - agent-tools
+    - codex
+    - developer-tools
+    - issue-tracker
+    - markdown
+    - sqlite
+    - task-management
+    - windsurf
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 10
+    deps: 622
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 5.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:24.881Z

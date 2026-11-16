@@ -1,0 +1,40 @@
+{
+  "name": "ai-citations",
+  "title": "AI Inline Citations",
+  "description": "An answer with source chips beside each claim. One preview glides between chips and lights up the sentence it backs.",
+  "library": "kokonut-ui",
+  "categories": [
+    "testimonial",
+    "badge"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AICitations",
+  "files": [
+    "ai-citations.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/ai-citations",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

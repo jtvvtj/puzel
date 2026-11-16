@@ -1,0 +1,83 @@
+id: halo-dev__halo
+name: halo
+owner: halo-dev
+repo: halo-dev/halo
+url: https://github.com/halo-dev/halo
+homepage: https://www.halo.run
+description: Halo 是一款强大易用的开源建站工具，从个人博客、知识库，到企业官网、在线商城，Halo 都能助您轻松实现，一站式满足您的多样化建站需求。
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - blog-cms
+  - analytics
+stack:
+  - vue
+  - kotlin-android
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 40265
+  forks: 10312
+  openIssues: 87
+  pushedAt: 2026-11-13T10:33:40Z
+  createdAt: 2018-03-21T12:56:52Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - TypeScript
+    - Vue
+    - HTML
+    - SCSS
+    - JavaScript
+  latestRelease:
+    tag: v2.27.3
+    publishedAt: 2026-11-13T10:33:40Z
+  defaultBranch: main
+  headSha: cd17256aeb0c9638a79c9a2c349ac2fb64f34f0a
+  isTemplate: false
+  topics:
+    - halo
+    - cms
+    - halocms
+    - content-management-system
+    - blog
+    - blog-engine
+    - website-builder
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 6
+    total: 15
+    deps: 1613
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 24.2
+  recency: 20
+  scorecard: 7.1
+  ci: 2
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:40.197Z

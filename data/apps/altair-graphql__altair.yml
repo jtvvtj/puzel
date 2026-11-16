@@ -1,0 +1,93 @@
+id: altair-graphql__altair
+name: altair
+owner: altair-graphql
+repo: altair-graphql/altair
+url: https://github.com/altair-graphql/altair
+homepage: https://altairgraphql.dev
+description: ✨⚡️ A feature-rich GraphQL Client for all platforms.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - saas
+stack:
+  - vue
+  - angular
+  - electron
+  - rust
+  - graphql
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 5436
+  forks: 403
+  openIssues: 38
+  pushedAt: 2026-10-23T10:10:54Z
+  createdAt: 2017-03-25T21:08:30Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - HTML
+    - CSS
+    - SCSS
+    - JavaScript
+  latestRelease:
+    tag: v8.5.11
+    publishedAt: 2026-10-09T22:17:36Z
+  defaultBranch: master
+  headSha: 2deae0675ebf170e0bc8eac743de609a1c7dd07d
+  isTemplate: false
+  topics:
+    - graphql
+    - graphql-client
+    - angular
+    - altair
+    - chrome-extension
+    - electron
+    - opensource
+    - graphql-editor
+    - graphql-ide
+    - ngrx
+    - graphiql
+    - graphql-subscriptions
+    - fragments
+    - graphql-server
+    - express-middleware
+    - desktop-apps
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.6
+  scorecardDate: 2026-08-25T08:01:53Z
+  scorecardVulns: 0
+  osv:
+    critical: 21
+    criticalUnfixed: 0
+    high: 225
+    total: 570
+    deps: 4986
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 17
+  recency: 20
+  scorecard: 9.9
+  ci: 2
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:45.229Z

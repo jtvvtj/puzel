@@ -1,0 +1,48 @@
+{
+  "name": "control-icon-number-input-3",
+  "title": "Campo numérico · Advanced control buttons",
+  "description": "Ejemplo «Advanced control buttons» del componente campo numérico de Flowbite (HTML + Tailwind), convertido a React; la interactividad la aporta FlowbiteScope.",
+  "library": "flowbite",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "flowbite",
+    "number-input",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ControlIconNumberInput3",
+  "files": [
+    "control-icon-number-input-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "flowbite/flowbite-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Choose number of nights:"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/forms/number-input/#control-icon-number-input",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

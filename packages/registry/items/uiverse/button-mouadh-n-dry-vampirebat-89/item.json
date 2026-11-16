@@ -1,0 +1,54 @@
+{
+  "name": "button-mouadh-n-dry-vampirebat-89",
+  "title": "Botón Dry Vampirebat",
+  "description": "Botón de Uiverse.io creado por mouadh-n. Etiquetas: simple, blue, purple, button, hover, btn, hover effect, css.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "blue",
+    "purple",
+    "button",
+    "hover",
+    "btn",
+    "hover effect",
+    "css"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonMouadhNDryVampirebat89",
+  "files": [
+    "button-mouadh-n-dry-vampirebat-89.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "HOVER ME"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mouadh-n/dry-vampirebat-89",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mouadh-n",
+    "attribution": "From Uiverse.io by mouadh-n"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

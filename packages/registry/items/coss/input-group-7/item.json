@@ -1,0 +1,47 @@
+{
+  "name": "input-group-7",
+  "title": "Input group with end tooltip",
+  "description": "Particle de Input Group de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "input group",
+    "tooltip",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputGroup7",
+  "files": [
+    "p-input-group-7.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/input-group",
+    "coss/popover"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

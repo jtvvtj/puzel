@@ -1,0 +1,49 @@
+{
+  "name": "switch-bernardocuevas-old-grasshopper-54",
+  "title": "Interruptor Old Grasshopper",
+  "description": "Interruptor de Uiverse.io creado por BernardoCuevas. Etiquetas: 3d switch, damper, on&off.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "3d switch",
+    "damper",
+    "on&off"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchBernardocuevasOldGrasshopper54",
+  "files": [
+    "switch-bernardocuevas-old-grasshopper-54.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "OFF"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/BernardoCuevas/old-grasshopper-54",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BernardoCuevas",
+    "attribution": "From Uiverse.io by BernardoCuevas"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "card-globe-white",
+  "title": "Card Globe White",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "3d",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardGlobeWhite",
+  "files": [
+    "card-globe-white.tsx",
+    "globe.tsx"
+  ],
+  "dependencies": [
+    "cobe"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/card-globe-white",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "disclosure",
+  "title": "Disclosure",
+  "description": "A line of muted text with a chevron that shows or hides what is under it, such as a tool call’s input and output or a model’s reasoning.",
+  "library": "dashboardblocks",
+  "categories": [
+    "text-animation",
+    "input",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Disclosure",
+  "files": [
+    "disclosure.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "open": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

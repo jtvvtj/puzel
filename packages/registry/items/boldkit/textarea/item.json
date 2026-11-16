@@ -1,0 +1,37 @@
+{
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "Displays a form textarea with neubrutalism styling",
+  "library": "boldkit",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Textarea",
+  "files": [
+    "textarea.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/textarea",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

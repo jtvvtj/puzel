@@ -1,0 +1,39 @@
+{
+  "name": "device-mockup-android-mockup",
+  "title": "Maqueta de dispositivo · Google Pixel (Android)",
+  "description": "Ejemplo «Google Pixel (Android)» del componente maqueta de dispositivo de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "flowbite",
+    "device-mockups"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DeviceMockupAndroidMockup",
+  "files": [
+    "device-mockup-android-mockup.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/device-mockups/#android-mockup",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

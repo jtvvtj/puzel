@@ -1,0 +1,51 @@
+{
+  "name": "tooltip-tsiangana-thin-cougar-23",
+  "title": "Tooltip Thin Cougar",
+  "description": "Tooltip de Uiverse.io creado por Tsiangana. Etiquetas: tooltip, gradient, hover, space, modern.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "gradient",
+    "hover",
+    "space",
+    "modern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipTsianganaThinCougar23",
+  "files": [
+    "tooltip-tsiangana-thin-cougar-23.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Discover"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Tsiangana/thin-cougar-23",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Tsiangana",
+    "attribution": "From Uiverse.io by Tsiangana"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

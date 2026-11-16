@@ -1,0 +1,110 @@
+{
+  "name": "mist-button",
+  "title": "Button (Mist)",
+  "description": "Componente base \"button\" con el estilo del kit Mist de Tailark; lo usan sus bloques.",
+  "library": "tailark",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "tailark",
+    "mist",
+    "ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Button",
+  "files": [
+    "button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Empezar gratis"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "default": "default",
+      "options": [
+        {
+          "label": "default",
+          "value": "default"
+        },
+        {
+          "label": "neutral",
+          "value": "neutral"
+        },
+        {
+          "label": "outline",
+          "value": "outline"
+        },
+        {
+          "label": "secondary",
+          "value": "secondary"
+        },
+        {
+          "label": "ghost",
+          "value": "ghost"
+        },
+        {
+          "label": "link",
+          "value": "link"
+        },
+        {
+          "label": "destructive",
+          "value": "destructive"
+        }
+      ]
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "default": "default",
+      "options": [
+        {
+          "label": "sm",
+          "value": "sm"
+        },
+        {
+          "label": "default",
+          "value": "default"
+        },
+        {
+          "label": "lg",
+          "value": "lg"
+        }
+      ]
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 240,
+    "layout": "centered",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailark.com",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

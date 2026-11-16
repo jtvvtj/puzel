@@ -1,0 +1,66 @@
+id: bibendi__dip
+name: dip
+owner: bibendi
+repo: bibendi/dip
+url: https://github.com/bibendi/dip
+homepage: null
+description: The dip is a CLI dev–tool that provides native-like interaction with a Dockerized application.
+kind: app
+platforms:
+  - cli
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1349
+  forks: 51
+  openIssues: 11
+  pushedAt: 2026-09-13T19:27:29Z
+  createdAt: 2016-10-06T04:56:38Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - Shell
+  latestRelease:
+    tag: v8.4.0
+    publishedAt: 2026-09-13T19:28:56Z
+  defaultBranch: master
+  headSha: 9e2cafbcb163fbc8ead4152868908e9241a20648
+  isTemplate: false
+  topics:
+    - docker
+    - docker-compose
+    - cli
+    - gem
+    - ruby
+    - zsh
+    - bash
+    - thor
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 11.9
+  recency: 16
+  scorecard: 5.3
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:03.040Z

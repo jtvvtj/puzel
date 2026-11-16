@@ -1,0 +1,40 @@
+{
+  "name": "footer-7",
+  "title": "Footer 7",
+  "description": "Footer 7 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "footer"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer7",
+  "files": [
+    "footer-7.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

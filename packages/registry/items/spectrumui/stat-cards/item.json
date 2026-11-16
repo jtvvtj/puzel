@@ -1,0 +1,39 @@
+{
+  "name": "stat-cards",
+  "title": "Stat Cards",
+  "description": "KPI cards with a big value, the delta written as a sentence, and a scrubbable sparkline or progress bar beside it — the row every dashboard opens with.",
+  "library": "spectrumui",
+  "categories": [
+    "dashboard",
+    "feedback",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StatCards",
+  "files": [
+    "stat-cards.tsx",
+    "chart-engine.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

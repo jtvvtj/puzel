@@ -1,0 +1,91 @@
+id: fridzema__oxide-dock
+name: oxide-dock
+owner: fridzema
+repo: fridzema/oxide-dock
+url: https://github.com/fridzema/oxide-dock
+homepage: https://github.com/fridzema/oxide-dock/releases
+description: Rust + Vue 3 + Tauri v2 desktop starter - CI/CD, testing, and cross-platform releases out of the box
+kind: boilerplate
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+stack:
+  - vue
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-tauri
+  - github-search
+metrics:
+  stars: 106
+  forks: 12
+  openIssues: 0
+  pushedAt: 2026-10-16T16:13:47Z
+  createdAt: 2026-02-13T14:20:28Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - Rust
+    - Makefile
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: oxidedock-v0.9.2
+    publishedAt: 2026-10-08T10:40:55Z
+  defaultBranch: main
+  headSha: b7516f0cfb91bb93460a7b22eb8cbe288411980b
+  isTemplate: true
+  topics:
+    - cross-platform
+    - electron-alternative
+    - rust
+    - starter-kit
+    - starter-template
+    - tauri
+    - typescript
+    - vite
+    - vue
+    - boilerplate
+    - bun
+    - desktop
+    - pinia
+    - tailwindcss
+    - tauri-v2
+    - vue3
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 8
+    deps: 517
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:35:02.119Z

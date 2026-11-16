@@ -1,0 +1,93 @@
+{
+  "name": "simple-carousel",
+  "title": "Simple Carousel",
+  "description": "Carrusel infinito arrastrable con inercia y frenado al pasar el cursor.",
+  "library": "fancy",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SimpleMarquee",
+  "files": [
+    "simple-carousel.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "baseVelocity": {
+      "type": "number",
+      "label": "Velocidad base",
+      "default": 5,
+      "min": 0,
+      "max": 50,
+      "step": 1
+    },
+    "direction": {
+      "type": "select",
+      "label": "Dirección",
+      "options": [
+        {
+          "label": "Izquierda",
+          "value": "left"
+        },
+        {
+          "label": "Derecha",
+          "value": "right"
+        },
+        {
+          "label": "Arriba",
+          "value": "up"
+        },
+        {
+          "label": "Abajo",
+          "value": "down"
+        }
+      ],
+      "default": "left"
+    },
+    "repeat": {
+      "type": "number",
+      "label": "Repeticiones",
+      "default": 3,
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    "draggable": {
+      "type": "boolean",
+      "label": "Arrastrable",
+      "default": true
+    },
+    "slowdownOnHover": {
+      "type": "boolean",
+      "label": "Frenar al pasar el cursor",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/simple-carousel",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

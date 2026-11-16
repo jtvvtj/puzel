@@ -1,0 +1,48 @@
+{
+  "name": "ai-button",
+  "title": "AI Button",
+  "description": "Animated AI button with shimmer effect for loading and idle states.",
+  "library": "animata",
+  "categories": [
+    "button",
+    "loader",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AiButton",
+  "files": [
+    "ai-button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "@tsparticles/engine",
+    "@tsparticles/react",
+    "@tsparticles/slim",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/button/ai-button",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

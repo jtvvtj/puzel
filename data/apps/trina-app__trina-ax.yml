@@ -1,0 +1,74 @@
+id: trina-app__trina-ax
+name: trina-ax
+owner: trina-app
+repo: trina-app/trina-ax
+url: https://github.com/trina-app/trina-ax
+homepage: https://ax.trina.app
+description: Set up Claude Code once. Your whole company gets it. Self-hosted Claude Code and Codex with your company files, team skills, MCP and per-person folder permissions.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 117
+  forks: 8
+  openIssues: 10
+  pushedAt: 2026-11-14T00:52:46Z
+  createdAt: 2026-10-28T04:31:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - Shell
+    - HTML
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v0.5.3
+    publishedAt: 2026-11-13T12:22:33Z
+  defaultBranch: main
+  headSha: eade9afc4e1779515ab54298cf3a795787b5e7cb
+  isTemplate: false
+  topics:
+    - agent-skills
+    - ai-workspace
+    - claude-code
+    - codex
+    - document-management
+    - hwp
+    - mcp
+    - self-hosted
+    - team-collaboration
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 3.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:32.985Z

@@ -1,0 +1,42 @@
+{
+  "name": "empty",
+  "title": "Empty",
+  "description": "Estado vacío con ícono, mensaje y acciones.",
+  "library": "shadcn",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Empty",
+  "files": [
+    "empty.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/empty",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "faq-3",
+  "title": "Faq 3",
+  "description": "Componente Faq 3 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "faq"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FAQ3",
+  "files": [
+    "faq-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/accordion",
+    "watermelon/badge"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

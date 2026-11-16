@@ -1,0 +1,45 @@
+{
+  "name": "input-group-16",
+  "title": "Input group with loading spinner",
+  "description": "Particle de Input Group de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input",
+    "loader"
+  ],
+  "tags": [
+    "input group",
+    "spinner",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputGroup16",
+  "files": [
+    "p-input-group-16.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/input-group",
+    "coss/spinner"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

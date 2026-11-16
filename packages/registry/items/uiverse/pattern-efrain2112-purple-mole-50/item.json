@@ -1,0 +1,44 @@
+{
+  "name": "pattern-efrain2112-purple-mole-50",
+  "title": "Patrón Purple Mole",
+  "description": "Patrón de Uiverse.io creado por Efrain2112. Etiquetas: circle, css, multicolor, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "circle",
+    "css",
+    "multicolor",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternEfrain2112PurpleMole50",
+  "files": [
+    "pattern-efrain2112-purple-mole-50.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Efrain2112/purple-mole-50",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Efrain2112",
+    "attribution": "From Uiverse.io by Efrain2112"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,75 @@
+id: vrana__adminer
+name: adminer
+owner: vrana
+repo: vrana/adminer
+url: https://github.com/vrana/adminer
+homepage: https://www.adminer.org/
+description: Database management in a single PHP file
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - postgres
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 7955
+  forks: 1181
+  openIssues: 0
+  pushedAt: 2026-11-11T23:25:44Z
+  createdAt: 2010-04-25T08:30:07Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v6.3.0
+    publishedAt: 2026-11-03T14:41:51Z
+  defaultBranch: main
+  headSha: c765cf8b27e4cf984b948b99eb4da379d8fbec0c
+  isTemplate: false
+  topics:
+    - php
+    - database
+    - mysql
+    - sqlite
+    - postgresql
+    - mssql
+    - mariadb
+    - database-management
+    - oracle
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.9
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 4
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 18.3
+  recency: 20
+  scorecard: 5.9
+  ci: 10
+  license: 3
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:25.489Z

@@ -1,0 +1,59 @@
+id: crossplane__provider-template
+name: provider-template
+owner: crossplane
+repo: crossplane/provider-template
+url: https://github.com/crossplane/provider-template
+homepage: https://crossplane.io
+description: A template for building @crossplane providers.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - go
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 172
+  forks: 100
+  openIssues: 11
+  pushedAt: 2026-11-13T02:07:31Z
+  createdAt: 2020-07-16T21:59:01Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Go Template
+    - Shell
+    - Makefile
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: d3efb9cfe9c1a61903d2ac2c5b402258e7e4d55b
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: 5.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.5
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:14.908Z

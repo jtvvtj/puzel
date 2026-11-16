@@ -1,0 +1,82 @@
+id: winstonkoh87__athena-public
+name: Athena-Public
+owner: winstonkoh87
+repo: winstonkoh87/Athena-Public
+url: https://github.com/winstonkoh87/Athena-Public
+homepage: https://winstonkoh87.com/athena/
+description: Turn stateless LLMs into a stateful, compounding AI agent. Local-first persistent memory, quantitative decision screens, and governance harness across Claude Code, Antigravity, Cursor, and VS Code. Own the state. Rent the intelligence.
+kind: template
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - supabase
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 623
+  forks: 85
+  openIssues: 0
+  pushedAt: 2026-11-14T00:58:41Z
+  createdAt: 2025-12-18T19:47:38Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - PLpgSQL
+    - Shell
+    - TypeScript
+    - Makefile
+  latestRelease:
+    tag: v10.0.6
+    publishedAt: 2026-10-17T02:45:11Z
+  defaultBranch: main
+  headSha: 77ad1ac52a1375a4cddf339bad3e872e73cc5fea
+  isTemplate: true
+  topics:
+    - google-antigravity
+    - python
+    - knowledge-management
+    - rag
+    - prompt-engineering
+    - vector-search
+    - chatgpt
+    - llm
+    - local-first
+    - memory
+    - open-source
+    - semantic-search
+    - antigravity
+    - claude-code
+    - context-engineering
+    - decision-intelligence
+    - local-rag
+    - stateful-agents
+    - stateful-ai
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 9.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:07.372Z

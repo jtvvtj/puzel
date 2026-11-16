@@ -1,0 +1,70 @@
+{
+  "name": "magnetic-field",
+  "title": "Magnetic Field",
+  "description": "A MagneticField component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "background",
+    "input",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "magnetic-field.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "damping": {
+      "type": "number",
+      "default": 18
+    },
+    "paused": {
+      "type": "boolean",
+      "default": false
+    },
+    "radius": {
+      "type": "number",
+      "default": 160
+    },
+    "rotate": {
+      "type": "boolean",
+      "default": false
+    },
+    "stiffness": {
+      "type": "number",
+      "default": 180
+    },
+    "strength": {
+      "type": "number",
+      "default": 0.35
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/magnetic-field",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

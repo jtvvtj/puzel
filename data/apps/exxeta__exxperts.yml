@@ -1,0 +1,93 @@
+id: exxeta__exxperts
+name: exxperts
+owner: EXXETA
+repo: EXXETA/exxperts
+url: https://github.com/EXXETA/exxperts
+homepage: https://exxperts.ai
+description: A free, open-source desktop app for getting work done with AI. It shows you what it would remember before it saves anything.
+kind: app
+platforms:
+  - desktop
+categories:
+  - productivity
+  - ai
+stack:
+  - electron
+  - fastify
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 463
+  forks: 57
+  openIssues: 18
+  pushedAt: 2026-11-07T01:40:29Z
+  createdAt: 2026-07-07T11:10:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - PowerShell
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.15.2
+    publishedAt: 2026-11-07T01:54:07Z
+  defaultBranch: main
+  headSha: 461e6485bf932f5cba85ac3dde8e0104e47d5dec
+  isTemplate: false
+  topics:
+    - agent-memory
+    - ai
+    - ai-agents
+    - ai-assistant
+    - ai-memory
+    - chatgpt
+    - claude
+    - desktop-app
+    - electron
+    - github-copilot
+    - human-in-the-loop
+    - llm
+    - local-first
+    - long-term-memory
+    - macos
+    - mcp
+    - memory
+    - openai
+    - productivity
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 13
+    deps: 1217
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 8.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:45.893Z

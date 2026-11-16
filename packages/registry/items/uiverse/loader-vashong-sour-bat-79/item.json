@@ -1,0 +1,43 @@
+{
+  "name": "loader-vashong-sour-bat-79",
+  "title": "Loader Sour Bat",
+  "description": "Loader de Uiverse.io creado por VashonG. Etiquetas: purple, loader, star.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "purple",
+    "loader",
+    "star"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderVashongSourBat79",
+  "files": [
+    "loader-vashong-sour-bat-79.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/VashonG/sour-bat-79",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "VashonG",
+    "attribution": "From Uiverse.io by VashonG"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

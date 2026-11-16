@@ -1,0 +1,80 @@
+id: start9labs__start-technologies
+name: start-technologies
+owner: Start9Labs
+repo: Start9Labs/start-technologies
+url: https://github.com/Start9Labs/start-technologies
+homepage: https://start9.com
+description: Monorepo for StartOS, StartWRT, StartTunnel, start-sdk, start-docs, start-cli, start-registry, patch-db, and various shared libraries
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories: []
+stack:
+  - angular
+  - rust
+  - typescript
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1999
+  forks: 203
+  openIssues: 187
+  pushedAt: 2026-11-14T00:29:13Z
+  createdAt: 2020-11-13T23:08:38Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Roff
+    - Makefile
+  latestRelease:
+    tag: start-wrt/v1.4.0
+    publishedAt: 2026-11-14T00:25:56Z
+  defaultBranch: master
+  headSha: b04100a05428f3ea7eaf0723640604ec702aaf45
+  isTemplate: false
+  topics:
+    - personal-server
+    - self-hosting
+    - p2p
+    - open-source
+    - privacy
+    - router-os
+    - server-os
+    - vpn
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 50
+    deps: 2278
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.712Z

@@ -1,0 +1,92 @@
+id: grimmory-tools__grimmory
+name: grimmory
+owner: grimmory-tools
+repo: grimmory-tools/grimmory
+url: https://github.com/grimmory-tools/grimmory
+homepage: https://grimmory.org
+description: A self-hosted library for your ebooks, comics, and audiobooks
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - angular
+  - spring
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 4703
+  forks: 369
+  openIssues: 180
+  pushedAt: 2026-11-13T12:39:39Z
+  createdAt: 2026-03-12T21:32:38Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - TypeScript
+    - HTML
+    - SCSS
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v3.5.0
+    publishedAt: 2026-09-21T02:13:01Z
+  defaultBranch: develop
+  headSha: 8ddca596b54754cf18792b2f4b089c661f25da50
+  isTemplate: false
+  topics:
+    - angular
+    - azw3
+    - cbr
+    - cbz
+    - comics
+    - comics-reader
+    - documents
+    - ebooks
+    - epub
+    - java
+    - metadata
+    - mobi
+    - oidc
+    - opds
+    - pdf
+    - self-hosted
+    - spring-boot
+    - ebooks-reader
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 2
+    deps: 844
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 16.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:40.196Z

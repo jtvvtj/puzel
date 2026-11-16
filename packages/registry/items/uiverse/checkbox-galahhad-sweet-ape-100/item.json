@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-galahhad-sweet-ape-100",
+  "title": "Checkbox Sweet Ape",
+  "description": "Checkbox de Uiverse.io creado por Galahhad. Etiquetas: checkbox, click animation, antd.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "click animation",
+    "antd"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxGalahhadSweetApe100",
+  "files": [
+    "checkbox-galahhad-sweet-ape-100.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Galahhad/sweet-ape-100",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Galahhad",
+    "attribution": "From Uiverse.io by Galahhad"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,71 @@
+{
+  "name": "forecast",
+  "title": "Forecast",
+  "description": "Primitives for forecasts: a straight-line fit with a prediction interval that widens with the horizon, run-rate projection, date-to-target solving, a striped projection bar, legend keys, a tooltip and a status label.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ForecastStatusLabel",
+  "files": [
+    "forecast.tsx",
+    "format.ts",
+    "use-in-view.tsx",
+    "use-reveal.tsx"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/chart",
+    "dashboardblocks/status-label"
+  ],
+  "props": {
+    "status": {
+      "type": "select",
+      "options": [
+        "reached",
+        "on-track",
+        "at-risk",
+        "off-track"
+      ],
+      "default": "on-track"
+    },
+    "label": {
+      "type": "text",
+      "default": "En camino"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "badge",
+        "text"
+      ],
+      "default": "badge"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

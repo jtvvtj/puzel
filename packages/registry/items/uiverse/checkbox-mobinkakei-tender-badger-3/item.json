@@ -1,0 +1,45 @@
+{
+  "name": "checkbox-mobinkakei-tender-badger-3",
+  "title": "Checkbox Tender Badger",
+  "description": "Checkbox de Uiverse.io creado por mobinkakei. Etiquetas: switch, checkbox, input, off.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "checkbox",
+    "input",
+    "off"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxMobinkakeiTenderBadger3",
+  "files": [
+    "checkbox-mobinkakei-tender-badger-3.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mobinkakei/tender-badger-3",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mobinkakei",
+    "attribution": "From Uiverse.io by mobinkakei"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

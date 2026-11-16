@@ -1,0 +1,43 @@
+{
+  "name": "chart-bar-stacked",
+  "title": "Gráfico de barras apilado",
+  "description": "Gráfico de barras apilado (Recharts) dentro de una tarjeta, con tema claro/oscuro.",
+  "library": "shadcn",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "chart",
+    "recharts",
+    "bar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartBarStacked",
+  "files": [
+    "chart-bar-stacked.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/card",
+    "shadcn/chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/charts/bar#chart-bar-stacked",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

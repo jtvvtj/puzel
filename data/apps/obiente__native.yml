@@ -1,0 +1,85 @@
+id: obiente__native
+name: native
+owner: Obiente
+repo: Obiente/native
+url: https://github.com/Obiente/native
+homepage: https://nati.ve
+description: Adaptive native Nextcloud client for mobile and desktop, with dynamic support for the wider Nextcloud app ecosystem.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - desktop
+  - server
+categories:
+  - files
+stack:
+  - vue
+  - kotlin-android
+  - rust
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 739
+  forks: 11
+  openIssues: 190
+  pushedAt: 2026-11-13T16:43:54Z
+  createdAt: 2026-07-24T14:13:04Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - JavaScript
+    - Shell
+    - Rust
+    - Vue
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 44035db590710a5497280ed4424e17976ef645a7
+  isTemplate: false
+  topics:
+    - android
+    - caldav
+    - carddav
+    - compose-multiplatform
+    - desktop-app
+    - ios
+    - kotlin
+    - kotlin-multiplatform
+    - linux
+    - macos
+    - mobile-app
+    - nextcloud
+    - nextcloud-client
+    - offline-first
+    - open-source
+    - self-hosted
+    - webdav
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 9.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.6
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:23.130Z

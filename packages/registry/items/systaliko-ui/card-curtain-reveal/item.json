@@ -1,0 +1,48 @@
+{
+  "name": "card-curtain-reveal",
+  "title": "Curtain Reveal Card",
+  "description": "Interactive card component with open curtain to see content on hover gesture.",
+  "library": "systaliko-ui",
+  "categories": [
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardCurtainReveal",
+  "files": [
+    "card-curtain-reveal.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "clsx",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "systaliko-ui/badge"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

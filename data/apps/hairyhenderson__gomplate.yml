@@ -1,0 +1,83 @@
+id: hairyhenderson__gomplate
+name: gomplate
+owner: hairyhenderson
+repo: hairyhenderson/gomplate
+url: https://github.com/hairyhenderson/gomplate
+homepage: https://gomplate.ca
+description: A flexible commandline tool for template rendering. Supports lots of local and remote datasources.
+kind: template
+platforms:
+  - cli
+categories:
+  - dashboard
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3218
+  forks: 229
+  openIssues: 8
+  pushedAt: 2026-11-13T04:50:59Z
+  createdAt: 2016-01-23T14:36:27Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Makefile
+    - Go Template
+    - Dockerfile
+  latestRelease:
+    tag: v5.3.1
+    publishedAt: 2026-10-22T12:28:38Z
+  defaultBranch: main
+  headSha: 82d457bb40e602ef2933db7e3bb5737a12d383a4
+  isTemplate: false
+  topics:
+    - golang
+    - template
+    - cli
+    - cloud
+    - config
+    - go
+    - docker
+    - devops
+    - devops-tools
+    - consul
+    - vault
+    - boltdb
+    - sysadmin
+    - sysops
+    - templating
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 189
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 15.1
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:49.556Z

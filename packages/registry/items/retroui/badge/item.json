@@ -1,0 +1,40 @@
+{
+  "name": "badge",
+  "title": "Badge",
+  "description": "Componente Badge de RetroUI.",
+  "library": "retroui",
+  "categories": [
+    "badge"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Badge",
+  "files": [
+    "badge.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://retroui.dev/docs/components/badge",
+    "repo": "https://github.com/Logging-Studio/RetroUI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Arif Hossain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,79 @@
+id: simplemachines__smf
+name: SMF
+owner: SimpleMachines
+repo: SimpleMachines/SMF
+url: https://github.com/SimpleMachines/SMF
+homepage: https://www.simplemachines.org/
+description: Simple Machines Forum — SMF in short — is free and open-source community forum software, delivering professional grade features in a package that allows you to set up your own online community within minutes!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack:
+  - postgres
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 759
+  forks: 271
+  openIssues: 130
+  pushedAt: 2026-11-12T13:05:27Z
+  createdAt: 2012-01-24T16:36:19Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v2.1.8
+    publishedAt: 2026-10-11T13:49:36Z
+  defaultBranch: release-3.0
+  headSha: 35950ba1662c786fe403c8d0d456a73fefeece8c
+  isTemplate: false
+  topics:
+    - smf
+    - php
+    - forum
+    - mysql
+    - mysqli
+    - postgresql
+    - bsd-3-clause
+    - simplemachines
+    - simplemachinesforum
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 73
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 9.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.943Z

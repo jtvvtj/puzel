@@ -1,0 +1,78 @@
+id: react-native-community__directory
+name: directory
+owner: react-native-community
+repo: react-native-community/directory
+url: https://github.com/react-native-community/directory
+homepage: https://reactnative.directory
+description: A searchable and filterable directory of React Native libraries.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+categories: []
+stack:
+  - nextjs
+  - react-native
+  - expo
+  - react
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1411
+  forks: 968
+  openIssues: 3
+  pushedAt: 2026-11-13T15:33:03Z
+  createdAt: 2017-06-23T05:02:21Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 74d39bbde31e090d6786a7089e2ef0788eadf3c7
+  isTemplate: false
+  topics:
+    - react-native
+    - react-native-web
+    - react-native-macos
+    - react-native-windows
+    - react-native-tvos
+    - expo
+    - directory
+    - registry
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 9
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 12.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:09.824Z

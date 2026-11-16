@@ -1,0 +1,88 @@
+id: jarvislee90s-dot__tuvis
+name: tuvis
+owner: jarvislee90s-dot
+repo: jarvislee90s-dot/tuvis
+url: https://github.com/jarvislee90s-dot/tuvis
+homepage: https://tuvis.app
+description: "Tuvis(兔维斯) — desktop mission control for AI coding agents: live session monitoring, remote injection, Skill/MCP management & usage ledger. One hub for Claude Code, Codex, OpenCode & more."
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - analytics
+  - devtools
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 100
+  forks: 0
+  openIssues: 20
+  pushedAt: 2026-11-06T14:52:48Z
+  createdAt: 2026-07-08T09:08:22Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - PowerShell
+    - JavaScript
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v0.6.6
+    publishedAt: 2026-11-06T15:24:58Z
+  defaultBranch: main
+  headSha: 707a11a5bd3734a71f446c8635b9bfd1a593bf0e
+  isTemplate: false
+  topics:
+    - agent-manager
+    - claude-code
+    - codex
+    - opencode
+    - react
+    - rust
+    - tauri
+    - agent-harness
+    - ai-agents
+    - claude
+    - cross-platform
+    - desktop-app
+    - developer-tools
+    - mcp
+    - session-monitoring
+    - usage-tracking
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:48:44.761Z

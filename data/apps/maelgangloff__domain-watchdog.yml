@@ -1,0 +1,77 @@
+id: maelgangloff__domain-watchdog
+name: domain-watchdog
+owner: maelgangloff
+repo: maelgangloff/domain-watchdog
+url: https://github.com/maelgangloff/domain-watchdog
+homepage: https://domainwatchdog.eu
+description: 🔍 An app that monitors domain names using RDAP, tracks their history, and helps you acquire them when they expire
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - symfony
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 406
+  forks: 30
+  openIssues: 18
+  pushedAt: 2026-10-24T14:33:47Z
+  createdAt: 2024-07-10T22:06:25Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - Twig
+    - JavaScript
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v1.4.6
+    publishedAt: 2026-10-24T14:33:47Z
+  defaultBranch: develop
+  headSha: 036340b2a031198a12dbf34eb1964094b74b1001
+  isTemplate: false
+  topics:
+    - api
+    - domain
+    - tracking
+    - watchdog
+    - rdap
+    - whois
+    - registrar
+    - registry
+    - self-hosted
+    - cybersecurity
+    - selfhosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 7.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:57.630Z

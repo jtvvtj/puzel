@@ -1,0 +1,48 @@
+{
+  "name": "dropdown-hover",
+  "title": "Menú desplegable · Dropdown hover",
+  "description": "Ejemplo «Dropdown hover» del componente menú desplegable de Flowbite (HTML + Tailwind), convertido a React; la interactividad la aporta FlowbiteScope.",
+  "library": "flowbite",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "flowbite",
+    "dropdowns",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DropdownHover",
+  "files": [
+    "dropdown-hover.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "flowbite/flowbite-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Dropdown hover"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/dropdowns/#dropdown-hover",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

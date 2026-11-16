@@ -1,0 +1,49 @@
+{
+  "name": "checkboxes-1",
+  "title": "Checkbox: Base",
+  "description": "Checkbox de HyperUI (Checkboxes). Base",
+  "library": "hyperui",
+  "categories": [
+    "input",
+    "toggle"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "checkboxes"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Checkboxes1",
+  "files": [
+    "checkboxes-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Checkboxes"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/checkboxes",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

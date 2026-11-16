@@ -1,0 +1,45 @@
+{
+  "name": "pattern-mikeandrewdesigner-fuzzy-duck-40",
+  "title": "Patrón Fuzzy Duck",
+  "description": "Patrón de Uiverse.io creado por MikeAndrewDesigner. Etiquetas: wave, css, css effect, pattern, bg.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "wave",
+    "css",
+    "css effect",
+    "pattern",
+    "bg"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternMikeandrewdesignerFuzzyDuck40",
+  "files": [
+    "pattern-mikeandrewdesigner-fuzzy-duck-40.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MikeAndrewDesigner/fuzzy-duck-40",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MikeAndrewDesigner",
+    "attribution": "From Uiverse.io by MikeAndrewDesigner"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

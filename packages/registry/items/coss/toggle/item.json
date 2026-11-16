@@ -1,0 +1,80 @@
+{
+  "name": "toggle",
+  "title": "Toggle",
+  "description": "Botón con estado presionado.",
+  "library": "coss",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "toggle",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Toggle",
+  "files": [
+    "toggle.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "outline"
+      ],
+      "default": "default"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "default",
+        "lg"
+      ],
+      "default": "default"
+    },
+    "defaultPressed": {
+      "type": "boolean",
+      "label": "Presionado",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
+  "defaultProps": {
+    "children": "Negrita"
+  },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/toggle",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

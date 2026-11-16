@@ -1,0 +1,70 @@
+id: heyputer__everything
+name: everything
+owner: HeyPuter
+repo: HeyPuter/everything
+url: https://github.com/HeyPuter/everything
+homepage: null
+description: We're rebuilding and open-sourcing the world’s software from scratch.
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - ecommerce
+  - media
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 8335
+  forks: 910
+  openIssues: 25
+  pushedAt: 2026-11-14T03:23:36Z
+  createdAt: 2026-10-13T16:18:22Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - TypeScript
+    - CSS
+    - Python
+    - Rust
+  latestRelease: null
+  defaultBranch: main
+  headSha: 0d538c730ed19316088ed6076f767aeb1821b7b2
+  isTemplate: false
+  topics:
+    - adobe
+    - office
+    - photoshop
+    - cad
+    - spreadsheet
+    - saas
+    - microsoft
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 18.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:43.977Z

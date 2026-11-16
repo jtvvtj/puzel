@@ -1,0 +1,49 @@
+{
+  "name": "tooltip-jhavelang-strange-wasp-98",
+  "title": "Tooltip Strange Wasp",
+  "description": "Tooltip de Uiverse.io creado por JhaveLang. Etiquetas: simple, tooltip, animation.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "tooltip",
+    "animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipJhavelangStrangeWasp98",
+  "files": [
+    "tooltip-jhavelang-strange-wasp-98.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Uiverse.io"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JhaveLang/strange-wasp-98",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JhaveLang",
+    "attribution": "From Uiverse.io by JhaveLang"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

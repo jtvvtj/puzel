@@ -1,0 +1,43 @@
+{
+  "name": "loader-mrhyddenn-tasty-crab-98",
+  "title": "Loader Tasty Crab",
+  "description": "Loader de Uiverse.io creado por mrhyddenn. Etiquetas: progress, progress bar, loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "progress",
+    "progress bar",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderMrhyddennTastyCrab98",
+  "files": [
+    "loader-mrhyddenn-tasty-crab-98.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mrhyddenn/tasty-crab-98",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mrhyddenn",
+    "attribution": "From Uiverse.io by mrhyddenn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

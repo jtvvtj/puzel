@@ -1,0 +1,46 @@
+{
+  "name": "card-spread",
+  "title": "Card Spread",
+  "description": "A stacked deck of widget cards with a hover peek and a throw-on-spread animation — layout-first, CSS-only.",
+  "library": "animata",
+  "categories": [
+    "card",
+    "dashboard",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardSpread",
+  "files": [
+    "card-spread.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "animata/notes",
+    "animata/shopping-list"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/card-spread",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (sudhashrestha)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

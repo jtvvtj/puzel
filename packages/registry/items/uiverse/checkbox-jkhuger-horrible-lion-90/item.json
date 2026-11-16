@@ -1,0 +1,42 @@
+{
+  "name": "checkbox-jkhuger-horrible-lion-90",
+  "title": "Checkbox Horrible Lion",
+  "description": "Checkbox de Uiverse.io creado por JkHuger. Etiquetas: checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxJkhugerHorribleLion90",
+  "files": [
+    "checkbox-jkhuger-horrible-lion-90.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JkHuger/horrible-lion-90",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JkHuger",
+    "attribution": "From Uiverse.io by JkHuger"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

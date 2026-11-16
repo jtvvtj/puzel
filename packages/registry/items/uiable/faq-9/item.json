@@ -1,0 +1,55 @@
+{
+  "name": "faq-9",
+  "title": "Faq 9",
+  "description": "Faq 9 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "faq"
+  ],
+  "tags": [
+    "faq"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Faq9",
+  "files": [
+    "faq-9.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/accordion",
+    "shadcn/button"
+  ],
+  "props": {
+    "layout": {
+      "type": "select",
+      "options": [
+        "split",
+        "centered"
+      ]
+    },
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

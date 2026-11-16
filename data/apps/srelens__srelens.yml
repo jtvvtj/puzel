@@ -1,0 +1,81 @@
+id: srelens__srelens
+name: srelens
+owner: srelens
+repo: srelens/srelens
+url: https://github.com/srelens/srelens
+homepage: https://srelens.com
+description: The Kubernetes control room—built in Rust, ready for engineers and AI agents.
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+stack:
+  - tauri
+  - rust
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 207
+  forks: 16
+  openIssues: 50
+  pushedAt: 2026-11-12T23:39:30Z
+  createdAt: 2026-07-06T14:15:14Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - CSS
+    - Go
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: srelens-v0.17.0
+    publishedAt: 2026-10-27T23:31:47Z
+  defaultBranch: dev
+  headSha: e41843279676e1c49a75b374012c765062f8d9e0
+  isTemplate: false
+  topics:
+    - desktop-app
+    - devops
+    - ide
+    - kubernetes
+    - mcp
+    - rust
+    - sre
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.5
+  scorecardDate: 2026-11-12T13:59:36Z
+  scorecardVulns: 0
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 33
+    deps: 1573
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 5.1
+  recency: 20
+  scorecard: 12.8
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:44.482Z

@@ -1,0 +1,38 @@
+{
+  "name": "text-stagger-inview-waves-demo",
+  "title": "Text Stagger Inview Waves Demo",
+  "description": "Demo showing another use of text stagger in view demo with waves.",
+  "library": "systaliko-ui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextStaggerInvieWaveswDemo",
+  "files": [
+    "text-stagger-inview-waves-demo.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "systaliko-ui/text-stagger-inview"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

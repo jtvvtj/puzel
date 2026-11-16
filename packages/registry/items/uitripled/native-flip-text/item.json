@@ -1,0 +1,46 @@
+{
+  "name": "native-flip-text",
+  "title": "Native Flip Text",
+  "description": "Text that flips through words with a 3D blur transition.",
+  "library": "uitripled",
+  "categories": [
+    "text-animation",
+    "3d",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeFlipText",
+  "files": [
+    "native-flip-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "duration": {
+      "type": "number",
+      "default": 2000
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

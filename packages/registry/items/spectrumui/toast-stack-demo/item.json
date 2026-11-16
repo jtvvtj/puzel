@@ -1,0 +1,44 @@
+{
+  "name": "toast-stack-demo",
+  "title": "Toast Stack Demo",
+  "description": "Demo usage for the Toast Stack component",
+  "library": "spectrumui",
+  "categories": [
+    "feedback",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ToastStackDemo",
+  "files": [
+    "toast-stack-demo.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "spectrumui/toast-stack"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

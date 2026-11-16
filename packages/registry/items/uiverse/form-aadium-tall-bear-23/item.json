@@ -1,0 +1,48 @@
+{
+  "name": "form-aadium-tall-bear-23",
+  "title": "Formulario Tall Bear",
+  "description": "Formulario de Uiverse.io creado por aadium. Etiquetas: form, chat.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "chat"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormAadiumTallBear23",
+  "files": [
+    "form-aadium-tall-bear-23.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Submit"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/aadium/tall-bear-23",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "aadium",
+    "attribution": "From Uiverse.io by aadium"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

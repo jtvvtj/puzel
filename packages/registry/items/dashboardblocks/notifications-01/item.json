@@ -1,0 +1,53 @@
+{
+  "name": "notifications-01",
+  "title": "Notifications 01",
+  "description": "A bell menu listing the latest notifications, with a mark all as read action and a link to the inbox.",
+  "library": "dashboardblocks",
+  "categories": [
+    "menu",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Notifications1",
+  "files": [
+    "notifications-01.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/activity-feed",
+    "dashboardblocks/block-state",
+    "dashboardblocks/link",
+    "dashboardblocks/notifications",
+    "shadcn/card"
+  ],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "viewAllHref": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

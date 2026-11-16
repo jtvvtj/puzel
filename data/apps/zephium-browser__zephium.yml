@@ -1,0 +1,88 @@
+id: zephium-browser__zephium
+name: Zephium
+owner: zephium-browser
+repo: zephium-browser/Zephium
+url: https://github.com/zephium-browser/Zephium
+homepage: https://zephium.app
+description: A fast, fully-featured browser and work environment reimagined for you and your agents
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+  - design
+stack:
+  - svelte
+  - tauri
+  - rust
+  - typescript
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1142
+  forks: 115
+  openIssues: 79
+  pushedAt: 2026-11-14T08:23:47Z
+  createdAt: 2026-06-15T19:55:15Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - Python
+    - CSS
+  latestRelease:
+    tag: v1.0.5
+    publishedAt: 2026-11-11T14:19:53Z
+  defaultBranch: main
+  headSha: 9026a1fffad74d6e201ef97fe8c02c1b01403cd2
+  isTemplate: false
+  topics:
+    - agents
+    - ai
+    - browser
+    - rust
+    - svelte
+    - tauri
+    - wry
+    - webview2
+    - wkwebview
+    - adblock
+    - canvas
+    - webkit
+    - work
+    - web
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 22
+    deps: 1298
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 11.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:24.188Z

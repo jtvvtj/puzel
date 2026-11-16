@@ -1,0 +1,40 @@
+{
+  "name": "input-denon761-young-ladybug-43",
+  "title": "Campo Young Ladybug",
+  "description": "Campo de Uiverse.io creado por Denon761. Etiquetas: input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputDenon761YoungLadybug43",
+  "files": [
+    "input-denon761-young-ladybug-43.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Denon761/young-ladybug-43",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Denon761",
+    "attribution": "From Uiverse.io by Denon761"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

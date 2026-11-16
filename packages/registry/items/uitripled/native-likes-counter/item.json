@@ -1,0 +1,92 @@
+{
+  "name": "native-likes-counter",
+  "title": "Native Likes Counter",
+  "description": "An interactive likes counter with avatar stack, popup details, and smooth animations.",
+  "library": "uitripled",
+  "categories": [
+    "text-animation",
+    "avatar",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeLikesCounter",
+  "files": [
+    "native-likes-counter.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar"
+  ],
+  "props": {
+    "count": {
+      "type": "number",
+      "label": "Me gusta",
+      "default": 128,
+      "min": 0
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "subtle",
+        "outline",
+        "ghost"
+      ],
+      "default": "default"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "default",
+        "lg"
+      ],
+      "default": "default"
+    },
+    "liked": {
+      "type": "boolean",
+      "label": "Marcado",
+      "default": false
+    },
+    "hasMore": {
+      "type": "boolean",
+      "default": false
+    },
+    "maxAvatars": {
+      "type": "number",
+      "label": "Avatares máx.",
+      "default": 5,
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    "maxVisibleInPopup": {
+      "type": "number",
+      "default": 5
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

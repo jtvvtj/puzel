@@ -1,0 +1,79 @@
+id: rockxyapp__tracexy
+name: Tracexy
+owner: RockxyApp
+repo: RockxyApp/Tracexy
+url: https://github.com/RockxyApp/Tracexy
+homepage: https://rockxy.io/tracexy
+description: Native, local-first network intelligence for macOS—capture live traffic, inspect PCAP/PCAPNG files, and investigate sessions, protocols, processes, flows, and packet evidence.
+kind: app
+platforms:
+  - ios
+categories:
+  - analytics
+stack:
+  - swiftui
+license: AGPL-3.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 503
+  forks: 26
+  openIssues: 33
+  pushedAt: 2026-11-13T11:25:18Z
+  createdAt: 2026-07-28T03:01:15Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Shell
+  latestRelease:
+    tag: v0.10.0
+    publishedAt: 2026-11-13T11:24:50Z
+  defaultBranch: main
+  headSha: dc778dec7ccbae20dbfd4ade77ed85b3f84881ec
+  isTemplate: false
+  topics:
+    - libpcap
+    - macos
+    - macos-app
+    - network-analysis
+    - network-debugging
+    - network-monitoring
+    - network-visualization
+    - networking
+    - packet-analyser
+    - packet-capture
+    - packet-sniffer
+    - pcap
+    - pcapng
+    - swift
+    - swiftui
+    - traffic-analysis
+    - packet-analyzer
+    - wireshark-alternative
+    - packet-peeper-alternative
+    - sniffnet-alternative
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 8.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:00.451Z

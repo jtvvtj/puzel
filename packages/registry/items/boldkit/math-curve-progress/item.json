@@ -1,0 +1,61 @@
+{
+  "name": "math-curve-progress",
+  "title": "Math Curve Progress",
+  "description": "Progress indicator that traces a mathematical curve — value-driven head moves along the curve path from 0 to 100%",
+  "library": "boldkit",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MathCurveProgress",
+  "files": [
+    "math-curve-progress.tsx",
+    "math-curves.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "boldkit/error-boundary"
+  ],
+  "props": {
+    "value": {
+      "type": "number",
+      "default": 65
+    },
+    "showValue": {
+      "type": "boolean",
+      "default": true
+    },
+    "trackColor": {
+      "type": "color"
+    },
+    "fillColor": {
+      "type": "color"
+    },
+    "strokeWidth": {
+      "type": "number",
+      "default": 3
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/math-curve-progress",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "difficulty-select",
+  "title": "8-bit Difficulty Select",
+  "description": "A reusable 8-bit difficulty selector with Easy, Normal, Hard.",
+  "library": "8bitcn",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "gaming"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DifficultySelect",
+  "files": [
+    "difficulty-select.tsx",
+    "button.tsx",
+    "card.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "default": "Select Difficulty"
+    },
+    "description": {
+      "type": "text"
+    },
+    "vertical": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/difficulty-select",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

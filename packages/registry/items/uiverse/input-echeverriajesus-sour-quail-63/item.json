@@ -1,0 +1,49 @@
+{
+  "name": "input-echeverriajesus-sour-quail-63",
+  "title": "Campo Sour Quail",
+  "description": "Campo de Uiverse.io creado por EcheverriaJesus. Etiquetas: simple, input, text, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "input",
+    "text",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputEcheverriajesusSourQuail63",
+  "files": [
+    "input-echeverriajesus-sour-quail-63.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Some Description"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/EcheverriaJesus/sour-quail-63",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "EcheverriaJesus",
+    "attribution": "From Uiverse.io by EcheverriaJesus"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,93 @@
+id: clickhouse__clickstack
+name: ClickStack
+owner: ClickHouse
+repo: ClickHouse/ClickStack
+url: https://github.com/ClickHouse/ClickStack
+homepage: https://hyperdx.io/
+description: Resolve production issues, fast. An open source observability platform unifying session replays, logs, metrics, traces and errors powered by ClickHouse and OpenTelemetry.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+stack:
+  - react
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 10036
+  forks: 523
+  openIssues: 161
+  pushedAt: 2026-11-14T00:58:46Z
+  createdAt: 2023-09-13T00:46:19Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - Shell
+    - Go
+    - HTML
+  latestRelease:
+    tag: cli-v0.9.0
+    publishedAt: 2026-11-11T23:47:37Z
+  defaultBranch: main
+  headSha: c220e164ec99fbe3df9fbbf980d48bd24e8ef3e9
+  isTemplate: false
+  topics:
+    - analytics
+    - application-monitoring
+    - log-management
+    - logs
+    - metrics
+    - monitoring
+    - observability
+    - opentelemetry
+    - traces
+    - apm
+    - frontend-monitoring
+    - kubernetes
+    - self-hosted
+    - session-replay
+    - alerting
+    - clickhouse
+    - dashboard
+    - react
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 54
+    total: 117
+    deps: 2963
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 19.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:47.965Z

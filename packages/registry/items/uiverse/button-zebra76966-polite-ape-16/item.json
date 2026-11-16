@@ -1,0 +1,50 @@
+{
+  "name": "button-zebra76966-polite-ape-16",
+  "title": "Botón Polite Ape",
+  "description": "Botón de Uiverse.io creado por zebra76966. Etiquetas: animation, gradient, button, click animation.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "gradient",
+    "button",
+    "click animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonZebra76966PoliteApe16",
+  "files": [
+    "button-zebra76966-polite-ape-16.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Join now"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/zebra76966/polite-ape-16",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "zebra76966",
+    "attribution": "From Uiverse.io by zebra76966"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "sidebar",
+  "title": "Sidebar",
+  "description": "Barra lateral de navegación colapsable.",
+  "library": "coss",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "sidebar",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sidebar",
+  "files": [
+    "sidebar.tsx",
+    "use-media-query.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/input",
+    "coss/scroll-area",
+    "coss/separator",
+    "coss/sheet",
+    "coss/skeleton",
+    "coss/tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/sidebar",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

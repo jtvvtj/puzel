@@ -1,0 +1,49 @@
+{
+  "name": "button-sabbircoder07-pink-turtle-4",
+  "title": "Botón Pink Turtle",
+  "description": "Botón de Uiverse.io creado por sabbircoder07. Etiquetas: button, animated, read more.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "animated",
+    "read more"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonSabbircoder07PinkTurtle4",
+  "files": [
+    "button-sabbircoder07-pink-turtle-4.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Next Step"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sabbircoder07/pink-turtle-4",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sabbircoder07",
+    "attribution": "From Uiverse.io by sabbircoder07"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

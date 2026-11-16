@@ -1,0 +1,80 @@
+id: rafsaf__minimal-fastapi-postgres-template
+name: minimal-fastapi-postgres-template
+owner: rafsaf
+repo: rafsaf/minimal-fastapi-postgres-template
+url: https://github.com/rafsaf/minimal-fastapi-postgres-template
+homepage: https://minimal-fastapi-postgres-template.rafsaf.pl
+description: minimal-fastapi-postgres-template based on official template but rewritten
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - fastapi
+  - postgres
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 577
+  forks: 86
+  openIssues: 0
+  pushedAt: 2026-11-01T18:43:09Z
+  createdAt: 2021-09-19T22:19:22Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+    - Makefile
+    - Mako
+    - Shell
+  latestRelease:
+    tag: 8.0.0
+    publishedAt: 2026-10-26T21:18:47Z
+  defaultBranch: main
+  headSha: 261109fb4e0b1cb0473d6487818d41b10acb3627
+  isTemplate: true
+  topics:
+    - asyncio
+    - fastapi
+    - postgresql
+    - python
+    - sqlalchemy
+    - fastapi-template
+    - template
+    - boilerplate
+    - fastapi-boilerplate
+    - postgres
+    - template-repository
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 2
+    deps: 54
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 8.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:55.688Z

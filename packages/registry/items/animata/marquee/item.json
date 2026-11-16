@@ -1,0 +1,74 @@
+{
+  "name": "marquee",
+  "title": "Marquee",
+  "description": "A marquee component",
+  "library": "animata",
+  "categories": [
+    "layout",
+    "carousel"
+  ],
+  "tags": [
+    "animata",
+    "container"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Marquee",
+  "files": [
+    "marquee.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "vertical": {
+      "type": "boolean",
+      "label": "Vertical",
+      "default": false
+    },
+    "repeat": {
+      "type": "number",
+      "label": "Repetir",
+      "default": 5
+    },
+    "reverse": {
+      "type": "boolean",
+      "label": "Invertir",
+      "default": false
+    },
+    "pauseOnHover": {
+      "type": "boolean",
+      "label": "Pausar al pasar el cursor",
+      "default": true
+    },
+    "applyMask": {
+      "type": "boolean",
+      "label": "Apply Mask",
+      "default": true
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/container/marquee",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

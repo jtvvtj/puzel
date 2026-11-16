@@ -1,0 +1,80 @@
+{
+  "name": "native-badge",
+  "title": "Native Badge",
+  "description": "Animated badge component with glass, glow, and outline variants for native feel.",
+  "library": "uitripled",
+  "categories": [
+    "badge",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeBadge",
+  "files": [
+    "native-badge.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Componentes con animaciones nativas"
+    },
+    "animate": {
+      "type": "boolean",
+      "label": "Animar entrada",
+      "default": true
+    },
+    "tag": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "nuevo"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "neutral",
+        "outline",
+        "glass",
+        "glow",
+        "animated"
+      ],
+      "default": "default"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

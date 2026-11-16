@@ -1,0 +1,45 @@
+{
+  "name": "calendar-20",
+  "title": "Calendar 20",
+  "description": "Con horarios predefinidos.",
+  "library": "shadcn",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "calendar",
+    "fecha",
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Calendar20",
+  "files": [
+    "calendar-20.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/calendar",
+    "shadcn/card",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks/calendar#calendar-20",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

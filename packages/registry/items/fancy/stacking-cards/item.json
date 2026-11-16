@@ -1,0 +1,51 @@
+{
+  "name": "stacking-cards",
+  "title": "Stacking Cards",
+  "description": "Componente Stacking Cards de Fancy Components.",
+  "library": "fancy",
+  "categories": [
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StackingCards",
+  "files": [
+    "stacking-cards.tsx",
+    "next-image.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "scaleMultiplier": {
+      "type": "number"
+    },
+    "totalCards": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/stacking-cards",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

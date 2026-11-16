@@ -1,0 +1,101 @@
+{
+  "name": "retention",
+  "title": "Retention",
+  "description": "Primitives for retention: rates per cohort, a size-weighted average curve, where the curve levels off, the growth accounting quick ratio, a shaded cohort table with a hover tooltip, a bar and a change in percentage points.",
+  "library": "dashboardblocks",
+  "categories": [
+    "table",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CohortTable",
+  "files": [
+    "retention.tsx",
+    "format.ts",
+    "use-in-view.tsx",
+    "use-reveal.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/change-amount",
+    "dashboardblocks/chart",
+    "dashboardblocks/heatmap"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "average": {
+      "type": "boolean"
+    },
+    "averageLabel": {
+      "type": "text"
+    },
+    "averageSize": {
+      "type": "number"
+    },
+    "caption": {
+      "type": "text"
+    },
+    "cohortHeader": {
+      "type": "text"
+    },
+    "color": {
+      "type": "color"
+    },
+    "period": {
+      "type": "number"
+    },
+    "rate": {
+      "type": "number"
+    },
+    "label": {
+      "type": "text"
+    },
+    "minWidth": {
+      "type": "text"
+    },
+    "mode": {
+      "type": "select",
+      "options": [
+        "percent",
+        "count"
+      ]
+    },
+    "periodName": {
+      "type": "text"
+    },
+    "scaleMax": {
+      "type": "number"
+    },
+    "scaleMin": {
+      "type": "number"
+    },
+    "sizeHeader": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

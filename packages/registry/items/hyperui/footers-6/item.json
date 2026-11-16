@@ -1,0 +1,53 @@
+{
+  "name": "footers-6",
+  "title": "Footer: Newsletter form as priority",
+  "description": "Footer de HyperUI (Footers). Newsletter form as priority",
+  "library": "hyperui",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "footers"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footers6",
+  "files": [
+    "footers-6.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Request a Demo"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis, harum deserunt nesciunt praesentium, repellendus eum perspiciatis ratione pariatur a aperiam eius numquam doloribus asperiores sunt."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/footers",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

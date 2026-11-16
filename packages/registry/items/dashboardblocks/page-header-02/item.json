@@ -1,0 +1,56 @@
+{
+  "name": "page-header-02",
+  "title": "Page Header 02",
+  "description": "A page title with its status as a coloured word and links to the page's sections, each with a count.",
+  "library": "dashboardblocks",
+  "categories": [
+    "text-animation",
+    "navigation",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PageHeader2",
+  "files": [
+    "page-header-02.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/page-header",
+    "dashboardblocks/status-label",
+    "shadcn/button"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "pathname": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

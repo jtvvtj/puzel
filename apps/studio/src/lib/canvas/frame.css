@@ -1,0 +1,17 @@
+/*
+ * Estilos del iframe del canvas (Puck). Equivalen a preview.css: Tailwind + animaciones +
+ * tema shadcn + CSS de los items (registry.css con @source de todo el registry).
+ * Se importa con `?inline` y se inyecta en el documento del iframe (syncHostStyles: false),
+ * así el Studio (paleta crema) no contamina lo que se ve ni lo que se exporta.
+ */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '../../styles/theme.css';
+@import '@tgh/registry/registry.css';
+
+/* primitivas (clases literales en packages/exporter) + plantillas y nodos del canvas */
+@source '../../../../../packages/exporter/src';
+@source '.';
+
+html, body { min-height: 100%; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }

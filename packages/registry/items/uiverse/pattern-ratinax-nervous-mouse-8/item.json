@@ -1,0 +1,43 @@
+{
+  "name": "pattern-ratinax-nervous-mouse-8",
+  "title": "Patrón Nervous Mouse",
+  "description": "Patrón de Uiverse.io creado por Ratinax. Etiquetas: simple, square, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "square",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternRatinaxNervousMouse8",
+  "files": [
+    "pattern-ratinax-nervous-mouse-8.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Ratinax/nervous-mouse-8",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ratinax",
+    "attribution": "From Uiverse.io by Ratinax"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,81 @@
+id: cuihuan__awesome-ai-gateway
+name: awesome-ai-gateway
+owner: cuihuan
+repo: cuihuan/awesome-ai-gateway
+url: https://github.com/cuihuan/awesome-ai-gateway
+homepage: https://cuihuan.github.io/awesome-ai-gateway/
+description: ⚡ Awesome AI Gateway — pick an AI gateway from 240+ (LiteLLM, OpenRouter, Portkey, Kong, Higress, new-api, Bifrost) by cost, security & compliance, see what consolidated in 2026, learn how they actually work from an 8-chapter handbook, and verify every number yourself. Reproducible benchmarks, bilingual; stars & releases refreshed daily.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack: []
+license: CC0-1.0
+sources:
+  - github-search
+metrics:
+  stars: 156
+  forks: 150
+  openIssues: 5
+  pushedAt: 2026-11-13T09:43:32Z
+  createdAt: 2026-06-11T12:44:01Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - Python
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v1.1.0
+    publishedAt: 2026-07-08T14:40:58Z
+  defaultBranch: main
+  headSha: 1773a276beb36505b1a145c3e615943224e83917
+  isTemplate: false
+  topics:
+    - ai-gateway
+    - ai-infrastructure
+    - api-gateway
+    - awesome
+    - awesome-list
+    - litellm
+    - llm
+    - llm-gateway
+    - llm-proxy
+    - llm-router
+    - llmops
+    - mcp
+    - openrouter
+    - ai-tools
+    - anthropic
+    - deepseek
+    - openai
+    - self-hosted
+    - benchmark
+    - cost-optimization
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 4.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:38.763Z

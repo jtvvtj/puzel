@@ -1,0 +1,49 @@
+{
+  "name": "chat-bubble-outline-url-sharing",
+  "title": "Burbuja de chat · Outline URL preview sharing",
+  "description": "Ejemplo «Outline URL preview sharing» del componente burbuja de chat de Flowbite (HTML + Tailwind), convertido a React; la interactividad la aporta FlowbiteScope.",
+  "library": "flowbite",
+  "categories": [
+    "card",
+    "list"
+  ],
+  "tags": [
+    "flowbite",
+    "chat-bubble",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChatBubbleOutlineUrlSharing",
+  "files": [
+    "chat-bubble-outline-url-sharing.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "flowbite/flowbite-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "GitHub - themesberg/flowbite: The most popular and open source libra ..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/chat-bubble/#outline-url-sharing",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

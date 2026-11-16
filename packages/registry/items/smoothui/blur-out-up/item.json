@@ -1,0 +1,53 @@
+{
+  "name": "blur-out-up",
+  "title": "Blur Out Up",
+  "description": "A BlurOutUp text animation component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "blur-out-up.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "delay": {
+      "type": "number"
+    },
+    "stagger": {
+      "type": "number"
+    },
+    "triggerOnView": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/blur-out-up",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

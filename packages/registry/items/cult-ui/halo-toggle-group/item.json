@@ -1,0 +1,54 @@
+{
+  "name": "halo-toggle-group",
+  "title": "Halo Toggle Group",
+  "description": "Segmented single-select control with frosted track, gradient rim, and spring-driven sliding thumb (aligned with Halo Button)",
+  "library": "cult-ui",
+  "categories": [
+    "toggle",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HaloToggleGroup",
+  "files": [
+    "halo-toggle-group.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "value": {
+      "type": "text"
+    },
+    "defaultValue": {
+      "type": "text"
+    },
+    "translucent": {
+      "type": "boolean"
+    },
+    "disabled": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/halo-toggle-group",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "hero-22",
+  "title": "Hero 22",
+  "description": "Hero 22 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "hero"
+  ],
+  "tags": [
+    "hero"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero22",
+  "files": [
+    "hero-22.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

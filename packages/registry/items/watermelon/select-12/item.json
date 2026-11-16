@@ -1,0 +1,42 @@
+{
+  "name": "select-12",
+  "title": "Select 12",
+  "description": "Select 12. A versatile selection component that provides a sleek, accessible way to choose options from a list.",
+  "library": "watermelon",
+  "categories": [
+    "input",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Select12",
+  "files": [
+    "select-12.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "watermelon/label",
+    "watermelon/select"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

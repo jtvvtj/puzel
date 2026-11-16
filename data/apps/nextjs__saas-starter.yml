@@ -1,0 +1,136 @@
+id: nextjs__saas-starter
+name: saas-starter
+owner: nextjs
+repo: nextjs/saas-starter
+url: https://github.com/nextjs/saas-starter
+homepage: https://next-saas-start.vercel.app
+description: Get started quickly with Next.js, Postgres, Stripe, and shadcn/ui.
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - saas
+stack:
+  - nextjs
+  - react
+  - drizzle
+  - postgres
+  - tailwind
+  - shadcn
+  - stripe
+  - typescript
+license: MIT
+sources:
+  - top
+  - curated
+  - awesome-saas-boilerplates
+  - github-search
+metrics:
+  stars: 16252
+  forks: 2748
+  openIssues: 23
+  pushedAt: 2025-12-11T22:35:37Z
+  createdAt: 2024-09-10T00:18:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 6e33e58b1e553a41fe22e6b941a7229a002de361
+  isTemplate: false
+  topics:
+    - nextjs
+    - postgres
+    - shadcn-ui
+    - stripe
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 24
+    total: 39
+    deps: 289
+    date: 2026-11-14
+ci:
+  state: success
+verify:
+  at: 2026-11-16T01:50:24.276Z
+  sha: 6e33e58b1e553a41fe22e6b941a7229a002de361
+  packageManager: pnpm
+  strategy: node
+  sandbox: docker
+  installOk: true
+  buildOk: false
+  composeOk: null
+  testOk: null
+  composeHealthy: null
+  durationSec: 27
+  scans:
+    osv:
+      ran: true
+      vulns: 43
+      note: 2 críticas (CVSS ≥ 9) · vía docker
+    gitleaks:
+      ran: true
+      leaks: 0
+      note: sin hallazgos · vía docker
+    semgrep:
+      ran: true
+      findings: 0
+      note: 0 hallazgos totales, 0 ERROR fuera de tests · vía docker
+  tier: T1
+  log: |-
+    osv: 43 vulnerabilidades (2 críticas (CVSS ≥ 9) · vía docker)
+    gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
+    semgrep: 0 hallazgos totales, 0 ERROR fuera de tests · vía docker
+    sandbox docker (node:24-bookworm-slim), gestor pnpm, timeout 900s
+    install: ok · build: falló · test: no ejecutado
+    --- últimas líneas ---
+    Error: Invalid API Key provided: sk_test_***
+        at ignore-listed frames {
+      type: 'StripeAuthenticationError',
+      raw: [Object],
+      rawType: 'invalid_request_error',
+      code: undefined,
+      doc_url: undefined,
+      param: undefined,
+      detail: undefined,
+      headers: [Object],
+      requestId: undefined,
+      statusCode: 401,
+      userMessage: undefined,
+      charge: undefined,
+      decline_code: undefined,
+      payment_intent: undefined,
+      payment_method: undefined,
+      payment_method_type: undefined,
+      setup_intent: undefined,
+      source: undefined,
+      digest: '675829840'
+    }
+    Export encountered an error on /(dashboard)/pricing/page: /pricing, exiting the build.
+     ⨯ Next.js build worker exited with code: 1 and signal: null
+    [ELIFECYCLE] Command failed with exit code 1.
+    no sube a T2: no compila; 2 vulnerabilidades críticas
+score: 48
+scoreBreakdown:
+  stars: 20.9
+  recency: 7
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: true
+updatedAt: 2026-11-14T00:22:52.227Z

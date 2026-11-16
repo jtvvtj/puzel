@@ -1,0 +1,47 @@
+{
+  "name": "command",
+  "title": "Command",
+  "description": "Fast, composable, command menu for React with neubrutalism styling",
+  "library": "boldkit",
+  "categories": [
+    "menu"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Command",
+  "files": [
+    "command.tsx"
+  ],
+  "dependencies": [
+    "cmdk",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "boldkit/dialog"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/command",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

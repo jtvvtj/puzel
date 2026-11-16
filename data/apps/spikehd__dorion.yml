@@ -1,0 +1,78 @@
+id: spikehd__dorion
+name: Dorion
+owner: SpikeHD
+repo: SpikeHD/Dorion
+url: https://github.com/SpikeHD/Dorion
+homepage: https://spikehd.dev/projects/dorion/
+description: Tiny alternative Discord client with a smaller footprint, snappier startup, themes, plugins and more!
+kind: app
+platforms:
+  - desktop
+categories:
+  - chat
+stack:
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2743
+  forks: 82
+  openIssues: 58
+  pushedAt: 2026-11-03T17:13:15Z
+  createdAt: 2022-09-06T20:06:23Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - Shell
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v7.0.1
+    publishedAt: 2026-10-27T20:28:52Z
+  defaultBranch: main
+  headSha: fc3c0d7664c39d66391863f4c4c399f3917374ac
+  isTemplate: false
+  topics:
+    - discord
+    - discord-client
+    - discord-mod
+    - tauri
+    - themes
+    - plugins
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 37
+    deps: 867
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:06.074Z

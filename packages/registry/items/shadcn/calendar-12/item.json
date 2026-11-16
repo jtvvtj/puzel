@@ -1,0 +1,45 @@
+{
+  "name": "calendar-12",
+  "title": "Calendar 12",
+  "description": "Calendario localizado.",
+  "library": "shadcn",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "calendar",
+    "fecha",
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Calendar12",
+  "files": [
+    "calendar-12.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/calendar",
+    "shadcn/card",
+    "shadcn/select"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks/calendar#calendar-12",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,78 @@
+id: antiv__mate
+name: mate
+owner: antiv
+repo: antiv/mate
+url: https://github.com/antiv/mate
+homepage: https://antonijevic.rs/mate
+description: Production-ready multi-agent orchestration engine built on Google ADK. Database-driven agent config, 50+ LLM providers, MCP protocol, persistent memory, web dashboard, RBAC.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ai
+stack:
+  - fastapi
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 110
+  forks: 22
+  openIssues: 8
+  pushedAt: 2026-11-13T15:34:21Z
+  createdAt: 2026-02-27T21:02:40Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - CSS
+    - PLpgSQL
+    - Dockerfile
+  latestRelease:
+    tag: v1.6.1
+    publishedAt: 2026-11-07T08:44:44Z
+  defaultBranch: main
+  headSha: 85aad2ea07f2410116f9dfd89f45d1d4a9fe20cc
+  isTemplate: false
+  topics:
+    - agent-orchestration
+    - ai-agents
+    - dashboard
+    - fastapi
+    - google-adk
+    - litellm
+    - llm
+    - mcp
+    - multi-agent
+    - ollama
+    - python
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 2.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:45.155Z

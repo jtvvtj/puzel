@@ -1,0 +1,43 @@
+{
+  "name": "marquee-logos",
+  "title": "Marquee · logos",
+  "description": "Example showing an infinite scrolling logo carousel.",
+  "library": "magicui",
+  "categories": [
+    "carousel",
+    "testimonial"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "marquee"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MarqueeLogos",
+  "files": [
+    "marquee-logos.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/marquee"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/marquee",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "spark-line",
+  "title": "Spark Line",
+  "description": "Tiny line trend with an optional last-point dot, coloured by trend",
+  "library": "cnippet",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "spark line"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SparkLine",
+  "files": [
+    "spark-line.tsx",
+    "chart-utils.ts",
+    "use-media-query.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "cnippet/chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/spark-line",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

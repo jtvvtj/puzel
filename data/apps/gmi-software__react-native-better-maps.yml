@@ -1,0 +1,87 @@
+id: gmi-software__react-native-better-maps
+name: react-native-better-maps
+owner: gmi-software
+repo: gmi-software/react-native-better-maps
+url: https://github.com/gmi-software/react-native-better-maps
+homepage: https://gmi.software/open-source
+description: Faster, typed maps for React Native, built on Nitro Modules
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - kotlin-android
+  - typescript
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 151
+  forks: 8
+  openIssues: 47
+  pushedAt: 2026-11-13T11:57:58Z
+  createdAt: 2026-06-25T14:50:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Swift
+    - Kotlin
+    - JavaScript
+    - Ruby
+    - Shell
+  latestRelease:
+    tag: v1.2.1
+    publishedAt: 2026-09-15T19:17:51Z
+  defaultBranch: main
+  headSha: 96d6a70d35aaa738845d037f0e087cf13bdfc57a
+  isTemplate: false
+  topics:
+    - apple-maps
+    - google-maps
+    - nitro-modules
+    - react-native
+    - android
+    - clustering
+    - expo
+    - geojson
+    - ios
+    - jsi
+    - mapkit
+    - maps
+    - new-architecture
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 4
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:45.223Z

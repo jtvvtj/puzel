@@ -1,0 +1,43 @@
+{
+  "name": "dither-field-monochrome",
+  "title": "Dither Field · monochrome",
+  "description": "A monochrome pair: black dots on white and white dots on black.",
+  "library": "magicui",
+  "categories": [
+    "background",
+    "effect"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "dither-field"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DitherFieldMonochromeDemo",
+  "files": [
+    "dither-field-monochrome.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/dither-field"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/dither-field",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

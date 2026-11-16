@@ -1,0 +1,38 @@
+{
+  "name": "checkbox-5",
+  "title": "Checkbox 5",
+  "description": "Checkbox 5. A checkbox component for selecting options.",
+  "library": "watermelon",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Checkbox5",
+  "files": [
+    "checkbox-5.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/checkbox"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

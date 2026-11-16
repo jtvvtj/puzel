@@ -1,0 +1,64 @@
+{
+  "name": "line-by-line-slide",
+  "title": "Line-by-Line Slide",
+  "description": "Each line enters from the left with a staggered slide and exits to the right for a flowing paragraph reveal.",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "carousel",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LineByLineSlide",
+  "files": [
+    "line-by-line-slide.tsx",
+    "text-animator-demo.ts",
+    "text-animator-preset-stories-shared.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "animata/text-animator"
+  ],
+  "props": {
+    "speed": {
+      "type": "number",
+      "label": "Velocidad"
+    },
+    "holdMs": {
+      "type": "number",
+      "label": "Pausa (ms)"
+    },
+    "gapMs": {
+      "type": "number",
+      "label": "Intervalo (ms)"
+    },
+    "yTravel": {
+      "type": "number",
+      "label": "Recorrido vertical"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/line-by-line-slide",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (pixelpoint)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

@@ -1,0 +1,53 @@
+{
+  "name": "ctas-4",
+  "title": "CTA 4",
+  "description": "CTA de HyperUI (CTAs). Discover high-converting CTA components built with Tailwind CSS. Boost your marketing campaigns with modern, responsive call-to-action designs optimized for engagement and conversion.",
+  "library": "hyperui",
+  "categories": [
+    "cta"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "ctas"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Ctas4",
+  "files": [
+    "ctas-4.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Lorem, ipsum dolor sit amet consectetur adipisicing elit"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Et, egestas tempus tellus etiam sed. Quam a scelerisque amet ullamcorper eu enim et fermentum, augue. Aliquet amet volutpat quisque ut interdum tincidunt duis."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/ctas",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

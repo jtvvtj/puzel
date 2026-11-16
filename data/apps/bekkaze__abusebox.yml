@@ -1,0 +1,90 @@
+id: bekkaze__abusebox
+name: abusebox
+owner: bekkaze
+repo: bekkaze/abusebox
+url: https://github.com/bekkaze/abusebox
+homepage: https://bekkaze.github.io/abusebox/
+description: "Know your mail server is blacklisted before your users do. Self-hosted monitoring for the IPs and domains you run: DNS blacklists for IPv4, IPv6 and domain names, SSL and domain expiry, SPF/DKIM/DMARC and uptime, with a risk score that ranks what to fix first."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - email
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 89
+  forks: 19
+  openIssues: 1
+  pushedAt: 2026-11-13T03:12:23Z
+  createdAt: 2023-05-03T03:44:12Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+    - Mako
+  latestRelease:
+    tag: v1.5.0
+    publishedAt: 2026-11-10T05:12:35Z
+  defaultBranch: main
+  headSha: bb59418df02455255c09dbf30b03997492cf5f58
+  isTemplate: false
+  topics:
+    - abuseipdb
+    - blacklist
+    - blue-team
+    - cybersecurity-projects
+    - dnsbl
+    - ip-reputation
+    - open-source
+    - selfhosted
+    - soc
+    - threat-intelligence
+    - dkim
+    - dmarc
+    - docker
+    - email-security
+    - mail-server
+    - monitoring
+    - self-hosted
+    - spamhaus
+    - spf
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 1
+    deps: 489
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 2.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:46.876Z

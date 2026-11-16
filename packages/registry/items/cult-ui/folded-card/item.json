@@ -1,0 +1,45 @@
+{
+  "name": "folded-card",
+  "title": "Folded Card",
+  "description": "Card with folded corner clip-path accent",
+  "library": "cult-ui",
+  "categories": [
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FoldedCard",
+  "files": [
+    "folded-card.tsx",
+    "next-link.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "rows": {
+      "type": "number"
+    },
+    "columns": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/folded-card",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

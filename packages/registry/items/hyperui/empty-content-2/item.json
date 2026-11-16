@@ -1,0 +1,58 @@
+{
+  "name": "empty-content-2",
+  "title": "Contenido vacío: No search results (alternative)",
+  "description": "Contenido vacío de HyperUI (Empty Content). No search results (alternative)",
+  "library": "hyperui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "empty-content"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EmptyContent2",
+  "files": [
+    "empty-content-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Hmm, nothing found"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "We couldn't find what you were looking for. Try a different search term or explore our popular categories."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Browse Popular Items"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/empty-content",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

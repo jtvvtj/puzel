@@ -1,0 +1,50 @@
+{
+  "name": "drag-to-confirm-slider",
+  "title": "Drag-to-Confirm Slider",
+  "description": "Slider that activates action only when fully dragged to end",
+  "library": "uitripled",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DragToConfirmSlider",
+  "files": [
+    "drag-to-confirm-slider.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Desliza para confirmar"
+    },
+    "confirmText": {
+      "type": "text",
+      "label": "Texto al confirmar",
+      "default": "¡Confirmado!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

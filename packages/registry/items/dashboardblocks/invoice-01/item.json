@@ -1,0 +1,77 @@
+{
+  "name": "invoice-01",
+  "title": "Invoice 01",
+  "description": "An overdue invoice with discount, sales tax, deposit and balance due, payment instructions and a reminder to send.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Invoice1",
+  "files": [
+    "invoice-01.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/billing",
+    "dashboardblocks/block-state",
+    "dashboardblocks/invoice",
+    "dashboardblocks/record-detail",
+    "shadcn/button"
+  ],
+  "props": {
+    "currency": {
+      "type": "text"
+    },
+    "discountRate": {
+      "type": "number"
+    },
+    "notes": {
+      "type": "text"
+    },
+    "number": {
+      "type": "text"
+    },
+    "paid": {
+      "type": "number"
+    },
+    "payUrl": {
+      "type": "text"
+    },
+    "poNumber": {
+      "type": "text"
+    },
+    "sentTo": {
+      "type": "text"
+    },
+    "taxRate": {
+      "type": "number"
+    },
+    "terms": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

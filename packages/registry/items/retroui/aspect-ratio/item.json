@@ -1,0 +1,36 @@
+{
+  "name": "aspect-ratio",
+  "title": "Aspect Ratio",
+  "description": "Componente Aspect Ratio de RetroUI.",
+  "library": "retroui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AspectRatio",
+  "files": [
+    "aspect-ratio.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://retroui.dev/docs/components/aspect-ratio",
+    "repo": "https://github.com/Logging-Studio/RetroUI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Arif Hossain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

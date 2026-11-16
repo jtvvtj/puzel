@@ -1,0 +1,81 @@
+id: vert-sh__vert
+name: VERT
+owner: VERT-sh
+repo: VERT-sh/VERT
+url: https://github.com/VERT-sh/VERT
+homepage: https://vert.sh
+description: The next-generation file converter. Open source, fully local* and free forever.
+kind: app
+platforms:
+  - web
+categories:
+  - media
+stack:
+  - sveltekit
+  - svelte
+  - tailwind
+  - stripe
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 16253
+  forks: 867
+  openIssues: 29
+  pushedAt: 2026-11-13T19:12:58Z
+  createdAt: 2024-11-11T14:27:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - SCSS
+    - HTML
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 35ebeb1679eb0b1af3f099c03060cb89f72e70f8
+  isTemplate: false
+  topics:
+    - conversion
+    - ffmpeg
+    - wasm
+    - svelte
+    - sveltekit
+    - imagemagick
+    - magick
+    - pandoc
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 4
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 20.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:17.225Z

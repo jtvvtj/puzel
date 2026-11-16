@@ -1,0 +1,65 @@
+{
+  "name": "footer-14",
+  "title": "Footer 14",
+  "description": "Componente Footer 14 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "footer"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer14",
+  "files": [
+    "footer-14.tsx",
+    "logo-icon.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "brandName": {
+      "type": "text"
+    },
+    "emailPlaceholder": {
+      "type": "text"
+    },
+    "subscribeLabel": {
+      "type": "text"
+    },
+    "subscribeTagline": {
+      "type": "text"
+    },
+    "statusLabel": {
+      "type": "text"
+    },
+    "statusValue": {
+      "type": "text"
+    },
+    "copyright": {
+      "type": "text"
+    },
+    "heroBrandName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

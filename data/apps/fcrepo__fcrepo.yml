@@ -1,0 +1,68 @@
+id: fcrepo__fcrepo
+name: fcrepo
+owner: fcrepo
+repo: fcrepo/fcrepo
+url: https://github.com/fcrepo/fcrepo
+homepage: https://wiki.lyrasis.org/display/FF/Fedora+Repository+Home
+description: Fedora Repository
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 254
+  forks: 138
+  openIssues: 8
+  pushedAt: 2026-11-13T00:04:18Z
+  createdAt: 2013-02-03T16:18:55Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - JavaScript
+    - CSS
+    - HTML
+    - PLpgSQL
+    - XSLT
+  latestRelease:
+    tag: fcrepo-7.0.0
+    publishedAt: 2026-04-16T10:55:38Z
+  defaultBranch: main
+  headSha: 03084baa1eb4c528f8883971089bb891ac92a360
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 5
+    deps: 122
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5.9
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:00.491Z

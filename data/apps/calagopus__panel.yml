@@ -1,0 +1,83 @@
+id: calagopus__panel
+name: panel
+owner: calagopus
+repo: calagopus/panel
+url: https://github.com/calagopus/panel
+homepage: https://calagopus.com
+description: A modern game server management panel built in Rust. Deploy, monitor, and manage Minecraft, Rust, and other game servers with industry-leading performance.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - games
+stack:
+  - react
+  - rust
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 908
+  forks: 74
+  openIssues: 12
+  pushedAt: 2026-11-13T14:17:22Z
+  createdAt: 2025-06-08T23:35:19Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - HTML
+    - CSS
+    - PLpgSQL
+    - Shell
+  latestRelease:
+    tag: release-1.2.9
+    publishedAt: 2026-11-08T20:40:26Z
+  defaultBranch: main
+  headSha: dcbbcac83df4f731dd57d50b3ccd11b7d73b78a2
+  isTemplate: false
+  topics:
+    - pterodactyl
+    - react
+    - rust
+    - docker
+    - game-server
+    - hosting
+    - management
+    - minecraft
+    - pelican
+    - self-hosting
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 9
+    deps: 1550
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:55.265Z

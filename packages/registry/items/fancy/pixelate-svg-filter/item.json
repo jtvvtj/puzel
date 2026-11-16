@@ -1,0 +1,48 @@
+{
+  "name": "pixelate-svg-filter",
+  "title": "Pixelate Svg Filter",
+  "description": "Componente Pixelate Svg Filter de Fancy Components.",
+  "library": "fancy",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PixelateSvgFilter",
+  "files": [
+    "pixelate-svg-filter.tsx",
+    "use-mouse-position.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "id": {
+      "type": "text"
+    },
+    "size": {
+      "type": "number"
+    },
+    "crossLayers": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/pixelate-svg-filter",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

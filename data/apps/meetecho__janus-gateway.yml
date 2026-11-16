@@ -1,0 +1,67 @@
+id: meetecho__janus-gateway
+name: janus-gateway
+owner: meetecho
+repo: meetecho/janus-gateway
+url: https://github.com/meetecho/janus-gateway
+homepage: https://janus.conf.meetecho.com
+description: Janus WebRTC Server
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 9204
+  forks: 2637
+  openIssues: 12
+  pushedAt: 2026-11-10T13:17:15Z
+  createdAt: 2014-02-11T15:14:39Z
+  primaryLanguage: C
+  languages:
+    - C
+    - JavaScript
+    - HTML
+    - Lua
+    - M4
+    - Makefile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 760fd62aad2d550d46d40e08671063da4535ea7b
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 15
+    total: 22
+    deps: 110
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 10.5
+  ci: 10
+  license: 8
+  forks: 4.5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:14.927Z

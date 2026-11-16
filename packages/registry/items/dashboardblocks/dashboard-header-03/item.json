@@ -1,0 +1,48 @@
+{
+  "name": "dashboard-header-03",
+  "title": "Dashboard Header 03",
+  "description": "A dashboard header with date range presets as a segmented control, a compare switch and a filter chip.",
+  "library": "dashboardblocks",
+  "categories": [
+    "toggle",
+    "input",
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DashboardHeader3",
+  "files": [
+    "dashboard-header-03.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/dashboard-header",
+    "shadcn/button",
+    "shadcn/button-group"
+  ],
+  "props": {
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

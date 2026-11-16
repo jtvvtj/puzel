@@ -1,0 +1,42 @@
+{
+  "name": "glassmorphism-statistics-card",
+  "title": "Glassmorphism Statistics Card",
+  "description": "Interactive statistics card with hover reveal and smooth transitions",
+  "library": "uitripled",
+  "categories": [
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlassmorphismStatisticsCard",
+  "files": [
+    "glassmorphism-statistics-card.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

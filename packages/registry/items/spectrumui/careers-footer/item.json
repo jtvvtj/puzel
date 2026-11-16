@@ -1,0 +1,58 @@
+{
+  "name": "careers-footer",
+  "title": "Careers Footer",
+  "description": "A rolling three-role window with department filters, over link columns.",
+  "library": "spectrumui",
+  "categories": [
+    "footer",
+    "3d"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CareersFooter",
+  "files": [
+    "careers-footer.tsx",
+    "footer-kit.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "brand": {
+      "type": "text"
+    },
+    "headline": {
+      "type": "text",
+      "default": "We are hiring across engineering, security and sales."
+    },
+    "allRolesHref": {
+      "type": "text",
+      "default": "#"
+    },
+    "copyright": {
+      "type": "text"
+    },
+    "interval": {
+      "type": "number",
+      "default": 3400
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

@@ -1,0 +1,61 @@
+{
+  "name": "onboarding-02",
+  "title": "Onboarding 02",
+  "description": "The first page of an empty workspace with quick starts, an empty dashboards list, setup progress and help links.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Onboarding2",
+  "files": [
+    "onboarding-02.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/checklist",
+    "dashboardblocks/link",
+    "dashboardblocks/onboarding",
+    "dashboardblocks/progress-bar",
+    "shadcn/button"
+  ],
+  "props": {
+    "firstName": {
+      "type": "text"
+    },
+    "templatesHref": {
+      "type": "text"
+    },
+    "tourHref": {
+      "type": "text"
+    },
+    "workspace": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

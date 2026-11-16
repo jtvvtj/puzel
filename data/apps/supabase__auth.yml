@@ -1,0 +1,78 @@
+id: supabase__auth
+name: auth
+owner: supabase
+repo: supabase/auth
+url: https://github.com/supabase/auth
+homepage: https://supabase.com/docs/guides/auth
+description: A JWT based API for managing users and issuing JWT tokens
+kind: app
+platforms:
+  - web
+categories:
+  - auth
+stack:
+  - go
+  - supabase
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2602
+  forks: 807
+  openIssues: 222
+  pushedAt: 2026-11-13T14:39:23Z
+  createdAt: 2020-07-14T05:14:31Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - PLpgSQL
+    - Makefile
+    - Shell
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v2.197.0
+    publishedAt: 2026-09-09T15:27:11Z
+  defaultBranch: master
+  headSha: 3e79d8513b67d7dc3f234153aacc074daf82db5f
+  isTemplate: false
+  topics:
+    - authentication
+    - auth
+    - authorization
+    - jwt
+    - go
+    - supabase
+    - client-auth
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 8
+    total: 40
+    deps: 235
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:18.211Z

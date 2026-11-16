@@ -1,0 +1,78 @@
+id: flyimg__flyimg
+name: flyimg
+owner: flyimg
+repo: flyimg/flyimg
+url: https://github.com/flyimg/flyimg
+homepage: https://flyimg.io
+description: Dockerized application that resizes and crops images on the fly, delivering optimized images in formats such as AVIF, WebP, MozJPEG, or PNG using ImageMagick, with an efficient caching system.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1233
+  forks: 123
+  openIssues: 0
+  pushedAt: 2026-11-11T16:08:12Z
+  createdAt: 2016-03-08T09:05:33Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - Python
+    - HTML
+    - Shell
+  latestRelease:
+    tag: 1.12.13
+    publishedAt: 2026-11-03T12:34:04Z
+  defaultBranch: main
+  headSha: 409ae950ff846b9475c2594b00bde1084f4b4a80
+  isTemplate: false
+  topics:
+    - image-processing
+    - resize-images
+    - crop-image
+    - mozjpeg
+    - imagemagick
+    - face-detection
+    - hacktoberfest
+    - avif
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.1
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 67
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 11.6
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:09.512Z

@@ -1,0 +1,89 @@
+id: mindstellar__shopclass
+name: shopclass
+owner: mindstellar
+repo: mindstellar/shopclass
+url: https://github.com/mindstellar/shopclass
+homepage: https://mindstellar.com
+description: "ShopClass: free, open-source, self-hosted classifieds software in PHP. Run a classifieds site, marketplace, job board, property or car listings. The modern successor to Osclass."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - blog-cms
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 114
+  forks: 56
+  openIssues: 2
+  pushedAt: 2026-11-13T10:50:54Z
+  createdAt: 2017-10-26T08:47:18Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - SCSS
+    - JavaScript
+    - Shell
+    - CSS
+    - XSLT
+  latestRelease:
+    tag: 7.0.18
+    publishedAt: 2026-11-13T10:49:15Z
+  defaultBranch: master
+  headSha: e9a4fd89e5811ae4b5da19b2f204063d80c893d4
+  isTemplate: false
+  topics:
+    - osclass
+    - php
+    - classifieds
+    - cms
+    - self-hosted
+    - shopclass
+    - classified-ads
+    - marketplace
+    - classified-script
+    - classifieds-script
+    - craigslist-clone
+    - directory
+    - job-board
+    - listings
+    - mysql
+    - open-source
+    - real-estate
+    - classifieds-software
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 5
+    deps: 197
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:38.476Z

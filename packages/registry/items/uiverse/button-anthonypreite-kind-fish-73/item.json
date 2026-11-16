@@ -1,0 +1,48 @@
+{
+  "name": "button-anthonypreite-kind-fish-73",
+  "title": "Botón Kind Fish",
+  "description": "Botón de Uiverse.io creado por AnthonyPreite. Etiquetas: gradient, button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAnthonypreiteKindFish73",
+  "files": [
+    "button-anthonypreite-kind-fish-73.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "I'm a Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AnthonyPreite/kind-fish-73",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AnthonyPreite",
+    "attribution": "From Uiverse.io by AnthonyPreite"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

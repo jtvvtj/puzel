@@ -1,0 +1,46 @@
+{
+  "name": "input-group-20",
+  "title": "Input group with search icon",
+  "description": "Particle de Input Group de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "input group",
+    "input",
+    "search",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputGroup20",
+  "files": [
+    "p-input-group-20.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/input-group"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

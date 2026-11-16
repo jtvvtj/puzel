@@ -1,0 +1,72 @@
+id: panel-ui__panelui
+name: PanelUI
+owner: panel-ui
+repo: panel-ui/PanelUI
+url: https://github.com/panel-ui/PanelUI
+homepage: https://www.panelui.dev/
+description: High-performance React Native  and React components .
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - shadcn
+  - typescript
+  - tailwind
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 996
+  forks: 50
+  openIssues: 0
+  pushedAt: 2026-11-13T00:04:15Z
+  createdAt: 2026-07-20T15:05:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+    - Python
+  latestRelease:
+    tag: v1.4.0
+    publishedAt: 2026-11-09T17:19:18Z
+  defaultBranch: main
+  headSha: 43df256cc21562d7d200631b9b7b76daab50acf7
+  isTemplate: false
+  topics:
+    - expo
+    - react-native
+    - react-native-component
+    - shadcn-ui
+    - expo-ui
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:09.825Z

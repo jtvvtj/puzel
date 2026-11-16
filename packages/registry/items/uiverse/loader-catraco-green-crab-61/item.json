@@ -1,0 +1,44 @@
+{
+  "name": "loader-catraco-green-crab-61",
+  "title": "Loader Green Crab",
+  "description": "Loader de Uiverse.io creado por catraco. Etiquetas: icon, loader, animated, light&dark.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "loader",
+    "animated",
+    "light&dark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderCatracoGreenCrab61",
+  "files": [
+    "loader-catraco-green-crab-61.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/catraco/green-crab-61",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "catraco",
+    "attribution": "From Uiverse.io by catraco"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

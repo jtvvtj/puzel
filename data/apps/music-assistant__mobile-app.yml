@@ -1,0 +1,81 @@
+id: music-assistant__mobile-app
+name: mobile-app
+owner: music-assistant
+repo: music-assistant/mobile-app
+url: https://github.com/music-assistant/mobile-app
+homepage: null
+description: The (official) Music Assistant Mobile app is a cross-platform client application designed for Android and iOS. Developed using Kotlin Multiplatform (KMP) and Compose Multiplatform frameworks, this project aims to provide a unified codebase for seamless music management across multiple platforms.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories:
+  - media
+  - iot
+stack:
+  - swiftui
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 730
+  forks: 82
+  openIssues: 20
+  pushedAt: 2026-11-13T18:29:36Z
+  createdAt: 2025-03-18T18:35:26Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Swift
+    - Shell
+    - Python
+  latestRelease:
+    tag: ios-v1.0-build-56
+    publishedAt: 2026-11-13T05:21:11Z
+  defaultBranch: main
+  headSha: 7416e09388f65ffb9b83fe4322c2fa65a8718aba
+  isTemplate: false
+  topics:
+    - android
+    - android-app
+    - home-assistant
+    - ios
+    - ios-app
+    - kotlin
+    - kotlin-multiplatform
+    - media-player
+    - mobile-app
+    - music
+    - music-assistant
+    - music-player
+    - official
+    - official-app
+    - selfhosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 9.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:58.768Z

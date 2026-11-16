@@ -1,0 +1,71 @@
+id: wood3n__biu
+name: biu
+owner: wood3n
+repo: wood3n/biu
+url: https://github.com/wood3n/biu
+homepage: https://github.com/wood3n/biu/releases/latest
+description: Bilibili音乐播放器
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 2804
+  forks: 176
+  openIssues: 29
+  pushedAt: 2026-11-13T17:47:02Z
+  createdAt: 2023-07-11T13:34:23Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v1.16.0
+    publishedAt: 2026-01-20T07:44:46Z
+  defaultBranch: master
+  headSha: 7d499206f6b19876c2f2fd2a84580b1cee683101
+  isTemplate: false
+  topics:
+    - electron
+    - music-player
+    - react
+    - rsbuild
+    - typescript
+    - bilibili
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 14.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:53.860Z

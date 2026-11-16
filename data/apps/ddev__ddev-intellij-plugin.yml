@@ -1,0 +1,70 @@
+id: ddev__ddev-intellij-plugin
+name: ddev-intellij-plugin
+owner: ddev
+repo: ddev/ddev-intellij-plugin
+url: https://github.com/ddev/ddev-intellij-plugin
+homepage: https://plugins.jetbrains.com/plugin/18813-ddev-integration
+description: DDEV Integration for JetBrains IDEs
+kind: app
+platforms:
+  - android
+categories: []
+stack:
+  - kotlin-android
+  - docker
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 131
+  forks: 16
+  openIssues: 10
+  pushedAt: 2026-11-09T19:54:16Z
+  createdAt: 2022-01-30T12:01:04Z
+  primaryLanguage: Java
+  languages:
+    - Java
+  latestRelease:
+    tag: 1.2.10
+    publishedAt: 2026-11-05T22:41:56Z
+  defaultBranch: main
+  headSha: 1c5443127c38e392c3c4fc859f381dc758692160
+  isTemplate: false
+  topics:
+    - ddev
+    - intellij-plugin
+    - intellij-idea
+    - intellij
+    - phpstorm
+    - jetbrains
+    - ddev-local
+    - development
+    - local-development
+    - docker-compose
+    - php
+    - webstorm
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:03:08.032Z

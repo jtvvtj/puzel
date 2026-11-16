@@ -1,0 +1,54 @@
+{
+  "name": "checkbox-salladshooter-hot-rattlesnake-30",
+  "title": "Checkbox Hot Rattlesnake",
+  "description": "Checkbox de Uiverse.io creado por SalladShooter. Etiquetas: icon, button, active, checkbox, like, heart, dark.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "button",
+    "active",
+    "checkbox",
+    "like",
+    "heart",
+    "dark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxSalladshooterHotRattlesnake30",
+  "files": [
+    "checkbox-salladshooter-hot-rattlesnake-30.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Like"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SalladShooter/hot-rattlesnake-30",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SalladShooter",
+    "attribution": "From Uiverse.io by SalladShooter"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

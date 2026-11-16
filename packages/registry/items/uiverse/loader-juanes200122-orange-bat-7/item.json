@@ -1,0 +1,44 @@
+{
+  "name": "loader-juanes200122-orange-bat-7",
+  "title": "Loader Orange Bat",
+  "description": "Loader de Uiverse.io creado por Juanes200122. Etiquetas: animation, loader, animated, transition.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loader",
+    "animated",
+    "transition"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderJuanes200122OrangeBat7",
+  "files": [
+    "loader-juanes200122-orange-bat-7.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Juanes200122/orange-bat-7",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Juanes200122",
+    "attribution": "From Uiverse.io by Juanes200122"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

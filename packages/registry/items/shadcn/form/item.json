@@ -1,0 +1,50 @@
+{
+  "name": "form",
+  "title": "Form",
+  "description": "Formularios con React Hook Form y validación con Zod.",
+  "library": "shadcn",
+  "categories": [
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Form",
+  "files": [
+    "form.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "radix-ui",
+    "@hookform/resolvers",
+    "zod",
+    "react-hook-form"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/label"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/docs/components/form",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

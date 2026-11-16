@@ -1,0 +1,39 @@
+{
+  "name": "top-pages-table",
+  "title": "Top Pages Table",
+  "description": "An analytics table with mono paths, share-of-traffic bars and signed week-over-week deltas.",
+  "library": "spectrumui",
+  "categories": [
+    "table",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TopPagesTable",
+  "files": [
+    "top-pages-table.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "spectrumui/data-table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

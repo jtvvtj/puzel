@@ -1,0 +1,42 @@
+{
+  "name": "btn-click-down",
+  "title": "Button Click Down",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "button"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonClickDown",
+  "files": [
+    "btn-click-down.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Contáctame"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/btn-click-down",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

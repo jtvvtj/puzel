@@ -1,0 +1,42 @@
+{
+  "name": "run-widget",
+  "title": "Run Widget",
+  "description": "An animated run widget that dynamically displays distance with smooth number transitions",
+  "library": "watermelon",
+  "categories": [
+    "text-animation",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RunWidget",
+  "files": [
+    "run-widget.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@number-flow/react",
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

@@ -1,0 +1,31 @@
+.tgh-uiverse-input-tiagoadag1203-fat-parrot-54 .input {
+  max-width: 190px;
+  background-color: #1a1a1a;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  outline: none;
+  color: white;
+}
+
+.tgh-uiverse-input-tiagoadag1203-fat-parrot-54 .input:focus {
+  animation: rotateShadow-tgh-uiverse-input-tiagoadag1203-fat-parrot-54 2s infinite linear;
+}
+
+@keyframes rotateShadow-tgh-uiverse-input-tiagoadag1203-fat-parrot-54 {
+  0% {
+    box-shadow: -2px -2px 8px 1px #aa00ff, 2px 2px 8px 1px #3700ff;
+  }
+  25% {
+    box-shadow: -2px 2px 8px 1px #aa00ff, 2px -2px 8px 1px #3700ff;
+  }
+  50% {
+    box-shadow: 2px 2px 8px 1px #aa00ff, -2px -2px 8px 1px #3700ff;
+  }
+  75% {
+    box-shadow: 2px -2px 8px 1px #aa00ff, -2px 2px 8px 1px #3700ff;
+  }
+  100% {
+    box-shadow: -2px -2px 8px 1px #aa00ff, 2px 2px 8px 1px #3700ff;
+  }
+}

@@ -1,0 +1,78 @@
+id: electron__electron
+name: electron
+owner: electron
+repo: electron/electron
+url: https://github.com/electron/electron
+homepage: https://electronjs.org
+description: ":electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS"
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 123896
+  forks: 17940
+  openIssues: 620
+  pushedAt: 2026-11-14T03:48:52Z
+  createdAt: 2013-04-12T01:47:36Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - TypeScript
+    - Objective-C++
+    - JavaScript
+    - Python
+    - Objective-C
+  latestRelease:
+    tag: v45.3.2
+    publishedAt: 2026-11-13T00:47:03Z
+  defaultBranch: main
+  headSha: 139c603a2a0b431de5b22b6da5a1cd37d00314c2
+  isTemplate: false
+  topics:
+    - electron
+    - javascript
+    - c-plus-plus
+    - html
+    - css
+    - chrome
+    - nodejs
+    - v8
+    - works-with-codespaces
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.9
+  scorecardDate: 2026-11-13T20:42:31Z
+  scorecardVulns: 0
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 19
+    total: 52
+    deps: 519
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 10.4
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:42.417Z

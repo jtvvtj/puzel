@@ -1,0 +1,76 @@
+id: pedrohcgs__claude-code-my-workflow
+name: claude-code-my-workflow
+owner: pedrohcgs
+repo: pedrohcgs/claude-code-my-workflow
+url: https://github.com/pedrohcgs/claude-code-my-workflow
+homepage: https://psantanna.com/claude-code-my-workflow/
+description: A ready-to-fork Claude Code template for academic research — papers, data analysis (R, Stata, Python), slides and teaching — with multi-agent review, enforced quality gates and replication protocols. Codex and Antigravity can use it too.
+kind: template
+platforms:
+  - web
+categories:
+  - analytics
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1707
+  forks: 3155
+  openIssues: 1
+  pushedAt: 2026-11-07T21:42:50Z
+  createdAt: 2026-02-06T17:29:50Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - Python
+    - Shell
+    - TeX
+    - SCSS
+    - R
+  latestRelease:
+    tag: v2.9.2
+    publishedAt: 2026-11-07T21:42:51Z
+  defaultBranch: main
+  headSha: fe7077463c06e6d1572bb6c13d1b00525a4ff28e
+  isTemplate: true
+  topics:
+    - academic-writing
+    - causal-inference
+    - claude-code
+    - claude-code-skills
+    - econometrics
+    - economics
+    - latex
+    - quarto
+    - reproducible-research
+    - research-workflow
+    - agent-skills
+    - codex
+    - stata
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 12.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:56.075Z

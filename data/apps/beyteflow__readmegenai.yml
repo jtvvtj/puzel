@@ -1,0 +1,75 @@
+id: beyteflow__readmegenai
+name: ReadmeGenAI
+owner: BeyteFlow
+repo: BeyteFlow/ReadmeGenAI
+url: https://github.com/BeyteFlow/ReadmeGenAI
+homepage: https://readmegen-ai.vercel.app/
+description: AI-powered README generator for GitHub. Paste a repo URL and instantly create a professional, well-structured README.md file.
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - devtools
+  - ai
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 151
+  forks: 8
+  openIssues: 4
+  pushedAt: 2026-11-13T13:03:46Z
+  createdAt: 2026-02-08T17:07:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v1.0.1
+    publishedAt: 2026-03-06T09:21:32Z
+  defaultBranch: main
+  headSha: a27fb08bf903ffa4578a4e1607a40bfa55f6a7b3
+  isTemplate: false
+  topics:
+    - ai
+    - automation
+    - developer-tool
+    - github-api
+    - markdown
+    - open-source
+    - react
+    - readme-generator
+    - saas
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:58.133Z

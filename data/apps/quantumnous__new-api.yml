@@ -1,0 +1,84 @@
+id: quantumnous__new-api
+name: new-api
+owner: QuantumNous
+repo: QuantumNous/new-api
+url: https://github.com/QuantumNous/new-api
+homepage: https://www.newapi.ai
+description: Open-source AI gateway. Self-hosted LLM gateway with OpenAI-, Claude- and Gemini-compatible APIs, model routing, access control, usage tracking and cost accounting.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - finance
+stack:
+  - go
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 51888
+  forks: 12658
+  openIssues: 782
+  pushedAt: 2026-11-13T17:49:52Z
+  createdAt: 2023-11-10T19:33:36Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v1.0.0-rc.51
+    publishedAt: 2026-11-13T09:30:24Z
+  defaultBranch: main
+  headSha: b388140acfd80369ec6243b16869daff1b4051f4
+  isTemplate: false
+  topics:
+    - claude
+    - gemini
+    - openai
+    - rerank
+    - ai-gateway
+    - deepseek
+    - newapi
+    - api-management
+    - llm-gateway
+    - model-routing
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 24
+    deps: 434
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:37.865Z

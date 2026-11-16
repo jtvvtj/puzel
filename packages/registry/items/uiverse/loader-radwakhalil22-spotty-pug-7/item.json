@@ -1,0 +1,48 @@
+{
+  "name": "loader-radwakhalil22-spotty-pug-7",
+  "title": "Loader Spotty Pug",
+  "description": "Loader de Uiverse.io creado por radwakhalil22. Etiquetas: loader, box.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "box"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderRadwakhalil22SpottyPug7",
+  "files": [
+    "loader-radwakhalil22-spotty-pug-7.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "loading.."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/radwakhalil22/spotty-pug-7",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "radwakhalil22",
+    "attribution": "From Uiverse.io by radwakhalil22"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

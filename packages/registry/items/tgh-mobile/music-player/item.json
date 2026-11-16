@@ -1,0 +1,84 @@
+{
+  "name": "music-player",
+  "title": "Reproductor de música",
+  "description": "Reproductor a pantalla completa con carátula, progreso que avanza, controles y letra.",
+  "library": "tgh-mobile",
+  "categories": [
+    "mobile-screen",
+    "media"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "música",
+    "reproductor",
+    "spotify",
+    "audio"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "MusicPlayer",
+  "files": [
+    "music-player.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "tgh-mobile/kit"
+  ],
+  "props": {
+    "song": {
+      "type": "text",
+      "label": "Canción",
+      "default": "Luz de Valparaíso"
+    },
+    "artist": {
+      "type": "text",
+      "label": "Artista",
+      "default": "Los Cerros"
+    },
+    "album": {
+      "type": "text",
+      "label": "Álbum",
+      "default": "Puerto de noche"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#f43f5e"
+    },
+    "duration": {
+      "type": "number",
+      "label": "Duración (s)",
+      "default": 214,
+      "min": 30,
+      "max": 900,
+      "step": 1
+    },
+    "autoplay": {
+      "type": "boolean",
+      "label": "Reproducir al cargar",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/tgh-mobile/music-player",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tgh"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

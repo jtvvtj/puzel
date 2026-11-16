@@ -1,0 +1,53 @@
+{
+  "name": "bar-chart",
+  "title": "Bar Chart",
+  "description": "Data-driven bar chart: columns or horizontal bars, grouped, stacked or percent, with value labels",
+  "library": "cnippet",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "bar chart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BarChart",
+  "files": [
+    "bar-chart.tsx",
+    "chart-utils.ts",
+    "use-media-query.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "cnippet/chart",
+    "cnippet/chart-empty",
+    "cnippet/chart-skeleton",
+    "cnippet/chart-tooltip-presets"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/bar-chart",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

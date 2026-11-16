@@ -1,0 +1,73 @@
+{
+  "name": "calorie-counter",
+  "title": "Calorie Counter",
+  "description": "A calorie counter for your app",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "text-animation"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CalorieCounter",
+  "files": [
+    "calorie-counter.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "animata/donut-chart"
+  ],
+  "props": {
+    "goal": {
+      "type": "number",
+      "label": "Meta",
+      "default": 4000
+    },
+    "fulfilled": {
+      "type": "number",
+      "label": "Fulfilled",
+      "default": 120
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)"
+    },
+    "avatarUrl": {
+      "type": "text",
+      "label": "Avatar (URL)"
+    },
+    "weekday": {
+      "type": "text",
+      "label": "Día de la semana",
+      "default": "Monday"
+    },
+    "dateLabel": {
+      "type": "text",
+      "label": "Etiqueta de fecha",
+      "default": "25 de octubre"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/calorie-counter",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

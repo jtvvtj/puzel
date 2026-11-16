@@ -1,0 +1,45 @@
+{
+  "name": "field-10",
+  "title": "Field with textarea",
+  "description": "Particle de Field de coss ui.",
+  "library": "coss",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "field",
+    "label",
+    "textarea",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Field10",
+  "files": [
+    "p-field-10.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/field",
+    "coss/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

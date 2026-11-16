@@ -1,0 +1,75 @@
+{
+  "name": "input",
+  "title": "Input",
+  "description": "Campo de texto con tipos search/password (mostrar/ocultar), estado de error y stepper.",
+  "library": "tremor",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Input",
+  "files": [
+    "input.tsx",
+    "tremor-utils.ts"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "placeholder": {
+      "type": "text",
+      "label": "Placeholder",
+      "default": "nombre@empresa.com"
+    },
+    "type": {
+      "type": "select",
+      "label": "Tipo",
+      "options": [
+        "text",
+        "email",
+        "password",
+        "search",
+        "number"
+      ],
+      "default": "text"
+    },
+    "hasError": {
+      "type": "boolean",
+      "label": "Error",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
+  "defaultProps": {
+    "className": "w-72"
+  },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/ui/input",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

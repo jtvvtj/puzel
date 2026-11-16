@@ -1,0 +1,49 @@
+{
+  "name": "amount-pad",
+  "title": "Amount Pad",
+  "description": "A keypad for sending money. Digits spring into place, commas slide them along, and the amount shrinks to fit as it grows.",
+  "library": "kokonut-ui",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AmountPad",
+  "files": [
+    "amount-pad.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "currency": {
+      "type": "text"
+    },
+    "max": {
+      "type": "number"
+    },
+    "balance": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/amount-pad",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

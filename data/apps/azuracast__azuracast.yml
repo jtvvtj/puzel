@@ -1,0 +1,79 @@
+id: azuracast__azuracast
+name: AzuraCast
+owner: AzuraCast
+repo: AzuraCast/AzuraCast
+url: https://github.com/AzuraCast/AzuraCast
+homepage: https://www.azuracast.com/
+description: A self-hosted web radio management suite, including turnkey installer tools for the full radio software stack and a modern, easy-to-use web app to manage your stations.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - vue
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4099
+  forks: 767
+  openIssues: 58
+  pushedAt: 2026-11-09T20:10:16Z
+  createdAt: 2016-04-30T21:41:23Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Vue
+    - TypeScript
+    - Shell
+    - Liquidsoap
+    - SCSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 8396367f5a562c3242ee4c34b738e7c9a096f2a7
+  isTemplate: false
+  topics:
+    - radio-station
+    - webcast
+    - shoutcast
+    - icecast
+    - liquidsoap
+    - station
+    - radio
+    - streaming
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 3.9
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 754
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 5.9
+  ci: 10
+  license: 8
+  forks: 3.6
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:35.615Z

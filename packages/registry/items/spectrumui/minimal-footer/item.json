@@ -1,0 +1,53 @@
+{
+  "name": "minimal-footer",
+  "title": "Minimal Footer",
+  "description": "A single-line footer with hover-expanding link clusters, status and socials.",
+  "library": "spectrumui",
+  "categories": [
+    "footer",
+    "feedback",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MinimalFooter",
+  "files": [
+    "minimal-footer.tsx",
+    "footer-kit.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/popover"
+  ],
+  "props": {
+    "brand": {
+      "type": "text"
+    },
+    "status": {
+      "type": "text",
+      "default": "All systems normal"
+    },
+    "copyright": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

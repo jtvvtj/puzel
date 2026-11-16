@@ -1,0 +1,83 @@
+id: sablierapp__sablier
+name: sablier
+owner: sablierapp
+repo: sablierapp/sablier
+url: https://github.com/sablierapp/sablier
+homepage: https://sablierapp.dev/
+description: Start your containers on demand, shut them down automatically when there's no activity. Docker, Docker Swarm Mode, Podman, Kubernetes, Proxmox LXC, SystemD, AWS ECS and Nomad compatible.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 3130
+  forks: 105
+  openIssues: 57
+  pushedAt: 2026-11-13T18:55:50Z
+  createdAt: 2020-10-20T18:07:26Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - Makefile
+    - C
+    - Dockerfile
+  latestRelease:
+    tag: v1.21.0
+    publishedAt: 2026-11-12T22:20:02Z
+  defaultBranch: main
+  headSha: dfb0e28d9b1dc5baf7f8d524193fee4c8ffe230a
+  isTemplate: false
+  topics:
+    - traefik
+    - docker
+    - docker-swarm
+    - plugin
+    - kubernetes
+    - nginx
+    - podman
+    - hacktoberfest
+    - selfhosted
+    - aws
+    - aws-ecs
+    - nomad
+    - systemd
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 6.5
+  scorecardDate: 2026-11-12T22:19:58Z
+  scorecardVulns: 6
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 4
+    deps: 205
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 15
+  recency: 20
+  scorecard: 9.8
+  ci: 2
+  license: 8
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:55.477Z

@@ -1,0 +1,77 @@
+id: zone-eu__wildduck
+name: wildduck
+owner: zone-eu
+repo: zone-eu/wildduck
+url: https://github.com/zone-eu/wildduck
+homepage: https://wildduck.email/
+description: Opinionated email server
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack:
+  - fastify
+  - mongodb
+  - typescript
+  - docker
+license: EUPL-1.2
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2113
+  forks: 286
+  openIssues: 7
+  pushedAt: 2026-11-13T18:05:49Z
+  createdAt: 2017-03-05T21:23:24Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+    - HTML
+    - TypeScript
+    - Lua
+    - Dockerfile
+  latestRelease:
+    tag: v1.55.3
+    publishedAt: 2026-11-02T11:01:11Z
+  defaultBranch: master
+  headSha: d373dd5dcb6c8e638ffa2c6c2b5c3922e29cec12
+  isTemplate: false
+  topics:
+    - imap-server
+    - lmtp
+    - mongodb
+    - pop3-server
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 8
+    deps: 811
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:56.950Z

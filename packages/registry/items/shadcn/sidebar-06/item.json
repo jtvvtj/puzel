@@ -1,0 +1,49 @@
+{
+  "name": "sidebar-06",
+  "title": "Sidebar 06",
+  "description": "Barra lateral con submenús como menús desplegables.",
+  "library": "shadcn",
+  "categories": [
+    "navigation",
+    "layout",
+    "dashboard"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sidebar06",
+  "files": [
+    "sidebar-06.tsx",
+    "app-sidebar.tsx",
+    "nav-main.tsx",
+    "sidebar-opt-in-form.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/sidebar",
+    "shadcn/breadcrumb",
+    "shadcn/separator",
+    "shadcn/card",
+    "shadcn/dropdown-menu"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 720,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks#sidebar-06",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

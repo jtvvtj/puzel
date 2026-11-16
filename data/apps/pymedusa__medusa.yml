@@ -1,0 +1,82 @@
+id: pymedusa__medusa
+name: Medusa
+owner: pymedusa
+repo: pymedusa/Medusa
+url: https://github.com/pymedusa/Medusa
+homepage: null
+description: Automatic Video Library Manager for TV Shows. It watches for new episodes of your favorite shows, and when they are posted it does its magic.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - vue
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1994
+  forks: 288
+  openIssues: 431
+  pushedAt: 2026-11-04T10:05:25Z
+  createdAt: 2016-02-23T06:02:11Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Vue
+    - CSS
+    - Mako
+    - Shell
+  latestRelease:
+    tag: v1.0.27
+    publishedAt: 2026-10-18T22:37:39Z
+  defaultBranch: master
+  headSha: 3455bfbde7610b3fa16c1ed9d9c6aaf70942e8b2
+  isTemplate: false
+  topics:
+    - episodes
+    - medusa
+    - nzb
+    - mediainfo
+    - subtitle
+    - shows
+    - trakt
+    - metadata
+    - torrent
+    - tv
+    - series
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: 5.8
+  scorecardDate: 2026-11-13T12:22:45Z
+  scorecardVulns: 0
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 56
+    total: 172
+    deps: 1969
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 8.7
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:41.849Z

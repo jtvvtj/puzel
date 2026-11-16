@@ -1,0 +1,52 @@
+{
+  "name": "error-pages-01",
+  "title": "Error Pages 01",
+  "description": "A not found page that shows the missing path, a search and the places people usually look.",
+  "library": "dashboardblocks",
+  "categories": [
+    "input",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ErrorPages1",
+  "files": [
+    "error-pages-01.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/error-pages",
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "homeHref": {
+      "type": "text"
+    },
+    "path": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "budget-echarts-radial-chart",
+  "title": "Budget Echarts Radial Chart",
+  "description": "Budget breakdown card with four gauges and a value list, on the radial chart",
+  "library": "evilcharts",
+  "categories": [
+    "chart",
+    "list",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsBudgetRadialChart",
+  "files": [
+    "budget-echarts-radial-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/echarts-radial-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

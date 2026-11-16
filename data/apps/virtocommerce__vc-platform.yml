@@ -1,0 +1,78 @@
+id: virtocommerce__vc-platform
+name: vc-platform
+owner: VirtoCommerce
+repo: VirtoCommerce/vc-platform
+url: https://github.com/VirtoCommerce/vc-platform
+homepage: https://virtocommerce.com
+description: Virto's Commerce Innovation Platform. Source-available, modular .NET commerce backend built on Virto Atomic Architecture™.
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+stack:
+  - angular
+  - dotnet
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1317
+  forks: 852
+  openIssues: 3
+  pushedAt: 2026-11-13T16:14:15Z
+  createdAt: 2013-10-24T07:44:30Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - CSS
+    - Batchfile
+    - JavaScript
+  latestRelease:
+    tag: 3.1099.0
+    publishedAt: 2026-11-13T15:18:30Z
+  defaultBranch: dev
+  headSha: 9afac32b1df9447070de9187b910cea504f472b3
+  isTemplate: false
+  topics:
+    - microsoft-cloud
+    - azure
+    - ecommerce-platform
+    - asp-net
+    - angular
+    - b2b
+    - commerce
+    - ecommerce
+    - e-commerce
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 78
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 7.2
+  ci: 10
+  license: 3
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:05:00.183Z

@@ -1,0 +1,60 @@
+{
+  "name": "text-stagger-interval",
+  "title": "Text Stagger Interval",
+  "description": "Staggered text display that cycles through a list of words at a specified interval. Pause the animation by hovering over the component.",
+  "library": "systaliko-ui",
+  "categories": [
+    "text-animation",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextStaggerInterval",
+  "files": [
+    "text-stagger-interval.tsx",
+    "animation-config.tsx",
+    "animation-variants.tsx",
+    "set-stagger-direction.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "systaliko-ui/input",
+    "systaliko-ui/switch"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "interval": {
+      "type": "number"
+    },
+    "staggerValue": {
+      "type": "number"
+    },
+    "pauseOnHover": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,92 @@
+id: emqx__emqx
+name: emqx
+owner: emqx
+repo: emqx/emqx
+url: https://github.com/emqx/emqx
+homepage: https://www.emqx.com
+description: The most scalable and reliable MQTT broker for AI, IoT, IIoT and connected vehicles
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+  - iot
+stack:
+  - phoenix
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 16914
+  forks: 2580
+  openIssues: 182
+  pushedAt: 2026-11-13T21:06:34Z
+  createdAt: 2012-12-17T10:07:44Z
+  primaryLanguage: Erlang
+  languages:
+    - Erlang
+    - Shell
+    - Elixir
+    - HTML
+    - Python
+    - C
+  latestRelease:
+    tag: 6.3.3
+    publishedAt: 2026-11-11T13:27:33Z
+  defaultBranch: master
+  headSha: 28e680ad14576c667a200b1b7965d918801a59fe
+  isTemplate: false
+  topics:
+    - mqtt
+    - iot
+    - mqtt-broker
+    - erlang
+    - iot-middleware
+    - broker
+    - m2m
+    - pubsub
+    - messaging
+    - coap
+    - lorawan
+    - mqtt-server
+    - emqx
+    - manufacturing
+    - mqtt-protocol
+    - industry-40
+    - message-queue
+    - aiot
+    - iiot
+    - lwm2m
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.6
+  scorecardDate: 2026-11-10T21:16:28Z
+  scorecardVulns: 7
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 6
+    deps: 25
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 21.1
+  recency: 20
+  scorecard: 11.4
+  ci: 2
+  license: 3
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:04.265Z

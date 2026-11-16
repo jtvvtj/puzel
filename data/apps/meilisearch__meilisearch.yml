@@ -1,0 +1,88 @@
+id: meilisearch__meilisearch
+name: meilisearch
+owner: meilisearch
+repo: meilisearch/meilisearch
+url: https://github.com/meilisearch/meilisearch
+homepage: https://www.meilisearch.com
+description: A lightning-fast search engine API bringing AI-powered hybrid search to your sites and applications.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - rust
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 59858
+  forks: 2791
+  openIssues: 256
+  pushedAt: 2026-11-12T18:59:03Z
+  createdAt: 2018-04-23T11:45:28Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.56.2
+    publishedAt: 2026-11-09T12:48:04Z
+  defaultBranch: main
+  headSha: 1b782653f25c6ff70084c1a510cd6d2608af458d
+  isTemplate: false
+  topics:
+    - search-engine
+    - typo-tolerance
+    - site-search
+    - database
+    - enterprise-search
+    - search
+    - app-search
+    - full-text-search
+    - geosearch
+    - instantsearch
+    - search-as-you-type
+    - faceting
+    - fuzzy-search
+    - vector-database
+    - vectors
+    - hybrid-search
+    - semantic-search
+    - ai
+    - api
+    - vector-search
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 3
+    total: 57
+    deps: 801
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -8
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:41.849Z

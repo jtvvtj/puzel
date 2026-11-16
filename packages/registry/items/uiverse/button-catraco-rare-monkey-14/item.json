@@ -1,0 +1,43 @@
+{
+  "name": "button-catraco-rare-monkey-14",
+  "title": "Botón Rare Monkey",
+  "description": "Botón de Uiverse.io creado por catraco. Etiquetas: icon, button, attach, clip.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "button",
+    "attach",
+    "clip"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonCatracoRareMonkey14",
+  "files": [
+    "button-catraco-rare-monkey-14.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/catraco/rare-monkey-14",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "catraco",
+    "attribution": "From Uiverse.io by catraco"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

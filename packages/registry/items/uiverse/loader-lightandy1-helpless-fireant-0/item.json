@@ -1,0 +1,48 @@
+{
+  "name": "loader-lightandy1-helpless-fireant-0",
+  "title": "Loader Helpless Fireant",
+  "description": "Loader de Uiverse.io creado por LightAndy1. Etiquetas: simple, icon, animation, yellow, loader, smooth, dark, stars.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "icon",
+    "animation",
+    "yellow",
+    "loader",
+    "smooth",
+    "dark",
+    "stars"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderLightandy1HelplessFireant0",
+  "files": [
+    "loader-lightandy1-helpless-fireant-0.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/LightAndy1/helpless-fireant-0",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LightAndy1",
+    "attribution": "From Uiverse.io by LightAndy1"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

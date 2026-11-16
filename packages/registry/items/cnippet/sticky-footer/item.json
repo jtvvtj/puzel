@@ -1,0 +1,47 @@
+{
+  "name": "sticky-footer",
+  "title": "Sticky Footer",
+  "description": "Footer that stays put underneath the page and is uncovered at the end of the scroll",
+  "library": "cnippet",
+  "categories": [
+    "footer",
+    "scroll"
+  ],
+  "tags": [
+    "scroll animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StickyFooter",
+  "files": [
+    "sticky-footer.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "contentClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/sticky-footer",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

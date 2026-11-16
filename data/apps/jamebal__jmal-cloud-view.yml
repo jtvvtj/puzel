@@ -1,0 +1,83 @@
+id: jamebal__jmal-cloud-view
+name: jmal-cloud-view
+owner: jamebal
+repo: jamebal/jmal-cloud-view
+url: https://github.com/jamebal/jmal-cloud-view
+homepage: https://jmalcloud.github.io
+description: JmalCloud It's a private cloud storage project that makes it simple and secure to manage your files in the cloud. JmalCloud 是一款私有云存储网盘项目，能够简单安全管理您的云端文件
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - vue
+  - mongodb
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 882
+  forks: 164
+  openIssues: 62
+  pushedAt: 2026-11-13T10:00:13Z
+  createdAt: 2020-02-09T07:41:21Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Vue
+    - SCSS
+    - HTML
+    - CSS
+    - Stylus
+  latestRelease:
+    tag: v2.16.9
+    publishedAt: 2026-08-04T06:39:34Z
+  defaultBranch: master
+  headSha: 0c3ac8858d45a6600f33fcdd89a9716a8fe6d3d0
+  isTemplate: false
+  topics:
+    - vue
+    - javascript
+    - cloud
+    - netdisk
+    - webdav
+    - nginx
+    - mongodb
+    - self-hosted
+    - aliyun-oss
+    - oss
+    - tencent-cos
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 4
+    deps: 28
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:13.534Z

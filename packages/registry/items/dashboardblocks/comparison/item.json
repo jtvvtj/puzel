@@ -1,0 +1,54 @@
+{
+  "name": "comparison",
+  "title": "Comparison",
+  "description": "Primitives for comparisons: deltas, a two-proportion test with a 95% interval, diverging bars, dumbbells and an interval bar.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DivergingBar",
+  "files": [
+    "comparison.tsx",
+    "use-in-view.tsx",
+    "use-reveal.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/kpi"
+  ],
+  "props": {
+    "animated": {
+      "type": "boolean"
+    },
+    "color": {
+      "type": "color"
+    },
+    "max": {
+      "type": "number"
+    },
+    "value": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

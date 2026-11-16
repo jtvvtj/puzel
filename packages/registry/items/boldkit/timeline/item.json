@@ -1,0 +1,50 @@
+{
+  "name": "timeline",
+  "title": "Timeline",
+  "description": "Composable timeline for activity feeds, order tracking, and version history",
+  "library": "boldkit",
+  "categories": [
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Timeline",
+  "files": [
+    "timeline.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "orientation": {
+      "type": "select",
+      "options": [
+        "vertical",
+        "horizontal"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/timeline",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

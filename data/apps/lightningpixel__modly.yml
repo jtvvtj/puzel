@@ -1,0 +1,77 @@
+id: lightningpixel__modly
+name: modly
+owner: lightningpixel
+repo: lightningpixel/modly
+url: https://github.com/lightningpixel/modly
+homepage: https://modly3d.app
+description: Desktop app to generate 3D models from images or prompt using local AI — runs entirely on your GPU
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 8647
+  forks: 812
+  openIssues: 94
+  pushedAt: 2026-11-13T10:27:20Z
+  createdAt: 2026-03-17T18:02:35Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - JavaScript
+    - C++
+    - Objective-C++
+    - Cuda
+  latestRelease:
+    tag: v0.4.3
+    publishedAt: 2026-10-04T20:10:16Z
+  defaultBranch: main
+  headSha: a471509b164b02bc573f4eafbe2dbf5149c1d6d1
+  isTemplate: false
+  topics:
+    - 3d
+    - ai-local
+    - ai-tools
+    - open-source
+    - modly
+    - desktop-app
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 18.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:49.037Z

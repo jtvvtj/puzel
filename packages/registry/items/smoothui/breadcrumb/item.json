@@ -1,0 +1,46 @@
+{
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "description": "Animated breadcrumb navigation with stagger-in animation",
+  "library": "smoothui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "breadcrumb.tsx",
+    "animation.ts",
+    "springs.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "href": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/breadcrumb",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

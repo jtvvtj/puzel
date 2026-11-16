@@ -1,0 +1,48 @@
+{
+  "name": "testimonial-a",
+  "title": "Testimonios A",
+  "description": "Bloque «Testimonios» A de Tailblocks, versión clara, portado a Tailwind v4.",
+  "library": "tailblocks",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [
+    "tailblocks",
+    "tailwind",
+    "testimonial",
+    "claro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TestimonialA",
+  "files": [
+    "testimonial-a.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Testimonials"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 600,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailblocks.cc",
+    "repo": "https://github.com/mertJF/tailblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mert Cukuren"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,62 @@
+{
+  "name": "e-commerce-dashboard",
+  "title": "E Commerce Dashboard",
+  "description": "Componente E Commerce Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AppSidebar",
+  "files": [
+    "e-commerce-dashboard.tsx",
+    "dashboardLayout.tsx",
+    "dashboardView.tsx",
+    "data.ts",
+    "nav-main.tsx",
+    "nav-secondary.tsx",
+    "nav-user.tsx",
+    "site-header.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@tabler/icons-react",
+    "lucide-react",
+    "recharts",
+    "sonner"
+  ],
+  "registryDependencies": [
+    "watermelon/avatar",
+    "watermelon/badge",
+    "watermelon/card",
+    "watermelon/dropdown-menu",
+    "watermelon/select",
+    "watermelon/separator",
+    "watermelon/table",
+    "shadcn/sidebar"
+  ],
+  "props": {
+    "currentView": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

@@ -1,0 +1,76 @@
+id: obgnail__typora_plugin
+name: typora_plugin
+owner: obgnail
+repo: obgnail/typora_plugin
+url: https://github.com/obgnail/typora_plugin
+homepage: null
+description: Typora Plugin. Feature Enhancement Tool | Typora 插件，功能增强工具
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4733
+  forks: 264
+  openIssues: 28
+  pushedAt: 2026-11-14T08:38:56Z
+  createdAt: 2023-06-25T07:45:40Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - PowerShell
+    - Shell
+    - C
+  latestRelease:
+    tag: 1.19.16
+    publishedAt: 2026-11-14T08:39:13Z
+  defaultBranch: master
+  headSha: 3b9765465d1d8bd2de1388aba36791f2e5a5d5df
+  isTemplate: false
+  topics:
+    - hijacking
+    - plugin
+    - typora
+    - typora-plugin
+    - scripts
+    - electron
+    - markdown
+    - nodejs
+    - typora-extension
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 24
+    deps: 417
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 16.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:46.108Z

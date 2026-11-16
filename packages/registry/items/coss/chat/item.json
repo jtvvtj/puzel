@@ -1,0 +1,110 @@
+{
+  "name": "chat",
+  "title": "Chat",
+  "description": "Primitivas de chat: burbujas, reacciones, respuestas y estados.",
+  "library": "coss",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "chat",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChatBubble",
+  "files": [
+    "chat-bubble.tsx",
+    "chat-collapsible-message.tsx",
+    "chat-conversation.tsx",
+    "chat-date-pill.tsx",
+    "chat-delivery-indicator.tsx",
+    "chat-jump-to-latest-button.tsx",
+    "chat-members.tsx",
+    "chat-message-actions.tsx",
+    "chat-message-bubble.tsx",
+    "chat-message-info.tsx",
+    "chat-message-layout.tsx",
+    "chat-message-text.tsx",
+    "chat-message.tsx",
+    "chat-reaction-chip.tsx",
+    "chat-reaction-picker.tsx",
+    "chat-reply-preview.tsx",
+    "chat-reply-reference.tsx",
+    "chat-states.tsx",
+    "chat-typing-indicator.tsx",
+    "chat-unread-divider.tsx",
+    "use-chat-popup-dismissal.ts",
+    "use-chat-scroll.ts",
+    "split-chat-message-preview.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/chat-demo",
+    "coss/collapsible",
+    "coss/drawer",
+    "coss/empty",
+    "coss/menu",
+    "coss/popover",
+    "coss/scroll-area",
+    "coss/skeleton",
+    "coss/toggle",
+    "coss/toolbar",
+    "coss/tooltip"
+  ],
+  "props": {
+    "align": {
+      "type": "select",
+      "label": "Alineación",
+      "options": [
+        "start",
+        "end"
+      ],
+      "default": "start"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "muted"
+      ],
+      "default": "default"
+    },
+    "grouped": {
+      "type": "boolean",
+      "label": "Agrupado",
+      "default": false
+    },
+    "children": {
+      "type": "slot",
+      "label": "Mensaje"
+    }
+  },
+  "defaultProps": {
+    "children": "¡Hola! ¿Nos vemos mañana a las 10 para revisar el diseño?"
+  },
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/chat",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

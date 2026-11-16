@@ -1,0 +1,48 @@
+{
+  "name": "badges-2",
+  "title": "Badge: Base with icon",
+  "description": "Badge de HyperUI (Badges). Badges with icons positioned on the left side",
+  "library": "hyperui",
+  "categories": [
+    "badge"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "badges"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Badges2",
+  "files": [
+    "badges-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Euro"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/badges",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

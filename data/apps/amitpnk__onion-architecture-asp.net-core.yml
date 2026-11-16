@@ -1,0 +1,82 @@
+id: amitpnk__onion-architecture-asp.net-core
+name: Onion-architecture-ASP.NET-Core
+owner: Amitpnk
+repo: Amitpnk/Onion-architecture-ASP.NET-Core
+url: https://github.com/Amitpnk/Onion-architecture-ASP.NET-Core
+homepage: https://marketplace.visualstudio.com/items?itemName=AmitNaik.OnionArchitecture
+description: WhiteApp API solution template which is built on Onion Architecture with all essential feature using .NET 10!
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - dotnet
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 927
+  forks: 156
+  openIssues: 2
+  pushedAt: 2026-11-10T16:59:07Z
+  createdAt: 2020-05-28T11:13:19Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v1.4
+    publishedAt: 2020-09-25T18:13:00Z
+  defaultBranch: develop
+  headSha: 61b2157943b8b7153485a69d3397007ac90ff340
+  isTemplate: true
+  topics:
+    - entity-framework
+    - csharp
+    - c-sharp
+    - entity-framework-core
+    - asp-net-core
+    - aspnetcore
+    - onion-architecture
+    - onion
+    - repository
+    - repository-pattern
+    - unit-testing
+    - nunit3
+    - integration-testing
+    - whiteapp
+    - clean-architecture
+    - cqrs-pattern
+    - mediator-pattern
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 1
+    deps: 57
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:12:15.306Z

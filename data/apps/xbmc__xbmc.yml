@@ -1,0 +1,91 @@
+id: xbmc__xbmc
+name: xbmc
+owner: xbmc
+repo: xbmc/xbmc
+url: https://github.com/xbmc/xbmc
+homepage: https://kodi.tv/
+description: Kodi is an award-winning free and open source home theater/media center software and entertainment hub for digital media. With its beautiful interface and powerful skinning engine, it's available for Android, BSD, Linux, macOS, iOS, tvOS and Windows.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories:
+  - media
+stack:
+  - kotlin-android
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+  - open-source-ios-apps
+  - awesome-flutter
+metrics:
+  stars: 21478
+  forks: 6668
+  openIssues: 303
+  pushedAt: 2026-11-13T23:01:01Z
+  createdAt: 2011-01-03T21:18:51Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - CMake
+    - JavaScript
+    - C
+    - Objective-C++
+    - Python
+  latestRelease:
+    tag: 21.3-Omega
+    publishedAt: 2025-10-31T17:21:33Z
+  defaultBranch: master
+  headSha: 3dd7db00ca326282cf6e26a61d80595551842446
+  isTemplate: false
+  topics:
+    - kodi
+    - home-theater
+    - media-center
+    - multimedia
+    - c-plus-plus
+    - python
+    - xml
+    - android
+    - linux
+    - ios
+    - macos
+    - windows-desktop
+    - windows-uwp
+    - entertainment-hub
+    - xbmc
+    - media-player
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 11
+    total: 62
+    deps: 392
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 21.9
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:48.915Z

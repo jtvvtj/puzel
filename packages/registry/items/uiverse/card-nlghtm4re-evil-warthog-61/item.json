@@ -1,0 +1,50 @@
+{
+  "name": "card-nlghtm4re-evil-warthog-61",
+  "title": "Tarjeta Evil Warthog",
+  "description": "Tarjeta de Uiverse.io creado por NlghtM4re. Etiquetas: green, card, code, menu.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "green",
+    "card",
+    "code",
+    "menu"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardNlghtm4reEvilWarthog61",
+  "files": [
+    "card-nlghtm4re-evil-warthog-61.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Console Window"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/NlghtM4re/evil-warthog-61",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "NlghtM4re",
+    "attribution": "From Uiverse.io by NlghtM4re"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

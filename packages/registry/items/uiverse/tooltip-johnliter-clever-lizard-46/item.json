@@ -1,0 +1,54 @@
+{
+  "name": "tooltip-johnliter-clever-lizard-46",
+  "title": "Tooltip Clever Lizard",
+  "description": "Tooltip de Uiverse.io creado por johnliter. Etiquetas: simple, flashy, tooltip, button, theme-switch, code, gradients, light&dark.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "flashy",
+    "tooltip",
+    "button",
+    "theme-switch",
+    "code",
+    "gradients",
+    "light&dark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipJohnliterCleverLizard46",
+  "files": [
+    "tooltip-johnliter-clever-lizard-46.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Uiverse.io"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/johnliter/clever-lizard-46",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "johnliter",
+    "attribution": "From Uiverse.io by johnliter"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

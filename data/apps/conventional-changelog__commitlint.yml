@@ -1,0 +1,72 @@
+id: conventional-changelog__commitlint
+name: commitlint
+owner: conventional-changelog
+repo: conventional-changelog/commitlint
+url: https://github.com/conventional-changelog/commitlint
+homepage: https://commitlint.js.org
+description: 📓 Lint commit messages
+kind: app
+platforms:
+  - web
+categories:
+  - chat
+  - devtools
+stack:
+  - vue
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 18811
+  forks: 980
+  openIssues: 65
+  pushedAt: 2026-11-13T21:57:38Z
+  createdAt: 2016-02-12T08:37:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: v21.2.4
+    publishedAt: 2026-10-18T12:54:52Z
+  defaultBranch: master
+  headSha: 1c020f62a31d94503dd4698ea0a085bd43aa18e9
+  isTemplate: false
+  topics:
+    - git
+    - commit
+    - lint
+    - conventions
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 7
+    total: 29
+    deps: 911
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 21.5
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -7
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:59.282Z

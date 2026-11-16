@@ -1,0 +1,48 @@
+{
+  "name": "tabs-2",
+  "title": "Pestañas: With icons",
+  "description": "Pestañas de HyperUI (Tabs). With icons",
+  "library": "hyperui",
+  "categories": [
+    "tabs"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "tabs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tabs2",
+  "files": [
+    "tabs-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus iste odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia. Quos, temporibus perspiciatis!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/tabs",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

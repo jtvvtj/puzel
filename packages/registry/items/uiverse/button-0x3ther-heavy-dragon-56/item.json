@@ -1,0 +1,52 @@
+{
+  "name": "button-0x3ther-heavy-dragon-56",
+  "title": "Botón Heavy Dragon",
+  "description": "Botón de Uiverse.io creado por 0x3ther. Etiquetas: icon, animation, button, navigation, hover effect, tailwindbutton, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "animation",
+    "button",
+    "navigation",
+    "hover effect",
+    "tailwindbutton",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "Button0x3therHeavyDragon56",
+  "files": [
+    "button-0x3ther-heavy-dragon-56.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Dashboard"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/0x3ther/heavy-dragon-56",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "0x3ther",
+    "attribution": "From Uiverse.io by 0x3ther"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

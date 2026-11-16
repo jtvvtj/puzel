@@ -1,0 +1,59 @@
+{
+  "name": "feature3",
+  "title": "8-bit Feature 3",
+  "description": "Swipeable feature carousel with cards and pixel arrows.",
+  "library": "8bitcn",
+  "categories": [
+    "feature",
+    "carousel",
+    "card"
+  ],
+  "tags": [
+    "features"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Feature3",
+  "files": [
+    "feature3.tsx",
+    "badge.tsx",
+    "card.tsx",
+    "carousel.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "embla-carousel-react"
+  ],
+  "registryDependencies": [
+    "8bitcn/button",
+    "shadcn/badge",
+    "shadcn/card"
+  ],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "Swipe through to discover what makes this game legendary"
+    },
+    "title": {
+      "type": "text",
+      "default": "The Adventure Awaits"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/feature3",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

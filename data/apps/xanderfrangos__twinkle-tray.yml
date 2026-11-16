@@ -1,0 +1,88 @@
+id: xanderfrangos__twinkle-tray
+name: twinkle-tray
+owner: xanderfrangos
+repo: xanderfrangos/twinkle-tray
+url: https://github.com/xanderfrangos/twinkle-tray
+homepage: https://twinkletray.com
+description: Easily manage the brightness of your monitors in Windows from the system tray
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 9347
+  forks: 351
+  openIssues: 614
+  pushedAt: 2026-10-21T06:36:00Z
+  createdAt: 2019-08-14T18:59:26Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - C++
+    - SCSS
+    - Python
+    - TypeScript
+    - HTML
+  latestRelease:
+    tag: v1.17.2
+    publishedAt: 2025-12-25T14:48:22Z
+  defaultBranch: master
+  headSha: f4b36e12e2dbedd415a588b9baa2b8c65cf01f30
+  isTemplate: false
+  topics:
+    - brightness
+    - brightness-control
+    - brightness-level
+    - windows
+    - electron-app
+    - nodejs
+    - ddc-ic
+    - backlight
+    - backlight-brightness
+    - monitors
+    - multiple-monitors
+    - brightness-levels
+    - windows-10
+    - react
+    - reactjs
+    - brightness-slider
+    - windows-11
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.5
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 92
+    total: 187
+    deps: 1445
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 5.3
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:10.975Z

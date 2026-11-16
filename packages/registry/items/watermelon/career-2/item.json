@@ -1,0 +1,64 @@
+{
+  "name": "career-2",
+  "title": "Career 2",
+  "description": "Componente Career 2 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Career2",
+  "files": [
+    "career-2.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/badge",
+    "watermelon/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "badge": {
+      "type": "text"
+    },
+    "heading": {
+      "type": "text"
+    },
+    "headingAccent": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "href": {
+      "type": "text"
+    },
+    "label": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

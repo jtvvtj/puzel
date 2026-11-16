@@ -1,0 +1,84 @@
+id: domoticz__domoticz
+name: domoticz
+owner: domoticz
+repo: domoticz/domoticz
+url: https://github.com/domoticz/domoticz
+homepage: https://www.domoticz.com
+description: Free open source home automation system for Linux, Windows, Raspberry Pi. Supports Z-Wave, Zigbee, MQTT, and 150+ devices.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - iot
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3840
+  forks: 1160
+  openIssues: 6
+  pushedAt: 2026-11-13T16:26:17Z
+  createdAt: 2015-08-15T12:49:39Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - JavaScript
+    - HTML
+    - Lua
+    - Python
+    - CSS
+  latestRelease:
+    tag: "2026.4"
+    publishedAt: 2026-10-01T06:27:52Z
+  defaultBranch: development
+  headSha: 70066d6e5887a4528e0f2cbffb129b88d3ef4cca
+  isTemplate: false
+  topics:
+    - cpp
+    - domoticz
+    - dzvents
+    - energy-monitoring
+    - home-automation
+    - html5
+    - iot
+    - linux
+    - lua
+    - mqtt
+    - open-source
+    - python
+    - raspberry-pi
+    - scripting
+    - sensors
+    - smart-home
+    - web-interface
+    - windows
+    - z-wave
+    - zigbee
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 3.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 15.7
+  recency: 20
+  scorecard: 5.9
+  ci: 10
+  license: 8
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:43.041Z

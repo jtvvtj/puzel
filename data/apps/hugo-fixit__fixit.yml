@@ -1,0 +1,81 @@
+id: hugo-fixit__fixit
+name: FixIt
+owner: hugo-fixit
+repo: hugo-fixit/FixIt
+url: https://github.com/hugo-fixit/FixIt
+homepage: https://fixit.lruihao.cn
+description: 🔧 A clean, elegant but advanced blog theme for Hugo 一个简洁、优雅且高效的 Hugo 主题
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+  - analytics
+stack:
+  - go
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1126
+  forks: 138
+  openIssues: 1
+  pushedAt: 2026-11-13T18:26:15Z
+  createdAt: 2021-12-16T03:35:27Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - TypeScript
+    - SCSS
+    - JavaScript
+    - Shell
+    - Go Template
+  latestRelease:
+    tag: v1.0.0-rc.3
+    publishedAt: 2026-11-13T13:30:32Z
+  defaultBranch: main
+  headSha: 4cf26dce7d07e3266779a17d431775584c250e65
+  isTemplate: false
+  topics:
+    - hugo-theme
+    - hugo
+    - hugo-blog
+    - giscus
+    - algolia
+    - pwa
+    - pwa-app
+    - hugo-fixit
+    - content-encryption
+    - fixit-encrypt
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 5
+    total: 8
+    deps: 643
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 11.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -5
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:03.150Z

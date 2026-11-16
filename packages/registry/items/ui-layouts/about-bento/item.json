@@ -1,0 +1,45 @@
+{
+  "name": "about-bento",
+  "title": "About Bento",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "feature",
+    "layout"
+  ],
+  "tags": [
+    "block",
+    "section"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AboutBento",
+  "files": [
+    "about-bento.tsx",
+    "timeline-animation.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/about-bento",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

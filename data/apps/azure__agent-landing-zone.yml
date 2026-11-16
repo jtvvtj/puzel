@@ -1,0 +1,87 @@
+id: azure__agent-landing-zone
+name: agent-landing-zone
+owner: Azure
+repo: Azure/agent-landing-zone
+url: https://github.com/Azure/agent-landing-zone
+homepage: https://aka.ms/agentlz
+description: Enterprise-grade landing zone for AI agent applications on Azure. Deploy the secure infrastructure, the agent app, or both — built on Microsoft Foundry and Microsoft Agent Framework, with Zero-Trust networking, observability and IaC.
+kind: template
+platforms:
+  - web
+categories:
+  - analytics
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1204
+  forks: 331
+  openIssues: 4
+  pushedAt: 2026-11-13T21:39:46Z
+  createdAt: 2023-06-27T13:23:44Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - PowerShell
+    - HCL
+    - Bicep
+    - Shell
+    - Jinja
+  latestRelease:
+    tag: v7.5.0
+    publishedAt: 2026-11-13T21:21:56Z
+  defaultBranch: main
+  headSha: 14f5fd4e22002634220a97cc105bfd4da687d0b0
+  isTemplate: true
+  topics:
+    - azure
+    - gpt-4
+    - openai
+    - azd-templates
+    - agent-framework
+    - agentic-rag
+    - ai-agents
+    - foundry-iq
+    - microsoft-foundry
+    - rag
+    - agent-landing-zone
+    - azure-ai-search
+    - azure-container-apps
+    - bicep
+    - enterprise
+    - generative-ai
+    - landing-zone
+    - zero-trust
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 17
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 11.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:03.216Z

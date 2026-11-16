@@ -1,0 +1,53 @@
+{
+  "name": "media-1",
+  "title": "Media: Left align top",
+  "description": "Media de HyperUI (Media). Left align top",
+  "library": "hyperui",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "media"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Media1",
+  "files": [
+    "media-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Title goes here"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates voluptas distinctio nesciunt quas non animi."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/media",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

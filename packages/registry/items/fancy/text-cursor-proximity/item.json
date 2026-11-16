@@ -1,0 +1,46 @@
+{
+  "name": "text-cursor-proximity",
+  "title": "Text Cursor Proximity",
+  "description": "Componente Text Cursor Proximity de Fancy Components.",
+  "library": "fancy",
+  "categories": [
+    "text-animation",
+    "cursor"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextCursorProximity",
+  "files": [
+    "text-cursor-proximity.tsx",
+    "use-mouse-position-ref.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/text-cursor-proximity",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

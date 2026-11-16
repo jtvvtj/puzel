@@ -1,0 +1,46 @@
+{
+  "name": "input-leonkohli-little-bulldog-27",
+  "title": "Campo Little Bulldog",
+  "description": "Campo de Uiverse.io creado por LeonKohli. Etiquetas: simple, animation, form, active, input, search.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "form",
+    "active",
+    "input",
+    "search"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputLeonkohliLittleBulldog27",
+  "files": [
+    "input-leonkohli-little-bulldog-27.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/LeonKohli/little-bulldog-27",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LeonKohli",
+    "attribution": "From Uiverse.io by LeonKohli"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

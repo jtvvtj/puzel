@@ -1,0 +1,77 @@
+id: mdmesh-app__mdmesh
+name: MDMesh
+owner: MDMesh-app
+repo: MDMesh-app/MDMesh
+url: https://github.com/MDMesh-app/MDMesh
+homepage: null
+description: A modern, self-hosted Android MDM — fleet control, kiosk, app delivery, and signed auto-updates, with a console that doesn't feel like 2012.
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories: []
+stack:
+  - react
+  - kotlin-android
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 65
+  forks: 34
+  openIssues: 24
+  pushedAt: 2026-11-13T22:38:02Z
+  createdAt: 2026-06-25T19:07:24Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - TypeScript
+    - Kotlin
+    - JavaScript
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v0.4.0
+    publishedAt: 2026-11-04T03:38:07Z
+  defaultBranch: main
+  headSha: cd33a3bcb6f4a8b4e82da7ed7f4f13a863250c5d
+  isTemplate: false
+  topics:
+    - android
+    - device-owner
+    - docker
+    - kiosk
+    - kotlin
+    - mdm
+    - mobile-device-management
+    - react
+    - self-hosted
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 0.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:01.214Z

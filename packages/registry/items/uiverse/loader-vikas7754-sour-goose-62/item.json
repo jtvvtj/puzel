@@ -1,0 +1,43 @@
+{
+  "name": "loader-vikas7754-sour-goose-62",
+  "title": "Loader Sour Goose",
+  "description": "Loader de Uiverse.io creado por vikas7754. Etiquetas: 3d, loader, 3d cube.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "loader",
+    "3d cube"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderVikas7754SourGoose62",
+  "files": [
+    "loader-vikas7754-sour-goose-62.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vikas7754/sour-goose-62",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vikas7754",
+    "attribution": "From Uiverse.io by vikas7754"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,82 @@
+id: theaxelander__openbudgeteer
+name: OpenBudgeteer
+owner: TheAxelander
+repo: TheAxelander/OpenBudgeteer
+url: https://github.com/TheAxelander/OpenBudgeteer
+homepage: https://axelander.dev
+description: OpenBudgeteer is a budgeting app based on the Bucket Budgeting Principle
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finance
+stack:
+  - dotnet
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 974
+  forks: 64
+  openIssues: 20
+  pushedAt: 2026-11-05T13:52:05Z
+  createdAt: 2021-11-05T11:13:09Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - CSS
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: 1.11.3
+    publishedAt: 2026-11-05T11:01:26Z
+  defaultBranch: main
+  headSha: 48eba0855d637f75364007f4e7912708b700e4d2
+  isTemplate: false
+  topics:
+    - self-hosted
+    - csharp
+    - blazor
+    - budgeting
+    - financial
+    - docker
+    - dotnet
+    - accounting
+    - money
+    - web-app
+    - web-application
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 29
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 10.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:00.138Z

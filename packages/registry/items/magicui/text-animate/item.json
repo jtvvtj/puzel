@@ -1,0 +1,96 @@
+{
+  "name": "text-animate",
+  "title": "Text Animate",
+  "description": "A text animation component that animates text using a variety of different animations.",
+  "library": "magicui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextAnimate",
+  "files": [
+    "text-animate.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Texto que aparece palabra por palabra"
+    },
+    "animation": {
+      "type": "select",
+      "label": "Animación",
+      "options": [
+        "fadeIn",
+        "blurIn",
+        "blurInUp",
+        "blurInDown",
+        "slideUp",
+        "slideDown",
+        "slideLeft",
+        "slideRight",
+        "scaleUp",
+        "scaleDown"
+      ],
+      "default": "blurInUp"
+    },
+    "by": {
+      "type": "select",
+      "label": "Separar por",
+      "options": [
+        "text",
+        "word",
+        "character",
+        "line"
+      ],
+      "default": "word"
+    },
+    "delay": {
+      "type": "number",
+      "label": "Retraso (s)",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "step": 0.1
+    },
+    "duration": {
+      "type": "number",
+      "label": "Duración (s)",
+      "default": 0.3,
+      "min": 0.1,
+      "max": 5,
+      "step": 0.1
+    },
+    "once": {
+      "type": "boolean",
+      "label": "Solo una vez",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/text-animate",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

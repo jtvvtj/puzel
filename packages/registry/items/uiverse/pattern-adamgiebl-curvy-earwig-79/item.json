@@ -1,0 +1,44 @@
+{
+  "name": "pattern-adamgiebl-curvy-earwig-79",
+  "title": "Patrón Curvy Earwig",
+  "description": "Patrón de Uiverse.io creado por adamgiebl. Etiquetas: grid, pattern, checkered, chess.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "grid",
+    "pattern",
+    "checkered",
+    "chess"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternAdamgieblCurvyEarwig79",
+  "files": [
+    "pattern-adamgiebl-curvy-earwig-79.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/adamgiebl/curvy-earwig-79",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "adamgiebl",
+    "attribution": "From Uiverse.io by adamgiebl"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

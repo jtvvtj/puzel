@@ -1,0 +1,66 @@
+{
+  "name": "marquee",
+  "title": "Marquee",
+  "description": "Auto-scrolling text ticker with neubrutalism styling - a common brutalist design element",
+  "library": "boldkit",
+  "categories": [
+    "text-animation",
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Marquee",
+  "files": [
+    "marquee.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "direction": {
+      "type": "select",
+      "options": [
+        "left",
+        "right"
+      ]
+    },
+    "speed": {
+      "type": "select",
+      "options": [
+        "slow",
+        "normal",
+        "fast"
+      ]
+    },
+    "pauseOnHover": {
+      "type": "boolean"
+    },
+    "bordered": {
+      "type": "boolean"
+    },
+    "repeat": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/marquee",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

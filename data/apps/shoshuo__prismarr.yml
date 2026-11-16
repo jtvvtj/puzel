@@ -1,0 +1,82 @@
+id: shoshuo__prismarr
+name: Prismarr
+owner: Shoshuo
+repo: Shoshuo/Prismarr
+url: https://github.com/Shoshuo/Prismarr
+homepage: https://hub.docker.com/r/shoshuo/prismarr
+description: A self-hosted media dashboard unifying Radarr, Sonarr, Prowlarr, Jellyseerr, qBittorrent and TMDb in a single Symfony 8 interface. One search bar across the local library and TMDb, one calendar merging movie and episode releases, one dashboard, one settings page. Single Docker container, embedded SQLite, multi-arch. AGPL-3.0.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - productivity
+stack:
+  - symfony
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 477
+  forks: 21
+  openIssues: 26
+  pushedAt: 2026-10-21T21:31:01Z
+  createdAt: 2026-04-26T01:03:16Z
+  primaryLanguage: Twig
+  languages:
+    - Twig
+    - PHP
+    - Shell
+    - Dockerfile
+    - JavaScript
+    - Makefile
+  latestRelease:
+    tag: v1.3.0
+    publishedAt: 2026-10-21T22:08:38Z
+  defaultBranch: main
+  headSha: 603274c40ea9599153d53f2070f5dc4801eeec2c
+  isTemplate: false
+  topics:
+    - dashboard
+    - docker-compose
+    - frankenphp
+    - homelab
+    - jellyseerr
+    - media-station
+    - php
+    - prowlarr
+    - qbittorent
+    - radarr
+    - self-hosted
+    - sonarr
+    - sqlite
+    - symfony
+    - tabler
+    - tmdb
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 8.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:48.614Z

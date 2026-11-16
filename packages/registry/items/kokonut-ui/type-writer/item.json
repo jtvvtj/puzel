@@ -1,0 +1,76 @@
+{
+  "name": "type-writer",
+  "title": "Typing Text",
+  "description": "Typewriter text that makes the odd typo and corrects it, erases by selecting, and blinks its caret only when idle, built with React and Motion.",
+  "library": "kokonut-ui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TypewriterTitle",
+  "files": [
+    "type-writer.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "typingSpeed": {
+      "type": "number"
+    },
+    "startDelay": {
+      "type": "number"
+    },
+    "autoLoop": {
+      "type": "boolean"
+    },
+    "loopDelay": {
+      "type": "number"
+    },
+    "deleteSpeed": {
+      "type": "number"
+    },
+    "pauseBeforeDelete": {
+      "type": "number"
+    },
+    "naturalVariance": {
+      "type": "boolean"
+    },
+    "deleteMode": {
+      "type": "select",
+      "options": [
+        "backspace",
+        "select"
+      ]
+    },
+    "seed": {
+      "type": "number"
+    },
+    "paused": {
+      "type": "boolean"
+    },
+    "textClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/type-writer",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

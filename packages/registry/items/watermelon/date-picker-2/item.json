@@ -1,0 +1,43 @@
+{
+  "name": "date-picker-2",
+  "title": "DatePicker 2",
+  "description": "DatePicker 2. A date picker component for selecting dates.",
+  "library": "watermelon",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DatePicker2",
+  "files": [
+    "date-picker-2.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "react-day-picker"
+  ],
+  "registryDependencies": [
+    "watermelon/calendar",
+    "watermelon/label",
+    "watermelon/popover"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

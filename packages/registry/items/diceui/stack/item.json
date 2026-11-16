@@ -1,0 +1,71 @@
+{
+  "name": "stack",
+  "title": "Stack",
+  "description": "Componente Stack de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Stack",
+  "files": [
+    "stack.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "itemCount": {
+      "type": "number",
+      "default": 3
+    },
+    "expandedItemCount": {
+      "type": "number"
+    },
+    "gap": {
+      "type": "number",
+      "default": 8
+    },
+    "scale": {
+      "type": "number",
+      "default": 0.05
+    },
+    "offset": {
+      "type": "number",
+      "default": 10
+    },
+    "expandOnHover": {
+      "type": "boolean",
+      "default": false
+    },
+    "asChild": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/stack",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

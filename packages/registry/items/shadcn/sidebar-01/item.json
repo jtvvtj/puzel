@@ -1,0 +1,49 @@
+{
+  "name": "sidebar-01",
+  "title": "Sidebar 01",
+  "description": "Barra lateral simple con navegación agrupada por secciones.",
+  "library": "shadcn",
+  "categories": [
+    "navigation",
+    "layout",
+    "dashboard"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sidebar01",
+  "files": [
+    "sidebar-01.tsx",
+    "app-sidebar.tsx",
+    "search-form.tsx",
+    "version-switcher.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/sidebar",
+    "shadcn/breadcrumb",
+    "shadcn/separator",
+    "shadcn/label",
+    "shadcn/dropdown-menu"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 720,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks#sidebar-01",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

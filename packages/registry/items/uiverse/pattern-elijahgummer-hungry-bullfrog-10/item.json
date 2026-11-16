@@ -1,0 +1,47 @@
+{
+  "name": "pattern-elijahgummer-hungry-bullfrog-10",
+  "title": "Patrón Hungry Bullfrog",
+  "description": "Patrón de Uiverse.io creado por elijahgummer. Etiquetas: simple, material design, green, blue, minimalist, gradient, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "green",
+    "blue",
+    "minimalist",
+    "gradient",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternElijahgummerHungryBullfrog10",
+  "files": [
+    "pattern-elijahgummer-hungry-bullfrog-10.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahgummer/hungry-bullfrog-10",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahgummer",
+    "attribution": "From Uiverse.io by elijahgummer"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

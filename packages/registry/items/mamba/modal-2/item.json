@@ -1,0 +1,57 @@
+{
+  "name": "modal-2",
+  "title": "Modal 2",
+  "description": "Modal de Mamba UI (componente modal2), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "modal"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Modal2",
+  "files": [
+    "modal-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Aut fuga esse quasi id dicta dolorem?"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Vero mollitia, accusantium deserunt fugiat obcaecati aperiam a, libero soluta asperiores sed quis incidunt."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Continue"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/modal",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

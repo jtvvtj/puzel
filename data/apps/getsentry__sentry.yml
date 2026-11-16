@@ -1,0 +1,87 @@
+id: getsentry__sentry
+name: sentry
+owner: getsentry
+repo: getsentry/sentry
+url: https://github.com/getsentry/sentry
+homepage: https://sentry.io
+description: Developer-first error tracking and performance monitoring
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - react
+  - django
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 45773
+  forks: 4976
+  openIssues: 1593
+  pushedAt: 2026-11-14T00:24:54Z
+  createdAt: 2010-08-30T22:06:41Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - MDX
+    - HTML
+    - CSS
+    - Lua
+  latestRelease:
+    tag: 26.10.1
+    publishedAt: 2026-10-28T20:38:25Z
+  defaultBranch: master
+  headSha: b6cbab6c8d4e28de78e31af797ec5b7b9e89cfcc
+  isTemplate: false
+  topics:
+    - crash-reporting
+    - crash-reports
+    - error-monitoring
+    - monitoring
+    - devops
+    - csp-report
+    - django
+    - error-logging
+    - sentry
+    - python
+    - monitor
+    - apm
+    - hacktoberfest
+    - tag-production
+    - fair-source
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 4
+    total: 17
+    deps: 1955
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 24.7
+  recency: 20
+  scorecard: 9
+  ci: 6
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:53.912Z

@@ -1,0 +1,72 @@
+id: luopojunzi__tg2cloud
+name: TG2Cloud
+owner: LuoPoJunZi
+repo: LuoPoJunZi/TG2Cloud
+url: https://github.com/LuoPoJunZi/TG2Cloud
+homepage: https://tg2cloud.pages.dev
+description: 自托管的 Telegram 文件转存工具，支持 Linux 一键部署，通过 rclone 和 CloudDrive2/OpenList WebDAV 将文件保存到自有云存储。
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 50
+  forks: 14
+  openIssues: 0
+  pushedAt: 2026-11-08T11:18:49Z
+  createdAt: 2026-09-19T05:25:29Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v1.5.8
+    publishedAt: 2026-11-08T11:13:24Z
+  defaultBranch: main
+  headSha: 666b4fb5f8d5c86830daa1924c74503bca386560
+  isTemplate: false
+  topics:
+    - clouddrive2
+    - docker
+    - openlist
+    - python
+    - rclone
+    - telegram
+    - vps
+    - webdav
+    - bash
+    - linux
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:18.585Z

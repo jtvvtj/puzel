@@ -1,0 +1,55 @@
+{
+  "name": "kbd",
+  "title": "Kbd",
+  "description": "Key caps for shortcuts that show the right symbols on every platform, read them out properly and press down with the real keys.",
+  "library": "hextaui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "data-display"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Kbd",
+  "files": [
+    "kbd.tsx",
+    "hotkey.ts",
+    "use-held-keys.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "keys": {
+      "type": "text"
+    },
+    "listen": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/kbd",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

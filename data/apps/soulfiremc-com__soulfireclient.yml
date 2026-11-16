@@ -1,0 +1,79 @@
+id: soulfiremc-com__soulfireclient
+name: SoulFireClient
+owner: soulfiremc-com
+repo: soulfiremc-com/SoulFireClient
+url: https://github.com/soulfiremc-com/SoulFireClient
+homepage: https://app.soulfiremc.com
+description: 🧙 Frontend client for SoulFire.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - tauri
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 142
+  forks: 4
+  openIssues: 1
+  pushedAt: 2026-11-13T21:28:46Z
+  createdAt: 2024-03-16T14:55:21Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: 2.10.7
+    publishedAt: 2026-11-03T00:05:14Z
+  defaultBranch: main
+  headSha: 534f129a40e0d926fed19cbc4edb90ba86c46455
+  isTemplate: false
+  topics:
+    - rsbuild
+    - tailwindcss
+    - tauri
+    - tauri-app
+    - tanstack
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 11
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 3.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:53.216Z

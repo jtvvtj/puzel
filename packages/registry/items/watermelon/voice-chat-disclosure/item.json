@@ -1,0 +1,53 @@
+{
+  "name": "voice-chat-disclosure",
+  "title": "Voice Chat Disclosure",
+  "description": "An interactive, expandable voice chat pill with avatar stacking and animated voice indicators.",
+  "library": "watermelon",
+  "categories": [
+    "avatar",
+    "badge"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VoiceChatDisclosure",
+  "files": [
+    "voice-chat-disclosure.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react",
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "ctaText": {
+      "type": "text"
+    },
+    "helperText": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

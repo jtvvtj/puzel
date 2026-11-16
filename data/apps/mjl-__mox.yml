@@ -1,0 +1,72 @@
+id: mjl-__mox
+name: mox
+owner: mjl-
+repo: mjl-/mox
+url: https://github.com/mjl-/mox
+homepage: https://www.xmox.nl
+description: modern full-featured open source secure mail server for low-maintenance self-hosted email
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5942
+  forks: 242
+  openIssues: 197
+  pushedAt: 2026-10-27T20:47:24Z
+  createdAt: 2023-01-30T13:26:58Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Makefile
+    - HTML
+  latestRelease:
+    tag: v0.0.17
+    publishedAt: 2026-08-19T20:52:32Z
+  defaultBranch: main
+  headSha: b32f0def9763b2644ad7bd1e8b3894786e80858b
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 76
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 17.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:03.180Z

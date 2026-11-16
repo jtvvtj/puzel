@@ -1,0 +1,67 @@
+id: wobqqq__oc-fortify-admin-ip-access-plugin
+name: oc-fortify-admin-ip-access-plugin
+owner: wobqqq
+repo: wobqqq/oc-fortify-admin-ip-access-plugin
+url: https://github.com/wobqqq/oc-fortify-admin-ip-access-plugin
+homepage: https://octobercms.com/plugin/wobqqq-fortifyadminipaccess
+description: 🔐 Restrict the October CMS backend to whitelisted IPs and subnets (IPv4/IPv6)
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - blog-cms
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 85
+  forks: 0
+  openIssues: 0
+  pushedAt: 2026-11-09T20:56:43Z
+  createdAt: 2026-03-28T12:39:54Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v1.0.5
+    publishedAt: 2026-10-03T07:31:23Z
+  defaultBranch: main
+  headSha: 625e33316373afe02ec11a5f6ea592bfeb22c718
+  isTemplate: false
+  topics:
+    - admin-panel
+    - fortify
+    - ip-whitelist
+    - october-plugin
+    - octobercms
+    - security
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:04:41.443Z

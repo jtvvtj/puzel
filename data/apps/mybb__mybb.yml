@@ -1,0 +1,76 @@
+id: mybb__mybb
+name: mybb
+owner: mybb
+repo: mybb/mybb
+url: https://github.com/mybb/mybb
+homepage: https://mybb.com
+description: MyBB is a free and open source forum software.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack:
+  - postgres
+license: LGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1251
+  forks: 445
+  openIssues: 241
+  pushedAt: 2026-11-13T20:48:54Z
+  createdAt: 2012-06-13T10:34:46Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Twig
+    - JavaScript
+    - SCSS
+    - CSS
+    - HTML
+  latestRelease:
+    tag: mybb_1841
+    publishedAt: 2026-09-16T19:56:50Z
+  defaultBranch: dev-1.9
+  headSha: 7d57a9d8fbaa5e8368f384206dcdb60ff812118d
+  isTemplate: false
+  topics:
+    - mybb
+    - php
+    - forum
+    - mysql
+    - sqlite
+    - postgresql
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.7
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 93
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 11.7
+  recency: 20
+  scorecard: 5.6
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:03.180Z

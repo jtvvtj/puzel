@@ -1,0 +1,93 @@
+id: authgear__authgear-server
+name: authgear-server
+owner: authgear
+repo: authgear/authgear-server
+url: https://github.com/authgear/authgear-server
+homepage: https://www.authgear.com
+description: Open source Auth0/Keycloak alternative. Passkeys, SSO, MFA, passwordless, biometric login. Self-hosted or cloud. Enterprise-ready for SaaS & mobile apps
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - auth
+stack:
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2152
+  forks: 131
+  openIssues: 347
+  pushedAt: 2026-11-13T23:43:13Z
+  createdAt: 2020-06-16T03:34:34Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: 2026-11-04.0
+    publishedAt: 2026-11-07T12:37:33Z
+  defaultBranch: main
+  headSha: 4bd976685f35786013f30632c770a47d3139a17c
+  isTemplate: false
+  topics:
+    - 2fa
+    - auth0
+    - authentication
+    - identity
+    - keycloak
+    - login
+    - mfa
+    - oauth2
+    - oidc
+    - openid-connect
+    - passkeys
+    - passwordless
+    - sso
+    - supertokens
+    - biometric
+    - firebase-alternative
+    - identity-provider
+    - self-hosted
+    - webauthn
+    - clerk-alternative
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 2181
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 13.6
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:24.511Z

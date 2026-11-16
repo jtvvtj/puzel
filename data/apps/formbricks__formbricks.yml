@@ -1,0 +1,97 @@
+id: formbricks__formbricks
+name: formbricks
+owner: formbricks
+repo: formbricks/formbricks
+url: https://github.com/formbricks/formbricks
+homepage: https://formbricks.com
+description: Open Source Qualtrics Alternative
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - forms
+stack:
+  - nextjs
+  - react
+  - prisma
+  - tailwind
+  - stripe
+  - typescript
+  - vite
+  - kubernetes
+license: NOASSERTION
+sources:
+  - top
+  - awesome-selfhosted
+  - awesome-flutter
+  - github-search
+metrics:
+  stars: 13240
+  forks: 2609
+  openIssues: 137
+  pushedAt: 2026-11-13T16:51:49Z
+  createdAt: 2022-06-06T04:25:21Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - JavaScript
+    - PLpgSQL
+    - CSS
+    - Go Template
+  latestRelease:
+    tag: 6.2.0
+    publishedAt: 2026-11-13T05:39:18Z
+  defaultBranch: main
+  headSha: 6fa661f909cd415a33710fdefb5af78097fd0672
+  isTemplate: false
+  topics:
+    - forms
+    - survey
+    - typescript
+    - nextjs
+    - react
+    - tailwindcss
+    - form
+    - reactjs
+    - survey-analysis
+    - survey-data
+    - survey-form
+    - surveys
+    - typeform
+    - turborepo
+    - xm
+    - open-source
+    - experience-management
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.1
+  scorecardDate: 2025-08-07T10:41:22Z
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 13
+    deps: 2725
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 20.2
+  recency: 20
+  scorecard: 9.2
+  ci: 6
+  license: 3
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.915Z

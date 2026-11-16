@@ -1,0 +1,51 @@
+{
+  "name": "card-tsiangana-brave-kangaroo-28",
+  "title": "Tarjeta Brave Kangaroo",
+  "description": "Tarjeta de Uiverse.io creado por Tsiangana. Etiquetas: simple, card, modern, color, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "card",
+    "modern",
+    "color",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardTsianganaBraveKangaroo28",
+  "files": [
+    "card-tsiangana-brave-kangaroo-28.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Tsiangana/brave-kangaroo-28",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Tsiangana",
+    "attribution": "From Uiverse.io by Tsiangana"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

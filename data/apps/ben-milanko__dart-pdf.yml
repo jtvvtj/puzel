@@ -1,0 +1,91 @@
+id: ben-milanko__dart-pdf
+name: dart-pdf
+owner: ben-milanko
+repo: ben-milanko/dart-pdf
+url: https://github.com/ben-milanko/dart-pdf
+homepage: https://dart-pdf.com
+description: DartPDF is a free, local PDF editor for Android, iPhone, iPad, Mac, Windows, Linux and web. Annotate, fill forms, sign and redact without an account. The repository also contains a pure-Dart PDF engine and Flutter viewer/editor SDK.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - desktop
+categories:
+  - forms
+stack:
+  - flutter
+license: Apache-2.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 101
+  forks: 18
+  openIssues: 8
+  pushedAt: 2026-11-13T23:26:28Z
+  createdAt: 2026-06-09T22:28:42Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - HTML
+    - JavaScript
+    - C++
+    - Python
+    - Shell
+  latestRelease:
+    tag: app-v16.0.0
+    publishedAt: 2026-11-13T21:42:50Z
+  defaultBranch: main
+  headSha: 8c60a833847dadf116cfb3068bbb54535c221f6e
+  isTemplate: false
+  topics:
+    - acroform
+    - annotations
+    - cross-platform
+    - dart
+    - digital-signatures
+    - flutter
+    - ocr
+    - pdf
+    - pdf-editor
+    - pdf-library
+    - pdf-parser
+    - pdf-renderer
+    - pdf-viewer
+    - redaction
+    - text-extraction
+    - document-processing
+    - flutter-package
+    - pdf-annotations
+    - desktop-app
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 154
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:28.645Z

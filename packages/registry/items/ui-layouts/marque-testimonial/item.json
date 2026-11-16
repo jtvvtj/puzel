@@ -1,0 +1,43 @@
+{
+  "name": "marque-testimonial",
+  "title": "Marque Testimonial",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [
+    "block",
+    "section"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MarqueeTestimonials",
+  "files": [
+    "marque-testimonial.tsx",
+    "timeline-animation.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/marque-testimonial",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

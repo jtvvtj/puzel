@@ -1,0 +1,78 @@
+id: nextcloud__android
+name: android
+owner: nextcloud
+repo: nextcloud/android
+url: https://github.com/nextcloud/android
+homepage: https://github.com/nextcloud/android?tab=readme-ov-file#nextcloud-android-app-iphone
+description: 📱 Nextcloud Android app
+kind: app
+platforms:
+  - android
+categories:
+  - files
+stack:
+  - kotlin-android
+license: GPL-2.0
+sources:
+  - top
+metrics:
+  stars: 5705
+  forks: 2076
+  openIssues: 1384
+  pushedAt: 2026-11-13T15:39:47Z
+  createdAt: 2016-06-06T21:23:36Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Java
+    - Shell
+    - Python
+    - Ruby
+    - Makefile
+  latestRelease:
+    tag: stable-35.0.2
+    publishedAt: 2026-10-28T11:21:12Z
+  defaultBranch: master
+  headSha: a86603d89a7a8adef0a2fc2d186cc297e4498eb0
+  isTemplate: false
+  topics:
+    - nextcloud
+    - android
+    - mobile-app
+    - mobile
+    - java
+    - opensource
+    - open-source
+    - hacktoberfest
+    - kotlin
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 105
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 17.1
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:14.948Z

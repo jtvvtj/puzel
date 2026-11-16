@@ -1,0 +1,65 @@
+{
+  "name": "erp-dashboard",
+  "title": "Erp Dashboard",
+  "description": "Componente Erp Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DashboardPageView",
+  "files": [
+    "erp-dashboard.tsx",
+    "app-sidebar.tsx",
+    "dashboardLayout.tsx",
+    "data.ts",
+    "mode-toggle.tsx",
+    "overview-tab-content.tsx",
+    "search-form.tsx",
+    "site-header.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "next-themes",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "watermelon/badge",
+    "watermelon/breadcrumb",
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/chart",
+    "watermelon/checkbox",
+    "watermelon/collapsible",
+    "watermelon/dialog",
+    "watermelon/dropdown-menu",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/select",
+    "watermelon/separator",
+    "watermelon/table",
+    "watermelon/tabs",
+    "shadcn/sidebar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

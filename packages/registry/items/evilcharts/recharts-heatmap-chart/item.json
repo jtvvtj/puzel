@@ -1,0 +1,58 @@
+{
+  "name": "recharts-heatmap-chart",
+  "title": "Recharts Heatmap Chart",
+  "description": "Calendar heatmap component rendered with Recharts — GitHub contribution graph style",
+  "library": "evilcharts",
+  "categories": [
+    "input",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilHeatmapChart",
+  "files": [
+    "recharts-heatmap-chart.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "evilcharts/recharts-chart",
+    "evilcharts/recharts-tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "cellSize": {
+      "type": "number"
+    },
+    "isLoading": {
+      "type": "boolean"
+    },
+    "animation": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

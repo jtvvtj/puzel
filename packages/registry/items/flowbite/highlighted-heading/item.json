@@ -1,0 +1,45 @@
+{
+  "name": "highlighted-heading",
+  "title": "Encabezado · Highlighted heading",
+  "description": "Ejemplo «Highlighted heading» del componente encabezado de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "flowbite",
+    "headings"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HighlightedHeading",
+  "files": [
+    "highlighted-heading.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Get back to growth with"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/typography/headings/#highlighted-heading",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

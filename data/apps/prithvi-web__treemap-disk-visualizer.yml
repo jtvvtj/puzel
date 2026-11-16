@@ -1,0 +1,83 @@
+id: prithvi-web__treemap-disk-visualizer
+name: TreeMap-Disk-Visualizer
+owner: Prithvi-Web
+repo: Prithvi-Web/TreeMap-Disk-Visualizer
+url: https://github.com/Prithvi-Web/TreeMap-Disk-Visualizer
+homepage: https://tree-map-landing-page.vercel.app/
+description: TreeMap is a fully downloadable app that can run on mac, windows, and linux. That visualizeses all of your disk-space into charts and square board. It also lets you delete unwanted files and opens files for you aswell.
+kind: app
+platforms:
+  - desktop
+categories:
+  - dashboard
+stack:
+  - electron
+  - express
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1305
+  forks: 92
+  openIssues: 1
+  pushedAt: 2026-10-31T23:44:26Z
+  createdAt: 2026-06-11T21:10:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - JavaScript
+    - Rust
+    - CSS
+    - C
+  latestRelease:
+    tag: v5.2.0
+    publishedAt: 2026-10-26T02:24:03Z
+  defaultBranch: main
+  headSha: e5a2ae92e8e9b99e8f30a2327ce43189fdce5ac0
+  isTemplate: false
+  topics:
+    - cleanup
+    - cross-platform
+    - dashboard
+    - data-visualization
+    - disk-cleanup
+    - disk-management
+    - disk-space-analyzer
+    - disk-usage
+    - electron
+    - electron-app
+    - file-manager
+    - macos
+    - nodejs
+    - storage-analyzer
+    - treemap
+    - typescript
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:18.661Z

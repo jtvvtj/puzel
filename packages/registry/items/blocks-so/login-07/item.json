@@ -1,0 +1,47 @@
+{
+  "name": "login-07",
+  "title": "Login Full Page with Icons",
+  "description": "A login full page with icons block.",
+  "library": "blocks-so",
+  "categories": [
+    "auth",
+    "icon"
+  ],
+  "tags": [
+    "login"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Login07",
+  "files": [
+    "login-07.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/checkbox",
+    "shadcn/input",
+    "shadcn/label",
+    "shadcn/separator"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

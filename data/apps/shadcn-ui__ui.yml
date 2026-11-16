@@ -1,0 +1,92 @@
+id: shadcn-ui__ui
+name: ui
+owner: shadcn-ui
+repo: shadcn-ui/ui
+url: https://github.com/shadcn-ui/ui
+homepage: https://ui.shadcn.com
+description: Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - laravel
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-nextjs
+metrics:
+  stars: 128130
+  forks: 11381
+  openIssues: 772
+  pushedAt: 2026-11-13T10:58:16Z
+  createdAt: 2023-01-04T12:43:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+    - Astro
+    - Dockerfile
+  latestRelease:
+    tag: shadcn@4.23.0
+    publishedAt: 2026-10-27T12:31:47Z
+  defaultBranch: main
+  headSha: e62c9435fff729a175f38983dee73b2cb4f6a069
+  isTemplate: false
+  topics:
+    - components
+    - nextjs
+    - radix-ui
+    - react
+    - tailwindcss
+    - ui
+    - shadcn
+    - base-ui
+    - laravel
+    - tanstack
+    - vite
+    - react-aria
+    - react-aria-components
+    - ai
+    - gen-ui
+    - generative-ai
+    - generative-ui
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 6
+    criticalUnfixed: 0
+    high: 57
+    total: 156
+    deps: 2675
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:35:46.700Z

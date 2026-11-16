@@ -1,0 +1,82 @@
+{
+  "name": "typing-text",
+  "title": "Typing Text",
+  "description": "Creates a typing effect for given text",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TypingText",
+  "files": [
+    "typing-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "> yarn add @animata/awesomeness"
+    },
+    "delay": {
+      "type": "number",
+      "label": "Retraso",
+      "default": 32
+    },
+    "repeat": {
+      "type": "boolean",
+      "label": "Repetir",
+      "default": true
+    },
+    "grow": {
+      "type": "boolean",
+      "label": "Crecer",
+      "default": false
+    },
+    "alwaysVisibleCount": {
+      "type": "number",
+      "label": "Caracteres siempre visibles",
+      "default": 1
+    },
+    "smooth": {
+      "type": "boolean",
+      "label": "Suave",
+      "default": false
+    },
+    "waitTime": {
+      "type": "number",
+      "label": "Espera (ms)",
+      "default": 1000
+    },
+    "hideCursorOnComplete": {
+      "type": "boolean",
+      "label": "Ocultar cursor al terminar",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/typing-text",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

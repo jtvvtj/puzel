@@ -1,0 +1,80 @@
+id: analogcode__swift-radio-pro
+name: Swift-Radio-Pro
+owner: analogcode
+repo: analogcode/Swift-Radio-Pro
+url: https://github.com/analogcode/Swift-Radio-Pro
+homepage: null
+description: Professional Radio Station App for iOS!
+kind: app
+platforms:
+  - ios
+categories:
+  - media
+stack:
+  - swiftui
+license: MIT
+sources:
+  - open-source-ios-apps
+  - awesome-flutter
+metrics:
+  stars: 2948
+  forks: 708
+  openIssues: 11
+  pushedAt: 2026-10-05T18:01:49Z
+  createdAt: 2015-09-04T19:39:44Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+  latestRelease:
+    tag: v4.0.0
+    publishedAt: 2026-10-05T18:05:00Z
+  defaultBranch: master
+  headSha: 2a6b47c5735f5c84824f6630158ee507e436e1f2
+  isTemplate: false
+  topics:
+    - radio-station
+    - swift
+    - audio
+    - audio-player
+    - music
+    - music-player
+    - radio
+    - player
+    - lastfm
+    - avplayer
+    - album-art
+    - itunes-api
+    - swift-radio
+    - spotify-api
+    - sound
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 1
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 14.8
+  recency: 16
+  scorecard: 5.3
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:41.952Z

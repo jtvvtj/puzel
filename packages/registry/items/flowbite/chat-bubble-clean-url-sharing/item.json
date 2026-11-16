@@ -1,0 +1,46 @@
+{
+  "name": "chat-bubble-clean-url-sharing",
+  "title": "Burbuja de chat · Clean URL preview sharing",
+  "description": "Ejemplo «Clean URL preview sharing» del componente burbuja de chat de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "card",
+    "list"
+  ],
+  "tags": [
+    "flowbite",
+    "chat-bubble"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChatBubbleCleanUrlSharing",
+  "files": [
+    "chat-bubble-clean-url-sharing.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "GitHub - themesberg/flowbite: The most popular and open source libra ..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 450,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/chat-bubble/#clean-url-sharing",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

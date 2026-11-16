@@ -1,0 +1,82 @@
+id: aws-containers__retail-store-sample-app
+name: retail-store-sample-app
+owner: aws-containers
+repo: aws-containers/retail-store-sample-app
+url: https://github.com/aws-containers/retail-store-sample-app
+homepage: null
+description: 💼 Sample application for demonstrating container platforms and related technology
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: MIT-0
+sources:
+  - github-search
+metrics:
+  stars: 616
+  forks: 1791
+  openIssues: 19
+  pushedAt: 2026-11-14T07:47:01Z
+  createdAt: 2022-10-04T16:30:46Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - HCL
+    - TypeScript
+    - HTML
+    - Go
+    - JavaScript
+  latestRelease:
+    tag: v1.6.3
+    publishedAt: 2026-09-25T15:56:10Z
+  defaultBranch: main
+  headSha: d7a380b843e0759e58754f74188ea18252a51415
+  isTemplate: false
+  topics:
+    - amazon-eks
+    - aws
+    - containers
+    - docker
+    - docker-compose
+    - golang
+    - java
+    - javascript
+    - kubernetes
+    - microservices-architecture
+    - microservices-demo
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 6
+    criticalUnfixed: 0
+    high: 101
+    total: 244
+    deps: 2071
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 9.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:17.728Z

@@ -1,0 +1,58 @@
+{
+  "name": "social-proof3",
+  "title": "8-bit Social Proof 3",
+  "description": "Swipeable review carousel with ratings.",
+  "library": "8bitcn",
+  "categories": [
+    "testimonial",
+    "carousel"
+  ],
+  "tags": [
+    "social-proof"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SocialProof3",
+  "files": [
+    "social-proof3.tsx",
+    "badge.tsx",
+    "card.tsx",
+    "carousel.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "embla-carousel-react"
+  ],
+  "registryDependencies": [
+    "8bitcn/button",
+    "shadcn/badge",
+    "shadcn/card"
+  ],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "Real feedback from the community"
+    },
+    "title": {
+      "type": "text",
+      "default": "Player Reviews"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/social-proof3",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

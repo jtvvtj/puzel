@@ -1,0 +1,48 @@
+{
+  "name": "form-jkhuger-sharp-panda-27",
+  "title": "Formulario Sharp Panda",
+  "description": "Formulario de Uiverse.io creado por JkHuger. Etiquetas: login, form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "login",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormJkhugerSharpPanda27",
+  "files": [
+    "form-jkhuger-sharp-panda-27.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Enter"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JkHuger/sharp-panda-27",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JkHuger",
+    "attribution": "From Uiverse.io by JkHuger"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

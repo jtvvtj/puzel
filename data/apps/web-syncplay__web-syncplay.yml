@@ -1,0 +1,72 @@
+id: web-syncplay__web-syncplay
+name: Web-SyncPlay
+owner: Web-SyncPlay
+repo: Web-SyncPlay/Web-SyncPlay
+url: https://github.com/Web-SyncPlay/Web-SyncPlay
+homepage: https://web-syncplay.de
+description: Watch any yt-dlp source in sync—or stream local files to everyone
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 91
+  forks: 16
+  openIssues: 0
+  pushedAt: 2026-11-09T17:34:20Z
+  createdAt: 2020-04-24T12:43:04Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Dockerfile
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v3.0.4
+    publishedAt: 2026-10-29T14:01:19Z
+  defaultBranch: main
+  headSha: 662c9fd1b0071e28804b31ebed693dad29478a49
+  isTemplate: false
+  topics:
+    - w2g
+    - watch-party
+    - self-hosted
+    - syncplay
+    - webrtc
+    - yt-dlp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.5
+  scorecardDate: 2026-11-09T17:34:24Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 2.2
+  recency: 20
+  scorecard: 12.8
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:39.843Z

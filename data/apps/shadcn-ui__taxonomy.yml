@@ -1,0 +1,73 @@
+id: shadcn-ui__taxonomy
+name: taxonomy
+owner: shadcn-ui
+repo: shadcn-ui/taxonomy
+url: https://github.com/shadcn-ui/taxonomy
+homepage: null
+description: An open source application built using the new router, server components and everything new in Next.js 13.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - prisma
+  - tailwind
+  - stripe
+  - typescript
+license: MIT
+sources:
+  - top
+  - curated
+  - awesome-nextjs
+metrics:
+  stars: 19292
+  forks: 2751
+  openIssues: 0
+  pushedAt: 2026-04-20T12:01:38Z
+  createdAt: 2022-10-18T18:15:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 298a8857c7128a0d121e7f699dfd729f23b3966d
+  isTemplate: false
+  topics:
+    - nextauthjs
+    - nextjs
+    - prisma
+    - radix-ui
+    - tailwindcss
+    - typescript
+    - vercel
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 48
+scoreBreakdown:
+  stars: 21.6
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: true
+updatedAt: 2026-11-14T00:35:46.699Z

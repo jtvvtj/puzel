@@ -1,0 +1,52 @@
+{
+  "name": "card-smookydev-ugly-baboon-35",
+  "title": "Tarjeta Ugly Baboon",
+  "description": "Tarjeta de Uiverse.io creado por SmookyDev. Etiquetas: simple, material design, card, light&dark, hover effect, hoverme, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "card",
+    "light&dark",
+    "hover effect",
+    "hoverme",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardSmookydevUglyBaboon35",
+  "files": [
+    "card-smookydev-ugly-baboon-35.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Website ravida surna eveti semen the conse tusio anivite dianne one nivam acestion vue artin dictum."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SmookyDev/ugly-baboon-35",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SmookyDev",
+    "attribution": "From Uiverse.io by SmookyDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

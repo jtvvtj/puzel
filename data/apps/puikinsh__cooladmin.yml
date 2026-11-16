@@ -1,0 +1,82 @@
+id: puikinsh__cooladmin
+name: CoolAdmin
+owner: puikinsh
+repo: puikinsh/CoolAdmin
+url: https://github.com/puikinsh/CoolAdmin
+homepage: https://cooladmin.colorlib.com
+description: Free Bootstrap 5 based admin dashboard template - open source and licensed under MIT license
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1139
+  forks: 656
+  openIssues: 0
+  pushedAt: 2026-10-13T14:51:26Z
+  createdAt: 2018-05-15T12:47:33Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - SCSS
+    - CSS
+    - JavaScript
+    - Pug
+  latestRelease:
+    tag: v3.5.0
+    publishedAt: 2026-10-13T14:47:04Z
+  defaultBranch: master
+  headSha: 92e2af67f002a3151e193da6e86bd4b3ea1cd1d7
+  isTemplate: false
+  topics:
+    - admin
+    - admin-dashboard
+    - admin-panel
+    - admin-template
+    - bootstrap5
+    - admin-dashboard-template
+    - admin-dashboard-ui
+    - css
+    - dashboard
+    - dashboard-templates
+    - dashboards
+    - html
+    - admin-ui
+    - colorlib
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 150
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:24.463Z

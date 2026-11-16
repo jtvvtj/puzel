@@ -1,0 +1,79 @@
+id: pixelfed__pixelfed
+name: pixelfed
+owner: pixelfed
+repo: pixelfed/pixelfed
+url: https://github.com/pixelfed/pixelfed
+homepage: https://pixelfed.org
+description: Photo Sharing. For Everyone.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+  - media
+stack:
+  - vue
+  - laravel
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 7144
+  forks: 896
+  openIssues: 100
+  pushedAt: 2026-11-13T22:34:04Z
+  createdAt: 2018-04-17T01:48:45Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Vue
+    - Blade
+    - HTML
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v0.15.2
+    publishedAt: 2026-10-21T23:43:09Z
+  defaultBranch: dev
+  headSha: ecd835dd2367a30934eda7508bb96803fbc3682e
+  isTemplate: false
+  topics:
+    - laravel
+    - activitypub
+    - federation
+    - pixelfed
+    - social-network
+    - fediverse
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 29
+    total: 79
+    deps: 1179
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 9.9
+  ci: 2
+  license: 8
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:51.978Z

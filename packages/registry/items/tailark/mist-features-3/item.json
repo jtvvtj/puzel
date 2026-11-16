@@ -1,0 +1,48 @@
+{
+  "name": "mist-features-3",
+  "title": "Características 3 (Mist)",
+  "description": "Bloque \"Features 3\" del kit Mist de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "feature"
+  ],
+  "tags": [
+    "tailark",
+    "mist",
+    "block",
+    "features"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Features",
+  "files": [
+    "three.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "tailark/mist-button",
+    "tailark/mist-card",
+    "tailark/mist-toggle-group"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailark.com/mist/features",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

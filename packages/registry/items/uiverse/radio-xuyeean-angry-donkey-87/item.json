@@ -1,0 +1,42 @@
+{
+  "name": "radio-xuyeean-angry-donkey-87",
+  "title": "Radio Angry Donkey",
+  "description": "Radio de Uiverse.io creado por XuYeean. Etiquetas: radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioXuyeeanAngryDonkey87",
+  "files": [
+    "radio-xuyeean-angry-donkey-87.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/XuYeean/angry-donkey-87",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "XuYeean",
+    "attribution": "From Uiverse.io by XuYeean"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

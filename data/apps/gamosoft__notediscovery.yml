@@ -1,0 +1,85 @@
+id: gamosoft__notediscovery
+name: NoteDiscovery
+owner: gamosoft
+repo: gamosoft/NoteDiscovery
+url: https://github.com/gamosoft/NoteDiscovery
+homepage: https://www.notediscovery.com
+description: Your Self-Hosted Knowledge Base
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+stack:
+  - fastapi
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2879
+  forks: 249
+  openIssues: 3
+  pushedAt: 2026-11-13T15:43:13Z
+  createdAt: 2025-11-05T12:54:29Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - HTML
+    - CSS
+    - PowerShell
+    - Dockerfile
+  latestRelease:
+    tag: v0.34.1
+    publishedAt: 2026-11-13T07:37:42Z
+  defaultBranch: main
+  headSha: 234e7a285283c5a646af5d76f5f0ec020c45667b
+  isTemplate: false
+  topics:
+    - docker
+    - evernote
+    - free
+    - hosted
+    - markdown
+    - note
+    - notion
+    - obsidian
+    - self-hosted
+    - fastapi
+    - knowledge-base
+    - note-taking
+    - open-source
+    - privacy
+    - python
+    - onenote
+    - alternative
+    - second-brain
+    - zettelkasten
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:00.809Z

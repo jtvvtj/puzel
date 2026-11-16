@@ -1,0 +1,48 @@
+{
+  "name": "card-zanina-yassine-neat-starfish-50",
+  "title": "Tarjeta Neat Starfish",
+  "description": "Tarjeta de Uiverse.io creado por zanina-yassine. Etiquetas: card, weather.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "weather"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardZaninaYassineNeatStarfish50",
+  "files": [
+    "card-zanina-yassine-neat-starfish-50.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Messadine, Susah"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/zanina-yassine/neat-starfish-50",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "zanina-yassine",
+    "attribution": "From Uiverse.io by zanina-yassine"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

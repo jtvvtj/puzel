@@ -1,0 +1,71 @@
+{
+  "name": "hold-to-confirm",
+  "title": "Hold to Confirm",
+  "description": "A press-and-hold confirmation button for destructive actions with a filling progress ring, spring-back on early release, and a success check morph on completion",
+  "library": "spectrumui",
+  "categories": [
+    "button",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HoldToConfirmButton",
+  "files": [
+    "hold-to-confirm.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "duration": {
+      "type": "number",
+      "default": 1200
+    },
+    "label": {
+      "type": "text",
+      "default": "Hold to delete"
+    },
+    "confirmedLabel": {
+      "type": "text",
+      "default": "Deleted"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "resetDelay": {
+      "type": "number",
+      "default": 1500
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

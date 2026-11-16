@@ -1,0 +1,47 @@
+{
+  "name": "tabs-1",
+  "title": "Pestañas 1",
+  "description": "Pestañas de Mamba UI (componente tabs1), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "tabs"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "tabs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tabs1",
+  "files": [
+    "tabs-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Consectetur"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/tabs",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

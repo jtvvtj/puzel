@@ -1,0 +1,44 @@
+{
+  "name": "loader-jaydipprajapati1910-smart-falcon-33",
+  "title": "Loader Smart Falcon",
+  "description": "Loader de Uiverse.io creado por JaydipPrajapati1910. Etiquetas: loader, circle, colorful, circle loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "circle",
+    "colorful",
+    "circle loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderJaydipprajapati1910SmartFalcon33",
+  "files": [
+    "loader-jaydipprajapati1910-smart-falcon-33.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JaydipPrajapati1910/smart-falcon-33",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JaydipPrajapati1910",
+    "attribution": "From Uiverse.io by JaydipPrajapati1910"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

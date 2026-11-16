@@ -1,0 +1,76 @@
+id: getpusk__pusk
+name: pusk
+owner: getpusk
+repo: getpusk/pusk
+url: https://github.com/getpusk/pusk
+homepage: null
+description: Self-hosted alert platform for ops teams. Telegram Bot API compatible. ACK, push, team chat.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - go
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 77
+  forks: 2
+  openIssues: 3
+  pushedAt: 2026-11-10T00:38:18Z
+  createdAt: 2026-03-17T13:02:50Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - CSS
+    - Python
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.8.0
+    publishedAt: 2026-10-06T11:35:25Z
+  defaultBranch: main
+  headSha: 545d10389f8891672d16c73c58c71dfb5be5eafe
+  isTemplate: false
+  topics:
+    - bot-api
+    - bot-platform
+    - chatbot
+    - golang
+    - inline-keyboard
+    - open-source
+    - pwa
+    - self-hosted
+    - telegram-api
+    - webhook
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.3
+  scorecardDate: 2026-11-09T15:44:29Z
+  scorecardVulns: 9
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 1.6
+  recency: 20
+  scorecard: 11
+  ci: 10
+  license: 3
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:20.018Z

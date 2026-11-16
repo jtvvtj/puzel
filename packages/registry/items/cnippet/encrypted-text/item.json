@@ -1,0 +1,64 @@
+{
+  "name": "encrypted-text",
+  "title": "Encrypted Text",
+  "description": "Characters decrypt from gibberish in a military terminal style",
+  "library": "cnippet",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "text animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EncryptedText",
+  "files": [
+    "encrypted-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "maxIterations": {
+      "type": "number"
+    },
+    "revealDirection": {
+      "type": "select",
+      "options": [
+        "ltr",
+        "rtl",
+        "center",
+        "random"
+      ]
+    },
+    "trigger": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/encrypted-text",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

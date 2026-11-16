@@ -1,0 +1,51 @@
+{
+  "name": "card-gharsh11032000-tricky-cheetah-78",
+  "title": "Tarjeta Tricky Cheetah",
+  "description": "Tarjeta de Uiverse.io creado por gharsh11032000. Etiquetas: gradient, card, hover, hover effect, cardhover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "card",
+    "hover",
+    "hover effect",
+    "cardhover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardGharsh11032000TrickyCheetah78",
+  "files": [
+    "card-gharsh11032000-tricky-cheetah-78.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gharsh11032000/tricky-cheetah-78",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gharsh11032000",
+    "attribution": "From Uiverse.io by gharsh11032000"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

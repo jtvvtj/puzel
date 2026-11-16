@@ -6,7 +6,9 @@
   "categories": [
     "button"
   ],
-  "tags": [],
+  "tags": [
+    "animado"
+  ],
   "platforms": [
     "web"
   ],
@@ -21,23 +23,34 @@
   "registryDependencies": [],
   "props": {
     "children": {
-      "type": "slot",
-      "label": "Contenido"
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Shimmer Button"
     },
     "shimmerColor": {
-      "type": "color"
+      "type": "color",
+      "label": "Color del brillo",
+      "default": "#ffffff"
     },
     "shimmerSize": {
-      "type": "text"
-    },
-    "borderRadius": {
-      "type": "text"
+      "type": "text",
+      "label": "Grosor del brillo",
+      "default": "0.05em"
     },
     "shimmerDuration": {
-      "type": "text"
+      "type": "text",
+      "label": "Duración",
+      "default": "3s"
+    },
+    "borderRadius": {
+      "type": "text",
+      "label": "Radio del borde",
+      "default": "100px"
     },
     "background": {
-      "type": "color"
+      "type": "color",
+      "label": "Fondo",
+      "default": "rgba(0, 0, 0, 1)"
     }
   },
   "defaultProps": {},
@@ -47,9 +60,11 @@
     "theme": "both"
   },
   "source": {
-    "url": "https://magicui.design/r/shimmer-button.json",
+    "url": "https://magicui.design/docs/components/shimmer-button",
+    "repo": "https://github.com/magicuidesign/magicui",
     "license": "MIT",
-    "licenseKind": "permissive"
+    "licenseKind": "permissive",
+    "author": "Magic UI"
   },
   "status": "ok",
   "addedAt": "2026-11-13"

@@ -1,0 +1,63 @@
+{
+  "name": "page-preloader",
+  "title": "Page Preloader",
+  "description": "A page-preloader curtain that plays once and then uncovers the page.",
+  "library": "smoothui",
+  "categories": [
+    "loader"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "page-preloader.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "active": {
+      "type": "boolean"
+    },
+    "background": {
+      "type": "text",
+      "default": "bg-background"
+    },
+    "columns": {
+      "type": "number",
+      "default": 6
+    },
+    "container": {
+      "type": "boolean",
+      "default": false
+    },
+    "defaultActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "duration": {
+      "type": "number",
+      "default": 1400
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/page-preloader",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

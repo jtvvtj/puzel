@@ -1,0 +1,61 @@
+id: n8n-io__self-hosted-ai-starter-kit
+name: self-hosted-ai-starter-kit
+owner: n8n-io
+repo: n8n-io/self-hosted-ai-starter-kit
+url: https://github.com/n8n-io/self-hosted-ai-starter-kit
+homepage: https://n8n.io
+description: The Self-hosted AI Starter Kit is an open-source template that quickly sets up a local AI environment. Curated by n8n, it provides essential tools for creating secure, self-hosted AI workflows.
+kind: template
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 15357
+  forks: 3810
+  openIssues: 0
+  pushedAt: 2026-11-12T08:29:51Z
+  createdAt: 2024-02-23T13:56:32Z
+  primaryLanguage: null
+  languages: []
+  latestRelease: null
+  defaultBranch: main
+  headSha: 662bd8892476b41d9084417a569cc84013354674
+  isTemplate: false
+  topics:
+    - ai
+    - low-code
+    - self-hosted
+    - starter-kit
+    - ai-agents
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 20.7
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:26.816Z

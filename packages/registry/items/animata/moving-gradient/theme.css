@@ -1,0 +1,13 @@
+/* Tokens de styles/globals.css de Animata (MIT) que usa este item; animaciones con prefijo anm- */
+@theme {
+  --animate-anm-bg-position: anm-bg-position 3s infinite alternate;
+  @keyframes anm-bg-position {
+      0% {
+        background-position: 0% 50%;
+      }
+      100% {
+        background-position: 100% 50%;
+      }
+    }
+}
+

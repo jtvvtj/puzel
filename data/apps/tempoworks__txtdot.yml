@@ -1,0 +1,76 @@
+id: tempoworks__txtdot
+name: txtdot
+owner: TempoWorks
+repo: TempoWorks/txtdot
+url: https://github.com/TempoWorks/txtdot
+homepage: https://txt.dc09.xyz
+description: An HTTP proxy that parses only text, links and pictures from pages reducing internet bandwidth usage, removing ads and heavy scripts
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 213
+  forks: 10
+  openIssues: 11
+  pushedAt: 2026-11-09T17:23:35Z
+  createdAt: 2023-08-13T17:38:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - EJS
+    - CSS
+    - Dockerfile
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v1.10.7
+    publishedAt: 2026-11-02T19:39:10Z
+  defaultBranch: main
+  headSha: e41ea402b40633c7a36441e4e6e214ea345e3f9b
+  isTemplate: false
+  topics:
+    - nodejs
+    - proxy
+    - readability
+    - minify
+    - self-hosted
+    - text
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 17
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:19.211Z

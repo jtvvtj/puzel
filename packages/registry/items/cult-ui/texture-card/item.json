@@ -1,0 +1,46 @@
+{
+  "name": "texture-card",
+  "title": "Texture Card",
+  "description": "Card component with texture background and customizable styling options",
+  "library": "cult-ui",
+  "categories": [
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextureCard",
+  "files": [
+    "texture-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "cult-ui/texture-button",
+    "shadcn/input",
+    "shadcn/label"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/texture-card",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

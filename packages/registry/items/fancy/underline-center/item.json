@@ -1,0 +1,65 @@
+{
+  "name": "underline-center",
+  "title": "Underline Center",
+  "description": "Subrayado que crece desde el centro al pasar el cursor.",
+  "library": "fancy",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CenterUnderline",
+  "files": [
+    "underline-center.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "underlineHeightRatio": {
+      "type": "number",
+      "label": "Grosor relativo",
+      "default": 0.1,
+      "min": 0.02,
+      "max": 0.5,
+      "step": 0.01
+    },
+    "underlinePaddingRatio": {
+      "type": "number",
+      "label": "Separación relativa",
+      "default": 0.01,
+      "min": 0,
+      "max": 0.3,
+      "step": 0.01
+    },
+    "className": {
+      "type": "text",
+      "label": "Clases",
+      "default": "text-4xl font-medium cursor-pointer"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/underline-center",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

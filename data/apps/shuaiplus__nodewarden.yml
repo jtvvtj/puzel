@@ -1,0 +1,87 @@
+id: shuaiplus__nodewarden
+name: nodewarden
+owner: shuaiplus
+repo: shuaiplus/nodewarden
+url: https://github.com/shuaiplus/nodewarden
+homepage: https://nodewarden.app
+description: Bitwarden-compatible server running on Cloudflare Workers
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - auth
+stack:
+  - tailwind
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 4156
+  forks: 4739
+  openIssues: 24
+  pushedAt: 2026-11-13T15:04:07Z
+  createdAt: 2026-02-01T12:22:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v1.8.1
+    publishedAt: 2026-10-05T07:29:11Z
+  defaultBranch: main
+  headSha: 29c2de852411f3aa66de0c8a2ea16e7f87fa932c
+  isTemplate: false
+  topics:
+    - bitwarden
+    - cloudflare-workers
+    - password-manager
+    - self-hosted
+    - serverless
+    - typescript
+    - vaultwarden
+    - cloudflare-d1
+    - cloudflare-r2
+    - end-to-end-encryption
+    - nodewarden
+    - preact
+    - web-vault
+    - zero-knowledge
+    - cloudflare
+    - workers
+    - password
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 289
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 16
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:07.147Z

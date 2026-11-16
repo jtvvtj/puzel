@@ -1,0 +1,76 @@
+id: seleniumhq__selenium-ide
+name: selenium-ide
+owner: SeleniumHQ
+repo: SeleniumHQ/selenium-ide
+url: https://github.com/SeleniumHQ/selenium-ide
+homepage: https://selenium.dev/selenium-ide/
+description: Open Source record and playback test automation for the web.
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 3119
+  forks: 824
+  openIssues: 436
+  pushedAt: 2026-11-14T05:26:27Z
+  createdAt: 2017-08-08T11:37:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Elixir
+    - CSS
+    - Python
+  latestRelease:
+    tag: v4.1.0-beta.3
+    publishedAt: 2026-11-06T14:39:22Z
+  defaultBranch: trunk
+  headSha: f2ddd5841c3bd618f41d48185b6392c265c89918
+  isTemplate: false
+  topics:
+    - selenium-ide
+    - webextension
+    - electron
+    - playback
+    - record
+    - selenium
+    - webdriver
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 5
+    deps: 1340
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 15
+  recency: 20
+  scorecard: 7.4
+  ci: 0
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:53.860Z

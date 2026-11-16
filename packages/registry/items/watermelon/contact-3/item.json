@@ -1,0 +1,45 @@
+{
+  "name": "contact-3",
+  "title": "Contact 3",
+  "description": "Componente Contact 3 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ProjectInquirySection",
+  "files": [
+    "contact-3.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/select",
+    "watermelon/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

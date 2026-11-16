@@ -1,0 +1,74 @@
+{
+  "name": "api-key-empty",
+  "title": "No API Keys",
+  "description": "Key creation that reveals the secret once, masked, with a copy that confirms itself.",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ApiKeyEmpty",
+  "files": [
+    "api-key-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "panelTitle": {
+      "type": "text",
+      "default": "API keys"
+    },
+    "title": {
+      "type": "text",
+      "default": "No API keys"
+    },
+    "description": {
+      "type": "text",
+      "default": "A key authenticates requests from your servers. Create one per environment so you can revoke staging without taking production down."
+    },
+    "sampleKey": {
+      "type": "text",
+      "default": "spm_live_4Nq8ZtRa2VmPd7Wc6Ly0BxKj"
+    },
+    "keyName": {
+      "type": "text",
+      "default": "Production"
+    },
+    "createLabel": {
+      "type": "text",
+      "default": "Create key"
+    },
+    "warning": {
+      "type": "text",
+      "default": "This is the only time the full key is shown. Store it in your secret manager now."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

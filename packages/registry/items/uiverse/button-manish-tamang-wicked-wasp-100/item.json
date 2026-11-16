@@ -1,0 +1,49 @@
+{
+  "name": "button-manish-tamang-wicked-wasp-100",
+  "title": "Botón Wicked Wasp",
+  "description": "Botón de Uiverse.io creado por Manish-Tamang. Etiquetas: button, challenge, html.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "challenge",
+    "html"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonManishTamangWickedWasp100",
+  "files": [
+    "button-manish-tamang-wicked-wasp-100.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Manish-Tamang/wicked-wasp-100",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Manish-Tamang",
+    "attribution": "From Uiverse.io by Manish-Tamang"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

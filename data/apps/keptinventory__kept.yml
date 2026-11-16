@@ -1,0 +1,85 @@
+id: keptinventory__kept
+name: kept
+owner: keptinventory
+repo: keptinventory/kept
+url: https://github.com/keptinventory/kept
+homepage: https://keptinventory.info/
+description: Self-hosted, open-source inventory of everything you own and where it is. AI assistant and MCP server built in.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - react
+  - tailwind
+  - typescript
+  - vite
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 571
+  forks: 39
+  openIssues: 45
+  pushedAt: 2026-11-14T00:49:48Z
+  createdAt: 2026-09-25T15:16:39Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PLpgSQL
+    - MDX
+    - JavaScript
+    - Shell
+    - Astro
+  latestRelease:
+    tag: v1.14.7
+    publishedAt: 2026-11-10T17:48:21Z
+  defaultBranch: main
+  headSha: 52a19f0c9060f6db3f6250a6b46d7cd9032aae66
+  isTemplate: false
+  topics:
+    - home-inventory
+    - mcp
+    - react
+    - self-hosted
+    - typescript
+    - 3d
+    - homelab
+    - inventory
+    - inventory-management
+    - selfhosted
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 1240
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 8.8
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 8
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:38.912Z

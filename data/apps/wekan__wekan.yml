@@ -1,0 +1,82 @@
+id: wekan__wekan
+name: wekan
+owner: wekan
+repo: wekan/wekan
+url: https://github.com/wekan/wekan
+homepage: https://wekan.fi
+description: FLOSS kanban, built with Meteor. Official Public Support at GitHub issues only. Official Private Pre-Paid Support at https://wekan.fi/commercial-support/ only. Translation PRs to imports/i18n/data/en.i18n.json, other translations at https://app.transifex.com/wekan/wekan . No telemetry.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - media
+stack:
+  - mongodb
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - awesome-flutter
+metrics:
+  stars: 21171
+  forks: 3002
+  openIssues: 0
+  pushedAt: 2026-11-13T18:22:02Z
+  createdAt: 2014-01-21T01:26:28Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - Shell
+    - Pug
+    - HTML
+    - Python
+  latestRelease:
+    tag: v13.11
+    publishedAt: 2026-11-13T18:15:46Z
+  defaultBranch: main
+  headSha: a99de56eba33b9f630cb2dd35493bf840c7f63d3
+  isTemplate: false
+  topics:
+    - kanban
+    - meteor
+    - wekan
+    - docker-image
+    - sandstorm
+    - javascript
+    - foss
+    - real-time
+    - snapcraft
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 1276
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 21.9
+  recency: 20
+  scorecard: 6.9
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:56.950Z

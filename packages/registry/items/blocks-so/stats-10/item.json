@@ -1,0 +1,44 @@
+{
+  "name": "stats-10",
+  "title": "Stats with Area Chart",
+  "description": "A stats with area chart block.",
+  "library": "blocks-so",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [
+    "stats"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Stats10",
+  "files": [
+    "stats-10.tsx"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "shadcn/card",
+    "shadcn/chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

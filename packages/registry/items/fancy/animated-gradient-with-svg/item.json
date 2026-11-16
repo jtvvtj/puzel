@@ -1,0 +1,72 @@
+{
+  "name": "animated-gradient-with-svg",
+  "title": "Animated Gradient With Svg",
+  "description": "Fondo de degradado animado con círculos SVG difuminados que se desplazan suavemente.",
+  "library": "fancy",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "gradient",
+    "background",
+    "svg",
+    "blur"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedGradient",
+  "files": [
+    "animated-gradient-with-svg.tsx",
+    "use-debounced-dimensions.ts"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "speed": {
+      "type": "number",
+      "label": "Duración del ciclo (s)",
+      "default": 5,
+      "min": 1,
+      "max": 30,
+      "step": 1
+    },
+    "blur": {
+      "type": "select",
+      "label": "Desenfoque",
+      "options": [
+        {
+          "label": "Ligero",
+          "value": "light"
+        },
+        {
+          "label": "Medio",
+          "value": "medium"
+        },
+        {
+          "label": "Intenso",
+          "value": "heavy"
+        }
+      ],
+      "default": "light"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/animated-gradient-with-svg",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

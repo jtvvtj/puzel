@@ -1,0 +1,48 @@
+{
+  "name": "card-codewithvinay-afraid-dodo-14",
+  "title": "Tarjeta Afraid Dodo",
+  "description": "Tarjeta de Uiverse.io creado por Codewithvinay. Etiquetas: glassmorphism, card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardCodewithvinayAfraidDodo14",
+  "files": [
+    "card-codewithvinay-afraid-dodo-14.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover me!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Codewithvinay/afraid-dodo-14",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Codewithvinay",
+    "attribution": "From Uiverse.io by Codewithvinay"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

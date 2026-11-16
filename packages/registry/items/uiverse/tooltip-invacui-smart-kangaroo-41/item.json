@@ -1,0 +1,49 @@
+{
+  "name": "tooltip-invacui-smart-kangaroo-41",
+  "title": "Tooltip Smart Kangaroo",
+  "description": "Tooltip de Uiverse.io creado por Invacui. Etiquetas: glassmorphism, tooltip, hover.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "tooltip",
+    "hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipInvacuiSmartKangaroo41",
+  "files": [
+    "tooltip-invacui-smart-kangaroo-41.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Help?"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Invacui/smart-kangaroo-41",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Invacui",
+    "attribution": "From Uiverse.io by Invacui"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

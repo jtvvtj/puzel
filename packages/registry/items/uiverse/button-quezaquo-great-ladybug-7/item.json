@@ -1,0 +1,47 @@
+{
+  "name": "button-quezaquo-great-ladybug-7",
+  "title": "Botón Great Ladybug",
+  "description": "Botón de Uiverse.io creado por Quezaquo. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonQuezaquoGreatLadybug7",
+  "files": [
+    "button-quezaquo-great-ladybug-7.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "EXPLORE.."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Quezaquo/great-ladybug-7",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Quezaquo",
+    "attribution": "From Uiverse.io by Quezaquo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

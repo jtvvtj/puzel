@@ -1,0 +1,83 @@
+id: carguo__gsy_github_app_flutter
+name: gsy_github_app_flutter
+owner: CarGuo
+repo: CarGuo/gsy_github_app_flutter
+url: https://github.com/CarGuo/gsy_github_app_flutter
+homepage: https://juejin.im/user/582aca2ba22b9d006b59ae68/posts
+description: Flutter 超完整的开源项目，功能丰富，适合学习和日常使用。GSYGithubApp 系列的优势：我们目前已经拥有 Flutter、Weex、ReactNative、Kotlin View、Kotlin Jetpack Compose ，Compose MultiPlatform，Harmony ArkUI 七个版本，功能齐全，项目框架内技术涉及面广，完成度高，持续维护，配套文章，适合全面学习，对比参考。
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - flutter
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - open-source-ios-apps
+  - github-search
+metrics:
+  stars: 15513
+  forks: 2619
+  openIssues: 5
+  pushedAt: 2026-10-25T13:24:10Z
+  createdAt: 2018-07-25T14:02:38Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - HTML
+    - PowerShell
+    - CSS
+    - Python
+    - Kotlin
+  latestRelease:
+    tag: 8.1.1
+    publishedAt: 2026-08-04T04:15:08Z
+  defaultBranch: master
+  headSha: f5e6565a60be06af28ea06c0202cbc85c26e81f6
+  isTemplate: false
+  topics:
+    - flutter
+    - flutter-ui
+    - flutter-app
+    - flutter-demo
+    - flutter-widget
+    - github-app
+    - dart
+    - cross-platform
+    - android
+    - ios
+    - mobile-app
+    - dartlang
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 221
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 20.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:14.430Z

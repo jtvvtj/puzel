@@ -1,0 +1,68 @@
+id: thinkst__opencanary
+name: opencanary
+owner: thinkst
+repo: thinkst/opencanary
+url: https://github.com/thinkst/opencanary
+homepage: http://opencanary.org
+description: Modular and decentralised honeypot
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: BSD-3-Clause
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3105
+  forks: 424
+  openIssues: 2
+  pushedAt: 2026-11-12T14:11:27Z
+  createdAt: 2015-08-05T14:44:09Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - CSS
+    - HTML
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.9.10
+    publishedAt: 2026-09-21T19:30:47Z
+  defaultBranch: master
+  headSha: 3ed3b60f90756ac8a2455a8f187cf8ef79d3d079
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 12
+    total: 23
+    deps: 80
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:55.265Z

@@ -1,0 +1,81 @@
+id: fuzzygrim__yamtrack
+name: Yamtrack
+owner: FuzzyGrim
+repo: FuzzyGrim/Yamtrack
+url: https://github.com/FuzzyGrim/Yamtrack
+homepage: null
+description: A self hosted media tracker.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - django
+  - postgres
+  - tailwind
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 3821
+  forks: 379
+  openIssues: 345
+  pushedAt: 2026-11-13T19:13:42Z
+  createdAt: 2022-12-09T22:58:21Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v0.26.3
+    publishedAt: 2026-08-23T21:17:40Z
+  defaultBranch: dev
+  headSha: 387274467e771845cf84fe3ceb1b249ad8405e41
+  isTemplate: false
+  topics:
+    - django
+    - docker
+    - docker-compose
+    - postgresql
+    - self-hosted
+    - sqlite
+    - tailwindcss
+    - media-tracker
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 6
+    criticalUnfixed: 0
+    high: 37
+    total: 101
+    deps: 121
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 15.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:29.374Z

@@ -1,0 +1,48 @@
+{
+  "name": "card-adrwaan-dry-bullfrog-78",
+  "title": "Tarjeta Dry Bullfrog",
+  "description": "Tarjeta de Uiverse.io creado por Adrwaan. Etiquetas: icon, animation, card, hover, glow, svg, border, color.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "animation",
+    "card",
+    "hover",
+    "glow",
+    "svg",
+    "border",
+    "color"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAdrwaanDryBullfrog78",
+  "files": [
+    "card-adrwaan-dry-bullfrog-78.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Adrwaan/dry-bullfrog-78",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Adrwaan",
+    "attribution": "From Uiverse.io by Adrwaan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

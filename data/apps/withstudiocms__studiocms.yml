@@ -1,0 +1,86 @@
+id: withstudiocms__studiocms
+name: studiocms
+owner: withstudiocms
+repo: withstudiocms/studiocms
+url: https://github.com/withstudiocms/studiocms
+homepage: https://studiocms.dev
+description: Dedicated SSR (Server-side-rendered) Astro native Headless CMS, built from the ground up for the Astro community and by Astro community members
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - astro
+  - postgres
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 844
+  forks: 60
+  openIssues: 5
+  pushedAt: 2026-11-13T21:02:55Z
+  createdAt: 2024-03-16T08:34:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Astro
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: "@studiocms/html@0.4.3"
+    publishedAt: 2026-10-19T19:44:11Z
+  defaultBranch: main
+  headSha: 2f7c12bce456e9fe7146242e25c8ccc06ce78a12
+  isTemplate: false
+  topics:
+    - cms
+    - astro-integration
+    - libsql
+    - turso
+    - turso-db
+    - astrojs
+    - headless-cms
+    - content-management-system
+    - headless
+    - kysely
+    - mysql
+    - postgresql
+    - studiocms
+    - astro-studiocms
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 21
+    total: 58
+    deps: 1279
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:48.287Z

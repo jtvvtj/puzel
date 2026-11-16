@@ -1,0 +1,101 @@
+{
+  "name": "mock-browser-window",
+  "title": "Mock Browser Window",
+  "description": "A customizable browser window mockup component with support for Chrome, Safari, and generic styles, customizable sidebars, and themes",
+  "library": "cult-ui",
+  "categories": [
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BrowserWindow",
+  "files": [
+    "mock-browser-window.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input",
+    "shadcn/label",
+    "shadcn/select",
+    "shadcn/switch"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ]
+    },
+    "showSidebar": {
+      "type": "boolean"
+    },
+    "sidebarPosition": {
+      "type": "select",
+      "options": [
+        "left",
+        "right",
+        "top",
+        "bottom"
+      ]
+    },
+    "headerStyle": {
+      "type": "select",
+      "options": [
+        "minimal",
+        "full"
+      ]
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "chrome",
+        "safari",
+        "generic"
+      ]
+    },
+    "theme": {
+      "type": "select",
+      "options": [
+        "light",
+        "dark",
+        "auto"
+      ]
+    },
+    "url": {
+      "type": "text"
+    },
+    "label": {
+      "type": "text"
+    },
+    "active": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/mock-browser-window",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

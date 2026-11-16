@@ -1,0 +1,40 @@
+{
+  "name": "apple-watch-ultra",
+  "title": "Apple Watch Ultra",
+  "description": "Watch Ultra–style case, complications, crown, and action button",
+  "library": "cult-ui",
+  "categories": [
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AppleWatchUltra",
+  "files": [
+    "apple-watch-ultra.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/apple-watch-ultra",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

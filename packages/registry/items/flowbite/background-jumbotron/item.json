@@ -1,0 +1,45 @@
+{
+  "name": "background-jumbotron",
+  "title": "Jumbotron · Background image",
+  "description": "Ejemplo «Background image» del componente jumbotron de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "hero"
+  ],
+  "tags": [
+    "flowbite",
+    "jumbotron"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BackgroundJumbotron",
+  "files": [
+    "background-jumbotron.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "We invest in the world’s potential"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/components/jumbotron/#background-jumbotron",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

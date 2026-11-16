@@ -1,0 +1,88 @@
+id: pietheinstrengholt__rssmonster
+name: rssmonster
+owner: pietheinstrengholt
+repo: pietheinstrengholt/rssmonster
+url: https://github.com/pietheinstrengholt/rssmonster
+homepage: https://pietheinstrengholt.github.io/rssmonster/
+description: Modern, self-hosted RSS reader with smart folders, powerful search, and a clean three-pane reading experience. Built with Vue and Express.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 579
+  forks: 52
+  openIssues: 7
+  pushedAt: 2026-11-13T14:18:11Z
+  createdAt: 2013-03-27T16:29:46Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Vue
+    - CSS
+    - HTML
+    - Shell
+    - SCSS
+  latestRelease:
+    tag: v2.3.0
+    publishedAt: 2026-09-09T08:50:40Z
+  defaultBranch: master
+  headSha: 13990e1dc01dd78533a712470f75b9f780b6eaf9
+  isTemplate: false
+  topics:
+    - fever-api
+    - php
+    - rss
+    - google-reader
+    - rss-reader
+    - rssreader
+    - vuejs
+    - scrolling
+    - express-js
+    - nodejs
+    - docker
+    - rss-feed
+    - rss-parser
+    - feed-reader
+    - news-feed
+    - rss-feed-parser
+    - rss-aggregator
+    - feed-aggregator
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 18
+    total: 56
+    deps: 1140
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:35.258Z

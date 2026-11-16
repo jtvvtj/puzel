@@ -1,0 +1,56 @@
+{
+  "name": "native-action-dropdown",
+  "title": "Native Action Dropdown",
+  "description": "A click-driven action picker whose multi-level submenu opens beside the row, jumps straight to the selected item, and drills in place with an animated breadcrumb at a fixed width.",
+  "library": "uitripled",
+  "categories": [
+    "menu",
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeActionDropdown",
+  "files": [
+    "native-action-dropdown.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "defaultValue": {
+      "type": "text"
+    },
+    "label": {
+      "type": "text",
+      "default": "Choose an option"
+    },
+    "description": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text",
+      "default": "Select…"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

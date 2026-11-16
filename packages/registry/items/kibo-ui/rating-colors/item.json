@@ -1,0 +1,42 @@
+{
+  "name": "rating-colors",
+  "title": "Rating · Colors",
+  "description": "Variante «Colors» de Rating (Kibo UI).",
+  "library": "kibo-ui",
+  "categories": [
+    "navigation",
+    "effect"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Example",
+  "files": [
+    "rating-colors.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "kibo-ui/rating"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/rating",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

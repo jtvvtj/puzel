@@ -1,0 +1,43 @@
+{
+  "name": "chart-line-interactive",
+  "title": "Gráfico de líneas interactivo",
+  "description": "Gráfico de líneas interactivo (Recharts) dentro de una tarjeta, con tema claro/oscuro.",
+  "library": "shadcn",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "chart",
+    "recharts",
+    "line"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartLineInteractive",
+  "files": [
+    "chart-line-interactive.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/card",
+    "shadcn/chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/charts/line#chart-line-interactive",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

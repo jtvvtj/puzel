@@ -1,0 +1,63 @@
+{
+  "name": "mirror-text",
+  "title": "Mirror Text",
+  "description": "An effect where given text has the mirror/clone text and follows it.",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MirrorText",
+  "files": [
+    "mirror-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "ANIMATA"
+    },
+    "direction": {
+      "type": "select",
+      "label": "Dirección",
+      "options": [
+        "up",
+        "down",
+        "left",
+        "right"
+      ],
+      "default": "up"
+    },
+    "containerClassName": {
+      "type": "text",
+      "label": "Container Class Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/mirror-text",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

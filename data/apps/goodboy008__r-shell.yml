@@ -1,0 +1,93 @@
+id: goodboy008__r-shell
+name: r-shell
+owner: GOODBOY008
+repo: GOODBOY008/r-shell
+url: https://github.com/GOODBOY008/r-shell
+homepage: https://github.com/GOODBOY008/r-shell/releases/latest
+description: Open-source SSH and remote desktop client for macOS, Windows, and Linux. Split terminals, SFTP/FTP/FTPS transfers, RDP/VNC, and server monitoring, built with Rust and Tauri.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - dashboard
+  - analytics
+stack:
+  - react
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 164
+  forks: 37
+  openIssues: 7
+  pushedAt: 2026-11-14T08:41:57Z
+  createdAt: 2025-10-30T08:16:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v3.2.0
+    publishedAt: 2026-11-11T13:35:29Z
+  defaultBranch: main
+  headSha: f893630d39b0c054b417d9a960ee7754e4e66ae1
+  isTemplate: false
+  topics:
+    - cross-platform
+    - devops
+    - ftp-client
+    - open-source
+    - react
+    - rust
+    - server-management
+    - sftp
+    - sftp-client
+    - ssh
+    - ssh-client
+    - sysadmin
+    - tauri
+    - terminal-emulator
+    - ftps
+    - rdp-client
+    - remote-desktop
+    - vnc-client
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 26
+    deps: 1437
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:56.742Z

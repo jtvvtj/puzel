@@ -1,0 +1,54 @@
+{
+  "name": "button-simontheonlyone-ordinary-starfish-54",
+  "title": "Botón Ordinary Starfish",
+  "description": "Botón de Uiverse.io creado por simontheonlyone. Etiquetas: animation, orange, button, heart, unique, text animation, focus, creative.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "orange",
+    "button",
+    "heart",
+    "unique",
+    "text animation",
+    "focus",
+    "creative"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonSimontheonlyoneOrdinaryStarfish54",
+  "files": [
+    "button-simontheonlyone-ordinary-starfish-54.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "I love it"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/simontheonlyone/ordinary-starfish-54",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "simontheonlyone",
+    "attribution": "From Uiverse.io by simontheonlyone"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

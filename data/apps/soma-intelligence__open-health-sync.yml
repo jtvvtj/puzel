@@ -1,0 +1,85 @@
+id: soma-intelligence__open-health-sync
+name: open-health-sync
+owner: soma-intelligence
+repo: soma-intelligence/open-health-sync
+url: https://github.com/soma-intelligence/open-health-sync
+homepage: https://openhealthsync.com
+description: "Open source health data aggregator and self-hosted Terra alternative. One API for wearable data from Apple Health, Health Connect, Oura, WHOOP, Withings, Fitbit, Dexcom and more: REST, FHIR R4, Open mHealth, webhooks, CSV/Parquet and a read-only MCP server. One Go binary plus Postgres. AGPL-3.0."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - health
+stack:
+  - go
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 66
+  forks: 10
+  openIssues: 8
+  pushedAt: 2026-11-09T09:06:56Z
+  createdAt: 2026-10-11T16:23:41Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Swift
+    - JavaScript
+    - Python
+    - Rust
+  latestRelease:
+    tag: v0.2.0
+    publishedAt: 2026-10-22T05:51:30Z
+  defaultBranch: main
+  headSha: cad8a65af0461f328931dbe65e03c635f701268c
+  isTemplate: false
+  topics:
+    - self-hosted
+    - withings
+    - apple-health
+    - fitness-tracker
+    - health-data
+    - mcp-server
+    - model-context-protocol
+    - quantified-self
+    - raspberry-pi
+    - wearables
+    - fhir
+    - health-connect
+    - open-mhealth
+    - oura
+    - health-api
+    - healthkit
+    - wearable-api
+    - whoop
+    - health-data-aggregator
+    - terra-alternative
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:00.165Z

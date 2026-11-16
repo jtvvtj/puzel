@@ -1,0 +1,75 @@
+id: biohazard786__alternate
+name: Alternate
+owner: BioHazard786
+repo: BioHazard786/Alternate
+url: https://github.com/BioHazard786/Alternate
+homepage: null
+description: 📞 Privacy-focused caller ID React Native app. Identify unknown callers locally without cluttering your main contacts. Built with Expo, Material Design 3, and custom native modules.
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 200
+  forks: 20
+  openIssues: 3
+  pushedAt: 2026-10-23T05:34:46Z
+  createdAt: 2025-05-31T12:54:55Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Kotlin
+    - Swift
+    - Ruby
+  latestRelease:
+    tag: v2.4.7
+    publishedAt: 2026-04-19T11:42:42Z
+  defaultBranch: main
+  headSha: b0d3d9c0678e2a474654c97312805cccc8d700d7
+  isTemplate: false
+  topics:
+    - caller-id
+    - expo
+    - material-design
+    - material-design-3
+    - native-module
+    - privacy
+    - react-native
+    - room
+    - room-database
+    - sqlite
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:45.222Z

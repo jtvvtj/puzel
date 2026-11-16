@@ -1,0 +1,62 @@
+{
+  "name": "project-empty",
+  "title": "First Project",
+  "description": "First-run project screen with selectable templates and a setup checklist.",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ProjectEmpty",
+  "files": [
+    "project-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Projects"
+    },
+    "title": {
+      "type": "text",
+      "default": "No projects yet"
+    },
+    "description": {
+      "type": "text",
+      "default": "A project holds your sources, queries and everything built on top of them. Start from a template or an empty one."
+    },
+    "createLabel": {
+      "type": "text",
+      "default": "New project"
+    },
+    "docsLabel": {
+      "type": "text",
+      "default": "Read the guide"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

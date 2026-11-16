@@ -1,0 +1,54 @@
+{
+  "name": "game-roadmap1",
+  "title": "8-bit game-roadmap1",
+  "description": "Quest log roadmap with status states.",
+  "library": "8bitcn",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "game"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GameRoadmap1",
+  "files": [
+    "game-roadmap1.tsx",
+    "badge.tsx",
+    "card.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/card"
+  ],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "Your journey through the 8bitcn universe"
+    },
+    "title": {
+      "type": "text",
+      "default": "Quest Log"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/game-roadmap1",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

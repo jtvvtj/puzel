@@ -1,0 +1,80 @@
+id: amiantos__lurker
+name: lurker
+owner: amiantos
+repo: amiantos/lurker
+url: https://github.com/amiantos/lurker
+homepage: https://lurker.chat
+description: Lurker is a delightful self-hosted IRC bouncer and client with a retro aesthetic and modern conveniences.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - express
+  - typescript
+  - docker
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 112
+  forks: 20
+  openIssues: 81
+  pushedAt: 2026-11-13T23:20:07Z
+  createdAt: 2026-05-07T06:56:39Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - Shell
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v2.6.3
+    publishedAt: 2026-11-02T05:16:41Z
+  defaultBranch: main
+  headSha: fbf6e3d43ec96c053166f9adc929c5ef5aa6a4d7
+  isTemplate: false
+  topics:
+    - express
+    - irc
+    - irc-client
+    - irc-framework
+    - self-hosted
+    - vue
+    - dcc
+    - xdcc
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.6
+  scorecardDate: 2026-11-13T23:20:17Z
+  scorecardVulns: 8
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 726
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 2.9
+  recency: 20
+  scorecard: 11.4
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:42.515Z

@@ -1,0 +1,75 @@
+id: prof18__feed-flow
+name: feed-flow
+owner: prof18
+repo: prof18/feed-flow
+url: https://github.com/prof18/feed-flow
+homepage: https://www.feedflow.dev
+description: FeedFlow is a minimalistic RSS Reader available on Android, iOS, macOS, Windows and Linux. Built with Kotlin Multiplatform, Jetpack Compose and SwiftUI.
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - swiftui
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - open-source-ios-apps
+  - awesome-flutter
+metrics:
+  stars: 1344
+  forks: 70
+  openIssues: 87
+  pushedAt: 2026-11-13T19:29:58Z
+  createdAt: 2023-02-11T00:04:52Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Swift
+    - HTML
+    - Python
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: 1.21.0-all
+    publishedAt: 2026-11-10T21:27:20Z
+  defaultBranch: main
+  headSha: d5d4ef58c6d2e0460ab9c9f8e196f2b826e660a6
+  isTemplate: false
+  topics:
+    - compose-desktop
+    - jetpack-compose
+    - kotlin-multiplatform
+    - swiftui
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 3
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 11.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:19.147Z

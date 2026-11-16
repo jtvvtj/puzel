@@ -1,0 +1,56 @@
+{
+  "name": "stats-1",
+  "title": "Stats 1",
+  "description": "Grid stats section block with hover effects",
+  "library": "smoothui",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "stats-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "See how we're making a difference across the globe"
+    },
+    "value": {
+      "type": "text"
+    },
+    "label": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text",
+      "default": "Our Impact in Numbers"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/blocks",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

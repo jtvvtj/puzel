@@ -1,0 +1,77 @@
+id: diaspora__diaspora
+name: diaspora
+owner: diaspora
+repo: diaspora/diaspora
+url: https://github.com/diaspora/diaspora
+homepage: https://diasporafoundation.org/
+description: A privacy-aware, distributed, open source social network.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack:
+  - rails
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 13653
+  forks: 2863
+  openIssues: 408
+  pushedAt: 2026-07-28T20:36:26Z
+  createdAt: 2010-09-15T05:20:04Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - JavaScript
+    - Haml
+    - Gherkin
+    - SCSS
+    - Handlebars
+  latestRelease:
+    tag: v0.9.1.0
+    publishedAt: 2026-04-07T19:37:06Z
+  defaultBranch: develop
+  headSha: f96527862dc1ba2e5b95c4196efb0d1f0cc4b6e5
+  isTemplate: false
+  topics:
+    - ruby
+    - rails
+    - social-network
+    - federated
+    - distributed
+    - decentralized
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 18
+    total: 109
+    deps: 323
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 20.3
+  recency: 12
+  scorecard: 6.5
+  ci: 10
+  license: 8
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:40.521Z

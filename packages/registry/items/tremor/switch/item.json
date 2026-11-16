@@ -1,0 +1,65 @@
+{
+  "name": "switch",
+  "title": "Switch",
+  "description": "Interruptor on/off (Radix Switch) en dos tamaños.",
+  "library": "tremor",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Switch",
+  "files": [
+    "switch.tsx",
+    "tremor-utils.ts"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "defaultChecked": {
+      "type": "boolean",
+      "label": "Activado",
+      "default": true
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "default",
+        "small"
+      ],
+      "default": "default"
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/ui/switch",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

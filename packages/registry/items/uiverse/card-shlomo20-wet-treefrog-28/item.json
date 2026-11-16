@@ -1,0 +1,50 @@
+{
+  "name": "card-shlomo20-wet-treefrog-28",
+  "title": "Tarjeta Wet Treefrog",
+  "description": "Tarjeta de Uiverse.io creado por shlomo20. Etiquetas: gradient, card, hover, gradients.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "card",
+    "hover",
+    "gradients"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardShlomo20WetTreefrog28",
+  "files": [
+    "card-shlomo20-wet-treefrog-28.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Card Header"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/shlomo20/wet-treefrog-28",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shlomo20",
+    "attribution": "From Uiverse.io by shlomo20"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

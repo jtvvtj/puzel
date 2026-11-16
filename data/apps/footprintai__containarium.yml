@@ -1,0 +1,92 @@
+id: footprintai__containarium
+name: Containarium
+owner: FootprintAI
+repo: FootprintAI/Containarium
+url: https://github.com/FootprintAI/Containarium
+homepage: https://containarium.dev
+description: Open-source agent runtime — SSH-native isolation, eBPF egress policy, Kubernetes + LXC backends, GPU passthrough, MCP-native CLI
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - ai
+stack:
+  - go
+  - typescript
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 318
+  forks: 61
+  openIssues: 231
+  pushedAt: 2026-11-14T00:57:29Z
+  createdAt: 2025-12-28T23:58:47Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - TypeScript
+    - HTML
+    - Python
+    - HCL
+  latestRelease:
+    tag: v0.136.0
+    publishedAt: 2026-11-12T07:07:25Z
+  defaultBranch: main
+  headSha: 6de3775d2e2a5d90a55e4f799a1e672863b351d0
+  isTemplate: false
+  topics:
+    - lxc
+    - multi-tenant
+    - ssh
+    - agent-native
+    - agentic-ai
+    - agent-sandbox
+    - ai-agents
+    - claude
+    - code-sandbox
+    - cursor
+    - llm
+    - mcp
+    - model-context-protocol
+    - sandbox
+    - self-hosted
+    - agent-runtime
+    - ebpf
+    - gpu
+    - kubernetes
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.5
+  scorecardDate: 2026-11-14T01:02:18Z
+  scorecardVulns: 0
+  osv:
+    critical: 7
+    criticalUnfixed: 0
+    high: 63
+    total: 170
+    deps: 1015
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 6.7
+  recency: 20
+  scorecard: 11.3
+  ci: 6
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:25.702Z

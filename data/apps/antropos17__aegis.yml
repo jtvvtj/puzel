@@ -1,0 +1,96 @@
+id: antropos17__aegis
+name: Aegis
+owner: antropos17
+repo: antropos17/Aegis
+url: https://github.com/antropos17/Aegis
+homepage: https://antropos17.github.io/aegis-media/
+description: "See what your AI coding agents are doing. AEGIS 0.25.0-beta: open-source Windows desktop with 8 interface languages, process/file/TCP monitoring, project and skill reviews, Claude Code usage and audit reports. Monitoring needs no agent plugin or subscription. Opt-in action policies and MCP gateways cover selected routes."
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - saas
+  - analytics
+  - devtools
+  - ai
+stack:
+  - sveltekit
+  - svelte
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-flutter
+  - github-search
+metrics:
+  stars: 162
+  forks: 31
+  openIssues: 84
+  pushedAt: 2026-11-13T22:58:48Z
+  createdAt: 2026-02-17T13:23:45Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - C#
+    - TypeScript
+    - PowerShell
+    - Svelte
+    - Rust
+  latestRelease: null
+  defaultBranch: master
+  headSha: 860c48299acf5e9c27f0a656cf72452516a7ab09
+  isTemplate: false
+  topics:
+    - ai-agents
+    - electron
+    - observability
+    - windows
+    - agent-monitoring
+    - ai-security
+    - claude-code
+    - security-tools
+    - local-first
+    - mcp
+    - svelte
+    - process-monitoring
+    - agentic-ai
+    - ai-coding
+    - codex
+    - cursor
+    - developer-tools
+    - mcp-security
+    - open-source
+    - ai-observability
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 611
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:55.037Z

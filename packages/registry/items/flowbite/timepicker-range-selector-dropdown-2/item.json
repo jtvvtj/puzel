@@ -1,0 +1,48 @@
+{
+  "name": "timepicker-range-selector-dropdown-2",
+  "title": "Selector de hora · Timerange picker with toggle",
+  "description": "Ejemplo «Timerange picker with toggle» del componente selector de hora de Flowbite (HTML + Tailwind), convertido a React; la interactividad la aporta FlowbiteScope.",
+  "library": "flowbite",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "flowbite",
+    "timepicker",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TimepickerRangeSelectorDropdown2",
+  "files": [
+    "timepicker-range-selector-dropdown-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "flowbite/flowbite-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Select time"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 220,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/forms/timepicker/#timepicker-range-selector-dropdown",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "form-1",
+  "title": "Formulario 1",
+  "description": "Formulario de Mamba UI (componente form1), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Form1",
+  "files": [
+    "form-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem ipsum dolor sit, amet consectetur adipisicing elit. Adipisci fuga autem eum!"
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Change"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/form",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

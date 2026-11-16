@@ -1,0 +1,71 @@
+id: coloride-group__coloride-old
+name: Coloride-old
+owner: coloride-group
+repo: coloride-group/Coloride-old
+url: https://github.com/coloride-group/Coloride-old
+homepage: null
+description: A local desktop IDE. Open a folder and edit, run a terminal, and browse on your own machine. Sign-in and the agent are optional.
+kind: app
+platforms:
+  - desktop
+categories:
+  - devtools
+  - ai
+stack:
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 209
+  forks: 1
+  openIssues: 1
+  pushedAt: 2026-11-04T23:14:05Z
+  createdAt: 2026-10-27T12:14:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - CSS
+    - JavaScript
+    - Swift
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 5c7eab5b265e63f0e142070ff95807631ce23819
+  isTemplate: false
+  topics:
+    - ai-ide
+    - code-editor
+    - developer-tools
+    - electron
+    - ide
+    - local-first
+    - open-source
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:46.486Z

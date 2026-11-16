@@ -1,0 +1,84 @@
+{
+  "name": "pixel-heading-character",
+  "title": "Pixel Heading Character",
+  "description": "Per-character pixel-font heading with four animation modes using Geist pixel fonts",
+  "library": "cult-ui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "pixel-heading-character.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "geist"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "as": {
+      "type": "select",
+      "options": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6"
+      ]
+    },
+    "cycleInterval": {
+      "type": "number"
+    },
+    "defaultFontIndex": {
+      "type": "number"
+    },
+    "showLabel": {
+      "type": "boolean"
+    },
+    "staggerDelay": {
+      "type": "number"
+    },
+    "autoPlay": {
+      "type": "boolean"
+    },
+    "prefix": {
+      "type": "text"
+    },
+    "prefixFont": {
+      "type": "select",
+      "options": [
+        "square",
+        "grid",
+        "circle",
+        "triangle",
+        "line",
+        "none"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/pixel-heading-character",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

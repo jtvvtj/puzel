@@ -1,0 +1,75 @@
+id: keeleycenc__cc-our-story
+name: cc-our-story
+owner: keeleycenc
+repo: keeleycenc/cc-our-story
+url: https://github.com/keeleycenc/cc-our-story
+homepage: https://keeleycenc.com
+description: 自托管的情侣空间：记录彼此的点滴与故事，让每一次心动都有迹可循
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - landing
+  - blog-cms
+  - analytics
+stack:
+  - dotnet
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 240
+  forks: 63
+  openIssues: 2
+  pushedAt: 2026-11-01T04:58:01Z
+  createdAt: 2026-08-07T08:49:09Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v1.7.1
+    publishedAt: 2026-10-08T02:58:35Z
+  defaultBranch: main
+  headSha: 174c0075ae0a74592b64fa7577605fdef8e7195e
+  isTemplate: false
+  topics:
+    - aspnetcore
+    - blog
+    - csharp
+    - dotnet
+    - love
+    - personal-website
+    - razor-pages
+    - couples
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 5.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:59.982Z

@@ -1,0 +1,86 @@
+id: jrpersonal__streborn
+name: streborn
+owner: JRpersonal
+repo: JRpersonal/streborn
+url: https://github.com/JRpersonal/streborn
+homepage: https://st-reborn.de
+description: "Cloud-free revival for Bose SoundTouch speakers: internet radio, Spotify Connect, hardware preset buttons, multiroom. The desktop app (Windows, macOS, Linux) installs it onto the speaker over your home network; no Bose cloud, no account. Independent open source project, donation funded, MIT license."
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - iot
+stack:
+  - go
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 143
+  forks: 21
+  openIssues: 14
+  pushedAt: 2026-11-13T22:39:59Z
+  createdAt: 2026-05-15T15:16:33Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - HTML
+    - Shell
+    - CSS
+    - PowerShell
+  latestRelease:
+    tag: v1.6.1
+    publishedAt: 2026-11-12T17:37:08Z
+  defaultBranch: main
+  headSha: 2dbd23d17bbba6f9c9ac96a05a2dfe23b09315c0
+  isTemplate: false
+  topics:
+    - bose
+    - bose-soundtouch
+    - cloud-free
+    - dlna
+    - e-waste
+    - golang
+    - home-automation
+    - internet-radio
+    - multiroom
+    - right-to-repair
+    - selfhosted
+    - smart-speaker
+    - soundtouch
+    - spotify-connect
+    - upnp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.1
+  scorecardDate: 2026-11-13T22:40:12Z
+  scorecardVulns: 7
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 426
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.8
+  recency: 20
+  scorecard: 12.1
+  ci: 2
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:11.374Z

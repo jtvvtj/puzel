@@ -1,0 +1,48 @@
+{
+  "name": "button-sourabhvv-evil-dog-58",
+  "title": "Botón Evil Dog",
+  "description": "Botón de Uiverse.io creado por sourabhvv. Etiquetas: button, download, tailwindbutton.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "download",
+    "tailwindbutton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonSourabhvvEvilDog58",
+  "files": [
+    "button-sourabhvv-evil-dog-58.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Download"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sourabhvv/evil-dog-58",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sourabhvv",
+    "attribution": "From Uiverse.io by sourabhvv"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

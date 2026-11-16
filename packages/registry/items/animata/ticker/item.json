@@ -1,0 +1,57 @@
+{
+  "name": "ticker",
+  "title": "Ticker",
+  "description": "A ticker component that animates number on change",
+  "library": "animata",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Ticker",
+  "files": [
+    "ticker.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "value": {
+      "type": "text",
+      "label": "Valor",
+      "default": "456.78"
+    },
+    "delay": {
+      "type": "number",
+      "label": "Retraso",
+      "default": 0
+    },
+    "numberClassName": {
+      "type": "text",
+      "label": "Number Class Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/ticker",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,81 @@
+id: stumason__coolify-mcp
+name: coolify-mcp
+owner: StuMason
+repo: StuMason/coolify-mcp
+url: https://github.com/StuMason/coolify-mcp
+homepage: https://coolify-mcp.stumason.dev
+description: MCP server for Coolify — 42 optimized tools for managing self-hosted PaaS through AI assistants
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 625
+  forks: 98
+  openIssues: 6
+  pushedAt: 2026-11-12T19:55:20Z
+  createdAt: 2025-03-05T12:35:43Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Astro
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v3.10.1
+    publishedAt: 2026-11-12T15:42:16Z
+  defaultBranch: main
+  headSha: bfd7c7471fdd8df7b29feb3565cfbbdbc2dc9ad7
+  isTemplate: false
+  topics:
+    - ai
+    - claude
+    - coolify
+    - devops
+    - mcp
+    - model-context-protocol
+    - self-hosted
+    - typescript
+    - deployment
+    - infrastructure
+    - paas
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 8
+    deps: 1445
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 9.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:32.505Z

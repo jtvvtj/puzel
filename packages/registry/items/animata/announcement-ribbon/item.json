@@ -1,0 +1,73 @@
+{
+  "name": "announcement-ribbon",
+  "title": "Announcement Ribbon",
+  "description": "A sticky scrolling banner for top-of-page announcements.",
+  "library": "animata",
+  "categories": [
+    "layout",
+    "scroll"
+  ],
+  "tags": [
+    "animata",
+    "container"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnnouncementRibbon",
+  "files": [
+    "announcement-ribbon.tsx",
+    "next-link.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "animata/marquee"
+  ],
+  "props": {
+    "pauseOnHover": {
+      "type": "boolean",
+      "label": "Pausar al pasar el cursor",
+      "default": true
+    },
+    "badge": {
+      "type": "text",
+      "label": "Insignia",
+      "default": "NEW"
+    },
+    "ctaText": {
+      "type": "text",
+      "label": "Texto del CTA",
+      "default": "Saber más"
+    },
+    "ctaHref": {
+      "type": "text",
+      "label": "Enlace del CTA",
+      "default": "/docs/changelog/2026-05"
+    },
+    "repeat": {
+      "type": "number",
+      "label": "Repetir",
+      "default": 5
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/container/announcement-ribbon",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

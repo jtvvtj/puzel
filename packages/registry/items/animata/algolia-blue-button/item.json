@@ -1,0 +1,42 @@
+{
+  "name": "algolia-blue-button",
+  "title": "Algolia Blue Button",
+  "description": "Algolia-inspired blue primary button with brand styling and hover state.",
+  "library": "animata",
+  "categories": [
+    "button",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AlgoliaBlueButton",
+  "files": [
+    "algolia-blue-button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/button/algolia-blue-button",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

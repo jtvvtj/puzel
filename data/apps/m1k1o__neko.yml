@@ -1,0 +1,83 @@
+id: m1k1o__neko
+name: neko
+owner: m1k1o
+repo: m1k1o/neko
+url: https://github.com/m1k1o/neko
+homepage: https://neko.m1k1o.net/
+description: A self hosted virtual browser that runs in docker and uses WebRTC.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 22676
+  forks: 1661
+  openIssues: 132
+  pushedAt: 2026-11-13T22:09:11Z
+  createdAt: 2020-03-14T20:46:07Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - TypeScript
+    - MDX
+    - JavaScript
+    - C
+  latestRelease:
+    tag: v3.2.0
+    publishedAt: 2026-10-15T22:08:07Z
+  defaultBranch: master
+  headSha: 4d0bb35b03759fce6497eb9a1a294f85501c2135
+  isTemplate: false
+  topics:
+    - docker
+    - virtual-browser
+    - golang
+    - webrtc
+    - self-hosted
+    - remote-control
+    - remote-desktop
+    - vue
+    - media-streaming
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 17
+    deps: 1671
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 22.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:51.735Z

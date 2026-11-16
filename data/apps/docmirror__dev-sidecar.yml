@@ -1,0 +1,75 @@
+id: docmirror__dev-sidecar
+name: dev-sidecar
+owner: docmirror
+repo: docmirror/dev-sidecar
+url: https://github.com/docmirror/dev-sidecar
+homepage: null
+description: 开发者边车，github打不开，github加速，git clone加速，git release下载加速，stackoverflow加速
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+stack:
+  - vue
+  - electron
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 25066
+  forks: 3049
+  openIssues: 16
+  pushedAt: 2026-11-08T10:40:14Z
+  createdAt: 2020-09-29T10:38:20Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - JavaScript
+    - SCSS
+    - NSIS
+    - Python
+    - Shell
+  latestRelease:
+    tag: v2.3.5
+    publishedAt: 2026-11-03T10:30:16Z
+  defaultBranch: master
+  headSha: bf1d8986ae18aa741381722fad298f4d0f808b1d
+  isTemplate: false
+  topics:
+    - dev-sidecar
+    - fastgit
+    - dns-ip
+    - internet
+    - proxy
+    - gfw
+    - mitmproxy
+    - electron
+    - fastgithub
+    - pnpm
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 22.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:45.564Z

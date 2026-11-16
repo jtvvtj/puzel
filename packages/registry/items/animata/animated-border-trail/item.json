@@ -1,0 +1,72 @@
+{
+  "name": "animated-border-trail",
+  "title": "Animated Border Trail",
+  "description": "A container with animated border trail, this can be used for buttons as well as cards.",
+  "library": "animata",
+  "categories": [
+    "layout",
+    "button",
+    "cursor"
+  ],
+  "tags": [
+    "animata",
+    "container"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedBorderTrail",
+  "files": [
+    "animated-border-trail.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "duration": {
+      "type": "text",
+      "label": "Duración",
+      "default": "10s"
+    },
+    "trailColor": {
+      "type": "text",
+      "label": "Color de la estela",
+      "default": "purple"
+    },
+    "trailSize": {
+      "type": "select",
+      "label": "Tamaño de la estela",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "sm"
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "contentClassName": {
+      "type": "text",
+      "label": "Content Class Name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/container/animated-border-trail",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

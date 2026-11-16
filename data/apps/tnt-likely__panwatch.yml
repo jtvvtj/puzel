@@ -1,0 +1,88 @@
+id: tnt-likely__panwatch
+name: PanWatch
+owner: TNT-Likely
+repo: TNT-Likely/PanWatch
+url: https://github.com/TNT-Likely/PanWatch
+homepage: https://github.com/TNT-Likely/PanWatch#quick-start
+description: PanWatch — AI stock monitoring for A-shares, HK & US markets, powered by TradingAgents. Portfolio insights, real-time alerts & automated reports.｜盯盘侠：覆盖 A股/港股/美股的 AI 盯盘、持仓分析、实时提醒与自动报告。
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - landing
+  - analytics
+  - ai
+stack:
+  - fastapi
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2496
+  forks: 450
+  openIssues: 56
+  pushedAt: 2026-11-08T02:12:06Z
+  createdAt: 2026-01-23T13:34:00Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 0.20.4
+    publishedAt: 2026-11-08T02:24:11Z
+  defaultBranch: main
+  headSha: 97f1813a178683a03979036d2c1ebc2194c6a6cf
+  isTemplate: false
+  topics:
+    - ai
+    - llm
+    - openai
+    - pwa
+    - self-hosted
+    - stock
+    - stock-analysis
+    - stock-market
+    - a-share
+    - agent
+    - ai-agent
+    - akshare
+    - deepseek
+    - fastapi
+    - fintech
+    - quant
+    - trading-agents
+    - trading-bot
+    - langgraph
+    - mcp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:19.015Z

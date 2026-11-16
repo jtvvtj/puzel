@@ -1,0 +1,85 @@
+id: c4rohan__lampline
+name: Lampline
+owner: C4rohan
+repo: C4rohan/Lampline
+url: https://github.com/C4rohan/Lampline
+homepage: null
+description: Build AI phone agents on your own computer and test every change with an AI caller. Open source, runs free with no API keys, cents per call with your own keys. Imports Dialogflow CX.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 495
+  forks: 50
+  openIssues: 6
+  pushedAt: 2026-11-11T13:58:17Z
+  createdAt: 2026-10-19T06:50:54Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.5.1
+    publishedAt: 2026-11-11T13:34:47Z
+  defaultBranch: prod
+  headSha: 2c58d1a8e1423896dde45c31055fe16bb027043d
+  isTemplate: false
+  topics:
+    - agents-as-code
+    - contact-center
+    - conversational-ai
+    - cx-agent-studio
+    - dialogflow-cx
+    - ivr
+    - llm
+    - pipecat
+    - self-hosted
+    - sip
+    - speech-to-text
+    - text-to-speech
+    - voice-agents
+    - voice-ai
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 204
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:46.439Z

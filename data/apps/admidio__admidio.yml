@@ -1,0 +1,82 @@
+id: admidio__admidio
+name: admidio
+owner: Admidio
+repo: Admidio/admidio
+url: https://github.com/Admidio/admidio
+homepage: https://www.admidio.org
+description: Admidio is a free open source user management system for websites of organizations and groups. The system has a flexible role model so that it’s possible to reflect the structure and permissions of your organization.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - docker
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 491
+  forks: 178
+  openIssues: 153
+  pushedAt: 2026-11-10T16:06:45Z
+  createdAt: 2015-01-05T11:03:46Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - Smarty
+    - TeX
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v5.0.18
+    publishedAt: 2026-11-01T07:15:13Z
+  defaultBranch: master
+  headSha: e66553d67281a0feddccd13496ebf474e299c547
+  isTemplate: false
+  topics:
+    - php
+    - admidio
+    - organization
+    - user-management
+    - membership
+    - membership-management
+    - club-management
+    - members
+    - photo-album
+    - lists
+    - event-management
+    - documents-manager
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 114
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:25.489Z

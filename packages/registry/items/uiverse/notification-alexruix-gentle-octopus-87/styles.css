@@ -1,0 +1,92 @@
+.tgh-uiverse-notification-alexruix-gentle-octopus-87 .notification {
+  display: flex;
+  width: 0;
+  background: #ddd;
+  border-radius: 10px;
+  animation: slideIn-tgh-uiverse-notification-alexruix-gentle-octopus-87 1s ease-in-out 1.25s forwards;
+}
+
+.tgh-uiverse-notification-alexruix-gentle-octopus-87 .notification-info {
+  display: inline-flex;
+  overflow: hidden;
+  background-color: #181818;
+  color: #fff;
+  width: 100%;
+  border-radius: 12px 8px 8px 12px;
+  padding-left: 16px;
+  align-items: center;
+}
+
+.tgh-uiverse-notification-alexruix-gentle-octopus-87 .notification-text {
+  opacity: 0;
+  padding: 10px 8px;
+  white-space: nowrap;
+  animation: textInfo-tgh-uiverse-notification-alexruix-gentle-octopus-87 1s ease-in-out 1.5s forwards;
+}
+
+.tgh-uiverse-notification-alexruix-gentle-octopus-87 .highlight {
+  color: #ffc300;
+}
+
+.tgh-uiverse-notification-alexruix-gentle-octopus-87 .box-avatar {
+  background-color: #181818;
+  padding: 6px;
+  width: 4.5em;
+  height: 4.5em;
+  border-radius: 50%;
+  margin-right: -20px;
+  box-shadow: 6.2px 3.1px 38.2px -6px rgba(0, 0, 0, 0.2), 63px 32px 176px -6px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+}
+
+.tgh-uiverse-notification-alexruix-gentle-octopus-87 .avatar {
+  background-color: #FDA203;
+  padding: .6em;
+  border-radius: 50%;
+}
+
+.tgh-uiverse-notification-alexruix-gentle-octopus-87 .avatar-icon {
+  width: 100%;
+  height: 100%;
+  fill: white;
+  animation: grow-tgh-uiverse-notification-alexruix-gentle-octopus-87 2s ease-in-out 3;
+}
+
+/*Animations*/
+@keyframes slideIn-tgh-uiverse-notification-alexruix-gentle-octopus-87 {
+  0% {
+    width: 0;
+    padding: 2px;
+  }
+
+  100% {
+    width: 250px;
+    padding: 2px;
+  }
+}
+
+@keyframes textInfo-tgh-uiverse-notification-alexruix-gentle-octopus-87 {
+  0% {
+    opacity: 0%;
+    margin-left: -20em;
+  }
+
+  100% {
+    opacity: 100%;
+    margin-left: 0;
+  }
+}
+
+@keyframes grow-tgh-uiverse-notification-alexruix-gentle-octopus-87 {
+  0% {
+    transform: scale(100%) translateY(0%);
+  }
+
+  50% {
+    transform: scale(100%) translateY(-10%);
+  }
+
+  100% {
+    transform: scale(100%) translateY(0%);
+  }
+}

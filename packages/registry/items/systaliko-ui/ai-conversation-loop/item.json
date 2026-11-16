@@ -1,0 +1,48 @@
+{
+  "name": "ai-conversation-loop",
+  "title": "Ai Conversation Loop",
+  "description": "ai conversation timeline, animates infinitely, to showcase your ai product.",
+  "library": "systaliko-ui",
+  "categories": [
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AiConversationLoop",
+  "files": [
+    "ai-conversation-loop.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "systaliko-ui/badge",
+    "systaliko-ui/typing-text"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

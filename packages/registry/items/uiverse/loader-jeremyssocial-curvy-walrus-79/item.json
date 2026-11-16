@@ -1,0 +1,54 @@
+{
+  "name": "loader-jeremyssocial-curvy-walrus-79",
+  "title": "Loader Curvy Walrus",
+  "description": "Loader de Uiverse.io creado por jeremyssocial. Etiquetas: animation, green, black, loader, animated, css effect, cool card, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "green",
+    "black",
+    "loader",
+    "animated",
+    "css effect",
+    "cool card",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderJeremyssocialCurvyWalrus79",
+  "files": [
+    "loader-jeremyssocial-curvy-walrus-79.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Initializing..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/jeremyssocial/curvy-walrus-79",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "jeremyssocial",
+    "attribution": "From Uiverse.io by jeremyssocial"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

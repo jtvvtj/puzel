@@ -1,0 +1,50 @@
+{
+  "name": "side-panel",
+  "title": "Side Panel",
+  "description": "Sliding side panel component with customizable positioning and animations",
+  "library": "cult-ui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SidePanel",
+  "files": [
+    "side-panel.tsx",
+    "use-measure.ts"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "panelOpen": {
+      "type": "boolean"
+    },
+    "videoUrl": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/side-panel",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

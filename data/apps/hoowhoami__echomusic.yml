@@ -1,0 +1,73 @@
+id: hoowhoami__echomusic
+name: EchoMusic
+owner: hoowhoami
+repo: hoowhoami/EchoMusic
+url: https://github.com/hoowhoami/EchoMusic
+homepage: https://echomusic.cc.cd
+description: 🎉 一个简约的第三方酷狗概念版音乐播放器
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - vue
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 3912
+  forks: 278
+  openIssues: 10
+  pushedAt: 2026-11-13T18:25:33Z
+  createdAt: 2026-02-04T04:58:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - Rust
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v2.3.2
+    publishedAt: 2026-10-26T10:06:33Z
+  defaultBranch: main
+  headSha: 194ecb709d4c6ded17f2184b3e7261a105624ec6
+  isTemplate: false
+  topics:
+    - music
+    - music-player
+    - kugou
+    - desktop
+    - electron
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 15.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:46.109Z

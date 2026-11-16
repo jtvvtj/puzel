@@ -1,0 +1,52 @@
+{
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "Just a spinner to check the loading state",
+  "library": "animata",
+  "categories": [
+    "feedback",
+    "loader"
+  ],
+  "tags": [
+    "animata",
+    "progress"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Spinner",
+  "files": [
+    "spinner.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "outerSize": {
+      "type": "text",
+      "label": "Outer Size",
+      "default": "h-8 w-8"
+    },
+    "childSize": {
+      "type": "text",
+      "label": "Child Size",
+      "default": "h-6 w-6"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/progress/spinner",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (morphhyy)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

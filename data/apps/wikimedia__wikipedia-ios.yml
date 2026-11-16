@@ -1,0 +1,72 @@
+id: wikimedia__wikipedia-ios
+name: wikipedia-ios
+owner: wikimedia
+repo: wikimedia/wikipedia-ios
+url: https://github.com/wikimedia/wikipedia-ios
+homepage: https://www.mediawiki.org/wiki/Wikimedia_Apps/Team/iOS
+description: 📱The official Wikipedia iOS app.
+kind: app
+platforms:
+  - ios
+categories:
+  - blog-cms
+stack:
+  - swiftui
+license: MIT
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 3477
+  forks: 942
+  openIssues: 0
+  pushedAt: 2026-11-14T00:31:58Z
+  createdAt: 2013-10-25T14:36:56Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - HTML
+    - Objective-C
+    - C
+    - Ruby
+    - Shell
+  latestRelease:
+    tag: releases/2026.11.03
+    publishedAt: 2026-11-10T16:02:44Z
+  defaultBranch: main
+  headSha: 0919f3eafd0b47492b5dac93b818a90b126ae8aa
+  isTemplate: false
+  topics:
+    - wikipedia
+    - objective-c
+    - swift
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 110
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 15.4
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:19.147Z

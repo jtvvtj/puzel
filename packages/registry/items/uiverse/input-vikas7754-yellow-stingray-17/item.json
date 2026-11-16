@@ -1,0 +1,41 @@
+{
+  "name": "input-vikas7754-yellow-stingray-17",
+  "title": "Campo Yellow Stingray",
+  "description": "Campo de Uiverse.io creado por vikas7754. Etiquetas: input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputVikas7754YellowStingray17",
+  "files": [
+    "input-vikas7754-yellow-stingray-17.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vikas7754/yellow-stingray-17",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vikas7754",
+    "attribution": "From Uiverse.io by vikas7754"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

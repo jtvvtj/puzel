@@ -1,0 +1,88 @@
+{
+  "name": "native-start-now",
+  "title": "Native Start Now",
+  "description": "Animated button with sparkle effects, loading states, and smooth transitions for starting actions.",
+  "library": "uitripled",
+  "categories": [
+    "button",
+    "loader"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeStartNow",
+  "files": [
+    "native-start-now.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "uitripled/native-button"
+  ],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Empezar ahora"
+    },
+    "loadingLabel": {
+      "type": "text",
+      "label": "Etiqueta cargando",
+      "default": "Iniciando…"
+    },
+    "successLabel": {
+      "type": "text",
+      "label": "Etiqueta éxito",
+      "default": "¡Vamos!"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "showRocket": {
+      "type": "boolean",
+      "label": "Mostrar cohete",
+      "default": true
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "gradient",
+        "solid",
+        "outline"
+      ],
+      "default": "gradient"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

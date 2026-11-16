@@ -1,0 +1,46 @@
+{
+  "name": "cta-hero-block",
+  "title": "CTA Hero Block",
+  "description": "Engaging hero section with email signup, video preview, and social proof",
+  "library": "uitripled",
+  "categories": [
+    "hero",
+    "testimonial",
+    "cta"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CTAHeroBlock",
+  "files": [
+    "cta-hero-block.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

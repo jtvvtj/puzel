@@ -1,0 +1,63 @@
+id: flarum__flarum
+name: flarum
+owner: flarum
+repo: flarum/flarum
+url: https://github.com/flarum/flarum
+homepage: https://flarum.org
+description: Simple forum software for building great communities.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack:
+  - laravel
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 16443
+  forks: 1678
+  openIssues: 0
+  pushedAt: 2026-11-06T21:34:42Z
+  createdAt: 2014-12-30T11:13:08Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-10-09T18:15:31Z
+  defaultBranch: 2.x
+  headSha: 0e4cfab174a02b1974ae212f88883b5ae871c72a
+  isTemplate: false
+  topics:
+    - php
+    - forum
+    - flarum
+    - laravel
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 21
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:09.512Z

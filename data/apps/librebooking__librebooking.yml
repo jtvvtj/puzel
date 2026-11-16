@@ -1,0 +1,71 @@
+id: librebooking__librebooking
+name: librebooking
+owner: LibreBooking
+repo: LibreBooking/librebooking
+url: https://github.com/LibreBooking/librebooking
+homepage: https://librebooking.readthedocs.io/
+description: LibreBooking is an open-source resource scheduling solution. It provides a flexible, mobile-friendly, and extensible interface for organizations to manage resource reservations. The "develop" branch contains the latest code of the project.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 848
+  forks: 400
+  openIssues: 30
+  pushedAt: 2026-11-13T17:04:14Z
+  createdAt: 2020-10-15T13:45:05Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Smarty
+    - JavaScript
+    - Go Template
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v7.2.0
+    publishedAt: 2026-11-03T16:22:20Z
+  defaultBranch: main
+  headSha: 9d2a4243f4d0fa36f4e17bc5ee071b89eb1edf33
+  isTemplate: false
+  topics:
+    - resource-management
+    - scheduler
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 371
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 10.2
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:49.703Z

@@ -1,0 +1,85 @@
+id: labtether__labtether
+name: labtether
+owner: labtether
+repo: labtether/labtether
+url: https://github.com/labtether/labtether
+homepage: https://labtether.com
+description: LabTether
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 126
+  forks: 5
+  openIssues: 1
+  pushedAt: 2026-11-13T22:24:22Z
+  createdAt: 2026-03-22T07:48:07Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - CSS
+    - JavaScript
+    - PLpgSQL
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-11-11T22:30:21Z
+  defaultBranch: main
+  headSha: 677b4fcfc94ed7f558e1f1dbde3168545079af0d
+  isTemplate: false
+  topics:
+    - ai-agent
+    - devops
+    - docker
+    - homelab
+    - infrastructure
+    - mcp
+    - monitoring
+    - observability
+    - proxmox
+    - remote-access
+    - selfhosted
+    - truenas
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 5
+    deps: 507
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 3.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:12.879Z

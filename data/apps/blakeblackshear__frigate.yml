@@ -1,0 +1,85 @@
+id: blakeblackshear__frigate
+name: frigate
+owner: blakeblackshear
+repo: blakeblackshear/frigate
+url: https://github.com/blakeblackshear/frigate
+homepage: https://frigate.video
+description: NVR with realtime local object detection for IP cameras
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+  - iot
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 37449
+  forks: 3831
+  openIssues: 69
+  pushedAt: 2026-11-13T16:51:17Z
+  createdAt: 2019-01-26T13:52:38Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - CSS
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v0.18.2
+    publishedAt: 2026-10-15T22:41:47Z
+  defaultBranch: dev
+  headSha: 0e3dca5915ca22d0d9b7b2e8effbc0c96ad8e5a3
+  isTemplate: false
+  topics:
+    - rtsp
+    - realtime
+    - tensorflow
+    - google-coral
+    - mqtt
+    - nvr
+    - camera
+    - home-assistant
+    - object-detection
+    - ai
+    - homeautomation
+    - home-automation
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 24
+    total: 76
+    deps: 1888
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 24
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:15.399Z

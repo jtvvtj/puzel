@@ -1,0 +1,42 @@
+{
+  "name": "morphing-discovery-bar",
+  "title": "Morphing Discovery Bar",
+  "description": "A category tab bar that morphs into a search field, with a sliding active indicator and smooth layout animations.",
+  "library": "watermelon",
+  "categories": [
+    "input",
+    "tabs",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MorphingDiscoveryBar",
+  "files": [
+    "morphing-discovery-bar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

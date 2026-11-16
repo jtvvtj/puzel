@@ -1,0 +1,69 @@
+{
+  "name": "inventory-04",
+  "title": "Inventory 04",
+  "description": "One item's stock day by day at its current demand, with incoming orders, the reorder point and when it runs out.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Inventory4",
+  "files": [
+    "inventory-04.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/chart",
+    "dashboardblocks/chart-panel",
+    "dashboardblocks/inventory",
+    "shadcn/card"
+  ],
+  "props": {
+    "dailyDemand": {
+      "type": "number"
+    },
+    "description": {
+      "type": "text"
+    },
+    "horizon": {
+      "type": "number"
+    },
+    "onHand": {
+      "type": "number"
+    },
+    "product": {
+      "type": "text"
+    },
+    "reorderPoint": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

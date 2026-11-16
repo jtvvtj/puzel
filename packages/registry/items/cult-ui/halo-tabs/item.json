@@ -1,0 +1,40 @@
+{
+  "name": "halo-tabs",
+  "title": "Halo Tabs",
+  "description": "Base UI tabs with gradient indicator: underline or pill variant aligned with Halo Card rim colors",
+  "library": "cult-ui",
+  "categories": [
+    "tabs",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HaloTabs",
+  "files": [
+    "halo-tabs.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/halo-tabs",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,81 @@
+id: huginn__huginn
+name: huginn
+owner: huginn
+repo: huginn/huginn
+url: https://github.com/huginn/huginn
+homepage: null
+description: Create agents that monitor and act on your behalf.  Your agents are standing by!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - rails
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 50532
+  forks: 4356
+  openIssues: 608
+  pushedAt: 2026-11-09T01:28:46Z
+  createdAt: 2013-03-10T06:00:31Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - HTML
+    - JavaScript
+    - Shell
+    - SCSS
+    - Dockerfile
+  latestRelease:
+    tag: v2026.11.09
+    publishedAt: 2026-11-09T01:48:50Z
+  defaultBranch: master
+  headSha: 639c050b2bf4e14ef9983012af99dfc1dc68b334
+  isTemplate: false
+  topics:
+    - automation
+    - notifications
+    - scraper
+    - webscraping
+    - feedgenerator
+    - rss
+    - agent
+    - monitoring
+    - feed
+    - huginn
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6.1
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 11
+    deps: 375
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 92
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:03.999Z

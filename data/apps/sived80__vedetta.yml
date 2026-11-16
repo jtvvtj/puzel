@@ -1,0 +1,83 @@
+id: sived80__vedetta
+name: vedetta
+owner: Sived80
+repo: Sived80/vedetta
+url: https://github.com/Sived80/vedetta
+homepage: https://sived80.github.io/vedetta/
+description: "Home Assistant app: a local network scanner that finds, recognizes and explains every device on your LAN (name, brand, model, presence, latency). No cloud, no accounts."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - iot
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 107
+  forks: 5
+  openIssues: 3
+  pushedAt: 2026-11-13T22:48:08Z
+  createdAt: 2026-10-05T16:58:56Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v0.13.2
+    publishedAt: 2026-11-13T10:11:05Z
+  defaultBranch: main
+  headSha: d41e2ba6225f285dbea93caae615d61ef070ea83
+  isTemplate: false
+  topics:
+    - device-discovery
+    - device-fingerprinting
+    - hassio
+    - hassio-addons
+    - home-assistant
+    - home-assistant-addon
+    - home-assistant-addons
+    - homeassistant
+    - homeassistant-addons
+    - iot
+    - lan
+    - mdns
+    - mqtt
+    - network-monitor
+    - network-scanner
+    - nmap
+    - presence-detection
+    - privacy
+    - self-hosted
+    - smart-home
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.9
+  scorecardDate: 2026-11-13T20:14:46Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 2.8
+  recency: 20
+  scorecard: 8.9
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:51.178Z

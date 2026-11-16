@@ -1,0 +1,57 @@
+{
+  "name": "hero-parallax",
+  "title": "Hero Parallax",
+  "description": "Rows of product cards slide sideways in opposite directions as the hero scrolls",
+  "library": "cnippet",
+  "categories": [
+    "hero",
+    "carousel",
+    "scroll"
+  ],
+  "tags": [
+    "scroll animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HeroParallax",
+  "files": [
+    "hero-parallax.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "rows": {
+      "type": "number"
+    },
+    "distance": {
+      "type": "number"
+    },
+    "cardClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/hero-parallax",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

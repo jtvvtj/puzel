@@ -1,0 +1,85 @@
+id: eduwxyz__tucano
+name: tucano
+owner: eduwxyz
+repo: eduwxyz/tucano
+url: https://github.com/eduwxyz/tucano
+homepage: https://tucano.sh
+description: Your team of AI agents, on your Mac, Windows or Linux. Agents that talk in channels, write code, review each other and use your tools, on the Claude Code, Codex, OpenCode or Pi you already have. Anything that touches the real world waits for your yes.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 404
+  forks: 73
+  openIssues: 93
+  pushedAt: 2026-11-14T01:12:17Z
+  createdAt: 2026-10-28T04:27:38Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - HTML
+    - JavaScript
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v0.2.29
+    publishedAt: 2026-11-14T00:44:28Z
+  defaultBranch: main
+  headSha: 68cf5da1cb5a1f589926ac819c46d9ffd7645988
+  isTemplate: false
+  topics:
+    - agent-team
+    - ai-agents
+    - claude-code
+    - codex
+    - electron
+    - local-first
+    - macos
+    - mcp
+    - multi-agent
+    - agentic-ai
+    - ai-assistant
+    - cursor
+    - grok
+    - grok-bot-alternative
+    - linux
+    - openclaw-alternative
+    - opencode
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 7.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:52.617Z

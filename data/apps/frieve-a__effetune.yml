@@ -1,0 +1,89 @@
+id: frieve-a__effetune
+name: effetune
+owner: Frieve-A
+repo: Frieve-A/effetune
+url: https://github.com/Frieve-A/effetune
+homepage: https://effetune.frieve.com/
+description: "Free real-time audio effects for music listening: EQ, tube amp, AM radio, visualizer, and 100+ more. Web/PWA, desktop, Chrome/Edge extension, VST3."
+kind: app
+platforms:
+  - desktop
+categories:
+  - media
+stack:
+  - electron
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 157
+  forks: 20
+  openIssues: 12
+  pushedAt: 2026-11-12T17:42:09Z
+  createdAt: 2025-02-02T11:30:19Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - C++
+    - Python
+    - CSS
+    - Java
+    - HTML
+  latestRelease:
+    tag: v2.18.1
+    publishedAt: 2026-11-13T00:59:51Z
+  defaultBranch: main
+  headSha: 7de52ecc9158888dd437411aed438894d2ab2d1a
+  isTemplate: false
+  topics:
+    - audio
+    - dsp
+    - effector
+    - music
+    - music-player
+    - audio-effects
+    - audio-visualizer
+    - audiophile
+    - electron
+    - equalizer
+    - headphones
+    - parametric-eq
+    - pwa
+    - room-correction
+    - vst3
+    - web-audio
+    - webassembly
+    - abx-test
+    - autoeq
+    - browser-extension
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 7
+    deps: 448
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 4.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:52:06.003Z

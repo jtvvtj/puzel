@@ -1,0 +1,82 @@
+id: simplex-chat__simplex-chat
+name: simplex-chat
+owner: simplex-chat
+repo: simplex-chat/simplex-chat
+url: https://github.com/simplex-chat/simplex-chat
+homepage: https://simplex.chat
+description: SimpleX - the first messaging network operating without user identifiers of any kind - 100% private by design! iOS, Android and desktop apps 📱!
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - chat
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - open-source-ios-apps
+metrics:
+  stars: 19692
+  forks: 1319
+  openIssues: 1031
+  pushedAt: 2026-11-13T23:40:02Z
+  createdAt: 2019-12-21T09:50:09Z
+  primaryLanguage: Haskell
+  languages:
+    - Haskell
+    - Kotlin
+    - Swift
+    - TypeScript
+    - Python
+    - HTML
+  latestRelease:
+    tag: v7.1.2
+    publishedAt: 2026-11-07T13:25:47Z
+  defaultBranch: stable
+  headSha: ec46571ef5c1e375040c50836c3e3579b4e44515
+  isTemplate: false
+  topics:
+    - chat
+    - protocol
+    - e2ee
+    - privacy
+    - haskell
+    - security
+    - messaging
+    - encryption
+    - double-ratchet
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 9
+    total: 31
+    deps: 502
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 21.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:15.943Z

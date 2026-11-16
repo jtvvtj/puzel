@@ -1,0 +1,48 @@
+{
+  "name": "page-header-03",
+  "title": "Page Header 03",
+  "description": "A record header with a back link, a photo, the record's key numbers in a row and a menu for less common actions such as delete.",
+  "library": "dashboardblocks",
+  "categories": [
+    "menu",
+    "navigation",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PageHeader3",
+  "files": [
+    "page-header-03.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/page-header",
+    "dashboardblocks/status-label",
+    "shadcn/avatar",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

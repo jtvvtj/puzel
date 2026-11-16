@@ -1,0 +1,53 @@
+{
+  "name": "alert-dialog",
+  "title": "Alert Dialog",
+  "description": "Diálogo de confirmación modal que no se cierra al tocar el fondo, con acción y cancelar.",
+  "library": "rn-reusables",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "AlertDialog",
+  "files": [
+    "alert-dialog.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "rn-reusables/text",
+    "rn-reusables/button"
+  ],
+  "props": {
+    "defaultOpen": {
+      "type": "boolean",
+      "label": "Abierto al inicio",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactnativereusables.com/docs/components/alert-dialog",
+    "repo": "https://github.com/founded-labs/react-native-reusables",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Founded Labs (React Native Reusables)",
+    "attribution": "Port a StyleSheet (sin NativeWind) de Founded Labs (React Native Reusables), licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "input-yaya12085-cowardly-jellyfish-9",
+  "title": "Campo Cowardly Jellyfish",
+  "description": "Campo de Uiverse.io creado por Yaya12085. Etiquetas: form, input, file upload, tailwind, file, tailwind file.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "input",
+    "file upload",
+    "tailwind",
+    "file",
+    "tailwind file"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputYaya12085CowardlyJellyfish9",
+  "files": [
+    "input-yaya12085-cowardly-jellyfish-9.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Picture"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Yaya12085/cowardly-jellyfish-9",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Yaya12085",
+    "attribution": "From Uiverse.io by Yaya12085"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

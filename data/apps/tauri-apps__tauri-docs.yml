@@ -1,0 +1,72 @@
+id: tauri-apps__tauri-docs
+name: tauri-docs
+owner: tauri-apps
+repo: tauri-apps/tauri-docs
+url: https://github.com/tauri-apps/tauri-docs
+homepage: https://tauri.app
+description: The source for all Tauri project documentation.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - docs
+stack:
+  - astro
+  - tauri
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1147
+  forks: 899
+  openIssues: 141
+  pushedAt: 2026-11-14T02:51:59Z
+  createdAt: 2020-03-09T00:22:43Z
+  primaryLanguage: MDX
+  languages:
+    - MDX
+    - TypeScript
+    - Astro
+    - JavaScript
+    - SCSS
+    - CSS
+  latestRelease: null
+  defaultBranch: v2
+  headSha: ed0786ec86699e4ffd08f3234e37aa125becb9eb
+  isTemplate: false
+  topics:
+    - documentation
+    - tauri
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 13
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 11.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:24.188Z

@@ -1,0 +1,79 @@
+id: home-assistant__android
+name: android
+owner: home-assistant
+repo: home-assistant/android
+url: https://github.com/home-assistant/android
+homepage: https://companion.home-assistant.io/
+description: Home Assistant Companion for Android
+kind: app
+platforms:
+  - android
+categories:
+  - iot
+stack:
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - top
+  - github-search
+metrics:
+  stars: 4049
+  forks: 1148
+  openIssues: 422
+  pushedAt: 2026-11-13T21:11:42Z
+  createdAt: 2019-04-02T05:52:50Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - C++
+    - CMake
+    - Ruby
+    - Shell
+    - C
+  latestRelease:
+    tag: 2026.11.1
+    publishedAt: 2026-11-02T07:53:42Z
+  defaultBranch: main
+  headSha: 6f48337910158c5ca1a3965e499143114bd6a3d3
+  isTemplate: false
+  topics:
+    - kotlin
+    - home-assistant
+    - home-automation
+    - open-source-app
+    - android
+    - hacktoberfest
+    - automotive
+    - compose
+    - wear
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6.8
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 4
+    total: 14
+    deps: 1213
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 10.2
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -9
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:14.948Z

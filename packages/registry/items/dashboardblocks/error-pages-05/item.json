@@ -1,0 +1,59 @@
+{
+  "name": "error-pages-05",
+  "title": "Error Pages 05",
+  "description": "A signed-out page saying why the session ended and whether unsaved work was kept, with a sign-in link back to the same page.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ErrorPages5",
+  "files": [
+    "error-pages-05.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/error-pages",
+    "shadcn/button"
+  ],
+  "props": {
+    "email": {
+      "type": "text"
+    },
+    "idleMinutes": {
+      "type": "number"
+    },
+    "returnTo": {
+      "type": "text"
+    },
+    "savedDraft": {
+      "type": "boolean"
+    },
+    "signInHref": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

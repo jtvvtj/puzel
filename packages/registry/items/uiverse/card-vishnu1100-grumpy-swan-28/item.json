@@ -1,0 +1,48 @@
+{
+  "name": "card-vishnu1100-grumpy-swan-28",
+  "title": "Tarjeta Grumpy Swan",
+  "description": "Tarjeta de Uiverse.io creado por vishnu1100. Etiquetas: glassmorphism, card, checkbox, input, toggle switch, css effect, buttons, multicolor.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "card",
+    "checkbox",
+    "input",
+    "toggle switch",
+    "css effect",
+    "buttons",
+    "multicolor"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardVishnu1100GrumpySwan28",
+  "files": [
+    "card-vishnu1100-grumpy-swan-28.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vishnu1100/grumpy-swan-28",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vishnu1100",
+    "attribution": "From Uiverse.io by vishnu1100"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

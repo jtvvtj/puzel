@@ -1,0 +1,77 @@
+id: duobaseio__forui
+name: forui
+owner: duobaseio
+repo: duobaseio/forui
+url: https://github.com/duobaseio/forui
+homepage: https://forui.dev
+description: Duobase's Flutter UI library
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - flutter
+  - shadcn
+  - tailwind
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 2432
+  forks: 143
+  openIssues: 45
+  pushedAt: 2026-11-14T04:08:03Z
+  createdAt: 2024-02-25T08:51:32Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - C++
+    - HTML
+    - Makefile
+    - CMake
+    - Swift
+  latestRelease:
+    tag: forui/0.27.7
+    publishedAt: 2026-10-26T04:59:28Z
+  defaultBranch: main
+  headSha: c4f831854c3f41ec79af23bf3467ae4f6819f870
+  isTemplate: false
+  topics:
+    - flutter
+    - flutter-package
+    - flutter-ui
+    - shadcn-ui
+    - shadcnui
+    - shadcn
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 5
+    total: 11
+    deps: 1114
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 14.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -5
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:31.586Z

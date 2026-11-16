@@ -1,0 +1,83 @@
+id: ateymoori__oh-my-android
+name: oh-my-android
+owner: ateymoori
+repo: ateymoori/oh-my-android
+url: https://github.com/ateymoori/oh-my-android
+homepage: https://royan.se/work/oh-my-android/
+description: "Free ADB GUI and Android Emulator control panel for macOS. One click for dark mode, font scale, RTL and pseudo-locales, TalkBack, layout bounds, network speed and GPS: no adb commands. Layout Inspector in dp for any app (Compose and Views) with Figma overlay and TalkBack-order audit. Plus an MCP server for AI agents."
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - devtools
+  - ai
+stack:
+  - swiftui
+  - kotlin-android
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 151
+  forks: 11
+  openIssues: 3
+  pushedAt: 2026-11-14T06:17:51Z
+  createdAt: 2026-09-24T08:31:01Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Shell
+    - Python
+  latestRelease:
+    tag: v0.4.6
+    publishedAt: 2026-10-19T18:55:20Z
+  defaultBranch: main
+  headSha: 9f37391eef056c0e6a45327b56670f200bb62460
+  isTemplate: false
+  topics:
+    - accessibility
+    - adb
+    - android
+    - android-emulator
+    - developer-tools
+    - macos
+    - android-studio
+    - macos-app
+    - mcp
+    - mcp-server
+    - claude-code
+    - mobile-testing
+    - android-development
+    - android-testing
+    - android-tools
+    - dark-mode
+    - emulator
+    - jetpack-compose
+    - localization
+    - rtl
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:00.450Z

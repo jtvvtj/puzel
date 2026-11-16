@@ -1,0 +1,41 @@
+{
+  "name": "loader-abrahamcalsin-hot-lionfish-16",
+  "title": "Loader Hot Lionfish",
+  "description": "Loader de Uiverse.io creado por abrahamcalsin. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAbrahamcalsinHotLionfish16",
+  "files": [
+    "loader-abrahamcalsin-hot-lionfish-16.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/abrahamcalsin/hot-lionfish-16",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "abrahamcalsin",
+    "attribution": "From Uiverse.io by abrahamcalsin"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

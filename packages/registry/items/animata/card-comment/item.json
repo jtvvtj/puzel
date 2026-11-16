@@ -1,0 +1,52 @@
+{
+  "name": "card-comment",
+  "title": "Card Comment",
+  "description": "A Skeleton of Comment Card",
+  "library": "animata",
+  "categories": [
+    "card",
+    "loader"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "card-comment.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "commenter": {
+      "type": "text",
+      "label": "Commenter",
+      "default": "Anna "
+    },
+    "replier": {
+      "type": "text",
+      "label": "Replier",
+      "default": "Sumana"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/card-comment",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (Abishkardhenga)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

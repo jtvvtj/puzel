@@ -1,0 +1,72 @@
+id: open-meteo__open-meteo
+name: open-meteo
+owner: open-meteo
+repo: open-meteo/open-meteo
+url: https://github.com/open-meteo/open-meteo
+homepage: https://open-meteo.com
+description: Free Weather Forecast API for non-commercial use
+kind: app
+platforms:
+  - web
+  - ios
+  - server
+categories: []
+stack:
+  - swiftui
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6660
+  forks: 479
+  openIssues: 136
+  pushedAt: 2026-11-13T22:00:21Z
+  createdAt: 2021-06-24T09:48:38Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - C
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: 1.8.0
+    publishedAt: 2026-11-03T17:22:43Z
+  defaultBranch: main
+  headSha: b485547236a73d528b721f448d5d19a1b6bd15c5
+  isTemplate: false
+  topics:
+    - weather-api
+    - weather
+    - weather-forecast
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 38
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 17.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:09.199Z

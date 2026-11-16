@@ -1,0 +1,38 @@
+{
+  "name": "ex-thresholds-heatmap-chart",
+  "title": "Ex Thresholds Heatmap Chart",
+  "description": "Componente Ex Thresholds Heatmap Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilExampleHeatmapChart",
+  "files": [
+    "ex-thresholds-heatmap-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/recharts-heatmap-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

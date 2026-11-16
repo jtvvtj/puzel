@@ -1,0 +1,81 @@
+id: uptrace__uptrace
+name: uptrace
+owner: uptrace
+repo: uptrace/uptrace
+url: https://github.com/uptrace/uptrace
+homepage: https://uptrace.dev/get/hosted/open-source-apm
+description: "Open source APM: OpenTelemetry traces, metrics, and logs"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 4313
+  forks: 225
+  openIssues: 36
+  pushedAt: 2026-11-12T14:29:05Z
+  createdAt: 2021-12-22T11:53:18Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - TypeScript
+    - HTML
+    - Python
+    - Shell
+  latestRelease:
+    tag: v2.1.0-rc.3
+    publishedAt: 2026-11-12T13:42:40Z
+  defaultBranch: master
+  headSha: 060d1cf0d50b5e6f98db7b20f75bb88133dc9572
+  isTemplate: false
+  topics:
+    - monitoring
+    - opentelemetry
+    - distributed-tracing
+    - clickhouse
+    - golang
+    - performance-monitoring
+    - tracing
+    - apm
+    - metrics
+    - observability
+    - application-monitoring
+    - logs
+    - self-hosted
+    - vue
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 16.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:02.813Z

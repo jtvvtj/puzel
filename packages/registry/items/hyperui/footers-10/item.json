@@ -1,0 +1,48 @@
+{
+  "name": "footers-10",
+  "title": "Footer: Inline with logo and copyright",
+  "description": "Footer de HyperUI (Footers). Inline with logo and copyright",
+  "library": "hyperui",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "footers"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footers10",
+  "files": [
+    "footers-10.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Incidunt consequuntur amet culpa cum itaque neque."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/footers",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

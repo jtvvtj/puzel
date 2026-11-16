@@ -1,0 +1,86 @@
+id: zenolab124__monet
+name: monet
+owner: zenolab124
+repo: zenolab124/monet
+url: https://github.com/zenolab124/monet
+homepage: https://github.com/zenolab124/monet/releases
+description: Monet — Multi-engine mission control for coding agents (Claude Code and Codex today). Browse, search, and drive your agent sessions from a native desktop app.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+  - ai
+  - files
+stack:
+  - vue
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 283
+  forks: 10
+  openIssues: 4
+  pushedAt: 2026-11-04T12:50:21Z
+  createdAt: 2026-04-10T19:19:51Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Vue
+    - TypeScript
+    - JavaScript
+    - Swift
+    - Shell
+  latestRelease:
+    tag: v2.3.0
+    publishedAt: 2026-10-29T03:19:23Z
+  defaultBranch: main
+  headSha: 196a8f6edd10a2e5519a148c93c79be5986813e3
+  isTemplate: false
+  topics:
+    - anthropic
+    - claude
+    - claude-code
+    - desktop-app
+    - macos
+    - rust
+    - session-manager
+    - tauri
+    - vue
+    - agents
+    - ai-agent
+    - developer-tools
+    - llm
+    - mcp
+    - mcp-server
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 6.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:28.482Z

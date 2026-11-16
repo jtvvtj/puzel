@@ -1,0 +1,89 @@
+id: skeletonlabs__skeleton
+name: skeleton
+owner: skeletonlabs
+repo: skeletonlabs/skeleton
+url: https://github.com/skeletonlabs/skeleton
+homepage: https://skeleton.dev
+description: Skeleton is an adaptive design system powered by Tailwind CSS.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - astro
+  - sveltekit
+  - svelte
+  - react
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 6090
+  forks: 391
+  openIssues: 30
+  pushedAt: 2026-11-13T10:32:14Z
+  createdAt: 2022-02-23T16:04:46Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - CSS
+    - MDX
+    - Astro
+    - JavaScript
+  latestRelease:
+    tag: "@skeletonlabs/skeleton-svelte@5.0.4"
+    publishedAt: 2026-11-08T16:54:45Z
+  defaultBranch: main
+  headSha: 86ed0f39038a5c7870ab57c757f733c0501ee5fb
+  isTemplate: false
+  topics:
+    - components
+    - svelte
+    - nextjs
+    - react
+    - astro
+    - components-library
+    - design
+    - design-system
+    - sveltekit
+    - tailwindcss
+    - vite
+    - a11y
+    - accessibility
+    - user-interface
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 5
+    deps: 1003
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 17.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:17.226Z

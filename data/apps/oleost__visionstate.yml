@@ -1,0 +1,86 @@
+id: oleost__visionstate
+name: VisionState
+owner: oleost
+repo: oleost/VisionState
+url: https://github.com/oleost/VisionState
+homepage: null
+description: "Turn your cameras into Home Assistant sensors with a local AI: garage door open/closed, people and cars, water, gas and power meters read by any camera or ESP32-CAM. 100% local, any CPU."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+  - iot
+stack:
+  - svelte
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 204
+  forks: 10
+  openIssues: 4
+  pushedAt: 2026-11-12T16:03:03Z
+  createdAt: 2026-09-28T21:58:32Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Svelte
+    - TypeScript
+    - Shell
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v0.14.0
+    publishedAt: 2026-11-05T15:12:31Z
+  defaultBranch: main
+  headSha: c462b83d6327453288cde5516bfbf522fd88d3ed
+  isTemplate: false
+  topics:
+    - computer-vision
+    - home-assistant
+    - home-assistant-addon
+    - image-classification
+    - mqtt
+    - dinov2
+    - frigate
+    - home-assistant-app
+    - onnx
+    - self-hosted
+    - energy-meter
+    - esp32-cam
+    - esphome
+    - face-recognition
+    - gas-meter
+    - meter-reading
+    - object-detection
+    - ocr
+    - water-meter
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:25.447Z

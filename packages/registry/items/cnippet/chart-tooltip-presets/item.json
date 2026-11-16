@@ -1,0 +1,48 @@
+{
+  "name": "chart-tooltip-presets",
+  "title": "Chart Tooltip Presets",
+  "description": "Tooltip layouts for the chart primitive: totals, sorted list and previous-period comparison",
+  "library": "cnippet",
+  "categories": [
+    "chart",
+    "feedback",
+    "list"
+  ],
+  "tags": [
+    "chart tooltip presets"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartTooltipTotal",
+  "files": [
+    "chart-tooltip-presets.tsx",
+    "chart-utils.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "cnippet/chart"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/chart-tooltip-presets",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

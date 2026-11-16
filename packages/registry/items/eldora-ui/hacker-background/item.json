@@ -1,0 +1,47 @@
+{
+  "name": "hacker-background",
+  "title": "Hacker Background",
+  "description": "A hacker background component.",
+  "library": "eldora-ui",
+  "categories": [
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HackerBackground",
+  "files": [
+    "hacker-background.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "color": {
+      "type": "color"
+    },
+    "fontSize": {
+      "type": "number"
+    },
+    "speed": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/docs/components/hacker-background",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

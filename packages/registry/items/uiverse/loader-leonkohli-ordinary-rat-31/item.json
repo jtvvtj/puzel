@@ -1,0 +1,44 @@
+{
+  "name": "loader-leonkohli-ordinary-rat-31",
+  "title": "Loader Ordinary Rat",
+  "description": "Loader de Uiverse.io creado por LeonKohli. Etiquetas: gradient, loader, rounded, gradients.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "loader",
+    "rounded",
+    "gradients"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderLeonkohliOrdinaryRat31",
+  "files": [
+    "loader-leonkohli-ordinary-rat-31.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/LeonKohli/ordinary-rat-31",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LeonKohli",
+    "attribution": "From Uiverse.io by LeonKohli"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

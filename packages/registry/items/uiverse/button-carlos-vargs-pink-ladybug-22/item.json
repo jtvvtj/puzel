@@ -1,0 +1,44 @@
+{
+  "name": "button-carlos-vargs-pink-ladybug-22",
+  "title": "Botón Pink Ladybug",
+  "description": "Botón de Uiverse.io creado por Carlos-vargs. Etiquetas: button, animated, video, play.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "animated",
+    "video",
+    "play"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonCarlosVargsPinkLadybug22",
+  "files": [
+    "button-carlos-vargs-pink-ladybug-22.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Carlos-vargs/pink-ladybug-22",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Carlos-vargs",
+    "attribution": "From Uiverse.io by Carlos-vargs"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

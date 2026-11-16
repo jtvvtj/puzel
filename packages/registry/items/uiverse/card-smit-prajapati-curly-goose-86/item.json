@@ -1,0 +1,53 @@
+{
+  "name": "card-smit-prajapati-curly-goose-86",
+  "title": "Tarjeta Curly Goose",
+  "description": "Tarjeta de Uiverse.io creado por Smit-Prajapati. Etiquetas: card, sci-fi, cool card, cardhover, card animation, card hover, card design.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "sci-fi",
+    "cool card",
+    "cardhover",
+    "card animation",
+    "card hover",
+    "card design"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSmitPrajapatiCurlyGoose86",
+  "files": [
+    "card-smit-prajapati-curly-goose-86.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "TITLE"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Smit-Prajapati/curly-goose-86",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Smit-Prajapati",
+    "attribution": "From Uiverse.io by Smit-Prajapati"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

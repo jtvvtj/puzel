@@ -1,0 +1,142 @@
+{
+  "name": "icon",
+  "title": "Icon",
+  "description": "Ícono con color del tema: glifos básicos sin dependencias o cualquier componente de ícono vía `as`.",
+  "library": "rn-reusables",
+  "categories": [
+    "icon"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Icon",
+  "files": [
+    "icon.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "rn-reusables/text"
+  ],
+  "props": {
+    "name": {
+      "type": "select",
+      "label": "Ícono",
+      "default": "heart",
+      "options": [
+        {
+          "label": "heart",
+          "value": "heart"
+        },
+        {
+          "label": "star",
+          "value": "star"
+        },
+        {
+          "label": "check",
+          "value": "check"
+        },
+        {
+          "label": "x",
+          "value": "x"
+        },
+        {
+          "label": "plus",
+          "value": "plus"
+        },
+        {
+          "label": "search",
+          "value": "search"
+        },
+        {
+          "label": "settings",
+          "value": "settings"
+        },
+        {
+          "label": "bell",
+          "value": "bell"
+        },
+        {
+          "label": "home",
+          "value": "home"
+        },
+        {
+          "label": "user",
+          "value": "user"
+        },
+        {
+          "label": "mail",
+          "value": "mail"
+        },
+        {
+          "label": "calendar",
+          "value": "calendar"
+        },
+        {
+          "label": "trash",
+          "value": "trash"
+        },
+        {
+          "label": "edit",
+          "value": "edit"
+        },
+        {
+          "label": "share",
+          "value": "share"
+        },
+        {
+          "label": "download",
+          "value": "download"
+        },
+        {
+          "label": "info",
+          "value": "info"
+        },
+        {
+          "label": "alert",
+          "value": "alert"
+        },
+        {
+          "label": "menu",
+          "value": "menu"
+        }
+      ]
+    },
+    "size": {
+      "type": "number",
+      "label": "Tamaño",
+      "default": 24,
+      "min": 10,
+      "max": 96
+    },
+    "color": {
+      "type": "color",
+      "label": "Color",
+      "default": "#e7000b"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactnativereusables.com/docs/components/icon",
+    "repo": "https://github.com/founded-labs/react-native-reusables",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Founded Labs (React Native Reusables)",
+    "attribution": "Port a StyleSheet (sin NativeWind) de Founded Labs (React Native Reusables), licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

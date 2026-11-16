@@ -1,0 +1,93 @@
+id: posthog__posthog
+name: posthog
+owner: PostHog
+repo: PostHog/posthog
+url: https://github.com/PostHog/posthog
+homepage: https://posthog.com
+description: ":hedgehog: PostHog is the leading platform for building self-driving products. Our developer tools – AI observability, analytics, session replay, flags, experiments, error tracking, logs, and more – capture all the context agents need to diagnose problems, uncover opportunities, and ship fixes. Steer it all from Slack, web, desktop, or the MCP."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - devtools
+  - ai
+  - forms
+stack:
+  - react
+  - django
+  - tailwind
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 40775
+  forks: 3636
+  openIssues: 3355
+  pushedAt: 2026-11-14T00:22:21Z
+  createdAt: 2020-01-23T22:46:58Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Rust
+    - HCL
+    - JavaScript
+    - Go
+  latestRelease:
+    tag: desktop-v0.61.1039
+    publishedAt: 2026-11-13T17:38:54Z
+  defaultBranch: master
+  headSha: 9050d5822cf13e3b68ffc774a8c5641a1d0966c4
+  isTemplate: false
+  topics:
+    - analytics
+    - python
+    - react
+    - javascript
+    - typescript
+    - ab-testing
+    - experiments
+    - feature-flags
+    - session-replay
+    - ai-analytics
+    - cdp
+    - data-warehouse
+    - product-analytics
+    - surveys
+    - web-analytics
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 47
+    criticalUnfixed: 0
+    high: 305
+    total: 1134
+    deps: 8900
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 24.3
+  recency: 20
+  scorecard: 6.9
+  ci: 6
+  license: 3
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.841Z

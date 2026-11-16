@@ -1,0 +1,85 @@
+id: moollaza__repo-remover
+name: repo-remover
+owner: moollaza
+repo: moollaza/repo-remover
+url: https://github.com/moollaza/repo-remover
+homepage: https://reporemover.xyz
+description: A web app that helps you archive and delete old/unused repos, quickly and easily.
+kind: app
+platforms:
+  - web
+categories:
+  - analytics
+stack:
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 393
+  forks: 75
+  openIssues: 3
+  pushedAt: 2026-10-01T06:28:25Z
+  createdAt: 2019-01-19T03:11:38Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v2.1.1
+    publishedAt: 2026-07-23T04:23:24Z
+  defaultBranch: main
+  headSha: 22018e2a6e29e5dd53172d34a5b17e5a62748d53
+  isTemplate: false
+  topics:
+    - github
+    - github-management
+    - repo-management
+    - fathom-analytics
+    - react
+    - react-router
+    - shadcn
+    - shadcn-ui
+    - tailwindcss
+    - vite
+    - vitest
+    - repository-archive
+    - repository-archiver
+    - repository-deleter
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 1
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 7.5
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:48.808Z

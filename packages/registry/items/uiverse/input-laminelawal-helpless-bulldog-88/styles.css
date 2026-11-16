@@ -1,0 +1,21 @@
+.tgh-uiverse-input-laminelawal-helpless-bulldog-88 .input {
+  padding: 10px;
+  width: 120px;
+  border: none;
+  outline: none;
+  border-radius: 5px;
+  box-shadow: 0 1px  gray;
+  font-size: 18px;
+  transition: width 0.3s;
+  font-family: Consolas,monaco,monospace;
+}
+
+.tgh-uiverse-input-laminelawal-helpless-bulldog-88 .input:focus {
+  outline: 1px solid blue;
+  box-shadow: none;
+  width: 230px;
+}
+
+.tgh-uiverse-input-laminelawal-helpless-bulldog-88 .input::placeholder {
+  color: blue;
+}

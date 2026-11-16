@@ -1,0 +1,77 @@
+id: polyackiy__camoufox-profile-manager
+name: camoufox-profile-manager
+owner: polyackiy
+repo: polyackiy/camoufox-profile-manager
+url: https://github.com/polyackiy/camoufox-profile-manager
+homepage: null
+description: Self-hosted antidetect browser profile manager on Camoufox — profiles that stay the same machine across sessions
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - nextjs
+  - fastapi
+  - typescript
+  - docker
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 92
+  forks: 26
+  openIssues: 6
+  pushedAt: 2026-11-06T14:48:26Z
+  createdAt: 2025-06-17T13:26:29Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - NSIS
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.7.0
+    publishedAt: 2026-11-06T15:07:52Z
+  defaultBranch: main
+  headSha: 7f6c8682c2a3c604d72267321a5a1114113c5540
+  isTemplate: false
+  topics:
+    - antidetect
+    - browser-automation
+    - browser-fingerprint
+    - camoufox
+    - fastapi
+    - firefox
+    - nextjs
+    - playwright
+    - privacy
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:38.548Z

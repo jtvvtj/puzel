@@ -1,0 +1,52 @@
+{
+  "name": "timeline-4",
+  "title": "Línea de tiempo 4",
+  "description": "Línea de tiempo de Mamba UI (componente timeline4), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "timeline"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Timeline4",
+  "files": [
+    "timeline-4.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Timeline"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Illum hic placeat unde porro, cupiditate nesciunt? Numquam debitis eligendi aspernatur mum."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/timeline",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

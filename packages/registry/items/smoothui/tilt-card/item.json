@@ -1,0 +1,67 @@
+{
+  "name": "tilt-card",
+  "title": "Tilt Card",
+  "description": "A TiltCard component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "card",
+    "3d"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "tilt-card.tsx",
+    "demo-fixtures.ts",
+    "people.ts",
+    "scenes.ts",
+    "cast.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "glare": {
+      "type": "boolean"
+    },
+    "glareOpacity": {
+      "type": "number"
+    },
+    "maxTilt": {
+      "type": "number"
+    },
+    "parallax": {
+      "type": "boolean"
+    },
+    "perspective": {
+      "type": "number"
+    },
+    "scale": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/tilt-card",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

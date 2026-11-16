@@ -1,0 +1,38 @@
+{
+  "name": "tailwind-image-accordion",
+  "title": "Tailwind Image Accordion",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "faq",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TailwindImageAccordion",
+  "files": [
+    "tailwind-image-accordion.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/tailwind-image-accordion",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

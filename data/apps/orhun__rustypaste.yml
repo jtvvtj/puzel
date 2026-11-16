@@ -1,0 +1,85 @@
+id: orhun__rustypaste
+name: rustypaste
+owner: orhun
+repo: orhun/rustypaste
+url: https://github.com/orhun/rustypaste
+homepage: https://blog.orhun.dev/blazingly-fast-file-sharing
+description: A minimal file upload/pastebin service.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+  - files
+stack:
+  - rust
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1214
+  forks: 94
+  openIssues: 18
+  pushedAt: 2026-11-13T16:11:53Z
+  createdAt: 2021-07-27T10:29:28Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.18.2
+    publishedAt: 2026-11-08T16:59:23Z
+  defaultBranch: master
+  headSha: 115f3bfe730dddbfab897bf09b900e7e45da3f3c
+  isTemplate: false
+  topics:
+    - rust
+    - pastebin
+    - pastebin-service
+    - paste-service
+    - file-upload
+    - file-upload-server
+    - file-upload-service
+    - file-sharing
+    - file-uploading
+    - upload
+    - upload-images
+    - upload-file
+    - multipart-uploads
+    - hacktoberfest
+    - rustypaste
+    - url-shortener
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.8
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 305
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 11.5
+  recency: 20
+  scorecard: 8.7
+  ci: 2
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:18.016Z

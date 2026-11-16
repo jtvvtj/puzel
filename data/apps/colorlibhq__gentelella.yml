@@ -1,0 +1,87 @@
+id: colorlibhq__gentelella
+name: gentelella
+owner: ColorlibHQ
+repo: ColorlibHQ/gentelella
+url: https://github.com/ColorlibHQ/gentelella
+homepage: https://gentelella.colorlib.com/
+description: Free admin dashboard template — vanilla JS, SCSS, Vite 8. No Bootstrap, no jQuery.
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 21569
+  forks: 6824
+  openIssues: 0
+  pushedAt: 2026-10-31T03:13:41Z
+  createdAt: 2015-05-15T06:57:27Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - JavaScript
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: v4.2.0
+    publishedAt: 2026-09-16T13:07:56Z
+  defaultBranch: master
+  headSha: 02936f9003baa8473aa39dadd4ce23b679961d53
+  isTemplate: false
+  topics:
+    - bootstrap
+    - dashboard
+    - admin-dashboard
+    - html
+    - html-template
+    - colorlib
+    - admin
+    - admin-dashboard-template
+    - admin-dashboard-ui
+    - admin-template
+    - admin-ui
+    - css
+    - dashboard-template
+    - dashboard-templates
+    - admin-panel
+    - bootstrap-admin-panel
+    - dark-mode
+    - scss
+    - vanilla-javascript
+    - vite
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 3
+    total: 11
+    deps: 253
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 22
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -8
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:22.805Z

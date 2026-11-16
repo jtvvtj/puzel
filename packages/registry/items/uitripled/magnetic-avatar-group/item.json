@@ -1,0 +1,48 @@
+{
+  "name": "magnetic-avatar-group",
+  "title": "Magnetic Avatar Group",
+  "description": "Stacked avatars that spread apart on hover showing tooltips",
+  "library": "uitripled",
+  "categories": [
+    "avatar",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MagneticAvatarGroup",
+  "files": [
+    "magnetic-avatar-group.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "maxVisible": {
+      "type": "number",
+      "label": "Avatares visibles",
+      "default": 4,
+      "min": 1,
+      "max": 4,
+      "step": 1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "cta2",
+  "title": "8-bit CTA2",
+  "description": "Persona use case cards with CTAs.",
+  "library": "8bitcn",
+  "categories": [
+    "cta",
+    "card"
+  ],
+  "tags": [
+    "cta"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CTA2",
+  "files": [
+    "cta2.tsx",
+    "badge.tsx",
+    "button.tsx",
+    "card.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "No matter what you're building"
+    },
+    "title": {
+      "type": "text",
+      "default": "Built For You"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/cta2",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

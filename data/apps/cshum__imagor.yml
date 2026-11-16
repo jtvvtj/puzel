@@ -1,0 +1,85 @@
+id: cshum__imagor
+name: imagor
+owner: cshum
+repo: cshum/imagor
+url: https://github.com/cshum/imagor
+homepage: https://imagor.net
+description: Fast, secure image processing server and Go library, using libvips
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4059
+  forks: 180
+  openIssues: 0
+  pushedAt: 2026-11-13T19:07:05Z
+  createdAt: 2021-05-15T13:04:01Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v1.10.4
+    publishedAt: 2026-11-13T16:34:59Z
+  defaultBranch: master
+  headSha: 8d9380585b890419adf5a24f6998ca9b64c8ac92
+  isTemplate: false
+  topics:
+    - docker
+    - jpeg
+    - png
+    - libvips
+    - resize-images
+    - crop-image
+    - watermark
+    - gif
+    - webp
+    - avif
+    - golang
+    - jxl
+    - image-processing
+    - image
+    - jpeg-xl
+    - image-server
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 64
+    total: 169
+    deps: 1473
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 6.3
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:53.630Z

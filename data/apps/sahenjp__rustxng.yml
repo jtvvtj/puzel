@@ -1,0 +1,83 @@
+id: sahenjp__rustxng
+name: RustXNG
+owner: sahenjp
+repo: sahenjp/RustXNG
+url: https://github.com/sahenjp/RustXNG
+homepage: null
+description: Self-hosted metasearch and grounding engine for AI agents, based on SearXNG. Rust, JSON API, optional page text.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - rust
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 968
+  forks: 79
+  openIssues: 0
+  pushedAt: 2026-11-11T09:36:32Z
+  createdAt: 2026-10-18T03:06:52Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.31.2
+    publishedAt: 2026-11-11T09:36:33Z
+  defaultBranch: main
+  headSha: 97d330a76597dbabdd3426679c061cd560cd2e1b
+  isTemplate: false
+  topics:
+    - agpl
+    - metasearch
+    - privacy
+    - rust
+    - search-engine
+    - searxng
+    - ai-agents
+    - grounding
+    - llm
+    - mcp
+    - rag
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 443
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 10.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:05.097Z

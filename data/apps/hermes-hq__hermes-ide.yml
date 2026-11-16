@@ -1,0 +1,80 @@
+id: hermes-hq__hermes-ide
+name: hermes-ide
+owner: hermes-hq
+repo: hermes-hq/hermes-ide
+url: https://github.com/hermes-hq/hermes-ide
+homepage: https://hermes-ide.com
+description: One console for every coding agent. Claude Code, Codex, Copilot, OpenCode and any CLI run in their own terminal, each task on its own branch, with one inbox for agents waiting on you. Free desktop app for macOS, Windows and Linux.
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - productivity
+  - devtools
+  - ai
+stack:
+  - react
+  - tauri
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 353
+  forks: 89
+  openIssues: 10
+  pushedAt: 2026-11-09T12:08:50Z
+  createdAt: 2026-03-09T10:51:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - CSS
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: v2.3.7
+    publishedAt: 2026-11-07T12:00:23Z
+  defaultBranch: main
+  headSha: 5f4be9646762229dba570341198da48b2de5ba5c
+  isTemplate: false
+  topics:
+    - ai
+    - developer-tools
+    - ide
+    - linux
+    - macos
+    - react
+    - rust
+    - tauri
+    - terminal
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 7.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:57.564Z

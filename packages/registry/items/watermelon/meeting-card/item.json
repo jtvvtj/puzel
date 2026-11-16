@@ -1,0 +1,72 @@
+{
+  "name": "meeting-card",
+  "title": "Meeting Card",
+  "description": "Summarize meeting details with time, participants, and quick action controls.",
+  "library": "watermelon",
+  "categories": [
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MeetingCard",
+  "files": [
+    "meeting-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "title": {
+      "type": "text"
+    },
+    "date": {
+      "type": "text"
+    },
+    "time": {
+      "type": "text"
+    },
+    "duration": {
+      "type": "text"
+    },
+    "meetingLink": {
+      "type": "text"
+    },
+    "notification": {
+      "type": "text"
+    },
+    "recording": {
+      "type": "boolean"
+    },
+    "aiNotes": {
+      "type": "boolean"
+    },
+    "description": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

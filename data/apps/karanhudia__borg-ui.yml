@@ -1,0 +1,84 @@
+id: karanhudia__borg-ui
+name: borg-ui
+owner: karanhudia
+repo: karanhudia/borg-ui
+url: https://github.com/karanhudia/borg-ui
+homepage: https://docs.borgui.com
+description: Replace complex Borg Backup terminal commands with a beautiful web UI. Create, schedule, and   restore backups with just a few clicks.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - files
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1684
+  forks: 62
+  openIssues: 16
+  pushedAt: 2026-11-13T16:46:27Z
+  createdAt: 2025-08-11T05:32:22Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - JavaScript
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v2.4.8
+    publishedAt: 2026-11-07T11:08:50Z
+  defaultBranch: main
+  headSha: 27243b7a891ed8ec684547612a969c794ce848f1
+  isTemplate: false
+  topics:
+    - automation
+    - back
+    - borg
+    - borg-backup
+    - borgbackup
+    - borgbase
+    - deduplication
+    - docker
+    - raspber
+    - sbc
+    - self-hosted
+    - webapp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 11
+    deps: 830
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:34.579Z

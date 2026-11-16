@@ -1,0 +1,90 @@
+{
+  "name": "editable",
+  "title": "Editable",
+  "description": "Componente Editable de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Editable",
+  "files": [
+    "editable.tsx",
+    "use-ref-with-init.ts",
+    "use-value-as-ref.ts",
+    "visually-hidden-input.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "id": {
+      "type": "text"
+    },
+    "defaultValue": {
+      "type": "text",
+      "default": ""
+    },
+    "value": {
+      "type": "text"
+    },
+    "defaultEditing": {
+      "type": "boolean"
+    },
+    "editing": {
+      "type": "boolean"
+    },
+    "maxLength": {
+      "type": "number"
+    },
+    "name": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "autosize": {
+      "type": "boolean",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "readOnly": {
+      "type": "boolean"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "invalid": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/editable",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

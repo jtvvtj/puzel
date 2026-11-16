@@ -1,0 +1,44 @@
+{
+  "name": "button-group",
+  "title": "Button Group",
+  "description": "Visually joins a row or column of buttons into one bordered unit",
+  "library": "boldkit",
+  "categories": [
+    "button"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonGroup",
+  "files": [
+    "button-group.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "orientation": {
+      "type": "select",
+      "options": [
+        "horizontal",
+        "vertical"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/button-group",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

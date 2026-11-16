@@ -1,0 +1,93 @@
+{
+  "name": "media-between-text",
+  "title": "Media Between Text",
+  "description": "Componente Media Between Text de Fancy Components.",
+  "library": "fancy",
+  "categories": [
+    "text-animation",
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MediaBetweenText",
+  "files": [
+    "media-between-text.tsx",
+    "use-screen-size.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "firstText": {
+      "type": "text"
+    },
+    "secondText": {
+      "type": "text"
+    },
+    "mediaUrl": {
+      "type": "text"
+    },
+    "mediaType": {
+      "type": "select",
+      "options": [
+        "image",
+        "video"
+      ]
+    },
+    "mediaContainerClassName": {
+      "type": "text"
+    },
+    "fallbackUrl": {
+      "type": "text"
+    },
+    "autoPlay": {
+      "type": "boolean"
+    },
+    "loop": {
+      "type": "boolean"
+    },
+    "muted": {
+      "type": "boolean"
+    },
+    "playsInline": {
+      "type": "boolean"
+    },
+    "alt": {
+      "type": "text"
+    },
+    "triggerType": {
+      "type": "select",
+      "options": [
+        "hover",
+        "ref",
+        "inView"
+      ]
+    },
+    "leftTextClassName": {
+      "type": "text"
+    },
+    "rightTextClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/media-between-text",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,75 @@
+id: thedevs-network__kutt
+name: kutt
+owner: thedevs-network
+repo: thedevs-network/kutt
+url: https://github.com/thedevs-network/kutt
+homepage: https://kutt.to
+description: Free Modern URL Shortener.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - express
+  - postgres
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 11205
+  forks: 1533
+  openIssues: 76
+  pushedAt: 2026-10-19T07:55:33Z
+  createdAt: 2018-02-13T12:33:16Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Handlebars
+    - HTML
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v3.2.6
+    publishedAt: 2026-07-05T10:38:58Z
+  defaultBranch: main
+  headSha: 029da42b2459693681886665589fd9512d6b473c
+  isTemplate: false
+  topics:
+    - url-shortener
+    - urlshortener
+    - shorten-urls
+    - link-shortener
+    - shortener
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.8
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 18
+    total: 56
+    deps: 422
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 19.6
+  recency: 20
+  scorecard: 5.7
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:25.464Z

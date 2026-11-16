@@ -1,0 +1,82 @@
+id: vbenjs__vue-vben-admin
+name: vue-vben-admin
+owner: vbenjs
+repo: vbenjs/vue-vben-admin
+url: https://github.com/vbenjs/vue-vben-admin
+homepage: https://www.vben.pro
+description: A modern vue admin panel built with Vue3, Shadcn UI, Vite, TypeScript, and Monorepo. It's fast!
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - vue
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-vue
+  - github-search
+metrics:
+  stars: 33800
+  forks: 8974
+  openIssues: 29
+  pushedAt: 2026-11-12T19:51:35Z
+  createdAt: 2020-07-11T02:29:21Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - CSS
+    - JavaScript
+    - HTML
+    - SCSS
+  latestRelease:
+    tag: v5.7.0
+    publishedAt: 2026-05-21T01:09:08Z
+  defaultBranch: main
+  headSha: 53b47f8ce99ecea11aa04c9c876a2f18c479838f
+  isTemplate: false
+  topics:
+    - vue3
+    - vite
+    - typescript
+    - ant-design
+    - admin-template
+    - tsx
+    - vben
+    - vite-template
+    - vuex
+    - vue-router
+    - element-plus
+    - monorepo
+    - naive-ui
+    - shadcn-ui
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 23.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:17.225Z

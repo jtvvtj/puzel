@@ -1,0 +1,93 @@
+id: kentucky-ai__opentakeoff
+name: opentakeoff
+owner: Kentucky-ai
+repo: Kentucky-ai/opentakeoff
+url: https://github.com/Kentucky-ai/opentakeoff
+homepage: https://opentakeoff.kentucky-ai.com
+description: Open-source (AGPL-3.0) PDF takeoff for construction & flooring — the first engine an AI agent drives natively over MCP, not bolted on. Rooms measured on the wall faces, symbol sweeps, materials + quantities with full provenance, built for preconstruction. Runs entirely in your browser.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - ai
+  - forms
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 806
+  forks: 176
+  openIssues: 28
+  pushedAt: 2026-11-13T20:05:18Z
+  createdAt: 2026-06-17T02:54:38Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Rust
+    - CSS
+    - Python
+    - HTML
+  latestRelease:
+    tag: mcp-v0.9.105
+    publishedAt: 2026-11-07T06:27:15Z
+  defaultBranch: main
+  headSha: 92333a841cb49fe3ca76600356318eb77764682d
+  isTemplate: false
+  topics:
+    - aec
+    - construction
+    - construction-tech
+    - estimating
+    - flooring
+    - measurement
+    - pdf
+    - pdfjs
+    - quantity-takeoff
+    - takeoff
+    - quantity-surveying
+    - self-hosted
+    - blueprint
+    - construction-estimating
+    - cost-estimation
+    - flooring-takeoff
+    - ai-agent
+    - mcp
+    - model-context-protocol
+    - project-management
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 511
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 10.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:16.577Z

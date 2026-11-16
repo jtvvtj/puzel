@@ -1,0 +1,39 @@
+{
+  "name": "command-search-demo",
+  "title": "Command Search Demo",
+  "description": "Demo usage for the Command Search component",
+  "library": "spectrumui",
+  "categories": [
+    "input",
+    "menu"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CommandSearchDemo",
+  "files": [
+    "command-search-demo.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "spectrumui/command-search"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

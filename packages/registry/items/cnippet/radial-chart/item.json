@@ -1,0 +1,49 @@
+{
+  "name": "radial-chart",
+  "title": "Radial Chart",
+  "description": "Concentric progress rings with a track and centre label",
+  "library": "cnippet",
+  "categories": [
+    "chart",
+    "feedback"
+  ],
+  "tags": [
+    "radial chart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadialChart",
+  "files": [
+    "radial-chart.tsx",
+    "chart-utils.ts",
+    "use-media-query.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "cnippet/chart",
+    "cnippet/chart-empty",
+    "cnippet/chart-skeleton",
+    "cnippet/chart-tooltip-presets"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/radial-chart",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

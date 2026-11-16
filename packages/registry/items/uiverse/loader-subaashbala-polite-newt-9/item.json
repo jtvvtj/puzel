@@ -1,0 +1,44 @@
+{
+  "name": "loader-subaashbala-polite-newt-9",
+  "title": "Loader Polite Newt",
+  "description": "Loader de Uiverse.io creado por Subaashbala. Etiquetas: loader, animated, loading animation, 3d loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "animated",
+    "loading animation",
+    "3d loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSubaashbalaPoliteNewt9",
+  "files": [
+    "loader-subaashbala-polite-newt-9.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Subaashbala/polite-newt-9",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Subaashbala",
+    "attribution": "From Uiverse.io by Subaashbala"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

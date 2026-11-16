@@ -1,0 +1,88 @@
+id: aptlogica__sereni-base
+name: sereni-base
+owner: aptlogica
+repo: aptlogica/sereni-base
+url: https://github.com/aptlogica/sereni-base
+homepage: null
+description: Open-source, self-hosted backend platform with database, APIs, auth, storage, email, and file security
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - files
+  - auth
+  - email
+stack:
+  - go
+  - postgres
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 93
+  forks: 12
+  openIssues: 0
+  pushedAt: 2026-11-13T11:03:37Z
+  createdAt: 2025-12-09T10:32:37Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Batchfile
+    - PowerShell
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v0.3.1
+    publishedAt: 2026-10-30T06:08:12Z
+  defaultBranch: master
+  headSha: 21d168420e2adb7470348bd21a0e166f16cbdf8c
+  isTemplate: false
+  topics:
+    - open-source
+    - rest-api
+    - self-hosted
+    - backend
+    - backend-as-a-service
+    - developer-tools
+    - golang
+    - microservices
+    - postgres
+    - s3-compatible
+    - jwt-auth-file-storage
+    - typescript-api-platform
+    - open-source-backend-platform
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.8
+  scorecardDate: 2026-03-31T08:44:23Z
+  scorecardVulns: 10
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 77
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.2
+  recency: 20
+  scorecard: 11.7
+  ci: 10
+  license: 3
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:34.973Z

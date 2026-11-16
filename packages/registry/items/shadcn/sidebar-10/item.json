@@ -1,0 +1,54 @@
+{
+  "name": "sidebar-10",
+  "title": "Sidebar 10",
+  "description": "Barra lateral con acciones en popover.",
+  "library": "shadcn",
+  "categories": [
+    "navigation",
+    "layout",
+    "dashboard"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sidebar10",
+  "files": [
+    "sidebar-10.tsx",
+    "app-sidebar.tsx",
+    "nav-actions.tsx",
+    "nav-favorites.tsx",
+    "nav-main.tsx",
+    "nav-secondary.tsx",
+    "nav-workspaces.tsx",
+    "team-switcher.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/sidebar",
+    "shadcn/breadcrumb",
+    "shadcn/separator",
+    "shadcn/popover",
+    "shadcn/collapsible",
+    "shadcn/dropdown-menu"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 720,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks#sidebar-10",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

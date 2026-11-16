@@ -1,0 +1,46 @@
+{
+  "name": "tabs-13",
+  "title": "Tabs with icon only and grouped tooltips",
+  "description": "Particle de Tabs de coss ui.",
+  "library": "coss",
+  "categories": [
+    "tabs"
+  ],
+  "tags": [
+    "tabs",
+    "tooltip",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tabs13",
+  "files": [
+    "p-tabs-13.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/tabs",
+    "coss/tooltip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

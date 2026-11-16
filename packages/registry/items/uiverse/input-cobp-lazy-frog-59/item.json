@@ -1,0 +1,48 @@
+{
+  "name": "input-cobp-lazy-frog-59",
+  "title": "Campo Lazy Frog",
+  "description": "Campo de Uiverse.io creado por Cobp. Etiquetas: material design, blue, pink, input, search, shadow, html, css.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "blue",
+    "pink",
+    "input",
+    "search",
+    "shadow",
+    "html",
+    "css"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputCobpLazyFrog59",
+  "files": [
+    "input-cobp-lazy-frog-59.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Cobp/lazy-frog-59",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Cobp",
+    "attribution": "From Uiverse.io by Cobp"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

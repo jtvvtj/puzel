@@ -1,0 +1,44 @@
+{
+  "name": "uniswap-dialog",
+  "title": "Uniswap Dialog",
+  "description": "A Uniswap-style region selector dialog with a searchable country list, flag icons, and smooth open and close animations.",
+  "library": "watermelon",
+  "categories": [
+    "dialog",
+    "icon",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "UniSwapDialog",
+  "files": [
+    "uniswap-dialog.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "clsx",
+    "lucide-react",
+    "motion",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

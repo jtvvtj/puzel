@@ -1,0 +1,80 @@
+id: woocommerce__woocommerce
+name: woocommerce
+owner: woocommerce
+repo: woocommerce/woocommerce
+url: https://github.com/woocommerce/woocommerce
+homepage: https://woocommerce.com
+description: A customizable, open-source ecommerce platform built on WordPress. Build any commerce solution you can imagine.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+stack:
+  - react
+  - typescript
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 10599
+  forks: 10664
+  openIssues: 1015
+  pushedAt: 2026-11-14T00:24:56Z
+  createdAt: 2011-08-09T15:12:11Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: 11.3.0
+    publishedAt: 2026-11-11T16:56:58Z
+  defaultBranch: trunk
+  headSha: 5b74010bd2413cd1846e0e4382b7da533578789a
+  isTemplate: false
+  topics:
+    - woocommerce
+    - wordpress
+    - php
+    - automattic
+    - ecommerce
+    - ecommerce-platform
+    - hacktoberfest
+    - reactjs
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 4
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 17
+    total: 56
+    deps: 4281
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 19.4
+  recency: 20
+  scorecard: 6
+  ci: 6
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:56.950Z

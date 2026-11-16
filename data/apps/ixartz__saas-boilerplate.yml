@@ -1,0 +1,95 @@
+id: ixartz__saas-boilerplate
+name: SaaS-Boilerplate
+owner: ixartz
+repo: ixartz/SaaS-Boilerplate
+url: https://github.com/ixartz/SaaS-Boilerplate
+homepage: https://react-saas.com/
+description: 🚀🎉📚 SaaS Boilerplate built with Next.js + Tailwind CSS + Shadcn UI + TypeScript. ⚡️ Full-stack React application with Auth, Multi-tenancy, Roles & Permissions, i18n, Landing Page, DB, Logging, Testing
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - saas
+  - landing
+  - auth
+stack:
+  - nextjs
+  - react
+  - drizzle
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - top
+  - github-search
+metrics:
+  stars: 7489
+  forks: 1333
+  openIssues: 3
+  pushedAt: 2026-11-01T06:15:43Z
+  createdAt: 2024-03-29T19:25:52Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v1.9.1
+    publishedAt: 2026-07-01T04:04:26Z
+  defaultBranch: main
+  headSha: e3952a7ed5b0ef172ac4363c4644b8c334d1094b
+  isTemplate: true
+  topics:
+    - authentication
+    - boilerplate
+    - multi-tenancy
+    - nextjs
+    - react
+    - saas
+    - saas-boilerplate
+    - shadcn-ui
+    - stack
+    - starter
+    - starter-kit
+    - starter-project
+    - starter-template
+    - template
+    - template-project
+    - reactjs
+    - saas-app
+    - saas-application
+    - saas-kit
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 15
+    criticalUnfixed: 0
+    high: 64
+    total: 173
+    deps: 2104
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:52.227Z

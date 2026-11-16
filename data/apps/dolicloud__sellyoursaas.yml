@@ -1,0 +1,74 @@
+id: dolicloud__sellyoursaas
+name: SellYourSaas
+owner: DoliCloud
+repo: DoliCloud/SellYourSaas
+url: https://github.com/DoliCloud/SellYourSaas
+homepage: https://www.sellyoursaas.org
+description: Sell-Your-Saas is an Open Source solution to automate and sell any Web application as a SaaS service. Solution supports the deployment/undeployment of any application, customer dashboard, automatic invoicing and payment (credit card or sepa direct debit), management of a reseller network, security, backup, supervision and more...
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - dashboard
+  - files
+  - finance
+stack: []
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 300
+  forks: 101
+  openIssues: 12
+  pushedAt: 2026-11-13T18:22:56Z
+  createdAt: 2019-11-21T14:39:12Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Shell
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: "2.0"
+    publishedAt: 2022-12-24T00:20:30Z
+  defaultBranch: master
+  headSha: 95e397d18c9c4b9c9224a76d5bb38dfa0e9947aa
+  isTemplate: false
+  topics:
+    - saas
+    - open-source
+    - deployment
+    - invoicing
+    - cloud
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 1
+    deps: 1
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.2
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:47.795Z

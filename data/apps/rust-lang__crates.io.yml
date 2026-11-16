@@ -1,0 +1,70 @@
+id: rust-lang__crates.io
+name: crates.io
+owner: rust-lang
+repo: rust-lang/crates.io
+url: https://github.com/rust-lang/crates.io
+homepage: https://crates.io
+description: The Rust package registry
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - svelte
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 3757
+  forks: 769
+  openIssues: 93
+  pushedAt: 2026-11-13T21:25:19Z
+  createdAt: 2014-06-30T20:53:49Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Svelte
+    - PLpgSQL
+    - Jinja
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 2d03e362b02b9985ab300350a4e10208805c0992
+  isTemplate: false
+  topics:
+    - rust
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 7.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 18
+    deps: 1796
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 10.6
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:52.819Z

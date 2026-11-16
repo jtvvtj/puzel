@@ -1,0 +1,54 @@
+{
+  "name": "swap-text-card",
+  "title": "Swap Text Card",
+  "description": "Text inside the card swaps",
+  "library": "animata",
+  "categories": [
+    "card",
+    "text-animation"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwapTextCard",
+  "files": [
+    "swap-text-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "animata/swap-text"
+  ],
+  "props": {
+    "initialText": {
+      "type": "text",
+      "label": "Texto inicial",
+      "default": "Animaciones de interacción hechas a mano ✍️ para la web"
+    },
+    "finalText": {
+      "type": "textarea",
+      "label": "Texto final",
+      "default": "Animata lo desarrolla un equipo apasionado por las animaciones. Estudiamos las mejores interacciones de los sitios más destacados y te las traemos, ahorrándote horas de desarrollo."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/swap-text-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (SuminGurung9)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

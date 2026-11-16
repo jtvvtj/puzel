@@ -1,0 +1,89 @@
+id: mathesar-foundation__mathesar
+name: mathesar
+owner: mathesar-foundation
+repo: mathesar-foundation/mathesar
+url: https://github.com/mathesar-foundation/mathesar
+homepage: https://mathesar.org/
+description: An intuitive spreadsheet-like interface that lets users of all technical skill levels view, edit, query, and collaborate on Postgres data directly. 100% open source and self hosted, with native Postgres access control.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+stack:
+  - svelte
+  - django
+  - postgres
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5178
+  forks: 490
+  openIssues: 281
+  pushedAt: 2026-11-13T23:06:10Z
+  createdAt: 2021-03-17T17:04:53Z
+  primaryLanguage: Svelte
+  languages:
+    - Svelte
+    - TypeScript
+    - Python
+    - PLpgSQL
+    - SCSS
+    - JavaScript
+  latestRelease:
+    tag: 0.12.0
+    publishedAt: 2026-07-02T10:29:45Z
+  defaultBranch: develop
+  headSha: 3833c3ae5714f164dd6870f4d28865e78d60a4cc
+  isTemplate: false
+  topics:
+    - python
+    - django
+    - javascript
+    - typescript
+    - svelte
+    - sveltejs
+    - postgresql
+    - postgres
+    - database-management
+    - database-gui
+    - airtable-alternative
+    - automatic-api
+    - database-access
+    - db-admin
+    - postgresql-database
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 8
+    criticalUnfixed: 0
+    high: 79
+    total: 204
+    deps: 629
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:41.848Z

@@ -1,0 +1,73 @@
+{
+  "name": "hyper-text",
+  "title": "Hyper Text",
+  "description": "A text animation that scrambles letters before revealing the final text.",
+  "library": "magicui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HyperText",
+  "files": [
+    "hyper-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hiper texto"
+    },
+    "duration": {
+      "type": "number",
+      "label": "Duración (ms)",
+      "default": 800,
+      "min": 100,
+      "max": 5000,
+      "step": 50
+    },
+    "delay": {
+      "type": "number",
+      "label": "Retraso (ms)",
+      "default": 0,
+      "min": 0,
+      "max": 5000,
+      "step": 50
+    },
+    "animateOnHover": {
+      "type": "boolean",
+      "label": "Animar al pasar el mouse",
+      "default": true
+    },
+    "startOnView": {
+      "type": "boolean",
+      "label": "Iniciar al entrar en pantalla",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/hyper-text",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

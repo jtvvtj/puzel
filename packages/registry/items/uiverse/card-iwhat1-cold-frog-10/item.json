@@ -1,0 +1,54 @@
+{
+  "name": "card-iwhat1-cold-frog-10",
+  "title": "Tarjeta Cold Frog",
+  "description": "Tarjeta de Uiverse.io creado por IWhat1. Etiquetas: animation, 3d, card, hover, flip, hover effect, card animation, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "3d",
+    "card",
+    "hover",
+    "flip",
+    "hover effect",
+    "card animation",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardIwhat1ColdFrog10",
+  "files": [
+    "card-iwhat1-cold-frog-10.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Follow Me For More"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/IWhat1/cold-frog-10",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "IWhat1",
+    "attribution": "From Uiverse.io by IWhat1"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

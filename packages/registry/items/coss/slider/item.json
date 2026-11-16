@@ -1,0 +1,85 @@
+{
+  "name": "slider",
+  "title": "Slider",
+  "description": "Control deslizante de valor o rango.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "slider",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Slider",
+  "files": [
+    "slider.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "defaultValue": {
+      "type": "number",
+      "label": "Valor inicial",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "min": {
+      "type": "number",
+      "label": "Mínimo",
+      "default": 0,
+      "step": 1
+    },
+    "max": {
+      "type": "number",
+      "label": "Máximo",
+      "default": 100,
+      "step": 1
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    },
+    "step": {
+      "type": "number",
+      "label": "Paso",
+      "default": 1,
+      "min": 1,
+      "step": 1
+    },
+    "orientation": {
+      "type": "select",
+      "label": "Orientación",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/slider",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

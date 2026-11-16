@@ -1,0 +1,65 @@
+{
+  "name": "siri-orb",
+  "title": "Siri Orb",
+  "description": "A beautiful animated orb component inspired by Siri's visual design.",
+  "library": "smoothui",
+  "categories": [
+    "3d"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "siri-orb.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/ai-core"
+  ],
+  "props": {
+    "animationDuration": {
+      "type": "number",
+      "default": 20
+    },
+    "bg": {
+      "type": "color"
+    },
+    "c1": {
+      "type": "text"
+    },
+    "c2": {
+      "type": "text"
+    },
+    "c3": {
+      "type": "text"
+    },
+    "c4": {
+      "type": "text"
+    },
+    "size": {
+      "type": "text",
+      "default": "192px"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/siri-orb",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

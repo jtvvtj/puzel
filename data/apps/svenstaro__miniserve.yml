@@ -1,0 +1,76 @@
+id: svenstaro__miniserve
+name: miniserve
+owner: svenstaro
+repo: svenstaro/miniserve
+url: https://github.com/svenstaro/miniserve
+homepage: null
+description: 🌟 For when you really just want to serve some files over HTTP right now!
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories: []
+stack:
+  - rust
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 8139
+  forks: 418
+  openIssues: 83
+  pushedAt: 2026-11-03T16:05:10Z
+  createdAt: 2018-04-26T09:52:56Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - SCSS
+    - Makefile
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.35.0
+    publishedAt: 2026-04-08T12:11:43Z
+  defaultBranch: master
+  headSha: 68b6f063cd633578e6be329757f27432f53b0de3
+  isTemplate: false
+  topics:
+    - serve
+    - http-server
+    - server
+    - static-files
+    - cli
+    - command-line
+    - command-line-tool
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 3.1
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 7
+    deps: 433
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 18.4
+  recency: 20
+  scorecard: 4.7
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:08.810Z

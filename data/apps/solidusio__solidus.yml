@@ -1,0 +1,80 @@
+id: solidusio__solidus
+name: solidus
+owner: solidusio
+repo: solidusio/solidus
+url: https://github.com/solidusio/solidus
+homepage: https://solidus.io
+description: 🛒 Solidus, the open-source eCommerce framework for industry trailblazers.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+stack:
+  - rails
+  - docker
+license: BSD-3-Clause
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 5350
+  forks: 1406
+  openIssues: 49
+  pushedAt: 2026-11-12T21:59:41Z
+  createdAt: 2015-02-18T20:41:58Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - HTML
+    - JavaScript
+    - SCSS
+    - Handlebars
+    - Shell
+  latestRelease:
+    tag: solidus_admin/v0.5.1
+    publishedAt: 2026-11-05T14:43:19Z
+  defaultBranch: main
+  headSha: a532c6348673855d040d533d9b106a2b8d79ee8d
+  isTemplate: false
+  topics:
+    - solidus
+    - ruby
+    - rails
+    - storefront
+    - ecommerce
+    - ecommerce-platform
+    - ecommerce-framework
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 1
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 16.9
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:28.843Z

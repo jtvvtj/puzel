@@ -1,0 +1,51 @@
+{
+  "name": "mist-hero-section-1",
+  "title": "Hero 1 (Mist)",
+  "description": "Bloque \"Hero Section 1\" del kit Mist de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "hero"
+  ],
+  "tags": [
+    "tailark",
+    "mist",
+    "block",
+    "hero-section"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HeroSection",
+  "files": [
+    "hero-section.tsx",
+    "header.tsx",
+    "next-image.tsx",
+    "next-link.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "tailark/brand-logos",
+    "tailark/mist-button",
+    "tailark/mist-logo"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 760,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailark.com/mist/hero-section",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "progress-kpi-02",
+  "title": "Progress Kpi 02",
+  "description": "The share of work done, as one bar split by status with a count for each.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ProgressKPI2",
+  "files": [
+    "progress-kpi-02.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/kpi",
+    "dashboardblocks/progress-bar",
+    "shadcn/card"
+  ],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "unit": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

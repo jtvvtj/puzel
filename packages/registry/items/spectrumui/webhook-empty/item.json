@@ -1,0 +1,66 @@
+{
+  "name": "webhook-empty",
+  "title": "Waiting for Events",
+  "description": "A live endpoint waiting for its first delivery, with a test event that lands.",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WebhookEmpty",
+  "files": [
+    "webhook-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Webhook endpoint"
+    },
+    "title": {
+      "type": "text",
+      "default": "Listening for your first event"
+    },
+    "description": {
+      "type": "text",
+      "default": "This endpoint is live and has not been called yet. Send anything to it — the first delivery appears here with its payload and response."
+    },
+    "endpoint": {
+      "type": "text",
+      "default": "https://api.spectrumhq.in/hooks/9f3a1c"
+    },
+    "snippet": {
+      "type": "text",
+      "default": "curl -X POST $ENDPOINT -d '{\"type\":\"ping\"}'"
+    },
+    "testLabel": {
+      "type": "text",
+      "default": "Send test event"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

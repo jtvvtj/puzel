@@ -1,0 +1,41 @@
+{
+  "name": "loader-david-mohseni-smart-cow-19",
+  "title": "Loader Smart Cow",
+  "description": "Loader de Uiverse.io creado por david-mohseni. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderDavidMohseniSmartCow19",
+  "files": [
+    "loader-david-mohseni-smart-cow-19.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/david-mohseni/smart-cow-19",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "david-mohseni",
+    "attribution": "From Uiverse.io by david-mohseni"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

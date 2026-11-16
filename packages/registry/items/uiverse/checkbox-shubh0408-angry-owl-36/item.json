@@ -1,0 +1,43 @@
+{
+  "name": "checkbox-shubh0408-angry-owl-36",
+  "title": "Checkbox Angry Owl",
+  "description": "Checkbox de Uiverse.io creado por Shubh0408. Etiquetas: checkbox, menu, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "menu",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CheckboxShubh0408AngryOwl36",
+  "files": [
+    "checkbox-shubh0408-angry-owl-36.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Shubh0408/angry-owl-36",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Shubh0408",
+    "attribution": "From Uiverse.io by Shubh0408"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,97 @@
+id: eneskirca__nodeterm
+name: nodeterm
+owner: eneskirca
+repo: eneskirca/nodeterm
+url: https://github.com/eneskirca/nodeterm
+homepage: https://nodeterm.dev
+description: Node-based terminal manager for AI coding agents — tmux-backed terminals and parallel agent sessions as draggable nodes on an infinite pan/zoom canvas. macOS, Linux, and a browser Server Edition.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+  - ai
+  - design
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 2522
+  forks: 288
+  openIssues: 47
+  pushedAt: 2026-11-14T06:46:53Z
+  createdAt: 2026-06-15T21:25:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+    - HTML
+    - Batchfile
+  latestRelease:
+    tag: v0.5.1
+    publishedAt: 2026-11-06T20:40:06Z
+  defaultBranch: main
+  headSha: 026efebcd1212f877277c4caae51e2bf5dd4a990
+  isTemplate: false
+  topics:
+    - adhd
+    - ai-agents
+    - canvas
+    - claude-code
+    - codex
+    - developer-tools
+    - electron
+    - linux
+    - macos
+    - terminal
+    - terminal-emulator
+    - tmux
+    - agent-orchestration
+    - coding-agents
+    - gemini
+    - multiplexer
+    - opencode
+    - parallel-agents
+    - terminal-multiplexer
+    - workspace-manager
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 6
+    deps: 829
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 14.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:54.645Z

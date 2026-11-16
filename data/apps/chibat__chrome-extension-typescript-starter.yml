@@ -1,0 +1,70 @@
+id: chibat__chrome-extension-typescript-starter
+name: chrome-extension-typescript-starter
+owner: chibat
+repo: chibat/chrome-extension-typescript-starter
+url: https://github.com/chibat/chrome-extension-typescript-starter
+homepage: null
+description: Chrome Extension TypeScript Starter
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - react
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2824
+  forks: 459
+  openIssues: 8
+  pushedAt: 2026-10-29T21:50:47Z
+  createdAt: 2016-11-23T13:11:41Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: cd32e5ee54d6ad4fe8d4f0bcb6be908c3ec5d025
+  isTemplate: true
+  topics:
+    - chrome-extension
+    - typescript
+    - boilerplate
+    - starter
+    - template
+    - react
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 387
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 14.6
+  recency: 20
+  scorecard: 6
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:49.556Z

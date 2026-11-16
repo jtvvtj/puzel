@@ -1,0 +1,47 @@
+{
+  "name": "button-barisdogansutcu-yellow-husky-22",
+  "title": "Botón Yellow Husky",
+  "description": "Botón de Uiverse.io creado por barisdogansutcu. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonBarisdogansutcuYellowHusky22",
+  "files": [
+    "button-barisdogansutcu-yellow-husky-22.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Buy a ticket"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/barisdogansutcu/yellow-husky-22",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "barisdogansutcu",
+    "attribution": "From Uiverse.io by barisdogansutcu"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

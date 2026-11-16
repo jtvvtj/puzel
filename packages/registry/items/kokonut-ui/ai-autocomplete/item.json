@@ -1,0 +1,53 @@
+{
+  "name": "ai-autocomplete",
+  "title": "AI Autocomplete",
+  "description": "A text box that suggests how your sentence ends in grey after the caret. Tab takes it all, the right arrow takes one word, and typing the same letters keeps it.",
+  "library": "kokonut-ui",
+  "categories": [
+    "text-animation",
+    "tabs"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AIAutocomplete",
+  "files": [
+    "ai-autocomplete.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "value": {
+      "type": "text"
+    },
+    "defaultValue": {
+      "type": "text"
+    },
+    "delay": {
+      "type": "number"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "label": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/ai-autocomplete",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

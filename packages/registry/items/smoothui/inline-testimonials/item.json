@@ -1,0 +1,55 @@
+{
+  "name": "inline-testimonials",
+  "title": "Inline Testimonials",
+  "description": "Testimonial quotes woven into a paragraph that expand inline on hover or focus.",
+  "library": "smoothui",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "inline-testimonials.tsx",
+    "people.ts",
+    "cast.ts",
+    "scenes.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "avatarSize": {
+      "type": "number",
+      "default": 22
+    },
+    "text": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/inline-testimonials",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

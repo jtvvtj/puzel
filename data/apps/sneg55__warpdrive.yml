@@ -1,0 +1,85 @@
+id: sneg55__warpdrive
+name: warpdrive
+owner: sneg55
+repo: sneg55/warpdrive
+url: https://github.com/sneg55/warpdrive
+homepage: https://warpdrivecrm.com
+description: Open-source alternative to Pipedrive, self-hosted business-development CRM
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - files
+  - crm-erp
+stack:
+  - nextjs
+  - react
+  - trpc
+  - drizzle
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 931
+  forks: 16
+  openIssues: 0
+  pushedAt: 2026-11-13T21:50:09Z
+  createdAt: 2026-07-11T19:38:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - PLpgSQL
+    - Dockerfile
+  latestRelease:
+    tag: v2.6.0
+    publishedAt: 2026-11-13T21:50:10Z
+  defaultBranch: main
+  headSha: 89c46efabd0d2eb98aed27bde2749c96a0f38d1d
+  isTemplate: false
+  topics:
+    - crm
+    - sales
+    - sales-dashboard
+    - self-hosted
+    - docker
+    - gmail
+    - mcp
+    - nextjs
+    - open-source-crm
+    - postgres
+    - typescript
+    - pipedrive-alternative
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:06.013Z

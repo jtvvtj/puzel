@@ -1,0 +1,87 @@
+id: beep-effect__beep-effect
+name: beep-effect
+owner: beep-effect
+repo: beep-effect/beep-effect
+url: https://github.com/beep-effect/beep-effect
+homepage: https://www.oip.law
+description: null
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - drizzle
+  - postgres
+  - shadcn
+  - typescript
+  - docker
+  - tailwind
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 80
+  forks: 14
+  openIssues: 1
+  pushedAt: 2026-11-14T08:39:08Z
+  createdAt: 2025-08-09T21:07:08Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - HTML
+    - JavaScript
+    - CSS
+    - Rust
+  latestRelease:
+    tag: beep-ci-fd6c98ae2326
+    publishedAt: 2026-11-14T00:50:15Z
+  defaultBranch: main
+  headSha: 76b653230c54671bb6a4628c06d1415a65d597bb
+  isTemplate: false
+  topics:
+    - docker-compose
+    - domain-driven-design
+    - drizzle-orm
+    - effect
+    - effect-ts
+    - postgresql
+    - turborepo
+    - typescript
+    - vertical-slice-architecture
+    - shadcn-ui
+    - base-ui
+    - lexical-editor
+    - feature-sliced
+    - biomejs
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 16
+    deps: 758
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:43:35.811Z

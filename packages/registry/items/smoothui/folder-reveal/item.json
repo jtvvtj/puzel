@@ -1,0 +1,59 @@
+{
+  "name": "folder-reveal",
+  "title": "Folder Reveal",
+  "description": "A FolderReveal component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "folder-reveal.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text",
+      "default": "Folder"
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "rotation": {
+      "type": "number",
+      "default": 7
+    },
+    "size": {
+      "type": "number",
+      "default": 260
+    },
+    "spread": {
+      "type": "number",
+      "default": 62
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/folder-reveal",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

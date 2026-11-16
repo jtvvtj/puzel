@@ -1,0 +1,44 @@
+{
+  "name": "switch-nawsome-short-dolphin-98",
+  "title": "Interruptor Short Dolphin",
+  "description": "Interruptor de Uiverse.io creado por Nawsome. Etiquetas: skeuomorphism, checkbox, squishy, bubble.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "skeuomorphism",
+    "checkbox",
+    "squishy",
+    "bubble"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchNawsomeShortDolphin98",
+  "files": [
+    "switch-nawsome-short-dolphin-98.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Nawsome/short-dolphin-98",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nawsome",
+    "attribution": "From Uiverse.io by Nawsome"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

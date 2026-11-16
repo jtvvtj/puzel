@@ -1,0 +1,52 @@
+{
+  "name": "metric-list-02",
+  "title": "Metric List 02",
+  "description": "Metrics grouped into sections, each with a header and a count of how many improved.",
+  "library": "dashboardblocks",
+  "categories": [
+    "navigation",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MetricList2",
+  "files": [
+    "metric-list-02.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/metric-list",
+    "shadcn/card"
+  ],
+  "props": {
+    "comparison": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

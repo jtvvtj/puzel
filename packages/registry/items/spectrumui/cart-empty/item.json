@@ -1,0 +1,62 @@
+{
+  "name": "cart-empty",
+  "title": "Empty Cart",
+  "description": "An empty bag with three recently viewed products that add for real.",
+  "library": "spectrumui",
+  "categories": [
+    "3d"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CartEmpty",
+  "files": [
+    "cart-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Cart"
+    },
+    "title": {
+      "type": "text",
+      "default": "Your cart is empty"
+    },
+    "description": {
+      "type": "text",
+      "default": "Nothing in here yet. These are the three things you looked at last, and adding one puts it straight in the bag."
+    },
+    "currency": {
+      "type": "text",
+      "default": "$"
+    },
+    "shopLabel": {
+      "type": "text",
+      "default": "Continue shopping"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

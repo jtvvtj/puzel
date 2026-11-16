@@ -1,0 +1,95 @@
+{
+  "name": "game-hero1",
+  "title": "8-bit game-hero1",
+  "description": "Health bar hero with progress indicator.",
+  "library": "8bitcn",
+  "categories": [
+    "hero",
+    "feedback"
+  ],
+  "tags": [
+    "game"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GameHero1",
+  "files": [
+    "game-hero1.tsx",
+    "badge.tsx",
+    "button.tsx",
+    "next-link.tsx",
+    "progress.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button"
+  ],
+  "props": {
+    "href": {
+      "type": "text"
+    },
+    "label": {
+      "type": "text"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "destructive",
+        "ghost",
+        "outline",
+        "secondary"
+      ]
+    },
+    "description": {
+      "type": "text",
+      "default": "Your product is ready for battle. Ship it before the competition respawns."
+    },
+    "headingAs": {
+      "type": "select",
+      "options": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "default": "h1"
+    },
+    "xpLabel": {
+      "type": "text",
+      "default": "XP to Next Level"
+    },
+    "xpValue": {
+      "type": "number",
+      "default": 72
+    },
+    "subtitle": {
+      "type": "text",
+      "default": "v2.0 — Now Live"
+    },
+    "title": {
+      "type": "text",
+      "default": "LAUNCH SEQUENCE INITIATED"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/game-hero1",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

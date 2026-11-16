@@ -1,0 +1,166 @@
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 .container {
+  width: 300px;
+  height: 340px;
+  border-radius: 1em;
+  overflow: hidden;
+  box-shadow: 0 10px 20px #dbdbdb;
+  font-family: sans-serif;
+  background: white;
+  pointer-events: none;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 .palette {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  border-radius: 1rem;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 .palette:hover > #color-code {
+  opacity: 0;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 .color {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  transform-origin: center;
+  transition: 0.3s ease-in-out;
+  box-sizing: inline-block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 .color span {
+  color: white;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 #color1 {
+  background: #CECE5A;
+  rotate: 45deg;
+  translate: 212.13px 0;
+  outline: 0 solid #CECE5A;
+  z-index: 9;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 #color1:hover {
+  translate: 0 0;
+  rotate: 0deg;
+  z-index: 99;
+  outline: 20px solid #CECE5A;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 #color2 {
+  background: #FFE17B;
+  rotate: 45deg;
+  translate: 0 212.13px;
+  outline: 0 solid #FFE17B;
+  z-index: 9;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 #color2:hover {
+  translate: 0 0;
+  rotate: 0deg;
+  z-index: 99;
+  outline: 20px solid #FFE17B;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 #color2 span {
+  color: #1A1A1A;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 #color3 {
+  background: #FD8D14;
+  rotate: 45deg;
+  translate: -212.13px 0;
+  outline: 0 solid #FD8D14;
+  z-index: 9;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 #color3:hover {
+  translate: 0 0;
+  rotate: 0deg;
+  z-index: 99;
+  outline: 20px solid #FD8D14;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 #color4 {
+  background: #C51605;
+  rotate: 45deg;
+  translate: 0 -212.13px;
+  outline: 0 solid #C51605;
+  z-index: 9;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 #color4:hover {
+  translate: 0 0;
+  rotate: 0deg;
+  z-index: 99;
+  outline: 20px solid #C51605;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 #color-code {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  translate: 130px 130px;
+  border-radius: 20px;
+  overflow: hidden;
+  z-index: 199;
+  opacity: 1;
+  transition: 0.3s ease-in-out;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 #color-code-bg {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.8);
+  filter: blur(10px);
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 #color-code-text {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 #color-code-text::after {
+  content: "v2";
+  font-weight: 600;
+  font-family: sans-serif;
+  color: #1a1a1a;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 #footer {
+  height: 12%;
+  width: 100%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1em;
+  box-sizing: border-box;
+  color: #bebebe;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 #footer svg {
+  scale: 0.75;
+}
+
+.tgh-uiverse-card-arshshaikh06-dull-newt-33 #footer #bookmarks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: smaller;
+}

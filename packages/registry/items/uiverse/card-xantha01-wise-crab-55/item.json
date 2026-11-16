@@ -1,0 +1,50 @@
+{
+  "name": "card-xantha01-wise-crab-55",
+  "title": "Tarjeta Wise Crab",
+  "description": "Tarjeta de Uiverse.io creado por xantha01. Etiquetas: card, hover, card hover, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover",
+    "card hover",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardXantha01WiseCrab55",
+  "files": [
+    "card-xantha01-wise-crab-55.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Welcome to this card where i have made use of the \"Hover\" effect to add some really cool interactions to it. Enjoy"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/xantha01/wise-crab-55",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "xantha01",
+    "attribution": "From Uiverse.io by xantha01"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "address-fields",
+  "title": "Address Fields",
+  "description": "Country first, then the fields its addresses use, named its way and in its order, with a list of states or provinces where the country has one and a check of the postal code.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AddressFields",
+  "files": [
+    "address-fields.tsx",
+    "countries.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/country-flag",
+    "dashboardblocks/option-select",
+    "shadcn/field",
+    "shadcn/input"
+  ],
+  "props": {
+    "disabled": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

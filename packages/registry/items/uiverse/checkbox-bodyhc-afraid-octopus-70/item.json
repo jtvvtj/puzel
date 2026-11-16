@@ -1,0 +1,50 @@
+{
+  "name": "checkbox-bodyhc-afraid-octopus-70",
+  "title": "Checkbox Afraid Octopus",
+  "description": "Checkbox de Uiverse.io creado por Bodyhc. Etiquetas: checkbox, cool checkbox, circle-checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "cool checkbox",
+    "circle-checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxBodyhcAfraidOctopus70",
+  "files": [
+    "checkbox-bodyhc-afraid-octopus-70.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Sketch"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Bodyhc/afraid-octopus-70",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Bodyhc",
+    "attribution": "From Uiverse.io by Bodyhc"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

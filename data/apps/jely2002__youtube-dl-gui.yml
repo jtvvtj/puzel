@@ -1,0 +1,84 @@
+id: jely2002__youtube-dl-gui
+name: youtube-dl-gui
+owner: jely2002
+repo: jely2002/youtube-dl-gui
+url: https://github.com/jely2002/youtube-dl-gui
+homepage: https://jely2002.github.io/youtube-dl-gui/
+description: Open Video Downloader - A cross-platform GUI for youtube-dl made in Rust with Tauri and Vue + Typescript.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - vue
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 9709
+  forks: 694
+  openIssues: 72
+  pushedAt: 2026-10-31T23:39:26Z
+  createdAt: 2020-04-02T01:27:59Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Vue
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: app-v3.2.1
+    publishedAt: 2026-07-05T12:06:40Z
+  defaultBranch: main
+  headSha: c402ee39c0eabab68934c48f8b787ff37a1577b0
+  isTemplate: false
+  topics:
+    - youtube-dl
+    - youtube-dl-gui
+    - ytdl
+    - cross-platform-gui
+    - tailwind
+    - tauri
+    - vue
+    - downloader
+    - youtube
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 26
+    total: 127
+    deps: 1356
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 19.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:57.504Z

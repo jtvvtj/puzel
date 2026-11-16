@@ -1,0 +1,79 @@
+id: depado__goploader
+name: goploader
+owner: depado
+repo: depado/goploader
+url: https://github.com/depado/goploader
+homepage: https://depado.github.io/goploader/
+description: Easy file sharing with server-side encryption, curl/httpie/wget compliant
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - files
+  - finance
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 304
+  forks: 46
+  openIssues: 19
+  pushedAt: 2026-11-13T04:11:51Z
+  createdAt: 2015-11-21T11:32:36Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Go
+    - HTML
+    - CSS
+    - Makefile
+    - Go Template
+  latestRelease:
+    tag: v1.0.2
+    publishedAt: 2026-03-12T23:06:32Z
+  defaultBranch: main
+  headSha: 609614ce0015615cec081fa3c6cfc4ddc2ca6bfe
+  isTemplate: false
+  topics:
+    - sharing
+    - self-hosted
+    - cryptography
+    - terminal
+    - curl
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 86
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:40.196Z

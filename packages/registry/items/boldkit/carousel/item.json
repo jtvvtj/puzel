@@ -1,0 +1,55 @@
+{
+  "name": "carousel",
+  "title": "Carousel",
+  "description": "Carousel component with navigation, dots, and touch support built on Embla",
+  "library": "boldkit",
+  "categories": [
+    "background",
+    "navigation",
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Carousel",
+  "files": [
+    "carousel.tsx"
+  ],
+  "dependencies": [
+    "embla-carousel-react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "boldkit/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "orientation": {
+      "type": "select",
+      "options": [
+        "horizontal",
+        "vertical"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/carousel",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

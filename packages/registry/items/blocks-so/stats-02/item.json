@@ -1,0 +1,43 @@
+{
+  "name": "stats-02",
+  "title": "Stats with Borders",
+  "description": "A stats with borders block.",
+  "library": "blocks-so",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [
+    "stats"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Stats02",
+  "files": [
+    "stats-02.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,89 @@
+.tgh-uiverse-card-deepanshukant-moody-fireant-5 .card {
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  max-width: 400px;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+  user-select: none;
+}
+
+.tgh-uiverse-card-deepanshukant-moody-fireant-5 .card:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+.tgh-uiverse-card-deepanshukant-moody-fireant-5 .card>button {
+  padding: 10px;
+  background-color: #1c1f2b;
+  color: #fff;
+  outline: none;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.tgh-uiverse-card-deepanshukant-moody-fireant-5 .card>button:hover {
+  transition: color 0.2s ease;
+  color: #47b8ff;
+}
+
+.tgh-uiverse-card-deepanshukant-moody-fireant-5 .heading {
+  background-color: #1c1f2b;
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+  padding: 20px;
+  text-align: center;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+.tgh-uiverse-card-deepanshukant-moody-fireant-5 .heading span {
+  color: #47b8ff;
+  font-weight: normal;
+}
+
+.tgh-uiverse-card-deepanshukant-moody-fireant-5 .content {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.tgh-uiverse-card-deepanshukant-moody-fireant-5 .item {
+  align-items: center;
+  display: flex;
+  margin-bottom: 16px;
+}
+
+.tgh-uiverse-card-deepanshukant-moody-fireant-5 .item svg {
+  fill: #47b8ff;
+  margin-right: 12px;
+}
+
+.tgh-uiverse-card-deepanshukant-moody-fireant-5 .item span {
+  color: #1c1f2b;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.tgh-uiverse-card-deepanshukant-moody-fireant-5 .item.item--create svg {
+  fill: #5eba7d;
+}
+
+.tgh-uiverse-card-deepanshukant-moody-fireant-5 .item.item--create span {
+  color: #5eba7d;
+}
+
+.tgh-uiverse-card-deepanshukant-moody-fireant-5 .item.item--post svg {
+  fill: #f44336;
+}
+
+.tgh-uiverse-card-deepanshukant-moody-fireant-5 .item.item--post span {
+  color: #f44336;
+}
+
+.tgh-uiverse-card-deepanshukant-moody-fireant-5 .item.item--inspire span {
+  color: #fefefe;
+}

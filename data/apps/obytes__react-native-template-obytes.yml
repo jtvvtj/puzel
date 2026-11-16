@@ -1,0 +1,85 @@
+id: obytes__react-native-template-obytes
+name: react-native-template-obytes
+owner: obytes
+repo: obytes/react-native-template-obytes
+url: https://github.com/obytes/react-native-template-obytes
+homepage: https://starter.obytes.com
+description: "📱 A template for your next React Native project: Expo, PNPM, TypeScript, TailwindCSS, Husky, EAS, GitHub Actions, Env Vars, expo-router, react-query, react-hook-form."
+kind: boilerplate
+platforms:
+  - ios
+  - android
+categories:
+  - forms
+stack:
+  - react-native
+  - expo
+  - react
+  - kotlin-android
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - top
+  - github-search
+  - awesome-react-native
+  - awesome-saas-boilerplates
+metrics:
+  stars: 4364
+  forks: 679
+  openIssues: 7
+  pushedAt: 2026-10-08T18:10:32Z
+  createdAt: 2020-09-10T13:34:45Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v9.0.0
+    publishedAt: 2026-01-27T17:47:04Z
+  defaultBranch: master
+  headSha: fd9b358ed11913d2a49fd9ffa6582fe03ba130e7
+  isTemplate: false
+  topics:
+    - react-native
+    - template
+    - typescript
+    - react-native-template
+    - react
+    - react-native-boilerplate
+    - boilerplate
+    - starter-template
+    - react-navigation
+    - android
+    - react-query
+    - expo
+    - expo-starter
+    - tailwindcss
+    - expo-router
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 16.2
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:17.282Z

@@ -1,0 +1,75 @@
+id: krille-chan__fluffychat
+name: fluffychat
+owner: krille-chan
+repo: krille-chan/fluffychat
+url: https://github.com/krille-chan/fluffychat
+homepage: https://fluffychat.im/
+description: The cutest instant messenger in the [matrix]
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - chat
+stack:
+  - flutter
+  - docker
+license: AGPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 3296
+  forks: 698
+  openIssues: 551
+  pushedAt: 2026-11-13T17:03:59Z
+  createdAt: 2023-07-13T10:48:16Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - C++
+    - Swift
+    - CMake
+    - Shell
+    - Ruby
+  latestRelease:
+    tag: v2.11.5
+    publishedAt: 2026-11-06T10:14:36Z
+  defaultBranch: main
+  headSha: 0b3551ffee9e5c5510b781ac3cbcd18c8f861e94
+  isTemplate: false
+  topics:
+    - app
+    - dart
+    - flutter
+    - matrix
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 6
+    deps: 426
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:30.437Z

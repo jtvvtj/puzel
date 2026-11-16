@@ -1,0 +1,46 @@
+{
+  "name": "pattern-souravbandyopadhyay-foolish-mole-21",
+  "title": "Patrón Foolish Mole",
+  "description": "Patrón de Uiverse.io creado por SouravBandyopadhyay. Etiquetas: simple, material design, blue, smooth, share, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "blue",
+    "smooth",
+    "share",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternSouravbandyopadhyayFoolishMole21",
+  "files": [
+    "pattern-souravbandyopadhyay-foolish-mole-21.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SouravBandyopadhyay/foolish-mole-21",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SouravBandyopadhyay",
+    "attribution": "From Uiverse.io by SouravBandyopadhyay"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

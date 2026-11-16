@@ -1,0 +1,71 @@
+{
+  "name": "infinite-slider",
+  "title": "Infinite Slider",
+  "description": "A InfiniteSlider component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "input",
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "infinite-slider.tsx",
+    "use-measure.ts",
+    "animation.ts",
+    "springs.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "react-use-measure"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "direction": {
+      "type": "select",
+      "options": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "gap": {
+      "type": "number"
+    },
+    "paused": {
+      "type": "boolean"
+    },
+    "reverse": {
+      "type": "boolean"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "speedOnHover": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/infinite-slider",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

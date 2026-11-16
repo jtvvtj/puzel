@@ -1,0 +1,46 @@
+{
+  "name": "loader-rodrypaladin-lazy-starfish-57",
+  "title": "Loader Lazy Starfish",
+  "description": "Loader de Uiverse.io creado por Rodrypaladin. Etiquetas: animation, loader, animated, colorful, color, multicolor.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loader",
+    "animated",
+    "colorful",
+    "color",
+    "multicolor"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderRodrypaladinLazyStarfish57",
+  "files": [
+    "loader-rodrypaladin-lazy-starfish-57.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Rodrypaladin/lazy-starfish-57",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Rodrypaladin",
+    "attribution": "From Uiverse.io by Rodrypaladin"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

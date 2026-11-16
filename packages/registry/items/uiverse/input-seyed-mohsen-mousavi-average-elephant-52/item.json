@@ -1,0 +1,43 @@
+{
+  "name": "input-seyed-mohsen-mousavi-average-elephant-52",
+  "title": "Campo Average Elephant",
+  "description": "Campo de Uiverse.io creado por seyed-mohsen-mousavi. Etiquetas: input, shadow, gradient.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "shadow",
+    "gradient"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputSeyedMohsenMousaviAverageElephant52",
+  "files": [
+    "input-seyed-mohsen-mousavi-average-elephant-52.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/seyed-mohsen-mousavi/average-elephant-52",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "seyed-mohsen-mousavi",
+    "attribution": "From Uiverse.io by seyed-mohsen-mousavi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

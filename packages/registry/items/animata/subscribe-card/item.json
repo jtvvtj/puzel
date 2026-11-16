@@ -1,0 +1,62 @@
+{
+  "name": "subscribe-card",
+  "title": "Subscribe Card",
+  "description": "Componente \"Subscribe Card\" de Animata (card).",
+  "library": "animata",
+  "categories": [
+    "card",
+    "form"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SubscribeCard",
+  "files": [
+    "subscribe-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "¿Quieres leer el resto?"
+    },
+    "placeholder": {
+      "type": "text",
+      "label": "Placeholder",
+      "default": "justin@buttondown.email"
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Suscríbete por $5/mes"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/subscribe-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

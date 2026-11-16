@@ -1,0 +1,83 @@
+id: rabithua__rote
+name: Rote
+owner: Rabithua
+repo: Rabithua/Rote
+url: https://github.com/Rabithua/Rote
+homepage: https://rote.ink
+description: A personal note repository that looks different🤔
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+stack:
+  - react
+  - hono
+  - drizzle
+  - postgres
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1050
+  forks: 69
+  openIssues: 0
+  pushedAt: 2026-11-13T17:49:02Z
+  createdAt: 2023-11-19T11:38:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PLpgSQL
+    - JavaScript
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v2.6.0
+    publishedAt: 2026-10-12T13:40:33Z
+  defaultBranch: main
+  headSha: 319b6eefc76c6731d73e32613c36667c50ce6ac4
+  isTemplate: false
+  topics:
+    - docker
+    - postgresql
+    - bun
+    - drizzle
+    - hono
+    - notes
+    - react
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 2
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:58.622Z

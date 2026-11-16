@@ -1,0 +1,74 @@
+{
+  "name": "ai-connect",
+  "title": "AI Connect",
+  "description": "A tool call that stops because an app is not connected. Connect it right in the message, and the call picks up where it stopped.",
+  "library": "kokonut-ui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AIConnect",
+  "files": [
+    "ai-connect.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "prompt": {
+      "type": "text"
+    },
+    "agent": {
+      "type": "text"
+    },
+    "app": {
+      "type": "text"
+    },
+    "appColor": {
+      "type": "color"
+    },
+    "reason": {
+      "type": "text"
+    },
+    "running": {
+      "type": "text"
+    },
+    "done": {
+      "type": "text"
+    },
+    "target": {
+      "type": "text"
+    },
+    "result": {
+      "type": "text"
+    },
+    "error": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/ai-connect",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

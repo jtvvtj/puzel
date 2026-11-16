@@ -1,0 +1,56 @@
+{
+  "name": "text-gif",
+  "title": "Text Gif",
+  "description": "Text component with GIF-like animation effects and customizable styling",
+  "library": "cult-ui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextGif",
+  "files": [
+    "text-gif.tsx",
+    "next-image.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "shadcn/input",
+    "shadcn/select"
+  ],
+  "props": {
+    "gifUrl": {
+      "type": "text"
+    },
+    "text": {
+      "type": "text"
+    },
+    "fallbackColor": {
+      "type": "color"
+    },
+    "transitionDuration": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/text-gif",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

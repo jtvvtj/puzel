@@ -1,0 +1,61 @@
+id: napi-rs__package-template
+name: package-template
+owner: napi-rs
+repo: napi-rs/package-template
+url: https://github.com/napi-rs/package-template
+homepage: null
+description: Template project for using napi-rs to build native package
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - rust
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 372
+  forks: 45
+  openIssues: 7
+  pushedAt: 2026-11-12T14:16:00Z
+  createdAt: 2020-08-12T06:08:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2020-12-29T18:07:56Z
+  defaultBranch: main
+  headSha: ee6e93b42a8c1fabce821c1cf721b1aa3f341a50
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: 3.5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 7.3
+  recency: 20
+  scorecard: 5.3
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:40.718Z

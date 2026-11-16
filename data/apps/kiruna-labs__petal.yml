@@ -1,0 +1,80 @@
+id: kiruna-labs__petal
+name: petal
+owner: kiruna-labs
+repo: kiruna-labs/petal
+url: https://github.com/kiruna-labs/petal
+homepage: https://petal.live
+description: "Petal: low-latency, multi-window screensharing for macOS and Windows. Every shared window becomes a real native window on every participant's desktop."
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - svelte
+  - tauri
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 472
+  forks: 24
+  openIssues: 24
+  pushedAt: 2026-11-14T08:19:06Z
+  createdAt: 2026-08-27T18:43:02Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - Shell
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: c73ed81c84768b20bf401e350d6d857601815560
+  isTemplate: false
+  topics:
+    - livekit
+    - macos
+    - remote-control
+    - rust
+    - screen-sharing
+    - screensharing
+    - svelte
+    - tauri
+    - webrtc
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 29
+    deps: 1497
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 8.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:46.938Z

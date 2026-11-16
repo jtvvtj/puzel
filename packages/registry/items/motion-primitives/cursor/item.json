@@ -1,0 +1,51 @@
+{
+  "name": "cursor",
+  "title": "Cursor",
+  "description": "A custom cursor component with animated effects and interactions.",
+  "library": "motion-primitives",
+  "categories": [
+    "cursor"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Cursor",
+  "files": [
+    "cursor.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "attachToParent": {
+      "type": "boolean",
+      "label": "Seguir dentro del contenedor",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/cursor",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

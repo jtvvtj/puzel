@@ -1,0 +1,50 @@
+{
+  "name": "button-stealthworm-polite-mole-15",
+  "title": "Botón Polite Mole",
+  "description": "Botón de Uiverse.io creado por StealthWorm. Etiquetas: button, synthwave, retrowave, vaporwave.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "synthwave",
+    "retrowave",
+    "vaporwave"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonStealthwormPoliteMole15",
+  "files": [
+    "button-stealthworm-polite-mole-15.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "SYNTHWAVE"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/StealthWorm/polite-mole-15",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "StealthWorm",
+    "attribution": "From Uiverse.io by StealthWorm"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

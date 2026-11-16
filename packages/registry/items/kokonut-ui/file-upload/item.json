@@ -1,0 +1,55 @@
+{
+  "name": "file-upload",
+  "title": "File Upload",
+  "description": "A multi-file upload queue with per-file progress, retry and cancel.",
+  "library": "kokonut-ui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FileUpload",
+  "files": [
+    "file-upload.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "maxFileSize": {
+      "type": "number"
+    },
+    "multiple": {
+      "type": "boolean"
+    },
+    "maxFiles": {
+      "type": "number"
+    },
+    "uploadDelay": {
+      "type": "number"
+    },
+    "simulateFailure": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/file-upload",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

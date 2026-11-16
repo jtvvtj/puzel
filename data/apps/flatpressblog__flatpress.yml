@@ -1,0 +1,78 @@
+id: flatpressblog__flatpress
+name: flatpress
+owner: flatpressblog
+repo: flatpressblog/flatpress
+url: https://github.com/flatpressblog/flatpress
+homepage: https://flatpress.org
+description: FlatPress is a lightweight, easy-to-set-up flat-file blogging engine.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - analytics
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 218
+  forks: 68
+  openIssues: 26
+  pushedAt: 2026-11-03T00:06:09Z
+  createdAt: 2013-09-16T07:49:11Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - CSS
+    - JavaScript
+    - Smarty
+    - Yacc
+    - HTML
+  latestRelease:
+    tag: 1.5.1
+    publishedAt: 2026-03-24T18:01:00Z
+  defaultBranch: master
+  headSha: 0756dfe4a88d1d05401d969ab3fb454db070ec83
+  isTemplate: false
+  topics:
+    - php
+    - flatfile
+    - blog
+    - blogging
+    - flatpress
+    - nosql
+    - website
+    - blogging-engine
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 16
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 5.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:09.512Z

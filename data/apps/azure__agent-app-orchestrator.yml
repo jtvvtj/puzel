@@ -1,0 +1,80 @@
+id: azure__agent-app-orchestrator
+name: agent-app-orchestrator
+owner: Azure
+repo: Azure/agent-app-orchestrator
+url: https://github.com/Azure/agent-app-orchestrator
+homepage: https://aka.ms/agentlz
+description: Agent orchestration service for the Agent Landing Zone, built on Microsoft Foundry Agent Service and Microsoft Agent Framework. Coordinates specialized agents for conversational experiences with grounded knowledge, NL2SQL and MCP tools.
+kind: template
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 107
+  forks: 118
+  openIssues: 0
+  pushedAt: 2026-11-10T20:55:04Z
+  createdAt: 2023-06-27T14:29:47Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - PowerShell
+    - Shell
+    - Jinja
+    - JavaScript
+  latestRelease:
+    tag: v7.2.0
+    publishedAt: 2026-11-09T01:09:33Z
+  defaultBranch: main
+  headSha: 72909db145ca41b954e18261d89e50318bed592a
+  isTemplate: true
+  topics:
+    - agent-framework
+    - agent-landing-zone
+    - agentic-rag
+    - ai-agents
+    - azure
+    - microsoft-foundry
+    - generative-ai
+    - multi-agent
+    - python
+    - rag
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 408
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 2.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:48.196Z

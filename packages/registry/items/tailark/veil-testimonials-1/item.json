@@ -1,0 +1,45 @@
+{
+  "name": "veil-testimonials-1",
+  "title": "Testimonios 1 (Veil)",
+  "description": "Bloque \"Testimonials 1\" del kit Veil de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [
+    "tailark",
+    "veil",
+    "block",
+    "testimonials"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Testimonials",
+  "files": [
+    "one.tsx",
+    "next-image.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "tailark/veil-card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tailark.com/veil/testimonials",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

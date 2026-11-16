@@ -1,0 +1,90 @@
+id: zulip__zulip
+name: zulip
+owner: zulip
+repo: zulip/zulip
+url: https://github.com/zulip/zulip
+homepage: https://zulip.com
+description: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - desktop
+  - server
+categories:
+  - chat
+stack:
+  - react-native
+  - electron
+  - django
+  - typescript
+  - react
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 26223
+  forks: 10586
+  openIssues: 1169
+  pushedAt: 2026-11-13T17:35:18Z
+  createdAt: 2015-09-25T16:37:25Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - MDX
+  latestRelease:
+    tag: "13.2"
+    publishedAt: 2026-11-13T17:35:24Z
+  defaultBranch: main
+  headSha: 37b5e4a99faa7b0b8ee2ecfd0866d1023a9a4b1f
+  isTemplate: false
+  topics:
+    - zulip
+    - python
+    - python3
+    - chat
+    - javascript
+    - collaboration
+    - slack
+    - foss
+    - free
+    - apache
+    - react-native
+    - electron
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 7.1
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 15
+    total: 56
+    deps: 331
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 22.7
+  recency: 20
+  scorecard: 10.6
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:20.828Z

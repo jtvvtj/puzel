@@ -1,0 +1,77 @@
+id: kanboard__kanboard
+name: kanboard
+owner: kanboard
+repo: kanboard/kanboard
+url: https://github.com/kanboard/kanboard
+homepage: https://kanboard.org
+description: Kanban project management software
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+  - awesome-flutter
+metrics:
+  stars: 9959
+  forks: 2026
+  openIssues: 147
+  pushedAt: 2026-11-13T21:38:57Z
+  createdAt: 2014-01-25T19:58:30Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - Makefile
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v1.2.57
+    publishedAt: 2026-10-31T00:52:06Z
+  defaultBranch: main
+  headSha: 294965c6534f485618c9df98553beda8cca50bd5
+  isTemplate: false
+  topics:
+    - kanban
+    - kanboard
+    - agile
+    - self-hosted
+    - project-management
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 36
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 19.2
+  recency: 20
+  scorecard: 6.8
+  ci: 2
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:14.928Z

@@ -1,0 +1,44 @@
+{
+  "name": "input-jaydipprajapati1910-foolish-liger-62",
+  "title": "Campo Foolish Liger",
+  "description": "Campo de Uiverse.io creado por JaydipPrajapati1910. Etiquetas: input, search, border, search bar.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "search",
+    "border",
+    "search bar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputJaydipprajapati1910FoolishLiger62",
+  "files": [
+    "input-jaydipprajapati1910-foolish-liger-62.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JaydipPrajapati1910/foolish-liger-62",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JaydipPrajapati1910",
+    "attribution": "From Uiverse.io by JaydipPrajapati1910"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,83 @@
+id: hsr88__mouzi
+name: mouzi
+owner: hsr88
+repo: hsr88/mouzi
+url: https://github.com/hsr88/mouzi
+homepage: https://mouzi.cc/
+description: A free, privacy-first automatic file organizer that quietly sorts your Downloads folder from the system tray.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+stack:
+  - react
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1062
+  forks: 53
+  openIssues: 14
+  pushedAt: 2026-11-11T08:22:57Z
+  createdAt: 2026-05-09T16:22:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Astro
+    - Rust
+    - MDX
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v0.2.1
+    publishedAt: 2026-09-27T14:05:04Z
+  defaultBranch: main
+  headSha: a6c9cdc9c1ebe5d1cc00f6a940cf5b450fcbe9d9
+  isTemplate: false
+  topics:
+    - automation
+    - desktop-app
+    - downloads-organizer
+    - file-management
+    - file-organizer
+    - local-first
+    - open-source
+    - privacy-first
+    - productivity
+    - rust
+    - tauri
+    - windows
+    - linux
+    - linux-app
+    - linux-application
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 11.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:24.188Z

@@ -1,0 +1,48 @@
+{
+  "name": "switch-burgisimon-breezy-donkey-2",
+  "title": "Interruptor Breezy Donkey",
+  "description": "Interruptor de Uiverse.io creado por BurgiSimon. Etiquetas: simple, animation, red, green, switch, animated, css, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "red",
+    "green",
+    "switch",
+    "animated",
+    "css",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchBurgisimonBreezyDonkey2",
+  "files": [
+    "switch-burgisimon-breezy-donkey-2.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/BurgiSimon/breezy-donkey-2",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BurgiSimon",
+    "attribution": "From Uiverse.io by BurgiSimon"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

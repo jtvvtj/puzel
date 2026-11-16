@@ -1,0 +1,78 @@
+{
+  "name": "image-viewer",
+  "title": "ImageViewer",
+  "description": "Galería de miniaturas con visor a pantalla completa: anterior/siguiente, contador, zoom con botones y cierre.",
+  "library": "gluestack",
+  "categories": [
+    "media",
+    "carousel"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "ImageViewer",
+  "files": [
+    "image-viewer.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box",
+    "gluestack/text"
+  ],
+  "props": {
+    "defaultIndex": {
+      "type": "number",
+      "label": "Imagen abierta al inicio (-1 = cerrado)",
+      "default": -1,
+      "min": -1,
+      "max": 3
+    },
+    "columns": {
+      "type": "number",
+      "label": "Columnas",
+      "default": 2,
+      "min": 1,
+      "max": 4
+    },
+    "thumbSize": {
+      "type": "number",
+      "label": "Tamaño miniatura",
+      "default": 150,
+      "min": 60,
+      "max": 240
+    },
+    "maxZoom": {
+      "type": "number",
+      "label": "Zoom máximo",
+      "default": 3,
+      "min": 1,
+      "max": 5,
+      "step": 0.5
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/image-viewer",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

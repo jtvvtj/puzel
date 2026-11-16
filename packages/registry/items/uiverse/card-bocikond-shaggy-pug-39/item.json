@@ -1,0 +1,48 @@
+{
+  "name": "card-bocikond-shaggy-pug-39",
+  "title": "Tarjeta Shaggy Pug",
+  "description": "Tarjeta de Uiverse.io creado por bociKond. Etiquetas: animation, card, clock, pulse, box-shadow, am/pm, wrist, watch.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "card",
+    "clock",
+    "pulse",
+    "box-shadow",
+    "am/pm",
+    "wrist",
+    "watch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardBocikondShaggyPug39",
+  "files": [
+    "card-bocikond-shaggy-pug-39.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/bociKond/shaggy-pug-39",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "bociKond",
+    "attribution": "From Uiverse.io by bociKond"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,83 @@
+id: anywherelan__awl
+name: awl
+owner: anywherelan
+repo: anywherelan/awl
+url: https://github.com/anywherelan/awl
+homepage: https://anywherelan.com
+description: Securely connect your devices into a private network. Mesh VPN, socks5 proxy server/client
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+license: MPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 786
+  forks: 56
+  openIssues: 41
+  pushedAt: 2026-11-13T12:07:25Z
+  createdAt: 2021-03-08T11:22:21Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+  latestRelease:
+    tag: v0.20.0
+    publishedAt: 2026-10-24T14:05:46Z
+  defaultBranch: master
+  headSha: 10cb85a98c1f91de43b1d9821d28fb400ee0317b
+  isTemplate: false
+  topics:
+    - vpn
+    - mesh-networks
+    - p2p
+    - golang
+    - virtual-network
+    - vpn-server
+    - libp2p
+    - cross-platform
+    - vpn-client
+    - vpn-service
+    - hacktoberfest
+    - proxy
+    - proxy-server
+    - socks5
+    - socks5-proxy
+    - network
+    - self-hosted
+    - decentralized
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 12
+    deps: 178
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 10
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:20.298Z

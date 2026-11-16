@@ -1,0 +1,75 @@
+id: 3241288994__aimanager
+name: AImanager
+owner: "3241288994"
+repo: 3241288994/AImanager
+url: https://github.com/3241288994/AImanager
+homepage: null
+description: 让你的 AI 发挥更多价值｜ChatGPT 项目上下文接入，Codex / Claude Code 与 API 多模型协作、交叉审阅，统一账号额度与会话管理
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - nextjs
+  - rust
+  - typescript
+  - docker
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 212
+  forks: 18
+  openIssues: 0
+  pushedAt: 2026-11-10T06:25:40Z
+  createdAt: 2026-08-31T08:51:14Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Python
+    - JavaScript
+    - Shell
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: a3b3161657182933aa1021cc0b13da4275bb9766
+  isTemplate: false
+  topics:
+    - chatgpt
+    - codex
+    - local-first
+    - mcp
+    - nextjs
+    - remote-development
+    - research-tools
+    - rust
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:18.865Z

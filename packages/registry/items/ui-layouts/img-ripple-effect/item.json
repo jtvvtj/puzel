@@ -1,0 +1,47 @@
+{
+  "name": "img-ripple-effect",
+  "title": "Img Ripple Effect",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "media",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Home",
+  "files": [
+    "index.tsx",
+    "model.tsx",
+    "next-dynamic.tsx",
+    "scene.tsx",
+    "shaders.tsx",
+    "useDimension.tsx",
+    "useMouse.tsx"
+  ],
+  "dependencies": [
+    "@react-three/drei",
+    "@react-three/fiber",
+    "three"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/img-ripple-effect",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

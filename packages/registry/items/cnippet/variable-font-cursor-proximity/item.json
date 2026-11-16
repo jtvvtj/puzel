@@ -1,0 +1,66 @@
+{
+  "name": "variable-font-cursor-proximity",
+  "title": "Variable Font Cursor Proximity",
+  "description": "Font axes respond to cursor distance from each character",
+  "library": "cnippet",
+  "categories": [
+    "text-animation",
+    "cursor",
+    "effect"
+  ],
+  "tags": [
+    "text animation",
+    "hover animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VariableFontCursorProximity",
+  "files": [
+    "variable-font-cursor-proximity.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "fromFontVariationSettings": {
+      "type": "text"
+    },
+    "toFontVariationSettings": {
+      "type": "text"
+    },
+    "radius": {
+      "type": "number"
+    },
+    "falloff": {
+      "type": "select",
+      "options": [
+        "linear",
+        "exponential",
+        "gaussian"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/variable-font-cursor-proximity",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

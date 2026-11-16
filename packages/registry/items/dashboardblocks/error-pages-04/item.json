@@ -1,0 +1,54 @@
+{
+  "name": "error-pages-04",
+  "title": "Error Pages 04",
+  "description": "A maintenance page with what is being done, when it ends, progress through the window, the latest updates and an email sign-up.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ErrorPages4",
+  "files": [
+    "error-pages-04.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/error-pages",
+    "dashboardblocks/usage-meter",
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "statusHref": {
+      "type": "text"
+    },
+    "work": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

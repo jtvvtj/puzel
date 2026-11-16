@@ -1,0 +1,77 @@
+id: valkey-io__valkey-admin
+name: valkey-admin
+owner: valkey-io
+repo: valkey-io/valkey-admin
+url: https://github.com/valkey-io/valkey-admin
+homepage: https://valkey-admin.valkey.io
+description: Valkey Admin is a web-based administration tool for Valkey clusters and standalone instances. It provides an intuitive interface to monitor, manage, and interact with your Valkey deployments.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - dashboard
+  - analytics
+stack:
+  - react
+  - electron
+  - shadcn
+  - typescript
+  - tailwind
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 157
+  forks: 37
+  openIssues: 43
+  pushedAt: 2026-11-13T21:45:33Z
+  createdAt: 2025-08-06T21:15:44Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Astro
+    - CSS
+    - MDX
+  latestRelease:
+    tag: v1.3.0
+    publishedAt: 2026-10-29T20:45:57Z
+  defaultBranch: main
+  headSha: 9efb39807633726ee19810e124a67168a2cf9ddc
+  isTemplate: false
+  topics:
+    - dashboard
+    - database-management
+    - electron
+    - monitoring
+    - observability
+    - react
+    - typescript
+    - valkey
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:52:06.003Z

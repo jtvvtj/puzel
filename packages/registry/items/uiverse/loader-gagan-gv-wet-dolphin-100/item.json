@@ -1,0 +1,47 @@
+{
+  "name": "loader-gagan-gv-wet-dolphin-100",
+  "title": "Loader Wet Dolphin",
+  "description": "Loader de Uiverse.io creado por gagan-gv. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderGaganGvWetDolphin100",
+  "files": [
+    "loader-gagan-gv-wet-dolphin-100.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "L"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gagan-gv/wet-dolphin-100",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gagan-gv",
+    "attribution": "From Uiverse.io by gagan-gv"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

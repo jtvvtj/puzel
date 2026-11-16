@@ -1,0 +1,41 @@
+{
+  "name": "loader-felipesntr-odd-wasp-90",
+  "title": "Loader Odd Wasp",
+  "description": "Loader de Uiverse.io creado por felipesntr. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderFelipesntrOddWasp90",
+  "files": [
+    "loader-felipesntr-odd-wasp-90.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/felipesntr/odd-wasp-90",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "felipesntr",
+    "attribution": "From Uiverse.io by felipesntr"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

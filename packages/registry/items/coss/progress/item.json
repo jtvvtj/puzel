@@ -1,0 +1,59 @@
+{
+  "name": "progress",
+  "title": "Progress",
+  "description": "Barra de progreso determinada.",
+  "library": "coss",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "progress",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Progress",
+  "files": [
+    "progress.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "value": {
+      "type": "number",
+      "label": "Progreso (%)",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "max": {
+      "type": "number",
+      "label": "Máximo",
+      "default": 100,
+      "min": 1,
+      "step": 1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/progress",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

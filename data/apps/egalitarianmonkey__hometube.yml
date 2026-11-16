@@ -1,0 +1,78 @@
+id: egalitarianmonkey__hometube
+name: hometube
+owner: EgalitarianMonkey
+repo: EgalitarianMonkey/hometube
+url: https://github.com/EgalitarianMonkey/hometube
+homepage: https://hometube.latentnoise.dev
+description: HomeTube is a friendly video downloader managing single video URL into organized content structure for automatic home media server experience.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1565
+  forks: 103
+  openIssues: 2
+  pushedAt: 2026-11-11T15:52:19Z
+  createdAt: 2025-09-15T09:25:00Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v2.13.3
+    publishedAt: 2026-11-03T05:23:37Z
+  defaultBranch: main
+  headSha: f4357096e0d6a2beb209785e596042fb05d579eb
+  isTemplate: false
+  topics:
+    - docker
+    - homelab
+    - jellyfin
+    - open-source
+    - plex
+    - selfhosted
+    - sponsorblock
+    - youtube-downloader
+    - yt-dlp
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 54
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:03.999Z

@@ -1,0 +1,93 @@
+id: metabase__metabase
+name: metabase
+owner: metabase
+repo: metabase/metabase
+url: https://github.com/metabase/metabase
+homepage: https://metabase.com
+description: "The easy-to-use open source Business Intelligence and Embedded Analytics tool that lets everyone work with data :bar_chart:"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+stack:
+  - react
+  - postgres
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 50317
+  forks: 7010
+  openIssues: 4070
+  pushedAt: 2026-11-13T23:45:09Z
+  createdAt: 2015-02-02T19:25:47Z
+  primaryLanguage: Clojure
+  languages:
+    - Clojure
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.65.4
+    publishedAt: 2026-11-13T02:32:58Z
+  defaultBranch: master
+  headSha: 0417e02bcb218e722480d0e727fb05b99b13c859
+  isTemplate: false
+  topics:
+    - analytics
+    - businessintelligence
+    - dashboard
+    - reporting
+    - slack
+    - clojure
+    - database
+    - metabase
+    - postgres
+    - postgresql
+    - mysql
+    - bi
+    - visualization
+    - data
+    - data-analysis
+    - sql-editor
+    - data-visualization
+    - business-intelligence
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 7.1
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 8
+    criticalUnfixed: 0
+    high: 101
+    total: 204
+    deps: 1080
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 10.6
+  ci: 2
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:41.851Z

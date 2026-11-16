@@ -1,0 +1,91 @@
+id: flipped-aurora__gin-vue-admin
+name: gin-vue-admin
+owner: flipped-aurora
+repo: flipped-aurora/gin-vue-admin
+url: https://github.com/flipped-aurora/gin-vue-admin
+homepage: http://demo.gin-vue-admin.com/
+description: 🚀Vite+Vue3+Gin拥有AI辅助的基础开发平台，企业级业务AI+开发解决方案，内置mcp辅助服务，内置skills管理，支持TS和JS混用。它集成了JWT鉴权、权限管理、动态路由、显隐可控组件、分页封装、多点登录拦截、资源权限、上传下载、代码生成器、表单生成器和可配置的导入导出等开发必备功能。
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - ai
+stack:
+  - vue
+  - go
+license: Apache-2.0
+sources:
+  - awesome-vue
+metrics:
+  stars: 25132
+  forks: 7104
+  openIssues: 28
+  pushedAt: 2026-11-12T02:46:01Z
+  createdAt: 2019-09-01T13:22:35Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - JavaScript
+    - Go Template
+    - SCSS
+    - Makefile
+  latestRelease:
+    tag: v2.9.2-stable
+    publishedAt: 2026-07-17T14:39:06Z
+  defaultBranch: main
+  headSha: bfb09da70d78b597332a4b1479fc88321540050c
+  isTemplate: false
+  topics:
+    - gin-vue-admin
+    - gin
+    - vue
+    - golang
+    - vue-admin
+    - go-admin
+    - go
+    - admin
+    - gin-admin
+    - casbin
+    - vue3
+    - element-ui
+    - gorm
+    - jwt
+    - i18n
+    - ai
+    - mcp
+    - skills
+    - vibecoding
+    - claw
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 10
+    criticalUnfixed: 0
+    high: 33
+    total: 179
+    deps: 252
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 22.5
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:17.225Z

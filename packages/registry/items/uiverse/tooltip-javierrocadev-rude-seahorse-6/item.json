@@ -1,0 +1,51 @@
+{
+  "name": "tooltip-javierrocadev-rude-seahorse-6",
+  "title": "Tooltip Rude Seahorse",
+  "description": "Tooltip de Uiverse.io creado por Javierrocadev. Etiquetas: tooltip, gradient, dark, hover effect, hover button.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "gradient",
+    "dark",
+    "hover effect",
+    "hover button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipJavierrocadevRudeSeahorse6",
+  "files": [
+    "tooltip-javierrocadev-rude-seahorse-6.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "uiverse"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Javierrocadev/rude-seahorse-6",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Javierrocadev",
+    "attribution": "From Uiverse.io by Javierrocadev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

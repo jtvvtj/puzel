@@ -1,0 +1,84 @@
+id: level09__readykit
+name: readykit
+owner: level09
+repo: level09/readykit
+url: https://github.com/level09/readykit
+homepage: https://readykit.dev
+description: Production-ready Flask SaaS template with multi-tenancy, billing, and teams
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - saas
+  - auth
+stack:
+  - vue
+  - flask
+  - stripe
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 249
+  forks: 17
+  openIssues: 0
+  pushedAt: 2026-11-11T22:36:14Z
+  createdAt: 2025-11-15T12:13:31Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Shell
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v1.9.1
+    publishedAt: 2026-11-11T22:33:34Z
+  defaultBranch: master
+  headSha: 91425d2a03b93d8303d13d64888ed7f57b628edf
+  isTemplate: false
+  topics:
+    - flask
+    - makers
+    - multi-tenant
+    - saas
+    - boilerplate
+    - python
+    - stripe
+    - user-authentication
+    - user-management
+    - vue
+    - vuetify
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 1
+    deps: 297
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:56.326Z

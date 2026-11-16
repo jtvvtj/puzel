@@ -1,0 +1,59 @@
+{
+  "name": "security-05",
+  "title": "Security 05",
+  "description": "Setting up two-factor sign-in with an authenticator app, security keys and passkeys, and recovery codes shown once.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Security5",
+  "files": [
+    "security-05.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/settings",
+    "dashboardblocks/status-label",
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "recoveryCodesLeft": {
+      "type": "number"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

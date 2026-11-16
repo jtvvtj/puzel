@@ -1,0 +1,69 @@
+{
+  "name": "weather-card",
+  "title": "Weather Card",
+  "description": "Current temperature, feels-like, and today’s high/low for any city.",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WeatherCard",
+  "files": [
+    "weather-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "city": {
+      "type": "text",
+      "label": "Ciudad",
+      "default": "Tokyo"
+    },
+    "temperature": {
+      "type": "number",
+      "label": "Temperatura",
+      "default": 19
+    },
+    "feelsLike": {
+      "type": "number",
+      "label": "Feels Like",
+      "default": 21
+    },
+    "high": {
+      "type": "number",
+      "label": "High",
+      "default": 24
+    },
+    "low": {
+      "type": "number",
+      "label": "Low",
+      "default": 9
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/weather-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (AdashBaral)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

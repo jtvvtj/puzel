@@ -1,0 +1,67 @@
+id: sebastienros__fluid
+name: fluid
+owner: sebastienros
+repo: sebastienros/fluid
+url: https://github.com/sebastienros/fluid
+homepage: null
+description: Fluid is an open-source .NET template engine based on the Liquid template language.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - dotnet
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1797
+  forks: 193
+  openIssues: 1
+  pushedAt: 2026-11-13T19:42:53Z
+  createdAt: 2017-06-08T19:53:09Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - Python
+    - Liquid
+    - Mustache
+    - HTML
+  latestRelease:
+    tag: v2.41.1
+    publishedAt: 2026-11-03T23:13:14Z
+  defaultBranch: main
+  headSha: 059a8ba8273e34452a756f8fa7fb8798aaabe3c3
+  isTemplate: false
+  topics:
+    - liquid
+    - parser
+    - dotnet
+    - template
+    - shopify
+    - view-engine
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 13
+  recency: 20
+  scorecard: 7.1
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:10.712Z

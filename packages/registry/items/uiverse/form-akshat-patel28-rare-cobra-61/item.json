@@ -1,0 +1,53 @@
+{
+  "name": "form-akshat-patel28-rare-cobra-61",
+  "title": "Formulario Rare Cobra",
+  "description": "Formulario de Uiverse.io creado por akshat-patel28. Etiquetas: login, button, form, input, login form, apple login, google login.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "login",
+    "button",
+    "form",
+    "input",
+    "login form",
+    "apple login",
+    "google login"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormAkshatPatel28RareCobra61",
+  "files": [
+    "form-akshat-patel28-rare-cobra-61.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Log in"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/akshat-patel28/rare-cobra-61",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "akshat-patel28",
+    "attribution": "From Uiverse.io by akshat-patel28"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

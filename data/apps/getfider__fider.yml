@@ -1,0 +1,78 @@
+id: getfider__fider
+name: fider
+owner: getfider
+repo: getfider/fider
+url: https://github.com/getfider/fider
+homepage: https://fider.io
+description: Open platform to collect and prioritize feedback
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - forms
+stack:
+  - react
+  - go
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4624
+  forks: 877
+  openIssues: 29
+  pushedAt: 2026-11-13T15:41:03Z
+  createdAt: 2017-01-17T22:55:19Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - SCSS
+    - HTML
+    - JavaScript
+    - PLpgSQL
+  latestRelease:
+    tag: v0.39.0
+    publishedAt: 2026-11-03T21:32:29Z
+  defaultBranch: main
+  headSha: 8e5ef0b7898e89e79498c30d7902ce87b6d3fb34
+  isTemplate: false
+  topics:
+    - feedback
+    - customer
+    - suggestions
+    - ideas
+    - feature-request
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.3
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 37
+    deps: 1543
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 16.4
+  recency: 20
+  scorecard: 6.5
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:00.491Z

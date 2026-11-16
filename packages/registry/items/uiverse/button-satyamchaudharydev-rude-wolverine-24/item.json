@@ -1,0 +1,50 @@
+{
+  "name": "button-satyamchaudharydev-rude-wolverine-24",
+  "title": "Botón Rude Wolverine",
+  "description": "Botón de Uiverse.io creado por satyamchaudharydev. Etiquetas: simple, animation, button, text animation.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "button",
+    "text animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonSatyamchaudharydevRudeWolverine24",
+  "files": [
+    "button-satyamchaudharydev-rude-wolverine-24.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Apply Now"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/satyamchaudharydev/rude-wolverine-24",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "satyamchaudharydev",
+    "attribution": "From Uiverse.io by satyamchaudharydev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

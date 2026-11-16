@@ -1,0 +1,94 @@
+id: databasus__databasus
+name: databasus
+owner: databasus
+repo: databasus/databasus
+url: https://github.com/databasus/databasus
+homepage: https://databasus.com
+description: PostgreSQL backup tool with Point-In-Time-Recovery and restore verification
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - files
+stack:
+  - postgres
+  - mongodb
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 9274
+  forks: 611
+  openIssues: 7
+  pushedAt: 2026-11-13T15:46:52Z
+  createdAt: 2025-06-05T13:10:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - Python
+    - Shell
+    - PLpgSQL
+    - CSS
+  latestRelease:
+    tag: v3.70.0
+    publishedAt: 2026-11-13T15:46:52Z
+  defaultBranch: main
+  headSha: aab91a23e961be751153e182a080d2d5300992d5
+  isTemplate: false
+  topics:
+    - backup
+    - backups
+    - database
+    - pg
+    - postgres
+    - postgresql
+    - devops
+    - system-administration
+    - tools
+    - database-backup
+    - docker
+    - golang
+    - s3
+    - self-hosted
+    - kubernetes
+    - web-ui
+    - mariadb
+    - mongodb
+    - mysql
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 10
+    deps: 1034
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:47.965Z

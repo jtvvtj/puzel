@@ -1,0 +1,43 @@
+{
+  "name": "shift-tabs",
+  "title": "Shift Tabs",
+  "description": "Composable shift-style tabs with hover tilt and manual keyboard selection.",
+  "library": "animata",
+  "categories": [
+    "tabs",
+    "3d",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "tabs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ShiftTabs",
+  "files": [
+    "shift-tabs.tsx",
+    "shared.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/tabs/shift-tabs",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (morphhyy)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

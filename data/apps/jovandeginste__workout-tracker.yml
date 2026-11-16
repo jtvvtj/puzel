@@ -1,0 +1,76 @@
+id: jovandeginste__workout-tracker
+name: workout-tracker
+owner: jovandeginste
+repo: jovandeginste/workout-tracker
+url: https://github.com/jovandeginste/workout-tracker
+homepage: null
+description: A workout tracking web application for personal use (or family, friends), geared towards running and other GPX-based activities
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - health
+stack:
+  - go
+  - tailwind
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1252
+  forks: 56
+  openIssues: 42
+  pushedAt: 2026-11-01T17:12:47Z
+  createdAt: 2024-02-16T20:19:59Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - templ
+    - JavaScript
+    - TypeScript
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v2.10.1
+    publishedAt: 2026-10-15T06:44:08Z
+  defaultBranch: master
+  headSha: 3e7fc1a31800a11319ba246d9b9ed8c19b121ce8
+  isTemplate: false
+  topics:
+    - docker
+    - fitness-tracker
+    - go
+    - self-hosted
+    - tailwindcss
+    - gpx
+    - leaflet
+    - workout-tracker
+    - workouts
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:48.666Z

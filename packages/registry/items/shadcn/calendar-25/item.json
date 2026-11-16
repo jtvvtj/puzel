@@ -1,0 +1,46 @@
+{
+  "name": "calendar-25",
+  "title": "Calendar 25",
+  "description": "Selector de rango de fecha y hora.",
+  "library": "shadcn",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "calendar",
+    "fecha",
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Calendar25",
+  "files": [
+    "calendar-25.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/calendar",
+    "shadcn/popover",
+    "shadcn/button",
+    "shadcn/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks/calendar#calendar-25",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

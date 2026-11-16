@@ -1,0 +1,65 @@
+{
+  "name": "speed-dial",
+  "title": "Speed Dial",
+  "description": "Componente Speed Dial de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SpeedDial",
+  "files": [
+    "speed-dial.tsx",
+    "use-ref-with-init.ts",
+    "use-value-as-ref.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "radix-ui",
+    "sonner"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "delay": {
+      "type": "number",
+      "default": 250
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/speed-dial",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

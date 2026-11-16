@@ -1,0 +1,72 @@
+id: dmellok__tesserae
+name: tesserae
+owner: dmellok
+repo: dmellok/tesserae
+url: https://github.com/dmellok/tesserae
+homepage: https://tesserae.ink
+description: E-ink dashboard companion. Compose dashboards in a browser, render server-side, and push to e-ink panels over REST or MQTT.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - iot
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1216
+  forks: 66
+  openIssues: 5
+  pushedAt: 2026-11-14T00:31:33Z
+  createdAt: 2026-05-25T07:37:15Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.511.0
+    publishedAt: 2026-11-13T01:55:26Z
+  defaultBranch: main
+  headSha: e8fe026aa92f530a2453f4ab2be461065c070a12
+  isTemplate: false
+  topics:
+    - dashboard
+    - e-ink
+    - esp32
+    - home-assistant
+    - raspberry-pi
+    - self-hosted
+    - tesserae
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 11.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:51.882Z

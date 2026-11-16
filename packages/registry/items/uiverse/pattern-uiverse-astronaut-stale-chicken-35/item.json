@@ -1,0 +1,43 @@
+{
+  "name": "pattern-uiverse-astronaut-stale-chicken-35",
+  "title": "Patrón Stale Chicken",
+  "description": "Patrón de Uiverse.io creado por uiverse-astronaut. Etiquetas: pink, pattern, stripes.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "pink",
+    "pattern",
+    "stripes"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternUiverseAstronautStaleChicken35",
+  "files": [
+    "pattern-uiverse-astronaut-stale-chicken-35.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/uiverse-astronaut/stale-chicken-35",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "uiverse-astronaut",
+    "attribution": "From Uiverse.io by uiverse-astronaut"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

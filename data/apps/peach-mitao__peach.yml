@@ -1,0 +1,77 @@
+id: peach-mitao__peach
+name: peach
+owner: peach-mitao
+repo: peach-mitao/peach
+url: https://github.com/peach-mitao/peach
+homepage: https://peach.video
+description: "Peach: Local-first video metadata scraper and media manager."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - react
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 15002
+  forks: 1758
+  openIssues: 159
+  pushedAt: 2026-11-14T00:53:08Z
+  createdAt: 2026-08-19T19:48:30Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+    - PowerShell
+  latestRelease: null
+  defaultBranch: master
+  headSha: 59534a45ab840dc0f648140de13f4e8c852a3c25
+  isTemplate: false
+  topics:
+    - local-first
+    - media-library
+    - python
+    - self-hosted
+    - react
+    - media-manager
+    - video-player
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 514
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 20.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 4.2
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:42.923Z

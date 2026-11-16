@@ -1,7 +1,7 @@
 {
   "name": "card",
   "title": "Card",
-  "description": "",
+  "description": "Tarjeta con encabezado, contenido y pie.",
   "library": "shadcn",
   "categories": [
     "card"
@@ -18,7 +18,12 @@
   "demo": "demo.tsx",
   "dependencies": [],
   "registryDependencies": [],
-  "props": {},
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
   "defaultProps": {},
   "preview": {
     "height": 320,
@@ -26,9 +31,11 @@
     "theme": "both"
   },
   "source": {
-    "url": "https://ui.shadcn.com/r/styles/new-york-v4/card.json",
+    "url": "https://ui.shadcn.com/docs/components/card",
     "license": "MIT",
-    "licenseKind": "permissive"
+    "licenseKind": "permissive",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "author": "shadcn"
   },
   "status": "ok",
   "addedAt": "2026-11-13"

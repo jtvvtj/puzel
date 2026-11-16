@@ -1,0 +1,75 @@
+id: pure-admin__vue-pure-admin
+name: vue-pure-admin
+owner: pure-admin
+repo: pure-admin/vue-pure-admin
+url: https://github.com/pure-admin/vue-pure-admin
+homepage: https://pure-admin.github.io/vue-pure-admin
+description: 全面ESM+Vue3+Vite+Element-Plus+TypeScript编写的一款后台管理系统（兼容移动端）
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - vue
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 20764
+  forks: 3790
+  openIssues: 1
+  pushedAt: 2026-10-12T06:10:23Z
+  createdAt: 2020-11-16T05:10:13Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - TypeScript
+    - SCSS
+    - CSS
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: v7.0.0
+    publishedAt: 2026-04-07T03:21:27Z
+  defaultBranch: main
+  headSha: fae75ad1cd52d11a7279931ef5bba2b80e363c7b
+  isTemplate: true
+  topics:
+    - element-plus
+    - vite
+    - vue3
+    - typescript
+    - admin
+    - esm
+    - pinia
+    - tailwindcss
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 21.8
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:09:40.749Z

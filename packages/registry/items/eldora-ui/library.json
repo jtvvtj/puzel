@@ -1,0 +1,9 @@
+{
+  "library": "eldora-ui",
+  "title": "Eldora UI",
+  "url": "https://www.eldoraui.site",
+  "repo": "https://github.com/karthikmudunuri/eldoraui",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Componentes animados y bloques de landing (Karthikeya Varma Mudunuri). Solo el registry gratuito."
+}

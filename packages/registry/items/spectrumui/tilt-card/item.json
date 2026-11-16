@@ -1,0 +1,72 @@
+{
+  "name": "tilt-card",
+  "title": "3D Tilt Card",
+  "description": "A 3D perspective tilt card that rotates toward the pointer with spring smoothing, parallax translateZ depth layers, and a pointer-following glare highlight",
+  "library": "spectrumui",
+  "categories": [
+    "cursor",
+    "scroll",
+    "3d"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TiltCard",
+  "files": [
+    "tilt-card.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "maxTilt": {
+      "type": "number",
+      "default": 12
+    },
+    "tiltReverse": {
+      "type": "boolean",
+      "default": false
+    },
+    "scale": {
+      "type": "number",
+      "default": 1.02
+    },
+    "perspective": {
+      "type": "number",
+      "default": 1000
+    },
+    "glare": {
+      "type": "boolean",
+      "default": true
+    },
+    "glareColor": {
+      "type": "color",
+      "default": "rgba(255, 255, 255, 0.35)"
+    },
+    "containerClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

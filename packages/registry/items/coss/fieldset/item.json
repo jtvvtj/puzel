@@ -1,0 +1,46 @@
+{
+  "name": "fieldset",
+  "title": "Fieldset",
+  "description": "Agrupa campos relacionados con leyenda.",
+  "library": "coss",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "fieldset",
+    "primitiva",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Fieldset",
+  "files": [
+    "fieldset.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "coss/field",
+    "coss/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/docs/components/fieldset",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

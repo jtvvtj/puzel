@@ -1,0 +1,45 @@
+{
+  "name": "dialog-11",
+  "title": "Dialog 11",
+  "description": "Dialog 11. A dialog component for displaying important information or prompts.",
+  "library": "watermelon",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dialog11",
+  "files": [
+    "dialog-11.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/checkbox",
+    "watermelon/dialog",
+    "watermelon/label",
+    "watermelon/radio-group",
+    "watermelon/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

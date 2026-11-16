@@ -1,0 +1,42 @@
+{
+  "name": "dia-text-reveal-4",
+  "title": "Dia Text Reveal · variante 4",
+  "description": "Slower sweep with delay — custom duration and timing.",
+  "library": "magicui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "dia-text-reveal"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DiaTextRevealDemo4",
+  "files": [
+    "dia-text-reveal-4.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/dia-text-reveal"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/dia-text-reveal",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

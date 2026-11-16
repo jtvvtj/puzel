@@ -1,0 +1,45 @@
+{
+  "name": "switch-type-delta-happy-mule-45",
+  "title": "Interruptor Happy Mule",
+  "description": "Interruptor de Uiverse.io creado por Type-Delta. Etiquetas: animation, minimalist, theme-switch, light&dark, toggle switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "minimalist",
+    "theme-switch",
+    "light&dark",
+    "toggle switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchTypeDeltaHappyMule45",
+  "files": [
+    "switch-type-delta-happy-mule-45.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Type-Delta/happy-mule-45",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Type-Delta",
+    "attribution": "From Uiverse.io by Type-Delta"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

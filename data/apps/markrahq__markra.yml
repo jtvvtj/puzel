@@ -1,0 +1,77 @@
+id: markrahq__markra
+name: markra
+owner: markrahq
+repo: markrahq/markra
+url: https://github.com/markrahq/markra
+homepage: https://markra.app
+description: A WYSIWYG Markdown editor with native AI. Fully open source. Free to use. Your data stays local.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 962
+  forks: 62
+  openIssues: 34
+  pushedAt: 2026-11-13T03:58:51Z
+  createdAt: 2026-05-04T12:54:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - Swift
+    - Shell
+  latestRelease:
+    tag: v2.14.6
+    publishedAt: 2026-11-13T04:20:29Z
+  defaultBranch: v2
+  headSha: 797fff96880bed494ebbd8b1b27b9666ef04d6ee
+  isTemplate: false
+  topics:
+    - ai-editor
+    - ai-writing
+    - desktop-app
+    - local-first
+    - markdown-editor
+    - react
+    - tauri
+    - typescript
+    - wysiwyg-markdown
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 10.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:29.102Z

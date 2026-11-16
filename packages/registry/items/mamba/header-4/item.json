@@ -1,0 +1,47 @@
+{
+  "name": "header-4",
+  "title": "Header 4",
+  "description": "Header de Mamba UI (componente header4), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "header"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Header4",
+  "files": [
+    "header-4.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Link"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/header",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

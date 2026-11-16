@@ -1,0 +1,60 @@
+{
+  "name": "mist-separator",
+  "title": "Separator (Mist)",
+  "description": "Componente base \"separator\" con el estilo del kit Mist de Tailark; lo usan sus bloques.",
+  "library": "tailark",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "tailark",
+    "mist",
+    "ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Separator",
+  "files": [
+    "separator.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "orientation": {
+      "type": "select",
+      "label": "Orientación",
+      "default": "horizontal",
+      "options": [
+        {
+          "label": "horizontal",
+          "value": "horizontal"
+        },
+        {
+          "label": "vertical",
+          "value": "vertical"
+        }
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 240,
+    "layout": "centered",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailark.com",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

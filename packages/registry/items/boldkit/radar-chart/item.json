@@ -1,0 +1,66 @@
+{
+  "name": "radar-chart",
+  "title": "Radar Chart",
+  "description": "Multi-variable comparison chart for skills, metrics, and feature comparisons",
+  "library": "boldkit",
+  "categories": [
+    "feature",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadarChart",
+  "files": [
+    "radar-chart.tsx"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "boldkit/chart"
+  ],
+  "props": {
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "filled",
+        "outlined"
+      ]
+    },
+    "showLegend": {
+      "type": "boolean"
+    },
+    "showGrid": {
+      "type": "boolean"
+    },
+    "showTooltip": {
+      "type": "boolean"
+    },
+    "fillOpacity": {
+      "type": "number"
+    },
+    "animated": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/radar-chart",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

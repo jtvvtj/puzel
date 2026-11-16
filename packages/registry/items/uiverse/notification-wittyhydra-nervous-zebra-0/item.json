@@ -1,0 +1,47 @@
+{
+  "name": "notification-wittyhydra-nervous-zebra-0",
+  "title": "Notificación Nervous Zebra",
+  "description": "Notificación de Uiverse.io creado por WittyHydra. Etiquetas: notification.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "notification"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "NotificationWittyhydraNervousZebra0",
+  "files": [
+    "notification-wittyhydra-nervous-zebra-0.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Next Level"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/WittyHydra/nervous-zebra-0",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "WittyHydra",
+    "attribution": "From Uiverse.io by WittyHydra"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

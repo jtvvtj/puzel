@@ -1,0 +1,45 @@
+{
+  "name": "radio-adamgiebl-hard-vampirebat-36",
+  "title": "Radio Hard Vampirebat",
+  "description": "Radio de Uiverse.io creado por adamgiebl. Etiquetas: skeuomorphism, realistic, neon, radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "skeuomorphism",
+    "realistic",
+    "neon",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioAdamgieblHardVampirebat36",
+  "files": [
+    "radio-adamgiebl-hard-vampirebat-36.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/adamgiebl/hard-vampirebat-36",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "adamgiebl",
+    "attribution": "From Uiverse.io by adamgiebl"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,82 @@
+id: cmicali__vibe
+name: vibe
+owner: cmicali
+repo: cmicali/vibe
+url: https://github.com/cmicali/vibe
+homepage: https://vibeplayer.app
+description: A fast, minimal waveform-based ui music file player for macOS and iOS.
+kind: app
+platforms:
+  - ios
+categories:
+  - media
+stack: []
+license: Apache-2.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 50
+  forks: 0
+  openIssues: 15
+  pushedAt: 2026-11-11T20:20:03Z
+  createdAt: 2019-12-18T04:52:25Z
+  primaryLanguage: Objective-C
+  languages:
+    - Objective-C
+    - Python
+    - Shell
+    - Swift
+    - Objective-C++
+    - C
+  latestRelease:
+    tag: v1.17
+    publishedAt: 2026-10-20T19:37:54Z
+  defaultBranch: main
+  headSha: 11729a3cea2208f22dbd29c9bda341095a905941
+  isTemplate: false
+  topics:
+    - music-player
+    - macos
+    - winamp
+    - bit-perfect
+    - flac-player
+    - hi-res-audio
+    - lossless-audio
+    - mp3-player
+    - native-macos
+    - offline-music-player
+    - audiophile
+    - coreaudio
+    - cue-sheet
+    - dj
+    - dj-software
+    - dj-tools
+    - hifi
+    - ios
+    - iphone-app
+    - local-music
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 0
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:41.952Z

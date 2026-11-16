@@ -1,0 +1,71 @@
+{
+  "name": "blur-fade",
+  "title": "Blur Fade",
+  "description": "Blur fade in and out animation. Used to smoothly fade in and out content.",
+  "library": "magicui",
+  "categories": [
+    "effect",
+    "media"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BlurFade",
+  "files": [
+    "blur-fade.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "duration": {
+      "type": "number"
+    },
+    "delay": {
+      "type": "number"
+    },
+    "offset": {
+      "type": "number"
+    },
+    "direction": {
+      "type": "select",
+      "options": [
+        "up",
+        "down",
+        "left",
+        "right"
+      ]
+    },
+    "inView": {
+      "type": "boolean"
+    },
+    "blur": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/blur-fade",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

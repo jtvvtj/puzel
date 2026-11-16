@@ -1,0 +1,50 @@
+{
+  "name": "flip-card",
+  "title": "Flip Card",
+  "description": "A dynamic flip card featuring smooth 180-degree flip animations along both the X and Y axes.",
+  "library": "animata",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FlipCard",
+  "files": [
+    "flip-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "rotate": {
+      "type": "select",
+      "label": "Rotación",
+      "options": [
+        "x",
+        "y"
+      ],
+      "default": "y"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/flip-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (morphhyy)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

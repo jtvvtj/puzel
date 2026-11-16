@@ -1,0 +1,86 @@
+id: matthw-labs__cupola
+name: cupola
+owner: matthw-labs
+repo: matthw-labs/cupola
+url: https://github.com/matthw-labs/cupola
+homepage: https://get-seekarr.org
+description: "One app for your self-hosted media stack: Seerr, Radarr, Sonarr, qBittorrent, Jellyfin, Plex, TrueNAS and more. iPhone, Android and Mac. No account, no cloud. Formerly Seekarr."
+kind: app
+platforms:
+  - ios
+  - android
+  - server
+categories:
+  - media
+stack:
+  - flutter
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 192
+  forks: 9
+  openIssues: 5
+  pushedAt: 2026-11-12T14:40:07Z
+  createdAt: 2025-12-18T18:00:07Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - Python
+    - Astro
+    - HTML
+    - Swift
+    - Kotlin
+  latestRelease:
+    tag: v1.1.0-beta
+    publishedAt: 2026-11-12T14:35:08Z
+  defaultBranch: main
+  headSha: 0553e3a8e7962eb325d2868df15af7c2edce4756
+  isTemplate: false
+  topics:
+    - android
+    - flutter
+    - homelab
+    - ios
+    - jellyfin
+    - jellyseerr
+    - lidarr
+    - media-server
+    - overseerr
+    - plex
+    - prowlarr
+    - qbittorrent-remote
+    - radarr
+    - sabnzbd
+    - seerr
+    - selfhosted
+    - servarr
+    - sonarr
+    - truenas
+    - unraid
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 4.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:08.346Z

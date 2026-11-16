@@ -1,0 +1,73 @@
+id: pulsar-edit__pulsar
+name: pulsar
+owner: pulsar-edit
+repo: pulsar-edit/pulsar
+url: https://github.com/pulsar-edit/pulsar
+homepage: https://pulsar-edit.dev
+description: A Community-led Hyper-Hackable Text Editor
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 4204
+  forks: 199
+  openIssues: 267
+  pushedAt: 2026-11-13T02:34:08Z
+  createdAt: 2022-07-12T15:31:03Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Less
+    - Tree-sitter Query
+    - Perl
+    - CSS
+    - CoffeeScript
+  latestRelease:
+    tag: v1.133.1
+    publishedAt: 2026-11-01T21:55:55Z
+  defaultBranch: master
+  headSha: dcacf6cc846e1e6e7188a4e4e5383bf77bd73566
+  isTemplate: false
+  topics:
+    - electron
+    - javascript
+    - pulsar
+    - pulsar-edit
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 17
+    criticalUnfixed: 0
+    high: 133
+    total: 313
+    deps: 2368
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 16
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:46.108Z

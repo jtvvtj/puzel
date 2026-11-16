@@ -1,0 +1,43 @@
+{
+  "name": "input-vnuny-moody-swan-60",
+  "title": "Campo Moody Swan",
+  "description": "Campo de Uiverse.io creado por vnuny. Etiquetas: input, search, animated.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "search",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputVnunyMoodySwan60",
+  "files": [
+    "input-vnuny-moody-swan-60.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vnuny/moody-swan-60",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vnuny",
+    "attribution": "From Uiverse.io by vnuny"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "globe",
+  "title": "Globe",
+  "description": "An autorotating, interactive, and highly performant globe made using WebGL.",
+  "library": "magicui",
+  "categories": [
+    "3d",
+    "media"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Globe",
+  "files": [
+    "globe.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "cobe",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/globe",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

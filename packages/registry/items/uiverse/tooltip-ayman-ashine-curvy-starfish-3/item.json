@@ -1,0 +1,45 @@
+{
+  "name": "tooltip-ayman-ashine-curvy-starfish-3",
+  "title": "Tooltip Curvy Starfish",
+  "description": "Tooltip de Uiverse.io creado por ayman-ashine.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TooltipAymanAshineCurvyStarfish3",
+  "files": [
+    "tooltip-ayman-ashine-curvy-starfish-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Check Our Website"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ayman-ashine/curvy-starfish-3",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ayman-ashine",
+    "attribution": "From Uiverse.io by ayman-ashine"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,38 @@
+{
+  "name": "image-mousetrail-default",
+  "title": "Image Mousetrail Default",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "cursor",
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DefaultMousetrail",
+  "files": [
+    "default-mousetrail.tsx",
+    "mousetrail.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/image-mousetrail-default",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

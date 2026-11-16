@@ -1,0 +1,51 @@
+{
+  "name": "form-mi-series-blue-mule-76",
+  "title": "Formulario Blue Mule",
+  "description": "Formulario de Uiverse.io creado por mi-series. Etiquetas: form, payment card, discount form, payement form, checkout.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "payment card",
+    "discount form",
+    "payement form",
+    "checkout"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormMiSeriesBlueMule76",
+  "files": [
+    "form-mi-series-blue-mule-76.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Checkout"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mi-series/blue-mule-76",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mi-series",
+    "attribution": "From Uiverse.io by mi-series"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

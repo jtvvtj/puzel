@@ -1,0 +1,39 @@
+{
+  "name": "select-24",
+  "title": "Select 24",
+  "description": "Select 24. A versatile selection component that provides a sleek, accessible way to choose options from a list.",
+  "library": "watermelon",
+  "categories": [
+    "input",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Select24",
+  "files": [
+    "select-24.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/select"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

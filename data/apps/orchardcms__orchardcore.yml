@@ -1,0 +1,80 @@
+id: orchardcms__orchardcore
+name: OrchardCore
+owner: OrchardCMS
+repo: OrchardCMS/OrchardCore
+url: https://github.com/OrchardCMS/OrchardCore
+homepage: https://orchardcore.net
+description: Orchard Core is an open-source modular and multi-tenant application framework built with ASP.NET Core, and a content management system (CMS) built on top of that framework.
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - blog-cms
+stack:
+  - vue
+  - dotnet
+  - typescript
+  - docker
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 8229
+  forks: 2606
+  openIssues: 758
+  pushedAt: 2026-11-14T01:53:00Z
+  createdAt: 2014-11-19T22:29:26Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - HTML
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Vue
+  latestRelease:
+    tag: v3.0.1
+    publishedAt: 2026-07-09T23:40:57Z
+  defaultBranch: main
+  headSha: 4f68cf10cfb8855921eb58896c1ade21536ad0f9
+  isTemplate: false
+  topics:
+    - orchard-cms
+    - c-sharp
+    - dotnet-core
+    - cms
+    - modular
+    - orchardcore
+    - asp-net
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 72
+    total: 153
+    deps: 1629
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 18.5
+  recency: 20
+  scorecard: 8.7
+  ci: 10
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:20.481Z

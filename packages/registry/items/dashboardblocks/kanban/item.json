@@ -1,0 +1,63 @@
+{
+  "name": "kanban",
+  "title": "Kanban",
+  "description": "Primitives for kanban boards: a board of columns with drag and drop by mouse, touch and keyboard and announced moves, columns with counts, WIP limits that warn or block and collapsing, cards with a move menu, labels, assignees, due dates, priorities, stats and subtasks, an inline add-card form and a helper that moves a card in your array.",
+  "library": "dashboardblocks",
+  "categories": [
+    "form",
+    "menu",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "KanbanAddCard",
+  "files": [
+    "kanban.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/activity-feed",
+    "dashboardblocks/block-state",
+    "dashboardblocks/schedule",
+    "dashboardblocks/status-label",
+    "dashboardblocks/tag",
+    "shadcn/avatar",
+    "shadcn/button",
+    "shadcn/dropdown-menu",
+    "shadcn/input",
+    "shadcn/kbd"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "label": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

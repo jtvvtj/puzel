@@ -1,0 +1,91 @@
+id: holaboss-ai__holaos
+name: holaOS
+owner: holaboss-ai
+repo: holaboss-ai/holaOS
+url: https://github.com/holaboss-ai/holaOS
+homepage: https://holaos.ai
+description: "Open-source agentic workspace enterprises can make their own. Connect the systems you already run — 100+ integrations, MCP, chat tools, apps, browser, local files — with shared memory. Any agent (Claude Code, Codex), any model, or BYOK. Set up in clicks, not months. Local-first: your data never leaves your machines."
+kind: app
+platforms:
+  - desktop
+categories:
+  - chat
+  - ai
+stack:
+  - electron
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 11440
+  forks: 726
+  openIssues: 4
+  pushedAt: 2026-11-13T19:47:39Z
+  createdAt: 2026-03-22T07:36:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - MDX
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: latest
+    publishedAt: 2026-08-06T16:22:28Z
+  defaultBranch: main
+  headSha: 4684714ee133794cdbb86630e42b7d93447fb2e2
+  isTemplate: false
+  topics:
+    - ai
+    - holaboss
+    - agent-harness
+    - ai-agents
+    - electron
+    - mcp
+    - memory
+    - model-context-protocol
+    - runtime
+    - typescript
+    - workspace
+    - holaos
+    - agentic
+    - agent
+    - ai-agent
+    - artificial-intelligence
+    - llm
+    - agent-os
+    - claude-code
+    - codex
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 18
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 19.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:45.566Z

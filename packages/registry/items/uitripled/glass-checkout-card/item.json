@@ -1,0 +1,54 @@
+{
+  "name": "glass-checkout-card",
+  "title": "Glass Checkout Card",
+  "description": "Glassmorphism checkout card with payment method selector and input fields",
+  "library": "uitripled",
+  "categories": [
+    "input",
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlassCheckoutCard",
+  "files": [
+    "glass-checkout-card.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/input",
+    "shadcn/label"
+  ],
+  "props": {
+    "amount": {
+      "type": "number",
+      "label": "Monto",
+      "default": 85.8,
+      "min": 0,
+      "step": 0.1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

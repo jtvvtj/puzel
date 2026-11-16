@@ -1,0 +1,77 @@
+id: jktrn__astro-erudite
+name: astro-erudite
+owner: jktrn
+repo: jktrn/astro-erudite
+url: https://github.com/jktrn/astro-erudite
+homepage: https://astro-erudite.vercel.app
+description: An opinionated, unstyled static blogging template built with Astro and native CSS.
+kind: template
+platforms:
+  - web
+categories:
+  - landing
+  - blog-cms
+  - analytics
+stack:
+  - astro
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 878
+  forks: 81
+  openIssues: 1
+  pushedAt: 2026-11-10T20:22:07Z
+  createdAt: 2024-09-10T17:08:19Z
+  primaryLanguage: Astro
+  languages:
+    - Astro
+    - CSS
+    - TypeScript
+  latestRelease:
+    tag: v2.0.1
+    publishedAt: 2026-06-12T22:34:31Z
+  defaultBranch: main
+  headSha: 1926b88c549e8505bbe03b9e8585b0e247aaa0c1
+  isTemplate: true
+  topics:
+    - astro
+    - blog
+    - blog-template
+    - shiki
+    - personal-blog
+    - personal-portfolio
+    - personal-site
+    - portfolio
+    - blog-templates
+    - template
+    - expressive-code
+    - starter-template
+    - css
+    - satteri
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:42.271Z

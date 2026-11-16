@@ -1,0 +1,48 @@
+{
+  "name": "checkbox-leonkohli-average-impala-100",
+  "title": "Checkbox Average Impala",
+  "description": "Checkbox de Uiverse.io creado por LeonKohli. Etiquetas: icon, animation, active, checkbox, glow, svg, cool checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "animation",
+    "active",
+    "checkbox",
+    "glow",
+    "svg",
+    "cool checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxLeonkohliAverageImpala100",
+  "files": [
+    "checkbox-leonkohli-average-impala-100.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/LeonKohli/average-impala-100",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LeonKohli",
+    "attribution": "From Uiverse.io by LeonKohli"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

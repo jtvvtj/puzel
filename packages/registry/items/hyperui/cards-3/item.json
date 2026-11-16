@@ -1,0 +1,48 @@
+{
+  "name": "cards-3",
+  "title": "Tarjeta: Darkened Background with Content on Hover",
+  "description": "Tarjeta de HyperUI (Cards). Darkened Background with Content on Hover",
+  "library": "hyperui",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "cards"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Cards3",
+  "files": [
+    "cards-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Omnis perferendis hic asperiores quibusdam quidem voluptates doloremque reiciendis nostrum harum. Repudiandae?"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/cards",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

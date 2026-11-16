@@ -1,0 +1,43 @@
+{
+  "name": "blur-fade-text",
+  "title": "Blur Fade · text",
+  "description": "Example showing blur fade animations with text.",
+  "library": "magicui",
+  "categories": [
+    "effect",
+    "media"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "blur-fade"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BlurFadeTextDemo",
+  "files": [
+    "blur-fade-text.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/blur-fade"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/blur-fade",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

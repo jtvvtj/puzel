@@ -1,0 +1,63 @@
+{
+  "name": "combobox",
+  "title": "Combobox",
+  "description": "Autocomplete input and command palette with a list of suggestions.",
+  "library": "kibo-ui",
+  "categories": [
+    "input",
+    "menu",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Combobox",
+  "files": [
+    "combobox.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/command",
+    "shadcn/popover"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "type": {
+      "type": "text"
+    },
+    "defaultValue": {
+      "type": "text"
+    },
+    "value": {
+      "type": "text"
+    },
+    "open": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/combobox",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

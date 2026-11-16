@@ -1,0 +1,62 @@
+{
+  "name": "project-management-dashboard",
+  "title": "Project Management Dashboard",
+  "description": "Componente Project Management Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AppSidebar",
+  "files": [
+    "project-management-dashboard.tsx",
+    "dashboardLayout.tsx",
+    "data.ts",
+    "nav-apps.tsx",
+    "nav-main.tsx",
+    "nav-management.tsx",
+    "nav-projects.tsx",
+    "nav-support.tsx",
+    "search-form.tsx",
+    "settingsView.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/avatar",
+    "watermelon/button",
+    "watermelon/checkbox",
+    "watermelon/collapsible",
+    "watermelon/dialog",
+    "watermelon/dropdown-menu",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/select",
+    "watermelon/tabs",
+    "watermelon/textarea",
+    "shadcn/sidebar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

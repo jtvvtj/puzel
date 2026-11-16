@@ -1,0 +1,83 @@
+id: desklabs-opensource__deskvoice
+name: DeskVoice
+owner: DeskLabs-OpenSource
+repo: DeskLabs-OpenSource/DeskVoice
+url: https://github.com/DeskLabs-OpenSource/DeskVoice
+homepage: https://deskvoice.com.br
+description: Central telefônica open source operada por agentes de IA. Atende, executa ferramentas durante a ligação, consulta um humano e segue trabalhando depois que a chamada termina. Self-hosted.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - nextjs
+  - postgres
+  - typescript
+  - docker
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 94
+  forks: 21
+  openIssues: 18
+  pushedAt: 2026-11-14T00:53:28Z
+  createdAt: 2026-11-11T12:09:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - PLpgSQL
+    - CSS
+    - Dockerfile
+    - Go Template
+  latestRelease:
+    tag: v0.9.0
+    publishedAt: 2026-11-14T00:39:32Z
+  defaultBranch: main
+  headSha: 9670784cfe0304a4936b1ae9e1f2358b548277ea
+  isTemplate: false
+  topics:
+    - ai-agents
+    - asterisk
+    - call-center
+    - gemini-live
+    - nextjs
+    - open-source
+    - openai-realtime
+    - pbx
+    - postgres
+    - self-hosted
+    - sip
+    - telephony
+    - typescript
+    - voice-ai
+    - voip
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:46.876Z

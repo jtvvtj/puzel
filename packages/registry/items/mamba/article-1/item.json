@@ -1,0 +1,52 @@
+{
+  "name": "article-1",
+  "title": "Artículo 1",
+  "description": "Artículo de Mamba UI (componente article1), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "article"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Article1",
+  "files": [
+    "article-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Interdum et malesuada fames ac ante ipsum primis in faucibus?"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Sed non nibh iaculis, posuere diam vitae, consectetur neque. Integer velit ligula, semper sed nisl in, cursus commodo elit. Pellentesque sit amet mi luctus ligula euismod lobortis ultricies et nibh."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/article",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

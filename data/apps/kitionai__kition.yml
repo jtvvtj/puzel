@@ -1,0 +1,91 @@
+id: kitionai__kition
+name: kition
+owner: KitionAI
+repo: KitionAI/kition
+url: https://github.com/KitionAI/kition
+homepage: https://kition.ai
+description: Kition brings Markdown, DataTable, WhiteBoard, a tool-using AI agent, browser research, and visual workflows into one desktop workspace.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - docs
+  - productivity
+  - ai
+  - design
+stack:
+  - react
+  - electron
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 647
+  forks: 43
+  openIssues: 1
+  pushedAt: 2026-11-14T06:18:46Z
+  createdAt: 2026-07-25T04:41:35Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - CSS
+    - Python
+    - HTML
+  latestRelease:
+    tag: v0.2.0
+    publishedAt: 2026-10-10T09:39:20Z
+  defaultBranch: main
+  headSha: 999920dac93ce1ae784ee274b2dc9951421ef239
+  isTemplate: false
+  topics:
+    - markdown
+    - kition
+    - workflow
+    - ai
+    - agent
+    - ai-agent
+    - desktop-app
+    - electron
+    - knowledge-base
+    - local-first
+    - mcp
+    - note-taking
+    - notion-alternative
+    - obsidian-alternative
+    - productivity
+    - react
+    - typescript
+    - whiteboard
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 9.3
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:32.745Z

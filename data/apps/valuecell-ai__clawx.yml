@@ -1,0 +1,77 @@
+id: valuecell-ai__clawx
+name: ClawX
+owner: ValueCell-ai
+repo: ValueCell-ai/ClawX
+url: https://github.com/ValueCell-ai/ClawX
+homepage: https://claw-x.com
+description: ClawX is a desktop app that provides a graphical interface for OpenClaw AI agents. It turns CLI-based AI orchestration into a desktop experience without using the terminal. China website is https://clawx.com.cn.
+kind: template
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 7601
+  forks: 1136
+  openIssues: 21
+  pushedAt: 2026-11-13T01:02:26Z
+  createdAt: 2026-02-05T13:58:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - NSIS
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v0.6.2
+    publishedAt: 2026-10-30T11:13:24Z
+  defaultBranch: main
+  headSha: d608f8afdf536bddf7dc309da4754ba56ee1315b
+  isTemplate: true
+  topics:
+    - agent
+    - clawdbot
+    - moltbot
+    - openclaw
+    - skill
+    - agentic-ai
+    - agents
+    - ai
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 18.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:04.484Z

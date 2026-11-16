@@ -1,0 +1,75 @@
+id: sbryngelson__academic-website-template
+name: academic-website-template
+owner: sbryngelson
+repo: sbryngelson/academic-website-template
+url: https://github.com/sbryngelson/academic-website-template
+homepage: https://sbryngelson.github.io/academic-website-template/
+description: Static web template for academics/research groups
+kind: template
+platforms:
+  - web
+categories:
+  - blog-cms
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 398
+  forks: 451
+  openIssues: 0
+  pushedAt: 2026-11-13T18:29:00Z
+  createdAt: 2021-03-23T19:05:44Z
+  primaryLanguage: SCSS
+  languages:
+    - SCSS
+    - HTML
+    - JavaScript
+    - TeX
+    - Shell
+    - Ruby
+  latestRelease:
+    tag: v2.0
+    publishedAt: 2026-10-25T16:08:28Z
+  defaultBranch: source
+  headSha: 2ff908ca425fda8ef2e13d5668a28831361080ae
+  isTemplate: true
+  topics:
+    - jekyll
+    - github-pages
+    - academic-website
+    - template
+    - research-website
+    - static-site
+    - jekyll-theme
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 61
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 7.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:45:14.625Z

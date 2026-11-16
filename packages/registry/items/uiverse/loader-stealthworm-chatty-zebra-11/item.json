@@ -1,0 +1,44 @@
+{
+  "name": "loader-stealthworm-chatty-zebra-11",
+  "title": "Loader Chatty Zebra",
+  "description": "Loader de Uiverse.io creado por StealthWorm. Etiquetas: loader, love, death, robots.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "love",
+    "death",
+    "robots"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderStealthwormChattyZebra11",
+  "files": [
+    "loader-stealthworm-chatty-zebra-11.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/StealthWorm/chatty-zebra-11",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "StealthWorm",
+    "attribution": "From Uiverse.io by StealthWorm"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

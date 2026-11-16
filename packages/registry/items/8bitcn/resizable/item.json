@@ -1,0 +1,44 @@
+{
+  "name": "resizable",
+  "title": "8-bit Resizable Panel",
+  "description": "Accessible resizable panel groups and layouts with keyboard support.",
+  "library": "8bitcn",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ResizablePanelGroup",
+  "files": [
+    "resizable.tsx"
+  ],
+  "dependencies": [
+    "react-resizable-panels"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/resizable",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

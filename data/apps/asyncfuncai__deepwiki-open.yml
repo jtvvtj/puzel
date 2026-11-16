@@ -1,0 +1,86 @@
+id: asyncfuncai__deepwiki-open
+name: deepwiki-open
+owner: AsyncFuncAI
+repo: AsyncFuncAI/deepwiki-open
+url: https://github.com/AsyncFuncAI/deepwiki-open
+homepage: https://grok-wiki.com/
+description: "Open Source DeepWiki: AI-Powered Wiki Generator for GitHub/Gitlab/Bitbucket Repositories. Join the discord: https://discord.gg/gMwThUMeme"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - chat
+  - ai
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 18420
+  forks: 2037
+  openIssues: 212
+  pushedAt: 2026-11-13T16:34:27Z
+  createdAt: 2025-04-30T06:01:29Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - Dockerfile
+    - Go Template
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 72f7d7f105f7e35851793e6c3eb43b82befe6a69
+  isTemplate: false
+  topics:
+    - ai
+    - gemini
+    - github
+    - ollama
+    - open-source
+    - openai
+    - openrouter
+    - self-hosted
+    - wiki
+    - codex
+    - grok-cli
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 5
+    total: 10
+    deps: 810
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 21.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:43.396Z

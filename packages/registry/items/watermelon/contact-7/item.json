@@ -1,0 +1,87 @@
+{
+  "name": "contact-7",
+  "title": "Contact 7",
+  "description": "Componente Contact 7 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Contact7",
+  "files": [
+    "contact-7.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/checkbox",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/textarea"
+  ],
+  "props": {
+    "heading": {
+      "type": "text"
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "nameLabel": {
+      "type": "text"
+    },
+    "namePlaceholder": {
+      "type": "text"
+    },
+    "emailLabel": {
+      "type": "text"
+    },
+    "emailPlaceholder": {
+      "type": "text"
+    },
+    "phoneLabel": {
+      "type": "text"
+    },
+    "phonePlaceholder": {
+      "type": "text"
+    },
+    "enquiryLabel": {
+      "type": "text"
+    },
+    "enquiryPlaceholder": {
+      "type": "text"
+    },
+    "messageLabel": {
+      "type": "text"
+    },
+    "messagePlaceholder": {
+      "type": "text"
+    },
+    "agreementText": {
+      "type": "text"
+    },
+    "buttonText": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

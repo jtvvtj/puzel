@@ -1,0 +1,62 @@
+{
+  "name": "footer-18",
+  "title": "Footer 18",
+  "description": "Componente Footer 18 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "footer"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer18",
+  "files": [
+    "footer-18.tsx"
+  ],
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "newsletterHeading": {
+      "type": "text"
+    },
+    "newsletterPlaceholder": {
+      "type": "text"
+    },
+    "brandName": {
+      "type": "text"
+    },
+    "exploreText": {
+      "type": "text"
+    },
+    "exploreHref": {
+      "type": "text"
+    },
+    "trialText": {
+      "type": "text"
+    },
+    "trialHref": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

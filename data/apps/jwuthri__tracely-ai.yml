@@ -1,0 +1,84 @@
+id: jwuthri__tracely-ai
+name: Tracely-ai
+owner: Jwuthri
+repo: Jwuthri/Tracely-ai
+url: https://github.com/Jwuthri/Tracely-ai
+homepage: https://tracely-ai.com
+description: Trace-native CI/CD for AI agents — production failures become regression tests that block the PR. Auto-detect, cluster, freeze into hermetic cases, replay in CI for $0.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - devtools
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1299
+  forks: 131
+  openIssues: 7
+  pushedAt: 2026-11-08T02:49:55Z
+  createdAt: 2026-06-03T16:26:23Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - Shell
+    - HTML
+    - Makefile
+  latestRelease: null
+  defaultBranch: master
+  headSha: b9dbe1dc3ec338952f207307c53956d1d6017b2c
+  isTemplate: false
+  topics:
+    - ai-agents
+    - ci-cd
+    - evals
+    - llm-evaluation
+    - llm-observability
+    - llm-ops
+    - agent
+    - agent-observability
+    - clickhouse
+    - evaluation
+    - llm
+    - llm-as-judge
+    - llmops
+    - mcp
+    - monitoring
+    - opentelemetry
+    - python
+    - self-hosted
+    - tracing
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.4
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:48.259Z

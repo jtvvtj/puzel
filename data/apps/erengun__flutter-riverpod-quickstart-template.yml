@@ -1,0 +1,73 @@
+id: erengun__flutter-riverpod-quickstart-template
+name: Flutter-Riverpod-Quickstart-Template
+owner: Erengun
+repo: Erengun/Flutter-Riverpod-Quickstart-Template
+url: https://github.com/Erengun/Flutter-Riverpod-Quickstart-Template
+homepage: https://erengun.github.io/Flutter-Riverpod-Quickstart-Template/
+description: "⚡️ Production ready Flutter quick start template: Riverpod, Freezed, GoRouter, Melos, API + Auth, now with Widgetbook."
+kind: template
+platforms:
+  - ios
+  - android
+categories:
+  - auth
+stack:
+  - flutter
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 143
+  forks: 20
+  openIssues: 0
+  pushedAt: 2026-11-04T07:27:20Z
+  createdAt: 2023-08-13T18:12:28Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - C++
+    - CMake
+    - Ruby
+    - HTML
+    - Swift
+  latestRelease:
+    tag: v1.0.1
+    publishedAt: 2024-02-16T06:29:40Z
+  defaultBranch: main
+  headSha: 1f154ff682f659edd913e05cadc4512841478823
+  isTemplate: true
+  topics:
+    - flutter
+    - riverpod
+    - template
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 303
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 3.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:47:52.506Z

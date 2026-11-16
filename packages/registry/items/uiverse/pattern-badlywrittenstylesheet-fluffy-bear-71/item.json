@@ -1,0 +1,46 @@
+{
+  "name": "pattern-badlywrittenstylesheet-fluffy-bear-71",
+  "title": "Patrón Fluffy Bear",
+  "description": "Patrón de Uiverse.io creado por BadlyWrittenStylesheet. Etiquetas: simple, gradient, modern, light&dark, clean, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "gradient",
+    "modern",
+    "light&dark",
+    "clean",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternBadlywrittenstylesheetFluffyBear71",
+  "files": [
+    "pattern-badlywrittenstylesheet-fluffy-bear-71.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/BadlyWrittenStylesheet/fluffy-bear-71",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BadlyWrittenStylesheet",
+    "attribution": "From Uiverse.io by BadlyWrittenStylesheet"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

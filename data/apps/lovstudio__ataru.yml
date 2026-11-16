@@ -1,0 +1,89 @@
+id: lovstudio__ataru
+name: Ataru
+owner: lovstudio
+repo: lovstudio/Ataru
+url: https://github.com/lovstudio/Ataru
+homepage: https://lovstudio.ai/app/ataru
+description: High-performance AI memory retrieval for local agent history — a Rust search core (SDK / API / JSON CLI) plus a desktop GUI. Tantivy + Jieba keyword search, optional semantic recall, stable Turn/Run/Session/Project IDs.
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 362
+  forks: 40
+  openIssues: 13
+  pushedAt: 2026-08-24T01:52:08Z
+  createdAt: 2025-12-10T00:18:19Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.41.6
+    publishedAt: 2026-08-24T02:08:46Z
+  defaultBranch: main
+  headSha: 44ad0d435d501efc2b937b6083e04f3551884c33
+  isTemplate: false
+  topics:
+    - ai-tools
+    - claude-code
+    - desktop-app
+    - react
+    - rust
+    - tailwindcss
+    - tauri
+    - typescript
+    - agent-memory
+    - ai-memory
+    - full-text-search
+    - local-first
+    - memory-retrieval
+    - rag
+    - search-engine
+    - semantic-search
+    - tantivy
+    - vector-search
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 7.2
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:24.434Z

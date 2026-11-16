@@ -1,0 +1,47 @@
+{
+  "name": "form-boryanakrasteva-average-bear-68",
+  "title": "Formulario Average Bear",
+  "description": "Formulario de Uiverse.io creado por boryanakrasteva. Etiquetas: form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormBoryanakrastevaAverageBear68",
+  "files": [
+    "form-boryanakrasteva-average-bear-68.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Submit"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/boryanakrasteva/average-bear-68",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "boryanakrasteva",
+    "attribution": "From Uiverse.io by boryanakrasteva"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

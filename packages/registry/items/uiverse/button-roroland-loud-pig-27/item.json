@@ -1,0 +1,47 @@
+{
+  "name": "button-roroland-loud-pig-27",
+  "title": "Botón Loud Pig",
+  "description": "Botón de Uiverse.io creado por roroland. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonRorolandLoudPig27",
+  "files": [
+    "button-roroland-loud-pig-27.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "View more"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/roroland/loud-pig-27",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "roroland",
+    "attribution": "From Uiverse.io by roroland"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

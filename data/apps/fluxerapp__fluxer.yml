@@ -1,0 +1,68 @@
+id: fluxerapp__fluxer
+name: fluxer
+owner: fluxerapp
+repo: fluxerapp/fluxer
+url: https://github.com/fluxerapp/fluxer
+homepage: https://feedback.fluxer.com
+description: A free and open source instant messaging and VoIP chat app built for friends, groups, and communities.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+stack:
+  - rust
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 10860
+  forks: 863
+  openIssues: 0
+  pushedAt: 2026-11-13T23:31:06Z
+  createdAt: 2026-01-01T21:09:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Erlang
+    - Go
+    - CSS
+    - MDX
+  latestRelease:
+    tag: fluxer-release@2026.1113.182945
+    publishedAt: 2026-11-13T19:02:37Z
+  defaultBranch: main
+  headSha: 287c2fbbede84f62a4906c0749813dd15f159c04
+  isTemplate: false
+  topics:
+    - fluxer
+    - fluxerapp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 19.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:09.512Z

@@ -1,0 +1,52 @@
+{
+  "name": "feature-3",
+  "title": "Características 3",
+  "description": "Características de Mamba UI (componente feature3), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "feature"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "feature"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Feature3",
+  "files": [
+    "feature-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Aliquip definiebas ad est"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Quando cetero his ne, eum admodum sapientem ut."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/feature",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

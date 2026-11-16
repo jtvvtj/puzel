@@ -1,0 +1,41 @@
+{
+  "name": "input-galahhad-lovely-termite-57",
+  "title": "Campo Lovely Termite",
+  "description": "Campo de Uiverse.io creado por Galahhad. Etiquetas: input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputGalahhadLovelyTermite57",
+  "files": [
+    "input-galahhad-lovely-termite-57.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Galahhad/lovely-termite-57",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Galahhad",
+    "attribution": "From Uiverse.io by Galahhad"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

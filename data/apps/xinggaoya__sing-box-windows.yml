@@ -1,0 +1,78 @@
+id: xinggaoya__sing-box-windows
+name: sing-box-windows
+owner: xinggaoya
+repo: xinggaoya/sing-box-windows
+url: https://github.com/xinggaoya/sing-box-windows
+homepage: null
+description: 🚀 现代化 sing-box 跨平台桌面客户端｜订阅导入・代理模式切换・运行态监控・托盘自动启动｜基于 Tauri 2 + Vue 3 + Rust｜🪟 Windows / 🐧 Linux / 🍎 macOS。A modern cross-platform sing-box GUI client built with Tauri 2 + Vue 3 + Rust, with TUN/system proxy modes and multi-language UI.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - saas
+stack:
+  - vue
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 914
+  forks: 74
+  openIssues: 20
+  pushedAt: 2026-11-09T04:42:23Z
+  createdAt: 2024-11-09T19:58:41Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Vue
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v2.4.0
+    publishedAt: 2026-10-31T05:51:06Z
+  defaultBranch: master
+  headSha: a97edd433a1884585ecc7027aa903ec1873b9bb9
+  isTemplate: false
+  topics:
+    - sing-box
+    - sing-box-client
+    - sing-box-ui
+    - cross-platform
+    - desktop-app
+    - proxy
+    - rust
+    - subscription
+    - tauri
+    - vue
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:29.102Z

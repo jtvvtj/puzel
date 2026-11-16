@@ -1,0 +1,43 @@
+{
+  "name": "loader-bocikond-green-mayfly-76",
+  "title": "Loader Green Mayfly",
+  "description": "Loader de Uiverse.io creado por bociKond. Etiquetas: simple, flashy, loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "flashy",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderBocikondGreenMayfly76",
+  "files": [
+    "loader-bocikond-green-mayfly-76.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/bociKond/green-mayfly-76",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "bociKond",
+    "attribution": "From Uiverse.io by bociKond"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

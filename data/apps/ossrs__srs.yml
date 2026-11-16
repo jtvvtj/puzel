@@ -1,0 +1,92 @@
+id: ossrs__srs
+name: srs
+owner: ossrs
+repo: ossrs/srs
+url: https://github.com/ossrs/srs
+homepage: https://ossrs.io
+description: SRS is a simple, high-performance, AI-driven real-time media server supporting RTMP, WebRTC, HLS, HTTP-FLV, HTTP-TS, SRT, MPEG-DASH, and GB28181, with codec support for H.264, H.265, AV1, VP9, AAC, Opus, and G.711.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 29441
+  forks: 5709
+  openIssues: 9
+  pushedAt: 2026-10-31T00:42:24Z
+  createdAt: 2015-04-29T06:59:32Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Go
+    - Shell
+    - JavaScript
+    - HTML
+    - Python
+  latestRelease:
+    tag: v6.0-r3
+    publishedAt: 2026-10-31T01:13:17Z
+  defaultBranch: develop
+  headSha: 2438f668e2a52b1561df9f08b0d11bfa53dfa8a1
+  isTemplate: false
+  topics:
+    - rtmp
+    - live-streaming
+    - live
+    - media-server
+    - hls
+    - webrtc
+    - srt
+    - low-latency
+    - video-conferencing
+    - video
+    - streaming
+    - c-plus-plus
+    - server-side
+    - multimedia
+    - audio
+    - video-streaming
+    - prometheus-exporter
+    - hevc
+    - dash
+    - ai-driven
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.2
+  scorecardDate: 2024-03-19
+  scorecardVulns: 10
+  osv:
+    critical: 7
+    criticalUnfixed: 0
+    high: 3
+    total: 69
+    deps: 79
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 23.1
+  recency: 20
+  scorecard: 9.3
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:28.843Z

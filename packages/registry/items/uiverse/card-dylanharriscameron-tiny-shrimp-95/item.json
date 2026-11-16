@@ -1,0 +1,50 @@
+{
+  "name": "card-dylanharriscameron-tiny-shrimp-95",
+  "title": "Tarjeta Tiny Shrimp",
+  "description": "Tarjeta de Uiverse.io creado por dylanharriscameron. Etiquetas: card, card hover, pure css, parallax.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "card hover",
+    "pure css",
+    "parallax"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardDylanharriscameronTinyShrimp95",
+  "files": [
+    "card-dylanharriscameron-tiny-shrimp-95.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/dylanharriscameron/tiny-shrimp-95",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "dylanharriscameron",
+    "attribution": "From Uiverse.io by dylanharriscameron"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

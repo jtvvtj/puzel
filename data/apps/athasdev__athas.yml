@@ -1,0 +1,89 @@
+id: athasdev__athas
+name: athas
+owner: athasdev
+repo: athasdev/athas
+url: https://github.com/athasdev/athas
+homepage: https://athas.dev
+description: A lightweight, cross-platform code editor, built with Tauri (Rust and React) with Git support, AI agents, vim keybindings.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 3126
+  forks: 258
+  openIssues: 4
+  pushedAt: 2026-11-06T17:26:20Z
+  createdAt: 2025-06-21T13:14:47Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - JavaScript
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v0.17.0
+    publishedAt: 2026-10-15T14:07:41Z
+  defaultBranch: main
+  headSha: 20719fa3a6ac26e5ea4babf3be02f3fdb5d11ad7
+  isTemplate: false
+  topics:
+    - editor
+    - ide
+    - athas
+    - code-editor
+    - cross-platform
+    - lightweight
+    - react
+    - rust
+    - tauri
+    - text-editor
+    - wasm
+    - vim
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 4
+    total: 75
+    deps: 1048
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 15
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -9
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:06.074Z

@@ -1,0 +1,92 @@
+{
+  "name": "image",
+  "title": "Image",
+  "description": "Imagen con tamaños, esquinas redondeadas, relación de aspecto y respaldo si falla.",
+  "library": "gluestack",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Image",
+  "files": [
+    "image.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box"
+  ],
+  "props": {
+    "src": {
+      "type": "text",
+      "label": "URL",
+      "default": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=640&q=70"
+    },
+    "alt": {
+      "type": "text",
+      "label": "Texto alternativo",
+      "default": "Plato de comida"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "2xl"
+      ],
+      "default": "xl"
+    },
+    "rounded": {
+      "type": "select",
+      "label": "Esquinas",
+      "options": [
+        "none",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "2xl",
+        "full"
+      ],
+      "default": "xl"
+    },
+    "aspectRatio": {
+      "type": "number",
+      "label": "Relación",
+      "default": 1,
+      "step": 0.1,
+      "min": 0.3,
+      "max": 3
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/image",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

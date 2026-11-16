@@ -1,0 +1,47 @@
+{
+  "name": "pagination-2",
+  "title": "Paginación 2",
+  "description": "Paginación de Mamba UI (componente pagination2), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "pagination"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Pagination2",
+  "files": [
+    "pagination-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Page 2 of 4"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/pagination",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

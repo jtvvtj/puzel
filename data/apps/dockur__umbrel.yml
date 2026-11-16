@@ -1,0 +1,65 @@
+id: dockur__umbrel
+name: umbrel
+owner: dockur
+repo: dockur/umbrel
+url: https://github.com/dockur/umbrel
+homepage: null
+description: umbrelOS inside a Docker container.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 438
+  forks: 53
+  openIssues: 3
+  pushedAt: 2026-11-02T03:47:13Z
+  createdAt: 2024-09-23T23:15:13Z
+  primaryLanguage: Dockerfile
+  languages:
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v2.0.1
+    publishedAt: 2026-11-02T03:47:14Z
+  defaultBranch: master
+  headSha: c33f30515af7eb11eeb910c60d37ee096b86e31e
+  isTemplate: false
+  topics:
+    - docker
+    - docker-container
+    - home-server
+    - homeserver
+    - self-hosted
+    - selfhosting
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 7.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:54.703Z

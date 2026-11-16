@@ -1,0 +1,79 @@
+id: xxminor__mykvm
+name: mykvm
+owner: XxMinor
+repo: XxMinor/mykvm
+url: https://github.com/XxMinor/mykvm
+homepage: null
+description: Open-source cross-platform software KVM for sharing keyboard, mouse, and clipboard across Windows, macOS, and Linux on trusted LANs.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - tauri
+  - rust
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 738
+  forks: 57
+  openIssues: 3
+  pushedAt: 2026-11-12T03:10:43Z
+  createdAt: 2026-05-01T02:27:22Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+    - NSIS
+  latestRelease:
+    tag: v0.9.16
+    publishedAt: 2026-11-12T03:31:45Z
+  defaultBranch: main
+  headSha: 20e00a87615f049291b8821aafbedd7fe67e6e25
+  isTemplate: false
+  topics:
+    - kvm
+    - clipboard
+    - keyboard-mouse-sharing
+    - linux
+    - macos
+    - quic
+    - react
+    - rust
+    - software-kvm
+    - tauri
+    - typescript
+    - windows
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:34.079Z

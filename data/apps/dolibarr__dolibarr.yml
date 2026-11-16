@@ -1,0 +1,91 @@
+id: dolibarr__dolibarr
+name: dolibarr
+owner: Dolibarr
+repo: Dolibarr/dolibarr
+url: https://github.com/Dolibarr/dolibarr
+homepage: https://www.dolibarr.org
+description: Dolibarr ERP CRM is a modern software package to manage your company or foundation's activity (contacts, suppliers, invoices, orders, stocks, agenda, accounting, ...). it's an open source Web application (written in PHP) designed for businesses of any sizes, foundations and freelancers.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finance
+  - crm-erp
+stack:
+  - postgres
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 7866
+  forks: 3621
+  openIssues: 631
+  pushedAt: 2026-11-13T23:43:50Z
+  createdAt: 2011-06-26T21:55:03Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - SCSS
+    - Less
+    - Shell
+  latestRelease:
+    tag: 24.0.3
+    publishedAt: 2026-11-11T13:29:07Z
+  defaultBranch: develop
+  headSha: 0226afb9e97b7ced2c910184c9aeeb5103d31c33
+  isTemplate: false
+  topics:
+    - erp
+    - crm
+    - accounting
+    - quotations
+    - invoicing
+    - stocks
+    - agenda
+    - human-resource-managment
+    - php
+    - mysql
+    - postgresql
+    - suppliers
+    - orders
+    - proposal
+    - sales
+    - purchase
+    - invoice
+    - stock
+    - hacktoberfest
+    - invoices
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 9
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 18.3
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 8
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:43.041Z

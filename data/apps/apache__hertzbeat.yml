@@ -1,0 +1,91 @@
+id: apache__hertzbeat
+name: hertzbeat
+owner: apache
+repo: apache/hertzbeat
+url: https://github.com/apache/hertzbeat
+homepage: https://hertzbeat.apache.org/
+description: An AI-powered next-generation open source real-time observability system.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 7471
+  forks: 1368
+  openIssues: 211
+  pushedAt: 2026-11-11T02:12:55Z
+  createdAt: 2022-02-04T14:48:56Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+    - Python
+  latestRelease:
+    tag: v1.9.0
+    publishedAt: 2026-09-13T13:06:10Z
+  defaultBranch: master
+  headSha: 51469b886b7f0ab4d73c54fb34d1a9b9f6eba6a6
+  isTemplate: false
+  topics:
+    - monitor
+    - monitoring
+    - prometheus
+    - self-hosted
+    - status
+    - status-page
+    - alerting
+    - database
+    - grafana
+    - linux
+    - metrics
+    - notifications
+    - observability
+    - server
+    - uptime
+    - zabbix
+    - agent
+    - ai
+    - llm
+    - logs
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 7
+    criticalUnfixed: 0
+    high: 81
+    total: 228
+    deps: 2499
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:51.975Z

@@ -1,0 +1,77 @@
+{
+  "name": "footer-23",
+  "title": "Footer 23",
+  "description": "Componente Footer 23 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "footer"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer23",
+  "files": [
+    "footer-23.tsx",
+    "logo-icon.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "brandName": {
+      "type": "text"
+    },
+    "ctaHeading": {
+      "type": "text"
+    },
+    "ctaSubtitle": {
+      "type": "text"
+    },
+    "getDemoLabel": {
+      "type": "text"
+    },
+    "getDemoHref": {
+      "type": "text"
+    },
+    "signInLabel": {
+      "type": "text"
+    },
+    "signInHref": {
+      "type": "text"
+    },
+    "heroImage": {
+      "type": "text"
+    },
+    "heroAlt": {
+      "type": "text"
+    },
+    "emailPlaceholder": {
+      "type": "text"
+    },
+    "subscribeLabel": {
+      "type": "text"
+    },
+    "language": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

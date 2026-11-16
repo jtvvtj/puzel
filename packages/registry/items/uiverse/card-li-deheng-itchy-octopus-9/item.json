@@ -1,0 +1,51 @@
+{
+  "name": "card-li-deheng-itchy-octopus-9",
+  "title": "Tarjeta Itchy Octopus",
+  "description": "Tarjeta de Uiverse.io creado por Li-Deheng. Etiquetas: slider, pricing, card, price, range.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "slider",
+    "pricing",
+    "card",
+    "price",
+    "range"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardLiDehengItchyOctopus9",
+  "files": [
+    "card-li-deheng-itchy-octopus-9.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "10 000"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Li-Deheng/itchy-octopus-9",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Li-Deheng",
+    "attribution": "From Uiverse.io by Li-Deheng"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

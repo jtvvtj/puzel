@@ -1,0 +1,60 @@
+{
+  "name": "pricing1",
+  "title": "8-bit Pricing 1",
+  "description": "Classic tier cards with feature lists and CTAs.",
+  "library": "8bitcn",
+  "categories": [
+    "pricing",
+    "feature",
+    "card"
+  ],
+  "tags": [
+    "pricing"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Pricing1",
+  "files": [
+    "pricing1.tsx",
+    "badge.tsx",
+    "button.tsx",
+    "card.tsx",
+    "separator.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "Every adventurer needs a plan"
+    },
+    "title": {
+      "type": "text",
+      "default": "Choose Your Tier"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/pricing1",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

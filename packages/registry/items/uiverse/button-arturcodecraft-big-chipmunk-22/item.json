@@ -1,0 +1,47 @@
+{
+  "name": "button-arturcodecraft-big-chipmunk-22",
+  "title": "Botón Big Chipmunk",
+  "description": "Botón de Uiverse.io creado por ArturCodeCraft. Etiquetas: icon, button, theme, theme-switch, menu, menuicon, menu button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "button",
+    "theme",
+    "theme-switch",
+    "menu",
+    "menuicon",
+    "menu button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonArturcodecraftBigChipmunk22",
+  "files": [
+    "button-arturcodecraft-big-chipmunk-22.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ArturCodeCraft/big-chipmunk-22",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ArturCodeCraft",
+    "attribution": "From Uiverse.io by ArturCodeCraft"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "calendar-01",
+  "title": "Calendar 01",
+  "description": "A month grid of team events, launches, travel and holidays, with the selected day listed beside it.",
+  "library": "dashboardblocks",
+  "categories": [
+    "input",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Calendar1",
+  "files": [
+    "calendar-01.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/calendar",
+    "dashboardblocks/details",
+    "dashboardblocks/schedule"
+  ],
+  "props": {
+    "timeZone": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

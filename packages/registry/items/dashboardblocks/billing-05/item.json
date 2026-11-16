@@ -1,0 +1,60 @@
+{
+  "name": "billing-05",
+  "title": "Billing 05",
+  "description": "Plans side by side, monthly or yearly, with seats, what is due today and what a downgrade takes away.",
+  "library": "dashboardblocks",
+  "categories": [
+    "pricing",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Billing5",
+  "files": [
+    "billing-05.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/billing",
+    "dashboardblocks/block-state",
+    "dashboardblocks/number-field",
+    "shadcn/button"
+  ],
+  "props": {
+    "currency": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "seatsInUse": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

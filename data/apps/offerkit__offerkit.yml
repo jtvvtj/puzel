@@ -1,0 +1,87 @@
+id: offerkit__offerkit
+name: offerkit
+owner: offerkit
+repo: offerkit/offerkit
+url: https://github.com/offerkit/offerkit
+homepage: offerkit.dev
+description: Agent-first, self-hostable promotion engine for coupons, loyalty, gift cards, referrals, and customer segments.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - drizzle
+  - postgres
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 57
+  forks: 19
+  openIssues: 0
+  pushedAt: 2026-11-04T18:48:48Z
+  createdAt: 2026-05-08T15:45:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - Astro
+    - JavaScript
+    - CSS
+    - PLpgSQL
+  latestRelease:
+    tag: v0.2.1
+    publishedAt: 2026-10-15T13:21:19Z
+  defaultBranch: main
+  headSha: 5238376740339815aedec2d5824b5fd223af384f
+  isTemplate: false
+  topics:
+    - coupons
+    - customer-segments
+    - gift-cards
+    - loyalty
+    - mcp
+    - nextjs
+    - open-source
+    - promotions
+    - referrals
+    - self-hosted
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 15
+    deps: 1496
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:44.285Z

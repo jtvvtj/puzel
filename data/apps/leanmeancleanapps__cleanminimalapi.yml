@@ -1,0 +1,86 @@
+id: leanmeancleanapps__cleanminimalapi
+name: CleanMinimalApi
+owner: LeanMeanCleanApps
+repo: LeanMeanCleanApps/CleanMinimalApi
+url: https://github.com/LeanMeanCleanApps/CleanMinimalApi
+homepage: https://leanmeancleanapps.github.io/minimalapi/
+description: A dotnet new template for an ASP.NET Core Minimal API built with a streamlined Clean Architecture on .NET 10.
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - dotnet
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 400
+  forks: 62
+  openIssues: 0
+  pushedAt: 2026-11-08T18:14:36Z
+  createdAt: 2021-10-14T05:56:31Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - Dockerfile
+  latestRelease:
+    tag: 2026.11.01.264
+    publishedAt: 2026-11-01T19:28:14Z
+  defaultBranch: main
+  headSha: c3778d25265314115974a9713d09029621a23466
+  isTemplate: true
+  topics:
+    - clean-architecture
+    - dotnet
+    - template
+    - minimal-api
+    - csharp
+    - aspnetcore
+    - cqrs
+    - dotnet-template
+    - entity-framework-core
+    - mediator
+    - openapi
+    - rest-api
+    - agent-skills
+    - agents-md
+    - asp-net-core
+    - boilerplate
+    - openapi3
+    - opentelemetry
+    - scalar
+    - starter-template
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 141
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 7.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:45:14.625Z

@@ -1,0 +1,45 @@
+{
+  "name": "fieldset-1",
+  "title": "Fieldset with multiple fields",
+  "description": "Particle de Fieldset de coss ui.",
+  "library": "coss",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "fieldset",
+    "input",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Fieldset1",
+  "files": [
+    "p-fieldset-1.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/field",
+    "coss/fieldset",
+    "coss/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

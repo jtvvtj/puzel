@@ -1,0 +1,77 @@
+{
+  "name": "send-money",
+  "title": "Transferir dinero",
+  "description": "Transferencia con contactos, monto con teclado numérico, montos rápidos y confirmación.",
+  "library": "tgh-mobile",
+  "categories": [
+    "mobile-screen",
+    "form",
+    "input"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "transferencia",
+    "fintech",
+    "banco",
+    "pagos"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "SendMoney",
+  "files": [
+    "send-money.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "tgh-mobile/kit"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Transferir"
+    },
+    "balance": {
+      "type": "text",
+      "label": "Saldo",
+      "default": "$1.284.530"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#7c3aed"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    },
+    "currency": {
+      "type": "text",
+      "label": "Símbolo de moneda",
+      "default": "$"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/tgh-mobile/send-money",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tgh"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

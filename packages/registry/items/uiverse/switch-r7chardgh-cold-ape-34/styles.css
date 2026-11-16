@@ -1,0 +1,47 @@
+/* The switch - the box around the slider */
+.tgh-uiverse-switch-r7chardgh-cold-ape-34 .switch {
+  font-size: 17px;
+  position: relative;
+  display: inline-block;
+  width: 3.5em;
+  height: 2em;
+}
+
+/* Hide default HTML checkbox */
+.tgh-uiverse-switch-r7chardgh-cold-ape-34 .switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.tgh-uiverse-switch-r7chardgh-cold-ape-34 .toggle {
+  position: relative;
+  display: flex;
+  width: 2.8em;
+  height: 1em;
+  background-color: rgb(165, 165, 165);
+  justify-content: center;
+}
+
+.tgh-uiverse-switch-r7chardgh-cold-ape-34 .toggle::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: .8em;
+  height: 2em;
+  margin-bottom: .5em;
+  bottom: 0;
+  background-color: rgb(153, 104, 39);
+  box-shadow: 0 -1em 0 0 rgb(165, 165, 165);
+  transform-origin: bottom;
+  transform: rotateZ(-30deg);
+  transition: transform 150ms;
+}
+
+.tgh-uiverse-switch-r7chardgh-cold-ape-34 .switch input:checked + .toggle::before {
+  transform: rotateZ(30deg);
+}
+
+.tgh-uiverse-switch-r7chardgh-cold-ape-34 .switch input:checked + .toggle {
+  box-shadow: 0 -1em 2em 0 rgb(230, 111, 111);
+}

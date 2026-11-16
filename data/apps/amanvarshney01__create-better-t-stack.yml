@@ -1,0 +1,99 @@
+id: amanvarshney01__create-better-t-stack
+name: create-better-t-stack
+owner: AmanVarshney01
+repo: AmanVarshney01/create-better-t-stack
+url: https://github.com/AmanVarshney01/create-better-t-stack
+homepage: https://better-t-stack.dev
+description: A modern CLI tool for scaffolding end-to-end type-safe TypeScript projects with best practices and customizable configurations
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - cli
+categories:
+  - auth
+stack:
+  - nextjs
+  - sveltekit
+  - expo
+  - react
+  - hono
+  - prisma
+  - drizzle
+  - tailwind
+  - shadcn
+  - typescript
+  - react-native
+  - svelte
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 5862
+  forks: 329
+  openIssues: 63
+  pushedAt: 2026-11-13T13:19:53Z
+  createdAt: 2025-02-10T17:06:23Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Handlebars
+    - MDX
+    - CSS
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v3.49.0
+    publishedAt: 2026-10-24T14:45:57Z
+  defaultBranch: main
+  headSha: a9bd456ccc9d80b8b90e65075aac99b08d7af43f
+  isTemplate: false
+  topics:
+    - better-auth
+    - bun
+    - clack-prompt
+    - cli
+    - drizzle-orm
+    - fumadocs
+    - hono
+    - prisma
+    - shadcn-ui
+    - tailwindcss
+    - tanstack-router
+    - turborepo
+    - typescript
+    - solid
+    - sveltekit
+    - expo
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 20
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 17.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:43:26.738Z

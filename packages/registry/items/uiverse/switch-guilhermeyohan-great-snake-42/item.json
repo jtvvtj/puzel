@@ -1,0 +1,41 @@
+{
+  "name": "switch-guilhermeyohan-great-snake-42",
+  "title": "Interruptor Great Snake",
+  "description": "Interruptor de Uiverse.io creado por guilhermeyohan. Etiquetas: checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchGuilhermeyohanGreatSnake42",
+  "files": [
+    "switch-guilhermeyohan-great-snake-42.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/guilhermeyohan/great-snake-42",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "guilhermeyohan",
+    "attribution": "From Uiverse.io by guilhermeyohan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

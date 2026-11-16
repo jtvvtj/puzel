@@ -1,0 +1,40 @@
+{
+  "name": "tickets-table",
+  "title": "Support Tickets Table",
+  "description": "A support queue with priority icons, SLA countdowns, assignee avatars and status pills.",
+  "library": "spectrumui",
+  "categories": [
+    "table",
+    "avatar",
+    "badge"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TicketsTable",
+  "files": [
+    "tickets-table.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "spectrumui/data-table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

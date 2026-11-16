@@ -1,0 +1,92 @@
+id: octelium__octelium
+name: octelium
+owner: octelium
+repo: octelium/octelium
+url: https://github.com/octelium/octelium
+homepage: https://octelium.com/docs
+description: A next-gen FOSS self-hosted unified zero trust secure access platform that can operate as a remote access VPN, a ZTNA platform, API/AI/MCP gateway, a PaaS, an ngrok-alternative and a homelab infrastructure.
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+  - auth
+stack:
+  - go
+  - typescript
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 4184
+  forks: 162
+  openIssues: 20
+  pushedAt: 2026-11-14T00:56:25Z
+  createdAt: 2025-05-18T16:56:34Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Makefile
+    - Rust
+  latestRelease:
+    tag: v0.50.0
+    publishedAt: 2026-11-07T21:03:15Z
+  defaultBranch: main
+  headSha: 1d880b1a7f6457ff32ee7f57939e7fcad3a4cfd3
+  isTemplate: false
+  topics:
+    - abac
+    - ai-gateway
+    - api-gateway
+    - beyondcorp
+    - homelab
+    - mfa
+    - paas
+    - policy-as-code
+    - quic
+    - remote-access
+    - ssh
+    - sso
+    - vpn
+    - wireguard
+    - zero-trust
+    - ztna
+    - kubernetes
+    - tunnel
+    - mcp-gateway
+    - opentelemetry
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 12
+    deps: 900
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 16
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:16.049Z

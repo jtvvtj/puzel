@@ -1,0 +1,75 @@
+{
+  "name": "native-avatar-with-name",
+  "title": "Native Avatar With Name",
+  "description": "Avatar component that displays a name tooltip on hover with directional animations.",
+  "library": "uitripled",
+  "categories": [
+    "avatar",
+    "feedback",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeAvatarWithName",
+  "files": [
+    "native-avatar-with-name.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar"
+  ],
+  "props": {
+    "name": {
+      "type": "text",
+      "label": "Nombre",
+      "default": "Lucía Fernández"
+    },
+    "src": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://i.pravatar.cc/150?img=47"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "default": "lg"
+    },
+    "direction": {
+      "type": "select",
+      "label": "Dirección del nombre",
+      "options": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "default": "bottom"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

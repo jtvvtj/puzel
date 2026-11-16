@@ -1,0 +1,83 @@
+id: bokuchi-editor__bokuchi
+name: bokuchi
+owner: Bokuchi-Editor
+repo: Bokuchi-Editor/bokuchi
+url: https://github.com/Bokuchi-Editor/bokuchi
+homepage: https://bokuchi.com/
+description: A lightweight, cross-platform Markdown editor
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - tauri
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 129
+  forks: 9
+  openIssues: 4
+  pushedAt: 2026-11-10T16:09:11Z
+  createdAt: 2025-08-30T12:27:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - Shell
+    - JavaScript
+    - NSIS
+  latestRelease:
+    tag: v1.2.1
+    publishedAt: 2026-11-10T16:09:12Z
+  defaultBranch: main
+  headSha: bd92813ab9b487b8b5e54fddf6630bf284478b13
+  isTemplate: false
+  topics:
+    - markdown
+    - markdown-editor
+    - markdown-previewer
+    - markdown-to-html
+    - markdown-viewer
+    - react
+    - rust
+    - tauri-app
+    - tauri-v2
+    - typescript
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 14
+    deps: 1148
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:53.216Z

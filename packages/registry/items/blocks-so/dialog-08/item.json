@@ -1,0 +1,47 @@
+{
+  "name": "dialog-08",
+  "title": "Dialog with Email and Password Fields",
+  "description": "A dialog with email and password fields block.",
+  "library": "blocks-so",
+  "categories": [
+    "input",
+    "dialog"
+  ],
+  "tags": [
+    "dialogs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dialog07",
+  "files": [
+    "dialog-08.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar",
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/dialog",
+    "shadcn/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

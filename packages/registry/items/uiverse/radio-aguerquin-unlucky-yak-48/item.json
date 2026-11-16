@@ -1,0 +1,45 @@
+{
+  "name": "radio-aguerquin-unlucky-yak-48",
+  "title": "Radio Unlucky Yak",
+  "description": "Radio de Uiverse.io creado por aguerquin. Etiquetas: hover, radio, stars, rating.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "hover",
+    "radio",
+    "stars",
+    "rating"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioAguerquinUnluckyYak48",
+  "files": [
+    "radio-aguerquin-unlucky-yak-48.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/aguerquin/unlucky-yak-48",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "aguerquin",
+    "attribution": "From Uiverse.io by aguerquin"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

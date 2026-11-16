@@ -1,0 +1,48 @@
+{
+  "name": "buttons-3",
+  "title": "Botón: Icon only, solid and bordered",
+  "description": "Botón de HyperUI (Buttons). Compact circular icon buttons for action-heavy interfaces and toolbar controls.",
+  "library": "hyperui",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "buttons"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Buttons3",
+  "files": [
+    "buttons-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Add to cart"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/buttons",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

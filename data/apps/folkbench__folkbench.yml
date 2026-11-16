@@ -1,0 +1,79 @@
+id: folkbench__folkbench
+name: folkbench
+owner: Folkbench
+repo: Folkbench/folkbench
+url: https://github.com/Folkbench/folkbench
+homepage: https://folkbench.com
+description: AI API 中转站评测排行与切换工具：实测可用率、延迟与价格 · Open-source AI API relay benchmark, rankings & switcher for Claude Code / Codex
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - astro
+  - tauri
+  - rust
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 3765
+  forks: 18
+  openIssues: 0
+  pushedAt: 2026-11-12T16:47:56Z
+  createdAt: 2026-10-02T09:50:45Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Astro
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 805d28fde35ab1419e293a0928a7496e4f525b63
+  isTemplate: false
+  topics:
+    - ai
+    - api-relay
+    - api-relay-pricing
+    - benchmark
+    - benchmarks
+    - llm
+    - model-evaluation
+    - reliability
+    - folkbench
+    - claude
+    - claude-code
+    - codex
+    - openai-api
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 0.9
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:06.074Z

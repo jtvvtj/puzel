@@ -1,0 +1,77 @@
+id: mattermost__mattermost-mobile
+name: mattermost-mobile
+owner: mattermost
+repo: mattermost/mattermost-mobile
+url: https://github.com/mattermost/mattermost-mobile
+homepage: https://about.mattermost.com/
+description: Next generation iOS and Android apps for Mattermost in React Native
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - react-native
+  - expo
+  - react
+  - typescript
+license: Apache-2.0
+sources:
+  - top
+  - awesome-react-native
+  - open-source-ios-apps
+  - awesome-flutter
+metrics:
+  stars: 2742
+  forks: 1694
+  openIssues: 227
+  pushedAt: 2026-11-13T12:32:39Z
+  createdAt: 2016-10-07T16:52:32Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Swift
+    - Kotlin
+    - Shell
+    - Ruby
+  latestRelease:
+    tag: v2.45.1
+    publishedAt: 2026-10-27T10:50:56Z
+  defaultBranch: main
+  headSha: ffbc7675056bf35db4537c0c8eefedcf29fbf849
+  isTemplate: false
+  topics:
+    - mattermost-mobile
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 6
+    criticalUnfixed: 0
+    high: 90
+    total: 216
+    deps: 2062
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:17.281Z

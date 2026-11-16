@@ -1,0 +1,97 @@
+id: 4gray__iptvnator
+name: iptvnator
+owner: 4gray
+repo: 4gray/iptvnator
+url: https://github.com/4gray/iptvnator
+homepage: https://4gray.github.io/iptvnator/
+description: ":tv: Cross-platform IPTV player application with multiple features, such as support of m3u and m3u8 playlists, favorites, TV guide, TV archive/catchup and more."
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - astro
+  - angular
+  - electron
+  - express
+  - drizzle
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 7740
+  forks: 1066
+  openIssues: 109
+  pushedAt: 2026-11-14T08:18:04Z
+  createdAt: 2019-10-06T15:37:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - SCSS
+    - Astro
+    - MDX
+  latestRelease:
+    tag: v0.25.0
+    publishedAt: 2026-11-08T15:30:03Z
+  defaultBranch: master
+  headSha: 7c28cf09e8f037fe79bef6afc80dc4abe08e5ebc
+  isTemplate: false
+  topics:
+    - iptv
+    - pwa
+    - chromeos
+    - tv
+    - m3u
+    - m3u8
+    - iptv-player
+    - electron
+    - linux
+    - player
+    - snap
+    - macos
+    - player-video
+    - video
+    - iptv-player-application
+    - iptv-m3u
+    - playlist
+    - epg
+    - fair-source
+    - xtream-codes
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 6
+    deps: 2112
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 18.2
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:52.280Z

@@ -1,0 +1,43 @@
+{
+  "name": "card-yariklnv-dangerous-donkey-85",
+  "title": "Tarjeta Dangerous Donkey",
+  "description": "Tarjeta de Uiverse.io creado por yariklnv. Etiquetas: card, box, div.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "box",
+    "div"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardYariklnvDangerousDonkey85",
+  "files": [
+    "card-yariklnv-dangerous-donkey-85.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/yariklnv/dangerous-donkey-85",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "yariklnv",
+    "attribution": "From Uiverse.io by yariklnv"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

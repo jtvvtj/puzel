@@ -1,0 +1,50 @@
+{
+  "name": "card-samalander0-sweet-eel-98",
+  "title": "Tarjeta Sweet Eel",
+  "description": "Tarjeta de Uiverse.io creado por Samalander0. Etiquetas: card, hover, rounded, hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover",
+    "rounded",
+    "hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSamalander0SweetEel98",
+  "files": [
+    "card-samalander0-sweet-eel-98.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Lightning."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Samalander0/sweet-eel-98",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Samalander0",
+    "attribution": "From Uiverse.io by Samalander0"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

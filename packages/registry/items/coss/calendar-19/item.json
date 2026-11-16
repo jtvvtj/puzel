@@ -1,0 +1,50 @@
+{
+  "name": "calendar-19",
+  "title": "Calendar with time slots (appointment picker)",
+  "description": "Particle de Calendar de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "calendar",
+    "toggle",
+    "toggle group",
+    "scroll area",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Calendar19",
+  "files": [
+    "p-calendar-19.tsx"
+  ],
+  "dependencies": [
+    "date-fns"
+  ],
+  "registryDependencies": [
+    "coss/calendar",
+    "coss/scroll-area",
+    "coss/toggle",
+    "coss/toggle-group"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

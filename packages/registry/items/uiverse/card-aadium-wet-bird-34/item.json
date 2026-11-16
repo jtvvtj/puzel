@@ -1,0 +1,49 @@
+{
+  "name": "card-aadium-wet-bird-34",
+  "title": "Tarjeta Wet Bird",
+  "description": "Tarjeta de Uiverse.io creado por aadium. Etiquetas: material design, login, card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "login",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAadiumWetBird34",
+  "files": [
+    "card-aadium-wet-bird-34.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Create Account"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/aadium/wet-bird-34",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "aadium",
+    "attribution": "From Uiverse.io by aadium"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

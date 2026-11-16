@@ -1,0 +1,86 @@
+id: facenox__facenox
+name: facenox
+owner: facenox
+repo: facenox/facenox
+url: https://github.com/facenox/facenox
+homepage: https://facenox.com
+description: Open-source, offline-first face recognition software for attendance tracking that runs with a webcam.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - fastapi
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 65
+  forks: 21
+  openIssues: 0
+  pushedAt: 2026-11-10T03:17:00Z
+  createdAt: 2025-06-08T19:32:06Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - CSS
+    - JavaScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v1.0.0-beta.26
+    publishedAt: 2026-11-02T18:32:21Z
+  defaultBranch: main
+  headSha: 6f753edddf1e8fbb91668f90e787a1f4672d2c73
+  isTemplate: false
+  topics:
+    - attendance-system
+    - face-recognition
+    - fastapi
+    - computer-vision
+    - electron
+    - offline-first
+    - python
+    - react
+    - typescript
+    - desktop-app
+    - anti-spoofing
+    - attendance-software
+    - attendance-tracking
+    - face-detection
+    - liveness-detection
+    - open-source
+    - time-and-attendance
+    - employee-attendance
+    - time-tracker
+    - biometric-attendance
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 0.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:03.778Z

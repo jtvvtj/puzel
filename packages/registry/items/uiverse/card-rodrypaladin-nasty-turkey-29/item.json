@@ -1,0 +1,54 @@
+{
+  "name": "card-rodrypaladin-nasty-turkey-29",
+  "title": "Tarjeta Nasty Turkey",
+  "description": "Tarjeta de Uiverse.io creado por Rodrypaladin. Etiquetas: animation, purple, pink, card, hover, html, css, cool card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "purple",
+    "pink",
+    "card",
+    "hover",
+    "html",
+    "css",
+    "cool card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardRodrypaladinNastyTurkey29",
+  "files": [
+    "card-rodrypaladin-nasty-turkey-29.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "More info"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Rodrypaladin/nasty-turkey-29",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Rodrypaladin",
+    "attribution": "From Uiverse.io by Rodrypaladin"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

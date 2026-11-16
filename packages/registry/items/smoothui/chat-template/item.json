@@ -1,0 +1,73 @@
+{
+  "name": "chat-template",
+  "title": "Chat Template",
+  "description": "Full ChatGPT-style chat surface — sidebar, transcript and composer — wired to a simulated agent so every AI component is on screen.",
+  "library": "smoothui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "chat-template.tsx",
+    "chat-data.ts",
+    "chat-sidebar.tsx",
+    "chat-thread.tsx",
+    "people.ts",
+    "cast.ts",
+    "scenes.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/ai-approval",
+    "smoothui/ai-artifact",
+    "smoothui/ai-context-meter",
+    "smoothui/ai-conversation",
+    "smoothui/ai-core",
+    "smoothui/ai-diff",
+    "smoothui/ai-loader",
+    "smoothui/ai-message",
+    "smoothui/ai-prompt-input",
+    "smoothui/ai-reasoning",
+    "smoothui/ai-response",
+    "smoothui/ai-sources",
+    "smoothui/ai-suggestions",
+    "smoothui/ai-task-list",
+    "smoothui/ai-tool-call",
+    "smoothui/siri-orb",
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "defaultConversationId": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/blocks",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

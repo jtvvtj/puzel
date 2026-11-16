@@ -1,0 +1,47 @@
+{
+  "name": "card-roroland-heavy-horse-27",
+  "title": "Tarjeta Heavy Horse",
+  "description": "Tarjeta de Uiverse.io creado por roroland. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardRorolandHeavyHorse27",
+  "files": [
+    "card-roroland-heavy-horse-27.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "LinkedIn"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/roroland/heavy-horse-27",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "roroland",
+    "attribution": "From Uiverse.io by roroland"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

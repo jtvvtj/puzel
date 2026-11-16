@@ -1,0 +1,65 @@
+id: fulldecent__swift-module-template
+name: swift-module-template
+owner: fulldecent
+repo: fulldecent/swift-module-template
+url: https://github.com/fulldecent/swift-module-template
+homepage: null
+description: An opinionated starting point for awesome, reusable Swift 6 modules
+kind: boilerplate
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: MIT
+sources:
+  - github-search
+  - awesome-saas-boilerplates
+metrics:
+  stars: 489
+  forks: 59
+  openIssues: 0
+  pushedAt: 2026-11-11T00:08:02Z
+  createdAt: 2016-09-13T03:17:48Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+  latestRelease:
+    tag: v16.6.0
+    publishedAt: 2026-10-12T20:55:50Z
+  defaultBranch: main
+  headSha: 1091a16e0d2b1efc77882bf20c06d9b2f347d998
+  isTemplate: true
+  topics:
+    - swift
+    - cocoapods
+    - ios
+    - template
+    - xcode
+    - swift-package-manager
+    - github-template
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:20.050Z

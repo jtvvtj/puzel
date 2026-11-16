@@ -1,0 +1,50 @@
+{
+  "name": "input-omar49511-dangerous-newt-42",
+  "title": "Campo Dangerous Newt",
+  "description": "Campo de Uiverse.io creado por omar49511. Etiquetas: hover, input, upload, excel.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "hover",
+    "input",
+    "upload",
+    "excel"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputOmar49511DangerousNewt42",
+  "files": [
+    "input-omar49511-dangerous-newt-42.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Upload File"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/omar49511/dangerous-newt-42",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "omar49511",
+    "attribution": "From Uiverse.io by omar49511"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,83 @@
+id: xuanyustudio__localminidrama
+name: LocalMiniDrama
+owner: xuanyustudio
+repo: xuanyustudio/LocalMiniDrama
+url: https://github.com/xuanyustudio/LocalMiniDrama
+homepage: https://83zi.com/
+description: "🎬 seedance2接入  开源本地 AI 短剧 & 漫剧生成工具 —— 从故事到成片一站式完成，数据不出本机，短剧工作流管理平台，高灵活度，AI真人剧，AI漫剧本地搞定。 Open-source local AI short drama maker: story → storyboard → video, fully offline, your data stays yours. 纳米流水线"
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+  - media
+stack:
+  - vue
+  - electron
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2441
+  forks: 572
+  openIssues: 25
+  pushedAt: 2026-11-09T03:25:36Z
+  createdAt: 2026-02-10T07:44:18Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Vue
+    - HTML
+    - CSS
+    - Shell
+    - Batchfile
+  latestRelease:
+    tag: v1.2.9
+    publishedAt: 2026-10-16T11:08:23Z
+  defaultBranch: main
+  headSha: 3fbcda9713ca545979dff9e75d21bed53694188f
+  isTemplate: false
+  topics:
+    - ai-mini-drama
+    - offline-short-drama
+    - ai-agent
+    - short-video
+    - short-video-maker
+    - mini-drama
+    - ai-video
+    - storyboard
+    - video-generation
+    - ai
+    - electron
+    - javascript
+    - nodejs
+    - offline
+    - open-source
+    - vue
+    - vue3
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 14.1
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:54.646Z

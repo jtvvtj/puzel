@@ -1,0 +1,67 @@
+{
+  "name": "social-proof-footer",
+  "title": "Logo Wall Footer",
+  "description": "A customer logo wall — marquee or plotted grid — over stats and link columns.",
+  "library": "spectrumui",
+  "categories": [
+    "footer",
+    "dashboard",
+    "carousel"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SocialProofFooter",
+  "files": [
+    "social-proof-footer.tsx",
+    "footer-kit.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "brand": {
+      "type": "text"
+    },
+    "eyebrow": {
+      "type": "text",
+      "default": "Trusted by product teams"
+    },
+    "rating": {
+      "type": "number",
+      "default": 4.9
+    },
+    "ratingSource": {
+      "type": "text",
+      "default": "G2 · 214 reviews"
+    },
+    "copyright": {
+      "type": "text"
+    },
+    "speed": {
+      "type": "number",
+      "default": 42
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

@@ -1,0 +1,93 @@
+id: itflow-org__itflow
+name: itflow
+owner: itflow-org
+repo: itflow-org/itflow
+url: https://github.com/itflow-org/itflow
+homepage: https://itflow.org
+description: All in One PSA for MSPs, which Unifies client, contact, vendor, asset, license, domain, ssl certificate, password, documentation, file, network and location management with ticketing and billing capabilities, with a client portal on the side.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - docs
+  - productivity
+  - finance
+  - crm-erp
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1060
+  forks: 283
+  openIssues: 0
+  pushedAt: 2026-11-13T23:45:06Z
+  createdAt: 2019-03-13T17:47:57Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - Makefile
+    - Just
+    - Hack
+  latestRelease:
+    tag: v26.11
+    publishedAt: 2026-10-29T16:04:17Z
+  defaultBranch: master
+  headSha: bb7f9f07c1776b51c85743a35460a140e1d51213
+  isTemplate: false
+  topics:
+    - crm
+    - ticketing-system
+    - ticket-management
+    - accounting
+    - managed-services
+    - asset-management
+    - invoicing
+    - invoice-management
+    - estimates
+    - php
+    - asset-lifecycle
+    - billing
+    - contact-management
+    - documentation-management
+    - domain-management
+    - lead-management
+    - project-management
+    - psa
+    - ssl-certificate-manager
+    - vendor-management
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 37
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 11.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:14.927Z

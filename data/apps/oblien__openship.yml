@@ -1,0 +1,78 @@
+id: oblien__openship
+name: openship
+owner: oblien
+repo: oblien/openship
+url: https://github.com/oblien/openship
+homepage: https://openship.io
+description: Self-hosted deployment platform
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 15297
+  forks: 1402
+  openIssues: 114
+  pushedAt: 2026-11-14T00:49:58Z
+  createdAt: 2026-03-05T20:16:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - Shell
+    - JavaScript
+    - CSS
+    - Lua
+  latestRelease:
+    tag: v0.9.12
+    publishedAt: 2026-11-12T21:44:49Z
+  defaultBranch: main
+  headSha: 8cddb267521e1198669a5fe17301da48121907af
+  isTemplate: false
+  topics:
+    - agents
+    - ai
+    - deployments
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 6
+    deps: 191
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 20.7
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:42.923Z

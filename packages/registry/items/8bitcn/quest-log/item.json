@@ -1,0 +1,63 @@
+{
+  "name": "quest-log",
+  "title": "8-bit Quest Log",
+  "description": "A retro-styled quest log component for tracking game missions and tasks with accordion functionality and status indicators.",
+  "library": "8bitcn",
+  "categories": [
+    "faq",
+    "feedback"
+  ],
+  "tags": [
+    "gaming"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "QuestLog",
+  "files": [
+    "quest-log.tsx",
+    "accordion.tsx",
+    "badge.tsx",
+    "card.tsx",
+    "scroll-area.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/accordion",
+    "shadcn/badge",
+    "shadcn/card"
+  ],
+  "props": {
+    "maxHeight": {
+      "type": "text"
+    },
+    "showEmptyState": {
+      "type": "boolean",
+      "default": true
+    },
+    "emptyStateMessage": {
+      "type": "text",
+      "default": "No quests available."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/quest-log",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

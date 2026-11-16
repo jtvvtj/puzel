@@ -1,0 +1,82 @@
+{
+  "name": "native-verified-badge",
+  "title": "Native Verified Badge",
+  "description": "Verified badge component with multiple variants, sizes, and styles including outline and shield designs.",
+  "library": "uitripled",
+  "categories": [
+    "badge"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VerifiedBadge",
+  "files": [
+    "native-verified-badge.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "showLabel": {
+      "type": "boolean",
+      "label": "Mostrar etiqueta",
+      "default": true
+    },
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Verificado"
+    },
+    "tooltip": {
+      "type": "text",
+      "label": "Tooltip",
+      "default": "Cuenta verificada"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "blue",
+        "gold",
+        "green",
+        "black"
+      ],
+      "default": "blue"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "xxl"
+      ],
+      "default": "lg"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

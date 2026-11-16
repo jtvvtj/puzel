@@ -1,0 +1,80 @@
+id: pathetixx__190x4-ninety
+name: 190x4-Ninety
+owner: pathetixx
+repo: pathetixx/190x4-Ninety
+url: https://github.com/pathetixx/190x4-Ninety
+homepage: https://pathetixx.github.io/190x4-Ninety/
+description: "A Windows networking client built with Tauri 2 and Rust: sing-box, WARP, TUN mode, routing rules, DPI tools and connection diagnostics."
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - tauri
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 65
+  forks: 4
+  openIssues: 4
+  pushedAt: 2026-11-13T18:34:48Z
+  createdAt: 2026-05-21T16:17:46Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Rust
+    - CSS
+    - NSIS
+    - PowerShell
+    - Python
+  latestRelease:
+    tag: v0.14.0
+    publishedAt: 2026-11-13T08:21:02Z
+  defaultBranch: main
+  headSha: 26c778ca0d45426c36cbca948687e6bf99beb60b
+  isTemplate: false
+  topics:
+    - proxy
+    - routing
+    - rust
+    - sing-box
+    - tauri
+    - tun
+    - warp
+    - webview2
+    - windows
+    - wireguard
+    - desktop-app
+    - networking
+    - tauri-app
+    - dpi-bypass
+    - proxy-client
+    - reality
+    - vless
+    - xray
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:57.509Z

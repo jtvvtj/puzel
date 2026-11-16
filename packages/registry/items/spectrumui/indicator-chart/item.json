@@ -1,0 +1,56 @@
+{
+  "name": "indicator-chart",
+  "title": "Indicator Chart",
+  "description": "Price, RSI and MACD stacked on one time axis with a single crosshair that reports all three panes at once.",
+  "library": "spectrumui",
+  "categories": [
+    "pricing",
+    "chart",
+    "3d"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "IndicatorChart",
+  "files": [
+    "indicator-chart.tsx",
+    "chart-engine.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "symbol": {
+      "type": "text",
+      "default": "SOL"
+    },
+    "name": {
+      "type": "text",
+      "default": "Solana"
+    },
+    "defaultRange": {
+      "type": "text",
+      "default": "3M"
+    },
+    "height": {
+      "type": "number",
+      "default": 460
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

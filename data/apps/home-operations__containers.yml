@@ -1,0 +1,66 @@
+id: home-operations__containers
+name: containers
+owner: home-operations
+repo: home-operations/containers
+url: https://github.com/home-operations/containers
+homepage: https://github.com/orgs/home-operations/packages?repo_name=containers
+description: Community project for building application containers
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 443
+  forks: 53
+  openIssues: 1
+  pushedAt: 2026-11-13T22:03:33Z
+  createdAt: 2024-03-28T20:19:33Z
+  primaryLanguage: Dockerfile
+  languages:
+    - Dockerfile
+    - HCL
+    - Shell
+    - Go
+    - YAML
+    - Jinja
+  latestRelease:
+    tag: 2026.11.0
+    publishedAt: 2026-11-10T01:06:13Z
+  defaultBranch: main
+  headSha: ea915c3a478de901f64697257e073b8cd234fc80
+  isTemplate: false
+  topics:
+    - containers
+    - home-operations
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 7.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:54.158Z

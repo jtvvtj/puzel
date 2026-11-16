@@ -1,0 +1,72 @@
+id: finb__bark
+name: Bark
+owner: Finb
+repo: Finb/Bark
+url: https://github.com/Finb/Bark
+homepage: https://bark.day.app
+description: Bark is an iOS App which allows you to push custom notifications to your iPhone
+kind: app
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: MIT
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 9548
+  forks: 761
+  openIssues: 4
+  pushedAt: 2026-11-13T08:07:36Z
+  createdAt: 2018-03-07T08:40:20Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Python
+    - Ruby
+  latestRelease: null
+  defaultBranch: master
+  headSha: a5c1cf5e0ff273c04d252d71c78b58f149e7c274
+  isTemplate: false
+  topics:
+    - ios
+    - ios-app
+    - ios-swift
+    - mvvm
+    - mvvm-architecture
+    - rxswift
+    - rxcocoa
+    - rxdatasources
+    - push-notifications
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 2
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 19
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:23.361Z

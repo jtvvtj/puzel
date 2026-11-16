@@ -1,0 +1,53 @@
+{
+  "name": "random-letter-swap",
+  "title": "Random Letter Swap",
+  "description": "Letters swap in random order on hover for a glitchy effect",
+  "library": "cnippet",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "text animation",
+    "hover animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RandomLetterSwap",
+  "files": [
+    "random-letter-swap.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text"
+    },
+    "reverse": {
+      "type": "boolean"
+    },
+    "staggerDuration": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/random-letter-swap",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

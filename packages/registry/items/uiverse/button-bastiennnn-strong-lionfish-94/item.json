@@ -1,0 +1,51 @@
+{
+  "name": "button-bastiennnn-strong-lionfish-94",
+  "title": "Botón Strong Lionfish",
+  "description": "Botón de Uiverse.io creado por Bastiennnn. Etiquetas: simple, animation, button, message, svg.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "button",
+    "message",
+    "svg"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonBastiennnnStrongLionfish94",
+  "files": [
+    "button-bastiennnn-strong-lionfish-94.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Bastiennnn/strong-lionfish-94",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Bastiennnn",
+    "attribution": "From Uiverse.io by Bastiennnn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

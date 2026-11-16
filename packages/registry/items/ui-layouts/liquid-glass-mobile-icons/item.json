@@ -1,0 +1,41 @@
+{
+  "name": "liquid-glass-mobile-icons",
+  "title": "Liquid Glass Mobile Icons",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "effect",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MobileIcons",
+  "files": [
+    "mobile-icons-liquid.tsx",
+    "liquid-glass.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/liquid-glass-mobile-icons",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

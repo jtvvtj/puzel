@@ -1,0 +1,53 @@
+{
+  "name": "noise-texture",
+  "title": "Noise Texture",
+  "description": "An SVG fractal noise layer using feTurbulence, desaturation, and contrast controls for subtle texture overlays.",
+  "library": "magicui",
+  "categories": [
+    "background",
+    "effect"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NoiseTexture",
+  "files": [
+    "noise-texture.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "frequency": {
+      "type": "number"
+    },
+    "octaves": {
+      "type": "number"
+    },
+    "slope": {
+      "type": "number"
+    },
+    "noiseOpacity": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/noise-texture",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

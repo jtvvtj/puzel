@@ -1,0 +1,41 @@
+{
+  "name": "loader-satyamchaudharydev-horrible-snake-35",
+  "title": "Loader Horrible Snake",
+  "description": "Loader de Uiverse.io creado por satyamchaudharydev. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderSatyamchaudharydevHorribleSnake35",
+  "files": [
+    "loader-satyamchaudharydev-horrible-snake-35.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/satyamchaudharydev/horrible-snake-35",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "satyamchaudharydev",
+    "attribution": "From Uiverse.io by satyamchaudharydev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

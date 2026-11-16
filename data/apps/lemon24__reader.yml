@@ -1,0 +1,82 @@
+id: lemon24__reader
+name: reader
+owner: lemon24
+repo: lemon24/reader
+url: https://github.com/lemon24/reader
+homepage: https://reader.readthedocs.io
+description: A Python feed reader library.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+  - media
+stack: []
+license: BSD-3-Clause
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 562
+  forks: 68
+  openIssues: 35
+  pushedAt: 2026-11-13T20:47:13Z
+  createdAt: 2017-12-24T15:36:43Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - CSS
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: "3.27"
+    publishedAt: 2026-10-11T10:16:42Z
+  defaultBranch: master
+  headSha: 1e26d504155dffb93d4c674030056d19e6298ba1
+  isTemplate: false
+  topics:
+    - rss
+    - rss-reader
+    - rss-aggregator
+    - rss-feed
+    - atom-feed
+    - podcast
+    - podcast-client
+    - podcast-aggregator
+    - podcast-fetcher
+    - podcatcher
+    - python
+    - python-library
+    - library
+    - feed
+    - feed-reader
+    - feed-aggregator
+    - json-feed
+    - twitter
+    - opml
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 8.8
+  recency: 20
+  scorecard: 7.5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:44.332Z

@@ -1,0 +1,45 @@
+{
+  "name": "button-18",
+  "title": "Custom loading button with manual Spinner",
+  "description": "Particle de Button de coss ui.",
+  "library": "coss",
+  "categories": [
+    "button",
+    "loader"
+  ],
+  "tags": [
+    "button",
+    "loading",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Button18",
+  "files": [
+    "p-button-18.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/button",
+    "coss/spinner"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

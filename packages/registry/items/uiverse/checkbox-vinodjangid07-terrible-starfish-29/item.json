@@ -1,0 +1,45 @@
+{
+  "name": "checkbox-vinodjangid07-terrible-starfish-29",
+  "title": "Checkbox Terrible Starfish",
+  "description": "Checkbox de Uiverse.io creado por vinodjangid07. Etiquetas: checkbox, save, click effect, bookmark.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "save",
+    "click effect",
+    "bookmark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxVinodjangid07TerribleStarfish29",
+  "files": [
+    "checkbox-vinodjangid07-terrible-starfish-29.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vinodjangid07/terrible-starfish-29",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vinodjangid07",
+    "attribution": "From Uiverse.io by vinodjangid07"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

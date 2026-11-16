@@ -1,0 +1,44 @@
+{
+  "name": "card-johnnycsilva-black-rabbit-68",
+  "title": "Tarjeta Black Rabbit",
+  "description": "Tarjeta de Uiverse.io creado por JohnnyCSilva. Etiquetas: card, crypto, bitcoin, rotating.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "crypto",
+    "bitcoin",
+    "rotating"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardJohnnycsilvaBlackRabbit68",
+  "files": [
+    "card-johnnycsilva-black-rabbit-68.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JohnnyCSilva/black-rabbit-68",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JohnnyCSilva",
+    "attribution": "From Uiverse.io by JohnnyCSilva"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

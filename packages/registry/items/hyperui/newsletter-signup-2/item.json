@@ -1,0 +1,59 @@
+{
+  "name": "newsletter-signup-2",
+  "title": "Newsletter: Simple signup centered",
+  "description": "Newsletter de HyperUI (Newsletter Signup). Simple signup centered",
+  "library": "hyperui",
+  "categories": [
+    "form",
+    "cta"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "newsletter-signup"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NewsletterSignup2",
+  "files": [
+    "newsletter-signup-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Sign up for our newsletter"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur doloremque saepe architecto maiores repudiandae amet perferendis repellendus, reprehenderit voluptas sequi."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Sign Up"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/newsletter-signup",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,77 @@
+id: isso-comments__isso
+name: isso
+owner: isso-comments
+repo: isso-comments/isso
+url: https://github.com/isso-comments/isso
+homepage: https://isso-comments.de
+description: a Disqus alternative
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+  - auth
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 5313
+  forks: 464
+  openIssues: 51
+  pushedAt: 2026-10-25T09:47:09Z
+  createdAt: 2012-10-17T20:46:45Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: 0.14.0
+    publishedAt: 2026-03-26T01:02:45Z
+  defaultBranch: master
+  headSha: 9f38df7f698c4b1af7cd72619e36827acfd4e9c8
+  isTemplate: false
+  topics:
+    - disqus
+    - commenting
+    - self-hosted
+    - javascript
+    - sqlite3
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 30
+    total: 56
+    deps: 481
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 16.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:14.927Z

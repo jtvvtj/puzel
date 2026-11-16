@@ -1,0 +1,43 @@
+{
+  "name": "timeline-animation-default",
+  "title": "Timeline Animation Default",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "scroll",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Others1",
+  "files": [
+    "index.tsx",
+    "next-image.tsx",
+    "next-link.tsx",
+    "timeline-animation.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/timeline-animation-default",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

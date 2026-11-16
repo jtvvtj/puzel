@@ -1,0 +1,44 @@
+{
+  "name": "card-lakshay-art-shy-puma-30",
+  "title": "Tarjeta Shy Puma",
+  "description": "Tarjeta de Uiverse.io creado por Lakshay-art. Etiquetas: card, hover effect, aeroplane, single-div.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover effect",
+    "aeroplane",
+    "single-div"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardLakshayArtShyPuma30",
+  "files": [
+    "card-lakshay-art-shy-puma-30.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Lakshay-art/shy-puma-30",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Lakshay-art",
+    "attribution": "From Uiverse.io by Lakshay-art"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

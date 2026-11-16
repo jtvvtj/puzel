@@ -1,0 +1,99 @@
+{
+  "name": "canvas-fractal-grid",
+  "title": "Canvas Fractal Grid",
+  "description": "Interactive canvas-based fractal dot grid with mouse tracking and wave effects",
+  "library": "cult-ui",
+  "categories": [
+    "background"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CanvasFractalGrid",
+  "files": [
+    "canvas-fractal-grid.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/accordion",
+    "shadcn/button",
+    "shadcn/card",
+    "shadcn/input",
+    "shadcn/label",
+    "shadcn/select",
+    "shadcn/slider",
+    "shadcn/switch",
+    "shadcn/tabs"
+  ],
+  "props": {
+    "dotSize": {
+      "type": "number"
+    },
+    "dotSpacing": {
+      "type": "number"
+    },
+    "dotOpacity": {
+      "type": "number"
+    },
+    "gradientAnimationDuration": {
+      "type": "number"
+    },
+    "mouseTrackingStiffness": {
+      "type": "number"
+    },
+    "mouseTrackingDamping": {
+      "type": "number"
+    },
+    "waveIntensity": {
+      "type": "number"
+    },
+    "waveRadius": {
+      "type": "number"
+    },
+    "dotColor": {
+      "type": "color"
+    },
+    "glowColor": {
+      "type": "color"
+    },
+    "enableNoise": {
+      "type": "boolean"
+    },
+    "noiseOpacity": {
+      "type": "number"
+    },
+    "enableMouseGlow": {
+      "type": "boolean"
+    },
+    "initialPerformance": {
+      "type": "select",
+      "options": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "enableGradient": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/canvas-fractal-grid",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

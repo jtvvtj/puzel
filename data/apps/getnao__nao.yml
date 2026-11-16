@@ -1,0 +1,89 @@
+id: getnao__nao
+name: nao
+owner: getnao
+repo: getnao/nao
+url: https://github.com/getnao/nao
+homepage: https://docs.getnao.io
+description: "👾 nao is the #1 open source agentic BI. (1) Create context with nao-core cli, (2) deploy nao chat interface for everyone"
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - chat
+  - analytics
+  - ai
+stack:
+  - postgres
+  - typescript
+  - docker
+  - kubernetes
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 2009
+  forks: 304
+  openIssues: 325
+  pushedAt: 2026-11-13T23:24:49Z
+  createdAt: 2025-12-30T18:33:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - CSS
+    - JavaScript
+    - Shell
+    - Jinja
+  latestRelease:
+    tag: v0.4.2
+    publishedAt: 2026-11-10T21:38:45Z
+  defaultBranch: main
+  headSha: 70f8ab781e706aef4fd1fc721b6e2af74b573a2e
+  isTemplate: false
+  topics:
+    - agentic-analytics
+    - analytics
+    - analytics-engineering
+    - bigquery
+    - business-intelligence
+    - chat-with-your-data
+    - context-engineering
+    - data
+    - data-analysis
+    - data-analyst
+    - data-engineering
+    - databricks
+    - postgresql
+    - self-hosted
+    - snowflake
+    - sql
+    - text-to-sql
+    - slackbot
+    - slack-bot
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 13.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:27.422Z

@@ -1,0 +1,49 @@
+{
+  "name": "waveform-scrub",
+  "title": "Waveform Scrub",
+  "description": "Interactive waveform scrubber enabling precise audio navigation and playback control.",
+  "library": "watermelon",
+  "categories": [
+    "navigation",
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WaveformScrub",
+  "files": [
+    "waveform-scrub.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "next-themes",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "duration": {
+      "type": "number"
+    },
+    "fileName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

@@ -1,0 +1,84 @@
+id: a5chin__python-uv
+name: python-uv
+owner: a5chin
+repo: a5chin/python-uv
+url: https://github.com/a5chin/python-uv
+homepage: https://a5chin.github.io/python-uv/
+description: "A production-ready Python development environment template using modern tools: uv for blazing-fast package management, Ruff for lightning-fast linting and formatting, ty for fast and reliable type checking, and VSCode Dev Containers for reproducible development environments."
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 373
+  forks: 66
+  openIssues: 1
+  pushedAt: 2026-11-13T06:15:23Z
+  createdAt: 2024-04-05T13:04:20Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v0.0.0
+    publishedAt: 2025-12-24T09:14:13Z
+  defaultBranch: main
+  headSha: 16f9507435c41b7cb94265498cb8f660f4d387cc
+  isTemplate: false
+  topics:
+    - devcontainer
+    - devcontainers
+    - docker
+    - pre-commit
+    - precommit
+    - python
+    - ruff
+    - uv
+    - codespaces
+    - pytest
+    - test
+    - pydantic
+    - pydantic-v2
+    - nox
+    - python314
+    - ty
+    - template
+    - codecov
+    - zed
+    - sqruff
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 4
+    deps: 173
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 7.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:45:46.330Z

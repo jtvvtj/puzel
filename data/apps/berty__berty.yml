@@ -1,0 +1,94 @@
+id: berty__berty
+name: berty
+owner: berty
+repo: berty/berty
+url: https://github.com/berty/berty
+homepage: https://berty.tech
+description: Berty is a secure peer-to-peer messaging app that works with or without internet access, cellular data or trust in the network
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - chat
+stack:
+  - react-native
+  - kotlin-android
+  - go
+  - typescript
+  - docker
+  - react
+license: NOASSERTION
+sources:
+  - awesome-flutter
+metrics:
+  stars: 9352
+  forks: 514
+  openIssues: 73
+  pushedAt: 2026-11-14T05:29:07Z
+  createdAt: 2018-07-16T05:21:19Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - Java
+    - Swift
+    - JavaScript
+    - Makefile
+  latestRelease:
+    tag: v2.472.0
+    publishedAt: 2026-11-10T09:07:07Z
+  defaultBranch: master
+  headSha: 85c327926b8835f513a7f66382da50e7c704f14a
+  isTemplate: false
+  topics:
+    - berty
+    - ipfs
+    - libp2p
+    - mobile-app
+    - ios
+    - android
+    - cybersecurity
+    - privacy
+    - p2p
+    - orbitdb
+    - react-native
+    - gomobile
+    - encryption
+    - censorship
+    - surveillance
+    - monorepo
+    - offline-first
+    - crdt
+    - messaging
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 6.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 38
+    criticalUnfixed: 0
+    high: 208
+    total: 585
+    deps: 6250
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 3
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:00.451Z

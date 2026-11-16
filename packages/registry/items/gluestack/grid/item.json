@@ -1,0 +1,63 @@
+{
+  "name": "grid",
+  "title": "Grid",
+  "description": "Rejilla de N columnas con GridItem que ocupa varias columnas.",
+  "library": "gluestack",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Grid",
+  "files": [
+    "grid.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "columns": {
+      "type": "number",
+      "label": "Columnas",
+      "default": 2,
+      "min": 1,
+      "max": 6
+    },
+    "gap": {
+      "type": "number",
+      "label": "Espacio",
+      "default": 12,
+      "min": 0,
+      "max": 40
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/grid",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

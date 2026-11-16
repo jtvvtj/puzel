@@ -1,0 +1,80 @@
+id: stacksjs__stacks
+name: stacks
+owner: stacksjs
+repo: stacksjs/stacks
+url: https://github.com/stacksjs/stacks
+homepage: https://stacksjs.com
+description: Modern, performant, optimized for DX/AX. Develop powerful apps, clouds & framework-agnostic libraries—faster.
+kind: template
+platforms:
+  - desktop
+categories:
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 638
+  forks: 20
+  openIssues: 68
+  pushedAt: 2026-11-14T00:40:45Z
+  createdAt: 2022-04-26T05:46:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - JavaScript
+    - CSS
+    - PLpgSQL
+    - Python
+  latestRelease:
+    tag: v0.75.575
+    publishedAt: 2026-11-13T23:37:54Z
+  defaultBranch: main
+  headSha: 8ab43647492f68c763fd9736ca98c60de36c7f3c
+  isTemplate: true
+  topics:
+    - framework
+    - cloud
+    - desktop
+    - web
+    - apps
+    - typescript
+    - library
+    - progressive
+    - mobile
+    - stacks
+    - ai
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 5
+    deps: 103
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:28.768Z

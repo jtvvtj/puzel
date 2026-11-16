@@ -1,0 +1,59 @@
+{
+  "name": "subscription-calendar",
+  "title": "Subscription Calendar",
+  "description": "Calendar card showing subscription cycles, renewals, and upcoming billing dates.",
+  "library": "watermelon",
+  "categories": [
+    "pricing",
+    "input",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SubscriptionCalendar",
+  "files": [
+    "subscription-calendar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "month": {
+      "type": "text"
+    },
+    "year": {
+      "type": "number"
+    },
+    "monthlyTotal": {
+      "type": "number"
+    },
+    "subscriptionsCount": {
+      "type": "number"
+    },
+    "newCount": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

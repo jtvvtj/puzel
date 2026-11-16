@@ -1,0 +1,47 @@
+{
+  "name": "dialog-2",
+  "title": "Dialog opened from menu",
+  "description": "Particle de Dialog de coss ui.",
+  "library": "coss",
+  "categories": [
+    "dialog",
+    "menu"
+  ],
+  "tags": [
+    "dialog",
+    "dropdown",
+    "menu",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dialog2",
+  "files": [
+    "p-dialog-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/button",
+    "coss/dialog",
+    "coss/menu"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

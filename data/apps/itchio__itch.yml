@@ -1,0 +1,76 @@
+id: itchio__itch
+name: itch
+owner: itchio
+repo: itchio/itch
+url: https://github.com/itchio/itch
+homepage: https://itch.io/app
+description: 🎮 The best way to play your itch.io games
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - games
+stack:
+  - react
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2906
+  forks: 275
+  openIssues: 213
+  pushedAt: 2026-11-03T22:40:50Z
+  createdAt: 2015-05-07T23:58:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - Go
+    - JavaScript
+    - CSS
+    - Python
+  latestRelease:
+    tag: v26.22.0
+    publishedAt: 2026-10-06T19:25:37Z
+  defaultBranch: master
+  headSha: 917b2e446d5613f4a5f65381a985c1c30db21141
+  isTemplate: false
+  topics:
+    - itchio
+    - electron
+    - typescript
+    - game-development
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 14
+    deps: 292
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 7.2
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:53.860Z

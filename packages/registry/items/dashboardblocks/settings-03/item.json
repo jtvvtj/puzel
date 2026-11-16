@@ -1,0 +1,52 @@
+{
+  "name": "settings-03",
+  "title": "Settings 03",
+  "description": "Each notification against each channel, grouped by topic, with a switch for each one and a switch for the whole channel.",
+  "library": "dashboardblocks",
+  "categories": [
+    "toggle",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Settings3",
+  "files": [
+    "settings-03.tsx",
+    "attempt.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/announcements",
+    "dashboardblocks/block-state",
+    "dashboardblocks/table",
+    "shadcn/switch"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

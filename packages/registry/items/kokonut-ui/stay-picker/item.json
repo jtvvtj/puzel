@@ -1,0 +1,60 @@
+{
+  "name": "stay-picker",
+  "title": "Stay Picker",
+  "description": "A date range picker for booking stays. Every night shows its price, sold-out nights are hatched, and your stay is one pill that wraps across weeks.",
+  "library": "kokonut-ui",
+  "categories": [
+    "pricing",
+    "input",
+    "badge"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StayPicker",
+  "files": [
+    "stay-picker.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "month": {
+      "type": "text"
+    },
+    "minNights": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "text"
+    },
+    "checkIn": {
+      "type": "text"
+    },
+    "checkOut": {
+      "type": "text"
+    },
+    "total": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/stay-picker",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

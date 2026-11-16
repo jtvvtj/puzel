@@ -1,0 +1,49 @@
+{
+  "name": "form-themrsami-green-lionfish-48",
+  "title": "Formulario Green Lionfish",
+  "description": "Formulario de Uiverse.io creado por themrsami. Etiquetas: login, twitter, form, login form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "login",
+    "twitter",
+    "form",
+    "login form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FormThemrsamiGreenLionfish48",
+  "files": [
+    "form-themrsami-green-lionfish-48.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Sign in to Twitter"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/themrsami/green-lionfish-48",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "themrsami",
+    "attribution": "From Uiverse.io by themrsami"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

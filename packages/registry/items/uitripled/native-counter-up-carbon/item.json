@@ -1,0 +1,81 @@
+{
+  "name": "native-counter-up-carbon",
+  "title": "Native Counter Up",
+  "description": "Animated number counter with smooth easing and accessibility support.",
+  "library": "uitripled",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeCounterUp",
+  "files": [
+    "native-counter-up-carbon.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "value": {
+      "type": "number",
+      "label": "Valor",
+      "default": 12840,
+      "min": 0
+    },
+    "duration": {
+      "type": "number",
+      "label": "Duración (s)",
+      "default": 2,
+      "min": 0.2,
+      "max": 10,
+      "step": 0.1
+    },
+    "prefix": {
+      "type": "text",
+      "label": "Prefijo",
+      "default": ""
+    },
+    "suffix": {
+      "type": "text",
+      "label": "Sufijo",
+      "default": "+"
+    },
+    "decimals": {
+      "type": "number",
+      "label": "Decimales",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "step": 1
+    },
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Usuarios activos"
+    },
+    "autoStart": {
+      "type": "boolean",
+      "label": "Iniciar automáticamente",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

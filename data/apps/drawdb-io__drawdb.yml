@@ -1,0 +1,92 @@
+id: drawdb-io__drawdb
+name: drawdb
+owner: drawdb-io
+repo: drawdb-io/drawdb
+url: https://github.com/drawdb-io/drawdb
+homepage: https://drawdb.app
+description: Free, simple, and intuitive online database diagram editor and SQL generator.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - design
+stack:
+  - react
+  - postgres
+  - tailwind
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 40323
+  forks: 3365
+  openIssues: 134
+  pushedAt: 2026-11-13T22:27:46Z
+  createdAt: 2023-07-16T17:09:20Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v1.9.0
+    publishedAt: 2026-11-01T17:54:52Z
+  defaultBranch: main
+  headSha: af09640e1238c36e11f3c9b582bf1f88e89c46cf
+  isTemplate: false
+  topics:
+    - database-schema
+    - editor
+    - mariadb
+    - postgresql
+    - sql
+    - sql-server
+    - sqlite
+    - indexeddb
+    - diagram-editor
+    - erd
+    - erdiagram
+    - oracle-database
+    - oracle-db
+    - database
+    - database-design
+    - database-diagram
+    - dbml
+    - er-diagram
+    - mcp
+    - schema-design
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 620
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 24.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:50.810Z

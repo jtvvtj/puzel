@@ -1,0 +1,92 @@
+id: svix__svix-webhooks
+name: svix-webhooks
+owner: svix
+repo: svix/svix-webhooks
+url: https://github.com/svix/svix-webhooks
+homepage: https://www.svix.com
+description: The open source and enterprise-ready webhooks service 🦀
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - productivity
+stack:
+  - go
+  - rust
+  - typescript
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3480
+  forks: 305
+  openIssues: 35
+  pushedAt: 2026-11-13T23:58:16Z
+  createdAt: 2021-02-25T13:49:38Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - C#
+    - Go
+    - TypeScript
+    - Kotlin
+    - Jinja
+  latestRelease:
+    tag: bridge-v1.102.0
+    publishedAt: 2026-11-12T18:33:03Z
+  defaultBranch: main
+  headSha: bb44d9a55f2bd409cb502d8bdab6b2e28710846c
+  isTemplate: false
+  topics:
+    - webhooks
+    - rust
+    - webhook-server
+    - webhook-service
+    - webhook
+    - webhooks-server
+    - webhook-dispatcher
+    - webhook-ingester
+    - api
+    - background-jobs
+    - background-tasks
+    - kafka
+    - message-queue
+    - pubsub
+    - queue
+    - rabbitmq
+    - redis
+    - stream
+    - event-driven
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 12
+    deps: 1334
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 15.4
+  recency: 20
+  scorecard: 9.8
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:24.801Z

@@ -1,0 +1,59 @@
+{
+  "name": "time-picker",
+  "title": "Time Picker",
+  "description": "Componente Time Picker de Cnippet UI.",
+  "library": "cnippet",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TimePicker",
+  "files": [
+    "time-picker.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "cnippet/select"
+  ],
+  "props": {
+    "step": {
+      "type": "number"
+    },
+    "min": {
+      "type": "text"
+    },
+    "max": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "name": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/time-picker",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,81 @@
+id: moekotori__echo
+name: ECHO
+owner: Moekotori
+repo: Moekotori/ECHO
+url: https://github.com/Moekotori/ECHO
+homepage: https://echonext.moe
+description: The Bit-Perfect Bridge to Your Sonic Multiverse.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - electron
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1141
+  forks: 41
+  openIssues: 7
+  pushedAt: 2026-11-10T13:00:02Z
+  createdAt: 2026-03-27T15:23:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - C++
+    - JavaScript
+    - Cuda
+    - C
+  latestRelease:
+    tag: 26.11.10
+    publishedAt: 2026-11-10T13:05:09Z
+  defaultBranch: main
+  headSha: 15c70a869393df5ae0c85a8cc76443851f7515a1
+  isTemplate: false
+  topics:
+    - hifi
+    - musicplayer
+    - asio
+    - desktop-music-player
+    - dsp
+    - hi-res-audio
+    - music-player
+    - navidrome
+    - sdm
+    - subsonic
+    - audio
+    - electron
+    - nas
+    - web
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:13.275Z

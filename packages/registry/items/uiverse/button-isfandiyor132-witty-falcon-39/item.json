@@ -1,0 +1,51 @@
+{
+  "name": "button-isfandiyor132-witty-falcon-39",
+  "title": "Botón Witty Falcon",
+  "description": "Botón de Uiverse.io creado por isfandiyor132. Etiquetas: button, hover, square, neon, futuristic.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "hover",
+    "square",
+    "neon",
+    "futuristic"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonIsfandiyor132WittyFalcon39",
+  "files": [
+    "button-isfandiyor132-witty-falcon-39.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/isfandiyor132/witty-falcon-39",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "isfandiyor132",
+    "attribution": "From Uiverse.io by isfandiyor132"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

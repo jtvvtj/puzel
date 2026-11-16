@@ -1,0 +1,82 @@
+{
+  "name": "cropper",
+  "title": "Cropper",
+  "description": "Componente Cropper de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Cropper",
+  "files": [
+    "cropper.tsx",
+    "use-ref-with-init.ts",
+    "use-value-as-ref.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "zoom": {
+      "type": "number",
+      "default": 1
+    },
+    "minZoom": {
+      "type": "number",
+      "default": 1
+    },
+    "maxZoom": {
+      "type": "number",
+      "default": 3
+    },
+    "zoomSpeed": {
+      "type": "number",
+      "default": 1
+    },
+    "rotation": {
+      "type": "number",
+      "default": 0
+    },
+    "keyboardStep": {
+      "type": "number",
+      "default": 1
+    },
+    "aspectRatio": {
+      "type": "number"
+    },
+    "allowOverflow": {
+      "type": "boolean",
+      "default": false
+    },
+    "preventScrollZoom": {
+      "type": "boolean",
+      "default": false
+    },
+    "withGrid": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/cropper",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

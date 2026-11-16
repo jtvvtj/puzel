@@ -1,0 +1,50 @@
+{
+  "name": "loader-pradeepsaranbishnoi-neat-swan-21",
+  "title": "Loader Neat Swan",
+  "description": "Loader de Uiverse.io creado por Pradeepsaranbishnoi. Etiquetas: loader, retro, windows, xp.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "retro",
+    "windows",
+    "xp"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderPradeepsaranbishnoiNeatSwan21",
+  "files": [
+    "loader-pradeepsaranbishnoi-neat-swan-21.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Professional"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Pradeepsaranbishnoi/neat-swan-21",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pradeepsaranbishnoi",
+    "attribution": "From Uiverse.io by Pradeepsaranbishnoi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

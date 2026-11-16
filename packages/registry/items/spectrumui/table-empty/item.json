@@ -1,0 +1,63 @@
+{
+  "name": "table-empty",
+  "title": "Empty Table",
+  "description": "A table that keeps its header and column widths, with rows that spring in.",
+  "library": "spectrumui",
+  "categories": [
+    "navigation",
+    "table"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TableEmpty",
+  "files": [
+    "table-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Accounts"
+    },
+    "title": {
+      "type": "text",
+      "default": "No accounts yet"
+    },
+    "description": {
+      "type": "text",
+      "default": "The table keeps its columns so you can see the shape of what goes here. Add a row by hand or import the ones you already have."
+    },
+    "addLabel": {
+      "type": "text",
+      "default": "Add row"
+    },
+    "importLabel": {
+      "type": "text",
+      "default": "Import CSV"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

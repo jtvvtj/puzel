@@ -1,0 +1,62 @@
+{
+  "name": "unlock-face-id",
+  "title": "Unlock Face Id",
+  "description": "An UnlockFaceId component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "unlock-face-id.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "errorMessage": {
+      "type": "text",
+      "default": "Face not recognized. Try again."
+    },
+    "label": {
+      "type": "text",
+      "default": "Scan to unlock"
+    },
+    "scanDuration": {
+      "type": "number",
+      "default": 1800
+    },
+    "size": {
+      "type": "number",
+      "default": 128
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/unlock-face-id",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

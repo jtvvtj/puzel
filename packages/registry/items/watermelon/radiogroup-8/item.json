@@ -1,0 +1,39 @@
+{
+  "name": "radiogroup-8",
+  "title": "Radiogroup 8",
+  "description": "Componente Radiogroup 8 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadioGroup8",
+  "files": [
+    "radiogroup-8.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/label",
+    "watermelon/radio-group"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

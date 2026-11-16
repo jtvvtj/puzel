@@ -1,0 +1,50 @@
+{
+  "name": "mega-menu-02",
+  "title": "Mega menú 2",
+  "description": "Bloque «Mega menú» de TailGrids (HTML + Tailwind, versión libre), convertido a React; la interactividad Alpine la aporta AlpineScope.",
+  "library": "tailgrids",
+  "categories": [
+    "navigation",
+    "menu"
+  ],
+  "tags": [
+    "tailgrids",
+    "mega-menu",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "MegaMenu02",
+  "files": [
+    "mega-menu-02.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "tailgrids/alpine-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Resources"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/TailGrids/tailgrids/blob/legacy/core-components/mega-menu/mega-menu-02.html",
+    "repo": "https://github.com/TailGrids/tailgrids",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TailGrids"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

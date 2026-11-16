@@ -1,0 +1,88 @@
+id: ansvisor__ansvisor
+name: ansvisor
+owner: ansvisor
+repo: ansvisor/ansvisor
+url: https://github.com/ansvisor/ansvisor
+homepage: https://ansvisor.com
+description: Open-source agentic AI Search Execution Platform. Track AI visibility, find opportunities, and let agents turn signals into prioritized actions and drafted fixes across ChatGPT, Claude, Gemini, Google AI Overviews, Google AI Mode, Perplexity, Grok, and Microsoft Copilot.
+kind: app
+platforms:
+  - web
+categories:
+  - analytics
+  - ai
+stack:
+  - nextjs
+  - supabase
+  - typescript
+  - docker
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 239
+  forks: 112
+  openIssues: 38
+  pushedAt: 2026-11-14T08:41:41Z
+  createdAt: 2026-05-05T10:57:46Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - PLpgSQL
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.3.0
+    publishedAt: 2026-08-25T21:29:25Z
+  defaultBranch: main
+  headSha: 1686eecdb0bfde883d60984938a4c48e14c133e9
+  isTemplate: false
+  topics:
+    - aeo
+    - ai-search
+    - answer-engine-optimization
+    - brand-monitoring
+    - chatgpt
+    - claude
+    - gemini
+    - nextjs
+    - open-source
+    - perplexity
+    - seo
+    - supabase
+    - typescript
+    - copilot
+    - docker
+    - geo
+    - google-ai-overviews
+    - grok
+    - mcp
+    - ai-agent
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 5.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:38.757Z

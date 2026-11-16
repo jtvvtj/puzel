@@ -1,0 +1,80 @@
+id: butlerx__wetty
+name: wetty
+owner: butlerx
+repo: butlerx/wetty
+url: https://github.com/butlerx/wetty
+homepage: https://butlerx.github.io/wetty
+description: Terminal in browser over http/https. (Ajaxterm/Anyterm alternative, but much better)
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - express
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5485
+  forks: 771
+  openIssues: 6
+  pushedAt: 2026-11-13T01:54:42Z
+  createdAt: 2014-03-29T08:12:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - CSS
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v4.2.1
+    publishedAt: 2026-10-25T17:03:55Z
+  defaultBranch: main
+  headSha: d672249e65d79070a4da9321f89d58b7d9568b7b
+  isTemplate: false
+  topics:
+    - hacktoberfest
+    - wetty
+    - ajaxterm
+    - anyterm
+    - terminal
+    - xterm-js
+    - xtermjs
+    - xterm
+    - hacktoberfest-accepted
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 876
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 17
+  recency: 20
+  scorecard: 8.4
+  ci: 2
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:56.950Z

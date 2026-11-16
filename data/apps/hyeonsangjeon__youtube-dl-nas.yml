@@ -1,0 +1,88 @@
+id: hyeonsangjeon__youtube-dl-nas
+name: youtube-dl-nas
+owner: hyeonsangjeon
+repo: hyeonsangjeon/youtube-dl-nas
+url: https://github.com/hyeonsangjeon/youtube-dl-nas
+homepage: https://hyeonsangjeon.github.io/youtube-dl-nas/
+description: "Lightweight authenticated yt-dlp queue for NAS: video, audio, subtitles, mobile sharing, restart-safe downloads, and Docker."
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories:
+  - media
+stack:
+  - kotlin-android
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 201
+  forks: 48
+  openIssues: 0
+  pushedAt: 2026-11-05T06:37:24Z
+  createdAt: 2018-09-21T10:29:25Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - Go Template
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: "26.1105"
+    publishedAt: 2026-11-05T06:49:55Z
+  defaultBranch: master
+  headSha: 778403f7a3e53e18d29c6a76a6673e1f6fa3d84e
+  isTemplate: false
+  topics:
+    - youtube
+    - youtube-dl
+    - nas
+    - python
+    - docker
+    - awesome-selfhosted
+    - android
+    - download-manager
+    - homelab
+    - ios
+    - media-management
+    - mobile-sharing
+    - pwa
+    - rest-api
+    - self-hosted
+    - subtitles
+    - synology
+    - video-downloader
+    - youtube-downloader
+    - yt-dlp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:29.374Z

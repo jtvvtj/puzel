@@ -1,0 +1,64 @@
+id: 7723mod__npatch
+name: NPatch
+owner: 7723mod
+repo: 7723mod/NPatch
+url: https://github.com/7723mod/NPatch
+homepage: https://t.me/NPatch
+description: NPatch是一个复刻自LSPatch，以LSPosed为基础的免root的Xposed框架
+kind: template
+platforms:
+  - android
+categories: []
+stack:
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2750
+  forks: 150
+  openIssues: 14
+  pushedAt: 2026-11-02T15:07:49Z
+  createdAt: 2025-08-17T15:00:19Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - Java
+    - C++
+    - CMake
+    - AIDL
+  latestRelease:
+    tag: v1.1.0
+    publishedAt: 2026-11-01T14:54:22Z
+  defaultBranch: dev
+  headSha: efecf30471ecc4bd57fc463b7f6079812d09dfcc
+  isTemplate: true
+  topics:
+    - lspatch
+    - rootless
+    - xposed
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:24.701Z

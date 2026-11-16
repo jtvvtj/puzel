@@ -1,0 +1,49 @@
+{
+  "name": "input-devkatyall-smart-lionfish-91",
+  "title": "Campo Smart Lionfish",
+  "description": "Campo de Uiverse.io creado por devkatyall. Etiquetas: input, submit, close.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "submit",
+    "close"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputDevkatyallSmartLionfish91",
+  "files": [
+    "input-devkatyall-smart-lionfish-91.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Add"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/devkatyall/smart-lionfish-91",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "devkatyall",
+    "attribution": "From Uiverse.io by devkatyall"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

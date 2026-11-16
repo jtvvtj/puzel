@@ -1,0 +1,62 @@
+{
+  "name": "dashboard-01",
+  "title": "Dashboard with Revenue and Customers",
+  "description": "A dashboard with revenue and customers block.",
+  "library": "blocks-so",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [
+    "dashboard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DashboardSidebar",
+  "files": [
+    "dashboard-01.tsx",
+    "customers-table.tsx",
+    "dashboard-charts.tsx",
+    "dashboard-header.tsx",
+    "page.tsx"
+  ],
+  "dependencies": [
+    "date-fns",
+    "lucide-react",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar",
+    "shadcn/button",
+    "shadcn/chart",
+    "shadcn/dialog",
+    "shadcn/dropdown-menu",
+    "shadcn/field",
+    "shadcn/input",
+    "shadcn/input-group",
+    "shadcn/popover",
+    "shadcn/progress",
+    "shadcn/separator",
+    "shadcn/sidebar",
+    "shadcn/table",
+    "shadcn/toggle-group"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

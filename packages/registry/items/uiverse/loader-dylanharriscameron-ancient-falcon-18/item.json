@@ -1,0 +1,43 @@
+{
+  "name": "loader-dylanharriscameron-ancient-falcon-18",
+  "title": "Loader Ancient Falcon",
+  "description": "Loader de Uiverse.io creado por dylanharriscameron. Etiquetas: loading, loader, infinite.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "loader",
+    "infinite"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderDylanharriscameronAncientFalcon18",
+  "files": [
+    "loader-dylanharriscameron-ancient-falcon-18.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/dylanharriscameron/ancient-falcon-18",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "dylanharriscameron",
+    "attribution": "From Uiverse.io by dylanharriscameron"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

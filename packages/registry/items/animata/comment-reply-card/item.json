@@ -1,0 +1,45 @@
+{
+  "name": "comment-reply-card",
+  "title": "Comment Reply Card",
+  "description": "This new React component allows users to submit comments through an input field. Once a comment is submitted, it dynamically appears at the top of the comment list.",
+  "library": "animata",
+  "categories": [
+    "card",
+    "input",
+    "list"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CommentReplyCard",
+  "files": [
+    "comment-reply-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/comment-reply-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (m_jinprince)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

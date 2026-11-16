@@ -1,0 +1,42 @@
+{
+  "name": "transition-list",
+  "title": "Transition List",
+  "description": "This is a list where items are removed with smooth transition.",
+  "library": "animata",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "animata",
+    "list"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TransitionList",
+  "files": [
+    "transition-list.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/list/transition-list",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (sanjaya22780)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

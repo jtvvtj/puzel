@@ -1,0 +1,50 @@
+{
+  "name": "button-themrsami-weak-deer-87",
+  "title": "Botón Weak Deer",
+  "description": "Botón de Uiverse.io creado por themrsami. Etiquetas: button, animated, tailwind, tailwindbutton, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "animated",
+    "tailwind",
+    "tailwindbutton",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonThemrsamiWeakDeer87",
+  "files": [
+    "button-themrsami-weak-deer-87.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Loading..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/themrsami/weak-deer-87",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "themrsami",
+    "attribution": "From Uiverse.io by themrsami"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

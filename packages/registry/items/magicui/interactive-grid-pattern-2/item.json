@@ -1,0 +1,42 @@
+{
+  "name": "interactive-grid-pattern-2",
+  "title": "Interactive Grid Pattern · variante 2",
+  "description": "Second example showing an interactive grid pattern background.",
+  "library": "magicui",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "interactive-grid-pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InteractiveGridPatternDemo",
+  "files": [
+    "interactive-grid-pattern-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/interactive-grid-pattern"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/interactive-grid-pattern",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

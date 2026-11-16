@@ -1,0 +1,53 @@
+{
+  "name": "loader-chriskoziol-bright-ladybug-86",
+  "title": "Loader Bright Ladybug",
+  "description": "Loader de Uiverse.io creado por Chriskoziol. Etiquetas: animation, loading, active, loader, circle, animated, clean.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loading",
+    "active",
+    "loader",
+    "circle",
+    "animated",
+    "clean"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderChriskoziolBrightLadybug86",
+  "files": [
+    "loader-chriskoziol-bright-ladybug-86.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "loading"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Chriskoziol/bright-ladybug-86",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Chriskoziol",
+    "attribution": "From Uiverse.io by Chriskoziol"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

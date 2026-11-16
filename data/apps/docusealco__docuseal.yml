@@ -1,0 +1,86 @@
+id: docusealco__docuseal
+name: docuseal
+owner: docusealco
+repo: docusealco/docuseal
+url: https://github.com/docusealco/docuseal
+homepage: https://www.docuseal.com
+description: Open source DocuSign alternative. Create, fill, and sign digital documents ✍️
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - rails
+  - tailwind
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 19048
+  forks: 1949
+  openIssues: 101
+  pushedAt: 2026-11-09T14:00:29Z
+  createdAt: 2023-07-03T19:54:54Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - Vue
+    - HTML
+    - JavaScript
+    - SCSS
+    - Dockerfile
+  latestRelease:
+    tag: 3.3.6
+    publishedAt: 2026-11-09T14:00:29Z
+  defaultBranch: master
+  headSha: 5a00d4ad5c1bb0ee40eaa33c7fbd8461d4241ab6
+  isTemplate: false
+  topics:
+    - documents
+    - pdf
+    - self-hosted
+    - document-signing
+    - e-signature
+    - open-source
+    - ruby-on-rails
+    - tailwindcss
+    - webpack
+    - hotwired-turbo
+    - pdf-sign
+    - pdf-signature
+    - vue
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 63
+    total: 149
+    deps: 1229
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 21.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:43.041Z

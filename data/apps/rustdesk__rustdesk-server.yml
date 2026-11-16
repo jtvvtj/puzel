@@ -1,0 +1,68 @@
+id: rustdesk__rustdesk-server
+name: rustdesk-server
+owner: rustdesk
+repo: rustdesk/rustdesk-server
+url: https://github.com/rustdesk/rustdesk-server
+homepage: https://rustdesk.com/server
+description: RustDesk Server Program
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - tauri
+  - rust
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 10743
+  forks: 2772
+  openIssues: 171
+  pushedAt: 2026-11-08T07:33:33Z
+  createdAt: 2020-09-28T15:37:59Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - NSIS
+    - JavaScript
+    - Shell
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: 1.1.16
+    publishedAt: 2026-07-20T22:25:36Z
+  defaultBranch: master
+  headSha: 680b60395ecf99a76f74a1d934e453bb6e5e0aa2
+  isTemplate: false
+  topics:
+    - remote-desktop
+    - remote-control
+    - remote-access
+    - tauri
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 19.4
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 4.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:57.503Z

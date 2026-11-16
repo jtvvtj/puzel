@@ -1,0 +1,92 @@
+id: dgtlmoon__changedetection.io
+name: changedetection.io
+owner: dgtlmoon
+repo: dgtlmoon/changedetection.io
+url: https://github.com/dgtlmoon/changedetection.io
+homepage: https://changedetection.io
+description: Best and simplest tool for website change detection, web page monitoring, and website change alerts. Perfect for tracking content changes, price drops, restock alerts, and website defacement monitoring— MCP included! all for free or enjoy our SaaS plan!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - analytics
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 35800
+  forks: 2244
+  openIssues: 325
+  pushedAt: 2026-11-13T15:44:04Z
+  createdAt: 2021-01-27T16:03:30Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - SCSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 0.70.3
+    publishedAt: 2026-11-09T14:57:31Z
+  defaultBranch: master
+  headSha: e36975798b3b12145ebf891eaa3a651e68031ae6
+  isTemplate: false
+  topics:
+    - website-monitor
+    - website-monitoring
+    - change-detection
+    - monitoring
+    - self-hosted
+    - change-alert
+    - change-monitoring
+    - website-change-monitor
+    - url-monitor
+    - website-change-detector
+    - website-change-detection
+    - website-change-tracker
+    - website-change-notification
+    - notifications
+    - web-scraping
+    - restock-monitor
+    - website-defacement-monitoring
+    - back-in-stock
+    - website-watcher
+    - rss
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 8
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 23.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:55.266Z

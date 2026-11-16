@@ -1,0 +1,74 @@
+{
+  "name": "quota-empty",
+  "title": "Limit Reached",
+  "description": "A quota wall with a full meter, seven days of history and a reset clock.",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "QuotaEmpty",
+  "files": [
+    "quota-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "API usage"
+    },
+    "title": {
+      "type": "text",
+      "default": "Monthly limit reached"
+    },
+    "description": {
+      "type": "text",
+      "default": "Requests are being rejected with a 429 until the window resets. Upgrading lifts the ceiling straight away — nothing needs redeploying."
+    },
+    "used": {
+      "type": "number",
+      "default": 10000
+    },
+    "limit": {
+      "type": "number",
+      "default": 10000
+    },
+    "unit": {
+      "type": "text",
+      "default": "requests"
+    },
+    "resetsIn": {
+      "type": "text",
+      "default": "6 days"
+    },
+    "upgradeLabel": {
+      "type": "text",
+      "default": "Upgrade plan"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "form-davidtm96-empty-skunk-88",
+  "title": "Formulario Empty Skunk",
+  "description": "Formulario de Uiverse.io creado por DavidTM96. Etiquetas: material design, form, contact-form, contactform.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "material design",
+    "form",
+    "contact-form",
+    "contactform"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormDavidtm96EmptySkunk88",
+  "files": [
+    "form-davidtm96-empty-skunk-88.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/DavidTM96/empty-skunk-88",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "DavidTM96",
+    "attribution": "From Uiverse.io by DavidTM96"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "loader-vk-uiux-neat-goat-26",
+  "title": "Loader Neat Goat",
+  "description": "Loader de Uiverse.io creado por vk-uiux. Etiquetas: animation, loading, card, loader, placeholder, animated, css, css effect.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loading",
+    "card",
+    "loader",
+    "placeholder",
+    "animated",
+    "css",
+    "css effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderVkUiuxNeatGoat26",
+  "files": [
+    "loader-vk-uiux-neat-goat-26.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vk-uiux/neat-goat-26",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vk-uiux",
+    "attribution": "From Uiverse.io by vk-uiux"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

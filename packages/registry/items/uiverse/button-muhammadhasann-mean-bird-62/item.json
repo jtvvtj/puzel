@@ -1,0 +1,49 @@
+{
+  "name": "button-muhammadhasann-mean-bird-62",
+  "title": "Botón Mean Bird",
+  "description": "Botón de Uiverse.io creado por MuhammadHasann. Etiquetas: simple, neumorphism, button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "neumorphism",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonMuhammadhasannMeanBird62",
+  "files": [
+    "button-muhammadhasann-mean-bird-62.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Generate Site"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MuhammadHasann/mean-bird-62",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MuhammadHasann",
+    "attribution": "From Uiverse.io by MuhammadHasann"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "button-nguyenhainam24082000-nervous-insect-23",
+  "title": "Botón Nervous Insect",
+  "description": "Botón de Uiverse.io creado por NguyenHaiNam24082000. Etiquetas: skeuomorphism, button, emergency.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "skeuomorphism",
+    "button",
+    "emergency"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonNguyenhainam24082000NervousInsect23",
+  "files": [
+    "button-nguyenhainam24082000-nervous-insect-23.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "EMERGENCY"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/NguyenHaiNam24082000/nervous-insect-23",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "NguyenHaiNam24082000",
+    "attribution": "From Uiverse.io by NguyenHaiNam24082000"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

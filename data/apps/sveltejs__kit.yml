@@ -1,0 +1,70 @@
+id: sveltejs__kit
+name: kit
+owner: sveltejs
+repo: sveltejs/kit
+url: https://github.com/sveltejs/kit
+homepage: https://svelte.dev/docs/kit
+description: web development, streamlined
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - svelte
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 20912
+  forks: 2384
+  openIssues: 792
+  pushedAt: 2026-11-13T22:17:36Z
+  createdAt: 2020-10-15T14:00:23Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Svelte
+    - HTML
+    - Shell
+  latestRelease:
+    tag: "@sveltejs/kit@3.2.0"
+    publishedAt: 2026-11-10T09:09:39Z
+  defaultBranch: main
+  headSha: 089db3f6e460dbe16a1f32caa181ef6b2fa374b7
+  isTemplate: false
+  topics:
+    - svelte
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 9
+    total: 30
+    deps: 593
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 21.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:17.225Z

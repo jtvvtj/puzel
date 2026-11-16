@@ -1,0 +1,43 @@
+{
+  "name": "switch-anthonypreite-neat-bat-64",
+  "title": "Interruptor Neat Bat",
+  "description": "Interruptor de Uiverse.io creado por AnthonyPreite. Etiquetas: minimalist, switch, theme-switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "minimalist",
+    "switch",
+    "theme-switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchAnthonypreiteNeatBat64",
+  "files": [
+    "switch-anthonypreite-neat-bat-64.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AnthonyPreite/neat-bat-64",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AnthonyPreite",
+    "attribution": "From Uiverse.io by AnthonyPreite"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

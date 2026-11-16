@@ -1,0 +1,79 @@
+id: gopherium__gophenberg
+name: gophenberg
+owner: gopherium
+repo: gopherium/gophenberg
+url: https://github.com/gopherium/gophenberg
+homepage: null
+description: A plugin-first CMS. Go backend, React admin, Gutenberg editor.
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - blog-cms
+stack:
+  - react
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 998
+  forks: 126
+  openIssues: 73
+  pushedAt: 2026-11-14T09:02:11Z
+  createdAt: 2026-07-19T16:06:19Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Gherkin
+    - Shell
+    - Makefile
+    - CSS
+  latestRelease:
+    tag: v0.20.1
+    publishedAt: 2026-11-07T21:46:42Z
+  defaultBranch: main
+  headSha: bece105950e206640ebeca69f3d0e6098da4972d
+  isTemplate: false
+  topics:
+    - cms
+    - cms-backend
+    - cms-framework
+    - content-management
+    - content-management-framework
+    - content-management-system
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 10
+    deps: 1448
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 10.8
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:46.091Z

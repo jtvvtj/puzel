@@ -1,0 +1,52 @@
+{
+  "name": "loader-bundui-fat-jellyfish-70",
+  "title": "Loader Fat Jellyfish",
+  "description": "Loader de Uiverse.io creado por bundui. Etiquetas: card, loader, placeholder, card template, card animation, tailwindcss, skeleton.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "loader",
+    "placeholder",
+    "card template",
+    "card animation",
+    "tailwindcss",
+    "skeleton"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderBunduiFatJellyfish70",
+  "files": [
+    "loader-bundui-fat-jellyfish-70.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Loading..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/bundui/fat-jellyfish-70",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "bundui",
+    "attribution": "From Uiverse.io by bundui"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

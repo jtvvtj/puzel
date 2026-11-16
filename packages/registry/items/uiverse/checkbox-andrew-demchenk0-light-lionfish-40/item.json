@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-andrew-demchenk0-light-lionfish-40",
+  "title": "Checkbox Light Lionfish",
+  "description": "Checkbox de Uiverse.io creado por andrew-demchenk0. Etiquetas: yellow, checkbox, star.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "yellow",
+    "checkbox",
+    "star"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxAndrewDemchenk0LightLionfish40",
+  "files": [
+    "checkbox-andrew-demchenk0-light-lionfish-40.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/andrew-demchenk0/light-lionfish-40",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "andrew-demchenk0",
+    "attribution": "From Uiverse.io by andrew-demchenk0"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

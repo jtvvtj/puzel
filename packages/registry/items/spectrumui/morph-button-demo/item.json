@@ -1,0 +1,38 @@
+{
+  "name": "morph-button-demo",
+  "title": "Morph Button Demo",
+  "description": "Demo usage for the Morph Button component",
+  "library": "spectrumui",
+  "categories": [
+    "button"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MorphButtonDemo",
+  "files": [
+    "morph-button-demo.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "spectrumui/morph-button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

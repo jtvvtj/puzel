@@ -1,0 +1,90 @@
+id: mrifqidaffaaditya__wa-akg
+name: WA-AKG
+owner: mrifqidaffaaditya
+repo: mrifqidaffaaditya/WA-AKG
+url: https://github.com/mrifqidaffaaditya/WA-AKG
+homepage: https://wa-akg.aikeigroup.net
+description: A self-hosted WhatsApp Gateway & Dashboard built with Next.js 16, Baileys, and Prisma. Manage multi-session accounts, schedule messages, create auto-replies, and integrate via Webhooks.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - chat
+  - ai
+  - auth
+stack:
+  - nextjs
+  - react
+  - prisma
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 879
+  forks: 262
+  openIssues: 5
+  pushedAt: 2026-11-09T00:49:13Z
+  createdAt: 2026-01-10T07:21:39Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v1.7.0
+    publishedAt: 2026-10-19T01:43:05Z
+  defaultBranch: main
+  headSha: 04d6c0f5e484df469840697e3573654691792958
+  isTemplate: false
+  topics:
+    - automation
+    - baileys
+    - chatbot
+    - dashboard
+    - gateway
+    - multi-client
+    - multi-connection
+    - next-auth
+    - nextjs
+    - prisma
+    - rest-api
+    - self-hosted
+    - webhook
+    - whatsapp
+    - whatsapp-api
+    - whatsapp-bot
+    - whatsapp-web
+    - multi-session
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:13.534Z

@@ -1,0 +1,9 @@
+{
+  "library": "flowbite",
+  "title": "Flowbite",
+  "url": "https://flowbite.com",
+  "repo": "https://github.com/themesberg/flowbite",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Ejemplos HTML + Tailwind de la documentación libre de Flowbite (v3.1.2, MIT), convertidos a React con @tgh/html2jsx. Los comportamientos JS (dropdown, modal, drawer, tabs, accordion, carousel, tooltip…) los aporta flowbite/flowbite-scope sin depender del paquete flowbite. No incluye Flowbite Pro."
+}

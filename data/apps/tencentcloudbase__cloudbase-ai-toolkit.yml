@@ -1,0 +1,89 @@
+id: tencentcloudbase__cloudbase-ai-toolkit
+name: CloudBase-AI-Toolkit
+owner: TencentCloudBase
+repo: TencentCloudBase/CloudBase-AI-Toolkit
+url: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit
+homepage: https://docs.cloudbase.net/ai/cloudbase-ai-toolkit/
+description: Backend for AI coding agents on CloudBase — database, auth, functions via Plugin, Skills & MCP.
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+  - auth
+stack:
+  - supabase
+  - postgres
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1165
+  forks: 147
+  openIssues: 2
+  pushedAt: 2026-11-14T08:56:41Z
+  createdAt: 2025-05-23T08:31:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Shell
+    - Python
+    - CSS
+  latestRelease:
+    tag: v2.37.5
+    publishedAt: 2026-11-07T12:36:59Z
+  defaultBranch: main
+  headSha: 67364a6180014abc84264fbc6dc539ab252f2327
+  isTemplate: false
+  topics:
+    - ai
+    - cloudbase
+    - mcp
+    - miniprogram
+    - tencent
+    - web
+    - aicoding
+    - supabase
+    - vibe-coding
+    - database
+    - postgresql
+    - agent-skills
+    - claude-code
+    - cursor
+    - mcp-server
+    - dsh-plugin
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 17
+    deps: 1069
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:18.212Z

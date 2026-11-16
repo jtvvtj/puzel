@@ -1,0 +1,89 @@
+id: farion1231__cc-switch
+name: cc-switch
+owner: farion1231
+repo: farion1231/cc-switch
+url: https://github.com/farion1231/cc-switch
+homepage: https://ccswitch.io
+description: "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io"
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 154314
+  forks: 10121
+  openIssues: 503
+  pushedAt: 2026-11-13T15:28:34Z
+  createdAt: 2025-08-04T14:16:16Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - HTML
+    - CSS
+    - JavaScript
+    - Python
+  latestRelease:
+    tag: v4.0.31
+    publishedAt: 2026-11-12T15:59:54Z
+  defaultBranch: main
+  headSha: 8c76bfe1e2628fe385b2c009020036d85510b01d
+  isTemplate: false
+  topics:
+    - ai-tools
+    - claude-code
+    - desktop-app
+    - open-source
+    - rust
+    - tauri
+    - codex
+    - mcp
+    - provider-management
+    - wsl-support
+    - opencode
+    - skills
+    - skills-management
+    - hermes
+    - grok
+    - grokbuild
+    - pi
+    - deepseek-harness
+    - kimi-code
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:56.734Z

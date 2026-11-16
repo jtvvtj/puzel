@@ -1,0 +1,86 @@
+id: mistgate__mistgate
+name: mistgate
+owner: Mistgate
+repo: Mistgate/mistgate
+url: https://github.com/Mistgate/mistgate
+homepage: https://mistgate.app/
+description: "Beta. Self-hosted panel for running a VPN for others: family, friends, a community or a small team. Hysteria2, VLESS REALITY and AmneziaWG, one link per person. Add servers from the browser over SSH; client-eye health checks and Telegram alerts; MCP for AI agents. Two static Go binaries, SQLite, no Docker."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - health
+stack:
+  - go
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 299
+  forks: 23
+  openIssues: 2
+  pushedAt: 2026-11-13T16:27:11Z
+  createdAt: 2026-10-01T20:09:29Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - HTML
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v0.1.87
+    publishedAt: 2026-11-13T16:35:29Z
+  defaultBranch: main
+  headSha: 2fc8d94885c3ee2c60adfead19efa700fc1f8430
+  isTemplate: false
+  topics:
+    - amneziawg
+    - censorship-circumvention
+    - cloudflare-warp
+    - golang
+    - hysteria2
+    - mcp-server
+    - mihomo
+    - self-hosted
+    - sqlite
+    - vpn
+    - vpn-panel
+    - wireguard
+    - ai-agents
+    - anti-censorship
+    - homelab
+    - single-binary
+    - vpn-server
+    - reality
+    - vless
+    - xray
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 6.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:31.987Z

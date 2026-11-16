@@ -1,0 +1,42 @@
+{
+  "name": "filters-types",
+  "title": "Stepped filter builder with nested fields, popover value editors and a boolean query tree.",
+  "description": "Stepped filter builder with nested fields, popover value editors and a boolean query tree.",
+  "library": "reui",
+  "categories": [
+    "dialog",
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FiltersTypes",
+  "files": [
+    "filters-types.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reui.io/docs/components/filters-types",
+    "repo": "https://github.com/keenthemes/reui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Keenthemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

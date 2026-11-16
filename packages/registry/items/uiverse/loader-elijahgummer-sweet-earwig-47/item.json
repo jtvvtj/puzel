@@ -1,0 +1,48 @@
+{
+  "name": "loader-elijahgummer-sweet-earwig-47",
+  "title": "Loader Sweet Earwig",
+  "description": "Loader de Uiverse.io creado por elijahgummer. Etiquetas: simple, animation, red, minimalist, gradient, loading, loader, shadow.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "red",
+    "minimalist",
+    "gradient",
+    "loading",
+    "loader",
+    "shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderElijahgummerSweetEarwig47",
+  "files": [
+    "loader-elijahgummer-sweet-earwig-47.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahgummer/sweet-earwig-47",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahgummer",
+    "attribution": "From Uiverse.io by elijahgummer"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

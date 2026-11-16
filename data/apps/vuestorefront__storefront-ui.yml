@@ -1,0 +1,87 @@
+id: vuestorefront__storefront-ui
+name: storefront-ui
+owner: vuestorefront
+repo: vuestorefront/storefront-ui
+url: https://github.com/vuestorefront/storefront-ui
+homepage: https://storefrontui.io
+description: A frontend library for React and Vue that helps developers quickly build fast, accessible, and beautiful storefronts. Made with 💚 by Vue Storefront team and contributors.
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+  - mobile-ui
+stack:
+  - react
+  - vue
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2818
+  forks: 501
+  openIssues: 3
+  pushedAt: 2026-11-08T10:42:18Z
+  createdAt: 2019-01-24T18:35:15Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - CSS
+    - SCSS
+    - EJS
+  latestRelease:
+    tag: "@storefront-ui/nuxt@3.3.3"
+    publishedAt: 2026-09-01T22:18:51Z
+  defaultBranch: v2-develop
+  headSha: bfa337e2b516b3a7433dd3d60bff4c4044c5e0da
+  isTemplate: false
+  topics:
+    - vue
+    - ecommerce
+    - ui-kit
+    - ui
+    - pwa
+    - vuejs
+    - vuejs2
+    - ui-components
+    - vue-components
+    - javascript
+    - storefront
+    - storefront-theme
+    - react
+    - vuejs3
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 9
+    criticalUnfixed: 0
+    high: 97
+    total: 240
+    deps: 2795
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14.6
+  recency: 20
+  scorecard: 10.2
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:01.980Z

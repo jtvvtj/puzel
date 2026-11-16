@@ -1,0 +1,42 @@
+{
+  "name": "scroll-area-4",
+  "title": "Scroll area with fading edges",
+  "description": "Particle de Scroll Area de coss ui.",
+  "library": "coss",
+  "categories": [
+    "scroll"
+  ],
+  "tags": [
+    "scroll area",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollArea4",
+  "files": [
+    "p-scroll-area-4.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/scroll-area"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

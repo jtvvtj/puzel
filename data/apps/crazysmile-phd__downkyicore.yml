@@ -1,0 +1,62 @@
+id: crazysmile-phd__downkyicore
+name: downkyicore
+owner: crazysmile-PhD
+repo: crazysmile-PhD/downkyicore
+url: https://github.com/crazysmile-PhD/downkyicore
+homepage: null
+description: 哔哩下载姬(跨平台版)downkyi，哔哩哔哩网站视频下载工具，支持批量下载，支持8K、HDR、杜比视界，提供工具箱（音视频提取、去水印等）。
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - dotnet
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 675
+  forks: 187
+  openIssues: 1
+  pushedAt: 2026-11-13T13:40:35Z
+  createdAt: 2026-05-11T02:34:45Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - PowerShell
+    - Shell
+    - Python
+    - Swift
+    - CMake
+  latestRelease:
+    tag: v1.9.2
+    publishedAt: 2026-11-13T14:16:01Z
+  defaultBranch: main
+  headSha: efe00c080350ae1ac500025e8eaa82170be7b29f
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:12:16.301Z

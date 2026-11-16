@@ -1,0 +1,51 @@
+{
+  "name": "card-uncannypotato69-polite-sloth-0",
+  "title": "Tarjeta Polite Sloth",
+  "description": "Tarjeta de Uiverse.io creado por Uncannypotato69. Etiquetas: glassmorphism, purple, white, card, card hover, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "glassmorphism",
+    "purple",
+    "white",
+    "card",
+    "card hover",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardUncannypotato69PoliteSloth0",
+  "files": [
+    "card-uncannypotato69-polite-sloth-0.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "hover over the info icon"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Uncannypotato69/polite-sloth-0",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Uncannypotato69",
+    "attribution": "From Uiverse.io by Uncannypotato69"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

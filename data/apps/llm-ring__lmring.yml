@@ -1,0 +1,86 @@
+id: llm-ring__lmring
+name: lmring
+owner: llm-ring
+repo: llm-ring/lmring
+url: https://github.com/llm-ring/lmring
+homepage: https://lmring.com
+description: Open-source, self-hostable LLM arena with model compare, voting, and leaderboards
+kind: app
+platforms:
+  - web
+categories:
+  - chat
+  - ai
+  - media
+stack:
+  - nextjs
+  - react
+  - supabase
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 208
+  forks: 5
+  openIssues: 8
+  pushedAt: 2026-10-29T05:33:07Z
+  createdAt: 2025-10-21T15:26:35Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - PLpgSQL
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v1.7.0
+    publishedAt: 2026-06-11T05:55:36Z
+  defaultBranch: main
+  headSha: cfaebf73eae3ab0036e3a1a2fb0dfa561c47f419
+  isTemplate: false
+  topics:
+    - ai
+    - arena
+    - chat
+    - claude
+    - gemini
+    - nextjs
+    - openai
+    - react
+    - llm
+    - supabase
+    - video
+    - webdev
+    - lmarena
+    - chatbot
+    - chatgpt
+    - swebench
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:38.757Z

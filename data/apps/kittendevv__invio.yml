@@ -1,0 +1,71 @@
+id: kittendevv__invio
+name: Invio
+owner: kittendevv
+repo: kittendevv/Invio
+url: https://github.com/kittendevv/Invio
+homepage: https://invio.codingkitten.dev
+description: Self-hosted invoicing without the bloat.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - svelte
+  - typescript
+  - docker
+license: Unlicense
+sources:
+  - github-search
+metrics:
+  stars: 1203
+  forks: 147
+  openIssues: 18
+  pushedAt: 2026-11-09T07:36:32Z
+  createdAt: 2025-08-25T16:00:06Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - HTML
+    - JavaScript
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v2.4.1
+    publishedAt: 2026-11-05T12:46:38Z
+  defaultBranch: main
+  headSha: 38d035bc92ad22c629206f1a9d2b08454aee028d
+  isTemplate: false
+  topics:
+    - invoicing
+    - invoicing-application
+    - invoicing-software
+    - minimalist
+    - self-hosted
+    - selfhosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:51.882Z

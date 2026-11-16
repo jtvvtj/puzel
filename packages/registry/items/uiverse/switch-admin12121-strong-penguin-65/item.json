@@ -1,0 +1,50 @@
+{
+  "name": "switch-admin12121-strong-penguin-65",
+  "title": "Interruptor Strong Penguin",
+  "description": "Interruptor de Uiverse.io creado por Admin12121. Etiquetas: switch, toggle, toggle switch, 3d button.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "toggle",
+    "toggle switch",
+    "3d button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchAdmin12121StrongPenguin65",
+  "files": [
+    "switch-admin12121-strong-penguin-65.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Power"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Admin12121/strong-penguin-65",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Admin12121",
+    "attribution": "From Uiverse.io by Admin12121"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

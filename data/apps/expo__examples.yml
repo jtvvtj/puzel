@@ -1,0 +1,81 @@
+id: expo__examples
+name: examples
+owner: expo
+repo: expo/examples
+url: https://github.com/expo/examples
+homepage: null
+description: Example projects that demonstrate how to use Expo APIs and integrate Expo with other popular tools
+kind: example
+platforms:
+  - ios
+  - android
+  - web
+categories: []
+stack:
+  - react-native
+  - expo
+  - typescript
+  - react
+license: MIT
+sources:
+  - top
+  - official-examples
+  - github-search
+metrics:
+  stars: 3756
+  forks: 1108
+  openIssues: 108
+  pushedAt: 2026-10-30T18:34:38Z
+  createdAt: 2017-03-30T21:18:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - MDX
+    - Shell
+    - HTML
+  latestRelease: null
+  defaultBranch: master
+  headSha: 2cc7a440b01eb30e326b91cf1f3aae41e749d128
+  isTemplate: false
+  topics:
+    - react-native
+    - react-native-web
+    - examples
+    - expo
+    - expo-web
+    - expo-examples
+    - react-native-example
+    - react-native-web-examples
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.9
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 38
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 55
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 5.9
+  ci: 0
+  license: 10
+  forks: 3.9
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T0
+top: true
+updatedAt: 2026-11-14T00:23:17.282Z

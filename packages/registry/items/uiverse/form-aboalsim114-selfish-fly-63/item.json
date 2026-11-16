@@ -1,0 +1,48 @@
+{
+  "name": "form-aboalsim114-selfish-fly-63",
+  "title": "Formulario Selfish Fly",
+  "description": "Formulario de Uiverse.io creado por aboalsim114. Etiquetas: 3d, form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormAboalsim114SelfishFly63",
+  "files": [
+    "form-aboalsim114-selfish-fly-63.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Submit"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/aboalsim114/selfish-fly-63",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "aboalsim114",
+    "attribution": "From Uiverse.io by aboalsim114"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

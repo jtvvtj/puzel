@@ -1,0 +1,38 @@
+{
+  "name": "calendar-10",
+  "title": "Calendar 10",
+  "description": "Calendar 10. A calendar component for displaying and selecting dates.",
+  "library": "watermelon",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Calendar10",
+  "files": [
+    "calendar-10.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/calendar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

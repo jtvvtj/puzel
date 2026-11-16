@@ -1,0 +1,48 @@
+{
+  "name": "tabs",
+  "title": "Pestañas",
+  "description": "Bloque «Pestañas» de TailGrids (HTML + Tailwind, versión libre), convertido a React; la interactividad Alpine la aporta AlpineScope.",
+  "library": "tailgrids",
+  "categories": [
+    "tabs"
+  ],
+  "tags": [
+    "tailgrids",
+    "tabs",
+    "interactivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tabs",
+  "files": [
+    "tabs.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "tailgrids/alpine-scope"
+  ],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Company Details"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/TailGrids/tailgrids/blob/legacy/core-components/tabs/tabs.html",
+    "repo": "https://github.com/TailGrids/tailgrids",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TailGrids"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

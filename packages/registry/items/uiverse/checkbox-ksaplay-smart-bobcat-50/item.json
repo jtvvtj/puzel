@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-ksaplay-smart-bobcat-50",
+  "title": "Checkbox Smart Bobcat",
+  "description": "Checkbox de Uiverse.io creado por KSAplay. Etiquetas: checkbox, like, heart.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "like",
+    "heart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxKsaplaySmartBobcat50",
+  "files": [
+    "checkbox-ksaplay-smart-bobcat-50.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/KSAplay/smart-bobcat-50",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "KSAplay",
+    "attribution": "From Uiverse.io by KSAplay"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,75 @@
+id: chiefgyk3d__clouds-against-humanity
+name: Clouds-Against-Humanity
+owner: ChiefGyk3D
+repo: ChiefGyk3D/Clouds-Against-Humanity
+url: https://github.com/ChiefGyk3D/Clouds-Against-Humanity
+homepage: null
+description: Learn cloud security by building it! An open-source homelab teaching Zero Trust, DevSecOps, IaC, and cloud architecture from the ground up.
+kind: app
+platforms:
+  - web
+categories: []
+stack: []
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1208
+  forks: 78
+  openIssues: 94
+  pushedAt: 2026-11-14T06:30:54Z
+  createdAt: 2026-10-10T17:50:27Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HCL
+    - Open Policy Agent
+    - Shell
+    - PowerShell
+    - PHP
+  latestRelease: null
+  defaultBranch: main
+  headSha: 3e4ad5070e998f049ec588f091d9d7b0646bcfdd
+  isTemplate: false
+  topics:
+    - aws
+    - azure
+    - cloud-computing
+    - cloud-security
+    - cybersecurity
+    - devsecops
+    - digitalocean
+    - doppler
+    - gcp
+    - homelab
+    - opentofu
+    - spacelift
+    - terraform
+    - threat-modeling
+    - twingate
+    - zero-trust
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:16.049Z

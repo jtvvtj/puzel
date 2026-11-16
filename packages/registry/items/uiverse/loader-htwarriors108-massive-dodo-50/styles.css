@@ -1,0 +1,88 @@
+.tgh-uiverse-loader-htwarriors108-massive-dodo-50 .cube {
+  width: 100px;
+  height: 100px;
+  transform-style: preserve-3d;
+  animation: animate-tgh-uiverse-loader-htwarriors108-massive-dodo-50 4s linear infinite;
+  cursor: pointer;
+  transition: 0.5s;
+}
+
+.tgh-uiverse-loader-htwarriors108-massive-dodo-50 .cube:hover {
+  scale: 1.2;
+  animation: animate-tgh-uiverse-loader-htwarriors108-massive-dodo-50 3s linear infinite;
+}
+
+.tgh-uiverse-loader-htwarriors108-massive-dodo-50 .cube__face {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.tgh-uiverse-loader-htwarriors108-massive-dodo-50 .faceBox {
+  border: calc(100px / 1000) solid rgba(0, 0, 0, 0.8);
+  width: calc(100px / 3);
+  height: calc(100px / 3);
+  opacity: 1;
+}
+
+.tgh-uiverse-loader-htwarriors108-massive-dodo-50 #cube__face--front span {
+  background-color: #FF4949;
+}
+
+.tgh-uiverse-loader-htwarriors108-massive-dodo-50 #cube__face--right span {
+  background-color: #13CE66;
+}
+
+.tgh-uiverse-loader-htwarriors108-massive-dodo-50 #cube__face--left span {
+  background-color: #2D8EFF;
+}
+
+.tgh-uiverse-loader-htwarriors108-massive-dodo-50 #cube__face--top span {
+  background-color: #FFCC3D;
+}
+
+.tgh-uiverse-loader-htwarriors108-massive-dodo-50 #cube__face--bottom span {
+  background-color: #fefefe;
+}
+
+.tgh-uiverse-loader-htwarriors108-massive-dodo-50 #cube__face--back span {
+  background-color: #f1f03e;
+}
+
+.tgh-uiverse-loader-htwarriors108-massive-dodo-50 #cube__face--front {
+  transform: rotateY(0deg) translateZ(calc(100px / 2));
+}
+
+.tgh-uiverse-loader-htwarriors108-massive-dodo-50 #cube__face--right {
+  transform: rotateY(90deg) translateZ(calc(100px / 2));
+}
+
+.tgh-uiverse-loader-htwarriors108-massive-dodo-50 #cube__face--back {
+  transform: rotateY(180deg) translateZ(calc(100px / 2));
+}
+
+.tgh-uiverse-loader-htwarriors108-massive-dodo-50 #cube__face--left {
+  transform: rotateY(-90deg) translateZ(calc(100px / 2));
+}
+
+.tgh-uiverse-loader-htwarriors108-massive-dodo-50 #cube__face--top {
+  transform: rotateX(90deg) translateZ(calc(100px / 2));
+}
+
+.tgh-uiverse-loader-htwarriors108-massive-dodo-50 #cube__face--bottom {
+  transform: rotateX(-90deg) translateZ(calc(100px / 2));
+}
+
+@keyframes animate-tgh-uiverse-loader-htwarriors108-massive-dodo-50 {
+  0% {
+    transform: rotateX(-30deg) rotateY(0deg) rotateZ(0deg);
+  }
+
+  100% {
+    transform: rotateX(-30deg) rotateY(360deg) rotateZ(360deg);
+  }
+}

@@ -1,0 +1,86 @@
+id: open-multi-agent__open-multi-agent
+name: open-multi-agent
+owner: open-multi-agent
+repo: open-multi-agent/open-multi-agent
+url: https://github.com/open-multi-agent/open-multi-agent
+homepage: https://open-multi-agent.com/go/repo
+description: Self-hosted TypeScript agent runtime with durable approvals and verifiable run records. Own it, approve it, audit it.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 7059
+  forks: 2437
+  openIssues: 5
+  pushedAt: 2026-11-13T16:46:59Z
+  createdAt: 2026-03-31T19:07:34Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: v1.24.0
+    publishedAt: 2026-11-13T16:33:46Z
+  defaultBranch: main
+  headSha: a1744e3b12692a52c21da27c6e3d1e0552a74e5e
+  isTemplate: false
+  topics:
+    - agent-framework
+    - ai-agents
+    - claude
+    - llm
+    - multi-agent
+    - openai
+    - typescript
+    - anthropic
+    - ollama
+    - deepseek
+    - gemini
+    - local-llm
+    - mcp
+    - agentic-ai
+    - claude-code
+    - ai-governance
+    - observability
+    - self-hosted
+    - agent-orchestration
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 10
+    criticalUnfixed: 0
+    high: 48
+    total: 153
+    deps: 471
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 17.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:56.157Z

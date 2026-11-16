@@ -1,0 +1,130 @@
+/* Tremor Raw — animaciones (de src/globals.css, Apache-2.0), con prefijo tremor- */
+@theme {
+  --animate-tremor-tremorHide: tremorHide 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-tremor-slide-down-and-fade: tremorSlideDownAndFade 150ms
+    cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-tremor-slide-left-and-fade: tremorSlideLeftAndFade 150ms
+    cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-tremor-slide-up-and-fade: tremorSlideUpAndFade 150ms
+    cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-tremor-slide-right-and-fade: tremorSlideRightAndFade 150ms
+    cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-tremor-accordion-open: tremorAccordionOpen 150ms cubic-bezier(0.87, 0, 0.13, 1);
+  --animate-tremor-accordion-close: tremorAccordionClose 150ms cubic-bezier(0.87, 0, 0.13, 1);
+  --animate-tremor-dialog-overlay-show: tremorDialogOverlayShow 150ms
+    cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-tremor-dialog-content-show: tremorDialogContentShow 150ms
+    cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-tremor-drawer-slide-left-and-fade: tremorDrawerSlideLeftAndFade 150ms
+    cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-tremor-drawer-slide-right-and-fade: tremorDrawerSlideRightAndFade 150ms ease-in;
+
+  @keyframes tremorHide {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes tremorSlideDownAndFade {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes tremorSlideLeftAndFade {
+    from {
+      opacity: 0;
+      transform: translateX(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes tremorSlideUpAndFade {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes tremorSlideRightAndFade {
+    from {
+      opacity: 0;
+      transform: translateX(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes tremorAccordionOpen {
+    from {
+      height: 0px;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes tremorAccordionClose {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0px;
+    }
+  }
+  @keyframes tremorDialogOverlayShow {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes tremorDialogContentShow {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -45%) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+  @keyframes tremorDrawerSlideLeftAndFade {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes tremorDrawerSlideRightAndFade {
+    from {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+  }
+}
+
+body {
+  @apply antialiased;
+  @apply bg-white dark:bg-gray-950;
+  color-scheme: dark light;
+}

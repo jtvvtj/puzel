@@ -1,0 +1,105 @@
+{
+  "name": "character-sheet",
+  "title": "8-bit Character Sheet",
+  "description": "A comprehensive RPG character stats page with attributes, equipment, and customizable sections.",
+  "library": "8bitcn",
+  "categories": [
+    "dialog",
+    "dashboard"
+  ],
+  "tags": [
+    "gaming"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CharacterSheet",
+  "files": [
+    "character-sheet.tsx",
+    "avatar.tsx",
+    "badge.tsx",
+    "card.tsx",
+    "health-bar.tsx",
+    "mana-bar.tsx",
+    "progress.tsx",
+    "separator.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/card"
+  ],
+  "props": {
+    "characterName": {
+      "type": "text",
+      "default": "Arwen la Valiente"
+    },
+    "characterClass": {
+      "type": "text"
+    },
+    "characterTitle": {
+      "type": "text"
+    },
+    "characterLevel": {
+      "type": "number",
+      "default": 1
+    },
+    "avatarSrc": {
+      "type": "text"
+    },
+    "avatarFallback": {
+      "type": "text"
+    },
+    "showAvatar": {
+      "type": "boolean",
+      "default": true
+    },
+    "showLevel": {
+      "type": "boolean",
+      "default": true
+    },
+    "showHealth": {
+      "type": "boolean",
+      "default": true
+    },
+    "showMana": {
+      "type": "boolean",
+      "default": true
+    },
+    "showExperience": {
+      "type": "boolean",
+      "default": true
+    },
+    "showAttributes": {
+      "type": "boolean",
+      "default": true
+    },
+    "showSecondaryStats": {
+      "type": "boolean",
+      "default": true
+    },
+    "showEquipment": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/character-sheet",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

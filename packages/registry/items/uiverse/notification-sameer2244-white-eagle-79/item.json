@@ -1,0 +1,47 @@
+{
+  "name": "notification-sameer2244-white-eagle-79",
+  "title": "Notificación White Eagle",
+  "description": "Notificación de Uiverse.io creado por Sameer2244. Etiquetas: notification.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "notification"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "NotificationSameer2244WhiteEagle79",
+  "files": [
+    "notification-sameer2244-white-eagle-79.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Congratulations!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Sameer2244/white-eagle-79",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Sameer2244",
+    "attribution": "From Uiverse.io by Sameer2244"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

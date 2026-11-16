@@ -1,0 +1,62 @@
+{
+  "name": "error-pages-02",
+  "title": "Error Pages 02",
+  "description": "A no access page naming who can grant access, with a request form and the account you are signed in with.",
+  "library": "dashboardblocks",
+  "categories": [
+    "form",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ErrorPages2",
+  "files": [
+    "error-pages-02.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/error-pages",
+    "dashboardblocks/team",
+    "shadcn/button",
+    "shadcn/textarea"
+  ],
+  "props": {
+    "homeHref": {
+      "type": "text"
+    },
+    "requested": {
+      "type": "boolean"
+    },
+    "resource": {
+      "type": "text"
+    },
+    "signedInAs": {
+      "type": "text"
+    },
+    "switchAccountHref": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

@@ -1,0 +1,92 @@
+id: rargames__4gaboards
+name: 4gaBoards
+owner: RARgames
+repo: RARgames/4gaBoards
+url: https://github.com/RARgames/4gaBoards
+homepage: https://4gaboards.com
+description: Straightforward realtime kanban boards management for intuitive task tracking. 4ga Boards features an elegant dark mode, collapsible todo lists, and multitasking tools to supercharge your team's productivity.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack:
+  - react
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 738
+  forks: 131
+  openIssues: 129
+  pushedAt: 2026-11-13T18:06:13Z
+  createdAt: 2023-01-17T13:44:59Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - SCSS
+    - TypeScript
+    - CSS
+    - Shell
+    - Go Template
+  latestRelease:
+    tag: v3.3.15
+    publishedAt: 2026-11-12T01:52:50Z
+  defaultBranch: main
+  headSha: 609945d23524bda4bfbfacfe8407d1f513dff617
+  isTemplate: false
+  topics:
+    - boards
+    - collaboration
+    - kanban
+    - react
+    - trello
+    - agile
+    - docker
+    - javascript
+    - project-management
+    - real-time
+    - realtime
+    - redux
+    - self-hosted
+    - kanban-boards
+    - issue-management
+    - productivity
+    - task-management
+    - todo
+    - todolist
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 2105
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 9.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:25.488Z

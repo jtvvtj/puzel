@@ -1,0 +1,58 @@
+{
+  "name": "product-cards-8",
+  "title": "Tarjeta de producto: Product with image, title, price, wishlist and call to actions",
+  "description": "Tarjeta de producto de HyperUI (Product Cards). Product with image, title, price, wishlist and call to actions",
+  "library": "hyperui",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "product-cards"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ProductCards8",
+  "files": [
+    "product-cards-8.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Wireless Headphones"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore nobis iure obcaecati pariatur. Officiis qui, enim cupiditate aliquam corporis iste."
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Add to Cart"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/product-cards",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

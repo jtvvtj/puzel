@@ -1,0 +1,46 @@
+{
+  "name": "radio-praashoo7-cold-mayfly-100",
+  "title": "Radio Cold Mayfly",
+  "description": "Radio de Uiverse.io creado por Praashoo7. Etiquetas: neumorphism, red, realistic, radio, cross.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "red",
+    "realistic",
+    "radio",
+    "cross"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioPraashoo7ColdMayfly100",
+  "files": [
+    "radio-praashoo7-cold-mayfly-100.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Praashoo7/cold-mayfly-100",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Praashoo7",
+    "attribution": "From Uiverse.io by Praashoo7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,83 @@
+id: elie222__rakazo
+name: rakazo
+owner: elie222
+repo: elie222/rakazo
+url: https://github.com/elie222/rakazo
+homepage: https://rakazo.com
+description: Open-source Grok Bot alternative. Choose your own model and sandbox.
+kind: app
+platforms:
+  - ios
+  - android
+  - desktop
+  - server
+categories:
+  - ai
+stack:
+  - expo
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+  - docker
+  - react-native
+license: Apache-2.0
+sources:
+  - github-search
+  - awesome-flutter
+metrics:
+  stars: 8273
+  forks: 1495
+  openIssues: 131
+  pushedAt: 2026-11-14T00:06:44Z
+  createdAt: 2026-08-13T06:28:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - Shell
+    - Astro
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v0.11.0
+    publishedAt: 2026-11-12T14:44:13Z
+  defaultBranch: main
+  headSha: d207e4a1b753b9355b2ab3960f8c6f1e9c419836
+  isTemplate: false
+  topics:
+    - ai-agents
+    - chatgpt
+    - docker
+    - electron
+    - expo
+    - grok
+    - llm
+    - self-hosted
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 18.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:49.037Z

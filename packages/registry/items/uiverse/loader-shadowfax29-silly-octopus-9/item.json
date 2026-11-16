@@ -1,0 +1,43 @@
+{
+  "name": "loader-shadowfax29-silly-octopus-9",
+  "title": "Loader Silly Octopus",
+  "description": "Loader de Uiverse.io creado por shadowfax29. Etiquetas: simple, loader, falldown.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "loader",
+    "falldown"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderShadowfax29SillyOctopus9",
+  "files": [
+    "loader-shadowfax29-silly-octopus-9.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/shadowfax29/silly-octopus-9",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadowfax29",
+    "attribution": "From Uiverse.io by shadowfax29"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,79 @@
+id: opsimate__opsimate
+name: OpsiMate
+owner: OpsiMate
+repo: OpsiMate/OpsiMate
+url: https://github.com/OpsiMate/OpsiMate
+homepage: https://www.opsimate.dev/
+description: "Open-source alert management for NOC/DevOps teams: one queue for Grafana, Datadog, Zabbix, Uptime Kuma and GCP alerts — with ownership, mute policies, root-cause analysis and insights. Self-hosted, one container."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 294
+  forks: 203
+  openIssues: 48
+  pushedAt: 2026-11-12T14:30:29Z
+  createdAt: 2025-06-21T13:44:12Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HCL
+    - CSS
+    - Go Template
+    - HTML
+  latestRelease:
+    tag: v0.1.6
+    publishedAt: 2026-11-11T13:32:48Z
+  defaultBranch: main
+  headSha: 1bb08dd7c7b10ee9da9b69d6f9d0e1be7703ab13
+  isTemplate: false
+  topics:
+    - hacktoberfest
+    - monitoring
+    - typescript
+    - incident-management
+    - alert-management
+    - alerting
+    - datadog
+    - devops
+    - grafana
+    - noc
+    - self-hosted
+    - sre
+    - uptime-kuma
+    - zabbix
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 6.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:34.721Z

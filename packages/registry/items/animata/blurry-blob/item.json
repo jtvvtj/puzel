@@ -1,0 +1,52 @@
+{
+  "name": "blurry-blob",
+  "title": "Blurry blob",
+  "description": "Animated blurry blob background",
+  "library": "animata",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "animata",
+    "background"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BlurryBlob",
+  "files": [
+    "blurry-blob.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "firstBlobColor": {
+      "type": "text",
+      "label": "First Blob Color",
+      "default": "bg-purple-400"
+    },
+    "secondBlobColor": {
+      "type": "text",
+      "label": "Second Blob Color",
+      "default": "bg-blue-400"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/background/blurry-blob",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (ll4xmii)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

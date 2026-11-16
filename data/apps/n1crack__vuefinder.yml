@@ -1,0 +1,79 @@
+id: n1crack__vuefinder
+name: vuefinder
+owner: n1crack
+repo: n1crack/vuefinder
+url: https://github.com/n1crack/vuefinder
+homepage: https://vuefinder.ozdemir.be
+description: A sleek, developer-friendly file manager for Vue — organize, preview, and manage files with ease.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - vue
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-vue
+metrics:
+  stars: 607
+  forks: 109
+  openIssues: 4
+  pushedAt: 2026-11-08T06:04:28Z
+  createdAt: 2018-08-05T18:40:33Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: 4.8.0
+    publishedAt: 2026-10-31T16:28:13Z
+  defaultBranch: master
+  headSha: 0c7fa0087c611cbbbf5799c0d5026c0f3bf0a7c4
+  isTemplate: false
+  topics:
+    - vue
+    - file-manager
+    - explorer
+    - webmanagementtools
+    - vue3
+    - tailwindcss
+    - vite
+    - component
+    - media-library
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 689
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 9
+  recency: 20
+  scorecard: 6.6
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:00.756Z

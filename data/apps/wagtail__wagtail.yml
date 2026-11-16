@@ -1,0 +1,79 @@
+id: wagtail__wagtail
+name: wagtail
+owner: wagtail
+repo: wagtail/wagtail
+url: https://github.com/wagtail/wagtail
+homepage: https://wagtail.org
+description: A Django content management system focused on flexibility and user experience
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack:
+  - react
+  - django
+  - tailwind
+  - typescript
+license: BSD-3-Clause
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 20727
+  forks: 4746
+  openIssues: 866
+  pushedAt: 2026-11-13T19:57:18Z
+  createdAt: 2014-02-03T12:41:59Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - TypeScript
+    - Jinja
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: v8.1
+    publishedAt: 2026-11-02T15:55:07Z
+  defaultBranch: main
+  headSha: 3002dd0084f95ce43904fd7ae49eaeee4c463637
+  isTemplate: false
+  topics:
+    - python
+    - django
+    - cms
+    - wagtail
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.9
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 10
+    criticalUnfixed: 0
+    high: 74
+    total: 174
+    deps: 1445
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 21.8
+  recency: 20
+  scorecard: 10.4
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:52.982Z

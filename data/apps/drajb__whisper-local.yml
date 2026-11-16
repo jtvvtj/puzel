@@ -1,0 +1,82 @@
+id: drajb__whisper-local
+name: whisper-local
+owner: drajb
+repo: drajb/whisper-local
+url: https://github.com/drajb/whisper-local
+homepage: https://gekro.com
+description: Free, open-source, 100% offline AI dictation for Windows & macOS. Wispr Flow / Dragon alternative. Push-to-talk hotkey, voice commands, transforms, sub-second latency. Powered by Whisper. No cloud, no subscription, no telemetry.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - ai
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 185
+  forks: 37
+  openIssues: 2
+  pushedAt: 2026-11-07T02:16:41Z
+  createdAt: 2026-05-06T01:26:41Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - PowerShell
+    - C
+    - Ruby
+    - Batchfile
+  latestRelease:
+    tag: v0.24.0
+    publishedAt: 2026-11-07T02:21:19Z
+  defaultBranch: master
+  headSha: fcd87875ac582e11afc65d916a2bc38bda2b5ad7
+  isTemplate: false
+  topics:
+    - accessibility
+    - ai-dictation
+    - dictation
+    - faster-whisper
+    - local-ai
+    - macos
+    - offline
+    - privacy
+    - push-to-talk
+    - speech-to-text
+    - transcription
+    - voice-typing
+    - whisper
+    - windows
+    - ollama
+    - python
+    - self-hosted
+    - voice-commands
+    - wispr-flow-alternative
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 4.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:45.064Z

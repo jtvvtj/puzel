@@ -1,0 +1,80 @@
+id: thumbor__thumbor
+name: thumbor
+owner: thumbor
+repo: thumbor/thumbor
+url: https://github.com/thumbor/thumbor
+homepage: http://thumbor.org
+description: thumbor is an open-source photo thumbnail service by globo.com
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 10531
+  forks: 862
+  openIssues: 4
+  pushedAt: 2026-11-11T01:50:07Z
+  createdAt: 2011-03-16T17:30:05Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C
+    - Makefile
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: 7.8.0
+    publishedAt: 2026-05-30T23:26:33Z
+  defaultBranch: master
+  headSha: c961b4d7d2ca9ff84d76acf2c9284f2b6315ddcf
+  isTemplate: false
+  topics:
+    - hacktoberfest
+    - avif
+    - crop-image
+    - docker
+    - gif
+    - image-processing
+    - jpeg
+    - png
+    - resize-images
+    - webp
+    - watermark
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 130
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 87
+scoreBreakdown:
+  stars: 19.4
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:38.837Z

@@ -1,0 +1,49 @@
+{
+  "name": "card-aadium-fast-pig-0",
+  "title": "Tarjeta Fast Pig",
+  "description": "Tarjeta de Uiverse.io creado por aadium. Etiquetas: card, dark, reactjs.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "dark",
+    "reactjs"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAadiumFastPig0",
+  "files": [
+    "card-aadium-fast-pig-0.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Start learning now"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/aadium/fast-pig-0",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "aadium",
+    "attribution": "From Uiverse.io by aadium"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

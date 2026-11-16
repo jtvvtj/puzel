@@ -1,0 +1,82 @@
+id: booklore-app__booklore
+name: booklore
+owner: booklore-app
+repo: booklore-app/booklore
+url: https://github.com/booklore-app/booklore
+homepage: https://booklore.org
+description: "BookLore: A self-hosted, multi-user digital library with smart shelves, auto metadata, Kobo & KOReader sync, BookDrop imports, OPDS support, and a built-in reader for EPUB, PDF, and comics."
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - angular
+  - spring
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1350
+  forks: 99
+  openIssues: 0
+  pushedAt: 2026-11-13T13:50:26Z
+  createdAt: 2024-12-13T19:54:00Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - TypeScript
+    - HTML
+    - SCSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v2.4.0
+    publishedAt: 2026-09-19T16:46:56Z
+  defaultBranch: develop
+  headSha: 01b3407528a6ce00d064dbb9aa3f69b72d82641b
+  isTemplate: false
+  topics:
+    - angular
+    - book-management
+    - ebooks
+    - java
+    - library-management-system
+    - metadata-management
+    - oidc
+    - opds
+    - self-hosted
+    - spring-boot
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 22
+    total: 74
+    deps: 726
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 11.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:43.299Z

@@ -1,0 +1,82 @@
+id: baptistearno__typebot.io
+name: typebot.io
+owner: baptisteArno
+repo: baptisteArno/typebot.io
+url: https://github.com/baptisteArno/typebot.io
+homepage: https://typebot.io
+description: 💬 Typebot is a powerful chatbot builder that you can self-host.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+  - forms
+stack:
+  - nextjs
+  - tailwind
+  - typescript
+  - docker
+  - react
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 10626
+  forks: 3246
+  openIssues: 11
+  pushedAt: 2026-11-07T10:19:56Z
+  createdAt: 2021-11-19T09:15:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+    - PHP
+    - Dockerfile
+  latestRelease:
+    tag: v3.19.1
+    publishedAt: 2026-10-20T09:15:07Z
+  defaultBranch: main
+  headSha: 532c83e78cf2ad3c7b86e7db847456609e363213
+  isTemplate: false
+  topics:
+    - form-builder
+    - chatbot
+    - conversational-bots
+    - chat-application
+    - nextjs
+    - tailwindcss
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 8
+    total: 22
+    deps: 40
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 19.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -8
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:44.619Z

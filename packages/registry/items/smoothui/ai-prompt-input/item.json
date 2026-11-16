@@ -1,0 +1,63 @@
+{
+  "name": "ai-prompt-input",
+  "title": "Ai Prompt Input",
+  "description": "AI prompt composer with autogrowing textarea, attachment chips and a send-to-stop path morph.",
+  "library": "smoothui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "ai-prompt-input.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/ai-core",
+    "smoothui/siri-orb",
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "maxLength": {
+      "type": "number"
+    },
+    "placeholder": {
+      "type": "text",
+      "default": "Ask anything…"
+    },
+    "value": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/ai-prompt-input",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

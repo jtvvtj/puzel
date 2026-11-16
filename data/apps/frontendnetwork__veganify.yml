@@ -1,0 +1,90 @@
+id: frontendnetwork__veganify
+name: veganify
+owner: frontendnetwork
+repo: frontendnetwork/veganify
+url: https://github.com/frontendnetwork/veganify
+homepage: https://veganify.app
+description: Veganify is a modern webapp that allows you to easily scan EAN barcodes to check if a product is vegan-friendly. With a database of over 3 million products, you can quickly find out if your favorite foods and products are suitable for a vegan diet.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 69
+  forks: 9
+  openIssues: 4
+  pushedAt: 2026-11-12T08:34:28Z
+  createdAt: 2021-08-21T11:39:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v4.1.0
+    publishedAt: 2026-09-19T16:41:12Z
+  defaultBranch: staging
+  headSha: e2c1f1aa41616d634617936ecf99a3adae9fbcfd
+  isTemplate: false
+  topics:
+    - scanner
+    - barcode
+    - html5
+    - javascript
+    - vegan
+    - vegan-ingredients
+    - vegan-dishes
+    - nutrition-information
+    - nutrition
+    - nutrition-services
+    - pwa
+    - progressive-web-app
+    - barcode-scanner
+    - openfoodfacts
+    - openbeautyfacts
+    - nutriscore
+    - nextjs
+    - nodejs
+    - react
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 19
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:21.020Z

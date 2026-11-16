@@ -1,0 +1,48 @@
+{
+  "name": "announcements-6",
+  "title": "Anuncio: Floating with dismiss",
+  "description": "Anuncio de HyperUI (Announcements). Floating with dismiss",
+  "library": "hyperui",
+  "categories": [
+    "cta"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "marketing",
+    "announcements"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Announcements6",
+  "files": [
+    "announcements-6.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "sit amet consectetur"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/marketing/announcements",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

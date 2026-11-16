@@ -1,0 +1,49 @@
+{
+  "name": "button-r7chardgh-quiet-wasp-56",
+  "title": "Botón Quiet Wasp",
+  "description": "Botón de Uiverse.io creado por r7chardgh. Etiquetas: button, hover, stars.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "hover",
+    "stars"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonR7chardghQuietWasp56",
+  "files": [
+    "button-r7chardgh-quiet-wasp-56.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/r7chardgh/quiet-wasp-56",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "r7chardgh",
+    "attribution": "From Uiverse.io by r7chardgh"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

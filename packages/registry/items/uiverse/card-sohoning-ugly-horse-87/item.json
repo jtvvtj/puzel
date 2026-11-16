@@ -1,0 +1,51 @@
+{
+  "name": "card-sohoning-ugly-horse-87",
+  "title": "Tarjeta Ugly Horse",
+  "description": "Tarjeta de Uiverse.io creado por sohoning. Etiquetas: card, hover, svg, hover effect, css.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover",
+    "svg",
+    "hover effect",
+    "css"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSohoningUglyHorse87",
+  "files": [
+    "card-sohoning-ugly-horse-87.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Jessie Ben"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sohoning/ugly-horse-87",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sohoning",
+    "attribution": "From Uiverse.io by sohoning"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

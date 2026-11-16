@@ -1,0 +1,96 @@
+id: drytrix__timetracker
+name: TimeTracker
+owner: DRYTRIX
+repo: DRYTRIX/TimeTracker
+url: https://github.com/DRYTRIX/TimeTracker
+homepage: https://timetracker.drytrix.com
+description: "Self-hosted time tracking & invoicing for freelancers and teams: timers, projects, PDF and Peppol e-invoicing. Open-source Toggl/Clockify alternative."
+kind: app
+platforms:
+  - ios
+  - android
+  - server
+categories:
+  - productivity
+  - media
+stack:
+  - flutter
+  - flask
+  - tailwind
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 642
+  forks: 82
+  openIssues: 0
+  pushedAt: 2026-11-13T15:13:08Z
+  createdAt: 2025-08-15T16:12:03Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - Dart
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v5.20.0
+    publishedAt: 2026-11-10T13:18:33Z
+  defaultBranch: develop
+  headSha: c5e5cc745cf005bd03bfc6d67aa39f2659a96406
+  isTemplate: false
+  topics:
+    - clockify-alternative
+    - docker
+    - docker-compose
+    - docker-image
+    - e-invoicing
+    - e-invoicing-compliance
+    - flask
+    - flask-application
+    - invoicing
+    - invoicing-application
+    - invoicing-software
+    - peppol
+    - peppol-bis
+    - peppol-network
+    - self-hosted
+    - timesheet
+    - timesheet-app
+    - timesheet-automation
+    - timesheets
+    - toggl-alternative
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 618
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 9.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:35.698Z

@@ -1,0 +1,52 @@
+{
+  "name": "eight",
+  "title": "Eight",
+  "description": "Bento grid with eight items",
+  "library": "animata",
+  "categories": [
+    "layout",
+    "card",
+    "feature"
+  ],
+  "tags": [
+    "animata",
+    "bento-grid"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Eight",
+  "files": [
+    "eight.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "animata/avatar-list",
+    "animata/bar-chart",
+    "animata/counter",
+    "animata/report",
+    "animata/ticker",
+    "animata/typing-text",
+    "animata/wide-card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/bento-grid/eight",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

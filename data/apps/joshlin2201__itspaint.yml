@@ -1,0 +1,80 @@
+id: joshlin2201__itspaint
+name: itspaint
+owner: joshlin2201
+repo: joshlin2201/itspaint
+url: https://github.com/joshlin2201/itspaint
+homepage: https://itspaintmac.com/
+description: MS Paint for the Mac. Mark up screenshots or paint from scratch. The drawing engine ships as PaintKit, a UI-free Swift package with no dependencies that supports macOS 12 and iOS 15 and later.
+kind: app
+platforms:
+  - ios
+categories:
+  - media
+  - design
+stack:
+  - swiftui
+license: MIT
+sources:
+  - awesome-flutter
+metrics:
+  stars: 74
+  forks: 6
+  openIssues: 7
+  pushedAt: 2026-11-11T01:19:47Z
+  createdAt: 2026-07-29T06:11:12Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Shell
+  latestRelease:
+    tag: v0.24.0
+    publishedAt: 2026-10-14T01:23:11Z
+  defaultBranch: main
+  headSha: 12edca384c2073cfc1594d9e9b693320a9d68082
+  isTemplate: false
+  topics:
+    - appkit
+    - drawing
+    - image-editor
+    - macos
+    - paint
+    - pixel-art
+    - screenshot-annotation
+    - swift
+    - mac-app
+    - markup
+    - ms-paint
+    - mspaint
+    - paint-app
+    - swift-package
+    - swiftpm
+    - good-first-issue
+    - help-wanted
+    - image-processing
+    - swift-package-manager
+    - ios
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:50.817Z

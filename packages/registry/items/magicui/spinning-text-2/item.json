@@ -1,0 +1,42 @@
+{
+  "name": "spinning-text-2",
+  "title": "Spinning Text · variante 2",
+  "description": "Example showing spinning text animation.",
+  "library": "magicui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "spinning-text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "spinning-text-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/spinning-text"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/spinning-text",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

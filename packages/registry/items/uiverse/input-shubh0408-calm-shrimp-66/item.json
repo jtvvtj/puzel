@@ -1,0 +1,50 @@
+{
+  "name": "input-shubh0408-calm-shrimp-66",
+  "title": "Campo Calm Shrimp",
+  "description": "Campo de Uiverse.io creado por Shubh0408. Etiquetas: input, text animation, animated, input effect, click animation.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "text animation",
+    "animated",
+    "input effect",
+    "click animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputShubh0408CalmShrimp66",
+  "files": [
+    "input-shubh0408-calm-shrimp-66.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Enter detail"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Shubh0408/calm-shrimp-66",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Shubh0408",
+    "attribution": "From Uiverse.io by Shubh0408"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

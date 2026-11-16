@@ -1,0 +1,9 @@
+{
+  "library": "evilcharts",
+  "title": "EvilCharts",
+  "url": "https://evilcharts.com",
+  "repo": "https://github.com/legions-developer/evilcharts",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Solo los charts basados en recharts; los de echarts se omiten (paquete no instalado)."
+}

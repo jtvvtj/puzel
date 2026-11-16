@@ -1,0 +1,58 @@
+{
+  "name": "scroll-image-reveal",
+  "title": "Scroll Image Reveal",
+  "description": "An image revealed by an animated mask as it scrolls into view, with a counter-parallax on the image.",
+  "library": "smoothui",
+  "categories": [
+    "media",
+    "scroll"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "scroll-image-reveal.tsx",
+    "scenes.ts",
+    "cast.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "alt": {
+      "type": "text"
+    },
+    "once": {
+      "type": "boolean"
+    },
+    "parallax": {
+      "type": "number"
+    },
+    "rounded": {
+      "type": "text"
+    },
+    "src": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/scroll-image-reveal",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,76 @@
+id: zennotes__zennotes
+name: zennotes
+owner: ZenNotes
+repo: ZenNotes/zennotes
+url: https://github.com/ZenNotes/zennotes
+homepage: https://zennotes.org
+description: Keyboard-first local Markdown notes with Vim motions, diagrams, and MCP integration.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - docs
+  - design
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2587
+  forks: 157
+  openIssues: 95
+  pushedAt: 2026-11-13T17:05:35Z
+  createdAt: 2026-04-11T16:32:15Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Swift
+    - Python
+    - Shell
+  latestRelease:
+    tag: v2.85.0
+    publishedAt: 2026-11-11T22:02:24Z
+  defaultBranch: main
+  headSha: 75c9eb611521f9c56f8d1ab35effdab79c332a5e
+  isTemplate: false
+  topics:
+    - electron
+    - local-first
+    - markdown
+    - mcp
+    - notes
+    - vim
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:53.861Z

@@ -1,0 +1,94 @@
+id: prest__prest
+name: prest
+owner: prest
+repo: prest/prest
+url: https://github.com/prest/prest
+homepage: https://www.prestd.com
+description: Instant REST and MCP APIs for PostgreSQL and MySQL, on existing or new databases. CRUD, custom SQL routes, auth and ACL without writing a backend. Low-code, ⚡ realtime, high-performance. Native MySQL support since v2.5
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - auth
+stack:
+  - go
+  - postgres
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4633
+  forks: 324
+  openIssues: 133
+  pushedAt: 2026-11-13T10:59:30Z
+  createdAt: 2016-11-22T05:17:05Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - Makefile
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v2.5.3
+    publishedAt: 2026-10-30T15:53:55Z
+  defaultBranch: main
+  headSha: 9a2d4a0e11b4b05c6e1007cce5069b63b60cf185
+  isTemplate: false
+  topics:
+    - postgresql
+    - golang
+    - postgres
+    - rest-api
+    - database
+    - low-code
+    - api
+    - baas
+    - backend
+    - crud
+    - docker
+    - instant-api
+    - jwt
+    - mcp
+    - model-context-protocol
+    - openapi
+    - self-hosted
+    - sql
+    - timescaledb
+    - mysql
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 6
+    deps: 510
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 16.4
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:01.014Z

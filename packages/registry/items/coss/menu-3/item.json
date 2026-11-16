@@ -1,0 +1,44 @@
+{
+  "name": "menu-3",
+  "title": "Menu with checkbox",
+  "description": "Particle de Menu de coss ui.",
+  "library": "coss",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "menu",
+    "dropdown",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Menu3",
+  "files": [
+    "p-menu-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/button",
+    "coss/menu"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

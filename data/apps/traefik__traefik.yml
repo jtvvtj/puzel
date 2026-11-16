@@ -1,0 +1,86 @@
+id: traefik__traefik
+name: traefik
+owner: traefik
+repo: traefik/traefik
+url: https://github.com/traefik/traefik
+homepage: https://traefik.io
+description: The Cloud Native Application Proxy
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 65539
+  forks: 6316
+  openIssues: 679
+  pushedAt: 2026-11-13T16:12:07Z
+  createdAt: 2015-09-13T19:04:02Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Makefile
+    - Nix
+  latestRelease:
+    tag: v3.7.19
+    publishedAt: 2026-11-13T09:34:42Z
+  defaultBranch: master
+  headSha: 36b2bd1bd4538dec67b2e7ca6eb395eae47396ee
+  isTemplate: false
+  topics:
+    - microservice
+    - docker
+    - consul
+    - kubernetes
+    - load-balancer
+    - reverse-proxy
+    - letsencrypt
+    - golang
+    - go
+    - traefik
+    - gateway
+    - gatewayapi
+    - ingress-nginx
+    - opentelemetry
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 4
+    total: 21
+    deps: 1083
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 9.6
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -4
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:44.618Z

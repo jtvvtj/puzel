@@ -1,0 +1,45 @@
+{
+  "name": "glassmorphism-minimal-metrics-block",
+  "title": "Glassmorphism Minimal Metrics",
+  "description": "Focused metric cards with glass surfaces, subtle motion, and concierge insight CTA banner",
+  "library": "uitripled",
+  "categories": [
+    "cta",
+    "dashboard",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlassmorphismMinimalMetricsBlock",
+  "files": [
+    "glassmorphism-minimal-metrics-block.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

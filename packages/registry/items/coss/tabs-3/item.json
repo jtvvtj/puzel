@@ -1,0 +1,42 @@
+{
+  "name": "tabs-3",
+  "title": "Vertical tabs",
+  "description": "Particle de Tabs de coss ui.",
+  "library": "coss",
+  "categories": [
+    "tabs"
+  ],
+  "tags": [
+    "tabs",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tabs3",
+  "files": [
+    "p-tabs-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/tabs"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

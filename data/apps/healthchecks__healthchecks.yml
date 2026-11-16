@@ -1,0 +1,78 @@
+id: healthchecks__healthchecks
+name: healthchecks
+owner: healthchecks
+repo: healthchecks/healthchecks
+url: https://github.com/healthchecks/healthchecks
+homepage: https://healthchecks.io
+description: Open-source cron job and background task monitoring service, written in Python & Django
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - analytics
+  - health
+stack:
+  - django
+license: BSD-3-Clause
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 10516
+  forks: 1048
+  openIssues: 54
+  pushedAt: 2026-11-13T15:07:06Z
+  createdAt: 2015-06-25T18:38:33Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Less
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v5.0.3
+    publishedAt: 2026-10-27T12:43:36Z
+  defaultBranch: master
+  headSha: cb5c9764ee483dd30864c0869cc0cbe12d3dfad8
+  isTemplate: false
+  topics:
+    - cron
+    - devops
+    - cron-jobs
+    - monitoring
+    - ops
+    - django
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.8
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 22
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 19.4
+  recency: 20
+  scorecard: 8.7
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:44.614Z

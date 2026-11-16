@@ -1,0 +1,46 @@
+{
+  "name": "choice-poll",
+  "title": "Choice Poll",
+  "description": "Poll component with single or multiple selection, optional results, and keyboard navigation",
+  "library": "cult-ui",
+  "categories": [
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChoicePollRoot",
+  "files": [
+    "choice-poll.tsx"
+  ],
+  "dependencies": [
+    "@radix-ui/react-use-controllable-state",
+    "lucide-react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/choice-poll",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

@@ -1,0 +1,71 @@
+id: uzairansaruzi__hermex
+name: hermex
+owner: uzairansaruzi
+repo: uzairansaruzi/hermex
+url: https://github.com/uzairansaruzi/hermex
+homepage: https://hermexapp.com/
+description: Native iPhone app for your Hermes agent
+kind: app
+platforms:
+  - web
+  - ios
+  - server
+categories:
+  - ai
+stack:
+  - swiftui
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1692
+  forks: 273
+  openIssues: 79
+  pushedAt: 2026-11-13T19:50:58Z
+  createdAt: 2026-07-02T12:47:31Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Python
+    - Ruby
+    - Shell
+  latestRelease:
+    tag: v2.1.0
+    publishedAt: 2026-11-09T16:03:55Z
+  defaultBranch: master
+  headSha: 18529cacb41d9a60b0d4f8f195150645d0372f95
+  isTemplate: false
+  topics:
+    - hermes
+    - hermes-agent
+    - hermex
+    - ios
+    - llm
+    - swift
+    - self-hosted
+    - swiftui
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:32.610Z

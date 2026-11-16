@@ -1,0 +1,61 @@
+{
+  "name": "avatar-group",
+  "title": "Avatar Group",
+  "description": "Componente Avatar Group de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AvatarGroup",
+  "files": [
+    "avatar-group.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "size": {
+      "type": "number",
+      "default": 40
+    },
+    "max": {
+      "type": "number"
+    },
+    "asChild": {
+      "type": "boolean"
+    },
+    "reverse": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/avatar-group",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

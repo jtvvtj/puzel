@@ -1,0 +1,56 @@
+{
+  "name": "cohort-retention",
+  "title": "Cohort Retention",
+  "description": "Triangle table of retention by cohort and period, with shaded % cells",
+  "library": "cnippet",
+  "categories": [
+    "table"
+  ],
+  "tags": [
+    "cohort retention"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CohortRetention",
+  "files": [
+    "cohort-retention.tsx",
+    "chart-utils.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "cnippet/chart",
+    "cnippet/heatmap"
+  ],
+  "props": {
+    "color": {
+      "type": "color"
+    },
+    "showLegend": {
+      "type": "boolean"
+    },
+    "minCellSize": {
+      "type": "number"
+    },
+    "loading": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/cohort-retention",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

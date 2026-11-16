@@ -1,0 +1,48 @@
+{
+  "name": "input-fadhilmagass-proud-mule-71",
+  "title": "Campo Proud Mule",
+  "description": "Campo de Uiverse.io creado por Fadhilmagass. Etiquetas: minimalist, gradient, input, search, input, minimalist, gradient, search.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "minimalist",
+    "gradient",
+    "input",
+    "search",
+    "input",
+    "minimalist",
+    "gradient",
+    "search"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputFadhilmagassProudMule71",
+  "files": [
+    "input-fadhilmagass-proud-mule-71.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Fadhilmagass/proud-mule-71",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Fadhilmagass",
+    "attribution": "From Uiverse.io by Fadhilmagass"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

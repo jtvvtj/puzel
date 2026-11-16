@@ -1,0 +1,95 @@
+id: pikselkroken__pixlstash
+name: pixlstash
+owner: Pikselkroken
+repo: Pikselkroken/pixlstash
+url: https://github.com/Pikselkroken/pixlstash
+homepage: http://pixlstash.dev/
+description: Desktop image library for photographers and creators. Search by content, face or the text in a picture, get help from local AI models to tag and organise your images. Connect ComfyUI to generate and edit pictures, and AI-toolkit to train LoRAs. Also runs as a headless server.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - ai
+  - media
+  - education
+stack:
+  - vue
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 99
+  forks: 11
+  openIssues: 28
+  pushedAt: 2026-11-13T18:59:43Z
+  createdAt: 2025-10-12T14:13:17Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Vue
+    - HTML
+    - TypeScript
+    - CSS
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-11-10T16:43:36Z
+  defaultBranch: main
+  headSha: 636d8c71ae73d4d825045b2c50b9244bbb5a9aae
+  isTemplate: false
+  topics:
+    - cross-platform
+    - locally-hosted
+    - picture-management
+    - pictures
+    - python
+    - machine-learning
+    - comfyui
+    - cuda
+    - image-classification
+    - image-database
+    - image-tagging
+    - self-hosted
+    - stable-diffusion
+    - captioning-images
+    - image-editing
+    - docker-image
+    - image-management
+    - image-manager
+    - comfyui-workflow
+    - lora-training
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 617
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 2.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:58:07.407Z

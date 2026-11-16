@@ -1,0 +1,42 @@
+{
+  "name": "timeline-custom-dot",
+  "title": "Timeline Custom Dot",
+  "description": "Variante de Timeline (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TimelineCustomDotDemo",
+  "files": [
+    "timeline-custom-dot.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "diceui/timeline"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/timeline",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

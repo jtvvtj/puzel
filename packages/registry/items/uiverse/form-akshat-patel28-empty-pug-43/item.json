@@ -1,0 +1,54 @@
+{
+  "name": "form-akshat-patel28-empty-pug-43",
+  "title": "Formulario Empty Pug",
+  "description": "Formulario de Uiverse.io creado por akshat-patel28. Etiquetas: form, transition, login, html, css, login form, css effect, input effect.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "transition",
+    "login",
+    "html",
+    "css",
+    "login form",
+    "css effect",
+    "input effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormAkshatPatel28EmptyPug43",
+  "files": [
+    "form-akshat-patel28-empty-pug-43.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Continue"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/akshat-patel28/empty-pug-43",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "akshat-patel28",
+    "attribution": "From Uiverse.io by akshat-patel28"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

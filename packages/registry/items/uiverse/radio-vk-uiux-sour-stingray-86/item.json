@@ -1,0 +1,55 @@
+{
+  "name": "radio-vk-uiux-sour-stingray-86",
+  "title": "Radio Sour Stingray",
+  "description": "Radio de Uiverse.io creado por vk-uiux. Etiquetas: list, gradient, card, radio, animated, radio-buttons, html, css.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "list",
+    "gradient",
+    "card",
+    "radio",
+    "animated",
+    "radio-buttons",
+    "html",
+    "css"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioVkUiuxSourStingray86",
+  "files": [
+    "radio-vk-uiux-sour-stingray-86.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Clouds"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vk-uiux/sour-stingray-86",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vk-uiux",
+    "attribution": "From Uiverse.io by vk-uiux"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

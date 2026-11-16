@@ -1,0 +1,41 @@
+{
+  "name": "loading-2",
+  "title": "Carga 2",
+  "description": "Carga de Mamba UI (componente loading2), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "loading"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Loading2",
+  "files": [
+    "loading-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/loading",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

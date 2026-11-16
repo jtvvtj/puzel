@@ -1,0 +1,54 @@
+{
+  "name": "music-widget",
+  "title": "Music Widget",
+  "description": "Widget to display music playing/paused.",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "media"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MusicWidget",
+  "files": [
+    "music-widget.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "coverUrl": {
+      "type": "text",
+      "label": "Portada (URL)"
+    },
+    "defaultPlaying": {
+      "type": "boolean",
+      "label": "Default Playing",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/music-widget",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (AashishKatila)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

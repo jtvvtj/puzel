@@ -1,0 +1,78 @@
+id: forward-future__folio
+name: folio
+owner: Forward-Future
+repo: Forward-Future/folio
+url: https://github.com/Forward-Future/folio
+homepage: https://github.com/mberman84/folio-releases/releases/latest
+description: Folio — a simple, clean, open-source PDF reader and editor
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 447
+  forks: 81
+  openIssues: 8
+  pushedAt: 2026-11-12T16:44:00Z
+  createdAt: 2026-10-26T21:02:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - NSIS
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: 264e1936a306e94025365ea3462d2c8beedabafd
+  isTemplate: false
+  topics:
+    - electron
+    - pdf
+    - pdf-reader
+    - pdfjs
+    - react
+    - windows
+    - llinux
+    - macos
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 555
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 7.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:52.614Z

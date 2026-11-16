@@ -1,0 +1,43 @@
+{
+  "name": "loader-aadium-purple-panda-57",
+  "title": "Loader Purple Panda",
+  "description": "Loader de Uiverse.io creado por aadium. Etiquetas: loader, wheel, car.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "wheel",
+    "car"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderAadiumPurplePanda57",
+  "files": [
+    "loader-aadium-purple-panda-57.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/aadium/purple-panda-57",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "aadium",
+    "attribution": "From Uiverse.io by aadium"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

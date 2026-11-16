@@ -1,0 +1,62 @@
+{
+  "name": "scroll-area",
+  "title": "Scroll area",
+  "description": "Native scrolling with a minimal scrollbar, edges that fade only where there’s more to see, and an optional peek that cuts the last item in half.",
+  "library": "hextaui",
+  "categories": [
+    "scroll",
+    "layout"
+  ],
+  "tags": [
+    "layout"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollArea",
+  "files": [
+    "scroll-area.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "scrollbars": {
+      "type": "select",
+      "options": [
+        "vertical",
+        "horizontal",
+        "both"
+      ]
+    },
+    "fade": {
+      "type": "boolean"
+    },
+    "peek": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/scroll-area",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

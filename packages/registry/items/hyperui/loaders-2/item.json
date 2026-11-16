@@ -1,0 +1,48 @@
+{
+  "name": "loaders-2",
+  "title": "Loader: Spinner with text",
+  "description": "Loader de HyperUI (Loaders). Centered spinner with loading message displayed below",
+  "library": "hyperui",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "loaders"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Loaders2",
+  "files": [
+    "loaders-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Loading..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/loaders",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

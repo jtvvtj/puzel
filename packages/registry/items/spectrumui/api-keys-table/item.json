@@ -1,0 +1,39 @@
+{
+  "name": "api-keys-table",
+  "title": "API Keys Table",
+  "description": "Key management with masked secrets in mono, scope chips, usage counts and a revoke action.",
+  "library": "spectrumui",
+  "categories": [
+    "table",
+    "badge"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ApiKeysTable",
+  "files": [
+    "api-keys-table.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "spectrumui/data-table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

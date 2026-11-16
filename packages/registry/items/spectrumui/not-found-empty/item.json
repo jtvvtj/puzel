@@ -1,0 +1,67 @@
+{
+  "name": "not-found-empty",
+  "title": "Page Not Found",
+  "description": "A 404 that prints the path it tried and filters real destinations as you type.",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NotFoundEmpty",
+  "files": [
+    "not-found-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Not found"
+    },
+    "code": {
+      "type": "text",
+      "default": "404"
+    },
+    "title": {
+      "type": "text",
+      "default": "That page is not here"
+    },
+    "description": {
+      "type": "text",
+      "default": "The link may be old, or the page may have moved. These are the places people end up looking for."
+    },
+    "attempted": {
+      "type": "text",
+      "default": "/docs/webhooks/retry-policy"
+    },
+    "homeLabel": {
+      "type": "text",
+      "default": "Back to dashboard"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

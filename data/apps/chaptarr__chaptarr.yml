@@ -1,0 +1,77 @@
+id: chaptarr__chaptarr
+name: chaptarr
+owner: Chaptarr
+repo: Chaptarr/chaptarr
+url: https://github.com/Chaptarr/chaptarr
+homepage: https://wiki.chaptarr.com
+description: An audiobook and eBook collection manager.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - react
+  - dotnet
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 778
+  forks: 57
+  openIssues: 135
+  pushedAt: 2026-11-10T01:57:54Z
+  createdAt: 2026-06-29T00:38:14Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - JavaScript
+    - CSS
+    - TypeScript
+    - Python
+    - Shell
+  latestRelease:
+    tag: v0.9.965
+    publishedAt: 2026-09-27T18:47:28Z
+  defaultBranch: develop
+  headSha: 04c1ed1fba2ba08b72ea5e80f85578eaa076ffe3
+  isTemplate: false
+  topics:
+    - arr
+    - audiobook-manager
+    - audiobooks
+    - docker
+    - ebook-manager
+    - ebooks
+    - library-management
+    - metadata
+    - readarr
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 9.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:20.298Z

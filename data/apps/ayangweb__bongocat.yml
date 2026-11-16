@@ -1,0 +1,82 @@
+id: ayangweb__bongocat
+name: BongoCat
+owner: ayangweb
+repo: ayangweb/BongoCat
+url: https://github.com/ayangweb/BongoCat
+homepage: https://github.com/ayangweb/Awesome-BongoCat
+description: 🐱 BongoCat — A cross-platform interactive desktop pet that brings fun to your desktop!
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - tauri
+  - rust
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 24615
+  forks: 1234
+  openIssues: 19
+  pushedAt: 2026-10-28T00:13:07Z
+  createdAt: 2025-03-28T04:50:22Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - NSIS
+    - Just
+    - C
+    - Shell
+  latestRelease:
+    tag: v2.4.1
+    publishedAt: 2026-10-28T00:38:02Z
+  defaultBranch: master
+  headSha: 47a73ed1765b13fdd674ec356d51b5b16a6b5a5b
+  isTemplate: false
+  topics:
+    - bongocat
+    - desktop-app
+    - desktop-pet
+    - linux
+    - macos
+    - windows
+    - cross-platform
+    - pet
+    - bongo-cat
+    - pet-project
+    - rust
+    - tauri
+    - tauri-app
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 0
+    total: 17
+    deps: 990
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 22.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -5
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:37.093Z

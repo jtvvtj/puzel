@@ -1,0 +1,44 @@
+{
+  "name": "pattern-escannord-little-parrot-76",
+  "title": "Patrón Little Parrot",
+  "description": "Patrón de Uiverse.io creado por escannord. Etiquetas: 3d, black, pattern, sphere.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "black",
+    "pattern",
+    "sphere"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternEscannordLittleParrot76",
+  "files": [
+    "pattern-escannord-little-parrot-76.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/escannord/little-parrot-76",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "escannord",
+    "attribution": "From Uiverse.io by escannord"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

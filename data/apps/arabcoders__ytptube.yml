@@ -1,0 +1,77 @@
+id: arabcoders__ytptube
+name: ytptube
+owner: arabcoders
+repo: arabcoders/ytptube
+url: https://github.com/arabcoders/ytptube
+homepage: null
+description: Media download manager, automation interface, and media library preparation layer for yt-dlp
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1067
+  forks: 40
+  openIssues: 0
+  pushedAt: 2026-11-08T18:01:22Z
+  createdAt: 2023-11-24T16:59:47Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Vue
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v2.7.7
+    publishedAt: 2026-11-08T07:57:15Z
+  defaultBranch: dev
+  headSha: be37d717a677d869a78728b8f524ed53af6b0da5
+  isTemplate: false
+  topics:
+    - concurrency
+    - downloader
+    - youtube
+    - yt-dlp
+    - ytptube
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 2
+    deps: 107
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 11.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:58.621Z

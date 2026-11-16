@@ -1,0 +1,56 @@
+id: filamentphp__plugin-skeleton
+name: plugin-skeleton
+owner: filamentphp
+repo: filamentphp/plugin-skeleton
+url: https://github.com/filamentphp/plugin-skeleton
+homepage: null
+description: A package skeleton for developing Filament plugins.
+kind: template
+platforms:
+  - web
+categories: []
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 287
+  forks: 70
+  openIssues: 0
+  pushedAt: 2026-11-12T08:55:46Z
+  createdAt: 2022-01-04T12:04:01Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+  latestRelease: null
+  defaultBranch: 5.x
+  headSha: 8c10f2a15e366101ec7893b92b971b01fba52b44
+  isTemplate: true
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:04.063Z

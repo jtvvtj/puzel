@@ -1,0 +1,72 @@
+id: softwaremill__bootzooka
+name: bootzooka
+owner: softwaremill
+repo: softwaremill/bootzooka
+url: https://github.com/softwaremill/bootzooka
+homepage: https://softwaremill.github.io/bootzooka/
+description: Template project to quickly start developing a Scala-based microservice or web application, with the build & project structure provided
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - angular
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 786
+  forks: 147
+  openIssues: 4
+  pushedAt: 2026-11-14T00:05:21Z
+  createdAt: 2012-10-19T07:54:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Scala
+    - CSS
+    - Mustache
+    - JavaScript
+    - HTML
+  latestRelease: null
+  defaultBranch: master
+  headSha: 3faa017f01b45c2240de6e511e06ecf06a8b9c95
+  isTemplate: true
+  topics:
+    - skeleton
+    - scala
+    - angular
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 667
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:26.878Z

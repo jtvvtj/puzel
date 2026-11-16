@@ -1,0 +1,50 @@
+{
+  "name": "card-gagan-gv-afraid-otter-91",
+  "title": "Tarjeta Afraid Otter",
+  "description": "Tarjeta de Uiverse.io creado por gagan-gv. Etiquetas: card, hover, smooth, about me.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover",
+    "smooth",
+    "about me"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardGaganGvAfraidOtter91",
+  "files": [
+    "card-gagan-gv-afraid-otter-91.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "John Doe"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gagan-gv/afraid-otter-91",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gagan-gv",
+    "attribution": "From Uiverse.io by gagan-gv"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

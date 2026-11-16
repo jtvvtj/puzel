@@ -1,0 +1,54 @@
+{
+  "name": "radar-chart",
+  "title": "Radar Chart",
+  "description": "Multi-axis comparison with polygon or circle grid, filled or outlined",
+  "library": "cnippet",
+  "categories": [
+    "chart",
+    "layout"
+  ],
+  "tags": [
+    "radar chart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadarChart",
+  "files": [
+    "radar-chart.tsx",
+    "chart-utils.ts",
+    "use-media-query.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "cnippet/chart",
+    "cnippet/chart-empty",
+    "cnippet/chart-skeleton",
+    "cnippet/chart-tooltip-presets"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/radar-chart",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

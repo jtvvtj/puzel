@@ -1,0 +1,92 @@
+id: axadrn__shadcn-templ
+name: shadcn-templ
+owner: axadrn
+repo: axadrn/shadcn-templ
+url: https://github.com/axadrn/shadcn-templ
+homepage: https://shadcn-templ.com
+description: A set of beautifully-designed, accessible components and a code distribution platform. Works with Go and templ. Open Source. Open Code.
+kind: app
+platforms:
+  - web
+categories:
+  - mobile-ui
+stack:
+  - go
+  - tailwind
+  - shadcn
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1799
+  forks: 104
+  openIssues: 5
+  pushedAt: 2026-11-11T10:10:51Z
+  createdAt: 2024-10-01T14:40:11Z
+  primaryLanguage: templ
+  languages:
+    - templ
+    - JavaScript
+    - Go
+    - CSS
+    - Go Template
+    - Dockerfile
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-10-30T11:21:45Z
+  defaultBranch: main
+  headSha: 3297df4312b2f3c60b1376d2216ed2e8895a5e85
+  isTemplate: false
+  topics:
+    - go
+    - go-web
+    - golang
+    - golang-library
+    - golang-package
+    - golang-tools
+    - tailwind
+    - tailwind-css
+    - tailwindcss
+    - templ
+    - templating
+    - ui
+    - ui-components
+    - ui-library
+    - uikit
+    - shadcn
+    - shadcn-ui
+    - shadcnui
+    - shadcn-templ
+    - design-system
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 12
+    total: 36
+    deps: 183
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 13
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:31.587Z

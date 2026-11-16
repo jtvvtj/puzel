@@ -1,0 +1,51 @@
+{
+  "name": "input-rashadghzi-smooth-skunk-12",
+  "title": "Campo Smooth Skunk",
+  "description": "Campo de Uiverse.io creado por RashadGhzi. Etiquetas: simple, form, input, hover effect, input effect, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "form",
+    "input",
+    "hover effect",
+    "input effect",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputRashadghziSmoothSkunk12",
+  "files": [
+    "input-rashadghzi-smooth-skunk-12.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Your Label"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/RashadGhzi/smooth-skunk-12",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "RashadGhzi",
+    "attribution": "From Uiverse.io by RashadGhzi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

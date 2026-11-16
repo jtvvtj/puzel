@@ -1,0 +1,114 @@
+{
+  "name": "spark-chart",
+  "title": "Spark Chart",
+  "description": "Mini gráficos sin ejes (área, línea y barras) para KPIs y tablas.",
+  "library": "tremor",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SparkAreaChart",
+  "files": [
+    "spark-chart.tsx",
+    "tremor-utils.ts"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "recharts"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "fill": {
+      "type": "select",
+      "label": "Relleno",
+      "options": [
+        "gradient",
+        "solid",
+        "none"
+      ],
+      "default": "gradient"
+    },
+    "type": {
+      "type": "select",
+      "label": "Tipo",
+      "options": [
+        "default",
+        "stacked",
+        "percent"
+      ],
+      "default": "default"
+    }
+  },
+  "defaultProps": {
+    "data": [
+      {
+        "mes": "Ene",
+        "Ventas": 2890,
+        "Gastos": 2338
+      },
+      {
+        "mes": "Feb",
+        "Ventas": 2756,
+        "Gastos": 2103
+      },
+      {
+        "mes": "Mar",
+        "Ventas": 3322,
+        "Gastos": 2194
+      },
+      {
+        "mes": "Abr",
+        "Ventas": 3470,
+        "Gastos": 2108
+      },
+      {
+        "mes": "May",
+        "Ventas": 3475,
+        "Gastos": 1812
+      },
+      {
+        "mes": "Jun",
+        "Ventas": 3129,
+        "Gastos": 1726
+      },
+      {
+        "mes": "Jul",
+        "Ventas": 3490,
+        "Gastos": 1982
+      },
+      {
+        "mes": "Ago",
+        "Ventas": 2903,
+        "Gastos": 2012
+      }
+    ],
+    "index": "mes",
+    "categories": [
+      "Ventas"
+    ],
+    "className": "h-10 w-36"
+  },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/visualizations/spark-charts",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

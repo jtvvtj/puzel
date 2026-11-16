@@ -1,0 +1,54 @@
+{
+  "name": "market-heatmap",
+  "title": "Market Heatmap",
+  "description": "A squarified treemap sized by market cap and coloured on a diverging change ramp — the market map.",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MarketHeatmap",
+  "files": [
+    "market-heatmap.tsx",
+    "chart-engine.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "height": {
+      "type": "number",
+      "default": 380
+    },
+    "cap": {
+      "type": "number",
+      "default": 6
+    },
+    "title": {
+      "type": "text",
+      "default": "Crypto market map"
+    },
+    "subtitle": {
+      "type": "text",
+      "default": "Top 12 · 24h change · area by market cap"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

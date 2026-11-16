@@ -1,0 +1,75 @@
+id: 0xdps__emailflare
+name: emailflare
+owner: 0xdps
+repo: 0xdps/emailflare
+url: https://github.com/0xdps/emailflare
+homepage: https://emailflare.dev
+description: Self-hosted email sending platform built on Cloudflare Email Sending — REST API, admin UI, templates, domain management, scoped API keys, all in one Docker container.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - email
+stack:
+  - hono
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 269
+  forks: 40
+  openIssues: 1
+  pushedAt: 2026-11-12T12:10:40Z
+  createdAt: 2026-04-18T10:06:10Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Astro
+    - JavaScript
+    - CSS
+    - Just
+    - Shell
+  latestRelease: null
+  defaultBranch: trunk
+  headSha: 85cecbee97554646c4ac7a7934f4b21e28150446
+  isTemplate: false
+  topics:
+    - cloudflare
+    - docker
+    - email
+    - email-api
+    - hono
+    - open-source
+    - react-email
+    - self-hosted
+    - transactional-email
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:43.936Z

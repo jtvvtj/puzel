@@ -1,0 +1,78 @@
+id: needsbuilder__easyclaw
+name: easyclaw
+owner: needsbuilder
+repo: needsbuilder/easyclaw
+url: https://github.com/needsbuilder/easyclaw
+homepage: https://easyclaw.kr
+description: Unofficial desktop installer for the OpenClaw AI agent on macOS and Windows. Sets up Node.js, WSL (Windows) and OpenClaw without terminal commands. Not affiliated with or endorsed by the OpenClaw project.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 132
+  forks: 35
+  openIssues: 7
+  pushedAt: 2026-10-18T21:35:15Z
+  createdAt: 2026-02-17T08:11:52Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v1.3.43
+    publishedAt: 2026-05-22T11:46:39Z
+  defaultBranch: main
+  headSha: 2620fef965d99d95eaf18dc7ae690476dc417267
+  isTemplate: false
+  topics:
+    - ai-agent
+    - desktop-app
+    - electron
+    - installer
+    - macos
+    - react
+    - tailwindcss
+    - telegram-bot
+    - typescript
+    - windows
+    - openclaw
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 3.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:52:16.703Z

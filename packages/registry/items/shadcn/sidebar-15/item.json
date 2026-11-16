@@ -1,0 +1,59 @@
+{
+  "name": "sidebar-15",
+  "title": "Sidebar 15",
+  "description": "Barras laterales a la izquierda y a la derecha.",
+  "library": "shadcn",
+  "categories": [
+    "navigation",
+    "layout",
+    "dashboard"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sidebar15",
+  "files": [
+    "sidebar-15.tsx",
+    "calendars.tsx",
+    "date-picker.tsx",
+    "nav-favorites.tsx",
+    "nav-main.tsx",
+    "nav-secondary.tsx",
+    "nav-user.tsx",
+    "nav-workspaces.tsx",
+    "sidebar-left.tsx",
+    "sidebar-right.tsx",
+    "team-switcher.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/sidebar",
+    "shadcn/breadcrumb",
+    "shadcn/separator",
+    "shadcn/popover",
+    "shadcn/collapsible",
+    "shadcn/dropdown-menu",
+    "shadcn/calendar",
+    "shadcn/avatar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 720,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.shadcn.com/blocks#sidebar-15",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "shadcn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

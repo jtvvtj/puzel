@@ -1,0 +1,70 @@
+{
+  "name": "scroller",
+  "title": "Scroller",
+  "description": "Componente Scroller de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Scroller",
+  "files": [
+    "scroller.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "number",
+      "default": 40
+    },
+    "offset": {
+      "type": "number",
+      "default": 0
+    },
+    "asChild": {
+      "type": "boolean"
+    },
+    "withNavigation": {
+      "type": "boolean",
+      "default": false
+    },
+    "scrollStep": {
+      "type": "number",
+      "default": 40
+    },
+    "scrollTriggerMode": {
+      "type": "select",
+      "options": [
+        "press",
+        "hover",
+        "click"
+      ],
+      "default": "press"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/scroller",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

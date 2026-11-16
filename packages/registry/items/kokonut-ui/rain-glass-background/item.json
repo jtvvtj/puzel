@@ -1,0 +1,55 @@
+{
+  "name": "rain-glass-background",
+  "title": "Rain Glass Background",
+  "description": "A hero seen through a rainy window. Drops gather and run, each a tiny lens on the view, and dragging wipes the fog off the glass.",
+  "library": "kokonut-ui",
+  "categories": [
+    "hero",
+    "background",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RainGlassBackground",
+  "files": [
+    "rain-glass-background.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "src": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "rain": {
+      "type": "number"
+    },
+    "interactive": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/rain-glass-background",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

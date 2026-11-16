@@ -1,0 +1,84 @@
+id: marmelab__react-admin
+name: react-admin
+owner: marmelab
+repo: marmelab/react-admin
+url: https://github.com/marmelab/react-admin
+homepage: http://marmelab.com/react-admin
+description: A frontend Framework for single-page applications on top of REST/GraphQL APIs, using TypeScript, React and Material Design
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - react
+  - graphql
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 26992
+  forks: 5473
+  openIssues: 42
+  pushedAt: 2026-11-13T16:03:22Z
+  createdAt: 2016-07-13T07:58:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Makefile
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v5.15.7
+    publishedAt: 2026-11-13T16:03:09Z
+  defaultBranch: master
+  headSha: f466cf73330d1458c9e371c5a7bce2659ede5817
+  isTemplate: false
+  topics:
+    - material-ui
+    - react
+    - frontend-framework
+    - rest
+    - admin
+    - admin-dashboard
+    - single-page-app
+    - admin-on-rest
+    - react-admin
+    - reactjs
+    - admin-ui
+    - graphql
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 9
+    deps: 2370
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 22.8
+  recency: 20
+  scorecard: 7.7
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:35.806Z

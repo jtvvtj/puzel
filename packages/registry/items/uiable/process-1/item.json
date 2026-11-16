@@ -1,0 +1,69 @@
+{
+  "name": "process-1",
+  "title": "Process 1",
+  "description": "Process 1 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "process"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Process1",
+  "files": [
+    "process-1.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "theme": {
+      "type": "select",
+      "options": [
+        "light",
+        "dark"
+      ]
+    },
+    "eyebrowStyle": {
+      "type": "select",
+      "options": [
+        "text",
+        "pill"
+      ]
+    },
+    "marker": {
+      "type": "select",
+      "options": [
+        "icon",
+        "number"
+      ]
+    },
+    "align": {
+      "type": "select",
+      "options": [
+        "center",
+        "start"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

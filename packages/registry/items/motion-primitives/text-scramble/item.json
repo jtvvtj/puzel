@@ -1,0 +1,65 @@
+{
+  "name": "text-scramble",
+  "title": "Text Scramble",
+  "description": "A component that creates a scrambling text effect during transitions.",
+  "library": "motion-primitives",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextScramble",
+  "files": [
+    "text-scramble.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "duration": {
+      "type": "number",
+      "label": "Duración (s)",
+      "default": 0.8
+    },
+    "speed": {
+      "type": "number",
+      "label": "Velocidad",
+      "default": 0.04
+    },
+    "characterSet": {
+      "type": "text",
+      "label": "Caracteres"
+    },
+    "trigger": {
+      "type": "boolean",
+      "label": "Activar",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/text-scramble",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

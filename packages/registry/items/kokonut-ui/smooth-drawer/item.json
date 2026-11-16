@@ -1,0 +1,67 @@
+{
+  "name": "smooth-drawer",
+  "title": "Smooth Drawer",
+  "description": "Checkout bottom sheet on Vaul snap points, peeking at the total and dragging up for details.",
+  "library": "kokonut-ui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SmoothDrawer",
+  "files": [
+    "smooth-drawer.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/drawer"
+  ],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "taxRate": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "text"
+    },
+    "triggerLabel": {
+      "type": "text"
+    },
+    "confirmLabel": {
+      "type": "text"
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/smooth-drawer",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

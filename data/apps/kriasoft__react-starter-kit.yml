@@ -1,0 +1,101 @@
+id: kriasoft__react-starter-kit
+name: react-starter-kit
+owner: kriasoft
+repo: kriasoft/react-starter-kit
+url: https://github.com/kriasoft/react-starter-kit
+homepage: https://reactstarter.com
+description: Modern React starter kit with Bun, TypeScript, Tailwind CSS, tRPC, Stripe, and Cloudflare Workers. Production-ready monorepo for building fast web apps.
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - saas
+  - auth
+stack:
+  - astro
+  - react
+  - hono
+  - trpc
+  - drizzle
+  - graphql
+  - tailwind
+  - shadcn
+  - stripe
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-saas-boilerplates
+  - github-search
+metrics:
+  stars: 23717
+  forks: 4193
+  openIssues: 6
+  pushedAt: 2026-11-09T04:14:46Z
+  createdAt: 2014-04-16T13:08:18Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Astro
+    - HCL
+    - CSS
+    - PLpgSQL
+    - HTML
+  latestRelease:
+    tag: v0.4.0
+    publishedAt: 2015-08-28T17:26:35Z
+  defaultBranch: main
+  headSha: dbdb0d4991bbaae1671ff62180089f2733dd406a
+  isTemplate: true
+  topics:
+    - react
+    - boilerplate
+    - nodejs
+    - starter-kit
+    - typescript
+    - template
+    - cloudflare
+    - vite
+    - hono
+    - trpc
+    - shadcn-ui
+    - tailwindcss
+    - better-auth
+    - bun
+    - cloudflare-workers
+    - drizzle-orm
+    - tanstack-router
+    - saas
+    - neon
+    - gcp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.5
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 1
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 91
+scoreBreakdown:
+  stars: 22.3
+  recency: 20
+  scorecard: 11.3
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:49.083Z

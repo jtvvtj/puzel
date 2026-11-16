@@ -1,0 +1,49 @@
+{
+  "name": "progressive-blur",
+  "title": "Progressive Blur",
+  "description": "Layered backdrop-blur overlay that progressively fades content at container edges",
+  "library": "cnippet",
+  "categories": [
+    "background",
+    "scroll",
+    "effect"
+  ],
+  "tags": [
+    "scroll animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ProgressiveBlur",
+  "files": [
+    "progressive-blur.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "blurLayers": {
+      "type": "number"
+    },
+    "blurIntensity": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/progressive-blur",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

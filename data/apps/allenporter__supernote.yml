@@ -1,0 +1,68 @@
+id: allenporter__supernote
+name: supernote
+owner: allenporter
+repo: allenporter/supernote
+url: https://github.com/allenporter/supernote
+homepage: https://allenporter.github.io/supernote/
+description: "Personal Knowledge Management Hub for Supernote: parse notebooks, self-host services, and unlock AI insights."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - ai
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 86
+  forks: 35
+  openIssues: 56
+  pushedAt: 2026-11-13T14:59:03Z
+  createdAt: 2025-11-04T15:21:27Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - Shell
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: 0.24.0
+    publishedAt: 2026-10-26T04:52:44Z
+  defaultBranch: main
+  headSha: 5b04dc69875be17163afff53bdbda8b02c3ecd72
+  isTemplate: false
+  topics:
+    - self-hosted
+    - supernote
+    - supernote-planner
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:52.338Z

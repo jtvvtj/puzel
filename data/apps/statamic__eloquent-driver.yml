@@ -1,0 +1,63 @@
+id: statamic__eloquent-driver
+name: eloquent-driver
+owner: statamic
+repo: statamic/eloquent-driver
+url: https://github.com/statamic/eloquent-driver
+homepage: https://statamic.dev/tips/storing-content-in-a-database
+description: Provides support for storing your Statamic data in a database, rather than flat files.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - laravel
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 129
+  forks: 100
+  openIssues: 9
+  pushedAt: 2026-11-13T22:48:17Z
+  createdAt: 2020-09-29T17:39:46Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+  latestRelease:
+    tag: v5.13.0
+    publishedAt: 2026-11-13T21:16:03Z
+  defaultBranch: 5.x
+  headSha: e31b27632a104b21eef6f34464c57b59fa0a29ad
+  isTemplate: false
+  topics:
+    - laravel
+    - statamic
+    - eloquent
+    - database
+    - cms
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 3.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:07:28.734Z

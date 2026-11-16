@@ -1,0 +1,48 @@
+{
+  "name": "checkbox-timbar09-popular-bulldog-40",
+  "title": "Checkbox Popular Bulldog",
+  "description": "Checkbox de Uiverse.io creado por Timbar09. Etiquetas: checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxTimbar09PopularBulldog40",
+  "files": [
+    "checkbox-timbar09-popular-bulldog-40.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Check box."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Timbar09/popular-bulldog-40",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Timbar09",
+    "attribution": "From Uiverse.io by Timbar09"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

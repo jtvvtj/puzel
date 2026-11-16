@@ -1,0 +1,49 @@
+{
+  "name": "sleep-tracker",
+  "title": "Sleep Tracker",
+  "description": "An elegant sleep tracker for your use",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "chart"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SleepTracker",
+  "files": [
+    "sleep-tracker.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "animata/bar-chart"
+  ],
+  "props": {
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/sleep-tracker",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (AdashBaral)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

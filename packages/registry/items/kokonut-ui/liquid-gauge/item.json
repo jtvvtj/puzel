@@ -1,0 +1,58 @@
+{
+  "name": "liquid-gauge",
+  "title": "Liquid Gauge",
+  "description": "A usage meter filled with liquid that sloshes, ripples and bubbles, built with React and a wave simulation.",
+  "library": "kokonut-ui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LiquidGauge",
+  "files": [
+    "liquid-gauge.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "value": {
+      "type": "number"
+    },
+    "defaultValue": {
+      "type": "number"
+    },
+    "readOnly": {
+      "type": "boolean"
+    },
+    "label": {
+      "type": "text"
+    },
+    "total": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "text"
+    },
+    "warnAt": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/liquid-gauge",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

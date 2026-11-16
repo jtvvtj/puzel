@@ -1,0 +1,47 @@
+{
+  "name": "notification-yaya12085-smooth-seahorse-63",
+  "title": "Notificación Smooth Seahorse",
+  "description": "Notificación de Uiverse.io creado por Yaya12085. Etiquetas: notification.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "notification"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "NotificationYaya12085SmoothSeahorse63",
+  "files": [
+    "notification-yaya12085-smooth-seahorse-63.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Next"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Yaya12085/smooth-seahorse-63",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Yaya12085",
+    "attribution": "From Uiverse.io by Yaya12085"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

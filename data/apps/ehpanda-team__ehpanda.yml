@@ -1,0 +1,72 @@
+id: ehpanda-team__ehpanda
+name: EhPanda
+owner: EhPanda-Team
+repo: EhPanda-Team/EhPanda
+url: https://github.com/EhPanda-Team/EhPanda
+homepage: https://ehpanda.app
+description: An unofficial E-Hentai App for iOS built with SwiftUI & TCA.
+kind: app
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: MIT
+sources:
+  - open-source-ios-apps
+  - awesome-flutter
+metrics:
+  stars: 4054
+  forks: 263
+  openIssues: 19
+  pushedAt: 2026-11-13T15:36:40Z
+  createdAt: 2020-10-28T14:32:59Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Python
+    - jq
+    - Objective-C
+    - CSS
+  latestRelease:
+    tag: 3.0.0
+    publishedAt: 2026-11-12T18:13:21Z
+  defaultBranch: main
+  headSha: 4d98daab0c12262dc54d70120d0fad1301a3d7ab
+  isTemplate: false
+  topics:
+    - swiftui
+    - swift-composable-architecture
+    - ehviewer
+    - doujinshi
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 30
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:41:50.077Z

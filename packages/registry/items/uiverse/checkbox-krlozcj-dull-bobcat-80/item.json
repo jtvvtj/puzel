@@ -1,0 +1,42 @@
+{
+  "name": "checkbox-krlozcj-dull-bobcat-80",
+  "title": "Checkbox Dull Bobcat",
+  "description": "Checkbox de Uiverse.io creado por krlozCJ. Etiquetas: checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxKrlozcjDullBobcat80",
+  "files": [
+    "checkbox-krlozcj-dull-bobcat-80.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/krlozCJ/dull-bobcat-80",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "krlozCJ",
+    "attribution": "From Uiverse.io by krlozCJ"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

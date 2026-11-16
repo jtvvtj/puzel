@@ -1,0 +1,46 @@
+{
+  "name": "loader-isfan4ik-nice-mouse-77",
+  "title": "Loader Nice Mouse",
+  "description": "Loader de Uiverse.io creado por isfan4ik. Etiquetas: red, green, pink, loader, effect loader, loading animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "red",
+    "green",
+    "pink",
+    "loader",
+    "effect loader",
+    "loading animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderIsfan4ikNiceMouse77",
+  "files": [
+    "loader-isfan4ik-nice-mouse-77.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/isfan4ik/nice-mouse-77",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "isfan4ik",
+    "attribution": "From Uiverse.io by isfan4ik"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

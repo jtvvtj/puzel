@@ -1,0 +1,51 @@
+{
+  "name": "survey-card",
+  "title": "Survey Card",
+  "description": "Componente \"Survey Card\" de Animata (card).",
+  "library": "animata",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SurveyCard",
+  "files": [
+    "survey-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "width": {
+      "type": "number",
+      "label": "Ancho",
+      "default": 250
+    },
+    "surveyTitle": {
+      "type": "text",
+      "label": "Survey Title",
+      "default": "¿Encuesta Pokémon?"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/survey-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

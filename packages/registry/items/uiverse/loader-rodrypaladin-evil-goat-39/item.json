@@ -1,0 +1,48 @@
+{
+  "name": "loader-rodrypaladin-evil-goat-39",
+  "title": "Loader Evil Goat",
+  "description": "Loader de Uiverse.io creado por Rodrypaladin. Etiquetas: animation, red, loading, loader, modern, creative, multicolor, bounce animation.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "red",
+    "loading",
+    "loader",
+    "modern",
+    "creative",
+    "multicolor",
+    "bounce animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderRodrypaladinEvilGoat39",
+  "files": [
+    "loader-rodrypaladin-evil-goat-39.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Rodrypaladin/evil-goat-39",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Rodrypaladin",
+    "attribution": "From Uiverse.io by Rodrypaladin"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

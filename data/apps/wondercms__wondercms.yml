@@ -1,0 +1,83 @@
+id: wondercms__wondercms
+name: wondercms
+owner: WonderCMS
+repo: WonderCMS/wondercms
+url: https://github.com/WonderCMS/wondercms
+homepage: https://wondercms.com
+description: Fast and small flat file CMS (5 files). Built with PHP, JSON database.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - landing
+  - blog-cms
+  - analytics
+stack: []
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 747
+  forks: 169
+  openIssues: 0
+  pushedAt: 2026-11-02T00:04:00Z
+  createdAt: 2013-12-15T13:27:38Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - CSS
+    - Shell
+  latestRelease:
+    tag: 3.7.2
+    publishedAt: 2026-11-01T19:06:54Z
+  defaultBranch: main
+  headSha: 91c2cd10cd4921f937cb5f77ebe1305d86209a2a
+  isTemplate: false
+  topics:
+    - php
+    - flat-file
+    - content-management-system
+    - fast
+    - simple
+    - lightweight
+    - small
+    - flatfilecms
+    - no-database
+    - cms
+    - landing-page-builder
+    - simple-website-builder
+    - simple-website
+    - blog
+    - website-builder
+    - flat-file-cms
+    - content-management
+    - wondercms
+    - file
+    - flat
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 9.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:56.950Z

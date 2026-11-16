@@ -1,0 +1,57 @@
+{
+  "name": "button-31",
+  "title": "Button with keyboard shortcut indicator",
+  "description": "Particle de Button de coss ui.",
+  "library": "coss",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "button",
+    "kbd",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Button31",
+  "files": [
+    "p-button-31.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/kbd"
+  ],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Imprimir"
+    },
+    "shortcutKey": {
+      "type": "text",
+      "label": "Tecla del atajo",
+      "default": "P"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

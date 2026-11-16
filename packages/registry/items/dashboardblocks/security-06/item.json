@@ -1,0 +1,62 @@
+{
+  "name": "security-06",
+  "title": "Security 06",
+  "description": "A single sign-on connection with details to copy into your identity provider, verified domains, and a switch to require it.",
+  "library": "dashboardblocks",
+  "categories": [
+    "toggle",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Security6",
+  "files": [
+    "security-06.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/option-select",
+    "dashboardblocks/settings",
+    "shadcn/button",
+    "shadcn/input",
+    "shadcn/switch",
+    "shadcn/textarea"
+  ],
+  "props": {
+    "acsUrl": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "enforced": {
+      "type": "boolean"
+    },
+    "entityId": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

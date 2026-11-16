@@ -1,0 +1,43 @@
+{
+  "name": "input-onlycodechannel-ugly-penguin-43",
+  "title": "Campo Ugly Penguin",
+  "description": "Campo de Uiverse.io creado por OnlyCodeChannel. Etiquetas: input, search, search bar.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "search",
+    "search bar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputOnlycodechannelUglyPenguin43",
+  "files": [
+    "input-onlycodechannel-ugly-penguin-43.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/OnlyCodeChannel/ugly-penguin-43",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "OnlyCodeChannel",
+    "attribution": "From Uiverse.io by OnlyCodeChannel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

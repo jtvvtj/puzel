@@ -1,0 +1,95 @@
+id: ike-li__claude-chat-mobile
+name: claude-chat-mobile
+owner: Ike-li
+repo: Ike-li/claude-chat-mobile
+url: https://github.com/Ike-li/claude-chat-mobile
+homepage: https://ccm.osolee.cc.cd/
+description: Self-hosted mobile web chat UI for Claude Code — drive your real local claude CLI from your phone. Same CLAUDE.md, MCP, skills, login; any gateway or API key.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - chat
+  - ai
+  - files
+stack:
+  - express
+  - tailwind
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 56
+  forks: 5
+  openIssues: 0
+  pushedAt: 2026-11-13T16:05:36Z
+  createdAt: 2026-06-17T09:06:37Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Swift
+    - HTML
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v1.14.0
+    publishedAt: 2026-11-03T07:29:59Z
+  defaultBranch: master
+  headSha: 84edc00209a23f6103f50335caf8e53bf9cd73ea
+  isTemplate: false
+  topics:
+    - agent-sdk
+    - anthropic
+    - claude-code
+    - mobile
+    - pwa
+    - self-hosted
+    - ai
+    - claude
+    - cli
+    - llm
+    - remote-development
+    - websocket
+    - chat-ui
+    - claude-cli
+    - remote-access
+    - ai-agent
+    - coding-agent
+    - mobile-web
+    - nodejs
+    - web-ui
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 8
+    deps: 288
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 0.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:44.357Z

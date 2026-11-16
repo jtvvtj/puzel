@@ -1,0 +1,79 @@
+id: caigee-cmd__cli2api
+name: cli2api
+owner: caigee-cmd
+repo: caigee-cmd/cli2api
+url: https://github.com/caigee-cmd/cli2api
+homepage: null
+description: Self-hosted OpenAI-compatible API for Qoder CLI login,workbuddy, with SQLite multi-account routing
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - ai
+  - auth
+stack:
+  - react
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 306
+  forks: 56
+  openIssues: 13
+  pushedAt: 2026-11-13T13:20:04Z
+  createdAt: 2026-08-21T10:10:18Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Python
+    - Shell
+  latestRelease:
+    tag: v0.7.33
+    publishedAt: 2026-11-13T05:52:41Z
+  defaultBranch: main
+  headSha: b341888d00cd0799e797328d43a7909b80c10dfd
+  isTemplate: false
+  topics:
+    - api-proxy
+    - docker
+    - golang
+    - oauth
+    - openai-compatible
+    - qoder
+    - react
+    - self-hosted
+    - sqlite
+    - sse
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:29.478Z

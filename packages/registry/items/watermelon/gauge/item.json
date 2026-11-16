@@ -1,0 +1,119 @@
+{
+  "name": "gauge",
+  "title": "Gauge",
+  "description": "Componente Gauge de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Gauge",
+  "files": [
+    "gauge.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "value": {
+      "type": "number"
+    },
+    "gapPercent": {
+      "type": "number"
+    },
+    "strokeWidth": {
+      "type": "number"
+    },
+    "equal": {
+      "type": "boolean"
+    },
+    "showValue": {
+      "type": "boolean"
+    },
+    "showPercentage": {
+      "type": "boolean"
+    },
+    "gradient": {
+      "type": "boolean"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "color": {
+      "type": "color"
+    },
+    "opacity": {
+      "type": "number"
+    },
+    "label": {
+      "type": "text"
+    },
+    "gaugeType": {
+      "type": "select",
+      "options": [
+        "full",
+        "half",
+        "quarter"
+      ]
+    },
+    "length": {
+      "type": "number"
+    },
+    "step": {
+      "type": "number"
+    },
+    "delay": {
+      "type": "number"
+    },
+    "svgClassName": {
+      "type": "text"
+    },
+    "primaryClassName": {
+      "type": "text"
+    },
+    "secondaryClassName": {
+      "type": "text"
+    },
+    "textClassName": {
+      "type": "text"
+    },
+    "labelClassName": {
+      "type": "text"
+    },
+    "unit": {
+      "type": "text"
+    },
+    "min": {
+      "type": "number"
+    },
+    "max": {
+      "type": "number"
+    },
+    "tickMarks": {
+      "type": "boolean"
+    },
+    "glowEffect": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

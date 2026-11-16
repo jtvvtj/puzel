@@ -1,0 +1,75 @@
+id: fitlab-ai__agent-infra
+name: agent-infra
+owner: fitlab-ai
+repo: fitlab-ai/agent-infra
+url: https://github.com/fitlab-ai/agent-infra
+homepage: null
+description: Collaboration infrastructure for AI coding agents | AI 编程代理的协作基础设施
+kind: template
+platforms:
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 88
+  forks: 5
+  openIssues: 23
+  pushedAt: 2026-11-13T23:54:33Z
+  createdAt: 2026-03-06T02:06:22Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Dockerfile
+    - Python
+    - Tape
+  latestRelease:
+    tag: v0.12.4
+    publishedAt: 2026-11-13T05:22:26Z
+  defaultBranch: main
+  headSha: 44137643aeee71e581ae3a282843cae8b8d1cbb7
+  isTemplate: false
+  topics:
+    - ai
+    - ai-collaboration
+    - claude-code
+    - cli
+    - codex
+    - developer-tools
+    - multi-agent
+    - opencode
+    - template
+    - agentic-development
+    - loop-engineering
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:50:50.107Z

@@ -1,0 +1,43 @@
+{
+  "name": "mist-testimonials-4",
+  "title": "Testimonios 4 (Mist)",
+  "description": "Bloque \"Testimonials 4\" del kit Mist de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "testimonial"
+  ],
+  "tags": [
+    "tailark",
+    "mist",
+    "block",
+    "testimonials"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TestimonialSection",
+  "files": [
+    "four.tsx",
+    "next-image.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailark.com/mist/testimonials",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,46 @@
+{
+  "name": "choicebox",
+  "title": "Choicebox",
+  "description": "Choiceboxes are a great way to show radio or checkbox options with a card style.",
+  "library": "kibo-ui",
+  "categories": [
+    "toggle",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Choicebox",
+  "files": [
+    "choicebox.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/field",
+    "shadcn/radio-group"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/choicebox",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

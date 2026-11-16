@@ -1,0 +1,52 @@
+{
+  "name": "hero-3",
+  "title": "Hero 3",
+  "description": "Hero de Mamba UI (componente hero3), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "hero"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "hero"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero3",
+  "files": [
+    "hero-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Build it with Mamba"
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Join the waitlist"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/hero",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

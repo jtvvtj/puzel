@@ -1,0 +1,62 @@
+{
+  "name": "date-range-picker",
+  "title": "Date Range Picker",
+  "description": "Date range picker with presets, dual calendars, and customizable options",
+  "library": "boldkit",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DateRangePicker",
+  "files": [
+    "date-range-picker.tsx"
+  ],
+  "dependencies": [
+    "date-fns",
+    "lucide-react",
+    "react-day-picker"
+  ],
+  "registryDependencies": [
+    "boldkit/button",
+    "boldkit/calendar",
+    "boldkit/popover"
+  ],
+  "props": {
+    "showPresets": {
+      "type": "boolean"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "align": {
+      "type": "select",
+      "options": [
+        "start",
+        "center",
+        "end"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/date-range-picker",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

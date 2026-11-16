@@ -1,0 +1,45 @@
+{
+  "name": "card-mrez321-slippery-owl-0",
+  "title": "Tarjeta Slippery Owl",
+  "description": "Tarjeta de Uiverse.io creado por MRez321. Etiquetas: hover, animated, floating, div, eye.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "hover",
+    "animated",
+    "floating",
+    "div",
+    "eye"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardMrez321SlipperyOwl0",
+  "files": [
+    "card-mrez321-slippery-owl-0.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MRez321/slippery-owl-0",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MRez321",
+    "attribution": "From Uiverse.io by MRez321"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

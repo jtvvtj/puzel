@@ -1,0 +1,83 @@
+id: zen4-bit__proxima
+name: Proxima
+owner: Zen4-bit
+repo: Zen4-bit/Proxima
+url: https://github.com/Zen4-bit/Proxima
+homepage: https://www.proximamcp.in/
+description: Multi-AI MCP Server - Connect ChatGPT, Claude, Gemini & Perplexity to your coding tools without any API
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+stack:
+  - electron
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1210
+  forks: 170
+  openIssues: 15
+  pushedAt: 2026-10-16T16:59:17Z
+  createdAt: 2026-02-02T07:53:46Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - HTML
+    - CSS
+    - NSIS
+    - Shell
+  latestRelease:
+    tag: v5.5.0
+    publishedAt: 2026-10-16T16:59:17Z
+  defaultBranch: main
+  headSha: 0e92241847c40d1c3b26b6785ab43dc8710888aa
+  isTemplate: false
+  topics:
+    - agent
+    - agents
+    - ai-agents
+    - ai-tools
+    - byok
+    - chatgpt
+    - claude
+    - devloper-tools
+    - electron
+    - gemini
+    - llm-agent
+    - llm-tools
+    - llms
+    - mcp
+    - mcp-server
+    - mcp-servers
+    - mcp-tools
+    - multi-agent
+    - multimodal
+    - perplexity
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 11.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:12.219Z

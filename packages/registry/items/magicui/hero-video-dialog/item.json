@@ -1,0 +1,43 @@
+{
+  "name": "hero-video-dialog",
+  "title": "Hero Video Dialog",
+  "description": "A hero video dialog component.",
+  "library": "magicui",
+  "categories": [
+    "hero",
+    "media",
+    "dialog"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HeroVideoDialog",
+  "files": [
+    "hero-video-dialog.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/hero-video-dialog",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

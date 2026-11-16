@@ -1,0 +1,78 @@
+id: lscambo13__elegantfin
+name: ElegantFin
+owner: lscambo13
+repo: lscambo13/ElegantFin
+url: https://github.com/lscambo13/ElegantFin
+homepage: null
+description: A Jellyfin theme inspired from Jellyseerr. This theme improves the overall look and experience with various little fixes to the UI/UX.
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories: []
+stack:
+  - kotlin-android
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2269
+  forks: 133
+  openIssues: 14
+  pushedAt: 2026-11-05T03:01:28Z
+  createdAt: 2024-12-01T10:55:03Z
+  primaryLanguage: CSS
+  languages:
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v26.09.05
+    publishedAt: 2026-09-04T13:00:18Z
+  defaultBranch: main
+  headSha: 135d5bd73ba95d8f8641df501790fd0ff266d554
+  isTemplate: false
+  topics:
+    - android-app
+    - css
+    - custom-css
+    - design
+    - elegant
+    - jellyfin
+    - jellyfin-client
+    - jellyfin-theme
+    - jellyfin-web
+    - jellyseerr
+    - mod
+    - modern
+    - self-hosted
+    - theme
+    - ui
+    - ux
+    - elegant-theme
+    - elegantfin
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:22.098Z

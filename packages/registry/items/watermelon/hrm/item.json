@@ -1,0 +1,60 @@
+{
+  "name": "hrm",
+  "title": "Hrm",
+  "description": "Componente Hrm de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "IconRail",
+  "files": [
+    "hrm.tsx",
+    "dashboardLayout.tsx",
+    "dashboardView.tsx",
+    "data.ts",
+    "employee-table.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "next-themes",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "watermelon/avatar",
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/chart",
+    "watermelon/collapsible",
+    "watermelon/dropdown-menu",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/popover",
+    "watermelon/select",
+    "watermelon/sheet",
+    "watermelon/table",
+    "watermelon/tabs",
+    "watermelon/tooltip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

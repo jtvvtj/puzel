@@ -1,0 +1,52 @@
+{
+  "name": "call-to-action-2",
+  "title": "CTA 2",
+  "description": "CTA de Mamba UI (componente cta2), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "cta"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "call-to-action"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CallToAction2",
+  "files": [
+    "call-to-action-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Master Cleanse Reliac Heirloom"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Hic eligendi necessitatibus quod quia"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/call-to-action",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

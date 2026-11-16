@@ -1,0 +1,49 @@
+{
+  "name": "button-andrew-demchenk0-swift-octopus-68",
+  "title": "Botón Swift Octopus",
+  "description": "Botón de Uiverse.io creado por andrew-demchenk0. Etiquetas: icon, button, archive.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "button",
+    "archive"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAndrewDemchenk0SwiftOctopus68",
+  "files": [
+    "button-andrew-demchenk0-swift-octopus-68.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Archive"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/andrew-demchenk0/swift-octopus-68",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "andrew-demchenk0",
+    "attribution": "From Uiverse.io by andrew-demchenk0"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

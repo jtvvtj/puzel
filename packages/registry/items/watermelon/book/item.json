@@ -1,0 +1,113 @@
+{
+  "name": "book",
+  "title": "Book",
+  "description": "Componente Book de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Book",
+  "files": [
+    "book.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "color": {
+      "type": "color"
+    },
+    "textColor": {
+      "type": "color"
+    },
+    "texture": {
+      "type": "boolean"
+    },
+    "depth": {
+      "type": "number"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "simple",
+        "hardcover",
+        "notebook"
+      ]
+    },
+    "width": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "spineText": {
+      "type": "text"
+    },
+    "bookmark": {
+      "type": "boolean"
+    },
+    "bookmarkColor": {
+      "type": "color"
+    },
+    "animation": {
+      "type": "select",
+      "options": [
+        "hover",
+        "float",
+        "pulse",
+        "flip",
+        "none"
+      ]
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ]
+    },
+    "orientation": {
+      "type": "select",
+      "options": [
+        "portrait",
+        "landscape"
+      ]
+    },
+    "pages": {
+      "type": "number"
+    },
+    "author": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

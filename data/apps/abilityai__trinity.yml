@@ -1,0 +1,93 @@
+id: abilityai__trinity
+name: trinity
+owner: Abilityai
+repo: Abilityai/trinity
+url: https://github.com/Abilityai/trinity
+homepage: https://www.ability.ai/trinity
+description: Self-hosted AI Agents Platform for AI Native companies. Claude Code, Codex, Gemini, OpenCode agents. Apache 2.0.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - vue
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 767
+  forks: 154
+  openIssues: 757
+  pushedAt: 2026-11-14T00:27:31Z
+  createdAt: 2025-12-10T19:58:27Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Vue
+    - TypeScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-10-20T19:43:12Z
+  defaultBranch: main
+  headSha: f70ebf6f231a981b032a965e3cc89a97f7ea6635
+  isTemplate: false
+  topics:
+    - agent-orchestration
+    - agent-runtime
+    - agentic-ai
+    - ai-agent
+    - ai-agents
+    - ai-governance
+    - ai-observability
+    - anthropic
+    - autonomous-agents
+    - claude
+    - claude-code
+    - llm
+    - llm-observability
+    - llmops
+    - mcp
+    - mcp-server
+    - model-context-protocol
+    - multi-agent
+    - observability
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 12
+    deps: 719
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.9
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:20.299Z

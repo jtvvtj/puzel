@@ -1,0 +1,76 @@
+id: igniterealtime__openfire
+name: Openfire
+owner: igniterealtime
+repo: igniterealtime/Openfire
+url: https://github.com/igniterealtime/Openfire
+homepage: https://igniterealtime.org/projects/openfire/
+description: An XMPP server licensed under the Open Source Apache License.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3074
+  forks: 1398
+  openIssues: 0
+  pushedAt: 2026-11-11T19:42:57Z
+  createdAt: 2014-04-07T09:12:33Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - HTML
+    - CSS
+    - Shell
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v5.1.2
+    publishedAt: 2026-08-17T12:52:07Z
+  defaultBranch: main
+  headSha: 95e475f0052972a641a36e36eff3e7d206af5b4a
+  isTemplate: false
+  topics:
+    - openfire
+    - xmpp
+    - xmpp-server
+    - java
+    - collaboration
+    - jabber
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 3.6
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 1
+    deps: 75
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 5.4
+  ci: 2
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:00.138Z

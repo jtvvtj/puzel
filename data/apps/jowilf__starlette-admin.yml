@@ -1,0 +1,75 @@
+id: jowilf__starlette-admin
+name: starlette-admin
+owner: jowilf
+repo: jowilf/starlette-admin
+url: https://github.com/jowilf/starlette-admin
+homepage: https://jowilf.github.io/starlette-admin/
+description: Fast, beautiful and extensible administrative interface framework for FastApi & Starlette applications
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - fastapi
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1072
+  forks: 103
+  openIssues: 11
+  pushedAt: 2026-11-13T04:20:14Z
+  createdAt: 2022-08-29T15:22:50Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: 1.0.3
+    publishedAt: 2026-10-24T08:44:35Z
+  defaultBranch: main
+  headSha: 0390b0b8fea2773c204590fe6209974f4cb04b14
+  isTemplate: false
+  topics:
+    - fastapi
+    - mongoengine
+    - sqlalchemy
+    - starlette
+    - admin
+    - admin-dashboard
+    - datatables
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 25
+    total: 63
+    deps: 196
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:39.491Z

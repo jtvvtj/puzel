@@ -1,0 +1,19 @@
+/* Tokens de styles/globals.css de Animata (MIT) que usa este item; animaciones con prefijo anm- */
+@theme {
+  --animate-anm-pop-blob: anm-pop-blob 4s infinite;
+  @keyframes anm-pop-blob {
+      0% {
+        transform: scale(1);
+      }
+      33% {
+        transform: scale(1.2);
+      }
+      66% {
+        transform: scale(0.8);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+}
+

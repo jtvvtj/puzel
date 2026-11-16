@@ -1,0 +1,59 @@
+{
+  "name": "team3",
+  "title": "8-bit Team 3",
+  "description": "Case study cards with KPI badges.",
+  "library": "8bitcn",
+  "categories": [
+    "dashboard",
+    "badge",
+    "card"
+  ],
+  "tags": [
+    "team"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Team3",
+  "files": [
+    "team3.tsx",
+    "badge.tsx",
+    "button.tsx",
+    "card.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/card"
+  ],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "Real results from real builders"
+    },
+    "title": {
+      "type": "text",
+      "default": "Case Studies"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/team3",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

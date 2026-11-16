@@ -1,0 +1,79 @@
+id: michael__editable
+name: editable
+owner: michael
+repo: michael/editable
+url: https://github.com/michael/editable
+homepage: https://editable.website
+description: The website you can edit on the page
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-sveltekit
+  - github-search
+metrics:
+  stars: 1806
+  forks: 149
+  openIssues: 40
+  pushedAt: 2026-11-10T19:29:07Z
+  createdAt: 2023-04-04T21:39:06Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - Shell
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v2.0.0-preview.12
+    publishedAt: 2026-10-22T17:17:37Z
+  defaultBranch: main
+  headSha: 99464edf66d8ea7667cf11008084e7bf8e72b669
+  isTemplate: true
+  topics:
+    - richtexteditor
+    - webdev
+    - javascript
+    - svelte
+    - sqlite
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 15
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 13
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:52.820Z

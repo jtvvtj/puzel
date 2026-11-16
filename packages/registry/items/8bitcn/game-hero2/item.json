@@ -1,0 +1,91 @@
+{
+  "name": "game-hero2",
+  "title": "8-bit game-hero2",
+  "description": "XP milestone hero with level badges.",
+  "library": "8bitcn",
+  "categories": [
+    "hero",
+    "badge"
+  ],
+  "tags": [
+    "game"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GameHero2",
+  "files": [
+    "game-hero2.tsx",
+    "badge.tsx",
+    "button.tsx",
+    "next-link.tsx",
+    "progress.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button"
+  ],
+  "props": {
+    "href": {
+      "type": "text"
+    },
+    "label": {
+      "type": "text"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "destructive",
+        "ghost",
+        "outline",
+        "secondary"
+      ]
+    },
+    "description": {
+      "type": "text",
+      "default": "Every line of code levels you up. Keep shipping to unlock the next milestone."
+    },
+    "headingAs": {
+      "type": "select",
+      "options": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "default": "h1"
+    },
+    "level": {
+      "type": "number",
+      "default": 25
+    },
+    "title": {
+      "type": "text",
+      "default": "YOUR JOURNEY SO FAR"
+    },
+    "xpValue": {
+      "type": "number",
+      "default": 62
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/game-hero2",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

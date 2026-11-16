@@ -1,0 +1,41 @@
+{
+  "name": "contact-8",
+  "title": "Contact 8",
+  "description": "Contact 8 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "contact"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Contact8",
+  "files": [
+    "contact-8.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

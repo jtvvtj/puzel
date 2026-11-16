@@ -1,0 +1,84 @@
+id: nightly-labs__openbot
+name: openbot
+owner: nightly-labs
+repo: nightly-labs/openbot
+url: https://github.com/nightly-labs/openbot
+homepage: https://openbot.run/
+description: A local-first desktop workspace for persistent AI teammates. Run Codex, Claude, and Grok with dedicated workspaces, task queues, file sharing, browser control, and agent-to-agent collaboration.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+  - ai
+  - files
+stack:
+  - solid
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 7599
+  forks: 764
+  openIssues: 2140
+  pushedAt: 2026-11-14T08:52:33Z
+  createdAt: 2026-08-12T21:32:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Shell
+    - Swift
+    - JavaScript
+    - Kotlin
+  latestRelease:
+    tag: v0.70.0
+    publishedAt: 2026-11-13T14:45:46Z
+  defaultBranch: main
+  headSha: 87555705bb93d5e31ad142522df462eed8776270
+  isTemplate: false
+  topics:
+    - ai-agents
+    - bun
+    - codex
+    - electron
+    - local-first
+    - macos
+    - solidjs
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 56
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 18.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:52.282Z

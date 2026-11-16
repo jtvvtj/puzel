@@ -1,0 +1,41 @@
+{
+  "name": "chart-bar",
+  "title": "8-bit Chart Bar",
+  "description": "A simple 8-bit chart bar component",
+  "library": "8bitcn",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "charts"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartBarMultiple",
+  "files": [
+    "chart-bar.tsx",
+    "chart.tsx"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/chart-bar",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "mist-contact-1",
+  "title": "Contacto 1 (Mist)",
+  "description": "Bloque \"Contact 1\" del kit Mist de Tailark: sección de marketing lista para usar con shadcn/ui y Tailwind.",
+  "library": "tailark",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "tailark",
+    "mist",
+    "block",
+    "contact"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContactSection",
+  "files": [
+    "one.tsx",
+    "next-link.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "tailark/mist-button",
+    "tailark/mist-card",
+    "tailark/mist-input",
+    "tailark/mist-label",
+    "tailark/mist-select",
+    "tailark/mist-textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "light"
+  },
+  "source": {
+    "url": "https://tailark.com/mist/contact",
+    "repo": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Méschac Irung (Tailark)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

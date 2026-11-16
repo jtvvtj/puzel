@@ -1,0 +1,48 @@
+{
+  "name": "loader-galahhad-cold-yak-10",
+  "title": "Loader Cold Yak",
+  "description": "Loader de Uiverse.io creado por Galahhad. Etiquetas: loader, assassin.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "assassin"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderGalahhadColdYak10",
+  "files": [
+    "loader-galahhad-cold-yak-10.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Synchronization"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Galahhad/cold-yak-10",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Galahhad",
+    "attribution": "From Uiverse.io by Galahhad"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

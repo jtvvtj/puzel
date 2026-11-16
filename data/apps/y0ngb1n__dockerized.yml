@@ -1,0 +1,77 @@
+id: y0ngb1n__dockerized
+name: dockerized
+owner: y0ngb1n
+repo: y0ngb1n/dockerized
+url: https://github.com/y0ngb1n/dockerized
+homepage: https://hub.docker.com/u/y0ngb1n/
+description: 🐳 Build once, run anywhere ☸️
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 984
+  forks: 74
+  openIssues: 0
+  pushedAt: 2026-11-09T08:07:04Z
+  createdAt: 2019-01-20T12:14:16Z
+  primaryLanguage: CSS
+  languages:
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 62ff68795990f889694c95a373c6e5c370db7b69
+  isTemplate: false
+  topics:
+    - docker
+    - docker-compose
+    - dockerized
+    - home-lab
+    - nginx-proxy
+    - pi-hole
+    - kubernetes
+    - zerotier
+    - minio
+    - bitwarden
+    - adguard-home
+    - traefik
+    - promethues
+    - grafana
+    - tailscale
+    - cloudflare-tunnel
+    - gost
+    - beancount
+    - k3s
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 10.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:09.375Z

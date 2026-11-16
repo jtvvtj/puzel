@@ -1,0 +1,86 @@
+id: dmotz__trystero
+name: trystero
+owner: dmotz
+repo: dmotz/trystero
+url: https://github.com/dmotz/trystero
+homepage: https://trystero.dev
+description: ✨🤝✨ Instant peer-to-peer multiplayer for the web — no server required.
+kind: app
+platforms:
+  - web
+categories:
+  - chat
+stack:
+  - supabase
+  - firebase
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2855
+  forks: 165
+  openIssues: 2
+  pushedAt: 2026-11-13T16:03:44Z
+  createdAt: 2020-10-26T00:11:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: 0.27.0
+    publishedAt: 2026-11-11T17:52:42Z
+  defaultBranch: main
+  headSha: d0e72da7954c9f920de7df194c37dce4cd92baaf
+  isTemplate: false
+  topics:
+    - webrtc
+    - p2p
+    - peer-to-peer
+    - chat
+    - matchmaking
+    - bittorrent
+    - webtorrent
+    - serverless
+    - firebase
+    - javascript
+    - signaling
+    - signalling
+    - realtime
+    - decentralized
+    - web3
+    - mqtt
+    - nostr
+    - supabase
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 3
+    deps: 372
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 14.6
+  recency: 20
+  scorecard: 5.7
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:18.210Z

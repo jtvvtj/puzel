@@ -1,0 +1,11 @@
+@property --border-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+@theme inline {
+  --animate-border: border 4s linear infinite;
+  @keyframes border {
+    to { --border-angle: 360deg; }
+  }
+}

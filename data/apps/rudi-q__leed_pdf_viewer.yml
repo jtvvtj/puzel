@@ -1,0 +1,81 @@
+id: rudi-q__leed_pdf_viewer
+name: leed_pdf_viewer
+owner: rudi-q
+repo: rudi-q/leed_pdf_viewer
+url: https://github.com/rudi-q/leed_pdf_viewer
+homepage: https://leed.my
+description: Open-source PDF annotation and drawing tool built for privacy. Sketch and annotate PDFs with natural pen-like precision, drawing tablet support. SvelteKit + Tauri.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - design
+stack:
+  - sveltekit
+  - svelte
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 448
+  forks: 38
+  openIssues: 3
+  pushedAt: 2026-10-19T09:13:50Z
+  createdAt: 2025-07-01T16:10:01Z
+  primaryLanguage: Svelte
+  languages:
+    - Svelte
+    - TypeScript
+    - Rust
+    - JavaScript
+    - CSS
+    - Python
+  latestRelease:
+    tag: v2.35.0
+    publishedAt: 2026-10-11T15:36:50Z
+  defaultBranch: main
+  headSha: 422b8d7afeb1ac99605b748fde37a3c291b96359
+  isTemplate: false
+  topics:
+    - canvas-api
+    - offline-first
+    - open-source
+    - pdf-editor
+    - pdf-js
+    - svelte
+    - sveltekit
+    - typescript
+    - annotation-tool
+    - pdf-signing
+    - pdf-viewer
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 7.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:46.939Z

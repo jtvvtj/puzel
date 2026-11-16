@@ -1,0 +1,56 @@
+{
+  "name": "word-rotate",
+  "title": "Word Rotate",
+  "description": "A vertical rotation of words",
+  "library": "magicui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WordRotate",
+  "files": [
+    "word-rotate.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "duration": {
+      "type": "number",
+      "label": "Duración por palabra (ms)",
+      "default": 2500,
+      "min": 500,
+      "max": 10000,
+      "step": 100
+    }
+  },
+  "defaultProps": {
+    "words": [
+      "Diseña",
+      "Construye",
+      "Lanza"
+    ]
+  },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/word-rotate",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

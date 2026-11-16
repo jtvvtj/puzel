@@ -1,0 +1,67 @@
+id: asterisk__asterisk
+name: asterisk
+owner: asterisk
+repo: asterisk/asterisk
+url: https://github.com/asterisk/asterisk
+homepage: https://www.asterisk.org
+description: The official Asterisk Project repository.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3685
+  forks: 1359
+  openIssues: 165
+  pushedAt: 2026-11-13T13:15:08Z
+  createdAt: 2015-04-11T17:07:55Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Python
+    - Shell
+    - M4
+    - Makefile
+    - Perl
+  latestRelease:
+    tag: 24.0.0
+    publishedAt: 2026-11-05T13:20:29Z
+  defaultBranch: master
+  headSha: df26b8d4375804f33ff7ec98d5c27e6651726f9f
+  isTemplate: false
+  topics:
+    - asterisk
+    - pbx
+    - c
+    - sip
+    - voip
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 8.4
+  ci: 0
+  license: 3
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:35.615Z

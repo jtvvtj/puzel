@@ -1,0 +1,93 @@
+id: raouf-b-dev__ecommerce-store-api
+name: ecommerce-store-api
+owner: raouf-b-dev
+repo: raouf-b-dev/ecommerce-store-api
+url: https://github.com/raouf-b-dev/ecommerce-store-api
+homepage: null
+description: NestJS modular-monolith ecommerce API with ACL-isolated modules, compensating checkout SAGA, inventory locking, RSA JWT/RBAC, CQRS read adapters, and CI for unit, integration, e2e, and architecture tests. PostgreSQL, Redis, BullMQ. Payment gateway uses a mock adapter.
+kind: template
+platforms:
+  - web
+categories:
+  - ecommerce
+  - analytics
+  - finance
+stack:
+  - nestjs
+  - postgres
+  - stripe
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 58
+  forks: 4
+  openIssues: 0
+  pushedAt: 2026-11-13T17:07:24Z
+  createdAt: 2025-08-16T18:30:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v0.14.0
+    publishedAt: 2026-11-03T00:13:54Z
+  defaultBranch: master
+  headSha: 5340e8a50cbc941426e08619d9e6957e58123141
+  isTemplate: false
+  topics:
+    - backend-api
+    - bullmq
+    - clean-architecture
+    - ddd
+    - docker
+    - e-commerce
+    - nestjs
+    - postgresql
+    - redis
+    - saga-pattern
+    - typescript
+    - domain-driven-design
+    - typeorm
+    - typeorm-migration
+    - hexagonal-architecture
+    - template
+    - cqrs
+    - grafana
+    - observability
+    - prometheus
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 1244
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:16.545Z

@@ -1,0 +1,70 @@
+id: freecodecamp__mobile
+name: mobile
+owner: freeCodeCamp
+repo: freeCodeCamp/mobile
+url: https://github.com/freeCodeCamp/mobile
+homepage: https://contribute.freecodecamp.org
+description: freeCodeCamp's open-source mobile app - Learn to code from your mobile phone
+kind: app
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - flutter
+  - kotlin-android
+  - typescript
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 587
+  forks: 204
+  openIssues: 26
+  pushedAt: 2026-11-13T15:52:13Z
+  createdAt: 2021-02-05T21:57:33Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - TypeScript
+    - JavaScript
+    - Ruby
+    - Swift
+    - Dockerfile
+  latestRelease:
+    tag: v8.0.0
+    publishedAt: 2026-10-31T03:46:25Z
+  defaultBranch: main
+  headSha: 6c7c5fe54a18bfec105fb661d2c1238c531871f0
+  isTemplate: false
+  topics:
+    - freecodecamp
+    - flutter
+    - flutter-app
+    - android
+    - dart
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 8.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:22.643Z

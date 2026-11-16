@@ -1,0 +1,94 @@
+{
+  "name": "gauge",
+  "title": "Gauge",
+  "description": "Primitives for gauges and scores: a semicircle or three-quarter arc gauge built as a meter, with labelled bands, a target tick and an animated fill, band labels as coloured words, plus band, weighted score and NPS helpers.",
+  "library": "dashboardblocks",
+  "categories": [
+    "text-animation",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Gauge",
+  "files": [
+    "gauge.tsx",
+    "format.ts",
+    "use-in-view.tsx",
+    "use-reveal.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/status-label"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "animated": {
+      "type": "boolean"
+    },
+    "color": {
+      "type": "color"
+    },
+    "colorByBand": {
+      "type": "boolean"
+    },
+    "indicator": {
+      "type": "select",
+      "options": [
+        "fill",
+        "marker"
+      ]
+    },
+    "label": {
+      "type": "text",
+      "default": "Puntuación"
+    },
+    "max": {
+      "type": "number",
+      "default": 100
+    },
+    "min": {
+      "type": "number",
+      "default": 0
+    },
+    "origin": {
+      "type": "number"
+    },
+    "target": {
+      "type": "number"
+    },
+    "thickness": {
+      "type": "number"
+    },
+    "value": {
+      "type": "number",
+      "default": 72
+    },
+    "valueText": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

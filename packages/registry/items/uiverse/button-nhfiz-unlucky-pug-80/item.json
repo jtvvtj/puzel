@@ -1,0 +1,47 @@
+{
+  "name": "button-nhfiz-unlucky-pug-80",
+  "title": "Botón Unlucky Pug",
+  "description": "Botón de Uiverse.io creado por nhfiz. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonNhfizUnluckyPug80",
+  "files": [
+    "button-nhfiz-unlucky-pug-80.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Launch"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/nhfiz/unlucky-pug-80",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "nhfiz",
+    "attribution": "From Uiverse.io by nhfiz"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

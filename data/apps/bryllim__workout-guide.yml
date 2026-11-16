@@ -1,0 +1,72 @@
+id: bryllim__workout-guide
+name: workout-guide
+owner: bryllim
+repo: bryllim/workout-guide
+url: https://github.com/bryllim/workout-guide
+homepage: https://bryllim.github.io/workout-guide/
+description: 302 open exercise illustrations and a framework-neutral npm package by Bryl Lim
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - health
+stack:
+  - react-native
+  - expo
+  - typescript
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1430
+  forks: 203
+  openIssues: 2
+  pushedAt: 2026-08-26T16:05:37Z
+  createdAt: 2026-08-24T02:14:20Z
+  primaryLanguage: Astro
+  languages:
+    - Astro
+    - JavaScript
+    - CSS
+    - TypeScript
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-08-24T02:32:24Z
+  defaultBranch: main
+  headSha: aac599224bb9780305239607ef98540b7e0ce389
+  isTemplate: false
+  topics:
+    - exercise
+    - expo
+    - fitness
+    - npm-package
+    - open-source
+    - react-native
+    - workout
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 12.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:09.824Z

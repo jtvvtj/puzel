@@ -1,0 +1,88 @@
+id: joreilly__bikeshare
+name: BikeShare
+owner: joreilly
+repo: joreilly/BikeShare
+url: https://github.com/joreilly/BikeShare
+homepage: null
+description: SwiftUI, Jetpack Compose, Compose for Desktop and Compose for Web based Kotlin Multiplatform project (using CityBikes API http://api.citybik.es/v2/). Uses Room for local persistence
+kind: template
+platforms:
+  - ios
+  - android
+categories: []
+stack:
+  - swiftui
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - open-source-ios-apps
+  - awesome-flutter
+metrics:
+  stars: 828
+  forks: 58
+  openIssues: 2
+  pushedAt: 2026-11-13T20:44:51Z
+  createdAt: 2019-11-17T17:37:23Z
+  primaryLanguage: Jupyter Notebook
+  languages:
+    - Jupyter Notebook
+    - Kotlin
+    - Swift
+    - Ruby
+    - JavaScript
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: 689c6952e50795909e79bb900a75bb6c377c8923
+  isTemplate: true
+  topics:
+    - android
+    - ios
+    - kotlin
+    - swift
+    - kotlin-multiplatform
+    - swiftui
+    - jetpack-compose
+    - mvvm
+    - viewmodel
+    - kotlin-coroutines
+    - kotlinx-serialization
+    - kotlin-native
+    - citybikes-api
+    - ktor
+    - kotlin-multiplatform-mobile
+    - wasm
+    - kotlin-inject
+    - jetpack-room
+    - circuit
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 3
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:16.685Z

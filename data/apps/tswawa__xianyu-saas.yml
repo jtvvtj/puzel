@@ -1,0 +1,80 @@
+id: tswawa__xianyu-saas
+name: xianyu-saas
+owner: tswawa
+repo: tswawa/xianyu-saas
+url: https://github.com/tswawa/xianyu-saas
+homepage: null
+description: 闲鱼多店铺智能运营系统，集成 AI 客服、自动发货、商品知识库与智能运维。
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - ecommerce
+  - ai
+stack:
+  - vue
+  - fastapi
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 108
+  forks: 29
+  openIssues: 1
+  pushedAt: 2026-11-14T06:13:06Z
+  createdAt: 2026-08-29T03:47:08Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.4.7
+    publishedAt: 2026-10-03T06:52:36Z
+  defaultBranch: main
+  headSha: d94deb68c4aadfc697dd0d1605536029f48ae38b
+  isTemplate: false
+  topics:
+    - ai-customer-service
+    - auto-delivery
+    - docker
+    - ecommerce-automation
+    - fastapi
+    - goofish
+    - multi-account
+    - order-fulfillment
+    - python
+    - saas
+    - vue
+    - xianyu
+    - xianyu-bot
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 2.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:42:58.133Z

@@ -1,0 +1,82 @@
+{
+  "name": "collab-card",
+  "title": "Collab Card",
+  "description": "Bento tile for realtime collaboration—not a generic card. Live presence, selection frame, teammate cursors.",
+  "library": "animata",
+  "categories": [
+    "card",
+    "feature"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CollabCard",
+  "files": [
+    "collab-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "greeting": {
+      "type": "text",
+      "label": "Saludo",
+      "default": "¡hola!"
+    },
+    "eyebrow": {
+      "type": "text",
+      "label": "Antetítulo",
+      "default": "Ahora en multijugador"
+    },
+    "intro": {
+      "type": "text",
+      "label": "Intro",
+      "default": "editing"
+    },
+    "conjunction": {
+      "type": "text",
+      "label": "Conjunction",
+      "default": "&"
+    },
+    "trailing": {
+      "type": "text",
+      "label": "Trailing",
+      "default": ""
+    },
+    "liveLabel": {
+      "type": "text",
+      "label": "Etiqueta en vivo",
+      "default": "En vivo · 4 editando"
+    },
+    "extraCount": {
+      "type": "number",
+      "label": "Extra Count",
+      "default": 2
+    },
+    "backgroundUrl": {
+      "type": "text",
+      "label": "Fondo (URL)"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/collab-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

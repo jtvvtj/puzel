@@ -1,0 +1,64 @@
+{
+  "name": "realtime-chart",
+  "title": "Realtime Chart",
+  "description": "Streaming line chart with a sliding window, live values and a pause button",
+  "library": "cnippet",
+  "categories": [
+    "button",
+    "chart"
+  ],
+  "tags": [
+    "realtime chart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RealtimeChart",
+  "files": [
+    "realtime-chart.tsx",
+    "chart-utils.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "cnippet/button",
+    "cnippet/chart",
+    "cnippet/chart-tooltip-presets"
+  ],
+  "props": {
+    "interval": {
+      "type": "number"
+    },
+    "windowSize": {
+      "type": "number"
+    },
+    "showControls": {
+      "type": "boolean"
+    },
+    "defaultPaused": {
+      "type": "boolean"
+    },
+    "yAxisWidth": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/realtime-chart",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

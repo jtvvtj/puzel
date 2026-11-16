@@ -1,0 +1,69 @@
+id: vercel__examples
+name: examples
+owner: vercel
+repo: vercel/examples
+url: https://github.com/vercel/examples
+homepage: null
+description: Enjoy our curated collection of examples and solutions. Use these patterns to build your own robust and scalable applications.
+kind: example
+platforms:
+  - web
+categories: []
+stack:
+  - nextjs
+  - svelte
+  - typescript
+  - react
+license: MIT
+sources:
+  - top
+  - official-examples
+metrics:
+  stars: 5165
+  forks: 1853
+  openIssues: 127
+  pushedAt: 2026-11-13T17:08:57Z
+  createdAt: 2021-10-25T12:09:32Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Python
+    - CSS
+    - Svelte
+  latestRelease:
+    tag: "@vercel/examples-ui@2.0.4"
+    publishedAt: 2025-12-12T13:38:15Z
+  defaultBranch: main
+  headSha: a4b4827297bec79b81ddb2ff22a53089ebe88cd8
+  isTemplate: false
+  topics:
+    - examples
+    - vercel
+    - nextjs
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:17.280Z

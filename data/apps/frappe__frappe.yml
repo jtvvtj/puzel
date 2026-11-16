@@ -1,0 +1,89 @@
+id: frappe__frappe
+name: frappe
+owner: frappe
+repo: frappe/frappe
+url: https://github.com/frappe/frappe
+homepage: https://frappe.io/framework
+description: Low code web framework for real world applications, in Python and Javascript
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - blog-cms
+  - email
+stack:
+  - vue
+  - postgres
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 11096
+  forks: 5537
+  openIssues: 2246
+  pushedAt: 2026-11-14T08:54:57Z
+  createdAt: 2011-06-08T08:14:16Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Vue
+    - TypeScript
+    - SCSS
+    - CSS
+  latestRelease:
+    tag: v15.126.1
+    publishedAt: 2026-11-10T12:37:54Z
+  defaultBranch: develop
+  headSha: ab480e0f8dde7f9a977c87318cdc0a5e11ad1a5b
+  isTemplate: false
+  topics:
+    - frappe
+    - erpnext
+    - python
+    - javascript
+    - web-framework
+    - full-stack
+    - email
+    - multitenant
+    - rest-api
+    - webhooks
+    - socket-io
+    - security
+    - postgres
+    - mariadb
+    - low-code
+    - cms
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 29
+    total: 85
+    deps: 1406
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 19.6
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:06:20.481Z

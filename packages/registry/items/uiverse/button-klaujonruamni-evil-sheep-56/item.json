@@ -1,0 +1,50 @@
+{
+  "name": "button-klaujonruamni-evil-sheep-56",
+  "title": "Botón Evil Sheep",
+  "description": "Botón de Uiverse.io creado por KlaujonRuamni. Etiquetas: button, html, css, click me.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "html",
+    "css",
+    "click me"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonKlaujonruamniEvilSheep56",
+  "files": [
+    "button-klaujonruamni-evil-sheep-56.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Click me!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/KlaujonRuamni/evil-sheep-56",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "KlaujonRuamni",
+    "attribution": "From Uiverse.io by KlaujonRuamni"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

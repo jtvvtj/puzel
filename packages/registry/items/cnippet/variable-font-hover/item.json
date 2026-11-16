@@ -1,0 +1,56 @@
+{
+  "name": "variable-font-hover",
+  "title": "Variable Font Hover",
+  "description": "Variable font weight and width changes per letter on hover",
+  "library": "cnippet",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [
+    "text animation",
+    "hover animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VariableFontHover",
+  "files": [
+    "variable-font-hover.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text"
+    },
+    "fromFontVariationSettings": {
+      "type": "text"
+    },
+    "toFontVariationSettings": {
+      "type": "text"
+    },
+    "staggerDuration": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/variable-font-hover",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

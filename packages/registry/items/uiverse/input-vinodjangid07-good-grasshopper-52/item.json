@@ -1,0 +1,44 @@
+{
+  "name": "input-vinodjangid07-good-grasshopper-52",
+  "title": "Campo Good Grasshopper",
+  "description": "Campo de Uiverse.io creado por vinodjangid07. Etiquetas: input, microphone, search, search bar.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "microphone",
+    "search",
+    "search bar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputVinodjangid07GoodGrasshopper52",
+  "files": [
+    "input-vinodjangid07-good-grasshopper-52.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vinodjangid07/good-grasshopper-52",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vinodjangid07",
+    "attribution": "From Uiverse.io by vinodjangid07"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

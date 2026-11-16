@@ -1,0 +1,66 @@
+{
+  "name": "spinning-text",
+  "title": "Spinning Text",
+  "description": "A component that animates text with a spinning rotation effect.",
+  "library": "motion-primitives",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SpinningText",
+  "files": [
+    "spinning-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "duration": {
+      "type": "number",
+      "label": "Duración (s)",
+      "default": 10
+    },
+    "reverse": {
+      "type": "boolean",
+      "label": "Invertir",
+      "default": false
+    },
+    "fontSize": {
+      "type": "number",
+      "label": "Tamaño de fuente",
+      "default": 1
+    },
+    "radius": {
+      "type": "number",
+      "label": "Radio",
+      "default": 5
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/spinning-text",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

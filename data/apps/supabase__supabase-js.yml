@@ -1,0 +1,90 @@
+id: supabase__supabase-js
+name: supabase-js
+owner: supabase
+repo: supabase/supabase-js
+url: https://github.com/supabase/supabase-js
+homepage: https://supabase.com
+description: An isomorphic Javascript client for Supabase. Query your Supabase database, subscribe to realtime events, upload and download files, browse typescript examples, invoke postgres functions via rpc, invoke supabase edge functions, query pgvector.
+kind: example
+platforms:
+  - web
+categories: []
+stack:
+  - nuxt
+  - svelte
+  - supabase
+  - postgres
+  - typescript
+  - vite
+  - vue
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4611
+  forks: 801
+  openIssues: 42
+  pushedAt: 2026-11-13T16:45:18Z
+  createdAt: 2020-05-15T12:52:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Shell
+    - PLpgSQL
+    - CSS
+  latestRelease:
+    tag: v2.119.0
+    publishedAt: 2026-11-04T13:09:33Z
+  defaultBranch: master
+  headSha: 13211d930a144fc4b0852bf0698a58097ed6e963
+  isTemplate: false
+  topics:
+    - client-library
+    - database
+    - isomorphic
+    - javascript
+    - js
+    - mit-license
+    - node-js
+    - nuxt
+    - orm
+    - postgres
+    - postgresql
+    - postgrest
+    - supabase
+    - svelte
+    - ts
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 46
+    total: 104
+    deps: 1665
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 16.4
+  recency: 20
+  scorecard: 11
+  ci: 6
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:18.210Z

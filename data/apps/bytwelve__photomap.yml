@@ -1,0 +1,71 @@
+id: bytwelve__photomap
+name: photoMap
+owner: bytwelve
+repo: bytwelve/photoMap
+url: https://github.com/bytwelve/photoMap
+homepage: null
+description: 用照片拼地图 · PhotoMap：完全离线的 Windows 照片地图桌面应用，把旅行照片拼进中国省市轮廓。
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - electron
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 166
+  forks: 11
+  openIssues: 0
+  pushedAt: 2026-11-01T01:11:36Z
+  createdAt: 2026-09-06T14:42:53Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - PowerShell
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v1.0.0+build.20260912
+    publishedAt: 2026-09-12T07:29:16Z
+  defaultBranch: main
+  headSha: 70f7ff86228732158dd863810951baa6671195d7
+  isTemplate: false
+  topics:
+    - electron
+    - offline
+    - photo-management
+    - photo-map
+    - typescript
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 4.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:55.627Z

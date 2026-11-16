@@ -1,0 +1,88 @@
+id: fim-ai__fim-one
+name: fim-one
+owner: fim-ai
+repo: fim-ai/fim-one
+url: https://github.com/fim-ai/fim-one
+homepage: https://one.fim.ai
+description: Source-available agent platform for Global × China enterprises — wire every system through one agent core. Self-hosted, any LLM.
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - nextjs
+  - fastapi
+  - typescript
+  - docker
+  - react
+license: NOASSERTION
+sources:
+  - awesome-nextjs
+metrics:
+  stars: 1586
+  forks: 182
+  openIssues: 3
+  pushedAt: 2026-11-13T23:11:01Z
+  createdAt: 2026-02-22T15:26:03Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v0.9.3
+    publishedAt: 2026-11-04T04:54:41Z
+  defaultBranch: master
+  headSha: 4fbb0891e910b4604a2655b97de632d51bc6a3cb
+  isTemplate: false
+  topics:
+    - ai-agents
+    - connector
+    - llm
+    - mcp
+    - rag
+    - ai
+    - ai-agent
+    - dag
+    - fastapi
+    - function-calling
+    - nextjs
+    - openai-compatible
+    - python
+    - react-agent
+    - tool-use
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 5
+    deps: 1302
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:35:36.670Z

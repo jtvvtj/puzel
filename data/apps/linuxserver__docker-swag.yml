@@ -1,0 +1,61 @@
+id: linuxserver__docker-swag
+name: docker-swag
+owner: linuxserver
+repo: linuxserver/docker-swag
+url: https://github.com/linuxserver/docker-swag
+homepage: https://docs.linuxserver.io/general/swag
+description: Nginx webserver and reverse proxy with php support and a built-in Certbot (Let's Encrypt) client. It also contains fail2ban for intrusion prevention.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3754
+  forks: 274
+  openIssues: 7
+  pushedAt: 2026-11-11T01:26:20Z
+  createdAt: 2020-08-03T13:59:11Z
+  primaryLanguage: Dockerfile
+  languages:
+    - Dockerfile
+    - HTML
+    - Shell
+  latestRelease:
+    tag: 5.10.0-ls499
+    publishedAt: 2026-11-11T01:26:21Z
+  defaultBranch: master
+  headSha: e44b4334171e2bfd6d98feb26d18e4c301e0027a
+  isTemplate: false
+  topics:
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.7
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 7.1
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:24.801Z

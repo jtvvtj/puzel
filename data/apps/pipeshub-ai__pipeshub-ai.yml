@@ -1,0 +1,92 @@
+id: pipeshub-ai__pipeshub-ai
+name: pipeshub-ai
+owner: pipeshub-ai
+repo: pipeshub-ai/pipeshub-ai
+url: https://github.com/pipeshub-ai/pipeshub-ai
+homepage: https://pipeshub.com
+description: The open-source context layer for AI agents. PipesHub turns your company's knowledge (Slack, Drive, Jira, GitHub, Microsoft 365 and 50+ connectors) into a permission-aware workspace that agents can search, grep, navigate and cite. MCP, SDKs and built-in agents. Self-hosted.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - files
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 4107
+  forks: 669
+  openIssues: 99
+  pushedAt: 2026-11-14T00:53:49Z
+  createdAt: 2025-03-06T18:51:10Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - PLpgSQL
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-10-27T15:25:07Z
+  defaultBranch: main
+  headSha: 7f40c46164b9c5c5ac12141239b48527c0f19ced
+  isTemplate: false
+  topics:
+    - glean
+    - knowledge-graph
+    - ollama
+    - python
+    - rag
+    - ai
+    - enterprise-search
+    - graphrag
+    - mcp
+    - self-hosted
+    - workplace-ai
+    - agentic-rag
+    - ai-agents
+    - claude-code
+    - context-engineering
+    - context-layer
+    - deep-research
+    - hybrid-search
+    - llm
+    - mcp-server
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 22
+    deps: 2262
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 16
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:07.148Z

@@ -1,0 +1,87 @@
+id: atomicbot-ai__atomic-chat
+name: Atomic-Chat
+owner: AtomicBot-ai
+repo: AtomicBot-ai/Atomic-Chat
+url: https://github.com/AtomicBot-ai/Atomic-Chat
+homepage: https://atomic.chat
+description: "Local AI app and inference engine for agents. Run open-weight LLMs locally — private, 100% offline on your computer. Join our Discord: https://discord.com/invite/8wGSsvmg4V"
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - tauri
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1999
+  forks: 233
+  openIssues: 49
+  pushedAt: 2026-11-13T15:01:45Z
+  createdAt: 2026-03-31T08:03:09Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - Python
+    - PowerShell
+    - CSS
+  latestRelease:
+    tag: v2.4.5
+    publishedAt: 2026-11-13T10:10:13Z
+  defaultBranch: main
+  headSha: 2f9f375a91db309578b0d7f91461b238b17166f8
+  isTemplate: false
+  topics:
+    - ai-chat
+    - ai-tools
+    - apple-silicon
+    - chatgpt
+    - deepseek
+    - desktop-app
+    - gemma
+    - gguf
+    - gpt-oss
+    - llamacpp
+    - llm
+    - llm-inference
+    - local-ai
+    - local-first
+    - local-llm
+    - mcp
+    - mlx
+    - open-source
+    - qwen
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:27.422Z

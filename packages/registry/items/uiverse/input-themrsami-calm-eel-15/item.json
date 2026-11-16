@@ -1,0 +1,41 @@
+{
+  "name": "input-themrsami-calm-eel-15",
+  "title": "Campo Calm Eel",
+  "description": "Campo de Uiverse.io creado por themrsami. Etiquetas: input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputThemrsamiCalmEel15",
+  "files": [
+    "input-themrsami-calm-eel-15.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/themrsami/calm-eel-15",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "themrsami",
+    "attribution": "From Uiverse.io by themrsami"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

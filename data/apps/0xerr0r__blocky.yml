@@ -1,0 +1,82 @@
+id: 0xerr0r__blocky
+name: blocky
+owner: 0xERR0R
+repo: 0xERR0R/blocky
+url: https://github.com/0xERR0R/blocky
+homepage: https://0xERR0R.github.io/blocky/
+description: Fast and lightweight DNS proxy as ad-blocker for local network with many features
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 7105
+  forks: 321
+  openIssues: 53
+  pushedAt: 2026-11-13T21:29:51Z
+  createdAt: 2019-11-06T09:03:31Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Makefile
+    - Dockerfile
+    - Shell
+    - HTML
+    - Go Template
+  latestRelease:
+    tag: v0.36.0
+    publishedAt: 2026-11-09T20:28:59Z
+  defaultBranch: main
+  headSha: 23ffddb235ced0a87910f6713bd33d2263e6e1b6
+  isTemplate: false
+  topics:
+    - ad-blocker
+    - adblocker
+    - dns
+    - self-hosted
+    - golang
+    - selfhosted
+    - pihole
+    - dns-over-https
+    - dns-server
+    - parental-control
+    - adblock
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 6.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 185
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 17.9
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:44.798Z

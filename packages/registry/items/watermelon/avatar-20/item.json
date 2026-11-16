@@ -1,0 +1,41 @@
+{
+  "name": "avatar-20",
+  "title": "Avatar 20",
+  "description": "Avatar 20. Displays images, icons, or text in a circular or rounded shape.",
+  "library": "watermelon",
+  "categories": [
+    "text-animation",
+    "avatar",
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Avatar20",
+  "files": [
+    "avatar-20.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/avatar",
+    "watermelon/tooltip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

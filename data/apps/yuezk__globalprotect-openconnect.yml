@@ -1,0 +1,90 @@
+id: yuezk__globalprotect-openconnect
+name: GlobalProtect-openconnect
+owner: yuezk
+repo: yuezk/GlobalProtect-openconnect
+url: https://github.com/yuezk/GlobalProtect-openconnect
+homepage: null
+description: GlobalProtect VPN client and CLI for macOS, Linux, FreeBSD, and OpenBSD. Built in Rust with SAML SSO, MFA, YubiKey, client certificates, and local SOCKS5 proxy mode.
+kind: app
+platforms:
+  - desktop
+  - cli
+categories:
+  - auth
+stack:
+  - tauri
+  - rust
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2340
+  forks: 268
+  openIssues: 4
+  pushedAt: 2026-11-12T16:48:34Z
+  createdAt: 2020-02-15T08:23:48Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - Python
+    - C
+    - Makefile
+    - Nix
+  latestRelease:
+    tag: v3.4.0
+    publishedAt: 2026-11-12T15:37:17Z
+  defaultBranch: main
+  headSha: 2c9d227f0249eb8526a8dd1e83201445690a38c6
+  isTemplate: false
+  topics:
+    - openconnect
+    - gui
+    - linux
+    - vpn
+    - globalprotect
+    - saml
+    - paloaltonetworks
+    - okta
+    - authentication
+    - mfa
+    - yubikey
+    - yubikey-authenticators
+    - client-certificate-authentication
+    - rust
+    - tauri-apps
+    - tauri
+    - nsh
+    - nsh-apps
+    - macos
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 6
+    deps: 1026
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 13.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:18.735Z

@@ -1,0 +1,81 @@
+id: muety__wakapi
+name: wakapi
+owner: muety
+repo: muety/wakapi
+url: https://github.com/muety/wakapi
+homepage: https://wakapi.dev
+description: 📊 A minimalist, self-hosted WakaTime-compatible backend for coding statistics
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - devtools
+stack:
+  - go
+  - tailwind
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 4479
+  forks: 315
+  openIssues: 40
+  pushedAt: 2026-11-09T16:37:54Z
+  createdAt: 2019-05-21T21:31:57Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - JavaScript
+    - Bru
+    - Python
+    - Shell
+  latestRelease:
+    tag: 2.18.2
+    publishedAt: 2026-10-14T15:24:34Z
+  defaultBranch: master
+  headSha: e511f6815da4ef879c425219d298d6ece48df673
+  isTemplate: false
+  topics:
+    - wakatime
+    - wakatime-api
+    - time-tracker
+    - developer-tools
+    - coding-statistics
+    - self-hosted
+    - productivity
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 9
+    total: 22
+    deps: 203
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 16.3
+  recency: 20
+  scorecard: 7.7
+  ci: 2
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -9
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:52.982Z

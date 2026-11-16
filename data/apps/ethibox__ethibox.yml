@@ -1,0 +1,81 @@
+id: ethibox__ethibox
+name: ethibox
+owner: ethibox
+repo: ethibox/ethibox
+url: https://github.com/ethibox/ethibox
+homepage: https://ethibox.fr
+description: Open-source web app hoster
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - stripe
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 260
+  forks: 38
+  openIssues: 2
+  pushedAt: 2026-11-08T18:13:41Z
+  createdAt: 2017-10-24T11:54:54Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v2.22.0
+    publishedAt: 2026-11-08T18:13:41Z
+  defaultBranch: master
+  headSha: b967a793c0c7d457af35c758626c45f7ca1d9651
+  isTemplate: false
+  topics:
+    - react
+    - automation
+    - ethibox
+    - self-hosted
+    - privacy
+    - docker
+    - orchestrator
+    - docker-swarm
+    - tailwindcss
+    - stripe
+    - traefik
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 899
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:50.892Z

@@ -1,0 +1,43 @@
+{
+  "name": "card-mrhyddenn-massive-earwig-94",
+  "title": "Tarjeta Massive Earwig",
+  "description": "Tarjeta de Uiverse.io creado por mrhyddenn. Etiquetas: card, sub, plan.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "sub",
+    "plan"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardMrhyddennMassiveEarwig94",
+  "files": [
+    "card-mrhyddenn-massive-earwig-94.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mrhyddenn/massive-earwig-94",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mrhyddenn",
+    "attribution": "From Uiverse.io by mrhyddenn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,89 @@
+id: hash-studios__prism
+name: Prism
+owner: Hash-Studios
+repo: Hash-Studios/Prism
+url: https://github.com/Hash-Studios/Prism
+homepage: https://play.google.com/store/apps/details?id=com.hash.prism
+description: Prism is an open-source Flutter wallpapers and home screen setups app for Android and iOS, with community uploads, curated collections, and AI wallpaper generation.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - ecommerce
+  - ai
+stack:
+  - flutter
+  - kotlin-android
+  - firebase
+  - typescript
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 676
+  forks: 149
+  openIssues: 13
+  pushedAt: 2026-11-14T07:31:49Z
+  createdAt: 2020-04-13T15:16:38Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - TypeScript
+    - JavaScript
+    - Python
+    - Swift
+    - Kotlin
+  latestRelease:
+    tag: v3.29.0+374
+    publishedAt: 2026-11-13T18:41:24Z
+  defaultBranch: master
+  headSha: 4c150b4f8ee63957dcfec0e144ef808510a14ac6
+  isTemplate: false
+  topics:
+    - flutter
+    - android
+    - wallpaper
+    - app
+    - dart
+    - wallhaven-api
+    - flutter-apps
+    - prism
+    - personalisation
+    - playstore
+    - ai
+    - homescreen
+    - ios
+    - mobile-app
+    - open-source
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 7
+    deps: 1021
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:30.093Z

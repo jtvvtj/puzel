@@ -1,0 +1,44 @@
+{
+  "name": "sibling-focus-nav",
+  "title": "Sibling Focus Nav",
+  "description": "A nav row that dims or blurs sibling links when one item is hovered or focused — padding-based spacing keeps the effect alive between items.",
+  "library": "animata",
+  "categories": [
+    "layout",
+    "navigation",
+    "effect"
+  ],
+  "tags": [
+    "animata",
+    "container"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SiblingFocusNav",
+  "files": [
+    "sibling-focus-nav.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/container/sibling-focus-nav",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (hari)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

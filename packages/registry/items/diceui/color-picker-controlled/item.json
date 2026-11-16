@@ -1,0 +1,41 @@
+{
+  "name": "color-picker-controlled",
+  "title": "Color Picker Controlled",
+  "description": "Variante de Color Picker (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ColorPickerControlledDemo",
+  "files": [
+    "color-picker-controlled.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/color-picker",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/color-picker",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

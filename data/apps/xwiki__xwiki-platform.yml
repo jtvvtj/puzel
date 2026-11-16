@@ -1,0 +1,71 @@
+id: xwiki__xwiki-platform
+name: xwiki-platform
+owner: xwiki
+repo: xwiki/xwiki-platform
+url: https://github.com/xwiki/xwiki-platform
+homepage: http://platform.xwiki.org/
+description: The XWiki platform
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack:
+  - vue
+  - typescript
+license: LGPL-2.1
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1333
+  forks: 675
+  openIssues: 0
+  pushedAt: 2026-11-13T19:33:06Z
+  createdAt: 2011-03-10T13:26:41Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - JavaScript
+    - TypeScript
+    - Vue
+    - HTML
+    - AspectJ
+  latestRelease:
+    tag: xwiki-platform-17.10.15
+    publishedAt: 2026-11-10T11:15:32Z
+  defaultBranch: master
+  headSha: 2c938ecd6c8cb9ff300f4c616337c3e1da551c2c
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 33
+    criticalUnfixed: 0
+    high: 17
+    total: 68
+    deps: 2355
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11.9
+  recency: 20
+  scorecard: 8.6
+  ci: 6
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:29.374Z

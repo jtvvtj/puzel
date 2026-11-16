@@ -1,0 +1,45 @@
+{
+  "name": "loader-ratinax-hard-chipmunk-89",
+  "title": "Loader Hard Chipmunk",
+  "description": "Loader de Uiverse.io creado por Ratinax. Etiquetas: loader, colorful, circle loader, color, multicolor.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "colorful",
+    "circle loader",
+    "color",
+    "multicolor"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderRatinaxHardChipmunk89",
+  "files": [
+    "loader-ratinax-hard-chipmunk-89.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Ratinax/hard-chipmunk-89",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ratinax",
+    "attribution": "From Uiverse.io by Ratinax"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

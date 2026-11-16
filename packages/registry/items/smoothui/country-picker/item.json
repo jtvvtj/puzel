@@ -1,0 +1,61 @@
+{
+  "name": "country-picker",
+  "title": "Country Picker",
+  "description": "A CountryPicker component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "country-picker.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "emptyMessage": {
+      "type": "text",
+      "default": "No countries found"
+    },
+    "groupBy": {
+      "type": "boolean",
+      "default": false
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "placeholder": {
+      "type": "text",
+      "default": "Search countries..."
+    },
+    "value": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/country-picker",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

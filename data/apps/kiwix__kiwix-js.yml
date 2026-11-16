@@ -1,0 +1,80 @@
+id: kiwix__kiwix-js
+name: kiwix-js
+owner: kiwix
+repo: kiwix/kiwix-js
+url: https://github.com/kiwix/kiwix-js
+homepage: https://www.kiwix.org/
+description: Fully portable and lightweight ZIM reader written entirely in Javascript. Runs both as a Browser Extension and as a Progressive Web App.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - vite
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 496
+  forks: 214
+  openIssues: 92
+  pushedAt: 2026-11-07T16:42:10Z
+  createdAt: 2012-12-08T18:34:41Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - C
+    - HTML
+    - Shell
+    - CSS
+    - PowerShell
+  latestRelease:
+    tag: 4.4.0
+    publishedAt: 2026-08-22T08:12:13Z
+  defaultBranch: main
+  headSha: 5881608b5dc2c2856316a2e484f535edc2a5fb4b
+  isTemplate: false
+  topics:
+    - firefox-extension
+    - chrome-extension
+    - wikipedia
+    - offline
+    - ted
+    - kiwix
+    - zim
+    - edge-extension
+    - webextension
+    - pwa
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 4
+    deps: 736
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:56:27.310Z

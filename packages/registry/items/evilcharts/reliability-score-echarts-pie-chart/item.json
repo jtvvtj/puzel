@@ -1,0 +1,39 @@
+{
+  "name": "reliability-score-echarts-pie-chart",
+  "title": "Reliability Score Echarts Pie Chart",
+  "description": "Banded score arc with a range scale, built from pie sectors",
+  "library": "evilcharts",
+  "categories": [
+    "input",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsReliabilityScorePieChart",
+  "files": [
+    "reliability-score-echarts-pie-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/echarts-pie-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

@@ -1,0 +1,79 @@
+id: yyjeqhc__webcodex
+name: webcodex
+owner: yyjeqhc
+repo: yyjeqhc/webcodex
+url: https://github.com/yyjeqhc/webcodex
+homepage: null
+description: Give cloud AI agents a real development environment on your own machines.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - rust
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2509
+  forks: 352
+  openIssues: 28
+  pushedAt: 2026-11-11T08:26:32Z
+  createdAt: 2026-05-28T11:46:23Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - HTML
+    - TypeScript
+    - Python
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.5.0
+    publishedAt: 2026-11-01T13:13:49Z
+  defaultBranch: main
+  headSha: 3c1419678e9c5f513e1f0fcc24d48ca1cd897f93
+  isTemplate: false
+  topics:
+    - agent
+    - chatgpt
+    - codex
+    - developer-tools
+    - gpt-actions
+    - mcp
+    - rust
+    - self-hosted
+    - claude
+    - claude-code
+    - gemini
+    - grok
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 14.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:19.015Z

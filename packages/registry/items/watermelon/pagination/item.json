@@ -1,0 +1,51 @@
+{
+  "name": "pagination",
+  "title": "Pagination",
+  "description": "An animated pagination control with previous and next arrows, where the page number rolls digit by digit as you move between pages.",
+  "library": "watermelon",
+  "categories": [
+    "text-animation",
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Pagination",
+  "files": [
+    "pagination.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "totalPages": {
+      "type": "number"
+    },
+    "value": {
+      "type": "number"
+    },
+    "defaultValue": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

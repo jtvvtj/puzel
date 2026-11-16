@@ -1,0 +1,51 @@
+{
+  "name": "poll-widget",
+  "title": "Poll Widget",
+  "description": "Poll widget with inline, popover, and dialog modes, optional results, and animations",
+  "library": "cult-ui",
+  "categories": [
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PollWidget",
+  "files": [
+    "poll-widget.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@radix-ui/react-use-controllable-state",
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/dialog",
+    "shadcn/popover"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/poll-widget",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

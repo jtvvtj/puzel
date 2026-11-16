@@ -1,0 +1,47 @@
+{
+  "name": "glass-sign-in-card",
+  "title": "Glass Sign-In Card",
+  "description": "Glassmorphic sign-in panel with social auth buttons and email form",
+  "library": "uitripled",
+  "categories": [
+    "auth",
+    "button",
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlassSignInCard",
+  "files": [
+    "glass-sign-in-card.tsx",
+    "brand-icons.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/checkbox",
+    "shadcn/input",
+    "shadcn/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

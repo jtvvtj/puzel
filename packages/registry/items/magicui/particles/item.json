@@ -1,0 +1,91 @@
+{
+  "name": "particles",
+  "title": "Particles",
+  "description": "Particles are a fun way to add some visual flair to your website. They can be used to create a sense of depth, movement, and interactivity.",
+  "library": "magicui",
+  "categories": [
+    "background",
+    "effect"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Particles",
+  "files": [
+    "particles.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "quantity": {
+      "type": "number",
+      "label": "Cantidad",
+      "default": 100,
+      "min": 10,
+      "max": 500
+    },
+    "staticity": {
+      "type": "number",
+      "label": "Estaticidad",
+      "default": 50,
+      "min": 1,
+      "max": 200
+    },
+    "ease": {
+      "type": "number",
+      "label": "Suavizado",
+      "default": 50,
+      "min": 1,
+      "max": 200
+    },
+    "size": {
+      "type": "number",
+      "label": "Tamaño",
+      "default": 0.4,
+      "min": 0.1,
+      "max": 4,
+      "step": 0.1
+    },
+    "color": {
+      "type": "color",
+      "label": "Color",
+      "default": "#6366f1"
+    },
+    "vx": {
+      "type": "number",
+      "label": "Velocidad X",
+      "default": 0,
+      "min": -2,
+      "max": 2,
+      "step": 0.1
+    },
+    "vy": {
+      "type": "number",
+      "label": "Velocidad Y",
+      "default": 0,
+      "min": -2,
+      "max": 2,
+      "step": 0.1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/particles",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

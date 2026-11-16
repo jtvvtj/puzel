@@ -1,0 +1,59 @@
+{
+  "name": "floating-3d-particles",
+  "title": "Floating 3D Particles",
+  "description": "A canvas-based pseudo-3D particle field with perspective projection, continuous rotation and buoyant drift.",
+  "library": "magicui",
+  "categories": [
+    "background",
+    "3d"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Floating3DParticles",
+  "files": [
+    "floating-3d-particles.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "quantity": {
+      "type": "number"
+    },
+    "color": {
+      "type": "color"
+    },
+    "size": {
+      "type": "number"
+    },
+    "opacity": {
+      "type": "number"
+    },
+    "drift": {
+      "type": "number"
+    },
+    "depth": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/floating-3d-particles",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

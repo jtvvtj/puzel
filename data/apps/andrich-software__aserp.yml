@@ -1,0 +1,70 @@
+id: andrich-software__aserp
+name: asERP
+owner: andrich-software
+repo: andrich-software/asERP
+url: https://github.com/andrich-software/asERP
+homepage: https://www.as-ERP.de
+description: OpenSource, self-hosted, client/server-based ERP system with multiplatform GUI written in C#
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm-erp
+stack:
+  - dotnet
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 96
+  forks: 34
+  openIssues: 2
+  pushedAt: 2026-11-09T10:11:34Z
+  createdAt: 2022-05-21T18:49:56Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - Shell
+    - JavaScript
+    - PowerShell
+    - PHP
+    - Inno Setup
+  latestRelease:
+    tag: setup-v2026.10.20.16
+    publishedAt: 2026-10-20T06:41:43Z
+  defaultBranch: main
+  headSha: 497f420144ddb89eb3ff9d7552c3ae11e554f2f3
+  isTemplate: false
+  topics:
+    - erp
+    - opensource
+    - shopware
+    - self-hosted
+    - client-server
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 2.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:58:22.303Z

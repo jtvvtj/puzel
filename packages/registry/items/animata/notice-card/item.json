@@ -1,0 +1,59 @@
+{
+  "name": "notice-card",
+  "title": "Notice Card",
+  "description": "A card component for displaying important notices with an accept toggle.",
+  "library": "animata",
+  "categories": [
+    "card",
+    "toggle"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NoticeCard",
+  "files": [
+    "notice-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "acceptText": {
+      "type": "text",
+      "label": "Accept Text",
+      "default": "Aceptar"
+    },
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "¡Atención!"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Por condiciones climáticas severas, estaremos cerrados del 11 al 14 de enero."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/notice-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (AE-Hertz)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,19 @@
+@keyframes animate8345-tgh-uiverse-loader-omar-alghaish-wicked-seahorse-54 {
+  0%,100% {
+    filter: hue-rotate(0deg);
+  }
+
+  50% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+.tgh-uiverse-loader-omar-alghaish-wicked-seahorse-54 .loader {
+  color: rgb(0, 0, 0);
+  background: linear-gradient(to right, #2d60ec, #3ccfda);
+  font-size: 30px;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  animation: animate8345-tgh-uiverse-loader-omar-alghaish-wicked-seahorse-54 9s linear infinite;
+  font-weight: bold;
+}

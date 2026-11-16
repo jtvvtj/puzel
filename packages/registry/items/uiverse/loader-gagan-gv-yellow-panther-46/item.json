@@ -1,0 +1,44 @@
+{
+  "name": "loader-gagan-gv-yellow-panther-46",
+  "title": "Loader Yellow Panther",
+  "description": "Loader de Uiverse.io creado por gagan-gv. Etiquetas: animation, progress, loader, smooth.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "progress",
+    "loader",
+    "smooth"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderGaganGvYellowPanther46",
+  "files": [
+    "loader-gagan-gv-yellow-panther-46.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gagan-gv/yellow-panther-46",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gagan-gv",
+    "attribution": "From Uiverse.io by gagan-gv"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

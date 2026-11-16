@@ -1,0 +1,71 @@
+id: compose-spec__compose-go
+name: compose-go
+owner: compose-spec
+repo: compose-spec/compose-go
+url: https://github.com/compose-spec/compose-go
+homepage: https://compose-spec.io
+description: Reference library for parsing and loading Compose YAML files
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 451
+  forks: 170
+  openIssues: 4
+  pushedAt: 2026-11-13T09:40:28Z
+  createdAt: 2019-12-11T11:10:30Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v2.16.2
+    publishedAt: 2026-10-21T06:14:10Z
+  defaultBranch: main
+  headSha: 08138d8f478bbdef61ffc9190fcf85cd3499abd6
+  isTemplate: false
+  topics:
+    - compose
+    - compose-spec
+    - containers
+    - docker
+    - docker-compose
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 15
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 8
+  recency: 20
+  scorecard: 7.7
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:22.119Z

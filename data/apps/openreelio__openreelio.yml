@@ -1,0 +1,76 @@
+id: openreelio__openreelio
+name: openreelio
+owner: openreelio
+repo: openreelio/openreelio
+url: https://github.com/openreelio/openreelio
+homepage: https://openreelio.com
+description: "Prompt-driven AI video editor for Shorts and long-form. (0.0.0 <= v < 0.5.0: [Pre-Alpha])"
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+  - media
+  - forms
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 92
+  forks: 15
+  openIssues: 0
+  pushedAt: 2026-11-09T16:55:17Z
+  createdAt: 2026-01-10T21:32:08Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Python
+    - Shell
+  latestRelease:
+    tag: v0.1.13
+    publishedAt: 2026-09-13T17:44:08Z
+  defaultBranch: main
+  headSha: 13993f3f824081f1d83204aa0c08f0288ce8e075
+  isTemplate: false
+  topics:
+    - ai
+    - react
+    - rust
+    - tauri
+    - video-editor
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:49:04.916Z

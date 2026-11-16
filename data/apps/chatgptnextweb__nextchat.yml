@@ -1,0 +1,94 @@
+id: chatgptnextweb__nextchat
+name: NextChat
+owner: ChatGPTNextWeb
+repo: ChatGPTNextWeb/NextChat
+url: https://github.com/ChatGPTNextWeb/NextChat
+homepage: https://nextchat.club
+description: ✨ Zero-config AI chat assistant. No API key needed — sign up and instantly chat with GPT-5, Claude 4, Gemini 2.5, DeepSeek & 100+ top models. Pay-as-you-go saves you more. Available on Web, iOS, macOS, Android, Linux, Windows.
+kind: app
+platforms:
+  - web
+  - android
+  - desktop
+categories:
+  - chat
+  - ai
+stack:
+  - nextjs
+  - react
+  - tauri
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 88960
+  forks: 58534
+  openIssues: 700
+  pushedAt: 2026-10-20T10:19:31Z
+  createdAt: 2023-03-10T18:27:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - JavaScript
+    - Rust
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v2.16.1
+    publishedAt: 2025-07-29T06:40:25Z
+  defaultBranch: main
+  headSha: 1d3dc331512929a4b1d3e82354e72acce33b5c7a
+  isTemplate: false
+  topics:
+    - nextjs
+    - vercel
+    - webui
+    - cross-platform
+    - tauri
+    - tauri-app
+    - react
+    - desktop
+    - gemini
+    - fe
+    - gemini-pro
+    - gemini-server
+    - gemini-ultra
+    - ollama
+    - groq
+    - claude
+    - calclaude
+    - gpt-4o
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 7
+    criticalUnfixed: 0
+    high: 76
+    total: 254
+    deps: 1609
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:37.092Z

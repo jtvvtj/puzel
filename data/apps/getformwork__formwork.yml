@@ -1,0 +1,76 @@
+id: getformwork__formwork
+name: formwork
+owner: getformwork
+repo: getformwork/formwork
+url: https://github.com/getformwork/formwork
+homepage: https://getformwork.org
+description: 🏗 Formwork is a powerful, flexible and database-free CMS for building dynamic websites with files, structured content and PHP
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 78
+  forks: 12
+  openIssues: 0
+  pushedAt: 2026-11-14T08:36:47Z
+  createdAt: 2018-06-16T14:39:18Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - SCSS
+    - CSS
+    - JavaScript
+    - Hack
+  latestRelease:
+    tag: 2.3.18
+    publishedAt: 2026-11-08T11:07:56Z
+  defaultBranch: 2.x
+  headSha: 9a6aab42329db3eca41c479f43de1bea18467b92
+  isTemplate: false
+  topics:
+    - cms
+    - php
+    - flat-file
+    - markdown
+    - yaml
+    - content-management-system
+    - flat-file-cms
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 206
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:07:43.585Z

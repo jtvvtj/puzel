@@ -1,0 +1,86 @@
+id: busabase__busabase
+name: busabase
+owner: busabase
+repo: busabase/busabase
+url: https://github.com/busabase/busabase
+homepage: https://busabase.com
+description: Open-source database & workspace for AI agents — structured data, durable knowledge, reusable skills, runnable apps, and human review on the writes that matter. Local-first and self-hostable.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - docs
+  - ai
+stack:
+  - supabase
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 865
+  forks: 95
+  openIssues: 5
+  pushedAt: 2026-11-13T02:52:12Z
+  createdAt: 2026-06-23T03:35:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Rust
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v1.3.2
+    publishedAt: 2026-11-13T02:52:12Z
+  defaultBranch: main
+  headSha: c5552bdfa24f3a3f6f005a536997a23f04032f10
+  isTemplate: false
+  topics:
+    - ai-agents
+    - agent-workspace
+    - agentic-ai
+    - airtable-alternative
+    - audit-trail
+    - claude
+    - codex
+    - database
+    - human-in-the-loop
+    - knowledge-base
+    - local-first
+    - mcp
+    - notion
+    - notion-alternative
+    - open-source
+    - openapi
+    - self-hosted
+    - supabase
+    - typescript
+    - system-of-record
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 10.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:11.811Z

@@ -1,0 +1,86 @@
+{
+  "name": "chapter-intro",
+  "title": "8-bit Chapter Intro",
+  "description": "A cinematic chapter/level intro with pixel art background.",
+  "library": "8bitcn",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "gaming"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChapterIntro",
+  "files": [
+    "chapter-intro.tsx",
+    "card.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "default": "Capítulo 1: El despertar"
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "backgroundSrc": {
+      "type": "text",
+      "default": "/placeholder.svg"
+    },
+    "align": {
+      "type": "select",
+      "options": [
+        "left",
+        "center",
+        "right"
+      ],
+      "default": "center"
+    },
+    "height": {
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "darken": {
+      "type": "number",
+      "default": 0.5
+    },
+    "headingAs": {
+      "type": "select",
+      "options": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "default": "h1"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/chapter-intro",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

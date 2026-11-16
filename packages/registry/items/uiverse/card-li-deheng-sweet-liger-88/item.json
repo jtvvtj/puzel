@@ -1,0 +1,54 @@
+{
+  "name": "card-li-deheng-sweet-liger-88",
+  "title": "Tarjeta Sweet Liger",
+  "description": "Tarjeta de Uiverse.io creado por Li-Deheng. Etiquetas: animation, button, card, checkbox, like, dislike, animated, hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "button",
+    "card",
+    "checkbox",
+    "like",
+    "dislike",
+    "animated",
+    "hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardLiDehengSweetLiger88",
+  "files": [
+    "card-li-deheng-sweet-liger-88.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "123"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Li-Deheng/sweet-liger-88",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Li-Deheng",
+    "attribution": "From Uiverse.io by Li-Deheng"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

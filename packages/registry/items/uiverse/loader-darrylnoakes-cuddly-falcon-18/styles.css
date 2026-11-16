@@ -1,0 +1,53 @@
+.tgh-uiverse-loader-darrylnoakes-cuddly-falcon-18 .loader {
+  --icon-count: 3;
+  --inner-height: 4em;
+  --ratio: 2/3;
+ /* Customizable */
+  --period: 1s;
+ /* Customizable */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--inner-height);
+  width: calc(var(--inner-height) * var(--ratio) * var(--icon-count));
+}
+
+.tgh-uiverse-loader-darrylnoakes-cuddly-falcon-18 .loader .icon {
+  width: calc(100% / var(--icon-count));
+  height: calc(100% * var(--ratio));
+  animation: loader-bounce02-tgh-uiverse-loader-darrylnoakes-cuddly-falcon-18 var(--period) infinite linear;
+}
+
+/*
+ * animation delay = (n - 1) / steps * period
+ */
+
+.tgh-uiverse-loader-darrylnoakes-cuddly-falcon-18 .loader .icon:nth-of-type(2) {
+  animation-delay: calc(1 / 5 * var(--period));
+}
+
+.tgh-uiverse-loader-darrylnoakes-cuddly-falcon-18 .loader .icon:nth-of-type(3) {
+  animation-delay: calc(2 / 5 * var(--period));
+}
+
+@keyframes loader-bounce02-tgh-uiverse-loader-darrylnoakes-cuddly-falcon-18 {
+  20% {
+    /* Raise */
+    transform: translateY(calc(-50% * (1 - var(--ratio))));
+  }
+
+  40% {
+    /* Lower */
+    transform: translateY(calc(50% * (1 - var(--ratio))));
+  }
+
+  60% {
+    /* Keep centered */
+    transform: translateY(0);
+  }
+
+  80% {
+    /* Keep centered */
+    transform: translateY(0);
+  }
+}

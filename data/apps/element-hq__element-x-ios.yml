@@ -1,0 +1,67 @@
+id: element-hq__element-x-ios
+name: element-x-ios
+owner: element-hq
+repo: element-hq/element-x-ios
+url: https://github.com/element-hq/element-x-ios
+homepage: https://element.io/labs/element-x
+description: Next generation Matrix client for iOS built with SwiftUI on top of matrix-rust-sdk.
+kind: app
+platforms:
+  - ios
+categories: []
+stack:
+  - swiftui
+license: AGPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 974
+  forks: 410
+  openIssues: 406
+  pushedAt: 2026-11-13T23:06:24Z
+  createdAt: 2022-02-11T12:06:24Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Shell
+    - Pkl
+    - C
+  latestRelease:
+    tag: release/26.11.0
+    publishedAt: 2026-11-05T17:58:40Z
+  defaultBranch: develop
+  headSha: 0a8a3c494f792f90e988392a61249b67347a1733
+  isTemplate: false
+  topics:
+    - matrix
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 41
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 10.7
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:37:30.437Z

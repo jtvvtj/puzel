@@ -1,0 +1,47 @@
+{
+  "name": "form-cksunandh-purple-zebra-43",
+  "title": "Formulario Purple Zebra",
+  "description": "Formulario de Uiverse.io creado por Cksunandh. Etiquetas: form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormCksunandhPurpleZebra43",
+  "files": [
+    "form-cksunandh-purple-zebra-43.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Drag & Drop your files here or click to upload"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Cksunandh/purple-zebra-43",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Cksunandh",
+    "attribution": "From Uiverse.io by Cksunandh"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,69 @@
+id: ritwiktiwari__copier-astral
+name: copier-astral
+owner: ritwiktiwari
+repo: ritwiktiwari/copier-astral
+url: https://github.com/ritwiktiwari/copier-astral
+homepage: https://ritwiktiwari.github.io/copier-astral/
+description: Fast Python project template with Astral's toolchain (uv, ruff, ty) + pytest, MkDocs, Typer, GitHub Actions, Docker
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack: []
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 187
+  forks: 17
+  openIssues: 4
+  pushedAt: 2026-10-28T17:39:47Z
+  createdAt: 2026-01-28T19:01:10Z
+  primaryLanguage: Jinja
+  languages:
+    - Jinja
+    - Python
+    - Makefile
+  latestRelease:
+    tag: v1.5.2
+    publishedAt: 2026-07-16T00:46:55Z
+  defaultBranch: main
+  headSha: 10205f6655868e7ae4df0cc7e48089cbf7aff871
+  isTemplate: false
+  topics:
+    - astral
+    - boilerplate
+    - cookiecutter-alternative
+    - copier-template
+    - project-template
+    - python
+    - python-template
+    - ruff
+    - scaffolding
+    - ty
+    - uv
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:52:00.222Z

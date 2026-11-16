@@ -1,0 +1,94 @@
+id: codelitdev__courselit
+name: courselit
+owner: codelitdev
+repo: codelitdev/courselit
+url: https://github.com/codelitdev/courselit
+homepage: https://courselit.app
+description: Create/Sell courses and digital downloads and publish blogs on your own branded website. An open source alternative to Teachable, Thinkific, Podia and the likes.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - analytics
+  - education
+stack:
+  - nextjs
+  - react
+  - graphql
+  - mongodb
+  - tailwind
+  - stripe
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-nextjs
+  - github-search
+metrics:
+  stars: 1299
+  forks: 268
+  openIssues: 236
+  pushedAt: 2026-11-13T15:30:46Z
+  createdAt: 2019-07-31T16:34:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+    - Astro
+    - Shell
+  latestRelease:
+    tag: v0.74.5
+    publishedAt: 2026-11-10T05:44:44Z
+  defaultBranch: main
+  headSha: 5bee20dd8b2f1e199398f00d35304608fc1217f1
+  isTemplate: false
+  topics:
+    - course
+    - blog
+    - self-hosted
+    - courses
+    - cms
+    - cms-framework
+    - teachable
+    - thinkific
+    - ghost
+    - lms
+    - learning-management-system
+    - open-educational-resources
+    - open-edx
+    - podia
+    - elearning
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 2
+    total: 32
+    deps: 2343
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 8.4
+  ci: 10
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -7
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:35:28.858Z

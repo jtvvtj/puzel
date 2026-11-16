@@ -1,0 +1,81 @@
+id: tllovesxs__wandao
+name: wandao
+owner: tllovesxs
+repo: tllovesxs/wandao
+url: https://github.com/tllovesxs/wandao
+homepage: https://linux.do/t/topic/2452125
+description: 万能导:多平台知识库 Markdown 全项目一键导入导出工具(导入导出效果最好),用自动化代替手动复制粘贴(有道云,飞书,语雀,阿里云知识库,知识星球,印象笔记,ima,onenote,为知笔记,csdn,知乎,微信公众号导出导入).(可保留目录结构,图片,项目格式) 关键词:微信公众号导出,语雀导出导入,飞书导出导入,ima导出导入.阿里云文档导出,印象笔记导出导入,有道云导出,知识星球导出,为知笔记导出,onenote导出,钉钉文档,息流导出,Obsidian 导出,wps导出,知乎导出
+kind: app
+platforms:
+  - desktop
+categories:
+  - docs
+  - files
+stack:
+  - electron
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1178
+  forks: 117
+  openIssues: 9
+  pushedAt: 2026-10-23T07:03:40Z
+  createdAt: 2026-06-22T02:43:25Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Rust
+    - CSS
+    - HTML
+    - PowerShell
+  latestRelease:
+    tag: v1.5.3
+    publishedAt: 2026-10-14T16:13:24Z
+  defaultBranch: main
+  headSha: 4cd3436d8320b012ed004666c748778584573772
+  isTemplate: false
+  topics:
+    - backup
+    - data-portability
+    - electron
+    - evernote
+    - feishu
+    - knowledge-base
+    - markdown
+    - migration-tool
+    - note-taking
+    - obsidian
+    - onenote
+    - python
+    - yuque
+    - wps
+    - zsxq
+    - yvque
+    - wx
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:12.219Z

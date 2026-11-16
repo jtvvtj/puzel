@@ -1,0 +1,66 @@
+id: wowu__docker-rollout
+name: docker-rollout
+owner: wowu
+repo: wowu/docker-rollout
+url: https://github.com/wowu/docker-rollout
+homepage: https://docker-rollout.wowu.dev/
+description: 🚀 Zero Downtime Deployment for Docker Compose
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3381
+  forks: 107
+  openIssues: 4
+  pushedAt: 2026-10-28T18:42:00Z
+  createdAt: 2023-02-06T20:44:36Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+  latestRelease:
+    tag: v0.14
+    publishedAt: 2026-07-12T19:49:20Z
+  defaultBranch: main
+  headSha: 6bf11356da13020095fc71e0c8b0233c9e003f00
+  isTemplate: false
+  topics:
+    - deployment
+    - docker
+    - docker-compose
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 12
+    deps: 39
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 15.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:53.563Z

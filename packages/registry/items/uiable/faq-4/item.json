@@ -1,0 +1,41 @@
+{
+  "name": "faq-4",
+  "title": "Faq 4",
+  "description": "Faq 4 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "faq"
+  ],
+  "tags": [
+    "faq"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Faq4",
+  "files": [
+    "faq-4.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/accordion",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

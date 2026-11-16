@@ -1,0 +1,77 @@
+id: traccar__traccar
+name: traccar
+owner: traccar
+repo: traccar/traccar
+url: https://github.com/traccar/traccar
+homepage: https://www.traccar.org
+description: Open source GPS tracking platform - self-hosted or managed, 200+ device protocols
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - iot
+stack:
+  - kotlin-android
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 8125
+  forks: 3491
+  openIssues: 298
+  pushedAt: 2026-11-13T15:51:24Z
+  createdAt: 2012-04-16T08:33:49Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Python
+    - Shell
+    - Inno Setup
+  latestRelease:
+    tag: v6.17.0
+    publishedAt: 2026-11-01T14:59:23Z
+  defaultBranch: master
+  headSha: 5357b171de1fbdcd0e8161b52b107dd406317660
+  isTemplate: false
+  topics:
+    - gps
+    - java
+    - traccar
+    - gps-tracking
+    - hacktoberfest
+    - docker
+    - fleet-management
+    - iot
+    - open-source
+    - rest-api
+    - self-hosted
+    - telematics
+    - vehicle-tracking
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 18.4
+  recency: 20
+  scorecard: 5.7
+  ci: 10
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:49.038Z

@@ -1,0 +1,53 @@
+{
+  "name": "card-uncannypotato69-odd-pig-10",
+  "title": "Tarjeta Odd Pig",
+  "description": "Tarjeta de Uiverse.io creado por Uncannypotato69. Etiquetas: card, hover, cool card, card animation, card hover, tailwindcss, jojo, balls.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "hover",
+    "cool card",
+    "card animation",
+    "card hover",
+    "tailwindcss",
+    "jojo",
+    "balls"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardUncannypotato69OddPig10",
+  "files": [
+    "card-uncannypotato69-odd-pig-10.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "STEEL BALL RUN"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Uncannypotato69/odd-pig-10",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Uncannypotato69",
+    "attribution": "From Uiverse.io by Uncannypotato69"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "tooltip-13",
+  "title": "Tooltip 13",
+  "description": "Tooltip 13. A small popup that appears when a user hovers over or focuses on an element, providing additional information or context.",
+  "library": "watermelon",
+  "categories": [
+    "menu",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tooltip13",
+  "files": [
+    "tooltip-13.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/avatar",
+    "watermelon/button",
+    "watermelon/hover-card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,87 @@
+.tgh-uiverse-card-vinodjangid07-silent-emu-97 .rating-card {
+  width: 280px;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background: #0f0c29;
+  background: linear-gradient(to right bottom, #443e89, #0f0c29);
+  padding: 20px 20px;
+  border-radius: 10px;
+  gap: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+  box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.058);
+}
+.tgh-uiverse-card-vinodjangid07-silent-emu-97 .text-wrapper {
+  width: 100%;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.tgh-uiverse-card-vinodjangid07-silent-emu-97 .text-primary {
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.tgh-uiverse-card-vinodjangid07-silent-emu-97 .text-secondary {
+  color: #cccccc;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+.tgh-uiverse-card-vinodjangid07-silent-emu-97 .rating-stars-container {
+  width: 100%;
+  height: 30px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: center;
+}
+.tgh-uiverse-card-vinodjangid07-silent-emu-97 .star-label svg {
+  fill: rgb(210, 210, 210);
+  width: 20px;
+  height: auto;
+}
+.tgh-uiverse-card-vinodjangid07-silent-emu-97 .rating-stars-container input {
+  appearance: unset;
+}
+.tgh-uiverse-card-vinodjangid07-silent-emu-97 .rating-stars-container input:hover ~ .star-label svg {
+  fill: rgb(255, 204, 185);
+}
+.tgh-uiverse-card-vinodjangid07-silent-emu-97 .rating-stars-container input:checked ~ .star-label svg {
+  fill: rgb(255, 102, 47);
+  animation: slide-in-fwd-center-tgh-uiverse-card-vinodjangid07-silent-emu-97 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+@keyframes slide-in-fwd-center-tgh-uiverse-card-vinodjangid07-silent-emu-97 {
+  0% {
+    transform: scale(1.6);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tgh-uiverse-card-vinodjangid07-silent-emu-97 .socials-container {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(150, 150, 150);
+}
+.tgh-uiverse-card-vinodjangid07-silent-emu-97 .social-button {
+  text-decoration: none;
+}
+.tgh-uiverse-card-vinodjangid07-silent-emu-97 .social-button svg {
+  width: 15px;
+  fill: rgb(228, 228, 228);
+}
+.tgh-uiverse-card-vinodjangid07-silent-emu-97 .social-button:hover svg {
+  fill: rgb(255, 102, 47);
+}

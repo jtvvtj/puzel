@@ -1,0 +1,44 @@
+{
+  "name": "loader-javierrocadev-new-sloth-45",
+  "title": "Loader New Sloth",
+  "description": "Loader de Uiverse.io creado por Javierrocadev. Etiquetas: blue, loader, rounded, bounce animation, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "blue",
+    "loader",
+    "rounded",
+    "bounce animation",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderJavierrocadevNewSloth45",
+  "files": [
+    "loader-javierrocadev-new-sloth-45.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Javierrocadev/new-sloth-45",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Javierrocadev",
+    "attribution": "From Uiverse.io by Javierrocadev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

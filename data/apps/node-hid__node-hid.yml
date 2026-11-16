@@ -1,0 +1,64 @@
+id: node-hid__node-hid
+name: node-hid
+owner: node-hid
+repo: node-hid/node-hid
+url: https://github.com/node-hid/node-hid
+homepage: null
+description: Access USB & Bluetooth HID devices through Node.js
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 1583
+  forks: 285
+  openIssues: 42
+  pushedAt: 2026-07-20T09:31:33Z
+  createdAt: 2011-05-29T12:35:44Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - JavaScript
+    - Python
+    - C
+  latestRelease:
+    tag: v3.4.0
+    publishedAt: 2026-07-18T15:13:05Z
+  defaultBranch: master
+  headSha: 8fd4635e59867677b028feaa43950ef03e26acf1
+  isTemplate: false
+  topics:
+    - usb
+    - hid
+    - electron
+    - nodejs
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 3.8
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.5
+  recency: 12
+  scorecard: 5.7
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:02.640Z

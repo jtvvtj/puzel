@@ -1,0 +1,77 @@
+id: eddyizm__tempus
+name: tempus
+owner: eddyizm
+repo: eddyizm/tempus
+url: https://github.com/eddyizm/tempus
+homepage: https://eddyizm.github.io/tempus/
+description: An open source and lightweight music client for Subsonic, designed and built natively for Android.
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - media
+stack:
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1426
+  forks: 180
+  openIssues: 178
+  pushedAt: 2026-11-12T16:10:46Z
+  createdAt: 2025-07-31T14:28:25Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Kotlin
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v4.32.0
+    publishedAt: 2026-11-11T16:41:30Z
+  defaultBranch: main
+  headSha: be56e98452e6a4b995d7e3a48e53438c3b4cfd8d
+  isTemplate: false
+  topics:
+    - android
+    - material3
+    - materialyou
+    - media3
+    - music
+    - music-player
+    - offline
+    - selfhosted
+    - subsonic-client
+    - foss
+    - java
+    - kotlin-android
+    - open-source
+    - subsonic
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:58.407Z

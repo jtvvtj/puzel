@@ -1,0 +1,78 @@
+id: dopbase__dopbase
+name: dopbase
+owner: dopbase
+repo: dopbase/dopbase
+url: https://github.com/dopbase/dopbase
+homepage: https://dopbase.com
+description: "DevOps secrets base: lightweight, self-hosted secrets manager in a single file"
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - devtools
+stack:
+  - vue
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 189
+  forks: 12
+  openIssues: 15
+  pushedAt: 2026-11-13T07:24:51Z
+  createdAt: 2026-08-27T13:58:04Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Vue
+    - JavaScript
+    - Shell
+    - CSS
+  latestRelease:
+    tag: 0.2.0
+    publishedAt: 2026-11-13T06:27:55Z
+  defaultBranch: main
+  headSha: d61750521513b22584925ce3369f27e7a391cbb8
+  isTemplate: false
+  topics:
+    - cli
+    - developer-tools
+    - devops
+    - devops-tools
+    - devtools
+    - dotenv
+    - lightweight
+    - secrets
+    - secrets-management
+    - security-tools
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:45.063Z

@@ -1,0 +1,43 @@
+{
+  "name": "card-jaydipprajapati1910-bitter-fireant-97",
+  "title": "Tarjeta Bitter Fireant",
+  "description": "Tarjeta de Uiverse.io creado por JaydipPrajapati1910. Etiquetas: black, gradient, card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "black",
+    "gradient",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardJaydipprajapati1910BitterFireant97",
+  "files": [
+    "card-jaydipprajapati1910-bitter-fireant-97.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JaydipPrajapati1910/bitter-fireant-97",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JaydipPrajapati1910",
+    "attribution": "From Uiverse.io by JaydipPrajapati1910"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

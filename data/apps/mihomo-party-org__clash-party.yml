@@ -1,0 +1,78 @@
+id: mihomo-party-org__clash-party
+name: clash-party
+owner: mihomo-party-org
+repo: mihomo-party-org/clash-party
+url: https://github.com/mihomo-party-org/clash-party
+homepage: https://clashparty.org
+description: ":electron: Another Mihomo GUI."
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - express
+  - tailwind
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 27227
+  forks: 2137
+  openIssues: 187
+  pushedAt: 2026-11-12T15:39:09Z
+  createdAt: 2024-08-02T00:38:23Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - NSIS
+    - HTML
+  latestRelease:
+    tag: v2.0.4
+    publishedAt: 2026-10-18T12:17:04Z
+  defaultBranch: smart_core
+  headSha: acae7112ca8f4bdbc3b930a24f574f446d4c331d
+  isTemplate: false
+  topics:
+    - clash-meta
+    - mihomo
+    - electron
+    - clash
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 12
+    deps: 1251
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 22.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:42.418Z

@@ -1,0 +1,81 @@
+id: qufei1993__skills-hub
+name: skills-hub
+owner: qufei1993
+repo: qufei1993/skills-hub
+url: https://github.com/qufei1993/skills-hub
+homepage: https://aiskillshub.link
+description: A cross-platform desktop app to manage Agent Skills in one place and sync them to multiple AI coding tools’ global skills directories — “Install once, sync everywhere”.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1872
+  forks: 217
+  openIssues: 4
+  pushedAt: 2026-11-13T20:01:15Z
+  createdAt: 2026-01-25T03:31:21Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - HTML
+    - CSS
+    - JavaScript
+    - Python
+  latestRelease:
+    tag: v1.1.1
+    publishedAt: 2026-11-13T18:31:14Z
+  defaultBranch: main
+  headSha: 4622c02fe515a248b5e870b416f5c2241c367d6e
+  isTemplate: false
+  topics:
+    - agent-skills
+    - ai-agent
+    - claude-code
+    - codex
+    - cursor
+    - desktop-app
+    - react
+    - rust
+    - skill-management
+    - skills-manager
+    - tauri
+    - skills-hub
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 13.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:18.737Z

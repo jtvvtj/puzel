@@ -1,0 +1,88 @@
+id: hunghg255__reactjs-tiptap-editor
+name: reactjs-tiptap-editor
+owner: hunghg255
+repo: hunghg255/reactjs-tiptap-editor
+url: https://github.com/hunghg255/reactjs-tiptap-editor
+homepage: https://reactjs-tiptap-editor.vercel.app/
+description: A modern WYSIWYG rich text editor based on tiptap and shadcn ui for Reactjs
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 749
+  forks: 162
+  openIssues: 14
+  pushedAt: 2026-11-08T12:49:19Z
+  createdAt: 2024-08-09T11:19:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v1.0.48
+    publishedAt: 2026-11-08T12:49:47Z
+  defaultBranch: main
+  headSha: 496b84967ef58b85465edb1c4eae517de11fba73
+  isTemplate: false
+  topics:
+    - react-tiptap
+    - tiptap-editor
+    - editor
+    - wysiwyg
+    - emoji
+    - katex
+    - richtext
+    - ckeditor
+    - lexical
+    - wangeditor
+    - trending
+    - wysiwyg-editor
+    - modern-ui
+    - shadcn-ui
+    - tailwindcss
+    - shadcn-editor
+    - platejs
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 1289
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 9.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:40.250Z

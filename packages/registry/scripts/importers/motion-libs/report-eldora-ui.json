@@ -1,0 +1,15 @@
+{
+  "ok": 51,
+  "skipped": [
+    "eldora-ui/cobe-globe: paquetes npm no instalados: react-spring",
+    "eldora-ui/testimonal-slider: paquetes npm no instalados: @headlessui/react",
+    "eldora-ui/header-02: paquetes npm no instalados: @headlessui/react, @heroicons/react",
+    "eldora-ui/pricing-02: paquetes npm no instalados: @headlessui/react, @heroicons/react"
+  ],
+  "dropped": [],
+  "missing": [
+    "react-spring",
+    "@headlessui/react",
+    "@heroicons/react"
+  ]
+}

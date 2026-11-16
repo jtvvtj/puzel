@@ -1,0 +1,90 @@
+{
+  "name": "phone-input",
+  "title": "Phone Input",
+  "description": "Componente Phone Input de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PhoneInput",
+  "files": [
+    "phone-input.tsx",
+    "use-ref-with-init.ts",
+    "use-value-as-ref.ts",
+    "visually-hidden-input.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/command",
+    "shadcn/input",
+    "shadcn/popover"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "defaultValue": {
+      "type": "text"
+    },
+    "value": {
+      "type": "text"
+    },
+    "defaultCountry": {
+      "type": "text"
+    },
+    "country": {
+      "type": "text"
+    },
+    "name": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text",
+      "default": "Enter phone number"
+    },
+    "asChild": {
+      "type": "boolean"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "readOnly": {
+      "type": "boolean"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "invalid": {
+      "type": "boolean"
+    },
+    "showFlag": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/phone-input",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

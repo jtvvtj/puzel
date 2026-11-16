@@ -1,0 +1,77 @@
+id: spences10__sveltekit-embed
+name: sveltekit-embed
+owner: spences10
+repo: spences10/sveltekit-embed
+url: https://github.com/spences10/sveltekit-embed
+homepage: https://sveltekit-embed.pages.dev
+description: SvelteKit embed components
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 240
+  forks: 17
+  openIssues: 5
+  pushedAt: 2026-11-13T18:51:37Z
+  createdAt: 2021-07-17T17:50:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: sveltekit-embed@0.1.0
+    publishedAt: 2026-10-11T16:02:13Z
+  defaultBranch: main
+  headSha: e7818c891e584070f5b00072e3bb85c070f71a6c
+  isTemplate: false
+  topics:
+    - deezer
+    - embed
+    - spotify
+    - svelte
+    - youtube
+    - codepen
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 593
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:38.981Z

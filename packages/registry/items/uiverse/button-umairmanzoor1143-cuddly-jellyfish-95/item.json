@@ -1,0 +1,54 @@
+{
+  "name": "button-umairmanzoor1143-cuddly-jellyfish-95",
+  "title": "Botón Cuddly Jellyfish",
+  "description": "Botón de Uiverse.io creado por umairmanzoor1143. Etiquetas: loading, button, on, off, glow, circle, rotate, click.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "button",
+    "on",
+    "off",
+    "glow",
+    "circle",
+    "rotate",
+    "click"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonUmairmanzoor1143CuddlyJellyfish95",
+  "files": [
+    "button-umairmanzoor1143-cuddly-jellyfish-95.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/umairmanzoor1143/cuddly-jellyfish-95",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "umairmanzoor1143",
+    "attribution": "From Uiverse.io by umairmanzoor1143"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

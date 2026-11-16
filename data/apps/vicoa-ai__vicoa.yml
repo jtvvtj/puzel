@@ -1,0 +1,93 @@
+id: vicoa-ai__vicoa
+name: vicoa
+owner: vicoa-ai
+repo: vicoa-ai/vicoa
+url: https://github.com/vicoa-ai/vicoa
+homepage: https://vicoa.ai
+description: Vicoa is the agentic IDE for running a team of coding agents from desktop, mobile, VPS. Open-source, self-hostable.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - nextjs
+  - react
+  - flutter
+  - kotlin-android
+  - supabase
+  - tailwind
+  - typescript
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 540
+  forks: 60
+  openIssues: 3
+  pushedAt: 2026-11-13T08:04:19Z
+  createdAt: 2026-08-28T16:30:26Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Dart
+    - MDX
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.1.43
+    publishedAt: 2026-11-11T12:04:29Z
+  defaultBranch: main
+  headSha: bb4fd4cfd89b3cb6f34fc98f158b96bdab09722b
+  isTemplate: false
+  topics:
+    - ade
+    - ai-agents
+    - claude-code
+    - codex
+    - coding-agent
+    - developer-tools
+    - flutter
+    - mobile
+    - nextjs
+    - opencode
+    - python
+    - self-hosted
+    - typescript
+    - vibe-coding
+    - ai-orchestrator
+    - android
+    - ios
+    - linux
+    - vicoa
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 8.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:41.195Z

@@ -1,0 +1,75 @@
+id: ueberdosis__hocuspocus
+name: hocuspocus
+owner: ueberdosis
+repo: ueberdosis/hocuspocus
+url: https://github.com/ueberdosis/hocuspocus
+homepage: https://tiptap.dev/docs/hocuspocus/introduction
+description: The Yjs CRDT WebSocket backend for conflict-free real-time collaboration in your app.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2653
+  forks: 230
+  openIssues: 23
+  pushedAt: 2026-11-11T19:11:30Z
+  createdAt: 2020-11-13T14:50:08Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v4.7.1
+    publishedAt: 2026-10-12T11:04:52Z
+  defaultBranch: main
+  headSha: 265c11aa742cbb9bbe229211c15267261c91aec5
+  isTemplate: false
+  topics:
+    - tiptap
+    - prosemirror
+    - collaborative-editing
+    - yjs
+    - slatejs
+    - crdt
+    - self-hosted
+    - real-time
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 24
+    total: 68
+    deps: 1173
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 14.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:17.893Z

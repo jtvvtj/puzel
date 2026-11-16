@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-guilhermeyohan-white-cheetah-13",
+  "title": "Checkbox White Cheetah",
+  "description": "Checkbox de Uiverse.io creado por guilhermeyohan. Etiquetas: animation, checkbox, circle.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "checkbox",
+    "circle"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxGuilhermeyohanWhiteCheetah13",
+  "files": [
+    "checkbox-guilhermeyohan-white-cheetah-13.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/guilhermeyohan/white-cheetah-13",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "guilhermeyohan",
+    "attribution": "From Uiverse.io by guilhermeyohan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

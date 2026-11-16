@@ -1,0 +1,68 @@
+.tgh-uiverse-card-mrez321-slippery-owl-0 .one-div {
+  background-color: #322e2e;
+  width: 20rem;
+  height: 15rem;
+  position: relative;
+  border: solid 1.2rem #dacfcf;
+  border-radius: 50% 50% 44% 44% / 55% 55% 40% 40%;
+}
+
+.tgh-uiverse-card-mrez321-slippery-owl-0 .one-div::before, .tgh-uiverse-card-mrez321-slippery-owl-0 .one-div::after {
+  content: '';
+  width: 6rem;
+  height: 6rem;
+  position: absolute;
+  top: 35%;
+  background-image: repeating-linear-gradient(0deg, #474bff, #474bff 3.5px, transparent 3.5px, transparent);
+  background-size: .4rem .4rem;
+  background-color: #31abd1;
+  border: solid 2px #00adcc;
+  filter: drop-shadow(0 1px 6px #04d9ff);
+}
+
+.tgh-uiverse-card-mrez321-slippery-owl-0 .one-div::before {
+  left: 1.4rem;
+  border-radius: 25% 75% 25% 75% / 25% 75% 25% 75%;
+}
+
+.tgh-uiverse-card-mrez321-slippery-owl-0 .one-div::after {
+  right: 1.4rem;
+  border-radius: 75% 25% 75% 25% / 75% 25% 75% 25%;
+}
+
+.tgh-uiverse-card-mrez321-slippery-owl-0 .one-div:hover {
+  animation: float-tgh-uiverse-card-mrez321-slippery-owl-0 2s infinite;
+}
+
+.tgh-uiverse-card-mrez321-slippery-owl-0 .one-div:hover::before, .tgh-uiverse-card-mrez321-slippery-owl-0 .one-div:hover::after {
+  animation: blink-tgh-uiverse-card-mrez321-slippery-owl-0 2.5s infinite;
+}
+
+@keyframes float-tgh-uiverse-card-mrez321-slippery-owl-0 {
+  0% {
+    bottom: 0;
+  }
+
+  50% {
+    bottom: -.4rem;
+  }
+
+  100% {
+    bottom: 0;
+  }
+}
+
+@keyframes blink-tgh-uiverse-card-mrez321-slippery-owl-0 {
+  90% {
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+
+  93% {
+    transform: translateY(15px) scaleY(0)
+  }
+
+  100% {
+    animation-timing-function: ease-out;
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "input-mowalee-wet-bobcat-17",
+  "title": "Campo Wet Bobcat",
+  "description": "Campo de Uiverse.io creado por mowalee. Etiquetas: simple, input, tailwind, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "input",
+    "tailwind",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputMowaleeWetBobcat17",
+  "files": [
+    "input-mowalee-wet-bobcat-17.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Text helper"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mowalee/wet-bobcat-17",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mowalee",
+    "attribution": "From Uiverse.io by mowalee"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

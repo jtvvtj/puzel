@@ -1,0 +1,39 @@
+{
+  "name": "ex-year-range-echarts-heatmap-chart",
+  "title": "Ex Year Range Echarts Heatmap Chart",
+  "description": "Componente Ex Year Range Echarts Heatmap Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "input",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsExampleHeatmapChart",
+  "files": [
+    "ex-year-range-echarts-heatmap-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/echarts-heatmap-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

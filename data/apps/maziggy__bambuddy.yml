@@ -1,0 +1,85 @@
+id: maziggy__bambuddy
+name: bambuddy
+owner: maziggy
+repo: maziggy/bambuddy
+url: https://github.com/maziggy/bambuddy
+homepage: http://bambuddy.cool/
+description: Your Bambu Lab. No Cloud. Your Rules.  Self-hosted command center for Bambu Lab — from one A1 to an entire print farm.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+stack:
+  - laravel
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 3313
+  forks: 499
+  openIssues: 194
+  pushedAt: 2026-11-13T13:31:19Z
+  createdAt: 2025-11-28T09:21:08Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v1.3.1
+    publishedAt: 2026-11-11T15:37:27Z
+  defaultBranch: main
+  headSha: 1aa7bce166682fde929fec0d535bdaaa22685aad
+  isTemplate: false
+  topics:
+    - 3d-printing
+    - 3mf-files
+    - bambu
+    - bambu-studio
+    - bambulab
+    - 3d-printer
+    - 3dprinting
+    - filament
+    - filamentadmin
+    - gcode
+    - self-hosted
+    - selfhosted
+    - bambu-lab
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 2
+    deps: 696
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:11.778Z

@@ -1,0 +1,53 @@
+{
+  "name": "button-shrinildhorda-pink-zebra-4",
+  "title": "Botón Pink Zebra",
+  "description": "Botón de Uiverse.io creado por ShrinilDhorda. Etiquetas: gradient, button, active, modern, blur filter, svg, crush.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "button",
+    "active",
+    "modern",
+    "blur filter",
+    "svg",
+    "crush"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonShrinildhordaPinkZebra4",
+  "files": [
+    "button-shrinildhorda-pink-zebra-4.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "crush"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ShrinilDhorda/pink-zebra-4",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ShrinilDhorda",
+    "attribution": "From Uiverse.io by ShrinilDhorda"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

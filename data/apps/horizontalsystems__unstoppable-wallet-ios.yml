@@ -1,0 +1,87 @@
+id: horizontalsystems__unstoppable-wallet-ios
+name: unstoppable-wallet-ios
+owner: horizontalsystems
+repo: horizontalsystems/unstoppable-wallet-ios
+url: https://github.com/horizontalsystems/unstoppable-wallet-ios
+homepage: https://unstoppable.money
+description: Multi-wallet for Bitcoin, Ethereum, Binance Smart Chain and other emerging blockchains. Non-custodial storage, decentralized exchange, and extensive analytics for thousands of tokens and NFTs. Implemented on Swift.
+kind: app
+platforms:
+  - ios
+categories:
+  - landing
+  - analytics
+  - finance
+stack:
+  - swiftui
+license: MIT
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 911
+  forks: 310
+  openIssues: 45
+  pushedAt: 2026-11-13T15:04:12Z
+  createdAt: 2018-07-27T11:27:32Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Ruby
+  latestRelease:
+    tag: "0.53"
+    publishedAt: 2026-10-26T05:56:37Z
+  defaultBranch: master
+  headSha: 1da5adb4d72308b873bbefe5ee33aeb8e04745de
+  isTemplate: false
+  topics:
+    - bitcoin
+    - ethereum
+    - crypto-wallet
+    - bitcoin-wallet
+    - ethereum-wallet
+    - crypto-toolkit
+    - bitcoin-core
+    - ethereum-sdk
+    - multi-wallet
+    - hd-wallets
+    - cryptocurrency-wallet
+    - cryptocurrency-portfolio
+    - defi-sdk
+    - crypto-exchange
+    - nft
+    - defi
+    - crypto-sdk
+    - avalanche
+    - solana
+    - evm-chains
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 6
+    deps: 106
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:39:04.008Z

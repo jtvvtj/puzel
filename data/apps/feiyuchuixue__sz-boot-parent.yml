@@ -1,0 +1,82 @@
+id: feiyuchuixue__sz-boot-parent
+name: sz-boot-parent
+owner: feiyuchuixue
+repo: feiyuchuixue/sz-boot-parent
+url: https://github.com/feiyuchuixue/sz-boot-parent
+homepage: https://szadmin.cn/
+description: Backend scaffold for Sz-Admin, built with Spring Boot 4, featuring RBAC, dynamic menus, code generation, data scope permissions, Excel import/export, OSS integration, and WebSocket support.
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - vue
+  - spring
+  - postgres
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 418
+  forks: 108
+  openIssues: 3
+  pushedAt: 2026-10-31T04:32:26Z
+  createdAt: 2024-04-07T12:46:51Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - FreeMarker
+    - Dockerfile
+  latestRelease:
+    tag: v2.1.1
+    publishedAt: 2026-10-31T04:32:26Z
+  defaultBranch: main
+  headSha: 9f01a86dd1454448703829f0a542c9a288a3e2cf
+  isTemplate: false
+  topics:
+    - rbac
+    - sa-token
+    - vue3
+    - admin-dashboard
+    - admin-template
+    - backend-framework
+    - liquibase
+    - mybatis-flex
+    - mysql
+    - postgresql
+    - spring-boot
+    - spring-boot-4
+    - jdk25
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 52
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 7.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:29.207Z

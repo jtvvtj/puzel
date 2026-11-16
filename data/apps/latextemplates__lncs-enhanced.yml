@@ -1,0 +1,70 @@
+id: latextemplates__lncs-enhanced
+name: lncs-enhanced
+owner: latextemplates
+repo: latextemplates/lncs-enhanced
+url: https://github.com/latextemplates/lncs-enhanced
+homepage: http://latextemplates.github.io/lncs-enhanced/
+description: Improved Lecture Notes in Computer Science (LNCS) template
+kind: template
+platforms:
+  - web
+categories:
+  - blog-cms
+  - docs
+stack:
+  - docker
+license: 0BSD
+sources:
+  - github-search
+metrics:
+  stars: 268
+  forks: 61
+  openIssues: 0
+  pushedAt: 2026-11-12T07:53:41Z
+  createdAt: 2014-03-05T16:22:01Z
+  primaryLanguage: TeX
+  languages:
+    - TeX
+    - BibTeX Style
+    - Makefile
+    - Perl
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 2026-11-04
+    publishedAt: 2026-11-04T16:37:28Z
+  defaultBranch: main
+  headSha: 2a56516f1dd58d194b1d03a276413847b312ec6f
+  isTemplate: true
+  topics:
+    - academic-publishing
+    - lncs
+    - springer
+    - template
+    - continuous-integration
+    - latex
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:46:41.136Z

@@ -1,0 +1,42 @@
+{
+  "name": "switch-nawsome-empty-snail-69",
+  "title": "Interruptor Empty Snail",
+  "description": "Interruptor de Uiverse.io creado por Nawsome. Etiquetas: skeuomorphism, switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "skeuomorphism",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchNawsomeEmptySnail69",
+  "files": [
+    "switch-nawsome-empty-snail-69.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Nawsome/empty-snail-69",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nawsome",
+    "attribution": "From Uiverse.io by Nawsome"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

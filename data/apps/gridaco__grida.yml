@@ -1,0 +1,92 @@
+id: gridaco__grida
+name: grida
+owner: gridaco
+repo: gridaco/grida
+url: https://github.com/gridaco/grida
+homepage: https://grida.co
+description: Grida — Open Canvas
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+  - media
+  - design
+stack:
+  - rust
+  - supabase
+  - postgres
+  - tailwind
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2707
+  forks: 153
+  openIssues: 123
+  pushedAt: 2026-11-14T00:40:56Z
+  createdAt: 2021-02-13T08:27:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - PLpgSQL
+    - Rust
+    - CSS
+  latestRelease:
+    tag: v0.0.25
+    publishedAt: 2026-11-09T02:03:05Z
+  defaultBranch: main
+  headSha: 35ccc988833413ae288fe48ffc2d14555374c7ec
+  isTemplate: false
+  topics:
+    - webgpu
+    - canvas
+    - database
+    - no-code
+    - postgresql
+    - supabase
+    - artboard
+    - svg
+    - tailwindcss
+    - skia
+    - rust
+    - 2d
+    - grida
+    - figma-alternative
+    - ai
+    - claude-design
+    - gpt-image-2-5
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 19
+    criticalUnfixed: 0
+    high: 138
+    total: 394
+    deps: 3864
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 14.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:18.210Z

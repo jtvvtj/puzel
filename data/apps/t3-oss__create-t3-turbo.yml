@@ -1,0 +1,86 @@
+id: t3-oss__create-t3-turbo
+name: create-t3-turbo
+owner: t3-oss
+repo: t3-oss/create-t3-turbo
+url: https://github.com/t3-oss/create-t3-turbo
+homepage: https://turbo.t3.gg
+description: Clean and simple starter repo using the T3 Stack along with Expo React Native
+kind: template
+platforms:
+  - web
+  - ios
+  - android
+categories:
+  - auth
+  - forms
+stack:
+  - nextjs
+  - react-native
+  - expo
+  - react
+  - trpc
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 6111
+  forks: 584
+  openIssues: 35
+  pushedAt: 2026-11-13T18:59:32Z
+  createdAt: 2022-08-21T21:53:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Handlebars
+  latestRelease: null
+  defaultBranch: main
+  headSha: 8f945b7bb3bfb3ca8358d48b1ff0214079bc11ee
+  isTemplate: true
+  topics:
+    - expo
+    - t3-stack
+    - trpc
+    - better-auth
+    - nextjs
+    - tanstack
+    - tanstack-start
+    - tailwindcss
+    - tanstack-form
+    - tanstack-query
+    - vite
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 14
+    criticalUnfixed: 0
+    high: 141
+    total: 285
+    deps: 1593
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 17.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:04.485Z

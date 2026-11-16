@@ -1,0 +1,75 @@
+id: peakflo__20x
+name: 20x
+owner: peakflo
+repo: peakflo/20x
+url: https://github.com/peakflo/20x
+homepage: https://peakflo.ai
+description: Self-improving Agent orchestrator for all knowledge work
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - supabase
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 167
+  forks: 22
+  openIssues: 4
+  pushedAt: 2026-11-11T18:55:48Z
+  createdAt: 2026-02-07T08:48:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - NSIS
+  latestRelease:
+    tag: v0.0.191
+    publishedAt: 2026-11-10T14:08:43Z
+  defaultBranch: main
+  headSha: 4affa1120874eb7d02f72b3ef213450306c6acfd
+  isTemplate: false
+  topics:
+    - agentic
+    - ai-agents
+    - claude-code
+    - coding
+    - electron
+    - opencode
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:55.627Z

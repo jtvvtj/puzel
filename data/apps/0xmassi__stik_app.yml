@@ -1,0 +1,97 @@
+id: 0xmassi__stik_app
+name: stik_app
+owner: 0xMassi
+repo: 0xMassi/stik_app
+url: https://github.com/0xMassi/stik_app
+homepage: https://www.stik.ink
+description: Instant thought capture for macOS. One shortcut, post-it appears, type, close.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - docs
+  - productivity
+  - ai
+stack:
+  - react
+  - tauri
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 269
+  forks: 20
+  openIssues: 4
+  pushedAt: 2026-11-09T16:09:40Z
+  createdAt: 2026-02-05T18:39:58Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - CSS
+    - Shell
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v0.9.0
+    publishedAt: 2026-09-08T10:52:39Z
+  defaultBranch: main
+  headSha: 2f7370f4b50dddb253569c97d92927a3acf210f8
+  isTemplate: false
+  topics:
+    - ai
+    - macos
+    - nlp
+    - note-taking
+    - productivity
+    - react
+    - rust
+    - tauri
+    - keyboard-first
+    - local-first
+    - mac-app
+    - markdown
+    - notes-app
+    - obsidian-alternative
+    - on-device-ai
+    - open-source
+    - pkm
+    - privacy
+    - quick-capture
+    - sticky-notes
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 1
+    total: 45
+    deps: 616
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 6.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -6
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:34.644Z

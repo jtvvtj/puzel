@@ -1,0 +1,89 @@
+id: pinvou__pinvou-agent
+name: pinvou-agent
+owner: Pinvou
+repo: Pinvou/pinvou-agent
+url: https://github.com/Pinvou/pinvou-agent
+homepage: https://pinvou.com/
+description: Open-source desktop AI agent for tools, files, knowledge, workflows, and real deliverables.
+kind: app
+platforms:
+  - desktop
+categories:
+  - docs
+  - ai
+stack:
+  - tauri
+  - rust
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3017
+  forks: 434
+  openIssues: 34
+  pushedAt: 2026-11-14T05:40:05Z
+  createdAt: 2026-07-24T07:28:41Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - JavaScript
+    - Python
+    - MDX
+    - Shell
+    - PowerShell
+  latestRelease: null
+  defaultBranch: main
+  headSha: b7a814bc8b90987fff4443fc265fb36e3a435749
+  isTemplate: false
+  topics:
+    - ai-agent
+    - desktop-app
+    - llm
+    - local-first
+    - mcp
+    - rust
+    - tauri
+    - agent-client-protocol
+    - agent-skills
+    - agentic-ai
+    - ai
+    - ai-agents
+    - ai-assistant
+    - coding-agent
+    - knowledge-base
+    - local-llm
+    - mcp-client
+    - ollama
+    - rag
+    - workflow-automation
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 24
+    deps: 1924
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:06.074Z

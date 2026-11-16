@@ -1,0 +1,98 @@
+{
+  "name": "donut-chart",
+  "title": "Donut Chart",
+  "description": "Gráfico de dona o tarta con etiqueta central y tooltip.",
+  "library": "tremor",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard",
+    "recharts",
+    "gráfico"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DonutChart",
+  "files": [
+    "donut-chart.tsx",
+    "tremor-utils.ts"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "recharts"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "donut",
+        "pie"
+      ],
+      "default": "donut"
+    },
+    "showLabel": {
+      "type": "boolean",
+      "label": "Etiqueta central",
+      "default": true
+    },
+    "showTooltip": {
+      "type": "boolean",
+      "label": "Tooltip",
+      "default": true
+    },
+    "label": {
+      "type": "text",
+      "label": "Texto central",
+      "default": ""
+    }
+  },
+  "defaultProps": {
+    "data": [
+      {
+        "nombre": "España",
+        "ventas": 4890
+      },
+      {
+        "nombre": "México",
+        "ventas": 2103
+      },
+      {
+        "nombre": "Argentina",
+        "ventas": 2050
+      },
+      {
+        "nombre": "Chile",
+        "ventas": 1300
+      },
+      {
+        "nombre": "Colombia",
+        "ventas": 1100
+      }
+    ],
+    "category": "nombre",
+    "value": "ventas",
+    "showLabel": true
+  },
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/visualizations/donut-chart",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

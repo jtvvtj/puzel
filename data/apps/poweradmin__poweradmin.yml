@@ -1,0 +1,84 @@
+id: poweradmin__poweradmin
+name: poweradmin
+owner: poweradmin
+repo: poweradmin/poweradmin
+url: https://github.com/poweradmin/poweradmin
+homepage: https://www.poweradmin.org
+description: "Web UI and REST API for PowerDNS: zones, records, DNSSEC, users, with Terraform and Kubernetes integrations"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+stack:
+  - docker
+  - kubernetes
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 929
+  forks: 299
+  openIssues: 209
+  pushedAt: 2026-11-12T19:53:06Z
+  createdAt: 2011-03-15T10:17:43Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - HTML
+    - Shell
+    - CSS
+    - Twig
+  latestRelease:
+    tag: v4.4.3
+    publishedAt: 2026-10-22T01:17:37Z
+  defaultBranch: master
+  headSha: ab68f7db1dc276f6a5d29e711757893bb0fc84ca
+  isTemplate: false
+  topics:
+    - pdns
+    - powerdns
+    - powerdns-webui
+    - dns
+    - dns-management
+    - dnssec
+    - self-hosted
+    - poweradmin
+    - docker
+    - kubernetes
+    - php
+    - rest-api
+    - terraform
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 135
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:06.013Z

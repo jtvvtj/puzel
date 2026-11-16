@@ -1,0 +1,90 @@
+id: autobrr__autobrr
+name: autobrr
+owner: autobrr
+repo: autobrr/autobrr
+url: https://github.com/autobrr/autobrr
+homepage: https://autobrr.com/introduction
+description: Modern, easy to use download automation for torrents and usenet.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - typescript
+  - docker
+license: GPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 3209
+  forks: 240
+  openIssues: 8
+  pushedAt: 2026-11-09T15:04:50Z
+  createdAt: 2021-08-11T13:11:43Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - Python
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v1.90.0
+    publishedAt: 2026-11-01T21:30:58Z
+  defaultBranch: develop
+  headSha: 9edcbede80962ceab7e2b0d5c6cd4f9b6c250408
+  isTemplate: false
+  topics:
+    - torrent
+    - bittorrent
+    - irc
+    - announce
+    - autodl-irssi
+    - automation
+    - autobrr
+    - docker
+    - qbittorrent
+    - radarr
+    - self-hosted
+    - sonarr
+    - nzb
+    - usenet
+    - deluge
+    - golang
+    - p2p
+    - sabnzbd
+    - transmission
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 23
+    total: 46
+    deps: 1022
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 15.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:11.778Z

@@ -1,0 +1,93 @@
+id: ancsemi__haven
+name: Haven
+owner: ancsemi
+repo: ancsemi/Haven
+url: https://github.com/ancsemi/Haven
+homepage: https://haven-app.com
+description: "Self-hosted private chat: no cloud, no telemetry, no Big Tech. Discord alternative that runs on your own machine."
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - chat
+  - media
+stack:
+  - electron
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1034
+  forks: 112
+  openIssues: 13
+  pushedAt: 2026-11-14T00:56:56Z
+  createdAt: 2026-02-11T05:16:20Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+    - PowerShell
+    - Shell
+    - Python
+  latestRelease:
+    tag: v4.28.0
+    publishedAt: 2026-11-07T01:03:53Z
+  defaultBranch: main
+  headSha: 875ad21c31b0e7ec05bbb2e311c35c26821793b5
+  isTemplate: false
+  topics:
+    - chat
+    - discord
+    - discord-alternative
+    - messaging
+    - privacy
+    - self-hosted
+    - selfhosted
+    - voice-chat
+    - docker
+    - homelab
+    - e2ee
+    - electron
+    - end-to-end-encryption
+    - group-chat
+    - screen-sharing
+    - self-hosting
+    - teamspeak
+    - video-chat
+    - webrtc
+    - discord-clone
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 343
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 11
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:59.811Z

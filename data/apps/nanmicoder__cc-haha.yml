@@ -1,0 +1,83 @@
+id: nanmicoder__cc-haha
+name: cc-haha
+owner: NanmiCoder
+repo: NanmiCoder/cc-haha
+url: https://github.com/NanmiCoder/cc-haha
+homepage: https://cchaha.ai
+description: "本地优先的跨平台 Claude Code / AI Agent 桌面工作台：多 Agent 协作、Git Worktree、代码 Diff、技能市场、多模型、Computer Use、桌面宠物；支持微信、飞书、钉钉及 H5 等远程访问。 | Local-first Claude Code / AI Agent desktop workspace: multi-agent teams, Git worktrees, diffs, skills marketplace, multi-model, Computer Use, task-aware desktop pets; remote via WeChat, Feishu, DingTalk, Telegram, WhatsApp & H5."
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ecommerce
+  - productivity
+  - devtools
+  - ai
+stack:
+  - react
+  - electron
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 15426
+  forks: 8619
+  openIssues: 99
+  pushedAt: 2026-11-14T06:51:28Z
+  createdAt: 2026-03-31T17:30:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Swift
+    - Python
+    - PowerShell
+    - JavaScript
+  latestRelease:
+    tag: v0.7.8
+    publishedAt: 2026-11-10T07:18:24Z
+  defaultBranch: main
+  headSha: 063863f3d21dcfb7c6cd5e43000606e97420c810
+  isTemplate: false
+  topics:
+    - agent
+    - ai
+    - ai-agent
+    - anthropic
+    - claude
+    - claude-code
+    - coding-agent
+    - computer-use
+    - desktop-app
+    - electron
+    - llm
+    - mcp
+    - react
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 20.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:45.564Z

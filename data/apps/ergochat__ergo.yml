@@ -1,0 +1,78 @@
+id: ergochat__ergo
+name: ergo
+owner: ergochat
+repo: ergochat/ergo
+url: https://github.com/ergochat/ergo
+homepage: https://ergo.chat/
+description: A modern IRC server (daemon/ircd) written in Go.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3361
+  forks: 249
+  openIssues: 200
+  pushedAt: 2026-11-09T19:51:16Z
+  createdAt: 2016-04-11T14:44:46Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Python
+    - Shell
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v2.19.1
+    publishedAt: 2026-08-05T01:26:51Z
+  defaultBranch: master
+  headSha: fd87086a02093d0f0910e574d1bf644095bba4ed
+  isTemplate: false
+  topics:
+    - irc-daemon
+    - sasl
+    - irc
+    - ircd
+    - ircv3
+    - ircv3-support
+    - server
+    - daemon
+    - irc-server
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.3
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 5
+    deps: 45
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:04.265Z

@@ -1,0 +1,75 @@
+id: docsy__docsy-example
+name: docsy-example
+owner: docsy
+repo: docsy/docsy-example
+url: https://github.com/docsy/docsy-example
+homepage: https://example.docsy.dev
+description: An example documentation site using the Docsy Hugo theme
+kind: example
+platforms:
+  - web
+categories:
+  - docs
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 556
+  forks: 750
+  openIssues: 11
+  pushedAt: 2026-11-13T07:45:00Z
+  createdAt: 2018-10-15T20:44:11Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - SCSS
+    - HTML
+  latestRelease:
+    tag: v0.18.1
+    publishedAt: 2026-11-01T03:15:46Z
+  defaultBranch: main
+  headSha: 3f00090a8ed781566d6b5969316d41779e3ad493
+  isTemplate: true
+  topics:
+    - docsy
+    - hugo
+    - hugo-theme
+    - documentation-site
+    - documentation-website
+    - docker
+    - docsy-example
+    - hugo-theme-demo
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 115
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:09:01.534Z

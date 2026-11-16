@@ -1,0 +1,72 @@
+id: thoughtbot__administrate
+name: administrate
+owner: thoughtbot
+repo: thoughtbot/administrate
+url: https://github.com/thoughtbot/administrate
+homepage: http://administrate-demo.herokuapp.com
+description: A Rails engine that helps you put together a super-flexible admin dashboard.
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - rails
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 6030
+  forks: 1125
+  openIssues: 95
+  pushedAt: 2026-11-11T20:58:01Z
+  createdAt: 2015-04-10T16:43:02Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Ruby
+    - HTML
+    - SCSS
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2025-10-31T12:56:14Z
+  defaultBranch: main
+  headSha: 403ae3d9ae263dce2e5099aaf595aae86892196a
+  isTemplate: false
+  topics:
+    - ruby
+    - rails
+    - admin-dashboard
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.4
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 4
+    deps: 362
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 17.3
+  recency: 20
+  scorecard: 9.6
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:35.807Z

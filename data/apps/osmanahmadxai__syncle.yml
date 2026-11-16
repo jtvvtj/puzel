@@ -1,0 +1,90 @@
+id: osmanahmadxai__syncle
+name: SYNCLE
+owner: osmanahmadxai
+repo: osmanahmadxai/SYNCLE
+url: https://github.com/osmanahmadxai/SYNCLE
+homepage: https://syncle.dev
+description: SYNCLE keeps multiple databases in sync, live, without kafka.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - nextjs
+  - react
+  - nestjs
+  - postgres
+  - mongodb
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 53
+  forks: 2
+  openIssues: 0
+  pushedAt: 2026-11-09T11:04:30Z
+  createdAt: 2026-06-01T18:48:21Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - Dockerfile
+    - Go Template
+  latestRelease:
+    tag: v1.5.0
+    publishedAt: 2026-10-19T10:45:21Z
+  defaultBranch: main
+  headSha: 38fe92d5a93ef172dcd6ebe3ecb2a22c01f75705
+  isTemplate: false
+  topics:
+    - cdc
+    - change-data-capture
+    - data-bridge
+    - data-integration
+    - mongodb
+    - mysql
+    - nestjs
+    - nextjs
+    - postgresql
+    - real-time
+    - real-time-data
+    - redis
+    - self-hosted
+    - typescript
+    - webhooks
+    - database-replication
+    - docker
+    - etl
+    - homelab
+    - sqlite
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 0.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:03.704Z

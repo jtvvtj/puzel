@@ -1,0 +1,93 @@
+id: quasarframework__quasar
+name: quasar
+owner: quasarframework
+repo: quasarframework/quasar
+url: https://github.com/quasarframework/quasar
+homepage: https://quasar.dev
+description: Quasar Framework - Build high-performance VueJS user interfaces in record time
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - desktop
+categories: []
+stack:
+  - vue
+  - electron
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 27203
+  forks: 3662
+  openIssues: 52
+  pushedAt: 2026-11-12T16:21:34Z
+  createdAt: 2015-10-05T15:45:36Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Vue
+    - CSS
+    - Sass
+    - TypeScript
+    - HTML
+  latestRelease:
+    tag: quasar-v2.35.4
+    publishedAt: 2026-11-12T16:21:35Z
+  defaultBranch: dev
+  headSha: 8424c2b0dd2618c81ee401e355e790a23966ffc5
+  isTemplate: false
+  topics:
+    - quasar-framework
+    - vuejs
+    - vue
+    - vue-component
+    - javascript
+    - ios
+    - android
+    - electron
+    - material
+    - vue-components
+    - material-theme
+    - material-design
+    - material-components
+    - pwa
+    - ssr
+    - server-side-rendering
+    - browser-extension
+    - vue3
+    - vuejs3
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.7
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 31
+    total: 76
+    deps: 1566
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 22.8
+  recency: 20
+  scorecard: 7.1
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:42.418Z

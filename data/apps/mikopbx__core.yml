@@ -1,0 +1,89 @@
+id: mikopbx__core
+name: Core
+owner: mikopbx
+repo: mikopbx/Core
+url: https://github.com/mikopbx/Core
+homepage: https://www.mikopbx.com
+description: MikoPBX — free open-source PBX for small business, built on Asterisk 22, PHP 8.4, and Phalcon 5. Deploy as ISO, Docker, LXC, or in the cloud.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 599
+  forks: 91
+  openIssues: 87
+  pushedAt: 2026-11-13T08:36:03Z
+  createdAt: 2019-06-07T07:37:41Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Python
+    - JavaScript
+    - Shell
+    - Volt
+    - Lua
+  latestRelease:
+    tag: 2026.6.99
+    publishedAt: 2026-11-10T13:55:37Z
+  defaultBranch: develop
+  headSha: c47d0c971f4302c85d5941e835b407195bdc2074
+  isTemplate: false
+  topics:
+    - asterisk
+    - pbx
+    - telephony
+    - phalcon
+    - pjsip
+    - voip-server
+    - voip
+    - asterisk-pbx
+    - sip
+    - sip-server
+    - communications
+    - arm64
+    - cloud
+    - docker
+    - hacktoberfest
+    - lxc
+    - open-source
+    - php
+    - rest-api
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 76
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 9
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:37.248Z

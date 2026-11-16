@@ -1,0 +1,42 @@
+{
+  "name": "typing-animation-7",
+  "title": "Typing Animation · variante 7",
+  "description": "Example showing cursor blinking control.",
+  "library": "magicui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "typing-animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Component",
+  "files": [
+    "typing-animation-7.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/typing-animation"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/typing-animation",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

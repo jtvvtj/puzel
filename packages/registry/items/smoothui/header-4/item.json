@@ -1,0 +1,53 @@
+{
+  "name": "header-4",
+  "title": "Header 4",
+  "description": "Interactive 3D grid hero header inspired by rauno.me 2024",
+  "library": "smoothui",
+  "categories": [
+    "hero"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "header-4.tsx",
+    "shared.ts",
+    "animated-group.tsx",
+    "animated-text.tsx",
+    "hero-header.tsx",
+    "logos.tsx",
+    "newsletter-form.tsx",
+    "hero-grid.module.css"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/field",
+    "smoothui/input",
+    "smoothui/smooth-button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/blocks",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

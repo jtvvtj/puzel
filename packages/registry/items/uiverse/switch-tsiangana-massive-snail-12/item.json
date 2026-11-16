@@ -1,0 +1,44 @@
+{
+  "name": "switch-tsiangana-massive-snail-12",
+  "title": "Interruptor Massive Snail",
+  "description": "Interruptor de Uiverse.io creado por Tsiangana. Etiquetas: switch, space, futuristic, animated.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch",
+    "space",
+    "futuristic",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchTsianganaMassiveSnail12",
+  "files": [
+    "switch-tsiangana-massive-snail-12.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Tsiangana/massive-snail-12",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Tsiangana",
+    "attribution": "From Uiverse.io by Tsiangana"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

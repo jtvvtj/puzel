@@ -1,0 +1,91 @@
+id: suitenumerique__docs
+name: docs
+owner: suitenumerique
+repo: suitenumerique/docs
+url: https://github.com/suitenumerique/docs
+homepage: https://docs.la-suite.eu/
+description: "Docs is an open-source text editor: web-native, made for real-time collaboration, cleanly structured documents and sub-documents with full ownership of your data. Built to scale with Django and React."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - docs
+stack:
+  - react
+  - django
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 16989
+  forks: 701
+  openIssues: 274
+  pushedAt: 2026-11-13T21:47:01Z
+  createdAt: 2024-01-09T14:17:32Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - CSS
+    - Go Template
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v6.1.0
+    publishedAt: 2026-11-13T13:11:23Z
+  defaultBranch: main
+  headSha: f0e1b79a406b11c8c2b120cf211c26819c7aa74d
+  isTemplate: false
+  topics:
+    - knowledge
+    - wiki
+    - blocknotejs
+    - collaborative
+    - yjs
+    - django
+    - reactjs
+    - g2g
+    - government
+    - documentation
+    - knowledge-base
+    - opensource
+    - realtime-collaboration
+    - mit
+    - mit-license
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 13
+    deps: 2560
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 21.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:43.041Z

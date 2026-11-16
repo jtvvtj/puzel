@@ -1,0 +1,117 @@
+{
+  "name": "menu",
+  "title": "Menu",
+  "description": "Menú desplegable con disparador, ítems con ícono, deshabilitados, separadores y selección simple o múltiple.",
+  "library": "gluestack",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Menu",
+  "files": [
+    "menu.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box",
+    "gluestack/popover",
+    "gluestack/icon",
+    "gluestack/button"
+  ],
+  "props": {
+    "placement": {
+      "type": "select",
+      "label": "Ubicación",
+      "default": "bottom left",
+      "options": [
+        {
+          "label": "bottom",
+          "value": "bottom"
+        },
+        {
+          "label": "bottom left",
+          "value": "bottom left"
+        },
+        {
+          "label": "bottom right",
+          "value": "bottom right"
+        },
+        {
+          "label": "top",
+          "value": "top"
+        },
+        {
+          "label": "top left",
+          "value": "top left"
+        },
+        {
+          "label": "top right",
+          "value": "top right"
+        }
+      ]
+    },
+    "defaultIsOpen": {
+      "type": "boolean",
+      "label": "Abierto al inicio",
+      "default": true
+    },
+    "selectionMode": {
+      "type": "select",
+      "label": "Selección",
+      "default": "none",
+      "options": [
+        {
+          "label": "none",
+          "value": "none"
+        },
+        {
+          "label": "single",
+          "value": "single"
+        },
+        {
+          "label": "multiple",
+          "value": "multiple"
+        }
+      ]
+    },
+    "closeOnSelect": {
+      "type": "boolean",
+      "label": "Cerrar al elegir",
+      "default": true
+    },
+    "width": {
+      "type": "number",
+      "label": "Ancho",
+      "default": 220,
+      "min": 160,
+      "max": 360
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/menu",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

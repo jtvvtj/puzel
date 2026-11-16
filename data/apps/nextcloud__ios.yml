@@ -1,0 +1,71 @@
+id: nextcloud__ios
+name: ios
+owner: nextcloud
+repo: nextcloud/ios
+url: https://github.com/nextcloud/ios
+homepage: https://itunes.apple.com/us/app/nextcloud/id1125420102
+description: 📱 Nextcloud iOS App
+kind: app
+platforms:
+  - ios
+categories:
+  - files
+stack:
+  - swiftui
+license: GPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 2555
+  forks: 1044
+  openIssues: 1014
+  pushedAt: 2026-11-13T09:51:29Z
+  createdAt: 2016-12-01T11:50:14Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Objective-C
+    - Rich Text Format
+    - Shell
+  latestRelease:
+    tag: 35.2.2
+    publishedAt: 2026-10-29T08:25:59Z
+  defaultBranch: master
+  headSha: 6666457d6ef2d7ea8df06afd6e7df80a756e8b5b
+  isTemplate: false
+  topics:
+    - nextcloud
+    - ios
+    - open-source
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.7
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 37
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 14.2
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 8
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:38:55.911Z

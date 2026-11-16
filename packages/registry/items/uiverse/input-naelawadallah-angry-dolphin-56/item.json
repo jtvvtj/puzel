@@ -1,0 +1,43 @@
+{
+  "name": "input-naelawadallah-angry-dolphin-56",
+  "title": "Campo Angry Dolphin",
+  "description": "Campo de Uiverse.io creado por naelawadallah. Etiquetas: input, dark, search.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "dark",
+    "search"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputNaelawadallahAngryDolphin56",
+  "files": [
+    "input-naelawadallah-angry-dolphin-56.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/naelawadallah/angry-dolphin-56",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "naelawadallah",
+    "attribution": "From Uiverse.io by naelawadallah"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

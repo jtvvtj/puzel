@@ -1,0 +1,68 @@
+id: lonewolf-im__lonewolf
+name: lonewolf
+owner: lonewolf-im
+repo: lonewolf-im/lonewolf
+url: https://github.com/lonewolf-im/lonewolf
+homepage: null
+description: XMPP with teeth 🐺
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+stack:
+  - rust
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 71
+  forks: 1
+  openIssues: 4
+  pushedAt: 2026-11-13T14:21:38Z
+  createdAt: 2026-09-17T07:19:03Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+  latestRelease:
+    tag: v0.3.0
+    publishedAt: 2026-11-13T14:22:20Z
+  defaultBranch: main
+  headSha: 784ad609945ff8310ac43f96cb6e383648f03bfe
+  isTemplate: false
+  topics:
+    - async-rust
+    - chat-server
+    - instant-messaging
+    - rust
+    - self-hosted
+    - xmpp
+    - xmpp-protocol
+    - xmpp-server
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 1.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:48.571Z

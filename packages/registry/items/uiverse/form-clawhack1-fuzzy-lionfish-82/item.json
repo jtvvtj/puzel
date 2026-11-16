@@ -1,0 +1,47 @@
+{
+  "name": "form-clawhack1-fuzzy-lionfish-82",
+  "title": "Formulario Fuzzy Lionfish",
+  "description": "Formulario de Uiverse.io creado por ClawHack1. Etiquetas: form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormClawhack1FuzzyLionfish82",
+  "files": [
+    "form-clawhack1-fuzzy-lionfish-82.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Submit"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ClawHack1/fuzzy-lionfish-82",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ClawHack1",
+    "attribution": "From Uiverse.io by ClawHack1"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

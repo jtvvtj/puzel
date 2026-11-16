@@ -1,0 +1,49 @@
+{
+  "name": "stats-5",
+  "title": "Estadísticas: Title, value and themed growth stat, stacked style",
+  "description": "Estadísticas de HyperUI (Stats). Title, value and themed growth stat, stacked style",
+  "library": "hyperui",
+  "categories": [
+    "dashboard",
+    "card"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "stats"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Stats5",
+  "files": [
+    "stats-5.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Since last week"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/stats",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "product-features",
+  "title": "Product Features",
+  "description": "A hero section showcasing product features",
+  "library": "animata",
+  "categories": [
+    "hero",
+    "feature",
+    "layout"
+  ],
+  "tags": [
+    "animata",
+    "hero"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ProductFeatures",
+  "files": [
+    "product-features.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/hero/product-features",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

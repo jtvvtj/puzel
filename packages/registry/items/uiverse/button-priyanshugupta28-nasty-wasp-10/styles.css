@@ -1,0 +1,49 @@
+/* styles.css */
+
+/* Reset default styles for the button */
+.tgh-uiverse-button-priyanshugupta28-nasty-wasp-10 button {
+  border: none;
+  outline: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: #4158D0;
+  background-image: linear-gradient(43deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Add a pseudo-element for the animation effect */
+.tgh-uiverse-button-priyanshugupta28-nasty-wasp-10 button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+/* Hover effect for the button */
+.tgh-uiverse-button-priyanshugupta28-nasty-wasp-10 button:hover::before {
+  width: 100%;
+}
+
+/* Active effect for the button */
+.tgh-uiverse-button-priyanshugupta28-nasty-wasp-10 button:active::before {
+  background-color: rgba(255, 255, 255, 0.4);
+  transition: none;
+  animation: ripple-tgh-uiverse-button-priyanshugupta28-nasty-wasp-10 0.4s ease;
+}
+
+/* Keyframes animation for the active effect */
+@keyframes ripple-tgh-uiverse-button-priyanshugupta28-nasty-wasp-10 {
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}

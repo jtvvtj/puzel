@@ -1,0 +1,48 @@
+{
+  "name": "form-mr-roy-alt-fat-kangaroo-51",
+  "title": "Formulario Fat Kangaroo",
+  "description": "Formulario de Uiverse.io creado por Mr-Roy-alt. Etiquetas: form, sign-up.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "sign-up"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormMrRoyAltFatKangaroo51",
+  "files": [
+    "form-mr-roy-alt-fat-kangaroo-51.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Sign up"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Mr-Roy-alt/fat-kangaroo-51",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mr-Roy-alt",
+    "attribution": "From Uiverse.io by Mr-Roy-alt"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

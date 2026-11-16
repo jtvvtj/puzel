@@ -1,0 +1,79 @@
+id: home-assistant__core
+name: core
+owner: home-assistant
+repo: home-assistant/core
+url: https://github.com/home-assistant/core
+homepage: https://www.home-assistant.io
+description: ":house_with_garden: Open source home automation that puts local control and privacy first."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - iot
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 92292
+  forks: 39307
+  openIssues: 2769
+  pushedAt: 2026-11-13T22:56:51Z
+  createdAt: 2013-09-17T07:29:48Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+    - JavaScript
+    - PLSQL
+    - TypeScript
+  latestRelease:
+    tag: 2026.11.1
+    publishedAt: 2026-11-09T18:52:28Z
+  defaultBranch: dev
+  headSha: 5b84714499e4c50e57c39f336e2790e22d3bc2fa
+  isTemplate: false
+  topics:
+    - python
+    - home-automation
+    - iot
+    - internet-of-things
+    - mqtt
+    - raspberry-pi
+    - asyncio
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 8.4
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 1268
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 98
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 12.6
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:44.615Z

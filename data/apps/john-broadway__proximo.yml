@@ -1,0 +1,87 @@
+id: john-broadway__proximo
+name: proximo
+owner: john-broadway
+repo: john-broadway/proximo
+url: https://github.com/john-broadway/proximo
+homepage: https://john-broadway.github.io/proximo/
+description: "The governed client for Proxmox (PVE, PBS, PMG, PDM): plans, keeps the receipts, puts things back."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - files
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 94
+  forks: 12
+  openIssues: 2
+  pushedAt: 2026-11-08T02:53:30Z
+  createdAt: 2026-06-11T02:35:11Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.52.0
+    publishedAt: 2026-11-06T16:01:17Z
+  defaultBranch: main
+  headSha: bb3c9d254ff8333fa3a94f5d23fc34104dc3de7b
+  isTemplate: false
+  topics:
+    - a2a
+    - mcp
+    - proxmox
+    - api
+    - pbs
+    - pve
+    - agents
+    - ai-agents
+    - devops
+    - homelab
+    - infrastructure
+    - llm-tools
+    - model-context-protocol
+    - proxmox-backup-server
+    - proxmox-mail-gateway
+    - proxmox-ve
+    - self-hosted
+    - proxmox-datacenter-manager
+    - multi-cluster
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.4
+  scorecardDate: 2026-11-09T14:05:26Z
+  scorecardVulns: 10
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 91
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 2.3
+  recency: 20
+  scorecard: 12.6
+  ci: 10
+  license: 8
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:59:34.973Z

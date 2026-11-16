@@ -1,0 +1,57 @@
+{
+  "name": "texture-button",
+  "title": "Texture Button",
+  "description": "Button component with texture overlay effects and customizable variants",
+  "library": "cult-ui",
+  "categories": [
+    "button"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextureButton",
+  "files": [
+    "texture-button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@radix-ui/react-slot",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "size": {
+      "type": "select",
+      "options": [
+        "default",
+        "sm",
+        "lg",
+        "icon"
+      ]
+    },
+    "asChild": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/texture-button",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

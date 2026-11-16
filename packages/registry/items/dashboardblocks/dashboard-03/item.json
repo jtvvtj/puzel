@@ -1,0 +1,58 @@
+{
+  "name": "dashboard-03",
+  "title": "Web analytics dashboard",
+  "description": "A web analytics dashboard: traffic tabs, visitors right now, a traffic flow, top pages, top countries and browsers, filtered by device.",
+  "library": "dashboardblocks",
+  "categories": [
+    "tabs",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dashboard3",
+  "files": [
+    "dashboard-03.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/breakdown",
+    "dashboardblocks/breakdown-01",
+    "dashboardblocks/chart-panel-02",
+    "dashboardblocks/dashboard-header",
+    "dashboardblocks/flow-01",
+    "dashboardblocks/geo-02",
+    "dashboardblocks/leaderboard-01",
+    "dashboardblocks/realtime-01"
+  ],
+  "props": {
+    "empty": {
+      "type": "boolean"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

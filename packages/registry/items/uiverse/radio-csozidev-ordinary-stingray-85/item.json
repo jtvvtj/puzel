@@ -1,0 +1,54 @@
+{
+  "name": "radio-csozidev-ordinary-stingray-85",
+  "title": "Radio Ordinary Stingray",
+  "description": "Radio de Uiverse.io creado por csozidev. Etiquetas: simple, button, hover, input, radio, gender, colorful.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "button",
+    "hover",
+    "input",
+    "radio",
+    "gender",
+    "colorful"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioCsozidevOrdinaryStingray85",
+  "files": [
+    "radio-csozidev-ordinary-stingray-85.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Female"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/csozidev/ordinary-stingray-85",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "csozidev",
+    "attribution": "From Uiverse.io by csozidev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

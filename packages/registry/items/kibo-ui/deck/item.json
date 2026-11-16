@@ -1,0 +1,75 @@
+{
+  "name": "deck",
+  "title": "Deck",
+  "description": "A Tinder-like swipeable card stack component with smooth animations.",
+  "library": "kibo-ui",
+  "categories": [
+    "card",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Deck",
+  "files": [
+    "deck.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "threshold": {
+      "type": "number"
+    },
+    "stackSize": {
+      "type": "number"
+    },
+    "perspective": {
+      "type": "number"
+    },
+    "scale": {
+      "type": "number"
+    },
+    "currentIndex": {
+      "type": "number"
+    },
+    "defaultCurrentIndex": {
+      "type": "number"
+    },
+    "animateOnIndexChange": {
+      "type": "boolean"
+    },
+    "indexChangeDirection": {
+      "type": "select",
+      "options": [
+        "left",
+        "right"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/deck",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

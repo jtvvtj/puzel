@@ -1,0 +1,44 @@
+{
+  "name": "contribution-graph-custom-footer",
+  "title": "Contribution Graph · Custom Footer",
+  "description": "Variante «Custom Footer» de Contribution Graph (Kibo UI).",
+  "library": "kibo-ui",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Example",
+  "files": [
+    "contribution-graph-custom-footer.tsx"
+  ],
+  "dependencies": [
+    "date-fns"
+  ],
+  "registryDependencies": [
+    "kibo-ui/contribution-graph",
+    "shadcn/badge"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/contribution-graph",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

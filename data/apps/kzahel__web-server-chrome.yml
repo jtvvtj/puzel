@@ -1,0 +1,79 @@
+id: kzahel__web-server-chrome
+name: web-server-chrome
+owner: kzahel
+repo: kzahel/web-server-chrome
+url: https://github.com/kzahel/web-server-chrome
+homepage: https://ok200.app/
+description: 200 OK Web Server
+kind: app
+platforms:
+  - ios
+  - android
+  - desktop
+categories: []
+stack:
+  - tauri
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1293
+  forks: 278
+  openIssues: 16
+  pushedAt: 2026-11-07T15:15:04Z
+  createdAt: 2014-02-19T17:07:08Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Rust
+    - Kotlin
+    - Python
+    - Shell
+  latestRelease:
+    tag: desktop-v0.1.13
+    publishedAt: 2026-10-29T21:14:52Z
+  defaultBranch: main
+  headSha: 010c3b1ffb9ad3a521d05dbb0dee214de3200010
+  isTemplate: false
+  topics:
+    - android
+    - http
+    - http-server
+    - ios
+    - tauri
+    - tauri-app
+    - web-server
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 13
+    deps: 1309
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:40.942Z

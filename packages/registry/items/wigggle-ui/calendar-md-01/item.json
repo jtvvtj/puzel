@@ -1,0 +1,42 @@
+{
+  "name": "calendar-md-01",
+  "title": "Calendar Md 01",
+  "description": "Componente Calendar Md 01 de Wigggle UI.",
+  "library": "wigggle-ui",
+  "categories": [
+    "input",
+    "dashboard",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WidgetDemo",
+  "files": [
+    "calendar-md-01.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/label",
+    "wigggle-ui/widget"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://wigggle-ui.vercel.app",
+    "repo": "https://github.com/wigggle-ui/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "wigggle-ui"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

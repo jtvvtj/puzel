@@ -1,0 +1,89 @@
+id: pacewisdomhq__tutorloom
+name: TutorLoom
+owner: pacewisdomhq
+repo: pacewisdomhq/TutorLoom
+url: https://github.com/pacewisdomhq/TutorLoom
+homepage: https://www.tutorloom.io/
+description: "Self-hosted, multi-tenant learning management system (LMS) for training institutes and teams: course builder, trainer and student portals, progress tracking. Django + React. Apache-2.0."
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+  - server
+categories:
+  - saas
+  - education
+stack:
+  - react
+  - flutter
+  - django
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 95
+  forks: 18
+  openIssues: 0
+  pushedAt: 2026-11-12T15:13:51Z
+  createdAt: 2026-10-07T11:21:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - Dart
+    - C++
+    - CMake
+    - HTML
+  latestRelease:
+    tag: v1.0.5
+    publishedAt: 2026-11-12T15:13:51Z
+  defaultBranch: main
+  headSha: a73818cdad97c06dd49e24739614ce7a39d0c7e7
+  isTemplate: false
+  topics:
+    - corporate-training
+    - django
+    - edtech
+    - elearning
+    - flutter
+    - learning-management-system
+    - lms
+    - moodle-alternative
+    - multi-tenant
+    - open-source
+    - react
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 2
+    deps: 543
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 2.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:58:24.583Z

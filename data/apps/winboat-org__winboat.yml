@@ -1,0 +1,74 @@
+id: winboat-org__winboat
+name: winboat
+owner: winboat-org
+repo: winboat-org/winboat
+url: https://github.com/winboat-org/winboat
+homepage: https://www.winboat.app/
+description: Run Windows apps on 🐧 Linux with ✨ seamless integration
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - vue
+  - electron
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 23393
+  forks: 766
+  openIssues: 277
+  pushedAt: 2026-10-04T06:40:44Z
+  createdAt: 2025-04-04T12:03:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - PowerShell
+    - CSS
+    - Go
+    - Shell
+  latestRelease:
+    tag: v0.9.2
+    publishedAt: 2026-08-25T17:37:32Z
+  defaultBranch: main
+  headSha: b9a2df2cc33b2a5e2dc95b3f0472d832f44e86d3
+  isTemplate: false
+  topics:
+    - docker
+    - docker-compose
+    - linux
+    - rdp
+    - virtualization
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 22.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:44.552Z

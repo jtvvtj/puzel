@@ -1,0 +1,41 @@
+{
+  "name": "loader-ozgeozkaraa01-strong-dragonfly-81",
+  "title": "Loader Strong Dragonfly",
+  "description": "Loader de Uiverse.io creado por ozgeozkaraa01. Etiquetas: loader, 3d loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "3d loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderOzgeozkaraa01StrongDragonfly81",
+  "files": [
+    "loader-ozgeozkaraa01-strong-dragonfly-81.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ozgeozkaraa01/strong-dragonfly-81",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ozgeozkaraa01",
+    "attribution": "From Uiverse.io by ozgeozkaraa01"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

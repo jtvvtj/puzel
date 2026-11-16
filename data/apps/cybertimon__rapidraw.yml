@@ -1,0 +1,76 @@
+id: cybertimon__rapidraw
+name: RapidRAW
+owner: CyberTimon
+repo: CyberTimon/RapidRAW
+url: https://github.com/CyberTimon/RapidRAW
+homepage: https://getrapidraw.com
+description: A beautiful, non-destructive, and GPU-accelerated RAW image editor built with performance in mind.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - tauri
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 11100
+  forks: 667
+  openIssues: 376
+  pushedAt: 2026-11-13T20:18:14Z
+  createdAt: 2025-06-13T20:16:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - WGSL
+    - JavaScript
+    - CSS
+    - Python
+  latestRelease:
+    tag: v1.6.9
+    publishedAt: 2026-11-07T22:40:54Z
+  defaultBranch: main
+  headSha: 9036822fc647c8ab3271cd2960448731a93cb826
+  isTemplate: false
+  topics:
+    - editing
+    - image-processing
+    - masks
+    - raw
+    - color-grading
+    - react
+    - rust
+    - tauri
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 19.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:45:57.503Z

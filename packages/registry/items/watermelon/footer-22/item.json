@@ -1,0 +1,59 @@
+{
+  "name": "footer-22",
+  "title": "Footer 22",
+  "description": "Componente Footer 22 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "footer"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer22",
+  "files": [
+    "footer-22.tsx"
+  ],
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "brandName": {
+      "type": "text"
+    },
+    "newsletterHeadline": {
+      "type": "text"
+    },
+    "newsletterDescription": {
+      "type": "text"
+    },
+    "contactHeading": {
+      "type": "text"
+    },
+    "contactDescription": {
+      "type": "text"
+    },
+    "emailContact": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

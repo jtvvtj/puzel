@@ -1,0 +1,61 @@
+id: zim-desktop-wiki__zim-desktop-wiki
+name: zim-desktop-wiki
+owner: zim-desktop-wiki
+repo: zim-desktop-wiki/zim-desktop-wiki
+url: https://github.com/zim-desktop-wiki/zim-desktop-wiki
+homepage: http://zim-wiki.org
+description: Main repository of the zim desktop wiki project
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2206
+  forks: 403
+  openIssues: 415
+  pushedAt: 2026-10-24T07:07:08Z
+  createdAt: 2017-04-07T18:24:29Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - Shell
+    - NSIS
+    - TeX
+  latestRelease: null
+  defaultBranch: develop
+  headSha: 0c16fe98c231b8a072894855ba89110e54761432
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 13.7
+  recency: 20
+  scorecard: 6.3
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:33:20.827Z

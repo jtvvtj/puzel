@@ -1,0 +1,75 @@
+id: donkie__spoolman
+name: Spoolman
+owner: Donkie
+repo: Donkie/Spoolman
+url: https://github.com/Donkie/Spoolman
+homepage: null
+description: Keep track of your inventory of 3D-printer filament spools.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - svelte
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3031
+  forks: 325
+  openIssues: 164
+  pushedAt: 2026-11-13T23:51:30Z
+  createdAt: 2023-04-01T14:24:19Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.27.1
+    publishedAt: 2026-10-31T14:12:51Z
+  defaultBranch: master
+  headSha: 06b4643db016efb9c3b59fcc4c8c18e35b8553c0
+  isTemplate: false
+  topics:
+    - 3d-printing
+    - database
+    - inventory
+    - service
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 10
+    deps: 1444
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:28.843Z

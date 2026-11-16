@@ -1,0 +1,54 @@
+{
+  "name": "card-bastiennnn-wicked-dog-68",
+  "title": "Tarjeta Wicked Dog",
+  "description": "Tarjeta de Uiverse.io creado por Bastiennnn. Etiquetas: animation, blue, card, code, hover effect, cool card, cardhover, card hover.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "blue",
+    "card",
+    "code",
+    "hover effect",
+    "cool card",
+    "cardhover",
+    "card hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardBastiennnnWickedDog68",
+  "files": [
+    "card-bastiennnn-wicked-dog-68.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "style.css"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Bastiennnn/wicked-dog-68",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Bastiennnn",
+    "attribution": "From Uiverse.io by Bastiennnn"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

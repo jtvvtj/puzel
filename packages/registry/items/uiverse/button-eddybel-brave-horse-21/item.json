@@ -1,0 +1,49 @@
+{
+  "name": "button-eddybel-brave-horse-21",
+  "title": "Botón Brave Horse",
+  "description": "Botón de Uiverse.io creado por EddyBel. Etiquetas: gradient, button, click.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "button",
+    "click"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonEddybelBraveHorse21",
+  "files": [
+    "button-eddybel-brave-horse-21.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Click me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/EddyBel/brave-horse-21",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "EddyBel",
+    "attribution": "From Uiverse.io by EddyBel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

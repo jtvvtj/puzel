@@ -1,0 +1,60 @@
+id: lucia-auth__lucia
+name: lucia
+owner: lucia-auth
+repo: lucia-auth/lucia
+url: https://github.com/lucia-auth/lucia
+homepage: https://lucia-auth.com
+description: Authentication, simple and clean
+kind: app
+platforms:
+  - web
+categories:
+  - auth
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-sveltekit
+metrics:
+  stars: 10444
+  forks: 515
+  openIssues: 12
+  pushedAt: 2026-08-08T13:42:42Z
+  createdAt: 2022-07-18T14:53:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: e1ef2bc66a070f61813ed03d25c1ba8061c4d9f0
+  isTemplate: false
+  topics:
+    - oauth
+    - typescript
+    - auth
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 19.3
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:59.283Z

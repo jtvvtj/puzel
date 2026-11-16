@@ -1,0 +1,90 @@
+id: gokadzev__musify
+name: Musify
+owner: gokadzev
+repo: gokadzev/Musify
+url: https://github.com/gokadzev/Musify
+homepage: https://gokadzev.github.io/Musify
+description: "Unlock the full potential of music: Stream effortlessly with one app!"
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - media
+stack:
+  - flutter
+  - kotlin-android
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 4436
+  forks: 431
+  openIssues: 33
+  pushedAt: 2026-11-13T17:38:10Z
+  createdAt: 2021-12-05T09:28:35Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - C++
+    - CMake
+    - Kotlin
+    - Python
+    - Swift
+  latestRelease:
+    tag: 10.7.0
+    publishedAt: 2026-11-13T11:03:09Z
+  defaultBranch: master
+  headSha: 83fe47e98feb3cec0b5f278812d49576a99cf4b0
+  isTemplate: false
+  topics:
+    - flutter
+    - music-player
+    - streaming
+    - android-music-player
+    - flutter-app
+    - music-app
+    - free
+    - flutter-apps
+    - flutter-application
+    - material-design
+    - material-ui
+    - materialui
+    - android-application
+    - music-streaming
+    - material-design-3
+    - android-app
+    - material-you
+    - fdroid
+    - music
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 134
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 16.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:17.226Z

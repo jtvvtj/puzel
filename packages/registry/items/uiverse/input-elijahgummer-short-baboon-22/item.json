@@ -1,0 +1,54 @@
+{
+  "name": "input-elijahgummer-short-baboon-22",
+  "title": "Campo Short Baboon",
+  "description": "Campo de Uiverse.io creado por elijahgummer. Etiquetas: animation, white, black, input, dark, text animation, transition, click effect.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "white",
+    "black",
+    "input",
+    "dark",
+    "text animation",
+    "transition",
+    "click effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputElijahgummerShortBaboon22",
+  "files": [
+    "input-elijahgummer-short-baboon-22.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Enter your email"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahgummer/short-baboon-22",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahgummer",
+    "attribution": "From Uiverse.io by elijahgummer"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

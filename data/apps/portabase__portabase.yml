@@ -1,0 +1,100 @@
+id: portabase__portabase
+name: portabase
+owner: Portabase
+repo: Portabase/portabase
+url: https://github.com/Portabase/portabase
+homepage: https://portabase.io
+description: Portabase - Database backup & restore tool for PostgreSQL, MySQL, MsSQL, MariaDB, Firebird SQL, SQLite, MongoDB, Redis, Files and Docker Volume
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - files
+stack:
+  - nextjs
+  - react
+  - drizzle
+  - postgres
+  - mongodb
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1901
+  forks: 146
+  openIssues: 36
+  pushedAt: 2026-11-13T09:45:53Z
+  createdAt: 2024-10-19T08:04:10Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - JavaScript
+    - PLpgSQL
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: 1.36.2
+    publishedAt: 2026-11-13T08:02:44Z
+  defaultBranch: main
+  headSha: b3f452d35c7ccef9b14d1e3d371d23edab8905bf
+  isTemplate: false
+  topics:
+    - backup
+    - postgresql
+    - selfhosted
+    - docker
+    - nextjs
+    - backup-tool
+    - devops
+    - mysql
+    - mariadb
+    - database
+    - mongodb
+    - sqlite-database
+    - redis
+    - valkey
+    - firebirdsql
+    - mssql-database
+    - docker-backup
+    - docker-volumes
+    - rclone
+    - restic
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 7.2
+  scorecardDate: 2026-11-13T07:56:18Z
+  scorecardVulns: 10
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 17
+    deps: 969
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 13.2
+  recency: 20
+  scorecard: 10.8
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:58.407Z

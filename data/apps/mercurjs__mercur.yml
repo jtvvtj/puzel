@@ -1,0 +1,81 @@
+id: mercurjs__mercur
+name: mercur
+owner: mercurjs
+repo: mercurjs/mercur
+url: https://github.com/mercurjs/mercur
+homepage: https://www.mercurjs.com
+description: The complete open source platform to run your entire marketplace. Storefront, vendor panel, admin console, and integrations in one enterprise-grade platform you own.
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - ecommerce
+  - blog-cms
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1898
+  forks: 485
+  openIssues: 15
+  pushedAt: 2026-11-12T16:55:51Z
+  createdAt: 2024-04-23T15:36:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - Shell
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v2.4.1
+    publishedAt: 2026-11-04T16:03:49Z
+  defaultBranch: main
+  headSha: 6c3a82866e288ef3e1653e6302fe25dbc14e76bc
+  isTemplate: false
+  topics:
+    - b2b-marketplace
+    - composable-commerce
+    - enterprise
+    - headless-commerce
+    - typescript
+    - marketplace
+    - medusa
+    - medusajs
+    - multi-vendor
+    - ecommerce
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 62
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 13.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:04:50.840Z

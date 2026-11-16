@@ -1,0 +1,46 @@
+{
+  "name": "video-chat",
+  "title": "Video Chat",
+  "description": "Video chat in real-time",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "media"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VideoChat",
+  "files": [
+    "video-chat.tsx",
+    "next-image.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/video-chat",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (AashishKatila)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "loader-csemszepp-spotty-sloth-98",
+  "title": "Loader Spotty Sloth",
+  "description": "Loader de Uiverse.io creado por csemszepp. Etiquetas: simple, animation, loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderCsemszeppSpottySloth98",
+  "files": [
+    "loader-csemszepp-spotty-sloth-98.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/csemszepp/spotty-sloth-98",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "csemszepp",
+    "attribution": "From Uiverse.io by csemszepp"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

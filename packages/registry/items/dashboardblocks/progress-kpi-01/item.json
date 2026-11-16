@@ -1,0 +1,65 @@
+{
+  "name": "progress-kpi-01",
+  "title": "Progress Kpi 01",
+  "description": "Progress to a monthly target, with the projected total hatched ahead of it and a line where an even pace would be by today.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ProgressKPI1",
+  "files": [
+    "progress-kpi-01.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/kpi",
+    "shadcn/card"
+  ],
+  "props": {
+    "comparison": {
+      "type": "text"
+    },
+    "daysElapsed": {
+      "type": "number"
+    },
+    "daysInPeriod": {
+      "type": "number"
+    },
+    "previous": {
+      "type": "number"
+    },
+    "target": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    },
+    "value": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

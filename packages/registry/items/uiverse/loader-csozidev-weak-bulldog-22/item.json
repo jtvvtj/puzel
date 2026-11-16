@@ -1,0 +1,43 @@
+{
+  "name": "loader-csozidev-weak-bulldog-22",
+  "title": "Loader Weak Bulldog",
+  "description": "Loader de Uiverse.io creado por csozidev. Etiquetas: simple, 3d, loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "3d",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderCsozidevWeakBulldog22",
+  "files": [
+    "loader-csozidev-weak-bulldog-22.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/csozidev/weak-bulldog-22",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "csozidev",
+    "attribution": "From Uiverse.io by csozidev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

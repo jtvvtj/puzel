@@ -1,0 +1,90 @@
+id: franklioxygen__mytube
+name: MyTube
+owner: franklioxygen
+repo: franklioxygen/MyTube
+url: https://github.com/franklioxygen/MyTube
+homepage: https://franklioxygen.github.io/mytube/
+description: Self-hosted downloader and player for YouTube, Bilibili, Twitch, MissAV, and yt-dlp sites. Features channel subscriptions, auto-downloads, and local storage for media. Organize your library into collections with a sleek UI. Includes built-in Cloudflare Tunnel support for secure remote access without port forwarding. Docker-ready deployment.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - media
+stack:
+  - express
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1291
+  forks: 117
+  openIssues: 6
+  pushedAt: 2026-11-13T22:04:02Z
+  createdAt: 2025-03-09T03:33:55Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - Shell
+    - C
+    - CSS
+  latestRelease: null
+  defaultBranch: master
+  headSha: b007f85d0ef9d164786448894cef0d6c48013dc5
+  isTemplate: false
+  topics:
+    - bilibili
+    - bilibili-download
+    - docker
+    - nas
+    - video-hosting
+    - video-player
+    - youtube
+    - youtube-downloader
+    - mui
+    - typescript
+    - expressjs
+    - missav
+    - sqlite
+    - tanstack-query
+    - downloader
+    - yt-dlp
+    - cloudflare-tunnel
+    - twitch
+    - live-translation
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 822
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:51.735Z

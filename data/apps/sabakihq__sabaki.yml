@@ -1,0 +1,79 @@
+id: sabakihq__sabaki
+name: Sabaki
+owner: SabakiHQ
+repo: SabakiHQ/Sabaki
+url: https://github.com/SabakiHQ/Sabaki
+homepage: https://sabaki.yichuanshen.de/
+description: An elegant Go board and SGF editor for a more civilized age.
+kind: app
+platforms:
+  - desktop
+categories:
+  - games
+stack:
+  - electron
+license: MIT
+sources:
+  - awesome-electron
+  - github-search
+metrics:
+  stars: 2797
+  forks: 425
+  openIssues: 105
+  pushedAt: 2026-10-31T14:35:26Z
+  createdAt: 2015-04-25T21:28:01Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.60.0
+    publishedAt: 2026-07-03T13:53:42Z
+  defaultBranch: master
+  headSha: d451324de9353cbb96ccee0cd3b6e6137a48dfaa
+  isTemplate: false
+  topics:
+    - sgf
+    - weiqi
+    - go
+    - baduk
+    - goban
+    - board-game
+    - igo
+    - javascript
+    - electron
+    - windows
+    - macos
+    - linux
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 2.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 30
+    total: 64
+    deps: 642
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 14.6
+  recency: 20
+  scorecard: 4.1
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:19.999Z

@@ -1,0 +1,75 @@
+id: maxmiksa__autonomous-company
+name: Autonomous-Company
+owner: MaxMiksa
+repo: MaxMiksa/Autonomous-Company
+url: https://github.com/MaxMiksa/Autonomous-Company
+homepage: null
+description: An autonomous company working 24/7 on your own PC - Windows/Linux/macOS.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 3198
+  forks: 503
+  openIssues: 1
+  pushedAt: 2026-11-13T17:54:43Z
+  createdAt: 2026-02-12T22:13:37Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - TypeScript
+    - Shell
+    - CSS
+    - PowerShell
+  latestRelease:
+    tag: v3.0.0
+    publishedAt: 2026-10-13T14:50:45Z
+  defaultBranch: main
+  headSha: 211baad12b08d25c75b10ade86ed301098be69b2
+  isTemplate: false
+  topics:
+    - agentic-workflows
+    - ai-agents
+    - autonomous-agents
+    - claude-code
+    - codex
+    - dashboard
+    - llm
+    - multi-agent
+    - self-hosted
+    - workflow-automation
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 15
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:11.778Z

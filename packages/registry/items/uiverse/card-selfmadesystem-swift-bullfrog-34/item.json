@@ -1,0 +1,50 @@
+{
+  "name": "card-selfmadesystem-swift-bullfrog-34",
+  "title": "Tarjeta Swift Bullfrog",
+  "description": "Tarjeta de Uiverse.io creado por SelfMadeSystem. Etiquetas: animation, card, glow, rainbow.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "card",
+    "glow",
+    "rainbow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSelfmadesystemSwiftBullfrog34",
+  "files": [
+    "card-selfmadesystem-swift-bullfrog-34.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "I do human things such as exist, eat foot, and work."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SelfMadeSystem/swift-bullfrog-34",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SelfMadeSystem",
+    "attribution": "From Uiverse.io by SelfMadeSystem"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

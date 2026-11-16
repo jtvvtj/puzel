@@ -1,0 +1,39 @@
+{
+  "name": "sales-heatmap-chart",
+  "title": "Sales Heatmap Chart",
+  "description": "A year of shop orders on a Monday-first calendar: weekend peaks, a summer lull, and the holiday rush",
+  "library": "evilcharts",
+  "categories": [
+    "input",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EvilSalesHeatmapChart",
+  "files": [
+    "sales-heatmap-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/recharts-heatmap-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

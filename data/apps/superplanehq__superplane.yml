@@ -1,0 +1,85 @@
+id: superplanehq__superplane
+name: superplane
+owner: superplanehq
+repo: superplanehq/superplane
+url: https://github.com/superplanehq/superplane
+homepage: https://superplane.com
+description: Open source factory for one-shot engineering
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - go
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 10043
+  forks: 708
+  openIssues: 178
+  pushedAt: 2026-11-14T00:13:48Z
+  createdAt: 2025-05-07T17:48:39Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - Shell
+    - PLpgSQL
+    - CSS
+  latestRelease:
+    tag: fleet-manager/v0.1.7
+    publishedAt: 2026-10-28T17:14:39Z
+  defaultBranch: main
+  headSha: 2ee58506a863edcdba6120168383994e81fc8075
+  isTemplate: false
+  topics:
+    - self-hosted
+    - workflow-automation
+    - react
+    - go
+    - agent-orchestration
+    - agentic-workflows
+    - ai-agents
+    - ai-coding
+    - ai-software-engineering
+    - developer-tools
+    - software-factory
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 2
+    deps: 1581
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 19.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:47.965Z

@@ -1,0 +1,46 @@
+{
+  "name": "checkbox-advanced",
+  "title": "Checkbox · Advanced layout",
+  "description": "Ejemplo «Advanced layout» del componente checkbox de Flowbite (HTML + Tailwind), convertido a React.",
+  "library": "flowbite",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "flowbite",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CheckboxAdvanced",
+  "files": [
+    "checkbox-advanced.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Vue.js is an model–view front end JavaScript framework."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://flowbite.com/docs/forms/checkbox/#checkbox-advanced",
+    "repo": "https://github.com/themesberg/flowbite",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Themesberg (Bergside Inc.)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

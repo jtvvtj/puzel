@@ -1,0 +1,75 @@
+id: eclipse-theia__theia
+name: theia
+owner: eclipse-theia
+repo: eclipse-theia/theia
+url: https://github.com/eclipse-theia/theia
+homepage: http://theia-ide.org
+description: Eclipse Theia is a cloud & desktop IDE framework implemented in TypeScript.
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - typescript
+license: EPL-2.0
+sources:
+  - github-search
+metrics:
+  stars: 21759
+  forks: 2941
+  openIssues: 1440
+  pushedAt: 2026-11-13T20:19:50Z
+  createdAt: 2017-02-24T14:42:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+    - C
+    - HTML
+  latestRelease:
+    tag: v1.77.0
+    publishedAt: 2026-11-05T19:31:06Z
+  defaultBranch: master
+  headSha: 437666ef7a6573ee8e5f41e3206c8be4d7e83ab4
+  isTemplate: false
+  topics:
+    - ide
+    - editor
+    - language-server-protocol
+    - electron
+    - typescript
+    - cloud-ide
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 12
+    total: 43
+    deps: 1872
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 22
+  recency: 20
+  scorecard: 7.5
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:45.564Z

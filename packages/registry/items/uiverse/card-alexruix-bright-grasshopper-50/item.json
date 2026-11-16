@@ -1,0 +1,53 @@
+{
+  "name": "card-alexruix-bright-grasshopper-50",
+  "title": "Tarjeta Bright Grasshopper",
+  "description": "Tarjeta de Uiverse.io creado por alexruix. Etiquetas: gradient, card, hover, image, shadow, about me, clean.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "card",
+    "hover",
+    "image",
+    "shadow",
+    "about me",
+    "clean"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAlexruixBrightGrasshopper50",
+  "files": [
+    "card-alexruix-bright-grasshopper-50.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Web Dev"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/alexruix/bright-grasshopper-50",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "alexruix",
+    "attribution": "From Uiverse.io by alexruix"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,69 @@
+id: bugzilla__bugzilla
+name: bugzilla
+owner: bugzilla
+repo: bugzilla/bugzilla
+url: https://github.com/bugzilla/bugzilla
+homepage: http://www.bugzilla.org
+description: "Official repository for the Bugzilla bug tracking system. Report bugs to https://bugzilla.mozilla.org/enter_bug.cgi?product=Bugzilla&format=__default__ . Main website:"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm-erp
+stack:
+  - docker
+license: MPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 866
+  forks: 319
+  openIssues: 0
+  pushedAt: 2026-11-10T09:40:40Z
+  createdAt: 2014-03-12T14:49:38Z
+  primaryLanguage: Perl
+  languages:
+    - Perl
+    - Go Template
+    - JavaScript
+    - CSS
+    - Python
+    - Shell
+  latestRelease: null
+  defaultBranch: "5.2"
+  headSha: 35b7162b64c29171a6f8a9ae0955a6d8d96373fe
+  isTemplate: false
+  topics:
+    - perl
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 3
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 10.3
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:55.264Z

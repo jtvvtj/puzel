@@ -1,0 +1,80 @@
+id: umputun__remark42
+name: remark42
+owner: umputun
+repo: umputun/remark42
+url: https://github.com/umputun/remark42
+homepage: https://remark42.com
+description: comment engine
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 5651
+  forks: 460
+  openIssues: 68
+  pushedAt: 2026-11-12T01:03:51Z
+  createdAt: 2017-12-20T01:42:35Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v1.18.0
+    publishedAt: 2026-10-11T19:24:03Z
+  defaultBranch: master
+  headSha: 992173b2b61e735be668e7835c529dacee98287a
+  isTemplate: false
+  topics:
+    - commenting
+    - comment-system
+    - self-hosted
+    - commenting-engines
+    - comments-widget
+    - remark42
+    - privacy
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 10
+    criticalUnfixed: 0
+    high: 25
+    total: 150
+    deps: 1440
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 17.1
+  recency: 20
+  scorecard: 6.8
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:44.333Z

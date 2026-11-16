@@ -1,0 +1,52 @@
+{
+  "name": "number-field-10",
+  "title": "Number field in form",
+  "description": "Particle de Number Field de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "number field",
+    "input",
+    "form",
+    "field",
+    "zod",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NumberField10",
+  "files": [
+    "p-number-field-10.tsx"
+  ],
+  "dependencies": [
+    "zod"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/field",
+    "coss/form",
+    "coss/number-field"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

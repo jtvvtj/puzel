@@ -1,0 +1,93 @@
+id: morgankryze__cairn
+name: cairn
+owner: MorganKryze
+repo: MorganKryze/cairn
+url: https://github.com/MorganKryze/cairn
+homepage: https://cairn.libresoftware.cloud
+description: "The directory page for the people you host services for: no account, multilingual, live status, one tiny container."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - landing
+stack:
+  - go
+  - docker
+  - kubernetes
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 92
+  forks: 3
+  openIssues: 0
+  pushedAt: 2026-11-13T10:06:03Z
+  createdAt: 2026-07-23T10:41:55Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - CSS
+    - Go Template
+    - Just
+    - Dockerfile
+  latestRelease:
+    tag: v1.27.1
+    publishedAt: 2026-11-10T15:02:21Z
+  defaultBranch: main
+  headSha: 5522ff9f0e352bd53b9b47024774316943c71bf9
+  isTemplate: false
+  topics:
+    - dashboard
+    - docker
+    - gatus
+    - go
+    - golang
+    - homelab
+    - homepage
+    - i18n
+    - landing-page
+    - multilingual
+    - self-hosted
+    - selfhosted
+    - startpage
+    - yaml
+    - gitops
+    - homeserver
+    - single-binary
+    - progressive-enhancement
+    - pwa
+    - docker-compose
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 2
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 2.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:38.548Z

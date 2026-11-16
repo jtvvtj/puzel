@@ -1,0 +1,40 @@
+{
+  "name": "scroll-spy-vertical",
+  "title": "Scroll Spy Vertical",
+  "description": "Variante de Scroll Spy (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "scroll"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollSpyVerticalDemo",
+  "files": [
+    "scroll-spy-vertical.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "diceui/scroll-spy"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/scroll-spy",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

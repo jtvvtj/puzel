@@ -1,0 +1,54 @@
+{
+  "name": "typing-text",
+  "title": "Typing Text",
+  "description": "Text with typing animation.",
+  "library": "systaliko-ui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TypingText",
+  "files": [
+    "typing-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "default": "Diseña, prueba y publica tus componentes en minutos."
+    },
+    "speed": {
+      "type": "number",
+      "default": 40
+    },
+    "startDelay": {
+      "type": "number",
+      "default": 0
+    },
+    "showCursor": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

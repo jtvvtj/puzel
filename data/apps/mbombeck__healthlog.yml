@@ -1,0 +1,99 @@
+id: mbombeck__healthlog
+name: HealthLog
+owner: MBombeck
+repo: MBombeck/HealthLog
+url: https://github.com/MBombeck/HealthLog
+homepage: https://healthlog.dev
+description: Self-hosted health tracking PWA for weight, blood pressure, glucose, sleep, mood, medications and cycle, with sync from Apple Health, Withings, WHOOP, Oura, Polar, Garmin, Strava, Google Health and Nightscout, a doctor report PDF and optional AI insights.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+  - health
+stack:
+  - nextjs
+  - react
+  - prisma
+  - postgres
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 303
+  forks: 43
+  openIssues: 19
+  pushedAt: 2026-11-13T21:08:34Z
+  createdAt: 2026-02-19T23:09:12Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - PLpgSQL
+    - Shell
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v1.47.5
+    publishedAt: 2026-11-12T16:57:45Z
+  defaultBranch: main
+  headSha: deb7db2ffafd6972fe868a494e27483c278736e0
+  isTemplate: false
+  topics:
+    - health-tracking
+    - nextjs
+    - pwa
+    - self-hosted
+    - apple-health
+    - docker
+    - medication-tracker
+    - personal-health
+    - quantified-self
+    - withings
+    - ai-insights
+    - glucose-tracker
+    - mood-tracker
+    - google-health
+    - whoop
+    - period-tracker
+    - garmin
+    - nightscout
+    - oura
+    - strava
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.6
+  scorecardDate: 2026-11-10T15:39:58Z
+  scorecardVulns: 7
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 1450
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 6.5
+  recency: 20
+  scorecard: 12.9
+  ci: 10
+  license: 3
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:31.428Z

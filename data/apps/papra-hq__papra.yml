@@ -1,0 +1,75 @@
+id: papra-hq__papra
+name: papra
+owner: papra-hq
+repo: papra-hq/papra
+url: https://github.com/papra-hq/papra
+homepage: https://demo.papra.app
+description: The minimalistic document archiving platform.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 5746
+  forks: 336
+  openIssues: 175
+  pushedAt: 2026-11-13T21:59:27Z
+  createdAt: 2025-01-01T15:55:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - Astro
+    - Rich Text Format
+    - CSS
+    - HTML
+  latestRelease:
+    tag: "@papra/cli@0.2.6"
+    publishedAt: 2026-10-22T19:43:37Z
+  defaultBranch: main
+  headSha: 648c223b807500f0258c822e0321d6ef4964f064
+  isTemplate: false
+  topics:
+    - app
+    - archive
+    - document
+    - documents
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 1
+    deps: 43
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 17.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:42.715Z

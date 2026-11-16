@@ -1,0 +1,71 @@
+{
+  "name": "kpi-03",
+  "title": "Kpi 03",
+  "description": "A rate beside its previous value, with the change in percentage points.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "KPI3",
+  "files": [
+    "kpi-03.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/kpi",
+    "shadcn/card"
+  ],
+  "props": {
+    "changeType": {
+      "type": "select",
+      "options": [
+        "percent",
+        "points"
+      ]
+    },
+    "comparison": {
+      "type": "text"
+    },
+    "currentLabel": {
+      "type": "text"
+    },
+    "goodDirection": {
+      "type": "select",
+      "options": [
+        "up",
+        "down"
+      ]
+    },
+    "previous": {
+      "type": "number"
+    },
+    "title": {
+      "type": "text"
+    },
+    "value": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

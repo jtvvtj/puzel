@@ -1,0 +1,52 @@
+{
+  "name": "card-spacious74-moody-owl-18",
+  "title": "Tarjeta Moody Owl",
+  "description": "Tarjeta de Uiverse.io creado por Spacious74. Etiquetas: neumorphism, animation, 3d, card, realistic, social media.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "animation",
+    "3d",
+    "card",
+    "realistic",
+    "social media"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSpacious74MoodyOwl18",
+  "files": [
+    "card-spacious74-moody-owl-18.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Views"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Spacious74/moody-owl-18",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Spacious74",
+    "attribution": "From Uiverse.io by Spacious74"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,80 @@
+id: ckan__ckan
+name: ckan
+owner: ckan
+repo: ckan/ckan
+url: https://github.com/ckan/ckan
+homepage: https://ckan.org/
+description: CKAN is an open-source DMS (data management system) for powering data hubs and data portals. CKAN makes it easy to publish, share and use data. It powers catalog.data.gov, open.canada.ca/data, data.humdata.org among many other sites.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5154
+  forks: 2123
+  openIssues: 665
+  pushedAt: 2026-11-13T21:21:39Z
+  createdAt: 2011-11-10T18:42:17Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - CSS
+    - HTML
+    - JavaScript
+    - SCSS
+    - Gherkin
+  latestRelease:
+    tag: ckan-2.12.1
+    publishedAt: 2026-10-28T11:49:57Z
+  defaultBranch: master
+  headSha: 8e7d8262435ad2131a09227867b910f12e46555a
+  isTemplate: false
+  topics:
+    - python
+    - open-data
+    - data
+    - catalog
+    - api
+    - ckan
+    - ckanext
+    - digitalpublicgoods
+    - dpg
+    - sdg16
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 6
+    criticalUnfixed: 0
+    high: 26
+    total: 69
+    deps: 414
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 10.5
+  ci: 10
+  license: 3
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:14.709Z

@@ -1,0 +1,86 @@
+id: navidrome__navidrome
+name: navidrome
+owner: navidrome
+repo: navidrome/navidrome
+url: https://github.com/navidrome/navidrome
+homepage: https://www.navidrome.org
+description: 🎧 Your Personal Streaming Service
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - go
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 24711
+  forks: 1817
+  openIssues: 122
+  pushedAt: 2026-11-14T00:23:13Z
+  createdAt: 2016-02-24T23:25:12Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Rust
+    - Go Template
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: v0.64.2
+    publishedAt: 2026-09-24T23:26:20Z
+  defaultBranch: master
+  headSha: 55e52b7ce49a33829a1cf8474e5865fd87300669
+  isTemplate: false
+  topics:
+    - music
+    - subsonic-server
+    - subsonic
+    - music-server
+    - airsonic
+    - streaming-audio
+    - streaming-api
+    - madsonic
+    - streamer
+    - self-hosted
+    - media-server
+    - navidrome
+    - raspberry-pi
+    - opensubsonic
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.9
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 39
+    total: 106
+    deps: 1124
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 22.4
+  recency: 20
+  scorecard: 7.4
+  ci: 10
+  license: 8
+  forks: 4.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:51.735Z

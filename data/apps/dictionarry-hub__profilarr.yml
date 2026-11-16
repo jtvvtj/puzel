@@ -1,0 +1,85 @@
+id: dictionarry-hub__profilarr
+name: profilarr
+owner: Dictionarry-Hub
+repo: Dictionarry-Hub/profilarr
+url: https://github.com/Dictionarry-Hub/profilarr
+homepage: https://dictionarry.dev
+description: Configuration Management Platform for Radarr/Sonarr
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - sveltekit
+  - svelte
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 2784
+  forks: 62
+  openIssues: 20
+  pushedAt: 2026-11-07T00:42:02Z
+  createdAt: 2023-09-29T07:52:08Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Svelte
+    - C#
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v2.3.1
+    publishedAt: 2026-10-21T16:58:26Z
+  defaultBranch: develop
+  headSha: db69167b995cc60be277976dedebbd884a46eca7
+  isTemplate: false
+  topics:
+    - arr-stack
+    - deno
+    - docker
+    - homelab
+    - quality-profiles
+    - radarr
+    - self-hosted
+    - sonarr
+    - sveltekit
+    - typescript
+    - custom-formats
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 7
+    deps: 303
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:17.167Z

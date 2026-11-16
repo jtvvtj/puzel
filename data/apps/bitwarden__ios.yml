@@ -1,0 +1,74 @@
+id: bitwarden__ios
+name: ios
+owner: bitwarden
+repo: bitwarden/ios
+url: https://github.com/bitwarden/ios
+homepage: https://bitwarden.com
+description: Bitwarden mobile apps (Password Manager and Authenticator) for iOS.
+kind: app
+platforms:
+  - ios
+categories:
+  - auth
+stack:
+  - swiftui
+license: GPL-3.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 737
+  forks: 187
+  openIssues: 63
+  pushedAt: 2026-11-13T21:40:49Z
+  createdAt: 2023-07-14T16:58:11Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Python
+    - Shell
+    - Ruby
+    - Roff
+  latestRelease:
+    tag: v2026.10.1-bwpm
+    publishedAt: 2026-10-29T19:05:18Z
+  defaultBranch: main
+  headSha: 31b15f8ecb3caf0f9f4521dd63f4b55404c02617
+  isTemplate: false
+  topics:
+    - apple
+    - bitwarden
+    - ios
+    - swift
+    - ipad
+    - iphone
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 7
+    deps: 121
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 9.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:45.743Z

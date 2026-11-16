@@ -1,0 +1,49 @@
+{
+  "name": "button-vd232004-silent-puma-3",
+  "title": "Botón Silent Puma",
+  "description": "Botón de Uiverse.io creado por VD232004. Etiquetas: button, hover button, button hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "hover button",
+    "button hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonVd232004SilentPuma3",
+  "files": [
+    "button-vd232004-silent-puma-3.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Hover Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/VD232004/silent-puma-3",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "VD232004",
+    "attribution": "From Uiverse.io by VD232004"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

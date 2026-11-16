@@ -1,0 +1,16 @@
+/* Tokens de styles/globals.css de Animata (MIT) que usa este item; animaciones con prefijo anm- */
+@theme {
+  --animate-anm-sparkle: anm-sparkle 2s ease-in-out infinite;
+  @keyframes anm-sparkle {
+      0%,
+      100% {
+        opacity: 0.75;
+        scale: 0.9;
+      }
+      50% {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+}
+

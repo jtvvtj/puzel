@@ -1,0 +1,94 @@
+id: quenary__tugtainer
+name: tugtainer
+owner: Quenary
+repo: Quenary/tugtainer
+url: https://github.com/Quenary/tugtainer
+homepage: null
+description: An application for automated Docker container updates with a web UI
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - media
+stack:
+  - angular
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1557
+  forks: 57
+  openIssues: 1
+  pushedAt: 2026-11-10T14:54:21Z
+  createdAt: 2025-09-18T18:25:56Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - HTML
+    - SCSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-11-10T14:54:22Z
+  defaultBranch: main
+  headSha: 0252b7314270dcced39a9e52232df2108f7dc0a7
+  isTemplate: false
+  topics:
+    - angular
+    - auto-update
+    - container-management
+    - container-monitoring
+    - containers
+    - dashboard
+    - devops
+    - docker
+    - docker-automation
+    - homelab
+    - orchestration
+    - python
+    - rest-api
+    - self-hosted
+    - update-checker
+    - update-tool
+    - web-ui
+    - webserver
+    - container-update
+    - image-watcher
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 5
+    deps: 739
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 12.4
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:37.710Z

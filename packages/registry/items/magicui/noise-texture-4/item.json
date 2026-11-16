@@ -1,0 +1,45 @@
+{
+  "name": "noise-texture-4",
+  "title": "Noise Texture · variante 4",
+  "description": "Example showing a labeled input field with NoiseTexture filling the input container.",
+  "library": "magicui",
+  "categories": [
+    "background",
+    "effect"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "noise-texture"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NoiseTextureDemo4",
+  "files": [
+    "noise-texture-4.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/noise-texture",
+    "shadcn/input",
+    "shadcn/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/noise-texture",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

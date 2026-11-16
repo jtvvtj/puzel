@@ -1,0 +1,45 @@
+{
+  "name": "navigation-3",
+  "title": "Large segmented navigation built with links",
+  "description": "Particle de Navigation de coss ui.",
+  "library": "coss",
+  "categories": [
+    "misc",
+    "navigation",
+    "tabs"
+  ],
+  "tags": [
+    "navigation",
+    "segmented control",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Navigation3",
+  "files": [
+    "p-navigation-3.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/segmented-control"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

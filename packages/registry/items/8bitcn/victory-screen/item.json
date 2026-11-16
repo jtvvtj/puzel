@@ -1,0 +1,49 @@
+{
+  "name": "victory-screen",
+  "title": "8-bit Victory Screen",
+  "description": "A simple 8-bit Victory Screen component",
+  "library": "8bitcn",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "gaming"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VictoryScreen",
+  "files": [
+    "victory-screen.tsx",
+    "alert.tsx",
+    "card.tsx",
+    "item.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "8bitcn/button-group",
+    "shadcn/alert",
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/victory-screen",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

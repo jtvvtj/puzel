@@ -1,0 +1,25 @@
+export interface TooltipKyle1devQuietCougar91Props {
+  /** Texto */
+  text?: string
+  /** Clase CSS */
+  className?: string
+}
+
+export function TooltipKyle1devQuietCougar91({ text = "Hover me", className }: TooltipKyle1devQuietCougar91Props) {
+  return (
+    <div
+      className={className ? "tgh-uiverse-tooltip-kyle1dev-quiet-cougar-91 " + className : "tgh-uiverse-tooltip-kyle1dev-quiet-cougar-91"}
+      style={{ display: "contents" }}
+    >
+      <div className="tooltip-wrapper">
+        <button className="tooltip-button"><span className="tooltip-text">{text}</span></button>
+        <div className="tooltip-content">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 13h-2v-2h2v2zm0 4h-2v-2h2v2zm1-18h-8v2h8v-2zm0 20h-8v-2h8v2zm5.5-7h-2v-2h2v2zm-7 0h-2v-2h2v2zm1-10h-2v6h2v-6zm6.5 5.5h-1.5v1.5h1.5v-1.5zM4.5 16.5h1.5v1.5h-1.5v-1.5zm12-5h-2v-2h2v2zm-4 4h-2v-2h2v2zm5-3h-2v-2h2v2zm-7 0h-2v-2h2v2zm-3-5h-2v2h2v-2zm-4 8.5h1.5v1.5h-1.5v-1.5zm4.5-12h-2v2h2v-2zm10 1h-2v2h2v-2zm-7 3h-2v2h2v-2zm6 5h-2v-2h2v2zm-7-6h-2v-2h2v2zM6 13H4v-2h2v2zm12 6h-2v-2h2v2zM9 4H7v2h2V4zm11 0h-2v2h2V4z" />
+          </svg>
+          {" "}Uiverse.io
+        </div>
+      </div>
+    </div>
+  )
+}

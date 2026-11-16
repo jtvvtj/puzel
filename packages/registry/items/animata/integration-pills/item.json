@@ -1,0 +1,42 @@
+{
+  "name": "integration-pills",
+  "title": "Integration pills",
+  "description": "A component that displays a list of services it can integrate with.",
+  "library": "animata",
+  "categories": [
+    "card",
+    "badge",
+    "list"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "IntegrationPills",
+  "files": [
+    "integration-pills.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/integration-pills",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (shoomankhatri)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

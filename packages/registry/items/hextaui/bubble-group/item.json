@@ -1,0 +1,40 @@
+{
+  "name": "bubble-group",
+  "title": "Bubble: Group",
+  "description": "The Group example from the Bubble docs.",
+  "library": "hextaui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BubbleGroupDemo",
+  "files": [
+    "bubble-group.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/bubble"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/bubble",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

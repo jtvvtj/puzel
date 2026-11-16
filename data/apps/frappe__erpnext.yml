@@ -1,0 +1,90 @@
+id: frappe__erpnext
+name: erpnext
+owner: frappe
+repo: frappe/erpnext
+url: https://github.com/frappe/erpnext
+homepage: https://frappe.io/erpnext
+description: Free and Open Source Enterprise Resource Planning (ERP)
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+  - finance
+  - crm-erp
+  - health
+stack:
+  - vue
+  - typescript
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 41274
+  forks: 13513
+  openIssues: 1640
+  pushedAt: 2026-11-14T00:10:44Z
+  createdAt: 2011-06-08T08:20:56Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - TypeScript
+    - HTML
+    - Vue
+    - SCSS
+  latestRelease:
+    tag: v16.55.0
+    publishedAt: 2026-11-12T13:55:43Z
+  defaultBranch: develop
+  headSha: 0993447543070749000f2b243d976e166e98156e
+  isTemplate: false
+  topics:
+    - manufacturing
+    - erpnext
+    - python
+    - healthcare
+    - support
+    - asset-management
+    - accounting
+    - distribution
+    - retail
+    - crm
+    - frappe
+    - hrms
+    - project-management
+    - procurement
+    - erp
+    - point-of-sale
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 6
+    deps: 759
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 24.3
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:04.265Z

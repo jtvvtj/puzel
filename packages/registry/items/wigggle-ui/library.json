@@ -1,0 +1,8 @@
+{
+  "library": "wigggle-ui",
+  "title": "Wigggle UI",
+  "url": "https://wigggle-ui.vercel.app",
+  "repo": "https://github.com/wigggle-ui/ui",
+  "license": "MIT",
+  "licenseKind": "permissive"
+}

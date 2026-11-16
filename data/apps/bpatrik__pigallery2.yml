@@ -1,0 +1,83 @@
+id: bpatrik__pigallery2
+name: pigallery2
+owner: bpatrik
+repo: bpatrik/pigallery2
+url: https://github.com/bpatrik/pigallery2
+homepage: http://bpatrik.github.io/pigallery2/
+description: A fast directory-first photo gallery website, with rich UI,  optimized for running on low resource servers (especially on raspberry pi)
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - angular
+  - express
+  - typescript
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 2321
+  forks: 271
+  openIssues: 164
+  pushedAt: 2026-11-13T21:38:16Z
+  createdAt: 2016-03-12T11:46:41Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: 3.5.2
+    publishedAt: 2026-01-24T20:20:16Z
+  defaultBranch: master
+  headSha: 68ca3a26a8489358e1ad652e5821f20a3bfc676c
+  isTemplate: false
+  topics:
+    - raspberry-pi
+    - heroku
+    - photo-gallery
+    - node-js
+    - angular2
+    - self-hosted
+    - pigallery2
+    - photos
+    - photo-gallery-website
+    - gallery
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.7
+  scorecardDate: 2022-08-15
+  scorecardVulns: 10
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 6
+    deps: 1029
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13.9
+  recency: 20
+  scorecard: 7.1
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:51.978Z

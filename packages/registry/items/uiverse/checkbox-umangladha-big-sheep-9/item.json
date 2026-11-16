@@ -1,0 +1,53 @@
+{
+  "name": "checkbox-umangladha-big-sheep-9",
+  "title": "Checkbox Big Sheep",
+  "description": "Checkbox de Uiverse.io creado por UmangLadha. Etiquetas: tooltip, action, checkbox, code, box, cool checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "action",
+    "checkbox",
+    "code",
+    "box",
+    "cool checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxUmangladhaBigSheep9",
+  "files": [
+    "checkbox-umangladha-big-sheep-9.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "To-do"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/UmangLadha/big-sheep-9",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "UmangLadha",
+    "attribution": "From Uiverse.io by UmangLadha"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

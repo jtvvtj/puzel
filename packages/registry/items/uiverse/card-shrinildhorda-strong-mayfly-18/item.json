@@ -1,0 +1,54 @@
+{
+  "name": "card-shrinildhorda-strong-mayfly-18",
+  "title": "Tarjeta Strong Mayfly",
+  "description": "Tarjeta de Uiverse.io creado por ShrinilDhorda. Etiquetas: card, glow, code, blur filter, gradients, svg, clean, creative.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "glow",
+    "code",
+    "blur filter",
+    "gradients",
+    "svg",
+    "clean",
+    "creative"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardShrinildhordaStrongMayfly18",
+  "files": [
+    "card-shrinildhorda-strong-mayfly-18.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Code to Infinity!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ShrinilDhorda/strong-mayfly-18",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ShrinilDhorda",
+    "attribution": "From Uiverse.io by ShrinilDhorda"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

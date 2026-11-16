@@ -1,0 +1,40 @@
+{
+  "name": "accordion-1",
+  "title": "Accordion 1",
+  "description": "Accordion 1. A vertically stacked set of interactive headings that each reveal a section of content.",
+  "library": "watermelon",
+  "categories": [
+    "faq",
+    "effect",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Accordion1",
+  "files": [
+    "accordion-1.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/accordion"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "button-andibumann-wet-robin-100",
+  "title": "Botón Wet Robin",
+  "description": "Botón de Uiverse.io creado por AndiBumann. Etiquetas: animation, gradient, button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "gradient",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAndibumannWetRobin100",
+  "files": [
+    "button-andibumann-wet-robin-100.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Join now"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AndiBumann/wet-robin-100",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AndiBumann",
+    "attribution": "From Uiverse.io by AndiBumann"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

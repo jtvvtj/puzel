@@ -1,0 +1,40 @@
+{
+  "name": "photo-booth",
+  "title": "Photo Booth",
+  "description": "A component that affects images when hovered.",
+  "library": "animata",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "animata",
+    "image"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PhotoBooth",
+  "files": [
+    "photo-booth.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/image/photo-booth",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (ll4xmii)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "card-andrew-demchenk0-sweet-eel-60",
+  "title": "Tarjeta Sweet Eel",
+  "description": "Tarjeta de Uiverse.io creado por andrew-demchenk0. Etiquetas: gradient, spinner, animated, uiverse, transition, spin, ui, points.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "spinner",
+    "animated",
+    "transition",
+    "spin",
+    "ui",
+    "points"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardAndrewDemchenk0SweetEel60",
+  "files": [
+    "card-andrew-demchenk0-sweet-eel-60.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/andrew-demchenk0/sweet-eel-60",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "andrew-demchenk0",
+    "attribution": "From Uiverse.io by andrew-demchenk0"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

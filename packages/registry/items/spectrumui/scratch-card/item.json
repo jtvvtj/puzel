@@ -1,0 +1,77 @@
+{
+  "name": "scratch-card",
+  "title": "Scratch Card",
+  "description": "A scratch-to-reveal coupon card with an HTML5 canvas foil, dust particles on scratch, and a reveal callback at a configurable threshold",
+  "library": "spectrumui",
+  "categories": [
+    "background",
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScratchCard",
+  "files": [
+    "scratch-card.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "revealThreshold": {
+      "type": "number",
+      "default": 0.5
+    },
+    "brushSize": {
+      "type": "number",
+      "default": 28
+    },
+    "overlayLabel": {
+      "type": "text",
+      "default": "Scratch to reveal"
+    },
+    "overlayColor": {
+      "type": "color",
+      "default": "#171717"
+    },
+    "overlayLabelColor": {
+      "type": "color",
+      "default": "#737373"
+    },
+    "particleColor": {
+      "type": "color",
+      "default": "#a3a3a3"
+    },
+    "ariaLabel": {
+      "type": "text",
+      "default": "Scratch surface. Press Enter to reveal the hidden content."
+    },
+    "revealAnnouncement": {
+      "type": "text",
+      "default": "Hidden content revealed"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

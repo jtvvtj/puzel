@@ -1,0 +1,71 @@
+{
+  "name": "scrubber",
+  "title": "Scrubber",
+  "description": "Design-tool style scrubber slider with animated thumb and built-in label",
+  "library": "smoothui",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "scrubber.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "decimals": {
+      "type": "number",
+      "default": 2
+    },
+    "defaultValue": {
+      "type": "number",
+      "default": 0
+    },
+    "label": {
+      "type": "text",
+      "default": "Value"
+    },
+    "max": {
+      "type": "number",
+      "default": 1
+    },
+    "min": {
+      "type": "number",
+      "default": 0
+    },
+    "step": {
+      "type": "number",
+      "default": 0.01
+    },
+    "ticks": {
+      "type": "number",
+      "default": 9
+    },
+    "value": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/scrubber",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

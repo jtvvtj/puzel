@@ -1,0 +1,80 @@
+id: modsetter__surfsense
+name: SurfSense
+owner: MODSetter
+repo: MODSetter/SurfSense
+url: https://github.com/MODSetter/SurfSense
+homepage: https://www.surfsense.com
+description: "Air-gapped, privacy-focused, open-source NotebookLM alternative. AI agent that researches, transforms, and edits your documents. Join our Discord: https://discord.gg/ejRNvftDp9"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - ai
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 16868
+  forks: 1610
+  openIssues: 56
+  pushedAt: 2026-11-12T08:44:33Z
+  createdAt: 2024-07-30T23:00:09Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - MDX
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v2.3.1
+    publishedAt: 2026-11-03T17:01:30Z
+  defaultBranch: main
+  headSha: b764f2838969974fd1b0e8c386326039a0f3ad3a
+  isTemplate: false
+  topics:
+    - ai
+    - rag
+    - notebooklm
+    - agent
+    - agents
+    - notebooklm-alternative
+    - web-scraping
+    - self-hosted
+    - self-hosted-ai
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 16
+    criticalUnfixed: 0
+    high: 114
+    total: 415
+    deps: 2070
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 21.1
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:42.923Z

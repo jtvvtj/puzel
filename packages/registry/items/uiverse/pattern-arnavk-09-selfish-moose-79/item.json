@@ -1,0 +1,47 @@
+{
+  "name": "pattern-arnavk-09-selfish-moose-79",
+  "title": "Patrón Selfish Moose",
+  "description": "Patrón de Uiverse.io creado por ArnavK-09. Etiquetas: simple, white, black, css, pattern, notebook, lines.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "white",
+    "black",
+    "css",
+    "pattern",
+    "notebook",
+    "lines"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternArnavk09SelfishMoose79",
+  "files": [
+    "pattern-arnavk-09-selfish-moose-79.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ArnavK-09/selfish-moose-79",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ArnavK-09",
+    "attribution": "From Uiverse.io by ArnavK-09"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

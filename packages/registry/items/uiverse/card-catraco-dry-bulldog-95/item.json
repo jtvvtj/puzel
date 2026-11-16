@@ -1,0 +1,50 @@
+{
+  "name": "card-catraco-dry-bulldog-95",
+  "title": "Tarjeta Dry Bulldog",
+  "description": "Tarjeta de Uiverse.io creado por catraco. Etiquetas: form, card, light&dark, tailwind, feedback.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "card",
+    "light&dark",
+    "tailwind",
+    "feedback"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardCatracoDryBulldog95",
+  "files": [
+    "card-catraco-dry-bulldog-95.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Feedback"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/catraco/dry-bulldog-95",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "catraco",
+    "attribution": "From Uiverse.io by catraco"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

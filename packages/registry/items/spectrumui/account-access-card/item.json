@@ -1,0 +1,86 @@
+{
+  "name": "account-access-card",
+  "title": "Account Access Card",
+  "description": "A credentials card that auto-fills email and password on a loop, with a danger zone.",
+  "library": "spectrumui",
+  "categories": [
+    "input",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AccountAccessCard",
+  "files": [
+    "account-access-card.tsx",
+    "use-typewriter.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "default": "Account Access"
+    },
+    "description": {
+      "type": "text",
+      "default": "Update your credentials or re-authenticate."
+    },
+    "emailLabel": {
+      "type": "text",
+      "default": "Email Address"
+    },
+    "passwordLabel": {
+      "type": "text",
+      "default": "Current Password"
+    },
+    "forgotLabel": {
+      "type": "text",
+      "default": "Forgot?"
+    },
+    "buttonLabel": {
+      "type": "text",
+      "default": "Update Security"
+    },
+    "dangerTitle": {
+      "type": "text",
+      "default": "Danger Zone"
+    },
+    "dangerDescription": {
+      "type": "text",
+      "default": "Archive account and remove access"
+    },
+    "animated": {
+      "type": "boolean",
+      "default": true
+    },
+    "emailValue": {
+      "type": "text",
+      "default": "alfa@spectrum.com"
+    },
+    "passwordValue": {
+      "type": "text",
+      "default": "••••••••••••••••••••••••"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

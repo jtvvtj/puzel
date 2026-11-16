@@ -1,0 +1,70 @@
+id: polius__filesync
+name: FileSync
+owner: polius
+repo: polius/FileSync
+url: https://github.com/polius/FileSync
+homepage: https://filesync.app
+description: Send files from one device to many in real-time.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - fastapi
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1899
+  forks: 187
+  openIssues: 0
+  pushedAt: 2026-11-13T19:55:09Z
+  createdAt: 2023-07-12T22:05:42Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - CSS
+    - HTML
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v.5.0.3
+    publishedAt: 2026-11-09T20:54:22Z
+  defaultBranch: main
+  headSha: ed0a2f97e716d1cb92cc81974ec6f737b574bf17
+  isTemplate: false
+  topics:
+    - fastapi
+    - fileshare
+    - javascript
+    - self-hosted
+    - webrtc
+    - docker
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 13.2
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:28.809Z

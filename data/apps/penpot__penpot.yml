@@ -1,0 +1,78 @@
+id: penpot__penpot
+name: penpot
+owner: penpot
+repo: penpot/penpot
+url: https://github.com/penpot/penpot
+homepage: https://penpot.app
+description: "Penpot: The open-source design platform for Product teams that need scalable collaboration."
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+license: MPL-2.0
+sources:
+  - top
+  - awesome-selfhosted
+  - awesome-flutter
+metrics:
+  stars: 62334
+  forks: 4409
+  openIssues: 827
+  pushedAt: 2026-11-13T21:27:57Z
+  createdAt: 2015-12-29T22:09:07Z
+  primaryLanguage: Clojure
+  languages:
+    - Clojure
+    - JavaScript
+    - Rust
+    - TypeScript
+    - SCSS
+    - HTML
+  latestRelease:
+    tag: 2.19.1
+    publishedAt: 2026-11-11T10:03:30Z
+  defaultBranch: develop
+  headSha: 9c5260314a359ec17fbadb33a59dada7052f5fb1
+  isTemplate: false
+  topics:
+    - ux-design
+    - ux-experience
+    - prototyping
+    - clojure
+    - clojurescript
+    - ui
+    - design
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 33
+    total: 75
+    deps: 2094
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.663Z

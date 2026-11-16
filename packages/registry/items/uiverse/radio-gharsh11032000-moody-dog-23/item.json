@@ -1,0 +1,50 @@
+{
+  "name": "radio-gharsh11032000-moody-dog-23",
+  "title": "Radio Moody Dog",
+  "description": "Radio de Uiverse.io creado por gharsh11032000. Etiquetas: radio, radio-buttons, click effect.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio",
+    "radio-buttons",
+    "click effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioGharsh11032000MoodyDog23",
+  "files": [
+    "radio-gharsh11032000-moody-dog-23.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Angular"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/gharsh11032000/moody-dog-23",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gharsh11032000",
+    "attribution": "From Uiverse.io by gharsh11032000"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

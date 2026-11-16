@@ -1,0 +1,67 @@
+.tgh-uiverse-card-eduardo-amaro-maciel-witty-gecko-70 .container {
+  margin: 0 auto;
+}
+
+.tgh-uiverse-card-eduardo-amaro-maciel-witty-gecko-70 .card {
+  position: relative;
+  width: 200px;
+  height: 300px;
+  margin: 0 auto;
+  background: #000;
+  border-radius: 15px;
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.5);
+}
+
+.tgh-uiverse-card-eduardo-amaro-maciel-witty-gecko-70 .face {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tgh-uiverse-card-eduardo-amaro-maciel-witty-gecko-70 .face.back {
+  box-sizing: border-box;
+  padding: 20px;
+}
+
+.tgh-uiverse-card-eduardo-amaro-maciel-witty-gecko-70 .face.back b {
+  margin: 0;
+  padding: 0;
+}
+
+.tgh-uiverse-card-eduardo-amaro-maciel-witty-gecko-70 .face.back .desc {
+  background-color: #eee;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tgh-uiverse-card-eduardo-amaro-maciel-witty-gecko-70 .face.front {
+  transition: 0.5s;
+}
+
+.tgh-uiverse-card-eduardo-amaro-maciel-witty-gecko-70 .face.front b {
+  margin: 0;
+  padding: 0;
+  font-size: 5.1em;
+  color: #fff;
+  transition: 0.5s;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.tgh-uiverse-card-eduardo-amaro-maciel-witty-gecko-70 .card:hover .face.front {
+  height: 60px;
+}
+
+.tgh-uiverse-card-eduardo-amaro-maciel-witty-gecko-70 .card:hover .face.front b {
+  font-size: 2em;
+}
+
+.tgh-uiverse-card-eduardo-amaro-maciel-witty-gecko-70 .face.front {
+  background-color: #0cbaba;
+  border-radius: 15px;
+}

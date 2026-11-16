@@ -1,0 +1,91 @@
+id: geiserx__telegram-archive
+name: Telegram-Archive
+owner: GeiserX
+repo: GeiserX/Telegram-Archive
+url: https://github.com/GeiserX/Telegram-Archive
+homepage: https://geiserx.github.io/Telegram-Archive/
+description: Own your Telegram history. Automated, incremental backups with a local web viewer that feels just like the real app. Docker-ready and supports public chat sharing
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - files
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 252
+  forks: 47
+  openIssues: 1
+  pushedAt: 2026-11-13T21:40:59Z
+  createdAt: 2025-11-25T00:28:14Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Shell
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v9.8.0
+    publishedAt: 2026-11-12T22:07:43Z
+  defaultBranch: main
+  headSha: 47b68d6d197544c4ac357804abe537652f29f25c
+  isTemplate: false
+  topics:
+    - archive
+    - backup
+    - docker
+    - telegram
+    - chat-history
+    - homelab
+    - incremental-backup
+    - media
+    - self-hosted
+    - telegram-backup
+    - web-viewer
+    - chat-export
+    - datahoarder
+    - digital-preservation
+    - telegram-archive
+    - telegram-downloader
+    - telegram-export
+    - telegram-viewer
+    - telethon
+    - chat-archive
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 80
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 5.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:51.601Z

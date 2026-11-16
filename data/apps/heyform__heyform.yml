@@ -1,0 +1,76 @@
+id: heyform__heyform
+name: heyform
+owner: heyform
+repo: heyform/heyform
+url: https://github.com/heyform/heyform
+homepage: https://heyform.net
+description: Open-Source Form Builder
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - forms
+  - education
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - awesome-flutter
+metrics:
+  stars: 9074
+  forks: 728
+  openIssues: 8
+  pushedAt: 2026-11-12T03:02:22Z
+  createdAt: 2024-03-20T03:34:24Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - HTML
+    - JavaScript
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v3.0.6
+    publishedAt: 2026-11-01T02:49:43Z
+  defaultBranch: next
+  headSha: 375279b37ae269578489a5ba274d82d87b16c938
+  isTemplate: false
+  topics:
+    - form
+    - quiz
+    - survey
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 12
+    criticalUnfixed: 0
+    high: 126
+    total: 292
+    deps: 2506
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 18.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:44.614Z

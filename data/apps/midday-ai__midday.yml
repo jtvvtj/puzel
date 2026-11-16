@@ -1,0 +1,79 @@
+id: midday-ai__midday
+name: midday
+owner: midday-ai
+repo: midday-ai/midday
+url: https://github.com/midday-ai/midday
+homepage: https://midday.ai
+description: Invoicing, Time tracking, File reconciliation, Storage, Financial Overview & your own Assistant made for Freelancers
+kind: app
+platforms:
+  - web
+categories:
+  - productivity
+  - finance
+stack:
+  - nextjs
+  - supabase
+  - tailwind
+  - typescript
+  - react
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 15125
+  forks: 1885
+  openIssues: 0
+  pushedAt: 2026-06-13T13:40:35Z
+  createdAt: 2023-09-18T17:12:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - Rust
+    - CSS
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: midday-v0.5.0
+    publishedAt: 2026-02-15T18:46:38Z
+  defaultBranch: main
+  headSha: 51587319f26a0ffaa9dfccab1920373cb65689b7
+  isTemplate: false
+  topics:
+    - finance
+    - nextjs
+    - supabase
+    - tailwind
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 7
+    criticalUnfixed: 0
+    high: 26
+    total: 118
+    deps: 636
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 20.7
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:02.684Z

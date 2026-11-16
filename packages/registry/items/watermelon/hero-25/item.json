@@ -1,0 +1,71 @@
+{
+  "name": "hero-25",
+  "title": "Hero 25",
+  "description": "Componente Hero 25 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "hero"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero25",
+  "files": [
+    "hero-25.tsx",
+    "logo-icon.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "brandName": {
+      "type": "text"
+    },
+    "headingLine1": {
+      "type": "text"
+    },
+    "headingLine2": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "ctaLabel": {
+      "type": "text"
+    },
+    "ctaHref": {
+      "type": "text"
+    },
+    "signupLabel": {
+      "type": "text"
+    },
+    "signupHref": {
+      "type": "text"
+    },
+    "socialProofText": {
+      "type": "text"
+    },
+    "backgroundImage": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

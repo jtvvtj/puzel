@@ -1,0 +1,43 @@
+{
+  "name": "pattern-deri-kurniawan-spicy-ladybug-25",
+  "title": "Patrón Spicy Ladybug",
+  "description": "Patrón de Uiverse.io creado por Deri-Kurniawan. Etiquetas: simple, material design, pattern.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "pattern"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternDeriKurniawanSpicyLadybug25",
+  "files": [
+    "pattern-deri-kurniawan-spicy-ladybug-25.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Deri-Kurniawan/spicy-ladybug-25",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deri-Kurniawan",
+    "attribution": "From Uiverse.io by Deri-Kurniawan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

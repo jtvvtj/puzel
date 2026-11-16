@@ -1,0 +1,58 @@
+{
+  "name": "comments-03",
+  "title": "Comments 03",
+  "description": "Comments in a column beside a document, each quoting the words it is about, that move to Resolved when closed.",
+  "library": "dashboardblocks",
+  "categories": [
+    "text-animation",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Comments3",
+  "files": [
+    "comments-03.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/comments",
+    "dashboardblocks/details",
+    "dashboardblocks/status-label",
+    "dashboardblocks/tag",
+    "shadcn/card",
+    "shadcn/tabs"
+  ],
+  "props": {
+    "status": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "updated": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "radio-arqui9897-stupid-kangaroo-64",
+  "title": "Radio Stupid Kangaroo",
+  "description": "Radio de Uiverse.io creado por Arqui9897. Etiquetas: radio.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioArqui9897StupidKangaroo64",
+  "files": [
+    "radio-arqui9897-stupid-kangaroo-64.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Arqui9897/stupid-kangaroo-64",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Arqui9897",
+    "attribution": "From Uiverse.io by Arqui9897"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

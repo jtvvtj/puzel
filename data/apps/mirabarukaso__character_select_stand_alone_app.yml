@@ -1,0 +1,75 @@
+id: mirabarukaso__character_select_stand_alone_app
+name: character_select_stand_alone_app
+owner: mirabarukaso
+repo: mirabarukaso/character_select_stand_alone_app
+url: https://github.com/mirabarukaso/character_select_stand_alone_app
+homepage: null
+description: Character Select Stand Alone App with AI prompt and ComfyUI/WebUI API support for waiIllustriousSDXL, waiANIMA and others model
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+  - media
+stack:
+  - electron
+  - express
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 653
+  forks: 28
+  openIssues: 0
+  pushedAt: 2026-11-13T13:42:46Z
+  createdAt: 2025-02-20T16:17:28Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - CSS
+    - HTML
+    - Batchfile
+  latestRelease:
+    tag: 2.12.0
+    publishedAt: 2026-11-08T11:02:54Z
+  defaultBranch: main
+  headSha: 9ac9f27c0e04fc11168746c535ae2d436e8b6f50
+  isTemplate: false
+  topics:
+    - a1111-webui
+    - comfyui
+    - electron
+    - image-generation
+    - image-processing
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 130
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 9.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:32.745Z

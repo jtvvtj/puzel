@@ -1,0 +1,74 @@
+{
+  "name": "glass-card",
+  "title": "Glass Card",
+  "description": "A GlassCard component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "glass-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "blur": {
+      "type": "number"
+    },
+    "border": {
+      "type": "boolean"
+    },
+    "interactive": {
+      "type": "boolean"
+    },
+    "radius": {
+      "type": "number"
+    },
+    "refraction": {
+      "type": "number"
+    },
+    "rimWidth": {
+      "type": "number"
+    },
+    "shadow": {
+      "type": "boolean"
+    },
+    "specular": {
+      "type": "boolean"
+    },
+    "tint": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/glass-card",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

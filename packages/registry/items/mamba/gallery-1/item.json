@@ -1,0 +1,41 @@
+{
+  "name": "gallery-1",
+  "title": "Galería 1",
+  "description": "Galería de Mamba UI (componente gallery1), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "gallery"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Gallery1",
+  "files": [
+    "gallery-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/gallery",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

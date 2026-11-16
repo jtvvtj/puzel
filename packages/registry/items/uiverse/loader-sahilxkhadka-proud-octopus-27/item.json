@@ -1,0 +1,43 @@
+{
+  "name": "loader-sahilxkhadka-proud-octopus-27",
+  "title": "Loader Proud Octopus",
+  "description": "Loader de Uiverse.io creado por sahilxkhadka. Etiquetas: loader, message, animated, skeleton loading.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "message",
+    "animated",
+    "skeleton loading"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderSahilxkhadkaProudOctopus27",
+  "files": [
+    "loader-sahilxkhadka-proud-octopus-27.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sahilxkhadka/proud-octopus-27",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sahilxkhadka",
+    "attribution": "From Uiverse.io by sahilxkhadka"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

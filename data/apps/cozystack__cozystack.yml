@@ -1,0 +1,79 @@
+id: cozystack__cozystack
+name: cozystack
+owner: cozystack
+repo: cozystack/cozystack
+url: https://github.com/cozystack/cozystack
+homepage: https://cozystack.io
+description: "Cozystack: Free Cloud Platform based on Kubernetes"
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - typescript
+  - kubernetes
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2394
+  forks: 218
+  openIssues: 569
+  pushedAt: 2026-11-14T00:45:22Z
+  createdAt: 2023-11-21T23:14:54Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - TypeScript
+    - Go Template
+    - Makefile
+    - Mustache
+  latestRelease:
+    tag: v1.7.1
+    publishedAt: 2026-11-13T12:54:23Z
+  defaultBranch: main
+  headSha: 3ede7c4d33443af79956add3a6edae7d1c989235
+  isTemplate: false
+  topics:
+    - cloud
+    - clusterapi
+    - kubernetes
+    - kubevirt
+    - kvm
+    - self-hosted
+    - talos
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 7.8
+  scorecardDate: 2026-11-09T06:12:33Z
+  scorecardVulns: 0
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 41
+    total: 116
+    deps: 556
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14
+  recency: 20
+  scorecard: 11.7
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:22.098Z

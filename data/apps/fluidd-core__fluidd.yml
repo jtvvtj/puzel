@@ -1,0 +1,79 @@
+id: fluidd-core__fluidd
+name: fluidd
+owner: fluidd-core
+repo: fluidd-core/fluidd
+url: https://github.com/fluidd-core/fluidd
+homepage: https://docs.fluidd.xyz
+description: Fluidd, the klipper UI.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - typescript
+  - vite
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1846
+  forks: 619
+  openIssues: 65
+  pushedAt: 2026-11-13T22:33:40Z
+  createdAt: 2020-09-15T20:04:46Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - TypeScript
+    - SCSS
+    - JavaScript
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v1.38.0
+    publishedAt: 2026-11-12T10:56:37Z
+  defaultBranch: develop
+  headSha: d28b31217233fc72237a50b9972e2f7ed436ddb9
+  isTemplate: false
+  topics:
+    - klipper
+    - vorondesign
+    - moonraker
+    - hacktoberfest
+    - 3d-printing
+    - fluidd
+    - voron
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 5
+    deps: 982
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 13.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:09.512Z

@@ -1,0 +1,53 @@
+{
+  "name": "tooltip-vinodjangid07-mighty-elephant-52",
+  "title": "Tooltip Mighty Elephant",
+  "description": "Tooltip de Uiverse.io creado por vinodjangid07. Etiquetas: tooltip, animation, social, hover, social media, follow, hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "tooltip",
+    "animation",
+    "social",
+    "hover",
+    "social media",
+    "follow",
+    "hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipVinodjangid07MightyElephant52",
+  "files": [
+    "tooltip-vinodjangid07-mighty-elephant-52.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Follow"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vinodjangid07/mighty-elephant-52",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vinodjangid07",
+    "attribution": "From Uiverse.io by vinodjangid07"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

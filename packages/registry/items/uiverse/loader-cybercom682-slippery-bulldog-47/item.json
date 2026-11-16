@@ -1,0 +1,43 @@
+{
+  "name": "loader-cybercom682-slippery-bulldog-47",
+  "title": "Loader Slippery Bulldog",
+  "description": "Loader de Uiverse.io creado por Cybercom682. Etiquetas: animation, loader, magnet.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loader",
+    "magnet"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderCybercom682SlipperyBulldog47",
+  "files": [
+    "loader-cybercom682-slippery-bulldog-47.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Cybercom682/slippery-bulldog-47",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Cybercom682",
+    "attribution": "From Uiverse.io by Cybercom682"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,86 @@
+id: pegaprox__project-pegaprox
+name: project-pegaprox
+owner: PegaProx
+repo: PegaProx/project-pegaprox
+url: https://github.com/PegaProx/project-pegaprox
+homepage: https://pegaprox.com/
+description: The ultimate datacenter management solution for Proxmox VE and XCP-NG. Unified multi-cluster control, intelligent load balancing, and seamless cross-cluster VM migrations — all in one beautiful interface.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - files
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 1723
+  forks: 131
+  openIssues: 74
+  pushedAt: 2026-11-13T20:50:39Z
+  createdAt: 2026-01-18T02:06:52Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.4.1
+    publishedAt: 2026-10-24T21:55:24Z
+  defaultBranch: main
+  headSha: 765e4150ef98e591f901cc7be11c5bdd6ba019df
+  isTemplate: false
+  topics:
+    - backup-management
+    - cluster-management
+    - container-management
+    - datacenter
+    - high-availability
+    - load-balancing
+    - monitoring
+    - multi-cluster
+    - proxmox
+    - proxmox-ve
+    - self-hosted
+    - sysadmin
+    - virtualization
+    - vm-management
+    - web-dashboard
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 2
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 12.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:32.610Z

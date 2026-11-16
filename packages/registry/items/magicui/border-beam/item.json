@@ -1,0 +1,88 @@
+{
+  "name": "border-beam",
+  "title": "Border Beam",
+  "description": "An animated beam of light which travels along the border of its container.",
+  "library": "magicui",
+  "categories": [
+    "effect",
+    "card"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BorderBeam",
+  "files": [
+    "border-beam.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "number",
+      "label": "Tamaño",
+      "default": 50,
+      "min": 10,
+      "max": 300
+    },
+    "duration": {
+      "type": "number",
+      "label": "Duración (s)",
+      "default": 6,
+      "min": 1,
+      "max": 30,
+      "step": 0.5
+    },
+    "delay": {
+      "type": "number",
+      "label": "Retraso (s)",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "step": 0.5
+    },
+    "colorFrom": {
+      "type": "color",
+      "label": "Color inicial",
+      "default": "#ffaa40"
+    },
+    "colorTo": {
+      "type": "color",
+      "label": "Color final",
+      "default": "#9c40ff"
+    },
+    "reverse": {
+      "type": "boolean",
+      "label": "Invertir",
+      "default": false
+    },
+    "borderWidth": {
+      "type": "number",
+      "label": "Grosor del borde",
+      "default": 1,
+      "min": 1,
+      "max": 8
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/border-beam",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

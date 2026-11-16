@@ -1,0 +1,45 @@
+{
+  "name": "card-roroland-shy-cat-11",
+  "title": "Tarjeta Shy Cat",
+  "description": "Tarjeta de Uiverse.io creado por roroland. Etiquetas: 3d, pink, button, card, animated.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "3d",
+    "pink",
+    "button",
+    "card",
+    "animated"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardRorolandShyCat11",
+  "files": [
+    "card-roroland-shy-cat-11.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/roroland/shy-cat-11",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "roroland",
+    "attribution": "From Uiverse.io by roroland"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "vertical-menu-8",
+  "title": "Menú vertical: Base with divided sections",
+  "description": "Menú vertical de HyperUI (Vertical Menu). Base with divided sections",
+  "library": "hyperui",
+  "categories": [
+    "navigation",
+    "menu"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "vertical-menu"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VerticalMenu8",
+  "files": [
+    "vertical-menu-8.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Logout"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/vertical-menu",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

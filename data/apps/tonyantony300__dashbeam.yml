@@ -1,0 +1,85 @@
+id: tonyantony300__dashbeam
+name: dashbeam
+owner: tonyantony300
+repo: tonyantony300/dashbeam
+url: https://github.com/tonyantony300/dashbeam
+homepage: https://dashbeam.net
+description: Share files nearby and beyond.
+kind: app
+platforms:
+  - web
+  - android
+  - desktop
+  - server
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - kotlin-android
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 10327
+  forks: 628
+  openIssues: 41
+  pushedAt: 2026-11-10T23:20:47Z
+  createdAt: 2025-10-17T09:08:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - Kotlin
+    - CSS
+    - Nix
+  latestRelease:
+    tag: v0.7.2
+    publishedAt: 2026-10-14T16:11:15Z
+  defaultBranch: main
+  headSha: c5de16552fc946ec9d0ad3b3792875868e826a05
+  isTemplate: false
+  topics:
+    - file-transfer
+    - p2p
+    - resumable
+    - android
+    - terminal
+    - web
+    - iroh
+    - privacy-tools
+    - self-hosted
+    - linux
+    - macos
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 19.3
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:29.808Z

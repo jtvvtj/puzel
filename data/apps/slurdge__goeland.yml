@@ -1,0 +1,80 @@
+id: slurdge__goeland
+name: goeland
+owner: slurdge
+repo: slurdge/goeland
+url: https://github.com/slurdge/goeland
+homepage: null
+description: Turn any RSS/Atom feed into a beautiful email digest
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - email
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 207
+  forks: 15
+  openIssues: 3
+  pushedAt: 2026-11-10T04:52:37Z
+  createdAt: 2020-03-01T16:57:41Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - CSS
+    - HTML
+    - Python
+    - Makefile
+    - Batchfile
+  latestRelease:
+    tag: v0.29.2
+    publishedAt: 2026-08-30T09:34:49Z
+  defaultBranch: master
+  headSha: 180ddb26994ce5b57de3c7c867a666744684abcb
+  isTemplate: false
+  topics:
+    - rss2email
+    - rss
+    - rss-feed-scraper
+    - email-sender
+    - go
+    - golang
+    - rss-feed
+    - pipes
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 7
+    deps: 47
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 5.1
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:34.456Z

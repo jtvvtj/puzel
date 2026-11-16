@@ -1,0 +1,82 @@
+id: crow-hq__llm-wiki-v2
+name: llm-wiki-v2
+owner: crow-hq
+repo: crow-hq/llm-wiki-v2
+url: https://github.com/crow-hq/llm-wiki-v2
+homepage: https://pypi.org/project/llmwiki2/
+description: "Turn your documents into a Markdown wiki you can read, that answers with citations. Works with any LLM provider, Ollama included. CROW: 99.5% right note read vs 79%, 1.6× faster ingest, 63% fewer LLM tokens, no scaling limit."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - docs
+  - ai
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 255
+  forks: 41
+  openIssues: 1
+  pushedAt: 2026-11-13T16:11:25Z
+  createdAt: 2026-09-24T19:50:19Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v1.0.2
+    publishedAt: 2026-11-13T16:12:10Z
+  defaultBranch: main
+  headSha: 436fcd148f9e876d222d4d7b52f44e2e4ab18295
+  isTemplate: false
+  topics:
+    - citations
+    - knowledge-base
+    - llm
+    - llm-wiki
+    - local-llm
+    - markdown
+    - ollama
+    - openrouter
+    - personal-knowledge-management
+    - pkm
+    - python
+    - question-answering
+    - rag
+    - second-brain
+    - self-hosted
+    - text-classification
+    - mcp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 5.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:51.601Z

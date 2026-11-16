@@ -1,0 +1,51 @@
+{
+  "name": "tooltip-omriluz-heavy-emu-75",
+  "title": "Tooltip Heavy Emu",
+  "description": "Tooltip de Uiverse.io creado por omriluz. Etiquetas: simple, tooltip, icon, animation, hover effect, css.",
+  "library": "uiverse",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "tooltip",
+    "icon",
+    "animation",
+    "hover effect",
+    "css"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TooltipOmriluzHeavyEmu75",
+  "files": [
+    "tooltip-omriluz-heavy-emu-75.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Let's Create!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 280,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/omriluz/heavy-emu-75",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "omriluz",
+    "attribution": "From Uiverse.io by omriluz"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,75 @@
+id: jitsi__jitsi-meet-electron
+name: jitsi-meet-electron
+owner: jitsi
+repo: jitsi/jitsi-meet-electron
+url: https://github.com/jitsi/jitsi-meet-electron
+homepage: null
+description: "Jitsi Meet desktop application powered by :electron:"
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - react
+  - electron
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1636
+  forks: 512
+  openIssues: 1
+  pushedAt: 2026-10-28T17:59:09Z
+  createdAt: 2016-12-12T20:43:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v2026.10.0
+    publishedAt: 2026-10-21T17:20:01Z
+  defaultBranch: master
+  headSha: 28c2dfde875faf554c5ea6fa97b09c7ea9180273
+  isTemplate: false
+  topics:
+    - jitsi
+    - webrtc
+    - electron
+    - video-conferencing
+    - jitsi-meet
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 746
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 12.6
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:02.640Z

@@ -1,0 +1,54 @@
+{
+  "name": "staggered-card",
+  "title": "Staggered Card",
+  "description": "A card component that displays a list of links with an staggered opening animation.",
+  "library": "animata",
+  "categories": [
+    "card",
+    "list"
+  ],
+  "tags": [
+    "animata",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StaggeredCard",
+  "files": [
+    "staggered-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "delay": {
+      "type": "number",
+      "label": "Retraso",
+      "default": 0.06
+    },
+    "openingDelay": {
+      "type": "number",
+      "label": "Opening Delay",
+      "default": 0.1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/card/staggered-card",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (IliyaFaz)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

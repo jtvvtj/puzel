@@ -1,0 +1,82 @@
+id: theonedev__onedev
+name: onedev
+owner: theonedev
+repo: theonedev/onedev
+url: https://github.com/theonedev/onedev
+homepage: https://onedev.io
+description: The Unified and Autonomous Development Platform
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - productivity
+  - devtools
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 15360
+  forks: 992
+  openIssues: 0
+  pushedAt: 2026-11-12T03:46:13Z
+  createdAt: 2018-11-06T02:57:01Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+    - ANTLR
+  latestRelease:
+    tag: v17.2.0
+    publishedAt: 2026-11-11T02:19:58Z
+  defaultBranch: main
+  headSha: d5c3d457333e9ddb2bfde76fab46a55d611631f0
+  isTemplate: false
+  topics:
+    - git
+    - devops
+    - self-hosted
+    - ci-cd
+    - kanban
+    - packages
+    - ai
+    - workspaces
+    - wiki
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 1.8
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 7
+    deps: 197
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 20.7
+  recency: 20
+  scorecard: 2.7
+  ci: 0
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:09.198Z

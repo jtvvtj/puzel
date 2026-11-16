@@ -1,0 +1,41 @@
+{
+  "name": "input-yaseen549-average-firefox-86",
+  "title": "Campo Average Firefox",
+  "description": "Campo de Uiverse.io creado por Yaseen549. Etiquetas: input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputYaseen549AverageFirefox86",
+  "files": [
+    "input-yaseen549-average-firefox-86.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Yaseen549/average-firefox-86",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Yaseen549",
+    "attribution": "From Uiverse.io by Yaseen549"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

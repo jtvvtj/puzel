@@ -1,0 +1,75 @@
+id: idavidov13__agentic-playwright
+name: agentic-playwright
+owner: idavidov13
+repo: idavidov13/agentic-playwright
+url: https://github.com/idavidov13/agentic-playwright
+homepage: null
+description: Production-grade Playwright + TypeScript Scaffold for Agentic Testing. Harness for all major AI coding agents baked in.
+kind: template
+platforms:
+  - web
+categories:
+  - devtools
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 287
+  forks: 87
+  openIssues: 0
+  pushedAt: 2026-11-13T18:26:48Z
+  createdAt: 2026-08-13T08:12:20Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - HTML
+    - TypeScript
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v2.0.2
+    publishedAt: 2026-11-13T08:02:52Z
+  defaultBranch: main
+  headSha: eb6a441a40fe56d8555a580fc41427c69a746dab
+  isTemplate: true
+  topics:
+    - agentic
+    - ai
+    - api-testing
+    - claude-code
+    - cursor
+    - e2e
+    - github-copilot
+    - playwright
+    - test-automation
+    - testing
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 6.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:14.063Z

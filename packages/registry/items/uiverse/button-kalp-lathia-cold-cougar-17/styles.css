@@ -1,0 +1,96 @@
+.tgh-uiverse-button-kalp-lathia-cold-cougar-17 .button {
+  --bg-color: rgb(0, 119, 255);
+  --color: white;
+  --border-radius: 1rem;
+  --animation-duaration: 1s;
+  --height: 4rem;
+  --span-width: 1.5rem;
+  --base-pos: 0rem;
+  --final-pos: -2rem
+}
+
+.tgh-uiverse-button-kalp-lathia-cold-cougar-17 .button, .tgh-uiverse-button-kalp-lathia-cold-cougar-17 .left, .tgh-uiverse-button-kalp-lathia-cold-cougar-17 .right {
+  height: var(--height);
+  background-color: var(--bg-color);
+  transition: all var(--animation-duaration) ease-in-out;
+}
+
+.tgh-uiverse-button-kalp-lathia-cold-cougar-17 .button {
+  position: relative;
+  font-size: 1rem;
+  padding: 0rem 2.5rem;
+  color: var(--color);
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+}
+
+.tgh-uiverse-button-kalp-lathia-cold-cougar-17 .left, .tgh-uiverse-button-kalp-lathia-cold-cougar-17 .right {
+  width: var(--span-width);
+  position: absolute;
+  top: 0rem;
+}
+
+.tgh-uiverse-button-kalp-lathia-cold-cougar-17 .left {
+  left: var(--base-pos);
+  border-radius: var(--border-radius) 0rem 0rem var(--border-radius);
+}
+
+.tgh-uiverse-button-kalp-lathia-cold-cougar-17 .right {
+  right: var(--base-pos);
+  border-radius: 0rem var(--border-radius) var(--border-radius) 0rem;
+}
+
+.tgh-uiverse-button-kalp-lathia-cold-cougar-17 .button:hover {
+  animation: button-radius-tgh-uiverse-button-kalp-lathia-cold-cougar-17 var(--animation-duaration) infinite ease-in-out;
+}
+
+.tgh-uiverse-button-kalp-lathia-cold-cougar-17 .button:hover .left {
+  animation: left-shake-tgh-uiverse-button-kalp-lathia-cold-cougar-17 var(--animation-duaration) infinite ease-in-out;
+}
+
+.tgh-uiverse-button-kalp-lathia-cold-cougar-17 .button:hover .right {
+  animation: right-shake-tgh-uiverse-button-kalp-lathia-cold-cougar-17 var(--animation-duaration) infinite ease-in-out;
+}
+
+@keyframes button-radius-tgh-uiverse-button-kalp-lathia-cold-cougar-17 {
+  0% {
+    border-radius: var(--border-radius);
+  }
+
+  50% {
+    border-radius: 0rem;
+  }
+
+  100% {
+    border-radius: var(--border-radius);
+  }
+}
+
+@keyframes left-shake-tgh-uiverse-button-kalp-lathia-cold-cougar-17 {
+  0% {
+    left: var(--base-pos);
+  }
+
+  50% {
+    left: var(--final-pos);
+  }
+
+  100% {
+    left: var(--base-pos);
+  }
+}
+
+@keyframes right-shake-tgh-uiverse-button-kalp-lathia-cold-cougar-17 {
+  0% {
+    right: var(--base-pos);
+  }
+
+  50% {
+    right: var(--final-pos);
+  }
+
+  100% {
+    right: var(--base-pos);
+  }
+}

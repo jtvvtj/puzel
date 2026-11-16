@@ -1,0 +1,78 @@
+id: kittors__clirelay
+name: CliRelay
+owner: kittors
+repo: kittors/CliRelay
+url: https://github.com/kittors/CliRelay
+homepage: null
+description: Self-hosted AI gateway for coding CLIs — one OpenAI/Claude/Gemini/Codex-compatible endpoint, with a multi-tenant web console, request logs, and spend quotas.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - analytics
+  - ai
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1053
+  forks: 134
+  openIssues: 4
+  pushedAt: 2026-11-13T14:32:00Z
+  createdAt: 2026-02-27T01:35:42Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Python
+    - Dockerfile
+    - PowerShell
+  latestRelease:
+    tag: v0.6.3
+    publishedAt: 2026-11-13T06:12:05Z
+  defaultBranch: main
+  headSha: 6c358782c6b9616d714299d0d035df75ef7bb5f5
+  isTemplate: false
+  topics:
+    - ai-gateway
+    - anthropic
+    - api-gateway
+    - claude-code
+    - gemini-cli
+    - go
+    - llm
+    - llm-proxy
+    - multi-tenant
+    - openai
+    - openai-codex
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:58.622Z

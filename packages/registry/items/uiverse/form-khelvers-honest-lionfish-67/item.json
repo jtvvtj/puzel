@@ -1,0 +1,49 @@
+{
+  "name": "form-khelvers-honest-lionfish-67",
+  "title": "Formulario Honest Lionfish",
+  "description": "Formulario de Uiverse.io creado por KhelVers. Etiquetas: form, input, login.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "input",
+    "login"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormKhelversHonestLionfish67",
+  "files": [
+    "form-khelvers-honest-lionfish-67.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Continue"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/KhelVers/honest-lionfish-67",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "KhelVers",
+    "attribution": "From Uiverse.io by KhelVers"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

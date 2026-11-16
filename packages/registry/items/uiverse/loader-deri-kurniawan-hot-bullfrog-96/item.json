@@ -1,0 +1,39 @@
+{
+  "name": "loader-deri-kurniawan-hot-bullfrog-96",
+  "title": "Loader Hot Bullfrog",
+  "description": "Loader de Uiverse.io creado por Deri-Kurniawan.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoaderDeriKurniawanHotBullfrog96",
+  "files": [
+    "loader-deri-kurniawan-hot-bullfrog-96.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Deri-Kurniawan/hot-bullfrog-96",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deri-Kurniawan",
+    "attribution": "From Uiverse.io by Deri-Kurniawan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

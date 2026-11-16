@@ -1,0 +1,48 @@
+{
+  "name": "card-ahkamboh-quiet-rat-82",
+  "title": "Tarjeta Quiet Rat",
+  "description": "Tarjeta de Uiverse.io creado por ahkamboh. Etiquetas: notification, card, alerts.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "notification",
+    "card",
+    "alerts"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardAhkambohQuietRat82",
+  "files": [
+    "card-ahkamboh-quiet-rat-82.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Get the coolest t-shirts"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ahkamboh/quiet-rat-82",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ahkamboh",
+    "attribution": "From Uiverse.io by ahkamboh"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

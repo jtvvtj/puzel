@@ -1,0 +1,54 @@
+{
+  "name": "input-li-deheng-stupid-jellyfish-61",
+  "title": "Campo Stupid Jellyfish",
+  "description": "Campo de Uiverse.io creado por Li-Deheng. Etiquetas: animation, button, input, rounded, animated, click effect, input effect, hover button.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "button",
+    "input",
+    "rounded",
+    "animated",
+    "click effect",
+    "input effect",
+    "hover button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputLiDehengStupidJellyfish61",
+  "files": [
+    "input-li-deheng-stupid-jellyfish-61.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Search"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Li-Deheng/stupid-jellyfish-61",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Li-Deheng",
+    "attribution": "From Uiverse.io by Li-Deheng"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

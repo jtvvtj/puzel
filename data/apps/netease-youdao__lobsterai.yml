@@ -1,0 +1,87 @@
+id: netease-youdao__lobsterai
+name: LobsterAI
+owner: netease-youdao
+repo: netease-youdao/LobsterAI
+url: https://github.com/netease-youdao/LobsterAI
+homepage: https://lobsterai.youdao.com
+description: Open-source, desktop-grade AI agent that gets real work done — data analysis, slides, docs, video & web research. Built on OpenClaw; runs tools on your real desktop and takes commands from your phone via WeChat, Feishu, DingTalk & Telegram.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - productivity
+  - ai
+  - media
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 6186
+  forks: 978
+  openIssues: 152
+  pushedAt: 2026-11-14T06:56:11Z
+  createdAt: 2026-02-12T09:56:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - PowerShell
+    - CSS
+    - NSIS
+  latestRelease:
+    tag: 2026.11.6
+    publishedAt: 2026-11-06T15:29:01Z
+  defaultBranch: main
+  headSha: ae244dbaf9c8b0b77ea3e667e1934ce0ab49b9cc
+  isTemplate: false
+  topics:
+    - agent
+    - ai-agent
+    - ai-assistant
+    - automation
+    - autonomous-agents
+    - chatbot
+    - copilot
+    - cross-platform
+    - desktop-app
+    - electron
+    - llm
+    - mcp
+    - office-automation
+    - openclaw
+    - productivity
+    - react
+    - tyepscript
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 17.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:45.228Z

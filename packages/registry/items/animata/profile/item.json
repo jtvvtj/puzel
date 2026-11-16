@@ -1,0 +1,44 @@
+{
+  "name": "profile",
+  "title": "Profile",
+  "description": "A widget that shows user profile",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Profile",
+  "files": [
+    "profile.tsx",
+    "brand-icons.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/profile",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (ll4xmii)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

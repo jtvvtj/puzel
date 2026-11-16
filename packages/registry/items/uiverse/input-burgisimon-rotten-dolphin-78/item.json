@@ -1,0 +1,48 @@
+{
+  "name": "input-burgisimon-rotten-dolphin-78",
+  "title": "Campo Rotten Dolphin",
+  "description": "Campo de Uiverse.io creado por BurgiSimon. Etiquetas: simple, black, input, dark, modern, border, hover effect, css.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "black",
+    "input",
+    "dark",
+    "modern",
+    "border",
+    "hover effect",
+    "css"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputBurgisimonRottenDolphin78",
+  "files": [
+    "input-burgisimon-rotten-dolphin-78.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/BurgiSimon/rotten-dolphin-78",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BurgiSimon",
+    "attribution": "From Uiverse.io by BurgiSimon"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

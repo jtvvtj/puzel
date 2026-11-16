@@ -1,0 +1,89 @@
+id: louislam__uptime-kuma
+name: uptime-kuma
+owner: louislam
+repo: louislam/uptime-kuma
+url: https://github.com/louislam/uptime-kuma
+homepage: https://uptime.kuma.pet
+description: A fancy self-hosted monitoring tool
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+stack:
+  - vue
+  - express
+  - postgres
+  - mongodb
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - top
+  - github-search
+metrics:
+  stars: 93855
+  forks: 8722
+  openIssues: 733
+  pushedAt: 2026-11-14T00:04:41Z
+  createdAt: 2021-07-03T01:02:42Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Vue
+    - TypeScript
+    - SCSS
+    - Dockerfile
+    - Go
+  latestRelease:
+    tag: 2.5.11
+    publishedAt: 2026-11-12T09:20:06Z
+  defaultBranch: master
+  headSha: 4f6661cfa83a06be0353d5536ef3d9ee0064f534
+  isTemplate: false
+  topics:
+    - uptime
+    - monitoring
+    - docker
+    - selfhosted
+    - self-hosted
+    - single-page-app
+    - webapp
+    - responsive
+    - websocket
+    - socket-io
+    - uptime-monitoring
+    - monitor
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 12
+    deps: 1186
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 89
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.841Z

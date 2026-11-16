@@ -1,0 +1,60 @@
+{
+  "name": "trust-center-footer",
+  "title": "Trust Center Footer",
+  "description": "Compliance marks that expand to scope, over a logo row and link columns.",
+  "library": "spectrumui",
+  "categories": [
+    "footer"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TrustCenterFooter",
+  "files": [
+    "trust-center-footer.tsx",
+    "footer-kit.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/tooltip"
+  ],
+  "props": {
+    "brand": {
+      "type": "text"
+    },
+    "headline": {
+      "type": "text",
+      "default": "Audited, documented, and available for review."
+    },
+    "customersLabel": {
+      "type": "text",
+      "default": "Deployed inside"
+    },
+    "requestLabel": {
+      "type": "text",
+      "default": "Request full report"
+    },
+    "copyright": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

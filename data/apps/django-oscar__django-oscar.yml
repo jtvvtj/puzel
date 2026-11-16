@@ -1,0 +1,74 @@
+id: django-oscar__django-oscar
+name: django-oscar
+owner: django-oscar
+repo: django-oscar/django-oscar
+url: https://github.com/django-oscar/django-oscar
+homepage: http://oscarcommerce.com
+description: Domain-driven e-commerce for Django
+kind: app
+platforms:
+  - web
+categories:
+  - ecommerce
+stack:
+  - django
+  - docker
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 6635
+  forks: 2317
+  openIssues: 101
+  pushedAt: 2026-10-28T13:07:52Z
+  createdAt: 2010-12-08T21:30:32Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - SCSS
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: 4.2.1
+    publishedAt: 2026-09-29T12:07:14Z
+  defaultBranch: master
+  headSha: a5ed3c9c17d4cf6ee18aa9795b493172416ab68b
+  isTemplate: false
+  topics:
+    - django
+    - ecommerce
+    - django-oscar
+    - oscar
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 27
+    total: 45
+    deps: 465
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 17.7
+  recency: 20
+  scorecard: 11.3
+  ci: 10
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:04:50.839Z

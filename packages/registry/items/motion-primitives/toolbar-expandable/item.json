@@ -1,0 +1,46 @@
+{
+  "name": "toolbar-expandable",
+  "title": "Toolbar Expandable",
+  "description": "An expandable toolbar that reveals additional options with animations.",
+  "library": "motion-primitives",
+  "categories": [
+    "navigation",
+    "dialog"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "toolbar-expandable.tsx",
+    "use-measure.ts",
+    "use-click-outside.tsx",
+    "use-measure-2.ts",
+    "use-click-outside-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/toolbar-expandable",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "switch-ajithrthampi-kind-skunk-95",
+  "title": "Interruptor Kind Skunk",
+  "description": "Interruptor de Uiverse.io creado por ajithrthampi. Etiquetas: animation, hover, shadow, toggle, hover effect, close, tailwind, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "hover",
+    "shadow",
+    "toggle",
+    "hover effect",
+    "close",
+    "tailwind",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchAjithrthampiKindSkunk95",
+  "files": [
+    "switch-ajithrthampi-kind-skunk-95.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ajithrthampi/kind-skunk-95",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ajithrthampi",
+    "attribution": "From Uiverse.io by ajithrthampi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

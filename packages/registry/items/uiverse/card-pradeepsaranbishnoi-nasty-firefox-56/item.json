@@ -1,0 +1,49 @@
+{
+  "name": "card-pradeepsaranbishnoi-nasty-firefox-56",
+  "title": "Tarjeta Nasty Firefox",
+  "description": "Tarjeta de Uiverse.io creado por Pradeepsaranbishnoi. Etiquetas: card, debitcard, payment card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "debitcard",
+    "payment card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardPradeepsaranbishnoiNastyFirefox56",
+  "files": [
+    "card-pradeepsaranbishnoi-nasty-firefox-56.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "**** **** **** 1320"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Pradeepsaranbishnoi/nasty-firefox-56",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pradeepsaranbishnoi",
+    "attribution": "From Uiverse.io by Pradeepsaranbishnoi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,88 @@
+id: eracle__openoutreach
+name: OpenOutreach
+owner: eracle
+repo: eracle/OpenOutreach
+url: https://github.com/eracle/OpenOutreach
+homepage: https://openoutreach.app
+description: Open-source AI agent for B2B lead generation — describe your product, it finds the people who fit, explains why each one does, and emails them from your mailbox. Self-hosted CLI, one install.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - ai
+  - email
+stack:
+  - django
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 3692
+  forks: 658
+  openIssues: 0
+  pushedAt: 2026-11-13T17:11:40Z
+  createdAt: 2016-10-07T18:10:30Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+    - Makefile
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 75c92a70e562f08e6cc51b300bdc5c524ddcfd4c
+  isTemplate: false
+  topics:
+    - agentic
+    - llm
+    - outreach
+    - agentic-workflow
+    - email-automation
+    - b2b
+    - icp
+    - lead-generation
+    - lead-qualification
+    - prospecting
+    - sales-intelligence
+    - self-hosted
+    - agentic-ai
+    - ai-agents
+    - ai-sdr
+    - cold-email
+    - cold-outreach
+    - sales-automation
+    - sales-engagement
+    - sdr
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 2
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:06.652Z

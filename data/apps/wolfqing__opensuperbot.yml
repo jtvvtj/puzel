@@ -1,0 +1,78 @@
+id: wolfqing__opensuperbot
+name: OpenSuperBot
+owner: wolfqing
+repo: wolfqing/OpenSuperBot
+url: https://github.com/wolfqing/OpenSuperBot
+homepage: null
+description: Self-hosted AI teammates, each with its own computer — a Grok Bot alternative on your hardware. Bring any model. Unofficial.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 127
+  forks: 24
+  openIssues: 2
+  pushedAt: 2026-11-13T12:00:57Z
+  createdAt: 2026-08-12T07:01:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Shell
+    - PowerShell
+    - Dockerfile
+  latestRelease:
+    tag: v0.6.0
+    publishedAt: 2026-11-13T12:07:23Z
+  defaultBranch: main
+  headSha: ee994c9326a453b2d7f407f03f3b09c54f0bd1ce
+  isTemplate: false
+  topics:
+    - agents
+    - ai-agents
+    - byok
+    - grok
+    - grok-bot
+    - open-source-alternative
+    - openclaw
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 590
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 3.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:19.795Z

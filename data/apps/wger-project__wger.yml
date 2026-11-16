@@ -1,0 +1,78 @@
+id: wger-project__wger
+name: wger
+owner: wger-project
+repo: wger-project/wger
+url: https://github.com/wger-project/wger
+homepage: https://wger.de
+description: Self hosted FLOSS fitness/workout, nutrition and weight tracker
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - health
+stack:
+  - django
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 7270
+  forks: 1071
+  openIssues: 191
+  pushedAt: 2026-11-13T23:24:20Z
+  createdAt: 2013-01-19T16:34:38Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Dockerfile
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: "2.7"
+    publishedAt: 2026-09-03T09:33:59Z
+  defaultBranch: master
+  headSha: be0b52c430d9dead7835a88f1bd4c04a73f1de98
+  isTemplate: false
+  topics:
+    - python
+    - django
+    - fitness
+    - gym
+    - self-hosted
+    - workout
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 342
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 8.4
+  ci: 10
+  license: 8
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:56.950Z

@@ -1,0 +1,83 @@
+id: pear-devs__pear-desktop
+name: pear-desktop
+owner: pear-devs
+repo: pear-devs/pear-desktop
+url: https://github.com/pear-devs/pear-desktop
+homepage: null
+description: Pear 🍐 is extension for music player
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - solid
+  - electron
+  - hono
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 34040
+  forks: 2048
+  openIssues: 605
+  pushedAt: 2026-11-13T11:41:14Z
+  createdAt: 2019-04-19T18:14:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v3.12.0
+    publishedAt: 2026-06-28T15:43:30Z
+  defaultBranch: master
+  headSha: e23b25666f0086130b3561793b4a0d798aad3da2
+  isTemplate: false
+  topics:
+    - music
+    - desktop-app
+    - electron
+    - node
+    - music-player
+    - music-player-application
+    - windows
+    - mac
+    - macosx
+    - linux
+    - music-player-extension
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 64
+    total: 142
+    deps: 896
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 23.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:42.418Z

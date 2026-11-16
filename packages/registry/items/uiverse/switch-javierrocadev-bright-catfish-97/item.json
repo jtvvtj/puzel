@@ -1,0 +1,44 @@
+{
+  "name": "switch-javierrocadev-bright-catfish-97",
+  "title": "Interruptor Bright Catfish",
+  "description": "Interruptor de Uiverse.io creado por Javierrocadev. Etiquetas: simple, red, green, switch, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "red",
+    "green",
+    "switch",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwitchJavierrocadevBrightCatfish97",
+  "files": [
+    "switch-javierrocadev-bright-catfish-97.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Javierrocadev/bright-catfish-97",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Javierrocadev",
+    "attribution": "From Uiverse.io by Javierrocadev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

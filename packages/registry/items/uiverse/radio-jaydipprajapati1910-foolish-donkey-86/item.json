@@ -1,0 +1,44 @@
+{
+  "name": "radio-jaydipprajapati1910-foolish-donkey-86",
+  "title": "Radio Foolish Donkey",
+  "description": "Radio de Uiverse.io creado por JaydipPrajapati1910. Etiquetas: yellow, radio, radio-buttons.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "yellow",
+    "radio",
+    "radio-buttons"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioJaydipprajapati1910FoolishDonkey86",
+  "files": [
+    "radio-jaydipprajapati1910-foolish-donkey-86.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JaydipPrajapati1910/foolish-donkey-86",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JaydipPrajapati1910",
+    "attribution": "From Uiverse.io by JaydipPrajapati1910"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

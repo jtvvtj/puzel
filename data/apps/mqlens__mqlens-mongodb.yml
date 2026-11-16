@@ -1,0 +1,89 @@
+id: mqlens__mqlens-mongodb
+name: mqlens-mongodb
+owner: mqlens
+repo: mqlens/mqlens-mongodb
+url: https://github.com/mqlens/mqlens-mongodb
+homepage: https://mqlens.com
+description: Free, native MongoDB GUI with the power of paid tools — every auth mode, TLS/SSH/proxy, aggregation + explain plans, bulk edit, schema analysis, GridFS, embedded mongosh, AI query assistant. Encrypted, zero telemetry. Tauri + React. Apache-2.0.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+  - ai
+  - auth
+stack:
+  - react
+  - tauri
+  - mongodb
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 61
+  forks: 12
+  openIssues: 31
+  pushedAt: 2026-11-14T00:22:07Z
+  createdAt: 2026-05-29T21:37:45Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - Astro
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: mqlens-v0.22.0
+    publishedAt: 2026-11-12T13:48:15Z
+  defaultBranch: dev
+  headSha: f2db91d1c408412fc22448956f23ede5626d5b18
+  isTemplate: false
+  topics:
+    - cross-platform
+    - database-gui
+    - desktop-app
+    - devtools
+    - mongodb
+    - mongodb-client
+    - mongodb-gui
+    - mongosh
+    - react
+    - rust
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.8
+  scorecardDate: 2026-11-13T12:28:41Z
+  scorecardVulns: 1
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 12
+    deps: 1443
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 0.7
+  recency: 20
+  scorecard: 11.7
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:50:02.338Z

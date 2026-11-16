@@ -1,0 +1,47 @@
+{
+  "name": "pricing-4",
+  "title": "Precios 4",
+  "description": "Precios de Mamba UI (componente pricing4), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "pricing"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "pricing"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Pricing4",
+  "files": [
+    "pricing-4.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Starter"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/pricing",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

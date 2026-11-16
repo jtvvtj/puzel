@@ -1,0 +1,51 @@
+{
+  "name": "button-echeverriajesus-chatty-lizard-18",
+  "title": "Botón Chatty Lizard",
+  "description": "Botón de Uiverse.io creado por EcheverriaJesus. Etiquetas: white, button, hover, modern, animated, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "white",
+    "button",
+    "hover",
+    "modern",
+    "animated",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonEcheverriajesusChattyLizard18",
+  "files": [
+    "button-echeverriajesus-chatty-lizard-18.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "00.00 MB"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/EcheverriaJesus/chatty-lizard-18",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "EcheverriaJesus",
+    "attribution": "From Uiverse.io by EcheverriaJesus"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,81 @@
+id: trailbaseio__trailbase
+name: trailbase
+owner: trailbaseio
+repo: trailbaseio/trailbase
+url: https://github.com/trailbaseio/trailbase
+homepage: https://trailbase.io
+description: An open, sub-millisecond, single-executable Firebase alternative with type-safe APIs, built-in WebAssembly runtime, realtime subscriptions, auth, MCP and admin UI built on Rust, SQLite (PG) & Wasmtime.
+kind: app
+platforms:
+  - ios
+  - android
+  - server
+categories:
+  - saas
+  - dashboard
+  - auth
+stack:
+  - flutter
+  - rust
+  - firebase
+  - typescript
+  - docker
+license: OSL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5758
+  forks: 202
+  openIssues: 25
+  pushedAt: 2026-11-13T19:19:01Z
+  createdAt: 2024-10-29T09:39:33Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - C#
+    - Dart
+    - Kotlin
+    - Python
+  latestRelease:
+    tag: v0.35.12
+    publishedAt: 2026-11-10T08:02:31Z
+  defaultBranch: main
+  headSha: 9e4c49678f0b6adc14e5dbd0932dcbd565e28199
+  isTemplate: false
+  topics:
+    - authentication
+    - database
+    - rest-api
+    - rust
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 11
+    total: 73
+    deps: 2368
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 17.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:44.618Z

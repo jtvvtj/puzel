@@ -1,0 +1,39 @@
+{
+  "name": "audit-log-table",
+  "title": "Audit Log Table",
+  "description": "A dense, pinned-header event log with actors, mono action names, IPs and severity levels.",
+  "library": "spectrumui",
+  "categories": [
+    "navigation",
+    "table"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AuditLogTable",
+  "files": [
+    "audit-log-table.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "spectrumui/data-table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

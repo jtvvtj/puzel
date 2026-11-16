@@ -1,0 +1,54 @@
+{
+  "name": "friend-list",
+  "title": "8-bit Friend List",
+  "description": "A simple 8-bit friend list component",
+  "library": "8bitcn",
+  "categories": [
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FriendList",
+  "files": [
+    "friend-list.tsx",
+    "avatar.tsx",
+    "card.tsx",
+    "scroll-area.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
+  "props": {
+    "showstatus": {
+      "type": "boolean",
+      "default": true
+    },
+    "showactivity": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/friend-list",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

@@ -1,0 +1,87 @@
+id: solidinvoice__solidinvoice
+name: SolidInvoice
+owner: SolidInvoice
+repo: SolidInvoice/SolidInvoice
+url: https://github.com/SolidInvoice/SolidInvoice
+homepage: http://solidinvoice.co
+description: Simple and elegant invoicing solution.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - finance
+stack:
+  - symfony
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 988
+  forks: 249
+  openIssues: 133
+  pushedAt: 2026-11-13T09:11:17Z
+  createdAt: 2012-12-19T11:21:32Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - HTML
+    - Twig
+    - SCSS
+    - TypeScript
+    - Shell
+  latestRelease:
+    tag: 3.1.3
+    publishedAt: 2026-11-10T12:00:37Z
+  defaultBranch: 3.2.x
+  headSha: eebe90d5982daaa13818810deec0f6486a882fd8
+  isTemplate: false
+  topics:
+    - invoice
+    - quotes
+    - billing
+    - invoicing
+    - billing-application
+    - invoicing-application
+    - hacktoberfest
+    - freelancer
+    - php
+    - self-hosted
+    - symfony
+    - invoices
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.5
+  scorecardDate: 2026-11-13T09:11:34Z
+  scorecardVulns: 5
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 5
+    deps: 585
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 10.8
+  recency: 20
+  scorecard: 8.3
+  ci: 2
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:30:28.843Z

@@ -1,0 +1,82 @@
+id: androoagi__starnet
+name: starnet
+owner: androoAGI
+repo: androoAGI/starnet
+url: https://github.com/androoAGI/starnet
+homepage: https://github.com/androoAGI/starnet-releases/releases/latest
+description: A living pixel-art station where real AI agents do real work. Local-first desktop agent harness - bring your own key, watch your crew actually run.
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+  - games
+stack:
+  - tauri
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1830
+  forks: 375
+  openIssues: 53
+  pushedAt: 2026-11-11T21:50:54Z
+  createdAt: 2026-06-14T23:11:55Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+    - Rust
+    - Python
+    - PowerShell
+  latestRelease:
+    tag: v0.15.0
+    publishedAt: 2026-11-07T08:55:50Z
+  defaultBranch: feat/harness-backend
+  headSha: e316231d70610aac7b181c4efd1a10b3fc833cdc
+  isTemplate: false
+  topics:
+    - agent-harness
+    - ai
+    - ai-agents
+    - byok
+    - desktop-app
+    - game-ui
+    - llm
+    - local-first
+    - multi-agent
+    - openrouter
+    - pixel-art
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 2
+    total: 36
+    deps: 685
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 13
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -7
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:15.343Z

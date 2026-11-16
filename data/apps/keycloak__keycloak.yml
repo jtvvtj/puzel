@@ -1,0 +1,72 @@
+id: keycloak__keycloak
+name: keycloak
+owner: keycloak
+repo: keycloak/keycloak
+url: https://github.com/keycloak/keycloak
+homepage: https://www.keycloak.org
+description: Open Source Identity and Access Management For Modern Applications and Services
+kind: app
+platforms:
+  - web
+categories:
+  - auth
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 37863
+  forks: 9189
+  openIssues: 2878
+  pushedAt: 2026-11-14T04:45:08Z
+  createdAt: 2013-07-02T13:38:51Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - TypeScript
+    - FreeMarker
+    - JavaScript
+    - Shell
+    - CSS
+  latestRelease:
+    tag: 26.8.2
+    publishedAt: 2026-11-05T16:00:19Z
+  defaultBranch: main
+  headSha: a29205c778402c02bad1d90b00c390f923d059ac
+  isTemplate: false
+  topics:
+    - keycloak
+    - oidc
+    - saml
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 9.3
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 12
+    criticalUnfixed: 0
+    high: 46
+    total: 95
+    deps: 1284
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 24
+  recency: 20
+  scorecard: 14
+  ci: 0
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:55.037Z

@@ -1,0 +1,90 @@
+id: thingsboard__thingsboard
+name: thingsboard
+owner: thingsboard
+repo: thingsboard/thingsboard
+url: https://github.com/thingsboard/thingsboard
+homepage: https://thingsboard.io
+description: All-in-one IoT Platform - Device management, data collection, processing and visualization.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - iot
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 22674
+  forks: 6557
+  openIssues: 149
+  pushedAt: 2026-11-13T20:22:15Z
+  createdAt: 2016-12-01T09:33:30Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - TypeScript
+    - HTML
+    - SCSS
+    - JavaScript
+    - Python
+  latestRelease:
+    tag: v4.4.0.2
+    publishedAt: 2026-10-30T14:15:12Z
+  defaultBranch: master
+  headSha: 91acf8567f9f5bf673c885f6ca3b96f61d8b45d9
+  isTemplate: false
+  topics:
+    - visualization
+    - iot
+    - iot-platform
+    - mqtt
+    - middleware
+    - thingsboard
+    - iot-analytics
+    - snmp
+    - microservices
+    - cloud
+    - iot-solutions
+    - big-data
+    - coap-server
+    - dashboards
+    - http
+    - iiot
+    - iot-framework
+    - lwm2m-server
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.9
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 16
+    deps: 1699
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 22.1
+  recency: 20
+  scorecard: 7.4
+  ci: 6
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:38.837Z

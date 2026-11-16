@@ -1,0 +1,62 @@
+{
+  "name": "chart-empty",
+  "title": "No Chart Data",
+  "description": "Ghost axes with a sample series that springs up on request.",
+  "library": "spectrumui",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChartEmpty",
+  "files": [
+    "chart-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Weekly active users"
+    },
+    "meta": {
+      "type": "text",
+      "default": "Last 7 days · no events"
+    },
+    "title": {
+      "type": "text",
+      "default": "No data for this range"
+    },
+    "description": {
+      "type": "text",
+      "default": "Wired up and waiting. Drop in a sample week to see the shape it takes."
+    },
+    "loadLabel": {
+      "type": "text",
+      "default": "Load sample data"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

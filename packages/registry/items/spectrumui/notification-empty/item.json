@@ -1,0 +1,63 @@
+{
+  "name": "notification-empty",
+  "title": "No Notifications",
+  "description": "An empty notification tray with working channel switches and a quiet-hours state.",
+  "library": "spectrumui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NotificationEmpty",
+  "files": [
+    "notification-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/switch"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Notifications"
+    },
+    "title": {
+      "type": "text",
+      "default": "Nothing new"
+    },
+    "description": {
+      "type": "text",
+      "default": "You have read everything. What lands here is up to you, and everything you leave off stays quiet."
+    },
+    "quietUntil": {
+      "type": "text",
+      "default": "09:00"
+    },
+    "settingsLabel": {
+      "type": "text",
+      "default": "Notification settings"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,84 @@
+id: soybeanjs__soybean-admin
+name: soybean-admin
+owner: soybeanjs
+repo: soybeanjs/soybean-admin
+url: https://github.com/soybeanjs/soybean-admin
+homepage: https://soybeanjs.cn
+description: A clean, elegant, beautiful and powerful admin template, based on Vue3, Vite7, TypeScript, Pinia, NaiveUI and UnoCSS. 一个清新优雅、高颜值且功能强大的后台管理模板，基于最新的前端技术栈，包括 Vue3, Vite8, TypeScript, Pinia, NaiveUI 和 UnoCSS。
+kind: template
+platforms:
+  - web
+categories:
+  - dashboard
+stack:
+  - vue
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-vue
+  - github-search
+metrics:
+  stars: 15334
+  forks: 2548
+  openIssues: 7
+  pushedAt: 2026-10-21T07:00:51Z
+  createdAt: 2021-09-08T16:13:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - CSS
+    - SCSS
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: v2.3.0
+    publishedAt: 2026-10-09T13:21:32Z
+  defaultBranch: main
+  headSha: d2dfefd757e37d8d6077ea1cea6181fb628d6097
+  isTemplate: false
+  topics:
+    - vue3
+    - admin-template
+    - naive-ui
+    - vue-admin
+    - typescript
+    - naive-ui-admin
+    - pinia
+    - unocss
+    - admin
+    - vue
+    - elegant
+    - vite8
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 40
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 20.7
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:36:17.225Z

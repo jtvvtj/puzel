@@ -1,0 +1,80 @@
+id: liliu-z__stashbase
+name: stashbase
+owner: liliu-z
+repo: liliu-z/stashbase
+url: https://github.com/liliu-z/stashbase
+homepage: https://stashbase.ai
+description: An open-source, local-first writing workspace where you can write with Claude Code and Codex, drawing on your own sources and past work.
+kind: app
+platforms:
+  - desktop
+categories:
+  - blog-cms
+  - ai
+  - design
+stack:
+  - electron
+  - express
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1323
+  forks: 40
+  openIssues: 1
+  pushedAt: 2026-11-14T04:41:15Z
+  createdAt: 2026-05-19T05:21:06Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v2.18.12
+    publishedAt: 2026-11-10T16:06:55Z
+  defaultBranch: main
+  headSha: 1fabd6d0bf8044c087c5842cfe33878bda760e0f
+  isTemplate: false
+  topics:
+    - ai-agents
+    - document-search
+    - electron
+    - local-first
+    - mcp
+    - semantic-search
+    - typescript
+    - mcp-server
+    - rag
+    - markdown
+    - writing
+    - wiki
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:12.218Z

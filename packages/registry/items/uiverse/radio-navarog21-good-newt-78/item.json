@@ -1,0 +1,41 @@
+{
+  "name": "radio-navarog21-good-newt-78",
+  "title": "Radio Good Newt",
+  "description": "Radio de Uiverse.io creado por Navarog21.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioNavarog21GoodNewt78",
+  "files": [
+    "radio-navarog21-good-newt-78.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Navarog21/good-newt-78",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Navarog21",
+    "attribution": "From Uiverse.io by Navarog21"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

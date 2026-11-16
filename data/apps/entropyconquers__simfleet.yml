@@ -1,0 +1,77 @@
+id: entropyconquers__simfleet
+name: simfleet
+owner: entropyconquers
+repo: entropyconquers/simfleet
+url: https://github.com/entropyconquers/simfleet
+homepage: https://entropyconquers.github.io/simfleet/
+description: "One control plane for parallel React Native work on macOS: slimmed iOS simulators & Android emulators, live dashboard, leased Metro ports, shared native build cache, and Claude Code / Codex device attribution."
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - dashboard
+  - devtools
+stack:
+  - react-native
+  - expo
+  - typescript
+  - react
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 130
+  forks: 5
+  openIssues: 3
+  pushedAt: 2026-11-01T12:38:54Z
+  createdAt: 2026-09-25T16:16:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Swift
+    - HTML
+  latestRelease:
+    tag: v0.1.1
+    publishedAt: 2026-09-28T19:08:11Z
+  defaultBranch: main
+  headSha: be2bb055559ed16f09aedf34a36e53cc1e9385ac
+  isTemplate: false
+  topics:
+    - android-emulator
+    - claude-code
+    - codex
+    - developer-tools
+    - expo
+    - ios-simulator
+    - macos
+    - metro
+    - react-native
+    - scrcpy
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:44:46.267Z

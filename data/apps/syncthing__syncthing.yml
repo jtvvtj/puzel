@@ -1,0 +1,75 @@
+id: syncthing__syncthing
+name: syncthing
+owner: syncthing
+repo: syncthing/syncthing
+url: https://github.com/syncthing/syncthing
+homepage: https://syncthing.net/
+description: Open Source Continuous File Synchronization
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - go
+  - docker
+license: MPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 90418
+  forks: 5595
+  openIssues: 384
+  pushedAt: 2026-11-10T01:03:04Z
+  createdAt: 2013-11-26T09:48:21Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - JavaScript
+    - Shell
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v2.1.7
+    publishedAt: 2026-10-21T06:09:14Z
+  defaultBranch: main
+  headSha: ed2e0fd441cf4ed797f6dee6e3db4d1a6ddb82f5
+  isTemplate: false
+  topics:
+    - synchronization
+    - go
+    - peer-to-peer
+    - p2p
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.8
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 5
+    deps: 96
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 94
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 8.7
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:24.801Z

@@ -1,0 +1,59 @@
+{
+  "name": "contact-7",
+  "title": "Contact 7",
+  "description": "Contact 7 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "contact"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Contact7",
+  "files": [
+    "contact-7.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/field",
+    "shadcn/input",
+    "shadcn/textarea"
+  ],
+  "props": {
+    "mapLayout": {
+      "type": "select",
+      "options": [
+        "side",
+        "background"
+      ]
+    },
+    "description": {
+      "type": "text"
+    },
+    "submitLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

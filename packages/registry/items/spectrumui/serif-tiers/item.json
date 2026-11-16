@@ -1,0 +1,53 @@
+{
+  "name": "serif-tiers",
+  "title": "Serif Tiers",
+  "description": "Cream serif cards with a black featured card lit by a crimson glow.",
+  "library": "spectrumui",
+  "categories": [
+    "feature",
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SerifTiers",
+  "files": [
+    "serif-tiers.tsx",
+    "price-figure.tsx",
+    "reveal.ts",
+    "types.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "eyebrow": {
+      "type": "text",
+      "default": "Pricing"
+    },
+    "heading": {
+      "type": "text"
+    },
+    "subheading": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

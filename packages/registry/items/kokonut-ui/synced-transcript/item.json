@@ -1,0 +1,46 @@
+{
+  "name": "synced-transcript",
+  "title": "Synced Transcript",
+  "description": "A transcript that follows the spoken word, lets you click any word to jump there, and waits when you scroll away.",
+  "library": "kokonut-ui",
+  "categories": [
+    "text-animation",
+    "scroll"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SyncedTranscript",
+  "files": [
+    "synced-transcript.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "duration": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/synced-transcript",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

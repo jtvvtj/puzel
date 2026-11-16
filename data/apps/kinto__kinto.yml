@@ -1,0 +1,75 @@
+id: kinto__kinto
+name: kinto
+owner: Kinto
+repo: Kinto/kinto
+url: https://github.com/Kinto/kinto
+homepage: http://docs.kinto-storage.org/
+description: A generic JSON document store with sharing and synchronisation capabilities.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4424
+  forks: 444
+  openIssues: 88
+  pushedAt: 2026-11-13T18:54:14Z
+  createdAt: 2015-02-25T13:34:23Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - PLpgSQL
+    - Smarty
+    - Makefile
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: 26.6.0
+    publishedAt: 2026-11-13T08:16:42Z
+  defaultBranch: main
+  headSha: a160b851c10b32c4b5af0b4b81ce42d09b972b26
+  isTemplate: false
+  topics:
+    - api
+    - storage
+    - web
+    - http
+    - decentralisation
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 14
+    total: 83
+    deps: 226
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 16.2
+  recency: 20
+  scorecard: 10.2
+  ci: 10
+  license: 3
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:48.915Z

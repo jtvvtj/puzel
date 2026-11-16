@@ -1,0 +1,80 @@
+id: motalim-ai__zajil-download-manager
+name: zajil-download-manager
+owner: motalim-ai
+repo: motalim-ai/zajil-download-manager
+url: https://github.com/motalim-ai/zajil-download-manager
+homepage: https://zajil.by-wow.com
+description: "زاجِل لإدارة التحميل — Free, open-source (GPL-3.0) download manager for Windows, macOS and Linux, Arabic-first: multi-connection downloads, YouTube videos and playlists, browser extension."
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - media
+stack:
+  - svelte
+  - tauri
+  - rust
+  - typescript
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 79
+  forks: 18
+  openIssues: 81
+  pushedAt: 2026-11-13T14:58:25Z
+  createdAt: 2026-10-23T00:28:29Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Kotlin
+    - JavaScript
+    - Svelte
+    - TypeScript
+    - HTML
+  latestRelease:
+    tag: v1.2.4
+    publishedAt: 2026-11-11T18:11:22Z
+  defaultBranch: main
+  headSha: ffd5779360991b85561513aecde2a6b623b139d7
+  isTemplate: false
+  topics:
+    - arabic
+    - browser-extension
+    - download-manager
+    - downloader
+    - linux
+    - macos
+    - open-source
+    - rtl
+    - rust
+    - svelte
+    - tauri
+    - windows
+    - yt-dlp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 1.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:49:41.081Z

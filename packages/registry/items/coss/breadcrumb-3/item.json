@@ -1,0 +1,44 @@
+{
+  "name": "breadcrumb-3",
+  "title": "Breadcrumb with home icon for home link only",
+  "description": "Particle de Breadcrumb de coss ui.",
+  "library": "coss",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "breadcrumb",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Breadcrumb3",
+  "files": [
+    "p-breadcrumb-3.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/breadcrumb"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

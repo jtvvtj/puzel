@@ -1,0 +1,87 @@
+id: ether__etherpad
+name: etherpad
+owner: ether
+repo: ether/etherpad
+url: https://github.com/ether/etherpad
+homepage: https://etherpad.org
+description: "Etherpad: A modern really-real-time collaborative document editor."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - media
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 18628
+  forks: 3059
+  openIssues: 7
+  pushedAt: 2026-11-13T15:32:45Z
+  createdAt: 2011-03-26T13:09:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v3.3.17
+    publishedAt: 2026-11-11T17:07:54Z
+  defaultBranch: develop
+  headSha: 4dbf0690666522863010b493ccf611d50363d863
+  isTemplate: false
+  topics:
+    - etherpad
+    - collaboration
+    - web-editor
+    - documents
+    - collaborative
+    - collaborative-editing
+    - collaborative-framework
+    - collaborative-writing
+    - collaborative-research
+    - document
+    - pdf-generation
+    - rich-text-editor
+    - video-conferencing
+    - video-conference
+    - collaborative-ai
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 34
+    total: 71
+    deps: 1207
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 21.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:04.265Z

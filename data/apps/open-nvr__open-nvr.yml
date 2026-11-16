@@ -1,0 +1,88 @@
+id: open-nvr__open-nvr
+name: open-nvr
+owner: open-nvr
+repo: open-nvr/open-nvr
+url: https://github.com/open-nvr/open-nvr
+homepage: https://opennvr.org
+description: "The open platform for AI on your cameras: a self-hosted NVR (ONVIF/RTSP, recording, WebRTC) running any AI model through one open contract, with an app SDK and one-click apps. New capabilities arrive as software, not new boxes. Air-gapped or connected, audited end to end. Home Assistant built in. AGPLv3. A Frigate/ZoneMinder alternative."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+  - media
+  - iot
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 204
+  forks: 36
+  openIssues: 117
+  pushedAt: 2026-11-13T17:47:33Z
+  createdAt: 2026-03-30T13:08:18Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - PowerShell
+    - Go
+    - JavaScript
+  latestRelease:
+    tag: v0.1.11
+    publishedAt: 2026-11-13T09:03:37Z
+  defaultBranch: main
+  headSha: 5d6d31c2a102f562de7fc6e4fdca98bae838db9b
+  isTemplate: false
+  topics:
+    - ai
+    - computer-vision
+    - homelab
+    - ip-camera
+    - network-video-recorder
+    - nvr
+    - object-detection
+    - offline-first
+    - onvif
+    - rtsp
+    - security-camera
+    - self-hosted
+    - video-surveillance
+    - home-assistant
+    - license-plate-recognition
+    - surveillance
+    - video-analytics
+    - air-gapped
+    - edge-ai
+    - vms
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 5.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:24.882Z

@@ -1,0 +1,49 @@
+{
+  "name": "button-tarantino421-fast-goose-21",
+  "title": "Botón Fast Goose",
+  "description": "Botón de Uiverse.io creado por tarantino421. Etiquetas: button, music, hover button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "music",
+    "hover button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonTarantino421FastGoose21",
+  "files": [
+    "button-tarantino421-fast-goose-21.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "LISTEN"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/tarantino421/fast-goose-21",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tarantino421",
+    "attribution": "From Uiverse.io by tarantino421"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

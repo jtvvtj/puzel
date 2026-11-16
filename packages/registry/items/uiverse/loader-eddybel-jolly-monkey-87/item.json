@@ -1,0 +1,41 @@
+{
+  "name": "loader-eddybel-jolly-monkey-87",
+  "title": "Loader Jolly Monkey",
+  "description": "Loader de Uiverse.io creado por EddyBel. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderEddybelJollyMonkey87",
+  "files": [
+    "loader-eddybel-jolly-monkey-87.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/EddyBel/jolly-monkey-87",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "EddyBel",
+    "attribution": "From Uiverse.io by EddyBel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

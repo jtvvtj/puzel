@@ -1,0 +1,79 @@
+id: presenton__presenton
+name: presenton
+owner: presenton
+repo: presenton/presenton
+url: https://github.com/presenton/presenton
+homepage: https://presenton.ai
+description: Open-Source AI Presentation Generator and API (Gamma, Canva, Beautiful AI, Decktopus, Presentations AI Alternative)
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 11895
+  forks: 1780
+  openIssues: 21
+  pushedAt: 2026-11-06T05:46:19Z
+  createdAt: 2025-05-10T14:12:46Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - JavaScript
+    - CSS
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: electron-v0.9.12-beta
+    publishedAt: 2026-10-26T16:05:21Z
+  defaultBranch: main
+  headSha: 9af2b47dda31060d3d5070e020a0825b15c94b32
+  isTemplate: false
+  topics:
+    - ai-agent
+    - api
+    - powerpoint-generation
+    - presentation
+    - ai-presentation
+    - gamma
+    - powerpoint-ai
+    - presentation-agent
+    - powerpoint-agent
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 2
+    deps: 1372
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 19.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:41.299Z

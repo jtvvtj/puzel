@@ -1,0 +1,88 @@
+id: fullstackhero__dotnet-starter-kit
+name: dotnet-starter-kit
+owner: fullstackhero
+repo: fullstackhero/dotnet-starter-kit
+url: https://github.com/fullstackhero/dotnet-starter-kit
+homepage: https://fullstackhero.net/
+description: Production Grade Cloud-Ready .NET 10 Starter Kit (Web API + React Client) with Multitenancy Support, and Clean/Modular Architecture that saves roughly 200+ Development Hours! All Batteries Included.
+kind: boilerplate
+platforms:
+  - web
+categories: []
+stack:
+  - dotnet
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+  - awesome-saas-boilerplates
+metrics:
+  stars: 6867
+  forks: 2019
+  openIssues: 3
+  pushedAt: 2026-11-04T11:35:49Z
+  createdAt: 2021-08-20T06:43:02Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - TypeScript
+    - HCL
+    - CSS
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: 10.0.0
+    publishedAt: 2026-06-19T22:35:58Z
+  defaultBranch: main
+  headSha: 8f211c247b5e778db1ffd7acfc3a8c676a0616e7
+  isTemplate: true
+  topics:
+    - clean-architecture
+    - dotnet
+    - webapi
+    - multitenancy
+    - boilerplate
+    - template
+    - fullstackhero
+    - codewithmukesh
+    - clean-architechture
+    - dotnet8
+    - starter-kit
+    - vertical-slice-architecture
+    - modular-monolith
+    - aws
+    - blazor
+    - docker
+    - terraform
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 341
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 17.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:40.723Z

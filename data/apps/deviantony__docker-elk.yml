@@ -1,0 +1,66 @@
+id: deviantony__docker-elk
+name: docker-elk
+owner: deviantony
+repo: deviantony/docker-elk
+url: https://github.com/deviantony/docker-elk
+homepage: null
+description: The Elastic stack (ELK) powered by Docker and Compose.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 18381
+  forks: 6839
+  openIssues: 5
+  pushedAt: 2026-11-08T12:31:31Z
+  createdAt: 2014-11-18T20:07:47Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Dockerfile
+    - Tape
+  latestRelease:
+    tag: 9.2511.1
+    publishedAt: 2025-11-06T09:59:53Z
+  defaultBranch: main
+  headSha: ae21fbe976c1392505befc0b47ae128d1a1436fb
+  isTemplate: true
+  topics:
+    - docker
+    - elasticsearch
+    - logstash
+    - kibana
+    - elk
+    - docker-compose
+    - searchguard
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 3.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 21.4
+  recency: 20
+  scorecard: 5.1
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:44.552Z

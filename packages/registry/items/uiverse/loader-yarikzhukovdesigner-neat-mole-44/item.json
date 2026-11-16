@@ -1,0 +1,41 @@
+{
+  "name": "loader-yarikzhukovdesigner-neat-mole-44",
+  "title": "Loader Neat Mole",
+  "description": "Loader de Uiverse.io creado por YarikZhukovDesigner. Etiquetas: loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderYarikzhukovdesignerNeatMole44",
+  "files": [
+    "loader-yarikzhukovdesigner-neat-mole-44.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/YarikZhukovDesigner/neat-mole-44",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "YarikZhukovDesigner",
+    "attribution": "From Uiverse.io by YarikZhukovDesigner"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

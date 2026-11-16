@@ -1,0 +1,58 @@
+{
+  "name": "activity-empty",
+  "title": "No Activity Yet",
+  "description": "An audit timeline with a dashed rail above its one real event.",
+  "library": "spectrumui",
+  "categories": [
+    "list"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ActivityEmpty",
+  "files": [
+    "activity-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Activity"
+    },
+    "title": {
+      "type": "text",
+      "default": "Nothing has happened yet"
+    },
+    "description": {
+      "type": "text",
+      "default": "Deploys, key rotations, role changes and destructive actions all land here with who did them. Retention is 90 days on your plan."
+    },
+    "auditLabel": {
+      "type": "text",
+      "default": "Open the audit log"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "separator-decorative",
+  "title": "Separator: Decorative",
+  "description": "The Decorative example from the Separator docs.",
+  "library": "hextaui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SeparatorDecorative",
+  "files": [
+    "separator-decorative.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/separator"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/separator",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

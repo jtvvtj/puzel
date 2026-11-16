@@ -1,0 +1,53 @@
+{
+  "name": "card-programaconpid-dangerous-shrimp-68",
+  "title": "Tarjeta Dangerous Shrimp",
+  "description": "Tarjeta de Uiverse.io creado por ProgramaConPid. Etiquetas: neumorphism, card, modern, html, css, cardhover, card animation.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "card",
+    "modern",
+    "html",
+    "css",
+    "cardhover",
+    "card animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardProgramaconpidDangerousShrimp68",
+  "files": [
+    "card-programaconpid-dangerous-shrimp-68.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Frontend Developer"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ProgramaConPid/dangerous-shrimp-68",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ProgramaConPid",
+    "attribution": "From Uiverse.io by ProgramaConPid"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

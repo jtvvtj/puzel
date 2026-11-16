@@ -1,0 +1,9 @@
+{
+  "library": "kokonut-ui",
+  "title": "Kokonut UI",
+  "url": "https://kokonutui.com",
+  "repo": "https://github.com/kokonut-labs/kokonutui",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Solo componentes gratuitos del registry público. Kokonut Pro (kokonutui.pro, pago) excluido."
+}

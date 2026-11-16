@@ -1,0 +1,48 @@
+{
+  "name": "checkbox-javierrocadev-selfish-mule-45",
+  "title": "Checkbox Selfish Mule",
+  "description": "Checkbox de Uiverse.io creado por Javierrocadev. Etiquetas: simple, icon, hover, checkbox, dark, light, light&dark, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "icon",
+    "hover",
+    "checkbox",
+    "dark",
+    "light",
+    "light&dark",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CheckboxJavierrocadevSelfishMule45",
+  "files": [
+    "checkbox-javierrocadev-selfish-mule-45.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Javierrocadev/selfish-mule-45",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Javierrocadev",
+    "attribution": "From Uiverse.io by Javierrocadev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

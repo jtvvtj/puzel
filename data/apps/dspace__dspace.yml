@@ -1,0 +1,75 @@
+id: dspace__dspace
+name: DSpace
+owner: DSpace
+repo: DSpace/DSpace
+url: https://github.com/DSpace/DSpace
+homepage: https://wiki.lyrasis.org/spaces/DSDOC10x/
+description: (Official) The DSpace digital asset management system that powers your Institutional Repository
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: BSD-3-Clause
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1111
+  forks: 1507
+  openIssues: 547
+  pushedAt: 2026-11-13T19:09:29Z
+  createdAt: 2012-03-16T21:44:52Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - XSLT
+    - HTML
+    - Rich Text Format
+    - Shell
+    - Perl
+  latestRelease:
+    tag: dspace-10.1
+    publishedAt: 2026-09-14T22:44:38Z
+  defaultBranch: main
+  headSha: 3d22dcb3a595ee78394875c75a5a746d634106f0
+  isTemplate: false
+  topics:
+    - dspace
+    - repository
+    - java
+    - open-access
+    - open-source
+    - rest-api
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 2
+    total: 9
+    deps: 180
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 10.4
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:24:50.810Z

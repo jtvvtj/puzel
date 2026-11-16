@@ -1,0 +1,50 @@
+{
+  "name": "radio-aadium-silly-bulldog-25",
+  "title": "Radio Silly Bulldog",
+  "description": "Radio de Uiverse.io creado por aadium. Etiquetas: radio, futuristic, futuristic-radio-buttons.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "radio",
+    "futuristic",
+    "futuristic-radio-buttons"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioAadiumSillyBulldog25",
+  "files": [
+    "radio-aadium-silly-bulldog-25.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Bottom"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/aadium/silly-bulldog-25",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "aadium",
+    "attribution": "From Uiverse.io by aadium"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

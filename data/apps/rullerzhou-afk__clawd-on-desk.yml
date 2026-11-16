@@ -1,0 +1,72 @@
+id: rullerzhou-afk__clawd-on-desk
+name: clawd-on-desk
+owner: rullerzhou-afk
+repo: rullerzhou-afk/clawd-on-desk
+url: https://github.com/rullerzhou-afk/clawd-on-desk
+homepage: https://clawdondesk.com/
+description: A pixel desktop pet that watches Claude Code, Codex, Cursor & other AI coding agents — so you don't have to.
+kind: app
+platforms:
+  - desktop
+categories:
+  - ai
+stack:
+  - electron
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 6741
+  forks: 714
+  openIssues: 67
+  pushedAt: 2026-11-12T08:43:42Z
+  createdAt: 2026-03-18T09:04:20Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+    - Python
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v1.6.0
+    publishedAt: 2026-11-08T03:22:03Z
+  defaultBranch: main
+  headSha: a0e98306486c2fad01fe7f3cfc321e270e6e00f8
+  isTemplate: false
+  topics:
+    - claude-code
+    - codex
+    - copilot
+    - cursor
+    - desktop-pet
+    - electron
+    - gemini
+    - pixel-art
+    - svg-animation
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 17.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:54:37.346Z

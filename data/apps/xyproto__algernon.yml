@@ -1,0 +1,92 @@
+id: xyproto__algernon
+name: algernon
+owner: xyproto
+repo: xyproto/algernon
+url: https://github.com/xyproto/algernon
+homepage: https://algernon.roboticoverlords.org
+description: Small self-contained pure-Go web server with Lua, Teal, Markdown, HTTP/2, QUIC, Redis, TypeScript, npm-less React 19, SQLite, and PostgreSQL support ++
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - react
+  - go
+  - postgres
+license: BSD-3-Clause
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 3031
+  forks: 149
+  openIssues: 18
+  pushedAt: 2026-11-13T22:53:53Z
+  createdAt: 2015-03-10T11:25:30Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Go
+    - Lua
+    - Shell
+    - Roff
+    - Python
+  latestRelease:
+    tag: v1.17.13
+    publishedAt: 2026-11-05T22:52:42Z
+  defaultBranch: main
+  headSha: afe22980e9f982ed33f996e26b5c59cf8eeba84f
+  isTemplate: false
+  topics:
+    - redis
+    - postgresql
+    - quic
+    - mysql
+    - tls13
+    - http3
+    - lua
+    - pongo2
+    - algernon
+    - server-sent-events
+    - live-reload
+    - go
+    - cross-platform
+    - ollama
+    - fasthttp
+    - sqlite
+    - npm-less
+    - build-less
+    - local-llm
+    - react19
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 115
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:26.595Z

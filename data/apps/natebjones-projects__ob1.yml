@@ -1,0 +1,73 @@
+id: natebjones-projects__ob1
+name: OB1
+owner: NateBJones-Projects
+repo: NateBJones-Projects/OB1
+url: https://github.com/NateBJones-Projects/OB1
+homepage: null
+description: Open Brain — The infrastructure layer for your thinking. One database, one AI gateway, one chat channel — any AI plugs in. No middleware, no SaaS.
+kind: app
+platforms:
+  - web
+categories:
+  - saas
+  - chat
+  - ai
+stack:
+  - supabase
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 4774
+  forks: 896
+  openIssues: 94
+  pushedAt: 2026-11-13T09:22:21Z
+  createdAt: 2026-03-11T17:59:59Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - PLpgSQL
+    - HTML
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 238df6cefd307745d1fe49d10b96797903bf25ac
+  isTemplate: false
+  topics:
+    - ai-agents
+    - mcp
+    - memory-layer
+    - memory-layer-for-ai
+    - open-brain
+    - open-source
+    - personal-knowledge
+    - personal-knowledge-management
+    - supabase
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 16.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.8
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:00:18.210Z

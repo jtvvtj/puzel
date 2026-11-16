@@ -1,0 +1,50 @@
+{
+  "name": "button-elijahwgummer-poc-honest-falcon-100",
+  "title": "Botón Honest Falcon",
+  "description": "Botón de Uiverse.io creado por elijahwgummer-poc. Etiquetas: button, bubble, animated, shine.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "bubble",
+    "animated",
+    "shine"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonElijahwgummerPocHonestFalcon100",
+  "files": [
+    "button-elijahwgummer-poc-honest-falcon-100.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/elijahwgummer-poc/honest-falcon-100",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "elijahwgummer-poc",
+    "attribution": "From Uiverse.io by elijahwgummer-poc"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

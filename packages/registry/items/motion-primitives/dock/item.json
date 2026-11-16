@@ -1,0 +1,58 @@
+{
+  "name": "dock",
+  "title": "Dock",
+  "description": "A macOS-style dock component with scaling and movement effects.",
+  "library": "motion-primitives",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dock",
+  "files": [
+    "dock.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "distance": {
+      "type": "number",
+      "label": "Distancia"
+    },
+    "panelHeight": {
+      "type": "number",
+      "label": "Alto del panel"
+    },
+    "magnification": {
+      "type": "number",
+      "label": "Aumento"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://motion-primitives.com/docs/dock",
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ibelick"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

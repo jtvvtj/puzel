@@ -1,0 +1,84 @@
+id: chrismwilliams__astro-theme-cactus
+name: astro-theme-cactus
+owner: chrismwilliams
+repo: chrismwilliams/astro-theme-cactus
+url: https://github.com/chrismwilliams/astro-theme-cactus
+homepage: https://astro-cactus.chriswilliams.dev/
+description: A simple Astro theme. Use it to create your blog or website.
+kind: template
+platforms:
+  - web
+categories:
+  - landing
+  - blog-cms
+  - analytics
+stack:
+  - astro
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1750
+  forks: 278
+  openIssues: 1
+  pushedAt: 2026-11-01T09:20:12Z
+  createdAt: 2022-05-13T07:51:31Z
+  primaryLanguage: Astro
+  languages:
+    - Astro
+    - TypeScript
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v8.3.0
+    publishedAt: 2026-09-18T14:20:58Z
+  defaultBranch: main
+  headSha: a6f7485cf89de38cea647a1809691fd23c4dfb5c
+  isTemplate: true
+  topics:
+    - blog
+    - tailwindcss
+    - astrobuild
+    - static-site
+    - theme
+    - astrodotbuild
+    - astrojs
+    - astro
+    - astro-template
+    - personal-webpage
+    - portfolio-website
+    - static-site-generator
+    - website-template
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 12
+    total: 37
+    deps: 588
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 12.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:41.011Z

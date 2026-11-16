@@ -1,0 +1,54 @@
+{
+  "name": "button-mawi-man-curvy-tiger-34",
+  "title": "Botón Curvy Tiger",
+  "description": "Botón de Uiverse.io creado por mawi-man. Etiquetas: button, interactive, hover effects, ui components, css animations, ripple effect, glassy, modern design.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "interactive",
+    "hover effects",
+    "ui components",
+    "css animations",
+    "ripple effect",
+    "glassy",
+    "modern design"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonMawiManCurvyTiger34",
+  "files": [
+    "button-mawi-man-curvy-tiger-34.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Click Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/mawi-man/curvy-tiger-34",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "mawi-man",
+    "attribution": "From Uiverse.io by mawi-man"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

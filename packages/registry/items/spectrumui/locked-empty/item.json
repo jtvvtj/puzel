@@ -1,0 +1,67 @@
+{
+  "name": "locked-empty",
+  "title": "Locked Feature",
+  "description": "A paywall over a blurred preview of the feature it is selling.",
+  "library": "spectrumui",
+  "categories": [
+    "testimonial",
+    "feature"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LockedEmpty",
+  "files": [
+    "locked-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Cohort analysis"
+    },
+    "planName": {
+      "type": "text",
+      "default": "Pro"
+    },
+    "title": {
+      "type": "text",
+      "default": "Cohort analysis is on Pro"
+    },
+    "description": {
+      "type": "text",
+      "default": "This is what the report looks like with your data in it. Everything else in the workspace stays exactly as it is."
+    },
+    "plansLabel": {
+      "type": "text",
+      "default": "Compare plans"
+    },
+    "trialLabel": {
+      "type": "text",
+      "default": "Start 14-day trial"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

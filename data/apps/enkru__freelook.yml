@@ -1,0 +1,76 @@
+id: enkru__freelook
+name: freelook
+owner: eNkru
+repo: eNkru/freelook
+url: https://github.com/eNkru/freelook
+homepage: null
+description: Freelook, an Electron-based client for Microsoft Outlook.
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - electron
+  - tauri
+  - rust
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 192
+  forks: 51
+  openIssues: 0
+  pushedAt: 2026-11-03T04:14:34Z
+  createdAt: 2018-02-05T04:37:06Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v2.0.3
+    publishedAt: 2026-10-10T00:29:04Z
+  defaultBranch: main
+  headSha: 3156c2b3d358c8954643efd9c623fd850bbed65e
+  isTemplate: false
+  topics:
+    - electron
+    - desktop
+    - microsoft
+    - outlook
+    - hotmail
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 3.7
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 19
+    deps: 620
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 4.9
+  recency: 20
+  scorecard: 5.6
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:51:46.315Z

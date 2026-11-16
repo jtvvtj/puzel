@@ -1,0 +1,95 @@
+{
+  "name": "popover",
+  "title": "Popover",
+  "description": "Globo anclado al disparador con flecha, encabezado, cuerpo, pie y botón de cierre.",
+  "library": "gluestack",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Popover",
+  "files": [
+    "popover.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box",
+    "gluestack/button"
+  ],
+  "props": {
+    "placement": {
+      "type": "select",
+      "label": "Ubicación",
+      "default": "bottom",
+      "options": [
+        {
+          "label": "bottom",
+          "value": "bottom"
+        },
+        {
+          "label": "bottom left",
+          "value": "bottom left"
+        },
+        {
+          "label": "bottom right",
+          "value": "bottom right"
+        },
+        {
+          "label": "top",
+          "value": "top"
+        },
+        {
+          "label": "top left",
+          "value": "top left"
+        },
+        {
+          "label": "top right",
+          "value": "top right"
+        }
+      ]
+    },
+    "defaultIsOpen": {
+      "type": "boolean",
+      "label": "Abierto al inicio",
+      "default": true
+    },
+    "offset": {
+      "type": "number",
+      "label": "Separación",
+      "default": 8,
+      "min": 0,
+      "max": 32
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/popover",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

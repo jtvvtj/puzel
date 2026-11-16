@@ -1,0 +1,74 @@
+id: odoo__odoo
+name: odoo
+owner: odoo
+repo: odoo/odoo
+url: https://github.com/odoo/odoo
+homepage: https://www.odoo.com
+description: Odoo. Open Source Apps To Grow Your Business.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm-erp
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 55775
+  forks: 34295
+  openIssues: 3903
+  pushedAt: 2026-11-14T00:16:22Z
+  createdAt: 2014-05-13T15:38:58Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Fluent
+    - SCSS
+    - CSS
+    - HTML
+  latestRelease: null
+  defaultBranch: "20.0"
+  headSha: d39bb98bc1786d86b49f110d5c4509c8d5315e28
+  isTemplate: false
+  topics:
+    - odoo
+    - python
+    - business
+    - management
+    - odoo-apps
+    - erp
+    - apps
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 70
+    total: 288
+    deps: 50
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 6.8
+  ci: 6
+  license: 3
+  forks: 5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:00.810Z

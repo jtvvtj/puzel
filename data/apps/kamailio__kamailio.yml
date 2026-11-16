@@ -1,0 +1,70 @@
+id: kamailio__kamailio
+name: kamailio
+owner: kamailio
+repo: kamailio/kamailio
+url: https://github.com/kamailio/kamailio
+homepage: https://www.kamailio.org
+description: Kamailio - The Open Source SIP Server for large VoIP and real-time communication platforms, focusing on flexibility, security and scalability
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - iot
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2995
+  forks: 1180
+  openIssues: 21
+  pushedAt: 2026-11-13T17:36:56Z
+  createdAt: 2013-12-11T08:09:40Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Shell
+    - CMake
+    - Makefile
+    - Python
+    - C++
+  latestRelease:
+    tag: 6.1.5
+    publishedAt: 2026-10-15T15:41:10Z
+  defaultBranch: master
+  headSha: 0e39e2b56d2e8ae0ce3582350d4eafd99d4dab60
+  isTemplate: false
+  topics:
+    - kamailio
+    - sip
+    - voip
+    - webrtc
+    - volte
+    - iot
+    - telephony
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 3
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:14.928Z

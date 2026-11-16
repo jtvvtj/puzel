@@ -1,0 +1,63 @@
+id: heroku__java-getting-started
+name: java-getting-started
+owner: heroku
+repo: heroku/java-getting-started
+url: https://github.com/heroku/java-getting-started
+homepage: https://devcenter.heroku.com/articles/getting-started-with-java
+description: Getting Started with Java on Heroku
+kind: example
+platforms:
+  - web
+categories: []
+stack:
+  - spring
+license: Unlicense
+sources:
+  - github-search
+metrics:
+  stars: 257
+  forks: 1352
+  openIssues: 0
+  pushedAt: 2026-11-09T09:15:20Z
+  createdAt: 2014-08-08T17:20:52Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - Java
+    - CSS
+    - Procfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 03e69b85ee88f39e01ccb44be71f088486912a33
+  isTemplate: true
+  topics:
+    - heroku
+    - java
+    - spring-boot
+    - heroku-languages
+    - sample-app
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 5.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:57.189Z

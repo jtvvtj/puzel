@@ -1,0 +1,83 @@
+id: serveroshq__panel
+name: panel
+owner: serveroshq
+repo: serveroshq/panel
+url: https://github.com/serveroshq/panel
+homepage: https://serveros.com
+description: "The open source ServerOS panel: one place to run the Linux servers you already own."
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - react
+  - vue
+  - laravel
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 750
+  forks: 59
+  openIssues: 19
+  pushedAt: 2026-11-13T23:20:56Z
+  createdAt: 2026-11-09T00:47:33Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Vue
+    - TypeScript
+    - CSS
+    - Shell
+    - Blade
+  latestRelease:
+    tag: v1.4.1
+    publishedAt: 2026-11-13T09:55:43Z
+  defaultBranch: main
+  headSha: 3ffdec21565fecc6d9e0d82d04be5b15f03e2e5f
+  isTemplate: false
+  topics:
+    - agpl
+    - control-panel
+    - devops
+    - laravel
+    - open-source
+    - self-hosted
+    - server-management
+    - serveros
+    - vps
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.7
+  scorecardDate: 2026-11-13T11:25:47Z
+  scorecardVulns: 10
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 618
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 9.8
+  recency: 20
+  scorecard: 10.1
+  ci: 10
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:20.170Z

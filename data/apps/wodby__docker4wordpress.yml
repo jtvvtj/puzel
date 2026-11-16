@@ -1,0 +1,63 @@
+id: wodby__docker4wordpress
+name: docker4wordpress
+owner: wodby
+repo: wodby/docker4wordpress
+url: https://github.com/wodby/docker4wordpress
+homepage: https://wodby.com/docker4wordpress
+description: Docker-based WordPress stack
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 776
+  forks: 214
+  openIssues: 12
+  pushedAt: 2026-11-12T17:16:53Z
+  createdAt: 2016-08-22T07:44:23Z
+  primaryLanguage: Makefile
+  languages:
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: 6.2.16
+    publishedAt: 2026-11-06T11:39:29Z
+  defaultBranch: master
+  headSha: 31063427ce8b37565d0d5254ca74534795edd69a
+  isTemplate: false
+  topics:
+    - wordpress
+    - docker
+    - docker-compose
+    - alpine
+    - arm64
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.4
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 9.9
+  recency: 20
+  scorecard: 5.1
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:13.231Z

@@ -1,0 +1,91 @@
+id: jentic__jentic-one
+name: jentic-one
+owner: jentic
+repo: jentic/jentic-one
+url: https://github.com/jentic/jentic-one
+homepage: https://jentic.com
+description: "Self-hosted execution layer for AI agents: connect any agent to real APIs, scope exactly what it can touch, and keep credentials out of the agent's hands."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - auth
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 224
+  forks: 27
+  openIssues: 245
+  pushedAt: 2026-11-14T00:56:20Z
+  createdAt: 2026-03-19T17:47:41Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Go
+    - HTML
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v0.44.0
+    publishedAt: 2026-10-27T09:53:00Z
+  defaultBranch: main
+  headSha: 0bcdb3e750fe1be44e1741fca62ece8878663ee4
+  isTemplate: false
+  topics:
+    - credential-manager
+    - openclaw
+    - agent-infrastructure
+    - agentic
+    - audit
+    - claude
+    - codex
+    - credential-broker
+    - cursor
+    - least-privilege
+    - oauth
+    - openapi
+    - permissions
+    - policy
+    - openapi3
+    - agent-security
+    - ai-agents
+    - api-gateway
+    - mcp
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 2
+    deps: 849
+    date: 2026-11-14
+ci:
+  state: pending
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5.4
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:01:08.513Z

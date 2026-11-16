@@ -1,0 +1,46 @@
+{
+  "name": "glare-hover-alert",
+  "title": "Glare Hover · alert",
+  "description": "Three alerts with custom glare colors and opacity.",
+  "library": "magicui",
+  "categories": [
+    "effect",
+    "card"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "glare-hover"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Alerts",
+  "files": [
+    "glare-hover-alert.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "magicui/glare-hover",
+    "shadcn/alert"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/glare-hover",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

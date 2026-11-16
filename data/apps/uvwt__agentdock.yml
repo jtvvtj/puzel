@@ -1,0 +1,75 @@
+id: uvwt__agentdock
+name: agentdock
+owner: uvwt
+repo: uvwt/agentdock
+url: https://github.com/uvwt/agentdock
+homepage: https://nexusdock.co
+description: Secure MCP runtime for AI agents to operate local machines, servers, and containers with multi-device orchestration.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1297
+  forks: 171
+  openIssues: 5
+  pushedAt: 2026-10-27T11:54:23Z
+  createdAt: 2026-05-25T13:05:50Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Swift
+    - PowerShell
+    - C#
+    - Shell
+    - Inno Setup
+  latestRelease:
+    tag: v1.1.1
+    publishedAt: 2026-10-25T09:06:39Z
+  defaultBranch: main
+  headSha: 43b80c72fbd6b3952e7b46b311aa4eeaededdbde
+  isTemplate: false
+  topics:
+    - agent-skills
+    - ai-agents
+    - automation
+    - devops
+    - docker
+    - mcp
+    - model-context-protocol
+    - remote-control
+    - self-hosted
+    - tool-calling
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:48.259Z

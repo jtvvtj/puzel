@@ -1,0 +1,63 @@
+id: bluecherrydvr__bluecherry-apps
+name: bluecherry-apps
+owner: bluecherrydvr
+repo: bluecherrydvr/bluecherry-apps
+url: https://github.com/bluecherrydvr/bluecherry-apps
+homepage: http://www.bluecherrydvr.com
+description: Bluecherry surveillance system (server application)
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 275
+  forks: 80
+  openIssues: 124
+  pushedAt: 2026-11-05T14:53:34Z
+  createdAt: 2011-02-17T03:14:17Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - PHP
+    - JavaScript
+    - Shell
+    - C
+    - CSS
+  latestRelease:
+    tag: v3.1.15
+    publishedAt: 2026-10-02T03:24:27Z
+  defaultBranch: master
+  headSha: 1353f71c0e89160cc52dd54b17de0d4e0834c297
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 6.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:44.798Z

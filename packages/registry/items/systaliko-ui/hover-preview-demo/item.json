@@ -1,0 +1,42 @@
+{
+  "name": "hover-preview-demo",
+  "title": "Hover Preview Demo",
+  "description": "Demo showing usage of hover preview component.",
+  "library": "systaliko-ui",
+  "categories": [
+    "testimonial",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HoverPreviewDemo",
+  "files": [
+    "hover-preview-demo.tsx",
+    "next-image.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "systaliko-ui/custom-cursor"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "button-getyourcode8605-ordinary-wombat-64",
+  "title": "Botón Ordinary Wombat",
+  "description": "Botón de Uiverse.io creado por GetYourCode8605. Etiquetas: button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonGetyourcode8605OrdinaryWombat64",
+  "files": [
+    "button-getyourcode8605-ordinary-wombat-64.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "HOVER AND CLICK ME!"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/GetYourCode8605/ordinary-wombat-64",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "GetYourCode8605",
+    "attribution": "From Uiverse.io by GetYourCode8605"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "card-eddybel-stale-mule-90",
+  "title": "Tarjeta Stale Mule",
+  "description": "Tarjeta de Uiverse.io creado por EddyBel. Etiquetas: gradient, card, clean, video.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "gradient",
+    "card",
+    "clean",
+    "video"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardEddybelStaleMule90",
+  "files": [
+    "card-eddybel-stale-mule-90.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "The Backwards Brain Bicycle - Smarter Every Day 133\" by Destin Sandlin"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/EddyBel/stale-mule-90",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "EddyBel",
+    "attribution": "From Uiverse.io by EddyBel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

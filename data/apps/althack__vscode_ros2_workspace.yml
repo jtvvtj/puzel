@@ -1,0 +1,60 @@
+id: althack__vscode_ros2_workspace
+name: vscode_ros2_workspace
+owner: althack
+repo: althack/vscode_ros2_workspace
+url: https://github.com/althack/vscode_ros2_workspace
+homepage: https://althack.dev/vscode_ros2_workspace/
+description: A template for using VSCode as an IDE for ROS2 development.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 1008
+  forks: 190
+  openIssues: 0
+  pushedAt: 2026-10-27T20:09:53Z
+  createdAt: 2020-08-11T01:15:04Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 762fbbea43d373237d62d63866bf9ed8cda3b58d
+  isTemplate: true
+  topics:
+    - ros2
+    - vscode
+    - docker
+    - workspace
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 10.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:03.216Z

@@ -1,0 +1,64 @@
+{
+  "name": "morph-popover",
+  "title": "Morph Popover",
+  "description": "A button that grows into the form it opens, with its label sliding up to become the title, then shrinks into a confirmation.",
+  "library": "kokonut-ui",
+  "categories": [
+    "button",
+    "text-animation",
+    "form"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MorphPopover",
+  "files": [
+    "morph-popover.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "label": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "sentLabel": {
+      "type": "text"
+    },
+    "align": {
+      "type": "select",
+      "options": [
+        "start",
+        "end"
+      ]
+    },
+    "width": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/morph-popover",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

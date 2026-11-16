@@ -1,0 +1,78 @@
+id: yang991178__fluent-reader
+name: fluent-reader
+owner: yang991178
+repo: yang991178/fluent-reader
+url: https://github.com/yang991178/fluent-reader
+homepage: https://hyliu.me/fluent-reader/
+description: Modern desktop RSS reader built with Electron, React, and Fluent UI
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - drizzle
+  - typescript
+license: BSD-3-Clause
+sources:
+  - github-search
+metrics:
+  stars: 9793
+  forks: 551
+  openIssues: 346
+  pushedAt: 2026-10-29T21:21:13Z
+  createdAt: 2020-05-31T08:15:55Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v1.3.2
+    publishedAt: 2026-10-29T21:29:19Z
+  defaultBranch: master
+  headSha: 5912070309759eff37204a5046caba3c780fa4c0
+  isTemplate: false
+  topics:
+    - electron
+    - react
+    - typescript
+    - rss-reader
+    - rss
+    - windows
+    - macos
+    - linux
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.3
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 6
+    total: 19
+    deps: 906
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 19.1
+  recency: 20
+  scorecard: 4.9
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:45.566Z

@@ -1,0 +1,39 @@
+{
+  "name": "accordion-03",
+  "title": "Accordion 03",
+  "description": "Componente Accordion 03 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "faq"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Accordion03",
+  "files": [
+    "accordion-03.tsx",
+    "primary-button.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "watermelon/accordion"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

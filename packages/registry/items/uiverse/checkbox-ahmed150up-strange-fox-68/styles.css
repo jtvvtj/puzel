@@ -1,0 +1,30 @@
+.tgh-uiverse-checkbox-ahmed150up-strange-fox-68 input[type="checkbox"] {
+  display: none;
+}
+
+.tgh-uiverse-checkbox-ahmed150up-strange-fox-68 label svg {
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: #000;
+  stroke-width: 2px;
+}
+
+.tgh-uiverse-checkbox-ahmed150up-strange-fox-68 input[type="checkbox"]:checked + label svg {
+  fill: #FFC107;
+  animation: pop_42-tgh-uiverse-checkbox-ahmed150up-strange-fox-68 0.5s ease-out;
+}
+
+@keyframes pop_42-tgh-uiverse-checkbox-ahmed150up-strange-fox-68 {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.5);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}

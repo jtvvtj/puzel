@@ -1,0 +1,50 @@
+{
+  "name": "form-john-cfo-curly-seahorse-18",
+  "title": "Formulario Curly Seahorse",
+  "description": "Formulario de Uiverse.io creado por John-CFO. Etiquetas: form, verify, 2fa, verification.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "form",
+    "verify",
+    "2fa",
+    "verification"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormJohnCfoCurlySeahorse18",
+  "files": [
+    "form-john-cfo-curly-seahorse-18.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Verify"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/John-CFO/curly-seahorse-18",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "John-CFO",
+    "attribution": "From Uiverse.io by John-CFO"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

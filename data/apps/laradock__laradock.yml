@@ -1,0 +1,91 @@
+id: laradock__laradock
+name: laradock
+owner: laradock
+repo: laradock/laradock
+url: https://github.com/laradock/laradock
+homepage: https://laradock.io
+description: "Full PHP development environment for Docker. Run Laravel, Symfony, CodeIgniter, Phalcon, WordPress, Drupal, Magento, Moodle, or any PHP project with 70+ pre-configured services: Nginx, Apache, PHP-FPM, MySQL, PostgreSQL, MongoDB, Redis, Elasticsearch & more."
+kind: app
+platforms:
+  - web
+categories:
+  - ai
+  - media
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 12683
+  forks: 4314
+  openIssues: 0
+  pushedAt: 2026-11-10T08:34:17Z
+  createdAt: 2015-08-21T11:25:55Z
+  primaryLanguage: Dockerfile
+  languages:
+    - Dockerfile
+    - Shell
+    - TypeScript
+    - CSS
+    - VCL
+    - JavaScript
+  latestRelease:
+    tag: v20.5
+    publishedAt: 2026-11-04T17:28:10Z
+  defaultBranch: master
+  headSha: 0fd82a558b314346be12bd9ad9325abae218478c
+  isTemplate: false
+  topics:
+    - docker
+    - php-container
+    - php-environment
+    - docker-environment
+    - php-docker
+    - php-docker-image
+    - laradock
+    - laravel-docker
+    - php-docker-images
+    - docker-container
+    - docker-compose-template
+    - docker-compose
+    - laravel-docker-compose
+    - docker-laravel
+    - docker-symfony
+    - docker-wordpress
+    - php
+    - docker-nginx-php
+    - docker-drupal
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 3
+    total: 10
+    deps: 1354
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 20
+  recency: 20
+  scorecard: 10.4
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:44.552Z

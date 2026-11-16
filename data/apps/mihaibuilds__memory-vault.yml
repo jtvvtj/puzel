@@ -1,0 +1,82 @@
+id: mihaibuilds__memory-vault
+name: memory-vault
+owner: MihaiBuilds
+repo: MihaiBuilds/memory-vault
+url: https://github.com/MihaiBuilds/memory-vault
+homepage: https://mihaibuilds.com
+description: A local-first AI memory system with hybrid search, MCP integration, and a knowledge graph.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - postgres
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 67
+  forks: 14
+  openIssues: 5
+  pushedAt: 2026-11-09T04:11:24Z
+  createdAt: 2026-03-21T23:58:45Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - PLpgSQL
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v1.6.1
+    publishedAt: 2026-10-09T14:18:48Z
+  defaultBranch: main
+  headSha: 19d10c58319c63244f986ffa5bc6705f90e15d83
+  isTemplate: false
+  topics:
+    - ai-memory
+    - claude
+    - hybrid-search
+    - knowledge-graph
+    - mcp
+    - open-source
+    - pgvector
+    - postgres
+    - rag
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 2
+    deps: 271
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 1.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:54.536Z

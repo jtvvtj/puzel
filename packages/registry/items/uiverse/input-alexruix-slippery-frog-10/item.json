@@ -1,0 +1,42 @@
+{
+  "name": "input-alexruix-slippery-frog-10",
+  "title": "Campo Slippery Frog",
+  "description": "Campo de Uiverse.io creado por alexruix. Etiquetas: input, search.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "search"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputAlexruixSlipperyFrog10",
+  "files": [
+    "input-alexruix-slippery-frog-10.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/alexruix/slippery-frog-10",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "alexruix",
+    "attribution": "From Uiverse.io by alexruix"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

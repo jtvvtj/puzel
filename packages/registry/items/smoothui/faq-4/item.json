@@ -1,0 +1,63 @@
+{
+  "name": "faq-4",
+  "title": "Faq 4",
+  "description": "Categorized FAQ section with tab navigation",
+  "library": "smoothui",
+  "categories": [
+    "faq"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "faq-4.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/accordion",
+    "smoothui/tabs"
+  ],
+  "props": {
+    "name": {
+      "type": "text"
+    },
+    "question": {
+      "type": "text"
+    },
+    "answer": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text",
+      "default": "Find answers organized by topic"
+    },
+    "title": {
+      "type": "text",
+      "default": "Frequently Asked Questions"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/blocks",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

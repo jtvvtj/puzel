@@ -1,0 +1,47 @@
+{
+  "name": "slider-2",
+  "title": "Slider 2",
+  "description": "Slider de Mamba UI (componente slider2), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "slider"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Slider2",
+  "files": [
+    "slider-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "1"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/slider",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

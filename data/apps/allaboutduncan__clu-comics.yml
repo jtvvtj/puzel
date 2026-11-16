@@ -1,0 +1,75 @@
+id: allaboutduncan__clu-comics
+name: clu-comics
+owner: allaboutduncan
+repo: allaboutduncan/clu-comics
+url: https://github.com/allaboutduncan/clu-comics
+homepage: https://clucomics.org
+description: Self-hosted comic library manager — bulk CBR to CBZ conversion, CBZ editing, ComicInfo.xml metadata, download automation, track your reading, and user accounts to share with others. Runs in Docker.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 295
+  forks: 15
+  openIssues: 10
+  pushedAt: 2026-11-12T20:02:42Z
+  createdAt: 2024-12-31T14:45:53Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v7.2.1
+    publishedAt: 2026-11-10T16:32:25Z
+  defaultBranch: main
+  headSha: 79e65e304b56bb32282ef86f34b2f08953c33213
+  isTemplate: false
+  topics:
+    - cbr-convertor
+    - cbz
+    - cbz-converter
+    - comics
+    - comic-reader
+    - comic-reading-list
+    - comic-management
+    - comics-downloader
+    - digital-comics
+    - docker
+    - self-hosted
+    - cbr-to-cbz
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 6.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:34.721Z

@@ -1,0 +1,86 @@
+id: nyblnet__bento
+name: bento
+owner: nyblnet
+repo: nyblnet/bento
+url: https://github.com/nyblnet/bento
+homepage: https://bento.page
+description: Bento, the office suite that fits in a file
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 5664
+  forks: 392
+  openIssues: 5
+  pushedAt: 2026-11-14T00:51:16Z
+  createdAt: 2026-07-17T16:55:09Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+    - Kotlin
+    - Swift
+  latestRelease:
+    tag: v1.2.13
+    publishedAt: 2026-11-09T01:20:12Z
+  defaultBranch: main
+  headSha: af0328bd860d03facf04fa7348f8e8bb53bdfc8c
+  isTemplate: false
+  topics:
+    - mit-license
+    - office
+    - office-365
+    - office-suite
+    - office-tools
+    - office365
+    - open-source
+    - powerpoint
+    - self-hosted
+    - single-page-app
+    - slides
+    - slideshare
+    - slideshow
+    - slideshow-gallery
+    - slideshow-maker
+    - slideshows
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 15
+    deps: 754
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 17.1
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:00.900Z

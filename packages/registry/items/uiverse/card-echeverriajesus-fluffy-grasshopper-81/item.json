@@ -1,0 +1,49 @@
+{
+  "name": "card-echeverriajesus-fluffy-grasshopper-81",
+  "title": "Tarjeta Fluffy Grasshopper",
+  "description": "Tarjeta de Uiverse.io creado por EcheverriaJesus. Etiquetas: card, product, card hover, tailwind.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "product",
+    "card hover",
+    "tailwind"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardEcheverriajesusFluffyGrasshopper81",
+  "files": [
+    "card-echeverriajesus-fluffy-grasshopper-81.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Add to Cart"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/EcheverriaJesus/fluffy-grasshopper-81",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "EcheverriaJesus",
+    "attribution": "From Uiverse.io by EcheverriaJesus"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

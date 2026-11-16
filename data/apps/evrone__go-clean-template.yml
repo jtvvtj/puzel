@@ -1,0 +1,73 @@
+id: evrone__go-clean-template
+name: go-clean-template
+owner: evrone
+repo: evrone/go-clean-template
+url: https://github.com/evrone/go-clean-template
+homepage: null
+description: Clean Architecture template for Golang services
+kind: example
+platforms:
+  - web
+categories: []
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 7724
+  forks: 671
+  openIssues: 4
+  pushedAt: 2026-11-11T14:25:29Z
+  createdAt: 2021-01-18T09:29:43Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v1.19.3
+    publishedAt: 2026-11-11T14:25:29Z
+  defaultBranch: master
+  headSha: d6d2f93f82d11962aa97d1520da2b6920e4d4d4d
+  isTemplate: true
+  topics:
+    - clean-architecture
+    - go
+    - golang
+    - microservices
+    - dependency-injection
+    - template
+    - example
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 3.8
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 12
+    deps: 431
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 18.2
+  recency: 20
+  scorecard: 5.7
+  ci: 0
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:40.723Z

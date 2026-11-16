@@ -1,0 +1,63 @@
+{
+  "name": "math-curve-loader",
+  "title": "Math Curve Loader",
+  "description": "Animated mathematical curve loader with neubrutalism aesthetics — 8 curve variants including rose, lissajous, butterfly, and more",
+  "library": "boldkit",
+  "categories": [
+    "loader"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MathCurveLoader",
+  "files": [
+    "math-curve-loader.tsx",
+    "math-curves.ts",
+    "motion-core.ts"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "boldkit/error-boundary"
+  ],
+  "props": {
+    "speed": {
+      "type": "select",
+      "options": [
+        "slow",
+        "normal",
+        "fast"
+      ]
+    },
+    "trackColor": {
+      "type": "color"
+    },
+    "headColor": {
+      "type": "color"
+    },
+    "strokeWidth": {
+      "type": "number"
+    },
+    "headSize": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/math-curve-loader",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

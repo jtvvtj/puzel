@@ -1,0 +1,44 @@
+{
+  "name": "loader-tsiangana-mighty-grasshopper-37",
+  "title": "Loader Mighty Grasshopper",
+  "description": "Loader de Uiverse.io creado por Tsiangana. Etiquetas: animation, loader, loading animation, anime.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "loader",
+    "loading animation",
+    "anime"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderTsianganaMightyGrasshopper37",
+  "files": [
+    "loader-tsiangana-mighty-grasshopper-37.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Tsiangana/mighty-grasshopper-37",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Tsiangana",
+    "attribution": "From Uiverse.io by Tsiangana"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

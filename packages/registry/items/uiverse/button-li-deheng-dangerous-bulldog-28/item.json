@@ -1,0 +1,54 @@
+{
+  "name": "button-li-deheng-dangerous-bulldog-28",
+  "title": "Botón Dangerous Bulldog",
+  "description": "Botón de Uiverse.io creado por Li-Deheng. Etiquetas: icon, animation, button, message, animated, btn, hover effect, username.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "animation",
+    "button",
+    "message",
+    "animated",
+    "btn",
+    "hover effect",
+    "username"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonLiDehengDangerousBulldog28",
+  "files": [
+    "button-li-deheng-dangerous-bulldog-28.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Jessica Sanders"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Li-Deheng/dangerous-bulldog-28",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Li-Deheng",
+    "attribution": "From Uiverse.io by Li-Deheng"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

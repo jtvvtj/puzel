@@ -1,0 +1,76 @@
+{
+  "name": "loading-screen",
+  "title": "8-bit Loading Screen",
+  "description": "A retro-styled loading screen with animated progress bar and rotating tips.",
+  "library": "8bitcn",
+  "categories": [
+    "loader",
+    "feedback"
+  ],
+  "tags": [
+    "gaming"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LoadingScreen",
+  "files": [
+    "loading-screen.tsx",
+    "progress.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "default": "LOADING"
+    },
+    "progress": {
+      "type": "number",
+      "default": 0
+    },
+    "showPercentage": {
+      "type": "boolean",
+      "default": true
+    },
+    "tipInterval": {
+      "type": "number",
+      "default": 3000
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "fullscreen"
+      ],
+      "default": "default"
+    },
+    "autoProgress": {
+      "type": "boolean",
+      "default": false
+    },
+    "autoProgressDuration": {
+      "type": "number",
+      "default": 5000
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/loading-screen",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

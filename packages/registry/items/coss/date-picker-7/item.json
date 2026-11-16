@@ -1,0 +1,53 @@
+{
+  "name": "date-picker-7",
+  "title": "Multiple dates picker",
+  "description": "Particle de Date Picker de coss ui.",
+  "library": "coss",
+  "categories": [
+    "input",
+    "badge"
+  ],
+  "tags": [
+    "date picker",
+    "calendar",
+    "popover",
+    "button",
+    "badge",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DatePicker7",
+  "files": [
+    "p-date-picker-7.tsx"
+  ],
+  "dependencies": [
+    "date-fns",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/badge",
+    "coss/button",
+    "coss/calendar",
+    "coss/popover"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

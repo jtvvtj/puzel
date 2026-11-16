@@ -1,0 +1,75 @@
+id: duragraph__duragraph
+name: duragraph
+owner: Duragraph
+repo: Duragraph/duragraph
+url: https://github.com/Duragraph/duragraph
+homepage: https://duragraph.ai
+description: Self-hosted, enterprise-ready AI workflow orchestration with event sourcing, CQRS, fault tolerance, and observability. Single-binary control plane, Python + Go SDKs, embedded Postgres + NATS for zero-config dev.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 161
+  forks: 1
+  openIssues: 47
+  pushedAt: 2026-09-30T12:37:31Z
+  createdAt: 2025-09-11T06:17:12Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Python
+    - TypeScript
+    - PLpgSQL
+    - Go Template
+    - Shell
+  latestRelease:
+    tag: v0.8.1
+    publishedAt: 2026-09-10T07:09:36Z
+  defaultBranch: main
+  headSha: 09a18ab59923758bb499e484264ff3125a942a9e
+  isTemplate: false
+  topics:
+    - ai-agents
+    - cqrs
+    - enterprise
+    - event-sourcing
+    - golang
+    - llm
+    - self-hosted
+    - workflow-automation
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.2
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:56:33.910Z

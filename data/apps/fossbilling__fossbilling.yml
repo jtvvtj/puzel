@@ -1,0 +1,85 @@
+id: fossbilling__fossbilling
+name: FOSSBilling
+owner: FOSSBilling
+repo: FOSSBilling/FOSSBilling
+url: https://github.com/FOSSBilling/FOSSBilling
+homepage: https://fossbilling.org
+description: Empower your hosting business with FOSSBilling, the free and open-source solution for efficient billing and client management.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - saas
+  - finance
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 1748
+  forks: 371
+  openIssues: 162
+  pushedAt: 2026-11-13T06:44:44Z
+  createdAt: 2022-05-18T07:13:32Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Twig
+    - TypeScript
+    - SCSS
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: 0.8.9
+    publishedAt: 2026-10-23T18:03:20Z
+  defaultBranch: main
+  headSha: 6064451f04659838450ffa969e492542b76e4321
+  isTemplate: false
+  topics:
+    - billing
+    - bootstrap
+    - docker
+    - help-wanted
+    - hosting
+    - mysql
+    - payments
+    - php
+    - twig
+    - self-hosted
+    - doctrine
+    - mariadb
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 588
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 12.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:09.513Z

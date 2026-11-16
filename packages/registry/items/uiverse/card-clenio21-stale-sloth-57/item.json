@@ -1,0 +1,41 @@
+{
+  "name": "card-clenio21-stale-sloth-57",
+  "title": "Tarjeta Stale Sloth",
+  "description": "Tarjeta de Uiverse.io creado por Clenio21. Etiquetas: card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardClenio21StaleSloth57",
+  "files": [
+    "card-clenio21-stale-sloth-57.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Clenio21/stale-sloth-57",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Clenio21",
+    "attribution": "From Uiverse.io by Clenio21"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

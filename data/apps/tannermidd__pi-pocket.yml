@@ -1,0 +1,74 @@
+id: tannermidd__pi-pocket
+name: pi-pocket
+owner: TannerMidd
+repo: TannerMidd/pi-pocket
+url: https://github.com/TannerMidd/pi-pocket
+homepage: https://tannermidd.github.io/pi-pocket/
+description: A durable, multiplayer, mobile-first web app for Pi agents, built on Pi Durable
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 839
+  forks: 92
+  openIssues: 27
+  pushedAt: 2026-11-13T04:08:58Z
+  createdAt: 2026-10-04T02:29:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Nix
+    - Shell
+  latestRelease:
+    tag: v0.28.2
+    publishedAt: 2026-11-11T15:03:19Z
+  defaultBranch: main
+  headSha: 5d009fa4d1e2b69db54f05e04f750a6f2e591bb1
+  isTemplate: false
+  topics:
+    - ai-agent
+    - coding-agent
+    - mobile
+    - multiplayer
+    - omarchy
+    - pi
+    - pwa
+    - self-hosted
+    - pi-durable
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 10.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:14.939Z

@@ -1,0 +1,67 @@
+id: hyphanet__fred
+name: fred
+owner: hyphanet
+repo: hyphanet/fred
+url: https://github.com/hyphanet/fred
+homepage: https://www.hyphanet.org/
+description: Freenet REference Daemon
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories: []
+stack:
+  - kotlin-android
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1228
+  forks: 236
+  openIssues: 0
+  pushedAt: 2026-09-19T19:06:10Z
+  createdAt: 2009-04-25T01:00:27Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - HTML
+    - CSS
+    - JavaScript
+    - Shell
+    - Gnuplot
+  latestRelease:
+    tag: build01507
+    publishedAt: 2026-09-04T23:33:54Z
+  defaultBranch: next
+  headSha: e47748d92d7df69c50d78e0bf111be05e720bb0e
+  isTemplate: false
+  topics:
+    - anonymity
+    - hyphanet
+    - privacy
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11.6
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:03.999Z

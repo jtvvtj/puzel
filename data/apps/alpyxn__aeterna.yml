@@ -1,0 +1,75 @@
+id: alpyxn__aeterna
+name: aeterna
+owner: alpyxn
+repo: alpyxn/aeterna
+url: https://github.com/alpyxn/aeterna
+homepage: https://alpyxn.github.io/aeterna/
+description: "Aeterna: A Lightweight, Self-Hosted Dead Man's Switch for End-of-Life & Digital Legacy Planning"
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 312
+  forks: 14
+  openIssues: 2
+  pushedAt: 2026-10-28T15:50:03Z
+  createdAt: 2026-02-02T13:29:12Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Shell
+    - CSS
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v1.5.5
+    publishedAt: 2026-09-06T17:05:15Z
+  defaultBranch: main
+  headSha: 37cd3541eb62f92521606a4fd4b45b67e63591b9
+  isTemplate: false
+  topics:
+    - automation
+    - dead-mans-switch
+    - digital-legacy
+    - self-hosted
+    - privacy-focused
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 359
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 6.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:26.595Z

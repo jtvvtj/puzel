@@ -1,0 +1,73 @@
+id: autobase-tech__autobase
+name: autobase
+owner: autobase-tech
+repo: autobase-tech/autobase
+url: https://github.com/autobase-tech/autobase
+homepage: https://autobase.tech
+description: Automated database platform for PostgreSQL® - Your own DBaaS.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - postgres
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 4437
+  forks: 618
+  openIssues: 18
+  pushedAt: 2026-11-13T17:11:45Z
+  createdAt: 2019-06-04T13:26:17Z
+  primaryLanguage: Jinja
+  languages:
+    - Jinja
+    - Python
+    - Makefile
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 2.12.0
+    publishedAt: 2026-11-02T16:18:03Z
+  defaultBranch: main
+  headSha: 6e61c687ae230ff4095246f365070fe8dae09b04
+  isTemplate: false
+  topics:
+    - postgresql
+    - patroni
+    - postgres
+    - dbaas
+    - automation
+    - database
+    - high-availibility
+    - autobase
+    - cluster
+    - auto-failover
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 16.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:02.813Z

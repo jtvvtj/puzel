@@ -1,0 +1,63 @@
+{
+  "name": "scale-down-fade",
+  "title": "Scale Down Fade",
+  "description": "Subtle premium settle-in with a restrained scale-down fade on exit.",
+  "library": "animata",
+  "categories": [
+    "text-animation",
+    "misc"
+  ],
+  "tags": [
+    "animata",
+    "text"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScaleDownFade",
+  "files": [
+    "scale-down-fade.tsx",
+    "text-animator-demo.ts",
+    "text-animator-preset-stories-shared.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "animata/text-animator"
+  ],
+  "props": {
+    "speed": {
+      "type": "number",
+      "label": "Velocidad"
+    },
+    "holdMs": {
+      "type": "number",
+      "label": "Pausa (ms)"
+    },
+    "gapMs": {
+      "type": "number",
+      "label": "Intervalo (ms)"
+    },
+    "yTravel": {
+      "type": "number",
+      "label": "Recorrido vertical"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/text/scale-down-fade",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (pixelpoint)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "checkbox-whitenervosa-orange-chipmunk-72",
+  "title": "Checkbox Orange Chipmunk",
+  "description": "Checkbox de Uiverse.io creado por WhiteNervosa. Etiquetas: neumorphism, checkbox, radio.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "neumorphism",
+    "checkbox",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxWhitenervosaOrangeChipmunk72",
+  "files": [
+    "checkbox-whitenervosa-orange-chipmunk-72.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Toggle Me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/WhiteNervosa/orange-chipmunk-72",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "WhiteNervosa",
+    "attribution": "From Uiverse.io by WhiteNervosa"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

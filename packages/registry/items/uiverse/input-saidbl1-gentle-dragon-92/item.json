@@ -1,0 +1,49 @@
+{
+  "name": "input-saidbl1-gentle-dragon-92",
+  "title": "Campo Gentle Dragon",
+  "description": "Campo de Uiverse.io creado por saidbl1. Etiquetas: input, focus, floating.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "focus",
+    "floating"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputSaidbl1GentleDragon92",
+  "files": [
+    "input-saidbl1-gentle-dragon-92.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "First name"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/saidbl1/gentle-dragon-92",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "saidbl1",
+    "attribution": "From Uiverse.io by saidbl1"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

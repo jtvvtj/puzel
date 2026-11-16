@@ -1,0 +1,86 @@
+{
+  "name": "pixel-flow-field",
+  "title": "Pixel Flow Field",
+  "description": "A PixelFlowField background component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "background",
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "pixel-flow-field.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "cellSize": {
+      "type": "number",
+      "default": 8
+    },
+    "gap": {
+      "type": "number",
+      "default": 3
+    },
+    "paused": {
+      "type": "boolean",
+      "default": false
+    },
+    "pointerRadius": {
+      "type": "number",
+      "default": 130
+    },
+    "pointerStrength": {
+      "type": "number",
+      "default": 1
+    },
+    "scatter": {
+      "type": "number",
+      "default": 0
+    },
+    "speed": {
+      "type": "number",
+      "default": 1
+    },
+    "src": {
+      "type": "text"
+    },
+    "text": {
+      "type": "text",
+      "default": "smooth"
+    },
+    "weight": {
+      "type": "number",
+      "default": 800
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/pixel-flow-field",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

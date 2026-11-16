@@ -1,0 +1,96 @@
+id: appsmithorg__appsmith
+name: appsmith
+owner: appsmithorg
+repo: appsmithorg/appsmith
+url: https://github.com/appsmithorg/appsmith
+homepage: https://www.appsmith.com
+description: Platform to build admin panels, internal tools, and dashboards. Integrates with 25+ databases and any API.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - devtools
+stack:
+  - react
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - top
+  - awesome-selfhosted
+  - github-search
+  - awesome-flutter
+metrics:
+  stars: 41249
+  forks: 4839
+  openIssues: 4431
+  pushedAt: 2026-11-13T23:07:41Z
+  createdAt: 2020-06-30T04:07:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Java
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v2.7.0
+    publishedAt: 2026-11-12T17:45:16Z
+  defaultBranch: release
+  headSha: 731d24b4a0bf3bd3a2d421e6d9a1d58207eb5600
+  isTemplate: false
+  topics:
+    - low-code
+    - admin-dashboard
+    - app-builder
+    - internal-tools
+    - custom-internal
+    - java
+    - javascript
+    - typescript
+    - react
+    - admin-panels
+    - workflows
+    - crud
+    - self-hosted
+    - automation
+    - developer-tools
+    - low-code-framework
+    - gui
+    - gui-application
+    - webdevelopment
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 15
+    total: 60
+    deps: 3367
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 24.3
+  recency: 20
+  scorecard: 10.1
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.663Z

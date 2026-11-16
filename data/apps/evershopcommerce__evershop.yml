@@ -1,0 +1,79 @@
+id: evershopcommerce__evershop
+name: evershop
+owner: evershopcommerce
+repo: evershopcommerce/evershop
+url: https://github.com/evershopcommerce/evershop
+homepage: https://evershop.io/
+description: 🛍️ Typescript E-commerce Platform
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+stack:
+  - react
+  - tailwind
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 10552
+  forks: 2449
+  openIssues: 78
+  pushedAt: 2026-11-09T16:03:04Z
+  createdAt: 2021-05-06T09:23:37Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - PLpgSQL
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v2.4.0
+    publishedAt: 2026-11-09T23:57:53Z
+  defaultBranch: dev
+  headSha: 25cf1e804996e32f0aae95e1593d934b77c3c0c5
+  isTemplate: false
+  topics:
+    - ecommerce
+    - ecommerce-framework
+    - ecommerce-platform
+    - react
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 13
+    total: 47
+    deps: 1356
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 19.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:04.267Z

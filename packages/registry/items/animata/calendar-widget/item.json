@@ -1,0 +1,66 @@
+{
+  "name": "calendar-widget",
+  "title": "Calendar Widget",
+  "description": "calendar widget is calender like widget with smooth animations and cool effects",
+  "library": "animata",
+  "categories": [
+    "dashboard",
+    "card",
+    "input"
+  ],
+  "tags": [
+    "animata",
+    "widget"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CalendarWidget",
+  "files": [
+    "calendar-widget.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "initialSelectedDate": {
+      "type": "number",
+      "label": "Initial Selected Date",
+      "default": 1
+    },
+    "initialShowEvents": {
+      "type": "boolean",
+      "label": "Initial Show Events",
+      "default": true
+    },
+    "month": {
+      "type": "number",
+      "label": "Mes",
+      "default": 3
+    },
+    "year": {
+      "type": "number",
+      "label": "Año",
+      "default": 2023
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/widget/calendar-widget",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (anshu_code)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "file-uploaders-2",
+  "title": "Subida de archivos: Base with button",
+  "description": "Subida de archivos de HyperUI (File Uploaders). Base with button",
+  "library": "hyperui",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "file-uploaders"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FileUploaders2",
+  "files": [
+    "file-uploaders-2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Upload your file(s)"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/file-uploaders",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

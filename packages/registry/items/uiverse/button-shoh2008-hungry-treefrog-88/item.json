@@ -1,0 +1,48 @@
+{
+  "name": "button-shoh2008-hungry-treefrog-88",
+  "title": "Botón Hungry Treefrog",
+  "description": "Botón de Uiverse.io creado por Shoh2008. Etiquetas: button, jelly.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "jelly"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonShoh2008HungryTreefrog88",
+  "files": [
+    "button-shoh2008-hungry-treefrog-88.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Shoh2008/hungry-treefrog-88",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Shoh2008",
+    "attribution": "From Uiverse.io by Shoh2008"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

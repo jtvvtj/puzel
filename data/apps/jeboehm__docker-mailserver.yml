@@ -1,0 +1,84 @@
+id: jeboehm__docker-mailserver
+name: docker-mailserver
+owner: jeboehm
+repo: jeboehm/docker-mailserver
+url: https://github.com/jeboehm/docker-mailserver
+homepage: https://jeboehm.github.io/docker-mailserver/
+description: Self-hosted email server with Docker/Kubernetes support. Features IMAP, SMTP, spam filtering, webmail, and web admin.
+kind: app
+platforms:
+  - web
+categories:
+  - dashboard
+  - email
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 478
+  forks: 111
+  openIssues: 2
+  pushedAt: 2026-11-14T08:27:33Z
+  createdAt: 2016-05-31T18:35:58Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Dockerfile
+    - Makefile
+    - PHP
+    - C++
+    - Sieve
+  latestRelease:
+    tag: v8.1.5
+    publishedAt: 2026-11-13T13:31:32Z
+  defaultBranch: main
+  headSha: 2763f93ad89c48cc81509b1a424136bc1f5fe00a
+  isTemplate: false
+  topics:
+    - docker-compose
+    - docker
+    - postfix
+    - dovecot
+    - roundcube
+    - mailserver
+    - integration-tests
+    - docker-mailserver
+    - rspamd
+    - alpine-linux
+    - bats
+    - imap-server
+    - mcp
+    - mcp-tools
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 6
+    deps: 4
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 8.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:02:22.119Z

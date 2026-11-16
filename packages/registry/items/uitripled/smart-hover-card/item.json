@@ -1,0 +1,55 @@
+{
+  "name": "smart-hover-card",
+  "title": "Smart Hover Card",
+  "description": "Card that detects cursor direction and reveals content from that side",
+  "library": "uitripled",
+  "categories": [
+    "cursor",
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SmartHoverCard",
+  "files": [
+    "smart-hover-card.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Tarjeta inteligente"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Pasa el cursor para descubrir el efecto de luz que sigue al puntero."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

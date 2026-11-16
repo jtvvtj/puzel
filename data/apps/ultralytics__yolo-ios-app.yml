@@ -1,0 +1,83 @@
+id: ultralytics__yolo-ios-app
+name: yolo-ios-app
+owner: ultralytics
+repo: ultralytics/yolo-ios-app
+url: https://github.com/ultralytics/yolo-ios-app
+homepage: https://apps.apple.com/app/ultralytics-yolo/id1452689527
+description: Ultralytics YOLO iOS app and Swift package for real-time Core ML inference across major computer vision tasks.
+kind: template
+platforms:
+  - ios
+categories:
+  - ecommerce
+  - productivity
+  - ai
+  - media
+stack:
+  - swiftui
+license: AGPL-3.0
+sources:
+  - open-source-ios-apps
+  - github-search
+metrics:
+  stars: 532
+  forks: 106
+  openIssues: 4
+  pushedAt: 2026-11-09T15:39:03Z
+  createdAt: 2024-02-11T16:02:29Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Python
+    - Shell
+    - Ruby
+  latestRelease:
+    tag: v8.9.23
+    publishedAt: 2026-11-08T22:55:54Z
+  defaultBranch: main
+  headSha: 547d4e9c1f5200d1d56f1256de267f7310157525
+  isTemplate: true
+  topics:
+    - app-store
+    - coreml
+    - instance-segmentation
+    - ios
+    - object-detection
+    - swift
+    - ultralytics
+    - yolo
+    - yolo11
+    - yolo26
+    - depth-estimation
+    - image-classification
+    - mobile-ai
+    - obb
+    - pose-estimation
+    - real-time-inference
+    - semantic-segmentation
+    - swiftui
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 8.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:42:19.147Z

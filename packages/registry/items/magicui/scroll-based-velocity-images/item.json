@@ -1,0 +1,43 @@
+{
+  "name": "scroll-based-velocity-images",
+  "title": "Scroll Based Velocity · images",
+  "description": "Example showing Unsplash images scrolling with speed reacting to scroll velocity.",
+  "library": "magicui",
+  "categories": [
+    "text-animation",
+    "scroll"
+  ],
+  "tags": [
+    "animado",
+    "variante",
+    "scroll-based-velocity"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "scroll-based-velocity-images.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "magicui/scroll-based-velocity"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/scroll-based-velocity",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

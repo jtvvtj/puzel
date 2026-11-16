@@ -1,0 +1,74 @@
+id: mealie-recipes__mealie
+name: mealie
+owner: mealie-recipes
+repo: mealie-recipes/mealie
+url: https://github.com/mealie-recipes/mealie
+homepage: https://docs.mealie.io
+description: Mealie is a self hosted recipe manager and meal planner with a RestAPI backend and a reactive frontend application built in Vue for a pleasant user experience for the whole family. Easily add recipes into your database by providing the url and mealie will automatically import the relevant data or add a family recipe with the UI editor
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 13893
+  forks: 1675
+  openIssues: 59
+  pushedAt: 2026-11-13T06:52:31Z
+  createdAt: 2020-12-07T01:04:17Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Vue
+    - TypeScript
+    - JavaScript
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v3.31.0
+    publishedAt: 2026-11-13T01:57:56Z
+  defaultBranch: mealie-next
+  headSha: 1624c22bf70988c7fe404ad586e2f9689f77748d
+  isTemplate: false
+  topics:
+    - meal-plans
+    - self-hosted
+    - recipe-manager
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 0
+    total: 6
+    deps: 1547
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 20.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:27:41.849Z

@@ -1,0 +1,50 @@
+{
+  "name": "button-salahkarrar-thin-wombat-41",
+  "title": "Botón Thin Wombat",
+  "description": "Botón de Uiverse.io creado por Salahkarrar. Etiquetas: button, hover, light, click.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "hover",
+    "light",
+    "click"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonSalahkarrarThinWombat41",
+  "files": [
+    "button-salahkarrar-thin-wombat-41.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Click me"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Salahkarrar/thin-wombat-41",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Salahkarrar",
+    "attribution": "From Uiverse.io by Salahkarrar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

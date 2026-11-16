@@ -1,0 +1,101 @@
+id: capsoftware__cap
+name: Cap
+owner: CapSoftware
+repo: CapSoftware/Cap
+url: https://github.com/CapSoftware/Cap
+homepage: https://cap.so
+description: Open source Loom alternative. Beautiful, shareable screen recordings.
+kind: app
+platforms:
+  - web
+  - desktop
+categories: []
+stack:
+  - nextjs
+  - react
+  - solid
+  - tauri
+  - hono
+  - rust
+  - drizzle
+  - tailwind
+  - stripe
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - github-search
+  - awesome-flutter
+metrics:
+  stars: 24989
+  forks: 2346
+  openIssues: 149
+  pushedAt: 2026-11-13T20:03:58Z
+  createdAt: 2023-11-17T20:31:46Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Swift
+    - JavaScript
+    - Python
+    - MDX
+  latestRelease:
+    tag: cap-v0.6.3
+    publishedAt: 2026-11-11T22:49:35Z
+  defaultBranch: main
+  headSha: 8393446fd2a346ebdcfb8153d8cd9e0116b04fab
+  isTemplate: false
+  topics:
+    - app
+    - cap
+    - coss
+    - mac
+    - open-source
+    - oss
+    - react
+    - record
+    - screen-capture
+    - screen-recorder
+    - screenshot
+    - tauri
+    - tauri-app
+    - typescript
+    - vite
+    - solidjs
+    - loom
+    - nextjs
+    - rust
+    - nextjs15
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 39
+    deps: 1879
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 22.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:05:37.092Z

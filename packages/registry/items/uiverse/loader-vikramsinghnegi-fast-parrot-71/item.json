@@ -1,0 +1,43 @@
+{
+  "name": "loader-vikramsinghnegi-fast-parrot-71",
+  "title": "Loader Fast Parrot",
+  "description": "Loader de Uiverse.io creado por vikramsinghnegi. Etiquetas: loader, svg, ice cream.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "svg",
+    "ice cream"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderVikramsinghnegiFastParrot71",
+  "files": [
+    "loader-vikramsinghnegi-fast-parrot-71.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/vikramsinghnegi/fast-parrot-71",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "vikramsinghnegi",
+    "attribution": "From Uiverse.io by vikramsinghnegi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

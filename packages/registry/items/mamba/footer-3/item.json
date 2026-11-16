@@ -1,0 +1,47 @@
+{
+  "name": "footer-3",
+  "title": "Footer 3",
+  "description": "Footer de Mamba UI (componente footer3), con tema claro y oscuro.",
+  "library": "mamba",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "mamba-ui",
+    "tailwind",
+    "footer"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer3",
+  "files": [
+    "footer-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Getting started"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://mambaui.com/components/footer",
+    "repo": "https://github.com/Microwawe/mamba-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mamba UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,68 @@
+{
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "Casilla con etiqueta, grupo, estados inválido y deshabilitado.",
+  "library": "gluestack",
+  "categories": [
+    "toggle",
+    "form"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Checkbox",
+  "files": [
+    "checkbox.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box"
+  ],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Acepto los términos y condiciones"
+    },
+    "defaultIsChecked": {
+      "type": "boolean",
+      "label": "Marcado",
+      "default": true
+    },
+    "isInvalid": {
+      "type": "boolean",
+      "label": "Inválido",
+      "default": false
+    },
+    "color": {
+      "type": "color",
+      "label": "Color",
+      "default": "#4f46e5"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/checkbox",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

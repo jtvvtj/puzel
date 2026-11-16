@@ -1,0 +1,90 @@
+id: timwuhaotian__the-pair
+name: the-pair
+owner: timwuhaotian
+repo: timwuhaotian/the-pair
+url: https://github.com/timwuhaotian/the-pair
+homepage: https://apps.timwuhaotian.dev/apps/the-pair
+description: "Open-source AI pair programming desktop app: a read-only Mentor and an Executor agent cross-check each other's code to catch AI mistakes before they land. Bring any model — Claude, GPT, Gemini, Kimi, GLM, Qwen or local Ollama. No agent CLI needed. macOS / Windows / Linux."
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - devtools
+  - ai
+stack:
+  - react
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 389
+  forks: 32
+  openIssues: 2
+  pushedAt: 2026-11-14T02:37:57Z
+  createdAt: 2026-03-22T18:38:00Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v3.0.3
+    publishedAt: 2026-11-14T02:38:12Z
+  defaultBranch: main
+  headSha: d1cd708e20d5c9f8d6a329f76d0ec8b799180d9e
+  isTemplate: false
+  topics:
+    - ai-agents
+    - pair-programming
+    - vibe-coding
+    - claude-code
+    - codex
+    - opencode
+    - ai-code-review
+    - developer-tools
+    - multi-agent
+    - rust
+    - tauri
+    - agent-orchestration
+    - agentic-coding
+    - ai-coding
+    - ai-coding-agent
+    - ai-pair-programming
+    - code-review
+    - coding-agent
+    - desktop-app
+    - ollama
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 7.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:24.433Z

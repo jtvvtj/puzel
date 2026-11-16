@@ -1,0 +1,53 @@
+{
+  "name": "radio-saiyed-tanvir-stale-parrot-18",
+  "title": "Radio Stale Parrot",
+  "description": "Radio de Uiverse.io creado por Saiyed-Tanvir. Etiquetas: hover, glow, radio, animated, futuristic-radio-buttons, custom.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "hover",
+    "glow",
+    "radio",
+    "animated",
+    "futuristic-radio-buttons",
+    "custom"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioSaiyedTanvirStaleParrot18",
+  "files": [
+    "radio-saiyed-tanvir-stale-parrot-18.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Yes"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Saiyed-Tanvir/stale-parrot-18",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Saiyed-Tanvir",
+    "attribution": "From Uiverse.io by Saiyed-Tanvir"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

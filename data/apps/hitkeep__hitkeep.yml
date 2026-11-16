@@ -1,0 +1,92 @@
+id: hitkeep__hitkeep
+name: hitkeep
+owner: HitKeep
+repo: HitKeep/hitkeep
+url: https://github.com/HitKeep/hitkeep
+homepage: https://hitkeep.com
+description: 100% open-source, AI-native web analytics with cookieless tracking, open exports, custom domains, and SSO—self-hosted as one Go binary or managed in EU/US cloud.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ecommerce
+  - analytics
+  - ai
+  - auth
+stack:
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 106
+  forks: 11
+  openIssues: 5
+  pushedAt: 2026-11-07T07:54:18Z
+  createdAt: 2025-11-08T11:56:11Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - HTML
+    - JavaScript
+    - CSS
+    - Python
+  latestRelease:
+    tag: v2.16.1
+    publishedAt: 2026-11-02T17:26:52Z
+  defaultBranch: main
+  headSha: 34a6d0fd053f6ba3e3e53dd1b98488c42892d416
+  isTemplate: false
+  topics:
+    - analytics
+    - go
+    - ai-analytics
+    - ai-visibility
+    - analytics-dashboard
+    - conversion-analytics
+    - cookieless
+    - duckdb
+    - ecommerce-analytics
+    - google-analytics-alternative
+    - model-context-protocol
+    - open-source-analytics
+    - privacy-friendly
+    - self-hosted
+    - web-analytics
+    - website-analytics
+    - ai-native
+    - custom-domains
+    - data-sovereignty
+    - single-sign-on
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 2.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:44.614Z

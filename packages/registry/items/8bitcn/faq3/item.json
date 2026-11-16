@@ -1,0 +1,55 @@
+{
+  "name": "faq3",
+  "title": "8-bit FAQ3",
+  "description": "Searchable FAQ with categories.",
+  "library": "8bitcn",
+  "categories": [
+    "faq"
+  ],
+  "tags": [
+    "faq"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FAQ3",
+  "files": [
+    "faq3.tsx",
+    "accordion.tsx",
+    "input.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/accordion",
+    "shadcn/input"
+  ],
+  "props": {
+    "description": {
+      "type": "text",
+      "default": "Search or browse common questions"
+    },
+    "title": {
+      "type": "text",
+      "default": "Help Center"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.8bitcn.com/docs/components/faq3",
+    "repo": "https://github.com/TheOrcDev/8bitcn-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheOrcDev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

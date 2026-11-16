@@ -1,0 +1,84 @@
+id: ilhamrisky__tedi
+name: TEDI
+owner: IlhamriSKY
+repo: IlhamriSKY/TEDI
+url: https://github.com/IlhamriSKY/TEDI
+homepage: https://tedi.ilhamriski.com
+description: Terminal Director. One lightweight app, eight features, your whole dev workflow in a single window.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - ai
+stack:
+  - react
+  - tauri
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 171
+  forks: 15
+  openIssues: 0
+  pushedAt: 2026-11-11T12:33:52Z
+  createdAt: 2026-05-13T00:00:22Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - CSS
+    - NSIS
+    - Shell
+  latestRelease:
+    tag: v0.4.86
+    publishedAt: 2026-11-11T12:56:03Z
+  defaultBranch: main
+  headSha: 962ef9044978d8f813c32b2f18f3a0a65256b521
+  isTemplate: false
+  topics:
+    - ai
+    - claude-code
+    - cmd
+    - codex
+    - powershell
+    - terminal
+    - open-source
+    - opencode
+    - ai-agent
+    - code-editor
+    - rust
+    - sftp
+    - source-control
+    - ssh
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:47:53.764Z

@@ -1,0 +1,51 @@
+{
+  "name": "card-mijailvillegas-empty-otter-85",
+  "title": "Tarjeta Empty Otter",
+  "description": "Tarjeta de Uiverse.io creado por MijailVillegas. Etiquetas: cyberpunk, card, neon, futuristic, gradients.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "cyberpunk",
+    "card",
+    "neon",
+    "futuristic",
+    "gradients"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardMijailvillegasEmptyOtter85",
+  "files": [
+    "card-mijailvillegas-empty-otter-85.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Some extra Information"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/MijailVillegas/empty-otter-85",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "MijailVillegas",
+    "attribution": "From Uiverse.io by MijailVillegas"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

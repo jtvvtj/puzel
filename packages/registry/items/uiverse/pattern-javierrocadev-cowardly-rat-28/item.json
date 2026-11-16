@@ -1,0 +1,46 @@
+{
+  "name": "pattern-javierrocadev-cowardly-rat-28",
+  "title": "Patrón Cowardly Rat",
+  "description": "Patrón de Uiverse.io creado por Javierrocadev. Etiquetas: black, gradient, dark, pattern, radial, radial-gradient.",
+  "library": "uiverse",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "uiverse",
+    "black",
+    "gradient",
+    "dark",
+    "pattern",
+    "radial",
+    "radial-gradient"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PatternJavierrocadevCowardlyRat28",
+  "files": [
+    "pattern-javierrocadev-cowardly-rat-28.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Javierrocadev/cowardly-rat-28",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Javierrocadev",
+    "attribution": "From Uiverse.io by Javierrocadev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

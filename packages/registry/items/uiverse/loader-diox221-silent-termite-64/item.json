@@ -1,0 +1,42 @@
+{
+  "name": "loader-diox221-silent-termite-64",
+  "title": "Loader Silent Termite",
+  "description": "Loader de Uiverse.io creado por Diox221. Etiquetas: loader, accept call.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "accept call"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderDiox221SilentTermite64",
+  "files": [
+    "loader-diox221-silent-termite-64.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Diox221/silent-termite-64",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Diox221",
+    "attribution": "From Uiverse.io by Diox221"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

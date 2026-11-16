@@ -1,0 +1,81 @@
+{
+  "name": "masonry",
+  "title": "Masonry",
+  "description": "Componente Masonry de Dice UI.",
+  "library": "diceui",
+  "categories": [
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Masonry",
+  "files": [
+    "masonry.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "shadcn/skeleton"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "columnWidth": {
+      "type": "number",
+      "default": 200
+    },
+    "columnCount": {
+      "type": "number"
+    },
+    "maxColumnCount": {
+      "type": "number"
+    },
+    "itemHeight": {
+      "type": "number",
+      "default": 300
+    },
+    "defaultWidth": {
+      "type": "number"
+    },
+    "defaultHeight": {
+      "type": "number"
+    },
+    "overscan": {
+      "type": "number",
+      "default": 2
+    },
+    "scrollFps": {
+      "type": "number",
+      "default": 12
+    },
+    "linear": {
+      "type": "boolean",
+      "default": false
+    },
+    "asChild": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/masonry",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

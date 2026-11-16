@@ -1,0 +1,75 @@
+id: fastapi-practices__fastapi-best-architecture
+name: fastapi-best-architecture
+owner: fastapi-practices
+repo: fastapi-practices/fastapi-best-architecture
+url: https://github.com/fastapi-practices/fastapi-best-architecture
+homepage: https://docs.fba.wu-clan.cc
+description: Enterprise-level backend architecture solution with fastapi、sqlalchemy,、celery、pydantic、grafana、docker...
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - fastapi
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2619
+  forks: 394
+  openIssues: 9
+  pushedAt: 2026-11-13T03:27:37Z
+  createdAt: 2023-04-07T05:21:11Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - PLpgSQL
+    - HTML
+    - Dockerfile
+    - Mako
+    - Shell
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-11-13T03:25:08Z
+  defaultBranch: master
+  headSha: 4bd7c9f688bb952e16862a9e5161e98f86078541
+  isTemplate: true
+  topics:
+    - fastapi
+    - fba
+    - celery
+    - sqlalchemy
+    - fastapi-template
+    - grafana
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 134
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:10:00.460Z

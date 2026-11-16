@@ -1,0 +1,80 @@
+id: sredevopsorg__ghost-on-kubernetes
+name: ghost-on-kubernetes
+owner: sredevopsorg
+repo: sredevopsorg/ghost-on-kubernetes
+url: https://github.com/sredevopsorg/ghost-on-kubernetes
+homepage: https://www.sredevops.org
+description: Deploy the leading open-source publishing platform, Ghost, on Kubernetes and Docker with maximum security and efficiency using a hardened, multi-arch container image.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - analytics
+  - media
+stack:
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 89
+  forks: 24
+  openIssues: 1
+  pushedAt: 2026-11-13T10:01:12Z
+  createdAt: 2023-06-06T07:37:34Z
+  primaryLanguage: Dockerfile
+  languages:
+    - Dockerfile
+    - Go Template
+    - JavaScript
+  latestRelease:
+    tag: v6.75.0
+    publishedAt: 2026-11-07T21:25:58Z
+  defaultBranch: main
+  headSha: b1d24390bc8fced4ee552eb7bc5a914f9ae8596d
+  isTemplate: false
+  topics:
+    - ghost
+    - ghost-cms
+    - k3s
+    - k8s
+    - kubernetes
+    - container-image
+    - containers
+    - gke
+    - self-hosted
+    - distroless
+    - hardened-images
+    - ghost-blog
+    - cms
+    - deploy
+    - helm-chart
+    - kustomize
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 8.2
+  scorecardDate: 2026-11-13T01:12:46Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 2.1
+  recency: 20
+  scorecard: 12.3
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:53:46.877Z

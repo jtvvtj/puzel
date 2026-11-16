@@ -1,0 +1,40 @@
+{
+  "name": "tabs-disabled",
+  "title": "Tabs: Disabled",
+  "description": "The Disabled example from the Tabs docs.",
+  "library": "hextaui",
+  "categories": [
+    "tabs"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TabsDisabled",
+  "files": [
+    "tabs-disabled.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/tabs"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/tabs",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

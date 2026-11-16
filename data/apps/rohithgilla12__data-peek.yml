@@ -1,0 +1,80 @@
+id: rohithgilla12__data-peek
+name: data-peek
+owner: Rohithgilla12
+repo: Rohithgilla12/data-peek
+url: https://github.com/Rohithgilla12/data-peek
+homepage: https://www.datapeek.dev/
+description: A minimal, fast, database client desktop application. Built for developers who want to quickly peek at their data without the bloat.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - devtools
+stack:
+  - nextjs
+  - react
+  - electron
+  - drizzle
+  - postgres
+  - tailwind
+  - typescript
+license: NOASSERTION
+sources:
+  - github-search
+metrics:
+  stars: 1685
+  forks: 123
+  openIssues: 4
+  pushedAt: 2026-11-12T13:05:26Z
+  createdAt: 2025-11-28T09:36:04Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - HTML
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.38.0
+    publishedAt: 2026-11-05T05:52:08Z
+  defaultBranch: main
+  headSha: c41edbca3732624a21aa69ba84f9c068c046d6fb
+  isTemplate: false
+  topics:
+    - developer-tools
+    - electron
+    - typescript
+    - database-gui
+    - hacktoberfest
+    - mcp
+    - mysql
+    - postgresql
+    - sql
+    - sql-client
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:55:02.640Z

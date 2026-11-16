@@ -1,0 +1,51 @@
+{
+  "name": "card-johnnycsilva-spicy-vampirebat-51",
+  "title": "Tarjeta Spicy Vampirebat",
+  "description": "Tarjeta de Uiverse.io creado por JohnnyCSilva. Etiquetas: card, card template, product card, cool card, simplistic.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "card template",
+    "product card",
+    "cool card",
+    "simplistic"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardJohnnycsilvaSpicyVampirebat51",
+  "files": [
+    "card-johnnycsilva-spicy-vampirebat-51.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Eliminate the stress of saving money with our innovative solution. We understand that saving is something hard."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/JohnnyCSilva/spicy-vampirebat-51",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "JohnnyCSilva",
+    "attribution": "From Uiverse.io by JohnnyCSilva"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

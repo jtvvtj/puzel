@@ -1,0 +1,44 @@
+{
+  "name": "checkbox-ozgeozkaraa01-curly-rabbit-54",
+  "title": "Checkbox Curly Rabbit",
+  "description": "Checkbox de Uiverse.io creado por ozgeozkaraa01. Etiquetas: checkbox, click animation, cool checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "click animation",
+    "cool checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxOzgeozkaraa01CurlyRabbit54",
+  "files": [
+    "checkbox-ozgeozkaraa01-curly-rabbit-54.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ozgeozkaraa01/curly-rabbit-54",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ozgeozkaraa01",
+    "attribution": "From Uiverse.io by ozgeozkaraa01"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

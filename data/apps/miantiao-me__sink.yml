@@ -1,0 +1,76 @@
+id: miantiao-me__sink
+name: Sink
+owner: miantiao-me
+repo: miantiao-me/Sink
+url: https://github.com/miantiao-me/Sink
+homepage: https://Sink.Cool
+description: ⚡ A Simple, Speedy, Secure, and Serverless Link Shortener with Analytics, Running Entirely on Cloudflare.
+kind: app
+platforms:
+  - web
+categories:
+  - analytics
+stack:
+  - nuxt
+  - vue
+  - drizzle
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 7276
+  forks: 5395
+  openIssues: 19
+  pushedAt: 2026-10-27T06:01:00Z
+  createdAt: 2024-05-05T13:53:54Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v0.3.1
+    publishedAt: 2026-09-27T04:13:04Z
+  defaultBranch: master
+  headSha: 6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea
+  isTemplate: false
+  topics:
+    - cloudflare
+    - link-shortener
+    - url-shortener
+    - analytics
+    - nuxt
+    - shadcn-ui
+    - tailwindcss
+    - web-analytics
+    - bitly-alternative
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:58:21.419Z

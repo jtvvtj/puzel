@@ -1,0 +1,89 @@
+id: raunot__rewindarr
+name: rewindarr
+owner: RaunoT
+repo: RaunoT/rewindarr
+url: https://github.com/RaunoT/rewindarr
+homepage: https://rewindarr.eu
+description: Present Plex/Jellyfin user statistics and habits in a beautiful and organized manner.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - github-search
+metrics:
+  stars: 377
+  forks: 15
+  openIssues: 1
+  pushedAt: 2026-11-13T12:56:42Z
+  createdAt: 2022-12-07T07:15:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - HTML
+    - JavaScript
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v5.13.0
+    publishedAt: 2026-11-12T11:42:20Z
+  defaultBranch: develop
+  headSha: ec8ed26e0b93d2991e1d3e66270505d2acf10ddb
+  isTemplate: false
+  topics:
+    - plex
+    - tautulli
+    - nextjs
+    - react
+    - tailwind
+    - typescript
+    - docker
+    - wrapped
+    - web
+    - seerr
+    - plex-media-server
+    - plex-server
+    - self-hosted
+    - tracearr
+    - jellyfin
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 5
+    deps: 1178
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 7.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:08.729Z

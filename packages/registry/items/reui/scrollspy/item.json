@@ -1,0 +1,56 @@
+{
+  "name": "scrollspy",
+  "title": "Scrollspy",
+  "description": "Componente Scrollspy de ReUI.",
+  "library": "reui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Scrollspy",
+  "files": [
+    "scrollspy.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "offset": {
+      "type": "number"
+    },
+    "smooth": {
+      "type": "boolean"
+    },
+    "dataAttribute": {
+      "type": "text"
+    },
+    "history": {
+      "type": "boolean"
+    },
+    "throttleTime": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reui.io/docs/components/scrollspy",
+    "repo": "https://github.com/keenthemes/reui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Keenthemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

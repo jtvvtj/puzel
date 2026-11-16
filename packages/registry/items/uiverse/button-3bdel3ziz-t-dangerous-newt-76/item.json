@@ -1,0 +1,48 @@
+{
+  "name": "button-3bdel3ziz-t-dangerous-newt-76",
+  "title": "Botón Dangerous Newt",
+  "description": "Botón de Uiverse.io creado por 3bdel3ziz-T. Etiquetas: icon, animation, notification, button, rotate, light&dark, hover effect, hover button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "icon",
+    "animation",
+    "notification",
+    "button",
+    "rotate",
+    "light&dark",
+    "hover effect",
+    "hover button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "Button3bdel3zizTDangerousNewt76",
+  "files": [
+    "button-3bdel3ziz-t-dangerous-newt-76.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/3bdel3ziz-T/dangerous-newt-76",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "3bdel3ziz-T",
+    "attribution": "From Uiverse.io by 3bdel3ziz-T"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

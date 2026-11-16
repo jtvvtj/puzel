@@ -1,0 +1,86 @@
+id: wavetermdev__waveterm
+name: waveterm
+owner: wavetermdev
+repo: wavetermdev/waveterm
+url: https://github.com/wavetermdev/waveterm
+homepage: https://www.waveterm.dev
+description: An open-source, AI-integrated, cross-platform terminal for seamless workflows
+kind: app
+platforms:
+  - web
+  - desktop
+  - cli
+categories:
+  - productivity
+  - devtools
+  - ai
+stack:
+  - react
+  - electron
+  - go
+  - tailwind
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - awesome-electron
+metrics:
+  stars: 22701
+  forks: 1195
+  openIssues: 471
+  pushedAt: 2026-11-06T01:50:00Z
+  createdAt: 2022-06-08T00:26:00Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - CSS
+    - SCSS
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.14.5
+    publishedAt: 2026-04-16T16:01:54Z
+  defaultBranch: main
+  headSha: 9f1c9670d407be3b93cf090319a63ef30bf54d0e
+  isTemplate: false
+  topics:
+    - command-line
+    - developer-tools
+    - linux
+    - macos
+    - terminal
+    - windows
+    - productivity
+    - terminal-emulators
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 14
+    criticalUnfixed: 0
+    high: 39
+    total: 182
+    deps: 2257
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 22.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:34:38.341Z

@@ -1,0 +1,93 @@
+id: learningcircuit__local-deep-research
+name: local-deep-research
+owner: LearningCircuit
+repo: LearningCircuit/local-deep-research
+url: https://github.com/LearningCircuit/local-deep-research
+homepage: null
+description: ~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local & Encrypted.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - iot
+stack:
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 9579
+  forks: 922
+  openIssues: 1149
+  pushedAt: 2026-11-14T00:17:16Z
+  createdAt: 2025-02-09T15:41:32Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-11-07T20:10:39Z
+  defaultBranch: main
+  headSha: 932adf2bf233c05a74c99b522fac41cefbb2cd70
+  isTemplate: false
+  topics:
+    - academia
+    - arxiv
+    - brave
+    - deep-research
+    - local
+    - local-llm
+    - mistral
+    - pubmed
+    - research
+    - research-tool
+    - retrieval-augmented-generation
+    - searxng
+    - self-hosted
+    - local-deep-research
+    - home-automation
+    - homeserver
+    - ollama
+    - anthropic
+    - openai
+    - encryption
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.4
+  scorecardDate: 2026-11-13T23:02:50Z
+  scorecardVulns: 9
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 11
+    deps: 694
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 19
+  recency: 20
+  scorecard: 12.6
+  ci: 2
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:26:57.993Z

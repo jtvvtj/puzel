@@ -1,0 +1,78 @@
+{
+  "name": "toast",
+  "title": "Toast",
+  "description": "Notificación con acción semántica, variantes solid / outline y cierre.",
+  "library": "gluestack",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Toast",
+  "files": [
+    "toast.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Pedido confirmado"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Tu pedido #4821 llegará mañana entre 9:00 y 12:00."
+    },
+    "action": {
+      "type": "select",
+      "label": "Acción",
+      "options": [
+        "error",
+        "warning",
+        "success",
+        "info",
+        "muted"
+      ],
+      "default": "success"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "solid",
+        "outline"
+      ],
+      "default": "outline"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/toast",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

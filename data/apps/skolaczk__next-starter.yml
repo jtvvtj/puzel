@@ -1,0 +1,92 @@
+id: skolaczk__next-starter
+name: next-starter
+owner: Skolaczk
+repo: Skolaczk/next-starter
+url: https://github.com/Skolaczk/next-starter
+homepage: https://next-starter-skolaczk.vercel.app/
+description: A Next.js starter template, packed with features like TypeScript, Tailwind CSS, Next-auth, Biome, Stripe, testing tools and more. Jumpstart your project with efficiency and style.
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - auth
+stack:
+  - nextjs
+  - react
+  - drizzle
+  - postgres
+  - tailwind
+  - shadcn
+  - stripe
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1003
+  forks: 169
+  openIssues: 0
+  pushedAt: 2026-11-07T10:01:43Z
+  createdAt: 2024-01-16T16:37:59Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v2.2.0
+    publishedAt: 2026-08-09T18:25:48Z
+  defaultBranch: main
+  headSha: a4d25f24c1761a9476c81c2ef15f34b5897a0261
+  isTemplate: true
+  topics:
+    - boilerplate
+    - github-actions
+    - husky
+    - jest
+    - nextjs
+    - nextjs-starter
+    - nextjs-template
+    - react
+    - shadcn-ui
+    - snippets
+    - starter
+    - tailwind-css-template
+    - tailwindcss
+    - template
+    - typescript
+    - next-auth
+    - stripe
+    - biomejs
+    - drizzle-orm
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 9
+    deps: 692
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:44:42.270Z

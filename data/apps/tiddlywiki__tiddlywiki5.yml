@@ -1,0 +1,79 @@
+id: tiddlywiki__tiddlywiki5
+name: TiddlyWiki5
+owner: TiddlyWiki
+repo: TiddlyWiki/TiddlyWiki5
+url: https://github.com/TiddlyWiki/TiddlyWiki5
+homepage: https://tiddlywiki.com/
+description: A self-contained JavaScript wiki for the browser, Node.js, AWS Lambda etc.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - docs
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 8709
+  forks: 1257
+  openIssues: 957
+  pushedAt: 2026-11-11T09:05:02Z
+  createdAt: 2011-11-22T14:26:07Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TeX
+    - Shell
+    - CSS
+    - Batchfile
+    - HTML
+  latestRelease:
+    tag: v5.4.1
+    publishedAt: 2026-07-10T09:48:17Z
+  defaultBranch: master
+  headSha: 4215a9154d2b56721c8415f2f7f0b0aa6f655cd4
+  isTemplate: false
+  topics:
+    - tiddlywiki
+    - javascript
+    - html
+    - wiki
+    - linux
+    - windows
+    - notepad
+    - notes
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 5
+    total: 7
+    deps: 92
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 18.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -5
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:38.837Z

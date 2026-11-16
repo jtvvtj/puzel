@@ -1,0 +1,86 @@
+id: respanai__respan-gateway
+name: respan-gateway
+owner: respanai
+repo: respanai/respan-gateway
+url: https://github.com/respanai/respan-gateway
+homepage: https://respan.ai/ai-gateway
+description: Open-source LLM gateway in Rust. One endpoint for OpenAI, Anthropic, Gemini and every other vendor. Any SDK, any model, any tool.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+stack:
+  - rust
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 819
+  forks: 120
+  openIssues: 24
+  pushedAt: 2026-11-13T02:07:40Z
+  createdAt: 2026-09-25T03:58:19Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Python
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.3.0
+    publishedAt: 2026-10-25T06:27:24Z
+  defaultBranch: main
+  headSha: 48e144de4db441e8d81d77b7ac4bf6f5ef0ef152
+  isTemplate: false
+  topics:
+    - ai-agents
+    - ai-gateway
+    - anthropic
+    - gemini
+    - llm
+    - llm-gateway
+    - llm-proxy
+    - llmops
+    - mcp
+    - model-context-protocol
+    - openai
+    - realtime
+    - rust
+    - ai-proxy
+    - claude-code
+    - litellm-alternative
+    - llm-router
+    - openai-proxy
+    - openrouter-alternative
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 10.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:16.577Z

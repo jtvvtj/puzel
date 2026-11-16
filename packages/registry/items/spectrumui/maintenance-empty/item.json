@@ -1,0 +1,63 @@
+{
+  "name": "maintenance-empty",
+  "title": "Scheduled Maintenance",
+  "description": "A maintenance window with a ticking ETA, a stage rail and a notify-me field.",
+  "library": "spectrumui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MaintenanceEmpty",
+  "files": [
+    "maintenance-empty.tsx",
+    "empty-state-kit.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {
+    "panelTitle": {
+      "type": "text",
+      "default": "Reports"
+    },
+    "title": {
+      "type": "text",
+      "default": "Down for scheduled maintenance"
+    },
+    "description": {
+      "type": "text",
+      "default": "We are moving the primary database. Reads are paused, writes are queued, and nothing you submitted has been dropped."
+    },
+    "etaMinutes": {
+      "type": "number",
+      "default": 24
+    },
+    "statusLabel": {
+      "type": "text",
+      "default": "Live status page"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

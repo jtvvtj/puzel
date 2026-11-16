@@ -1,0 +1,67 @@
+id: openslides__openslides
+name: OpenSlides
+owner: OpenSlides
+repo: OpenSlides/OpenSlides
+url: https://github.com/OpenSlides/OpenSlides
+homepage: https://openslides.com
+description: The digital motion and assembly system
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - productivity
+stack: []
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 664
+  forks: 190
+  openIssues: 46
+  pushedAt: 2026-11-03T21:38:08Z
+  createdAt: 2012-07-31T20:04:39Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Makefile
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: 4.3.7
+    publishedAt: 2026-11-03T21:41:38Z
+  defaultBranch: main
+  headSha: 45e76672e485a963a8bd0e89075bce0b31496c29
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.5
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 3
+    deps: 4
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 8.3
+  ci: 0
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:28:19.458Z

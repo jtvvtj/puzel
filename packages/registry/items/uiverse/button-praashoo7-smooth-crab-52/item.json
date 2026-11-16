@@ -1,0 +1,54 @@
+{
+  "name": "button-praashoo7-smooth-crab-52",
+  "title": "Botón Smooth Crab",
+  "description": "Botón de Uiverse.io creado por Praashoo7. Etiquetas: social, twitter, instagram, button, discord, github, social media, rounded.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "social",
+    "twitter",
+    "instagram",
+    "button",
+    "discord",
+    "github",
+    "social media",
+    "rounded"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonPraashoo7SmoothCrab52",
+  "files": [
+    "button-praashoo7-smooth-crab-52.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "SOCIAL"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Praashoo7/smooth-crab-52",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Praashoo7",
+    "attribution": "From Uiverse.io by Praashoo7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

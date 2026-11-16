@@ -1,0 +1,76 @@
+id: meellm__memanga
+name: MeManga
+owner: meellm
+repo: meellm/MeManga
+url: https://github.com/meellm/MeManga
+homepage: null
+description: Automatic manga downloader with a desktop app, a power-user CLI and docker image
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+  - cli
+categories:
+  - media
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 76
+  forks: 9
+  openIssues: 84
+  pushedAt: 2026-11-13T23:09:34Z
+  createdAt: 2026-01-30T18:36:48Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Dockerfile
+    - Shell
+    - Batchfile
+  latestRelease:
+    tag: v0.4.4
+    publishedAt: 2026-10-03T19:56:07Z
+  defaultBranch: main
+  headSha: 4268b38a7cab2ea7e5a5d0612a5c15d05befb8b8
+  isTemplate: false
+  topics:
+    - ebook
+    - kindle
+    - manga
+    - manga-downloader
+    - manga-scraper
+    - self-hosted
+    - cli
+    - docker
+    - manga-reader
+    - mangadownloader
+    - mangareader
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:54:20.824Z

@@ -1,0 +1,49 @@
+{
+  "name": "checkbox-leryley-quick-eagle-99",
+  "title": "Checkbox Quick Eagle",
+  "description": "Checkbox de Uiverse.io creado por LeryLey. Etiquetas: checkbox, code, radio.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox",
+    "code",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CheckboxLeryleyQuickEagle99",
+  "files": [
+    "checkbox-leryley-quick-eagle-99.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Google Pay"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/LeryLey/quick-eagle-99",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LeryLey",
+    "attribution": "From Uiverse.io by LeryLey"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

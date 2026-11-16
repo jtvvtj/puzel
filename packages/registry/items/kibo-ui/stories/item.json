@@ -1,0 +1,53 @@
+{
+  "name": "stories",
+  "title": "Stories",
+  "description": "A composable Stories component - a carousel of individual video cards like you'd see on Facebook.",
+  "library": "kibo-ui",
+  "categories": [
+    "carousel",
+    "media",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Stories",
+  "files": [
+    "stories.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/avatar",
+    "shadcn/carousel"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "align": {
+      "type": "select",
+      "options": [
+        "start"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.kibo-ui.com/components/stories",
+    "repo": "https://github.com/shadcnblocks/kibo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Hayden Bleasel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

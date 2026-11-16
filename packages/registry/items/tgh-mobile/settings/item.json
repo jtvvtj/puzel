@@ -1,0 +1,82 @@
+{
+  "name": "settings",
+  "title": "Ajustes",
+  "description": "Ajustes agrupados estilo iOS con interruptores de gluestack, cuenta y cerrar sesión.",
+  "library": "tgh-mobile",
+  "categories": [
+    "mobile-screen",
+    "list",
+    "toggle"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "ajustes",
+    "configuración",
+    "preferencias"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Settings",
+  "files": [
+    "settings.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "tgh-mobile/kit",
+    "gluestack/switch"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Ajustes"
+    },
+    "userName": {
+      "type": "text",
+      "label": "Nombre",
+      "default": "Sofía Morales"
+    },
+    "userEmail": {
+      "type": "text",
+      "label": "Correo",
+      "default": "sofia.morales@correo.cl"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#4f46e5"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    },
+    "appVersion": {
+      "type": "text",
+      "label": "Versión",
+      "default": "3.4.1"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/tgh-mobile/settings",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tgh"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

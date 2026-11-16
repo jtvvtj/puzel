@@ -1,0 +1,90 @@
+id: bunkerity__bunkerweb
+name: bunkerweb
+owner: bunkerity
+repo: bunkerity/bunkerweb
+url: https://github.com/bunkerity/bunkerweb
+homepage: https://www.bunkerweb.io
+description: 🛡️ Open-source and cloud-native Web Application Firewall (WAF)
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 11264
+  forks: 675
+  openIssues: 111
+  pushedAt: 2026-11-13T19:08:59Z
+  createdAt: 2019-08-20T21:20:48Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - JavaScript
+    - HTML
+    - CSS
+    - Lua
+  latestRelease:
+    tag: v1.6.17
+    publishedAt: 2026-10-21T16:03:27Z
+  defaultBranch: master
+  headSha: b09e418447718dc9a7eb40158e3e12ce719bfd5f
+  isTemplate: false
+  topics:
+    - nginx
+    - modsecurity
+    - docker
+    - security
+    - dnsbl
+    - reverse-proxy
+    - hardening
+    - web-security
+    - security-tuning
+    - cybersecurity
+    - devsecops
+    - antibot
+    - letsencrypt
+    - swarm
+    - kubernetes
+    - devops
+    - hosting
+    - waf
+    - web-application-firewall
+    - waap
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 9
+    criticalUnfixed: 0
+    high: 48
+    total: 159
+    deps: 414
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 19.6
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:55.264Z

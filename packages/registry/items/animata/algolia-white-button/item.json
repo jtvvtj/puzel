@@ -1,0 +1,43 @@
+{
+  "name": "algolia-white-button",
+  "title": "Algolia White Button",
+  "description": "Algolia-inspired white search CTA with icon and hover lift.",
+  "library": "animata",
+  "categories": [
+    "button",
+    "cta",
+    "input"
+  ],
+  "tags": [
+    "animata",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AlgoliaWhiteButton",
+  "files": [
+    "algolia-white-button.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animata.design/docs/button/algolia-white-button",
+    "repo": "https://github.com/codse/animata",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Animata (harimanok_)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "css": "styles.css"
+}

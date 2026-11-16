@@ -1,0 +1,81 @@
+id: tugcantopaloglu__openclaw-dashboard
+name: openclaw-dashboard
+owner: tugcantopaloglu
+repo: tugcantopaloglu/openclaw-dashboard
+url: https://github.com/tugcantopaloglu/openclaw-dashboard
+homepage: https://github.com/tugcantopaloglu/openclaw-dashboard/releases/latest
+description: 🔐 Secure, real-time monitoring dashboard for OpenClaw AI agents. Auth, TOTP MFA, cost tracking, live feed, memory browser and more.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - analytics
+  - ai
+  - auth
+stack:
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 703
+  forks: 117
+  openIssues: 0
+  pushedAt: 2026-11-05T11:35:16Z
+  createdAt: 2026-02-10T08:52:47Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - JavaScript
+    - Shell
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v3.0.2
+    publishedAt: 2026-11-05T11:35:16Z
+  defaultBranch: main
+  headSha: 3592c28498c635cd720f218a62343b0ca2d01cfd
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude
+    - dashboard
+    - devops
+    - llm
+    - mfa
+    - monitoring
+    - nodejs
+    - openclaw
+    - raspberry-pi
+    - real-time
+    - security
+    - self-hosted
+    - sse
+    - totp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 9.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:24.384Z

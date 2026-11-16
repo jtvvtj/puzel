@@ -1,0 +1,52 @@
+{
+  "name": "data-table-02",
+  "title": "Data Table 02",
+  "description": "Revenue by product, each with a bar scaled to the top product and its share of the total.",
+  "library": "dashboardblocks",
+  "categories": [
+    "table",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DataTable2",
+  "files": [
+    "data-table-02.tsx",
+    "format.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/table"
+  ],
+  "props": {
+    "description": {
+      "type": "text"
+    },
+    "period": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

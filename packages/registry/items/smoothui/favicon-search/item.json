@@ -1,0 +1,65 @@
+{
+  "name": "favicon-search",
+  "title": "Favicon Search",
+  "description": "A keyboard-driven search field that shows each result's favicon, with a combobox listbox and highlighted matches.",
+  "library": "smoothui",
+  "categories": [
+    "input",
+    "icon"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "favicon-search.tsx",
+    "animation.ts",
+    "springs.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "emptyMessage": {
+      "type": "text"
+    },
+    "groupLabel": {
+      "type": "text"
+    },
+    "hotkey": {
+      "type": "text"
+    },
+    "loading": {
+      "type": "boolean"
+    },
+    "maxResults": {
+      "type": "number"
+    },
+    "showShortcut": {
+      "type": "boolean"
+    },
+    "value": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/favicon-search",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

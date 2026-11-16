@@ -1,0 +1,49 @@
+{
+  "name": "card-zerokaarma-wet-goat-13",
+  "title": "Tarjeta Wet Goat",
+  "description": "Tarjeta de Uiverse.io creado por ZeroKaarma. Etiquetas: card, profilecard, project-card.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "card",
+    "profilecard",
+    "project-card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardZerokaarmaWetGoat13",
+  "files": [
+    "card-zerokaarma-wet-goat-13.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Tel:(+00) 000 99999-0000"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ZeroKaarma/wet-goat-13",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ZeroKaarma",
+    "attribution": "From Uiverse.io by ZeroKaarma"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

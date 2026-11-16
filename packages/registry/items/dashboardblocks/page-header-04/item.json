@@ -1,0 +1,57 @@
+{
+  "name": "page-header-04",
+  "title": "Page Header 04",
+  "description": "A page title with its count beside it, and search and the main action on the same row.",
+  "library": "dashboardblocks",
+  "categories": [
+    "text-animation",
+    "input",
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PageHeader4",
+  "files": [
+    "page-header-04.tsx",
+    "format.ts"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "dashboardblocks/block-state",
+    "dashboardblocks/page-header",
+    "shadcn/button",
+    "shadcn/input-group"
+  ],
+  "props": {
+    "count": {
+      "type": "number"
+    },
+    "description": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14",
+  "demo": "demo.tsx"
+}

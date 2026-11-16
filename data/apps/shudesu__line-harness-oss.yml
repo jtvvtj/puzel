@@ -1,0 +1,77 @@
+id: shudesu__line-harness-oss
+name: line-harness-oss
+owner: Shudesu
+repo: Shudesu/line-harness-oss
+url: https://github.com/Shudesu/line-harness-oss
+homepage: https://the-harness.com/line-harness/
+description: "L Harness — self-hosted LINE Official Account CRM: step messaging, broadcasts, forms and reservations, with MCP and TypeScript SDK. By Shudesu (野田修一)."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - chat
+  - forms
+  - crm-erp
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 617
+  forks: 404
+  openIssues: 51
+  pushedAt: 2026-11-04T04:45:20Z
+  createdAt: 2026-03-23T01:24:17Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Python
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v0.26.1
+    publishedAt: 2026-11-01T04:29:55Z
+  defaultBranch: main
+  headSha: 1c9319a39d57a5ad361127f3a86d4e85adfab0a2
+  isTemplate: false
+  topics:
+    - cloudflare-workers
+    - crm
+    - line-official-account
+    - marketing-automation
+    - l-harness
+    - mcp
+    - mcp-server
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 9.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:32.506Z

@@ -1,0 +1,43 @@
+{
+  "name": "loader-lmickk2-lovely-fireant-30",
+  "title": "Loader Lovely Fireant",
+  "description": "Loader de Uiverse.io creado por Lmickk2. Etiquetas: loading, loader, light&dark.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loading",
+    "loader",
+    "light&dark"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderLmickk2LovelyFireant30",
+  "files": [
+    "loader-lmickk2-lovely-fireant-30.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Lmickk2/lovely-fireant-30",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Lmickk2",
+    "attribution": "From Uiverse.io by Lmickk2"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

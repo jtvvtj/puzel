@@ -1,0 +1,79 @@
+id: discourse__discourse
+name: discourse
+owner: discourse
+repo: discourse/discourse
+url: https://github.com/discourse/discourse
+homepage: https://www.discourse.org
+description: A platform for community discussion. Free, open, simple.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - social
+  - education
+stack:
+  - rails
+  - postgres
+  - typescript
+license: GPL-2.0
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 48081
+  forks: 9064
+  openIssues: 0
+  pushedAt: 2026-11-14T00:16:46Z
+  createdAt: 2013-01-12T00:25:55Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - JavaScript
+    - TypeScript
+    - SCSS
+    - HTML
+    - PLpgSQL
+  latestRelease: null
+  defaultBranch: main
+  headSha: 9daeae2a745b73533215775ebf132191ca4c5056
+  isTemplate: false
+  topics:
+    - discourse
+    - javascript
+    - rails
+    - ruby
+    - ember
+    - forum
+    - postgresql
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.2
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 15
+    deps: 1979
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 24.9
+  recency: 20
+  scorecard: 6.3
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.840Z

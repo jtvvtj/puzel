@@ -1,0 +1,45 @@
+{
+  "name": "card-souravbandyopadhyay-friendly-skunk-89",
+  "title": "Tarjeta Friendly Skunk",
+  "description": "Tarjeta de Uiverse.io creado por SouravBandyopadhyay. Etiquetas: animation, card, hover, bubble, transition.",
+  "library": "uiverse",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "uiverse",
+    "animation",
+    "card",
+    "hover",
+    "bubble",
+    "transition"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardSouravbandyopadhyayFriendlySkunk89",
+  "files": [
+    "card-souravbandyopadhyay-friendly-skunk-89.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/SouravBandyopadhyay/friendly-skunk-89",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "SouravBandyopadhyay",
+    "attribution": "From Uiverse.io by SouravBandyopadhyay"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

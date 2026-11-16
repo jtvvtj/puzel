@@ -1,0 +1,85 @@
+id: frappe__hrms
+name: hrms
+owner: frappe
+repo: frappe/hrms
+url: https://github.com/frappe/hrms
+homepage: https://frappe.io/hr
+description: Open Source HR and Payroll Software
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm-erp
+stack:
+  - vue
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 9058
+  forks: 2874
+  openIssues: 459
+  pushedAt: 2026-11-13T14:10:04Z
+  createdAt: 2022-06-08T14:45:49Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Vue
+    - HTML
+    - SCSS
+    - CSS
+  latestRelease:
+    tag: v16.53.2
+    publishedAt: 2026-11-11T03:18:04Z
+  defaultBranch: develop
+  headSha: 322b387ed7bb35cc55806a9a1e1942e3d22e952b
+  isTemplate: false
+  topics:
+    - hr
+    - hrms
+    - payroll
+    - erpnext
+    - hcm
+    - hris
+    - employee
+    - performance-management
+    - recruitment
+    - attendance
+    - leave-management
+    - shift-management
+    - exits
+    - frappe
+    - frappe-framework
+    - javascript
+    - onboarding
+    - open-source
+    - python
+    - pwa
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 18.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:09.513Z

@@ -1,0 +1,88 @@
+{
+  "name": "progress-circle",
+  "title": "Progress Circle",
+  "description": "Indicador de progreso circular SVG con contenido central.",
+  "library": "tremor",
+  "categories": [
+    "feedback",
+    "loader",
+    "chart"
+  ],
+  "tags": [
+    "tremor",
+    "dashboard"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ProgressCircle",
+  "files": [
+    "progress-circle.tsx",
+    "tremor-utils.ts"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "value": {
+      "type": "number",
+      "label": "Valor",
+      "default": 75,
+      "min": 0,
+      "max": 100
+    },
+    "radius": {
+      "type": "number",
+      "label": "Radio",
+      "default": 40,
+      "min": 10,
+      "max": 120
+    },
+    "strokeWidth": {
+      "type": "number",
+      "label": "Grosor",
+      "default": 8,
+      "min": 1,
+      "max": 30
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "default",
+        "neutral",
+        "warning",
+        "error",
+        "success"
+      ],
+      "default": "default"
+    },
+    "showAnimation": {
+      "type": "boolean",
+      "label": "Animación",
+      "default": true
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido central"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tremor.so/docs/ui/progress-circle",
+    "repo": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Tremor Labs"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

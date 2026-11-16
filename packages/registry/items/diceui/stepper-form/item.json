@@ -1,0 +1,49 @@
+{
+  "name": "stepper-form",
+  "title": "Stepper Form",
+  "description": "Variante de Stepper (Dice UI).",
+  "library": "diceui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StepperFormDemo",
+  "files": [
+    "stepper-form.tsx"
+  ],
+  "dependencies": [
+    "@hookform/resolvers",
+    "react-hook-form",
+    "sonner",
+    "zod"
+  ],
+  "registryDependencies": [
+    "diceui/stepper",
+    "shadcn/button",
+    "shadcn/form",
+    "shadcn/input",
+    "shadcn/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.diceui.com/docs/components/stepper",
+    "repo": "https://github.com/sadmann7/diceui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sadmann7"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

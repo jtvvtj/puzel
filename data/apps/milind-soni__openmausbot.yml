@@ -1,0 +1,82 @@
+id: milind-soni__openmausbot
+name: OpenMausBot
+owner: milind-soni
+repo: milind-soni/OpenMausBot
+url: https://github.com/milind-soni/OpenMausBot
+homepage: https://www.mausbot.com/
+description: Open-source Grok Bot alternative with a virtual machine that bots can use
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - ai
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+  - awesome-flutter
+metrics:
+  stars: 22187
+  forks: 3077
+  openIssues: 714
+  pushedAt: 2026-11-13T22:00:55Z
+  createdAt: 2026-08-11T18:58:55Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - MDX
+    - Shell
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.1.155
+    publishedAt: 2026-11-13T11:33:22Z
+  defaultBranch: main
+  headSha: 9f687872514a495493abfea55bae83334e75cffa
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude-code
+    - codex
+    - computer-use
+    - docker
+    - electron
+    - self-hosted
+    - typescript
+    - grok-bot
+    - grok
+    - grok-bot-alternative
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 22.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:43.395Z

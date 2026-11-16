@@ -1,0 +1,63 @@
+{
+  "name": "organic-card-small",
+  "title": "Organic Card Small",
+  "description": "Compact card with SVG silhouette, category and date, motion morph on hover, and optional link",
+  "library": "cult-ui",
+  "categories": [
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "OrganicCardSmall",
+  "files": [
+    "organic-card-small.tsx",
+    "next-image.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "image": {
+      "type": "text"
+    },
+    "imageAlt": {
+      "type": "text"
+    },
+    "category": {
+      "type": "text"
+    },
+    "date": {
+      "type": "text"
+    },
+    "title": {
+      "type": "text"
+    },
+    "href": {
+      "type": "text"
+    },
+    "surfaceColor": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.cult-ui.com/docs/components/organic-card-small",
+    "repo": "https://github.com/nolly-studio/cult-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nolly Studio"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

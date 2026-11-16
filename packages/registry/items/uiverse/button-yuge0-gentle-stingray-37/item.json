@@ -1,0 +1,48 @@
+{
+  "name": "button-yuge0-gentle-stingray-37",
+  "title": "Botón Gentle Stingray",
+  "description": "Botón de Uiverse.io creado por YUGE0. Etiquetas: button, tailwind, tailwindcss.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "tailwind",
+    "tailwindcss"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonYuge0GentleStingray37",
+  "files": [
+    "button-yuge0-gentle-stingray-37.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Send Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/YUGE0/gentle-stingray-37",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "YUGE0",
+    "attribution": "From Uiverse.io by YUGE0"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

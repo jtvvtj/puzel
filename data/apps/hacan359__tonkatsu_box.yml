@@ -1,0 +1,88 @@
+id: hacan359__tonkatsu_box
+name: tonkatsu_box
+owner: hacan359
+repo: hacan359/tonkatsu_box
+url: https://github.com/hacan359/tonkatsu_box
+homepage: https://hacan359.github.io/tonkatsu_box/
+description: Free open-source app to organize collections of retro games, movies, TV shows & anime. Track progress, rate favorites, create visual boards, share with friends. Flutter · Windows · Android · Linux · MacOS
+kind: app
+platforms:
+  - ios
+  - android
+  - server
+categories:
+  - analytics
+  - games
+stack:
+  - flutter
+  - kotlin-android
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 606
+  forks: 34
+  openIssues: 7
+  pushedAt: 2026-11-13T17:22:51Z
+  createdAt: 2026-02-03T14:33:38Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - C++
+    - CMake
+    - Shell
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v0.46.0
+    publishedAt: 2026-11-01T15:56:16Z
+  defaultBranch: main
+  headSha: 198a19e4cfee83b375f3b432c85a33c6f2f535f6
+  isTemplate: false
+  topics:
+    - android-app
+    - anime-tracker
+    - collection-manager
+    - dart
+    - flutter
+    - game-collection
+    - material-design-3
+    - media-library
+    - movie-tracker
+    - open-source
+    - retro-games
+    - riverpod
+    - sqlite
+    - steamgriddb
+    - tmdb
+    - tv-show-tracker
+    - windows-app
+    - backlog-tracker
+    - macos-app
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:35.117Z

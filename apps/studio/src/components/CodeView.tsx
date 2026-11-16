@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Check, Copy } from 'lucide-react'
+import { Check, Copy, Download, FileCode2 } from 'lucide-react'
 import { useTheme } from '@/lib/theme'
+import { cn } from '@/lib/cn'
+
+type Lang = 'tsx' | 'css' | 'json' | 'bash'
 
 let highlighterP: Promise<import('shiki').HighlighterCore> | null = null
 async function getHighlighter() {
@@ -16,7 +19,9 @@ async function getHighlighter() {
   return highlighterP
 }
 
-export function CodeView({ code, lang = 'tsx', maxHeight = 560 }: { code: string; lang?: 'tsx' | 'css' | 'json' | 'bash'; maxHeight?: number }) {
+export const langFor = (file: string): Lang => (file.endsWith('.css') ? 'css' : file.endsWith('.json') ? 'json' : file.endsWith('.sh') ? 'bash' : 'tsx')
+
+export function CodeView({ code, lang = 'tsx', maxHeight = 560, className, bare }: { code: string; lang?: Lang; maxHeight?: number; className?: string; bare?: boolean }) {
   const theme = useTheme((t) => t.theme)
   const [html, setHtml] = useState<string | null>(null)
   useEffect(() => {
@@ -27,11 +32,78 @@ export function CodeView({ code, lang = 'tsx', maxHeight = 560 }: { code: string
     }
   }, [code, lang, theme])
   return (
-    <div className="relative overflow-hidden rounded-lg border">
-      <CopyButton text={code} className="absolute top-2 right-2 z-10" />
-      <div className="overflow-auto text-[13px] [&_pre]:!bg-transparent [&_pre]:p-4" style={{ maxHeight }}>
+    <div className={cn('relative overflow-hidden', !bare && 'rounded-xl border bg-card', className)}>
+      {!bare && <CopyButton text={code} className="absolute top-2 right-2 z-10" />}
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Código fuente"
+        className="tgh-code overflow-auto text-[13px] leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset [&_pre]:!bg-transparent [&_pre]:p-4"
+        style={{ maxHeight }}
+      >
         {html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : <pre className="p-4 font-mono">{code}</pre>}
       </div>
+    </div>
+  )
+}
+
+/** Visor de varios archivos: selector + copiar/descargar + código resaltado. */
+export function CodeBrowser({ files, sources, initial, maxHeight = 600 }: { files: string[]; sources: Record<string, string>; initial?: string; maxHeight?: number }) {
+  const [active, setActive] = useState(initial ?? files[0] ?? '')
+  useEffect(() => setActive(initial ?? files[0] ?? ''), [files, initial])
+  const code = sources[active]
+  const lines = code ? code.split('\n').length : 0
+  return (
+    <div className="overflow-hidden rounded-2xl border bg-card shadow-xs">
+      <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2">
+        <div role="tablist" aria-label="Archivos" className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
+          {files.map((f) => (
+            <button
+              key={f}
+              type="button"
+              role="tab"
+              aria-selected={f === active}
+              onClick={() => setActive(f)}
+              className={cn(
+                'flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-xs transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                f === active ? 'bg-accent font-medium text-foreground' : 'text-muted-foreground',
+              )}
+            >
+              <FileCode2 className="size-3.5" />
+              {f}
+            </button>
+          ))}
+        </div>
+        {code != null && <span className="hidden text-xs text-muted-foreground tabular-nums sm:inline">{lines} líneas</span>}
+        {code != null && (
+          <button
+            type="button"
+            onClick={() => {
+              const url = URL.createObjectURL(new Blob([code], { type: 'text/plain;charset=utf-8' }))
+              const a = document.createElement('a')
+              a.href = url
+              a.download = active
+              a.click()
+              setTimeout(() => URL.revokeObjectURL(url), 1000)
+            }}
+            className="inline-flex h-7 items-center gap-1.5 rounded-md border bg-background px-2 text-xs hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            aria-label={`Descargar ${active}`}
+          >
+            <Download className="size-3.5" />
+            <span className="hidden sm:inline">Descargar</span>
+          </button>
+        )}
+        {code != null && <CopyButton text={code} className="h-7" />}
+      </div>
+      {code != null ? (
+        <CodeView code={code} lang={langFor(active)} maxHeight={maxHeight} bare />
+      ) : (
+        <div className="space-y-2 p-4" aria-busy>
+          {Array.from({ length: 8 }, (_, k) => (
+            <div key={k} className="h-3 animate-pulse rounded bg-muted" style={{ width: `${40 + ((k * 37) % 50)}%` }} />
+          ))}
+        </div>
+      )}
     </div>
   )
 }
@@ -40,14 +112,22 @@ export function CopyButton({ text, className, label }: { text: string; className
   const [ok, setOk] = useState(false)
   return (
     <button
-      className={'inline-flex items-center gap-1.5 rounded-md border bg-background/90 px-2 py-1 text-xs hover:bg-accent ' + (className ?? '')}
+      type="button"
+      className={cn(
+        'inline-flex items-center gap-1.5 rounded-md border bg-background/90 px-2 py-1 text-xs backdrop-blur transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+        className,
+      )}
+      aria-label={label ?? 'Copiar al portapapeles'}
       onClick={async () => {
-        await navigator.clipboard.writeText(text)
-        setOk(true)
-        setTimeout(() => setOk(false), 1200)
+        try {
+          await navigator.clipboard.writeText(text)
+          setOk(true)
+          setTimeout(() => setOk(false), 1400)
+        } catch {}
       }}
     >
-      {ok ? <Check className="size-3.5" /> : <Copy className="size-3.5" />} {label ?? (ok ? 'Copiado' : 'Copiar')}
+      {ok ? <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="size-3.5" />}
+      <span aria-live="polite">{label ?? (ok ? 'Copiado' : 'Copiar')}</span>
     </button>
   )
 }

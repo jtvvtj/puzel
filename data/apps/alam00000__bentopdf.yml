@@ -1,0 +1,94 @@
+id: alam00000__bentopdf
+name: bentopdf
+owner: alam00000
+repo: alam00000/bentopdf
+url: https://github.com/alam00000/bentopdf
+homepage: https://bentopdf.com/
+description: The Privacy First PDF Toolkit
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - vue
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 16362
+  forks: 1461
+  openIssues: 124
+  pushedAt: 2026-11-12T21:49:26Z
+  createdAt: 2025-10-12T13:30:08Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Fluent
+    - TypeScript
+    - HTML
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v2.8.11
+    publishedAt: 2026-10-31T11:31:39Z
+  defaultBranch: main
+  headSha: cc97429413ee13fa977d18627003b9b69e1787e6
+  isTemplate: false
+  topics:
+    - jpgtopdf
+    - pdf
+    - pdf-converter
+    - pdf-generation
+    - pdf-viewer
+    - hacktoberfest
+    - javascript
+    - pdffiller
+    - privacy
+    - toolkit
+    - typescript
+    - adobe-acrobat
+    - pdf-editor
+    - pdf-viewer-component
+    - pdfjs
+    - self-hosted
+    - pdf-tools
+    - docker
+    - pdf-ocr
+    - self-hosting
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 11
+    total: 35
+    deps: 956
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 21
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:51.251Z

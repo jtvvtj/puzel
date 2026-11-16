@@ -1,0 +1,48 @@
+{
+  "name": "form-zombie223-soft-rabbit-58",
+  "title": "Formulario Soft Rabbit",
+  "description": "Formulario de Uiverse.io creado por zombie223. Etiquetas: login, form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "login",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormZombie223SoftRabbit58",
+  "files": [
+    "form-zombie223-soft-rabbit-58.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "submit"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/zombie223/soft-rabbit-58",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "zombie223",
+    "attribution": "From Uiverse.io by zombie223"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

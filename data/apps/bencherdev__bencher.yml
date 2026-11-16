@@ -1,0 +1,79 @@
+id: bencherdev__bencher
+name: bencher
+owner: bencherdev
+repo: bencherdev/bencher
+url: https://github.com/bencherdev/bencher
+homepage: https://bencher.dev
+description: 🐰 Bencher - Continuous Benchmarking
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - rust
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 929
+  forks: 42
+  openIssues: 147
+  pushedAt: 2026-11-13T23:00:28Z
+  createdAt: 2020-07-25T09:54:21Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - MDX
+    - TypeScript
+    - Astro
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v0.6.16
+    publishedAt: 2026-10-31T03:52:47Z
+  defaultBranch: main
+  headSha: 15974c3699481171a75010458823ee5acd1e9cd8
+  isTemplate: false
+  topics:
+    - benchmark
+    - ci
+    - performance
+    - continuous-benchmarking
+    - cd
+    - ci-cd
+    - code-quality
+    - benchmarking
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 22
+    deps: 1961
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 7.7
+  ci: 2
+  license: 3
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:51.251Z

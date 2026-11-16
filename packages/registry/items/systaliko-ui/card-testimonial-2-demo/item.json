@@ -1,0 +1,41 @@
+{
+  "name": "card-testimonial-2-demo",
+  "title": "Card Testimonial Demo",
+  "description": "Demo showing Card Testimonial Component.",
+  "library": "systaliko-ui",
+  "categories": [
+    "testimonial",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CardTestimonial2Demo",
+  "files": [
+    "card-testimonial-2-demo.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "systaliko-ui/card-testimonial"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,72 @@
+id: hakimel__reveal.js
+name: reveal.js
+owner: hakimel
+repo: hakimel/reveal.js
+url: https://github.com/hakimel/reveal.js
+homepage: https://revealjs.com
+description: The HTML Presentation Framework
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 72570
+  forks: 17025
+  openIssues: 813
+  pushedAt: 2026-09-30T19:38:13Z
+  createdAt: 2011-06-07T18:54:22Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - TypeScript
+    - SCSS
+    - CSS
+  latestRelease:
+    tag: 6.0.2
+    publishedAt: 2026-09-10T15:41:21Z
+  defaultBranch: master
+  headSha: e240e175232fa2de660a02bc0d7bf5f655b159bb
+  isTemplate: false
+  topics:
+    - presentations
+    - slides
+    - slideshow
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.4
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 18
+    total: 42
+    deps: 415
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 25
+  recency: 16
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:35.257Z

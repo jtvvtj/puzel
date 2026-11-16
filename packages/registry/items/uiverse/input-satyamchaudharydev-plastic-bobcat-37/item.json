@@ -1,0 +1,41 @@
+{
+  "name": "input-satyamchaudharydev-plastic-bobcat-37",
+  "title": "Campo Plastic Bobcat",
+  "description": "Campo de Uiverse.io creado por satyamchaudharydev. Etiquetas: input.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "InputSatyamchaudharydevPlasticBobcat37",
+  "files": [
+    "input-satyamchaudharydev-plastic-bobcat-37.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/satyamchaudharydev/plastic-bobcat-37",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "satyamchaudharydev",
+    "attribution": "From Uiverse.io by satyamchaudharydev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

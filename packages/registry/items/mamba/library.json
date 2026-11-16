@@ -1,0 +1,9 @@
+{
+  "library": "mamba",
+  "title": "Mamba UI",
+  "url": "https://mambaui.com",
+  "repo": "https://github.com/Microwawe/mamba-ui",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Componentes y plantillas de Mamba UI (Angular + Tailwind v3) aplanados a HTML estático y convertidos a JSX con @tgh/html2jsx. Tema claro/oscuro con la paleta original (primario violeta) vía clases dark:, clases portadas a Tailwind v4."
+}

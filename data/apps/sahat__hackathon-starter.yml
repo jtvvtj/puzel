@@ -1,0 +1,71 @@
+id: sahat__hackathon-starter
+name: hackathon-starter
+owner: sahat
+repo: sahat/hackathon-starter
+url: https://github.com/sahat/hackathon-starter
+homepage: null
+description: A boilerplate for Node.js web applications
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - auth
+stack:
+  - express
+  - mongodb
+  - stripe
+license: MIT
+sources:
+  - github-search
+  - awesome-saas-boilerplates
+metrics:
+  stars: 35261
+  forks: 8103
+  openIssues: 3
+  pushedAt: 2026-11-13T13:36:33Z
+  createdAt: 2013-11-13T17:24:12Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Pug
+    - HTML
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: 10.0.0
+    publishedAt: 2026-02-09T07:47:58Z
+  defaultBranch: master
+  headSha: e735ca8f29d18158b7553244d4e6625ef7eaa383
+  isTemplate: false
+  topics:
+    - hackathon
+    - boilerplate
+    - oauth2
+    - nodejs
+    - starter-kit
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.1
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 23.7
+  recency: 20
+  scorecard: 7.7
+  ci: 0
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:51:28.189Z

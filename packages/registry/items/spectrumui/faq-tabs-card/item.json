@@ -1,0 +1,54 @@
+{
+  "name": "faq-tabs-card",
+  "title": "FAQ Tabs Card",
+  "description": "A tabbed FAQ card with animated accordion answers and a support footer.",
+  "library": "spectrumui",
+  "categories": [
+    "footer",
+    "faq",
+    "tabs"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FAQTabsCard",
+  "files": [
+    "faq-tabs-card.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "defaultTab": {
+      "type": "number",
+      "default": 0
+    },
+    "defaultOpenIndex": {
+      "type": "number",
+      "default": 0
+    },
+    "footerLabel": {
+      "type": "text",
+      "default": "Contact Support"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.spectrumhq.in",
+    "repo": "https://github.com/arihantcodes/spectrum-ui",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Arihant Jain"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,71 @@
+id: noandrea__geo2tz
+name: geo2tz
+owner: noandrea
+repo: noandrea/geo2tz
+url: https://github.com/noandrea/geo2tz
+homepage: null
+description: A self-hostable REST-like API to get the time zone from geo coordinates
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 99
+  forks: 16
+  openIssues: 0
+  pushedAt: 2026-11-06T10:36:08Z
+  createdAt: 2020-05-06T08:51:22Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v2.13.0
+    publishedAt: 2026-11-06T10:36:08Z
+  defaultBranch: main
+  headSha: a8f6cbccdd0a41f76a936fcf64cd305f7c079b64
+  isTemplate: false
+  topics:
+    - geo
+    - timezones
+    - api
+    - rest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5.2
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 31
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 2.5
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:34.456Z

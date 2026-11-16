@@ -1,0 +1,43 @@
+{
+  "name": "loader-dhruv465-stupid-starfish-42",
+  "title": "Loader Stupid Starfish",
+  "description": "Loader de Uiverse.io creado por dhruv465. Etiquetas: loader, animated, circle loader.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "loader",
+    "animated",
+    "circle loader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderDhruv465StupidStarfish42",
+  "files": [
+    "loader-dhruv465-stupid-starfish-42.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/dhruv465/stupid-starfish-42",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "dhruv465",
+    "attribution": "From Uiverse.io by dhruv465"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

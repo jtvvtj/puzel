@@ -1,0 +1,91 @@
+id: maxfield-allison__dnsweaver
+name: dnsweaver
+owner: maxfield-allison
+repo: maxfield-allison/dnsweaver
+url: https://github.com/maxfield-allison/dnsweaver
+homepage: https://maxfield-allison.github.io/dnsweaver/
+description: Automatic DNS records for containers, VMs & clusters. Seven sources (Traefik, Caddy, nginx-proxy, native labels, Kubernetes, Proxmox VE, Incus) and twelve DNS providers including Technitium, Pi-hole and AdGuard Home. Split-horizon out of the box. external-dns for the homelab.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 222
+  forks: 23
+  openIssues: 3
+  pushedAt: 2026-11-12T19:29:29Z
+  createdAt: 2026-01-07T17:16:44Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Python
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v3.3.2
+    publishedAt: 2026-11-12T20:03:14Z
+  defaultBranch: main
+  headSha: d25a01be5237e50b7148a15818c957432d51ea9a
+  isTemplate: false
+  topics:
+    - devops
+    - dns
+    - docker
+    - go
+    - homelab
+    - technitium
+    - traefik
+    - cloudflare
+    - helm
+    - k8s
+    - kubernetes
+    - proxmox
+    - automation
+    - incus
+    - selfhosted
+    - dns-automation
+    - adguard
+    - external-dns
+    - ingress
+    - pihole
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 11
+    deps: 92
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 5.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:04:04.814Z

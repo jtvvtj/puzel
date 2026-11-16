@@ -1,0 +1,82 @@
+id: owncloud__ocis
+name: ocis
+owner: owncloud
+repo: owncloud/ocis
+url: https://github.com/owncloud/ocis
+homepage: https://doc.owncloud.com/ocis/
+description: ":atom_symbol: ownCloud Infinite Scale"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - files
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 2189
+  forks: 288
+  openIssues: 559
+  pushedAt: 2026-11-13T18:40:43Z
+  createdAt: 2019-08-15T09:15:18Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Gherkin
+    - Vue
+    - PHP
+    - Shell
+  latestRelease:
+    tag: v8.2.3
+    publishedAt: 2026-11-06T14:01:12Z
+  defaultBranch: master
+  headSha: a20522dba44e2d4b7801eee2e05dbdb126977c0f
+  isTemplate: false
+  topics:
+    - reva
+    - ocis
+    - file-sharing
+    - file-sync
+    - go
+    - infinite-scale
+    - owncloud
+    - self-hosted
+    - server
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.7
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 10
+    criticalUnfixed: 0
+    high: 24
+    total: 160
+    deps: 2018
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 13.7
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:22.357Z

@@ -1,0 +1,48 @@
+{
+  "name": "badges-3",
+  "title": "Badge: Base with dismiss",
+  "description": "Badge de HyperUI (Badges). Removable badges with close button for tags and filters",
+  "library": "hyperui",
+  "categories": [
+    "badge"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "badges"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Badges3",
+  "files": [
+    "badges-3.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Remove badge"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/badges",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

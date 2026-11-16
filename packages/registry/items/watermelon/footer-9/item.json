@@ -1,0 +1,57 @@
+{
+  "name": "footer-9",
+  "title": "Footer 9",
+  "description": "Componente Footer 9 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "footer"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer9",
+  "files": [
+    "footer-9.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/separator"
+  ],
+  "props": {
+    "heading": {
+      "type": "text"
+    },
+    "email": {
+      "type": "text"
+    },
+    "emailHref": {
+      "type": "text"
+    },
+    "backgroundImage": {
+      "type": "color"
+    },
+    "copyright": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-15"
+}

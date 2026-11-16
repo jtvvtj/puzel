@@ -1,0 +1,70 @@
+id: docker__awesome-compose
+name: awesome-compose
+owner: docker
+repo: docker/awesome-compose
+url: https://github.com/docker/awesome-compose
+homepage: https://docs.docker.com/compose/
+description: Awesome Docker Compose samples
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - typescript
+  - docker
+license: CC0-1.0
+sources:
+  - github-search
+metrics:
+  stars: 46698
+  forks: 8343
+  openIssues: 109
+  pushedAt: 2026-11-14T00:46:37Z
+  createdAt: 2020-02-13T08:51:42Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - Dockerfile
+    - Rust
+    - TypeScript
+    - Java
+    - Python
+  latestRelease: null
+  defaultBranch: master
+  headSha: 30f4b7f6a6c3b0c0ecf4d4efb0de203c48d11562
+  isTemplate: false
+  topics:
+    - awesome-list
+    - awesome
+    - docker-compose
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 19
+    criticalUnfixed: 0
+    high: 144
+    total: 328
+    deps: 1997
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 24.8
+  recency: 20
+  scorecard: 8.4
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:44.552Z

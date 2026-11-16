@@ -1,0 +1,42 @@
+{
+  "name": "input-ahmedyasserdev-funny-treefrog-48",
+  "title": "Campo Funny Treefrog",
+  "description": "Campo de Uiverse.io creado por ahmedyasserdev. Etiquetas: input, search, input effect.",
+  "library": "uiverse",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "input",
+    "search",
+    "input effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputAhmedyasserdevFunnyTreefrog48",
+  "files": [
+    "input-ahmedyasserdev-funny-treefrog-48.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ahmedyasserdev/funny-treefrog-48",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ahmedyasserdev",
+    "attribution": "From Uiverse.io by ahmedyasserdev"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

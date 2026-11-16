@@ -1,0 +1,82 @@
+id: tagspaces__tagspaces
+name: tagspaces
+owner: tagspaces
+repo: tagspaces/tagspaces
+url: https://github.com/tagspaces/tagspaces
+homepage: https://www.tagspaces.org
+description: TagSpaces is an offline, open source, document manager with tagging support
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - docs
+stack:
+  - react
+  - electron
+  - express
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 5379
+  forks: 512
+  openIssues: 79
+  pushedAt: 2026-11-13T10:58:52Z
+  createdAt: 2012-11-23T17:25:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Shell
+    - Java
+    - Swift
+  latestRelease:
+    tag: v6.14.3
+    publishedAt: 2026-10-13T16:05:03Z
+  defaultBranch: develop
+  headSha: f2fa05c210d9545c5c4c58c31407e660c800d790
+  isTemplate: false
+  topics:
+    - tagspaces
+    - electron
+    - javascript
+    - note-taking
+    - open-source
+    - self-hosting
+    - offline-first
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.5
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 31
+    total: 89
+    deps: 2085
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 16.9
+  recency: 20
+  scorecard: 6.8
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:24.801Z

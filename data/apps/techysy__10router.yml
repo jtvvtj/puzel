@@ -1,0 +1,76 @@
+id: techysy__10router
+name: 10router
+owner: techysy
+repo: techysy/10router
+url: https://github.com/techysy/10router
+homepage: null
+description: 10Router — local AI routing gateway & dashboard · npm i -g @techysy/10router
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - dashboard
+  - ai
+stack:
+  - nextjs
+  - react
+  - express
+  - tailwind
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 108
+  forks: 20
+  openIssues: 5
+  pushedAt: 2026-11-13T16:59:07Z
+  createdAt: 2026-08-21T08:38:52Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+    - CSS
+    - PowerShell
+    - Python
+    - HTML
+  latestRelease:
+    tag: v1.7.1
+    publishedAt: 2026-11-11T14:56:25Z
+  defaultBranch: main
+  headSha: 1fe5f80a8b38ebda65f10ccbad7cdf1e5452ec77
+  isTemplate: false
+  topics:
+    - ai-gateway
+    - ai-router
+    - claude-code
+    - codex
+    - proxy
+    - self-hosted
+    - token-saver
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 2.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:57:48.402Z

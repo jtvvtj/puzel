@@ -1,0 +1,48 @@
+{
+  "name": "button-sahilxkhadka-rotten-grasshopper-44",
+  "title": "Botón Rotten Grasshopper",
+  "description": "Botón de Uiverse.io creado por sahilxkhadka. Etiquetas: button, download, button hover effect.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "button",
+    "download",
+    "button hover effect"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonSahilxkhadkaRottenGrasshopper44",
+  "files": [
+    "button-sahilxkhadka-rotten-grasshopper-44.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Download"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sahilxkhadka/rotten-grasshopper-44",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sahilxkhadka",
+    "attribution": "From Uiverse.io by sahilxkhadka"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,90 @@
+id: typemill__typemill
+name: typemill
+owner: typemill
+repo: typemill/typemill
+url: https://github.com/typemill/typemill
+homepage: https://typemill.net
+description: Typemill is a flat-file CMS based on Markdown and designed for informational websites like documentation, manuals, and handbooks.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - blog-cms
+  - docs
+stack:
+  - tailwind
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 623
+  forks: 76
+  openIssues: 51
+  pushedAt: 2026-11-05T13:21:37Z
+  createdAt: 2017-04-12T21:01:11Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - PHP
+    - Twig
+    - CSS
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v2.28.2
+    publishedAt: 2026-11-05T13:23:58Z
+  defaultBranch: v2.x
+  headSha: 632673616874ba0f7fe513cc5c61cd4a7f4efa1e
+  isTemplate: false
+  topics:
+    - manuals
+    - docs
+    - documentation
+    - ebooks
+    - publication
+    - self-hosted
+    - websites
+    - epub-generation
+    - pdf-generation
+    - cms
+    - handbooks
+    - documentation-tool
+    - flat-file
+    - helpauthoring
+    - markdown
+    - technical-writing
+    - userguides
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 1
+    deps: 97
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 9.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:32:44.619Z

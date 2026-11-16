@@ -1,0 +1,51 @@
+{
+  "name": "footer-3",
+  "title": "Footer 3",
+  "description": "Footer 3 variant for block.",
+  "library": "uiable",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "footer"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer3",
+  "files": [
+    "footer-3.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "theme": {
+      "type": "select",
+      "options": [
+        "clean",
+        "gradient-card"
+      ]
+    },
+    "brandName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiable.com",
+    "repo": "https://github.com/codedthemes/uiable",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "CodedThemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

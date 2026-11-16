@@ -1,0 +1,41 @@
+{
+  "name": "switch-amit-dasit-rotten-rat-40",
+  "title": "Interruptor Rotten Rat",
+  "description": "Interruptor de Uiverse.io creado por AmIt-DasIT. Etiquetas: switch.",
+  "library": "uiverse",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "uiverse",
+    "switch"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwitchAmitDasitRottenRat40",
+  "files": [
+    "switch-amit-dasit-rotten-rat-40.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AmIt-DasIT/rotten-rat-40",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AmIt-DasIT",
+    "attribution": "From Uiverse.io by AmIt-DasIT"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

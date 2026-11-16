@@ -1,0 +1,99 @@
+id: alexandrosnt__reach
+name: Reach
+owner: alexandrosnt
+repo: alexandrosnt/Reach
+url: https://github.com/alexandrosnt/Reach
+homepage: null
+description: A modern, cross-platform SSH client and remote server management tool. Tabbed terminals, SFTP file browser, port forwarding, system monitoring, AI assistant, encrypted vault, Ansible & OpenTofu automation, serial console. Free and open-source PuTTY/MobaXterm/Termius alternative for Windows, macOS, Linux & Android. Built with Rust + Tauri.
+kind: app
+platforms:
+  - web
+  - android
+  - desktop
+categories:
+  - dashboard
+  - analytics
+  - ai
+stack:
+  - sveltekit
+  - svelte
+  - tauri
+  - rust
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 135
+  forks: 16
+  openIssues: 0
+  pushedAt: 2026-11-13T19:36:06Z
+  createdAt: 2026-02-04T19:09:32Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Svelte
+    - TypeScript
+    - JavaScript
+    - Kotlin
+    - CSS
+  latestRelease:
+    tag: v0.9.1
+    publishedAt: 2026-11-13T20:11:21Z
+  defaultBranch: main
+  headSha: 70c5185cfce63fe6a585e7c42ea5d10b6698ba1e
+  isTemplate: false
+  topics:
+    - ansible
+    - cross-platform
+    - devops
+    - encrypted-vault
+    - infrastructure-as-code
+    - port-forwarding
+    - putty-alternative
+    - remote-management
+    - rust
+    - serial-terminal
+    - server-monitoring
+    - sftp
+    - sftp-client
+    - ssh
+    - ssh-client
+    - ssh-tunnel
+    - svelte
+    - sysadmin
+    - tauri
+    - terminal-emulator
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 16
+    deps: 1556
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:48:35.720Z

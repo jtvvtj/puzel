@@ -1,0 +1,87 @@
+{
+  "name": "border-beam",
+  "title": "Border Beam",
+  "description": "A BorderBeam component for SmoothUI.",
+  "library": "smoothui",
+  "categories": [
+    "background",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "border-beam.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "smoothui/smooth-button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "beams": {
+      "type": "number",
+      "default": 1
+    },
+    "borderWidth": {
+      "type": "number",
+      "default": 1
+    },
+    "colorFrom": {
+      "type": "color",
+      "default": "var(--color-brand)"
+    },
+    "colorTo": {
+      "type": "color",
+      "default": "var(--color-brand-light)"
+    },
+    "delay": {
+      "type": "number",
+      "default": 0
+    },
+    "duration": {
+      "type": "number",
+      "default": 6
+    },
+    "pauseOnHover": {
+      "type": "boolean",
+      "default": false
+    },
+    "reverse": {
+      "type": "boolean",
+      "default": false
+    },
+    "size": {
+      "type": "number",
+      "default": 72
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://smoothui.dev/docs/components/border-beam",
+    "repo": "https://github.com/educlopez/smoothui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Eduardo Calvo"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

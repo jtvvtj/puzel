@@ -1,0 +1,88 @@
+id: medusajs__medusa
+name: medusa
+owner: medusajs
+repo: medusajs/medusa
+url: https://github.com/medusajs/medusa
+homepage: https://medusajs.com
+description: The world's most flexible commerce platform for agents and developers
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ecommerce
+  - ai
+stack:
+  - react
+  - express
+  - tailwind
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - top
+  - awesome-selfhosted
+  - github-search
+metrics:
+  stars: 37228
+  forks: 5520
+  openIssues: 83
+  pushedAt: 2026-11-13T16:02:37Z
+  createdAt: 2020-01-18T13:39:04Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Python
+    - Handlebars
+    - CSS
+  latestRelease:
+    tag: v2.22.7
+    publishedAt: 2026-11-13T12:27:45Z
+  defaultBranch: develop
+  headSha: 01de0be27a7c228795d5cfc31662ca144781fbfc
+  isTemplate: false
+  topics:
+    - nodejs
+    - medusa
+    - commerce
+    - e-commerce
+    - react
+    - ecommerce
+    - javascript
+    - typescript
+    - framework
+    - ai-coding
+    - ai-tools
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.3
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 47
+    total: 99
+    deps: 3598
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 23.9
+  recency: 20
+  scorecard: 8
+  ci: 2
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:22:41.662Z

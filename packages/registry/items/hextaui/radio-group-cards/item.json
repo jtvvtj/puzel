@@ -1,0 +1,41 @@
+{
+  "name": "radio-group-cards",
+  "title": "Radio group: Cards",
+  "description": "The Cards example from the Radio group docs.",
+  "library": "hextaui",
+  "categories": [
+    "toggle",
+    "card"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadioGroupCards",
+  "files": [
+    "radio-group-cards.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/radio-group"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/radio-group",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

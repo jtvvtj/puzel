@@ -1,0 +1,71 @@
+id: mastodon__mastodon-ios
+name: mastodon-ios
+owner: mastodon
+repo: mastodon/mastodon-ios
+url: https://github.com/mastodon/mastodon-ios
+homepage: https://app.joinmastodon.org/ios
+description: Official iOS app for Mastodon
+kind: app
+platforms:
+  - ios
+categories:
+  - social
+  - productivity
+stack:
+  - swiftui
+license: GPL-3.0
+sources:
+  - top
+  - open-source-ios-apps
+metrics:
+  stars: 2283
+  forks: 309
+  openIssues: 311
+  pushedAt: 2026-11-13T04:21:04Z
+  createdAt: 2021-01-25T11:01:58Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Ruby
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: "2026.07"
+    publishedAt: 2026-08-21T15:29:12Z
+  defaultBranch: develop
+  headSha: 0dd671674e157dc36ad7c061ced2c4c819d3760f
+  isTemplate: false
+  topics:
+    - ios
+    - mastodon
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 4
+    total: 15
+    deps: 93
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 13.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -4
+tier: T0
+top: true
+updatedAt: 2026-11-14T00:23:17.282Z

@@ -1,0 +1,53 @@
+{
+  "name": "sonner",
+  "title": "Sonner",
+  "description": "An opinionated toast component with neubrutalism styling",
+  "library": "boldkit",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Toaster",
+  "files": [
+    "sonner.tsx",
+    "use-theme.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "select",
+      "options": [
+        "group-[.toast]:font-black group-[.toast]:uppercase group-[.toast]:tracking-wide"
+      ]
+    },
+    "description": {
+      "type": "select",
+      "options": [
+        "group-[.toast]:text-muted-foreground group-[.toast]:font-medium"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://boldkit.dev/components/sonner",
+    "repo": "https://github.com/ANIBIT14/boldkit",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "BoldKit"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

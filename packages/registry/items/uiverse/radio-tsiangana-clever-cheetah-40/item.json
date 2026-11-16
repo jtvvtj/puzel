@@ -1,0 +1,44 @@
+{
+  "name": "radio-tsiangana-clever-cheetah-40",
+  "title": "Radio Clever Cheetah",
+  "description": "Radio de Uiverse.io creado por Tsiangana. Etiquetas: futuristic, animated, futuristic-radio-buttons.",
+  "library": "uiverse",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "futuristic",
+    "animated",
+    "futuristic-radio-buttons"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioTsianganaCleverCheetah40",
+  "files": [
+    "radio-tsiangana-clever-cheetah-40.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Tsiangana/clever-cheetah-40",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Tsiangana",
+    "attribution": "From Uiverse.io by Tsiangana"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

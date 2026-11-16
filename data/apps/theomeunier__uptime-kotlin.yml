@@ -1,0 +1,79 @@
+id: theomeunier__uptime-kotlin
+name: uptime-kotlin
+owner: TheoMeunier
+repo: TheoMeunier/uptime-kotlin
+url: https://github.com/TheoMeunier/uptime-kotlin
+homepage: https://uptime-kotlin.com
+description: Self-hosted uptime monitoring for HTTP, TCP, DNS, databases, Kafka and more, with public status pages and a worker-based cluster mode.
+kind: app
+platforms:
+  - web
+  - android
+  - server
+categories:
+  - analytics
+stack:
+  - react
+  - kotlin-android
+  - typescript
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 63
+  forks: 0
+  openIssues: 5
+  pushedAt: 2026-11-13T20:30:53Z
+  createdAt: 2025-12-08T16:24:50Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - TypeScript
+    - CSS
+    - PLpgSQL
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v1.6.3
+    publishedAt: 2026-11-13T20:33:31Z
+  defaultBranch: main
+  headSha: c26d7d1f226b8a0e1d8032209e9121ab8de1f3ad
+  isTemplate: false
+  topics:
+    - monitoring
+    - uptime-monitor
+    - docker
+    - monitor
+    - monitoring-tool
+    - self-hosted
+    - kotlin
+    - quarkus
+    - react
+    - status-page
+    - uptime-kuma-alternative
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 0.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:13.025Z

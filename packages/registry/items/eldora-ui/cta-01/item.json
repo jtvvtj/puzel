@@ -1,0 +1,43 @@
+{
+  "name": "cta-01",
+  "title": "CTA 01",
+  "description": "CTA with heading, grid background, and animated side lines.",
+  "library": "eldora-ui",
+  "categories": [
+    "cta"
+  ],
+  "tags": [
+    "block"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "cta-01.tsx",
+    "cta.tsx",
+    "next-link.tsx"
+  ],
+  "dependencies": [
+    "motion/react",
+    "next-themes"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 640,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.eldoraui.site/blocks",
+    "repo": "https://github.com/karthikmudunuri/eldoraui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Karthikeya Varma Mudunuri"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

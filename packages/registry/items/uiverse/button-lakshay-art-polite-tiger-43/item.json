@@ -1,0 +1,52 @@
+{
+  "name": "button-lakshay-art-polite-tiger-43",
+  "title": "Botón Polite Tiger",
+  "description": "Botón de Uiverse.io creado por Lakshay-art. Etiquetas: simple, animation, button, transition, click animation, bounce animation.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "animation",
+    "button",
+    "transition",
+    "click animation",
+    "bounce animation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonLakshayArtPoliteTiger43",
+  "files": [
+    "button-lakshay-art-polite-tiger-43.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Message"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/Lakshay-art/polite-tiger-43",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Lakshay-art",
+    "attribution": "From Uiverse.io by Lakshay-art"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

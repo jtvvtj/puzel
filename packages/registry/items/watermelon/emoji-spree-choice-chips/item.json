@@ -1,0 +1,41 @@
+{
+  "name": "emoji-spree-choice-chips",
+  "title": "Emoji Spree Choice Chips",
+  "description": "A playful multi-select component with exploding emoji particles and smooth spring animations.",
+  "library": "watermelon",
+  "categories": [
+    "background",
+    "input",
+    "badge"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EmojiSpreeChips",
+  "files": [
+    "emoji-spree-choice-chips.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

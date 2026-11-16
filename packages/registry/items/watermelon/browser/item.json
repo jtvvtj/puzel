@@ -1,0 +1,98 @@
+{
+  "name": "browser",
+  "title": "Browser",
+  "description": "Componente Browser de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Browser",
+  "files": [
+    "browser.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/input",
+    "watermelon/separator"
+  ],
+  "props": {
+    "image": {
+      "type": "text"
+    },
+    "initialUrl": {
+      "type": "text"
+    },
+    "theme": {
+      "type": "select",
+      "options": [
+        "light",
+        "dark",
+        "system"
+      ]
+    },
+    "showWindowControls": {
+      "type": "boolean"
+    },
+    "showBookmarksBar": {
+      "type": "boolean"
+    },
+    "showStatusBar": {
+      "type": "boolean"
+    },
+    "enableTabManagement": {
+      "type": "boolean"
+    },
+    "enableBookmarks": {
+      "type": "boolean"
+    },
+    "enableHistory": {
+      "type": "boolean"
+    },
+    "enableDownloads": {
+      "type": "boolean"
+    },
+    "enableSettings": {
+      "type": "boolean"
+    },
+    "maxTabs": {
+      "type": "number"
+    },
+    "openLinksInNewTab": {
+      "type": "boolean"
+    },
+    "autoFocusAddressBar": {
+      "type": "boolean"
+    },
+    "simulateLoading": {
+      "type": "boolean"
+    },
+    "loadingDuration": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

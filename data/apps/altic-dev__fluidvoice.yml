@@ -1,0 +1,70 @@
+id: altic-dev__fluidvoice
+name: FluidVoice
+owner: altic-dev
+repo: altic-dev/FluidVoice
+url: https://github.com/altic-dev/FluidVoice
+homepage: https://altic.dev/fluid
+description: Fastest and only macOS Dictation app with on-device STT and custom trained AI enhancement model. Windows, iOS testflight!  Android, Linux waitlist open! A local Wispr Flow alternative. Follow https://x.com/fluidvoiceapp for more
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - ai
+stack:
+  - swiftui
+license: GPL-3.0
+sources:
+  - awesome-flutter
+metrics:
+  stars: 13020
+  forks: 982
+  openIssues: 87
+  pushedAt: 2026-11-13T11:25:25Z
+  createdAt: 2025-09-21T17:35:02Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Python
+    - Shell
+    - C
+    - HTML
+    - Metal
+  latestRelease:
+    tag: v1.6.13
+    publishedAt: 2026-11-13T11:25:26Z
+  defaultBranch: main
+  headSha: 9912eca0d95f9d6ca6b99099d4434637563e19a1
+  isTemplate: false
+  topics:
+    - ai
+    - dictation
+    - ios
+    - llama-cpp
+    - macos
+    - swift
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 20.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:41:31.343Z

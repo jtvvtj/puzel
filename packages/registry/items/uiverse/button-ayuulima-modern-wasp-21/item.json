@@ -1,0 +1,52 @@
+{
+  "name": "button-ayuulima-modern-wasp-21",
+  "title": "Botón Modern Wasp",
+  "description": "Botón de Uiverse.io creado por AyuuLima. Etiquetas: simple, material design, neumorphism, animation, gradient, button.",
+  "library": "uiverse",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "uiverse",
+    "simple",
+    "material design",
+    "neumorphism",
+    "animation",
+    "gradient",
+    "button"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ButtonAyuulimaModernWasp21",
+  "files": [
+    "button-ayuulima-modern-wasp-21.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 260,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/AyuuLima/modern-wasp-21",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AyuuLima",
+    "attribution": "From Uiverse.io by AyuuLima"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,69 @@
+{
+  "name": "native-image-checkbox",
+  "title": "Native Image Checkbox",
+  "description": "Image checkbox component with grayscale filter and checkmark indicator.",
+  "library": "uitripled",
+  "categories": [
+    "toggle",
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeImageCheckbox",
+  "files": [
+    "native-image-checkbox.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar"
+  ],
+  "props": {
+    "src": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&q=80"
+    },
+    "alt": {
+      "type": "text",
+      "label": "Texto alternativo",
+      "default": "Paisaje de montaña"
+    },
+    "selected": {
+      "type": "boolean",
+      "label": "Seleccionada",
+      "default": true
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "default": "lg"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

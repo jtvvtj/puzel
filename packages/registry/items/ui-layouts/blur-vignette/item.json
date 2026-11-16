@@ -1,0 +1,64 @@
+{
+  "name": "blur-vignette",
+  "title": "Blur Vignette",
+  "description": "",
+  "library": "ui-layouts",
+  "categories": [
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BlurVignette",
+  "files": [
+    "blur-vignette.tsx",
+    "next-image.tsx"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "radius": {
+      "type": "text",
+      "label": "Radio",
+      "default": "24px"
+    },
+    "inset": {
+      "type": "text",
+      "label": "Margen interior",
+      "default": "20px"
+    },
+    "transitionLength": {
+      "type": "text",
+      "label": "Longitud de transición",
+      "default": "44px"
+    },
+    "blur": {
+      "type": "text",
+      "label": "Desenfoque",
+      "default": "6px"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 380,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.ui-layouts.com/components/blur-vignette",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "repo": "https://github.com/ui-layouts/uilayouts",
+    "author": "UI Layouts (naymurdev)"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

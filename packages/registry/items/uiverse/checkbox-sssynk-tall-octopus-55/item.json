@@ -1,0 +1,42 @@
+{
+  "name": "checkbox-sssynk-tall-octopus-55",
+  "title": "Checkbox Tall Octopus",
+  "description": "Checkbox de Uiverse.io creado por sssynk. Etiquetas: checkbox.",
+  "library": "uiverse",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "uiverse",
+    "checkbox"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CheckboxSssynkTallOctopus55",
+  "files": [
+    "checkbox-sssynk-tall-octopus-55.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/sssynk/tall-octopus-55",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "sssynk",
+    "attribution": "From Uiverse.io by sssynk"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,0 +1,71 @@
+id: jtdowney__tsbridge
+name: tsbridge
+owner: jtdowney
+repo: jtdowney/tsbridge
+url: https://github.com/jtdowney/tsbridge
+homepage: null
+description: A lightweight proxy manager built on Tailscale's tsnet library that enables multiple HTTPS services on a Tailnet
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 320
+  forks: 16
+  openIssues: 16
+  pushedAt: 2026-11-14T04:47:13Z
+  createdAt: 2025-06-21T21:48:44Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v0.15.1
+    publishedAt: 2026-08-21T18:41:32Z
+  defaultBranch: main
+  headSha: 984350b2fc08841a3ec277a11de1c243d776fa72
+  isTemplate: false
+  topics:
+    - homelab
+    - networking
+    - proxy
+    - tailscale
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 5
+    deps: 87
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 6.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:25.117Z

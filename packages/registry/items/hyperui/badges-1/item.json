@@ -1,0 +1,48 @@
+{
+  "name": "badges-1",
+  "title": "Badge: Base",
+  "description": "Badge de HyperUI (Badges). Simple pill-shaped badges with solid and outlined variants",
+  "library": "hyperui",
+  "categories": [
+    "badge"
+  ],
+  "tags": [
+    "hyperui",
+    "tailwind",
+    "application",
+    "badges"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Badges1",
+  "files": [
+    "badges-1.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Live"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.hyperui.dev/components/application/badges",
+    "repo": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Mark Mead"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

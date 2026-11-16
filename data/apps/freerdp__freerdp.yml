@@ -1,0 +1,73 @@
+id: freerdp__freerdp
+name: FreeRDP
+owner: FreeRDP
+repo: FreeRDP/FreeRDP
+url: https://github.com/FreeRDP/FreeRDP
+homepage: http://www.freerdp.com/
+description: FreeRDP is a free remote desktop protocol library and clients
+kind: app
+platforms:
+  - android
+categories: []
+stack:
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - open-source-ios-apps
+metrics:
+  stars: 14015
+  forks: 15588
+  openIssues: 145
+  pushedAt: 2026-11-13T19:13:27Z
+  createdAt: 2011-06-30T19:14:15Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C++
+    - CMake
+    - Objective-C
+    - Java
+    - Python
+  latestRelease:
+    tag: 3.33.1
+    publishedAt: 2026-11-10T08:35:10Z
+  defaultBranch: master
+  headSha: 1a6fa80ef6965f3a1d5a876061c3751f37625738
+  isTemplate: false
+  topics:
+    - c
+    - rdp
+    - remote-desktop
+    - freerdp
+    - library
+    - android
+    - rdp-client
+    - rdp-connection
+    - sdl
+    - wayland-client
+    - x11
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 20.4
+  recency: 20
+  scorecard: 10.4
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:43:06.498Z

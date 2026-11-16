@@ -1,0 +1,75 @@
+id: beetbox__beets
+name: beets
+owner: beetbox
+repo: beetbox/beets
+url: https://github.com/beetbox/beets
+homepage: http://beets.io/
+description: music library manager and MusicBrainz tagger
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - media
+stack: []
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 15937
+  forks: 2194
+  openIssues: 603
+  pushedAt: 2026-11-13T21:40:47Z
+  createdAt: 2010-08-09T23:17:20Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Shell
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v2.14.1
+    publishedAt: 2026-09-17T19:11:28Z
+  defaultBranch: master
+  headSha: 9a9603e08538b9cf976d650733cbe05b8ca5b314
+  isTemplate: false
+  topics:
+    - music
+    - musicbrainz
+    - python
+    - music-library
+    - cli
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 3
+    deps: 189
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 20.9
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:23:51.251Z

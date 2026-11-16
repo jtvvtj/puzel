@@ -1,0 +1,70 @@
+{
+  "name": "drilldown-chart",
+  "title": "Drilldown Chart",
+  "description": "Bar chart that drills into a bar's breakdown on click or Enter, with breadcrumbs back",
+  "library": "cnippet",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "drilldown chart"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DrilldownChart",
+  "files": [
+    "drilldown-chart.tsx",
+    "chart-utils.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "cnippet/bar-chart",
+    "cnippet/chart"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "rootLabel": {
+      "type": "text"
+    },
+    "valueLabel": {
+      "type": "text"
+    },
+    "color": {
+      "type": "color"
+    },
+    "layout": {
+      "type": "select",
+      "options": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "yAxisWidth": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.cnippet.dev/docs/components/drilldown-chart",
+    "repo": "https://github.com/cnippet-dev/ui-cnippet",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Deepak Negi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

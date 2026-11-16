@@ -1,0 +1,72 @@
+id: tobiasehlert__teslamateapi
+name: teslamateapi
+owner: tobiasehlert
+repo: tobiasehlert/teslamateapi
+url: https://github.com/tobiasehlert/teslamateapi
+homepage: null
+description: TeslaMateApi is a RESTful API to get data collected by self-hosted data logger TeslaMate in JSON.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 260
+  forks: 51
+  openIssues: 8
+  pushedAt: 2026-09-28T11:12:44Z
+  createdAt: 2021-02-09T07:45:54Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Dockerfile
+  latestRelease:
+    tag: v1.25.0
+    publishedAt: 2026-07-07T21:27:40Z
+  defaultBranch: main
+  headSha: 3e158df077165237130072c82d07878ab448f4f8
+  isTemplate: false
+  topics:
+    - mqtt
+    - tesla
+    - teslamate
+    - self-hosted
+    - restful-api
+    - api
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 14
+    deps: 36
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 6
+  recency: 16
+  scorecard: 8.4
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:00:50.892Z

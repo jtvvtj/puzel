@@ -1,0 +1,88 @@
+id: primocms__primo
+name: primo
+owner: primocms
+repo: primocms/primo
+url: https://github.com/primocms/primo
+homepage: https://primo.build
+description: Build client-editable sites with Claude, Codex, Cursor, or whatever comes next.
+kind: app
+platforms:
+  - web
+categories:
+  - blog-cms
+stack:
+  - sveltekit
+  - svelte
+  - go
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 2382
+  forks: 568
+  openIssues: 41
+  pushedAt: 2026-11-09T08:44:36Z
+  createdAt: 2020-05-08T11:48:56Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Svelte
+    - JavaScript
+    - TypeScript
+    - CSS
+    - Python
+  latestRelease:
+    tag: v3.3.2
+    publishedAt: 2026-11-09T06:01:19Z
+  defaultBranch: main
+  headSha: b7538843acdfa645f47f63a395637d453b1c6d69
+  isTemplate: false
+  topics:
+    - ide
+    - cms
+    - component-library
+    - static-site-generator
+    - wordpress
+    - primo
+    - svelte
+    - jamstack
+    - static-site
+    - css
+    - html
+    - pocketbase
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 11
+    deps: 547
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 14
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T09:01:07.400Z

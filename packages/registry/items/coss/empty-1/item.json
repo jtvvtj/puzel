@@ -1,0 +1,67 @@
+{
+  "name": "empty-1",
+  "title": "Empty state with icon and actions",
+  "description": "Particle de Empty de coss ui.",
+  "library": "coss",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "empty",
+    "empty state",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Empty1",
+  "files": [
+    "p-empty-1.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "coss/button",
+    "coss/empty"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "No tienes reuniones próximas"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Crea una reunión para empezar a organizar tu semana."
+    },
+    "primaryLabel": {
+      "type": "text",
+      "label": "Botón principal",
+      "default": "Crear reunión"
+    },
+    "secondaryLabel": {
+      "type": "text",
+      "label": "Botón secundario",
+      "default": "Ver documentación"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 400,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

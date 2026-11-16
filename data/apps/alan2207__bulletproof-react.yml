@@ -1,0 +1,73 @@
+id: alan2207__bulletproof-react
+name: bulletproof-react
+owner: alan2207
+repo: alan2207/bulletproof-react
+url: https://github.com/alan2207/bulletproof-react
+homepage: null
+description: 🛡️ ⚛️ A simple, scalable, and powerful architecture for building production ready React applications.
+kind: app
+platforms:
+  - web
+categories: []
+stack:
+  - react
+  - typescript
+license: MIT
+sources:
+  - top
+metrics:
+  stars: 36078
+  forks: 3277
+  openIssues: 37
+  pushedAt: 2026-05-14T13:53:04Z
+  createdAt: 2021-05-30T14:47:16Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Handlebars
+    - HTML
+  latestRelease: null
+  defaultBranch: master
+  headSha: 9506629ed003a561c6627735480cce4994244bb4
+  isTemplate: false
+  topics:
+    - react
+    - react-applications
+    - react-best-practice
+    - react-typescript
+    - react-architecture-patterns
+    - react-guidelines
+    - react-project-structure
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 21
+    criticalUnfixed: 0
+    high: 128
+    total: 306
+    deps: 2084
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 46
+scoreBreakdown:
+  stars: 23.8
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.7
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: true
+updatedAt: 2026-11-14T00:22:52.227Z

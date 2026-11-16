@@ -1,0 +1,60 @@
+{
+  "name": "ai-attachment",
+  "title": "AI Attachment",
+  "description": "A file dropped into the chat uploads, then the assistant reads it page by page. Page citations in the answer light up the page they point at.",
+  "library": "kokonut-ui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AIAttachment",
+  "files": [
+    "ai-attachment.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "prompt": {
+      "type": "text"
+    },
+    "uploaded": {
+      "type": "number"
+    },
+    "pagesRead": {
+      "type": "number"
+    },
+    "duration": {
+      "type": "number"
+    },
+    "error": {
+      "type": "text"
+    },
+    "uploadMs": {
+      "type": "number"
+    },
+    "pageMs": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://kokonutui.com/docs/components/ai-attachment",
+    "repo": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Kokonut UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

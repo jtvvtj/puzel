@@ -1,0 +1,42 @@
+{
+  "name": "glassmorphism-testimonials-block",
+  "title": "Glassmorphism Testimonials",
+  "description": "Customer testimonials with glassmorphism cards, star ratings, and hover effects",
+  "library": "uitripled",
+  "categories": [
+    "testimonial",
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlassmorphismTestimonialsBlock",
+  "files": [
+    "glassmorphism-testimonials-block.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/card"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

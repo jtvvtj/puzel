@@ -1,0 +1,83 @@
+id: vantaflow__ultra-tv
+name: ultra-tv
+owner: vantaflow
+repo: vantaflow/ultra-tv
+url: https://github.com/vantaflow/ultra-tv
+homepage: null
+description: Lecteur IPTV pour Android TV / Google TV, smartphone, tablette, Windows et Mac — Xtream Codes et M3U. Guide TV, replay, pause du direct, profils, Google TV, multilingue.
+kind: app
+platforms:
+  - web
+  - android
+  - desktop
+categories: []
+stack:
+  - react
+  - electron
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 74
+  forks: 20
+  openIssues: 0
+  pushedAt: 2026-11-14T00:45:35Z
+  createdAt: 2026-05-11T23:14:02Z
+  primaryLanguage: Kotlin
+  languages:
+    - Kotlin
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Python
+    - HTML
+  latestRelease:
+    tag: v1.3.26
+    publishedAt: 2026-11-14T00:50:11Z
+  defaultBranch: main
+  headSha: d74879d909d1921b67bd210ce99a6cbb138bf534
+  isTemplate: false
+  topics:
+    - android-tv
+    - capacitor
+    - chromecast
+    - dash
+    - electron
+    - epg
+    - google-tv
+    - hls
+    - iptv
+    - iptv-player
+    - m3u
+    - react
+    - stalker-portal
+    - typescript
+    - vlc
+    - xtream-codes
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 1.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:53:30.426Z

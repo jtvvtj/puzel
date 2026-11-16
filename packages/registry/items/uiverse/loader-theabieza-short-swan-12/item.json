@@ -1,0 +1,52 @@
+{
+  "name": "loader-theabieza-short-swan-12",
+  "title": "Loader Short Swan",
+  "description": "Loader de Uiverse.io creado por TheAbieza. Etiquetas: flat design, loading, loader, vscode, floating, box-shadow.",
+  "library": "uiverse",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "uiverse",
+    "flat design",
+    "loading",
+    "loader",
+    "vscode",
+    "floating",
+    "box-shadow"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LoaderTheabiezaShortSwan12",
+  "files": [
+    "loader-theabieza-short-swan-12.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "getting files ready..."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 300,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/TheAbieza/short-swan-12",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "TheAbieza",
+    "attribution": "From Uiverse.io by TheAbieza"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

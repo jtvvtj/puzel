@@ -1,0 +1,73 @@
+id: shudesu__ig-harness-oss
+name: ig-harness-oss
+owner: Shudesu
+repo: Shudesu/ig-harness-oss
+url: https://github.com/Shudesu/ig-harness-oss
+homepage: https://the-harness.com/ig-harness/
+description: IG Harness — self-hosted Instagram comment-to-DM automation on Cloudflare Workers, with follow-up flows, MCP and TypeScript SDK. By Shudesu (野田修一).
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm-erp
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 63
+  forks: 26
+  openIssues: 9
+  pushedAt: 2026-11-03T18:19:05Z
+  createdAt: 2026-04-08T14:20:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v0.4.6
+    publishedAt: 2026-04-25T16:33:43Z
+  defaultBranch: main
+  headSha: cecad5861cb306978c3aa8fa37e0e9f4471ab79c
+  isTemplate: false
+  topics:
+    - cloudflare-workers
+    - crm
+    - instagram
+    - marketing-automation
+    - ig-harness
+    - dm-automation
+    - mcp
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 0.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:55:15.197Z

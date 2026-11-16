@@ -1,0 +1,81 @@
+id: chrisbenincasa__tunarr
+name: tunarr
+owner: chrisbenincasa
+repo: chrisbenincasa/tunarr
+url: https://github.com/chrisbenincasa/tunarr
+homepage: https://tunarr.com/
+description: Create a classic TV experience using your own media - IPTV backed by Plex/Jellyfin/Emby/NFO
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - media
+stack:
+  - typescript
+  - docker
+license: Zlib
+sources:
+  - github-search
+metrics:
+  stars: 2726
+  forks: 169
+  openIssues: 138
+  pushedAt: 2026-11-13T19:55:40Z
+  createdAt: 2024-01-18T20:21:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - JavaScript
+    - Shell
+    - Swift
+    - Dockerfile
+  latestRelease:
+    tag: v2026.11.2
+    publishedAt: 2026-11-09T13:19:10Z
+  defaultBranch: main
+  headSha: 379c38f18f403157660735fa0750ddd5a694ed1f
+  isTemplate: false
+  topics:
+    - ffmpeg
+    - iptv
+    - local-streaming
+    - media-streaming
+    - plex
+    - self-hosted
+    - streaming
+    - tv
+    - emby
+    - jellyfin
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 12
+    criticalUnfixed: 0
+    high: 107
+    total: 228
+    deps: 1661
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:02:17.167Z

@@ -1,0 +1,72 @@
+id: dhax__go-base
+name: go-base
+owner: dhax
+repo: dhax/go-base
+url: https://github.com/dhax/go-base
+homepage: null
+description: Go RESTful API Boilerplate with JWT Authentication backed by PostgreSQL
+kind: boilerplate
+platforms:
+  - web
+categories:
+  - auth
+stack:
+  - go
+  - postgres
+  - docker
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 1695
+  forks: 240
+  openIssues: 0
+  pushedAt: 2026-11-04T11:49:22Z
+  createdAt: 2017-09-26T21:05:22Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: ed4c6ac2bdbc46778f3076a2f52c4751deaf5a6b
+  isTemplate: true
+  topics:
+    - go
+    - restful
+    - api
+    - jwt
+    - chi
+    - postgres
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 16
+    deps: 72
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 12.8
+  recency: 20
+  scorecard: 5.4
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:11:15.298Z

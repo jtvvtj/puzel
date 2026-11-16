@@ -1,0 +1,87 @@
+id: paperless-ngx__paperless-ngx
+name: paperless-ngx
+owner: paperless-ngx
+repo: paperless-ngx/paperless-ngx
+url: https://github.com/paperless-ngx/paperless-ngx
+homepage: http://docs.paperless-ngx.com/
+description: "A community-supported supercharged document management system: scan, index and archive all your documents"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - ai
+  - education
+stack:
+  - angular
+  - django
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - top
+  - awesome-selfhosted
+metrics:
+  stars: 48093
+  forks: 3384
+  openIssues: 0
+  pushedAt: 2026-11-13T23:18:21Z
+  createdAt: 2022-02-12T21:56:52Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - HTML
+    - SCSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v3.4.2
+    publishedAt: 2026-11-03T21:57:15Z
+  defaultBranch: dev
+  headSha: b42bf50b7e627fa2b54cbf4c6ae2c783389b7cd2
+  isTemplate: false
+  topics:
+    - angular
+    - archiving
+    - django
+    - dms
+    - document-management
+    - document-management-system
+    - machine-learning
+    - ocr
+    - optical-character-recognition
+    - pdf
+    - ai
+    - llm
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 16
+    total: 31
+    deps: 1118
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 24.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: true
+updatedAt: 2026-11-14T00:23:05.842Z

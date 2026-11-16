@@ -1,0 +1,84 @@
+id: goharbor__harbor
+name: harbor
+owner: goharbor
+repo: goharbor/harbor
+url: https://github.com/goharbor/harbor
+homepage: https://goharbor.io
+description: An open source trusted cloud native registry project that stores, signs, and scans content.
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack:
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 29726
+  forks: 5417
+  openIssues: 762
+  pushedAt: 2026-11-13T11:16:55Z
+  createdAt: 2016-01-28T21:10:28Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - HTML
+    - Python
+    - RobotFramework
+    - Jinja
+  latestRelease:
+    tag: v2.15.5
+    publishedAt: 2026-11-12T13:03:11Z
+  defaultBranch: main
+  headSha: e7dbdea223486b177ce87b6c954eaad756dd0b4f
+  isTemplate: false
+  topics:
+    - cncf
+    - container
+    - registry
+    - helm
+    - cloud-native
+    - containers
+    - docker
+    - kubernetes
+    - cncf-project
+    - container-management
+    - container-registry
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.7
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 10
+    criticalUnfixed: 0
+    high: 43
+    total: 233
+    deps: 1797
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 23.1
+  recency: 20
+  scorecard: 11.6
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:25:44.614Z

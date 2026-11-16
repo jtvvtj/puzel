@@ -1,0 +1,57 @@
+{
+  "name": "animated-theme-toggler",
+  "title": "Theme Toggler",
+  "description": "Theme toggle with View Transitions and animated clip-path masks (circle, polygons, star), optional viewport-centered origin.",
+  "library": "magicui",
+  "categories": [
+    "toggle",
+    "button"
+  ],
+  "tags": [
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedThemeToggler",
+  "files": [
+    "animated-theme-toggler.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "duration": {
+      "type": "number"
+    },
+    "fromCenter": {
+      "type": "boolean"
+    },
+    "theme": {
+      "type": "select",
+      "options": [
+        "light",
+        "dark"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://magicui.design/docs/components/animated-theme-toggler",
+    "repo": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Magic UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

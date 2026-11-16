@@ -1,0 +1,78 @@
+id: chirpz-ai__pandaprobe
+name: pandaprobe
+owner: chirpz-ai
+repo: chirpz-ai/pandaprobe
+url: https://github.com/chirpz-ai/pandaprobe
+homepage: https://pandaprobe.com
+description: "open source agent engineering platform: traces, evals, and metrics to debug and improve your AI agents. Integrates with LangGraph, CrewAI, Claude Agent SDK, and more."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - analytics
+  - ai
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - github-search
+metrics:
+  stars: 794
+  forks: 122
+  openIssues: 3
+  pushedAt: 2026-11-13T08:19:30Z
+  createdAt: 2025-12-16T05:45:30Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - Makefile
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v0.7.1
+    publishedAt: 2026-11-04T19:43:05Z
+  defaultBranch: main
+  headSha: 2914f9ee8ac80eb8d6cee204ac239e88c9d3138a
+  isTemplate: false
+  topics:
+    - agent-engineering
+    - agent-evaluation
+    - agent-observability
+    - agentic-ai
+    - claude-agent-sdk
+    - crewai
+    - langgraph
+    - monitoring
+    - open-source
+    - openai-agents-sdk
+    - self-hosted
+    - tracing
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 10
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:03:20.298Z

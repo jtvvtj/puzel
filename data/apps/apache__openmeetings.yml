@@ -1,0 +1,72 @@
+id: apache__openmeetings
+name: openmeetings
+owner: apache
+repo: apache/openmeetings
+url: https://github.com/apache/openmeetings
+homepage: null
+description: Mirror of Apache Openmeetings
+kind: app
+platforms:
+  - web
+  - server
+categories: []
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 691
+  forks: 263
+  openIssues: 4
+  pushedAt: 2026-11-08T23:55:24Z
+  createdAt: 2015-03-13T07:00:05Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - HTML
+    - JavaScript
+    - SCSS
+    - Shell
+    - XSLT
+  latestRelease:
+    tag: 9.1.0
+    publishedAt: 2026-07-14T09:09:26Z
+  defaultBranch: master
+  headSha: 5a4a4231f8912416a6dbbb144146c11b84613e9f
+  isTemplate: false
+  topics:
+    - network-server
+    - java
+    - openmeetings
+    - network-client
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 130
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 9.5
+  recency: 20
+  scorecard: 7.2
+  ci: 2
+  license: 3
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-11-14T00:29:00.138Z

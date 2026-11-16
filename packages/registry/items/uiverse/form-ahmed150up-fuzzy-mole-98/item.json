@@ -1,0 +1,48 @@
+{
+  "name": "form-ahmed150up-fuzzy-mole-98",
+  "title": "Formulario Fuzzy Mole",
+  "description": "Formulario de Uiverse.io creado por ahmed150up. Etiquetas: login, form.",
+  "library": "uiverse",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "uiverse",
+    "login",
+    "form"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FormAhmed150upFuzzyMole98",
+  "files": [
+    "form-ahmed150up-fuzzy-mole-98.tsx"
+  ],
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Username:"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://uiverse.io/ahmed150up/fuzzy-mole-98",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ahmed150up",
+    "attribution": "From Uiverse.io by ahmed150up"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

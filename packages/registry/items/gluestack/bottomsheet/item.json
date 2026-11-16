@@ -1,0 +1,66 @@
+{
+  "name": "bottomsheet",
+  "title": "BottomSheet",
+  "description": "Hoja inferior con fondo oscurecido, indicador de arrastre, puntos de anclaje y contenido libre.",
+  "library": "gluestack",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "stylesheet"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "BottomSheet",
+  "files": [
+    "bottomsheet.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "gluestack/box",
+    "gluestack/button",
+    "gluestack/text"
+  ],
+  "props": {
+    "isOpen": {
+      "type": "boolean",
+      "label": "Abierto",
+      "default": true
+    },
+    "showBackdrop": {
+      "type": "boolean",
+      "label": "Fondo oscurecido",
+      "default": true
+    },
+    "index": {
+      "type": "number",
+      "label": "Anclaje inicial",
+      "default": 0,
+      "min": 0,
+      "max": 1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 500,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://gluestack.io/ui/docs/components/bottomsheet",
+    "repo": "https://github.com/gluestack/gluestack-ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "gluestack-ui",
+    "attribution": "Port a StyleSheet (sin NativeWind) de gluestack-ui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

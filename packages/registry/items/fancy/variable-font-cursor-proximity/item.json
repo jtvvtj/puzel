@@ -1,0 +1,45 @@
+{
+  "name": "variable-font-cursor-proximity",
+  "title": "Variable Font Cursor Proximity",
+  "description": "Componente Variable Font Cursor Proximity de Fancy Components.",
+  "library": "fancy",
+  "categories": [
+    "cursor"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VariableFontCursorProximity",
+  "files": [
+    "variable-font-cursor-proximity.tsx",
+    "use-mouse-position-ref.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/variable-font-cursor-proximity",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

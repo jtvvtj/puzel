@@ -1,0 +1,65 @@
+id: react-component__trigger
+name: trigger
+owner: react-component
+repo: react-component/trigger
+url: https://github.com/react-component/trigger
+homepage: https://react-component.github.io/trigger
+description: 🎯 Popup trigger and alignment primitive for React.
+kind: template
+platforms:
+  - web
+categories: []
+stack:
+  - react
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 392
+  forks: 248
+  openIssues: 54
+  pushedAt: 2026-09-07T13:14:24Z
+  createdAt: 2015-10-29T04:49:06Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Less
+  latestRelease:
+    tag: "@rc-component/trigger@3.10.1"
+    publishedAt: 2026-07-17T04:07:24Z
+  defaultBranch: master
+  headSha: 3ff7d6886c6bce55ae43a3b3018225f4b144bf11
+  isTemplate: true
+  topics:
+    - ant-design
+    - antd
+    - javascript
+    - react
+    - react-component
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.6
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 7.5
+  recency: 16
+  scorecard: 6.9
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T01:06:38.363Z

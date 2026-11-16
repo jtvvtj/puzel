@@ -1,0 +1,48 @@
+{
+  "name": "dialog-4",
+  "title": "Dialog with close confirmation",
+  "description": "Particle de Dialog de coss ui.",
+  "library": "coss",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "dialog",
+    "alert dialog",
+    "particle",
+    "base-ui"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dialog4",
+  "files": [
+    "p-dialog-4.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "coss/alert-dialog",
+    "coss/button",
+    "coss/dialog",
+    "coss/field",
+    "coss/form",
+    "coss/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://coss.com/ui/particles",
+    "repo": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "coss.com y Origin UI"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

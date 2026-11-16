@@ -1,0 +1,44 @@
+{
+  "name": "custom-pricing-design-demo",
+  "title": "Custom Pricing Design Demo",
+  "description": "Demo showing custom pricing component for a design service.",
+  "library": "systaliko-ui",
+  "categories": [
+    "pricing"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CustomPricingDesignDemo",
+  "files": [
+    "custom-pricing-design-demo.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "systaliko-ui/custom-pricing",
+    "systaliko-ui/label",
+    "systaliko-ui/slider",
+    "systaliko-ui/sliding-number",
+    "systaliko-ui/switch"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://systaliko-ui.vercel.app",
+    "repo": "https://github.com/YoucefBnm/Systaliko-UI",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Youcef Benmessabih"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

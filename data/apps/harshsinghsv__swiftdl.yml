@@ -1,0 +1,70 @@
+id: harshsinghsv__swiftdl
+name: swiftdl
+owner: harshsinghsv
+repo: harshsinghsv/swiftdl
+url: https://github.com/harshsinghsv/swiftdl
+homepage: null
+description: Fast, resumable download manager with a browser extension. Many connections per file, instant resume, IDM-style download windows. Rust + Tauri.
+kind: app
+platforms:
+  - desktop
+categories: []
+stack:
+  - tauri
+  - rust
+  - typescript
+license: MIT
+sources:
+  - github-search
+metrics:
+  stars: 699
+  forks: 38
+  openIssues: 10
+  pushedAt: 2026-11-13T19:59:14Z
+  createdAt: 2026-10-30T04:59:50Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - HTML
+    - JavaScript
+    - CSS
+    - Python
+  latestRelease:
+    tag: v0.4.1
+    publishedAt: 2026-11-13T20:13:11Z
+  defaultBranch: main
+  headSha: d330c616e4b3f36ace3d3fbc723df54bd105257a
+  isTemplate: false
+  topics:
+    - browser-extension
+    - desktop-app
+    - download-manager
+    - resumable-downloads
+    - rust
+    - tauri
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 9.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-11-14T08:46:34.079Z
