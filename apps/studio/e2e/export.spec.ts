@@ -3,7 +3,7 @@
  * Valida el ZIP con JSZip: carpeta raíz `<nombre>/` con package.json, src/main.tsx y src/page.tsx
  * (nombres reales que genera packages/exporter/src/project.ts) y que page.tsx importa el componente agregado.
  */
-import { readFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import JSZip from 'jszip'
 
@@ -11,14 +11,17 @@ test('exportar un proyecto del canvas a ZIP', async ({ page }) => {
   /* 1. libro */
   await page.goto('/book')
   await expect(page).toHaveURL(/\/book/)
+  // esperar a que el libro termine de montar (el atajo global se registra en un efecto)
+  await expect(page.getByText(/\d[\d.]* resultados/)).toBeVisible({ timeout: 60_000 })
 
   /* 2. ⌘K: buscar un componente y abrir su ficha */
   await page.keyboard.press('ControlOrMeta+k')
   const search = page.getByRole('combobox', { name: 'Buscar componentes y comandos' })
   await expect(search).toBeVisible()
-  await search.fill('button')
+  await search.fill('shadcn button')
   const results = page.getByRole('listbox', { name: 'Resultados' })
-  const option = results.getByRole('option').filter({ hasText: /button/i }).first()
+  // un componente web (los de React Native, como gluestack, no se pueden agregar al canvas)
+  const option = results.getByRole('option').filter({ hasText: /button/i }).filter({ hasText: /shadcn/i }).first()
   await expect(option).toBeVisible()
   await option.click()
   await expect(page).toHaveURL(/\/book\/[^/?#]+\/[^/?#]+/)
@@ -32,13 +35,13 @@ test('exportar un proyecto del canvas a ZIP', async ({ page }) => {
   await expect(templates).toBeVisible({ timeout: 30_000 })
   await templates.click()
   await page.getByRole('menu', { name: 'Plantillas' }).getByRole('menuitem', { name: /Landing/ }).click()
-  await expect(page.getByRole('status')).toContainText('Plantilla "Landing" abierta como proyecto nuevo')
+  await expect(page.getByRole('status', { name: 'Notificaciones' })).toContainText('Plantilla "Landing" abierta como proyecto nuevo')
 
   /* 4. agregar el componente del libro al proyecto actual ("Abrir en canvas" → /canvas?add=<id>) */
   await page.goto(itemUrl.pathname)
   await page.getByRole('link', { name: /Abrir en canvas/ }).click()
   await expect(page).toHaveURL(/\/canvas/)
-  await expect(page.getByRole('status')).toContainText('1 componente(s) agregado(s) a "Landing"')
+  await expect(page.getByRole('status', { name: 'Notificaciones' })).toContainText('1 componente(s) agregado(s) a "Landing"')
 
   /* 5. viewport móvil (botón de Puck traducido: "Cambiar a {label}") */
   await page.getByTitle('Cambiar a iPhone 15 (390)').click()
@@ -56,6 +59,8 @@ test('exportar un proyecto del canvas a ZIP', async ({ page }) => {
   const path = await download.path()
   const bytes = await readFile(path)
   expect(bytes.byteLength).toBeGreaterThan(0)
+  // opcional: guardar el ZIP para compilarlo fuera del test (pnpm i && pnpm build)
+  if (process.env.TGH_E2E_ZIP_OUT) await writeFile(process.env.TGH_E2E_ZIP_OUT, bytes)
 
   /* 7. contenido del ZIP */
   const zip = await JSZip.loadAsync(bytes)
