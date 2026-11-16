@@ -1,0 +1,43 @@
+{
+  "name": "command-async",
+  "title": "Command: Async results",
+  "description": "The Async results example from the Command docs.",
+  "library": "hextaui",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CommandAsync",
+  "files": [
+    "command-async.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/command"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/command",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

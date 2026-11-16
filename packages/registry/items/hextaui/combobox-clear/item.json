@@ -1,0 +1,42 @@
+{
+  "name": "combobox-clear",
+  "title": "Combobox: Clear button",
+  "description": "The Clear button example from the Combobox docs.",
+  "library": "hextaui",
+  "categories": [
+    "button",
+    "input"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ComboboxWithClear",
+  "files": [
+    "combobox-clear.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/combobox",
+    "hextaui/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/combobox",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

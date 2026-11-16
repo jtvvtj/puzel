@@ -1,0 +1,42 @@
+{
+  "name": "alert-dialog-controlled",
+  "title": "Alert dialog: Controlled",
+  "description": "The Controlled example from the Alert dialog docs.",
+  "library": "hextaui",
+  "categories": [
+    "dialog",
+    "feedback"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AlertDialogControlled",
+  "files": [
+    "alert-dialog-controlled.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/alert-dialog",
+    "hextaui/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/alert-dialog",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "native-select-controlled",
+  "title": "Native select: Controlled",
+  "description": "The Controlled example from the Native select docs.",
+  "library": "hextaui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeSelectControlled",
+  "files": [
+    "native-select-controlled.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/native-select"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/native-select",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

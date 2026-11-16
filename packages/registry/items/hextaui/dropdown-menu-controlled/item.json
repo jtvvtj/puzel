@@ -1,0 +1,41 @@
+{
+  "name": "dropdown-menu-controlled",
+  "title": "Dropdown menu: Controlled",
+  "description": "The Controlled example from the Dropdown menu docs.",
+  "library": "hextaui",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DropdownMenuControlled",
+  "files": [
+    "dropdown-menu-controlled.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/dropdown-menu"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/dropdown-menu",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "checkbox-controlled",
+  "title": "Checkbox: Controlled",
+  "description": "The Controlled example from the Checkbox docs.",
+  "library": "hextaui",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CheckboxControlled",
+  "files": [
+    "checkbox-controlled.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/checkbox"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/checkbox",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

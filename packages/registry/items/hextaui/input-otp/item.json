@@ -1,0 +1,65 @@
+{
+  "name": "input-otp",
+  "title": "Input OTP",
+  "description": "One-time code slots that take typing, paste and SMS autofill, with an opt-in animation that cascades codes in and a status for verifying.",
+  "library": "hextaui",
+  "categories": [
+    "text-animation",
+    "input",
+    "feedback"
+  ],
+  "tags": [
+    "forms"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputOTP",
+  "files": [
+    "input-otp.tsx",
+    "motion.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "hextaui/label"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "animated": {
+      "type": "boolean"
+    },
+    "loadingLabel": {
+      "type": "text"
+    },
+    "successLabel": {
+      "type": "text"
+    },
+    "errorLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/input-otp",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "data-table",
+  "title": "Data table",
+  "description": "A table for real data, with sorting, search, row selection, pinned columns, a sticky header and pagination.",
+  "library": "hextaui",
+  "categories": [
+    "input",
+    "navigation",
+    "table"
+  ],
+  "tags": [
+    "data-display"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DataTable",
+  "files": [
+    "data-table.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react",
+    "@tanstack/react-table"
+  ],
+  "registryDependencies": [
+    "hextaui/badge",
+    "hextaui/button",
+    "hextaui/checkbox",
+    "hextaui/skeleton",
+    "hextaui/table"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/data-table",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

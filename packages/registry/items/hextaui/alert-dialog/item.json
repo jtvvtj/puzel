@@ -1,0 +1,51 @@
+{
+  "name": "alert-dialog",
+  "title": "Alert dialog",
+  "description": "A confirmation dialog for destructive or important actions that waits for async work, and becomes a bottom sheet on phones.",
+  "library": "hextaui",
+  "categories": [
+    "dialog",
+    "feedback"
+  ],
+  "tags": [
+    "overlays"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AlertDialog",
+  "files": [
+    "alert-dialog.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/sheet"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/alert-dialog",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

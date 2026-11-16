@@ -1,0 +1,52 @@
+{
+  "name": "hover-card",
+  "title": "Hover card",
+  "description": "A preview card that opens when a link is hovered or focused, for content sighted users can glance at.",
+  "library": "hextaui",
+  "categories": [
+    "testimonial",
+    "card",
+    "effect"
+  ],
+  "tags": [
+    "overlays"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HoverCard",
+  "files": [
+    "hover-card.tsx",
+    "motion.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "hextaui/avatar"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/hover-card",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

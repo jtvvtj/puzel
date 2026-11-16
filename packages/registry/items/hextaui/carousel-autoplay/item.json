@@ -1,0 +1,40 @@
+{
+  "name": "carousel-autoplay",
+  "title": "Carousel: Autoplay",
+  "description": "The Autoplay example from the Carousel docs.",
+  "library": "hextaui",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CarouselAutoplay",
+  "files": [
+    "carousel-autoplay.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/carousel"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/carousel",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

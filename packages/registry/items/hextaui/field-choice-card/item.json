@@ -1,0 +1,41 @@
+{
+  "name": "field-choice-card",
+  "title": "Field: Choice cards",
+  "description": "The Choice cards example from the Field docs.",
+  "library": "hextaui",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FieldChoiceCard",
+  "files": [
+    "field-choice-card.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/checkbox",
+    "hextaui/field"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/field",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

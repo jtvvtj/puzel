@@ -1,0 +1,60 @@
+{
+  "name": "command",
+  "title": "Command",
+  "description": "A searchable list of actions, inline or as a ⌘K palette, with pages, shortcuts and highlighted matches.",
+  "library": "hextaui",
+  "categories": [
+    "menu",
+    "list"
+  ],
+  "tags": [
+    "overlays"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Command",
+  "files": [
+    "command.tsx",
+    "hotkey.ts",
+    "motion.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react",
+    "cmdk"
+  ],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/spinner"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "highlight": {
+      "type": "boolean"
+    },
+    "rootTitle": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/command",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

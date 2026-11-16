@@ -1,0 +1,41 @@
+{
+  "name": "dialog-detached-triggers",
+  "title": "Dialog: Detached triggers",
+  "description": "The Detached triggers example from the Dialog docs.",
+  "library": "hextaui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DialogDetachedTriggers",
+  "files": [
+    "dialog-detached-triggers.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/dialog"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/dialog",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

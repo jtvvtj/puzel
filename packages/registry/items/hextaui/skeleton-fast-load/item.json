@@ -1,0 +1,41 @@
+{
+  "name": "skeleton-fast-load",
+  "title": "Skeleton: Fast load",
+  "description": "The Fast load example from the Skeleton docs.",
+  "library": "hextaui",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SkeletonFastLoad",
+  "files": [
+    "skeleton-fast-load.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/skeleton"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/skeleton",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

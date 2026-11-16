@@ -1,0 +1,70 @@
+{
+  "name": "pagination",
+  "title": "Pagination",
+  "description": "Page navigation that keeps every button in place, glides to the current page and jumps to any page from the ellipsis.",
+  "library": "hextaui",
+  "categories": [
+    "button",
+    "navigation"
+  ],
+  "tags": [
+    "navigation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Pagination",
+  "files": [
+    "pagination.tsx",
+    "motion.ts",
+    "use-pagination.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "hextaui/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "page": {
+      "type": "number"
+    },
+    "defaultPage": {
+      "type": "number"
+    },
+    "count": {
+      "type": "number"
+    },
+    "siblings": {
+      "type": "number"
+    },
+    "boundaries": {
+      "type": "number"
+    },
+    "jump": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/pagination",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
