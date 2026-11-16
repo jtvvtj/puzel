@@ -269,7 +269,7 @@ export function toast(message: ReactNode, action?: Toast['action']) {
 export function Toaster() {
   const list = useToasts((s) => s.list)
   return (
-    <div aria-live="polite" role="status" className="pointer-events-none fixed inset-x-0 bottom-4 z-[100] flex flex-col items-center gap-2 px-4">
+    <div aria-live="polite" role="status" aria-label="Notificaciones" className="pointer-events-none fixed inset-x-0 bottom-4 z-[100] flex flex-col items-center gap-2 px-4">
       {list.map((t) => (
         <div key={t.id} className="tgh-toast pointer-events-auto flex max-w-sm items-center gap-3 rounded-xl border bg-popover px-4 py-2.5 text-sm text-popover-foreground shadow-lg">
           <span className="min-w-0 flex-1">{t.message}</span>
