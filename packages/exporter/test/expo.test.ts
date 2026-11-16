@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { EXPO_RUNTIME_VERSIONS, exportExpoProject, generateExpoAppSource, rewriteReactNativeWeb, unzipFiles, zipFiles, type ManifestLike, type PuckData } from '../src'
+import { EXPO_LIBRARY_VERSIONS, EXPO_RUNTIME_VERSIONS, exportExpoProject, generateExpoAppSource, rewriteReactNativeWeb, unzipFiles, zipFiles, type ManifestLike, type PuckData } from '../src'
 import { makeItem, manifest as webManifest } from './fixtures'
 
 const rnItem = (p: Parameters<typeof makeItem>[0]) =>
@@ -182,6 +182,33 @@ describe('Expo: proyecto', () => {
     const r = await run()
     const back = await unzipFiles(await zipFiles(r.files))
     expect(back['App.tsx']).toBe(r.files['App.tsx'])
+  })
+
+  it('librerías RN (Paper, Tamagui): versión fija para Expo y sus peers', async () => {
+    const libs: ManifestLike = {
+      libraries: [{ library: 'rnl', title: 'RN libs', url: 'https://rnl.example.com', license: 'MIT', licenseKind: 'permissive' }],
+      items: [
+        rnItem({ library: 'rnl', name: 'paper', exportName: 'PaperButton', files: ['paper.tsx'], dependencies: ['react-native-web', 'react-native-paper'] }),
+        rnItem({ library: 'rnl', name: 'tama', exportName: 'TamaguiButton', files: ['tama.tsx'], dependencies: ['react-native-web', 'tamagui', '@tamagui/config'] }),
+      ],
+    }
+    const src: Record<string, string> = {
+      'rnl/paper/paper.tsx': `import { Button } from 'react-native-paper'\nexport function PaperButton() { return <Button>Hola</Button> }\n`,
+      'rnl/tama/tama.tsx': `import { Button } from 'tamagui'\nimport { defaultConfig } from '@tamagui/config/v6'\nexport function TamaguiButton() { return <Button>{String(!!defaultConfig)}</Button> }\n`,
+    }
+    const r = await exportExpoProject({
+      data: { content: [{ type: 'rnl/paper', props: { id: 'p' } }, { type: 'rnl/tama', props: { id: 't' } }] },
+      manifest: libs,
+      loadSource: async (item, file) => src[`${item.id}/${file}`]!,
+      registryVersions: {},
+    })
+    expect(r.dependencies['react-native-paper']).toBe(EXPO_LIBRARY_VERSIONS['react-native-paper'])
+    expect(r.dependencies.tamagui).toBe(EXPO_LIBRARY_VERSIONS.tamagui)
+    expect(r.dependencies['@tamagui/config']).toBe(EXPO_LIBRARY_VERSIONS['@tamagui/config'])
+    expect(r.dependencies['react-native-safe-area-context']).toBe(EXPO_RUNTIME_VERSIONS['react-native-safe-area-context'])
+    expect(r.dependencies['react-native-reanimated']).toBeDefined()
+    expect(r.warnings.filter((w) => w.includes('latest'))).toEqual([])
+    expect(r.commands.map((c) => c.command).join('\n')).toContain('react-native-reanimated')
   })
 })
 

@@ -23,6 +23,32 @@ export const EXPO_DEV_VERSIONS = {
   typescript: '~6.0.3',
 } as const
 
+/**
+ * Librerías RN del registry con versión fija para Expo (solo se agregan si algún item las usa).
+ * Tienen prioridad sobre la versión de packages/registry/package.json.
+ */
+export const EXPO_LIBRARY_VERSIONS: Record<string, string> = {
+  // rn-paper
+  'react-native-paper': '^5.15.4',
+  // tamagui (modo runtime, sin compilador)
+  tamagui: '^3.3.3',
+  '@tamagui/config': '^3.3.3',
+  // peer de @tamagui/config (vía @tamagui/animations-reanimated); npm lo instalaría igual como peer
+  'react-native-reanimated': '~4.7.1',
+  'react-native-worklets': '~0.13.1',
+}
+
+/**
+ * Peers que hay que instalar junto a una librería (npm no siempre los resuelve bien con Expo).
+ * react-native-safe-area-context ya viene en EXPO_RUNTIME_VERSIONS; los íconos de Paper en nativo
+ * salen de @expo/vector-icons, que trae el paquete `expo`.
+ */
+export const EXPO_PEER_DEPENDENCIES: Record<string, readonly string[]> = {
+  'react-native-paper': ['react-native-safe-area-context'],
+  tamagui: ['react-native-safe-area-context'],
+  '@tamagui/config': ['react-native-reanimated', 'react-native-worklets'],
+}
+
 /** Paquetes que nunca se agregan al package.json de Expo aunque un item los declare. */
 export const EXPO_IGNORED_DEPS = new Set(['react-native-web', 'react', 'react-dom', 'react-native'])
 
@@ -32,6 +58,7 @@ export const EXPO_IGNORED_DEPS = new Set(['react-native-web', 'react', 'react-do
  */
 export const EXPO_NATIVE_HINTS = new Set([
   'react-native-reanimated',
+  'react-native-worklets',
   'react-native-gesture-handler',
   'react-native-svg',
   'react-native-screens',
