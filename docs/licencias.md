@@ -39,7 +39,7 @@ La tabla siguiente la regenera el script; no la edites a mano.
 
 <!-- tabla-licencias:inicio (generado por packages/registry/scripts/notices.ts) -->
 
-43 librerías · 8.321 componentes.
+43 librerías · 8.863 componentes.
 
 | Librería | Carpeta | Componentes | Licencia | Tipo | ¿Export público? | Fuente |
 | --- | --- | ---: | --- | --- | --- | --- |
@@ -52,10 +52,10 @@ La tabla siguiente la regenera el script; no la edites a mano.
 | Cnippet UI | `cnippet` | 163 | MIT | Permisiva | Sí | <https://github.com/cnippet-dev/ui-cnippet> |
 | coss ui | `coss` | 586 | MIT | Permisiva | Sí | <https://github.com/cosscom/ui> |
 | Cult UI | `cult-ui` | 114 | MIT | Permisiva | Sí | <https://github.com/nolly-studio/cult-ui> |
-| Dashboard Blocks | `dashboardblocks` | 325 | MIT | Permisiva | Sí | <https://github.com/LGLabGreg/dashboardblocks> |
+| Dashboard Blocks | `dashboardblocks` | 335 | MIT | Permisiva | Sí | <https://github.com/LGLabGreg/dashboardblocks> |
 | Dice UI | `diceui` | 139 | MIT | Permisiva | Sí | <https://github.com/sadmann7/diceui> |
 | Eldora UI | `eldora-ui` | 51 | MIT | Permisiva | Sí | <https://github.com/karthikmudunuri/eldoraui> |
-| EvilCharts | `evilcharts` | 141 | MIT | Permisiva | Sí | <https://github.com/legions-developer/evilcharts> |
+| EvilCharts | `evilcharts` | 302 | MIT | Permisiva | Sí | <https://github.com/legions-developer/evilcharts> |
 | Fancy Components | `fancy` | 39 | MIT | Permisiva | Sí | <https://github.com/danielpetho/fancy> |
 | Flowbite | `flowbite` | 554 | MIT | Permisiva | Sí | <https://github.com/themesberg/flowbite> |
 | gluestack-ui | `gluestack` | 44 | MIT | Permisiva | Sí | <https://github.com/gluestack/gluestack-ui> |
@@ -84,7 +84,7 @@ La tabla siguiente la regenera el script; no la edites a mano.
 | Uiable | `uiable` | 127 | MIT | Permisiva | Sí | <https://github.com/codedthemes/uiable> |
 | UI TripleD | `uitripled` | 152 | MIT | Permisiva | Sí | <https://github.com/moumen-soliman/uitripled> |
 | Uiverse | `uiverse` | 1310 | MIT | Permisiva | Sí | <https://github.com/uiverse-io/galaxy> |
-| Watermelon UI | `watermelon` | 556 | MIT | Permisiva | Sí | <https://github.com/WatermelonCorp/watermelon-platform> |
+| Watermelon UI | `watermelon` | 927 | MIT | Permisiva | Sí | <https://github.com/WatermelonCorp/watermelon-platform> |
 | Wigggle UI | `wigggle-ui` | 86 | MIT | Permisiva | Sí | <https://github.com/wigggle-ui/ui> |
 
 <!-- tabla-licencias:fin -->
