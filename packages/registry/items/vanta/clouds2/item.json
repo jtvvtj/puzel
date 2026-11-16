@@ -1,0 +1,91 @@
+{
+  "name": "clouds2",
+  "title": "Vanta Nubes nocturnas",
+  "description": "Variante de nubes con niebla densa y luz difusa (usa una textura de ruido generada en el navegador).",
+  "library": "vanta",
+  "categories": [
+    "background",
+    "effect",
+    "3d"
+  ],
+  "tags": [
+    "vanta",
+    "three",
+    "webgl",
+    "fondo animado",
+    "nubes",
+    "niebla",
+    "cielo",
+    "shader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VantaClouds2",
+  "files": [
+    "clouds2.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "vanta",
+    "three"
+  ],
+  "registryDependencies": [
+    "vanta/use-vanta"
+  ],
+  "props": {
+    "backgroundColor": {
+      "type": "color",
+      "label": "Color de fondo",
+      "default": "#000000"
+    },
+    "skyColor": {
+      "type": "color",
+      "label": "Cielo",
+      "default": "#5ca6ca"
+    },
+    "cloudColor": {
+      "type": "color",
+      "label": "Nubes",
+      "default": "#334d80"
+    },
+    "lightColor": {
+      "type": "color",
+      "label": "Luz",
+      "default": "#ffffff"
+    },
+    "speed": {
+      "type": "number",
+      "label": "Velocidad",
+      "default": 1,
+      "min": 0,
+      "max": 5,
+      "step": 0.1
+    },
+    "mouseControls": {
+      "type": "boolean",
+      "label": "Reacciona al mouse",
+      "default": true
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.vantajs.com/?effect=clouds2",
+    "repo": "https://github.com/tengbao/vanta",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Teng Bao"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
