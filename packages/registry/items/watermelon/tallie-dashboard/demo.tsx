@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
-import DashboardLayout from "./dashboard-layout";
-import { DashboardPage } from "./tallie-dashboard";
+import DashboardLayout from "@reg/watermelon/tallie-dashboard/dashboard-layout";
+import { DashboardPage } from "@reg/watermelon/tallie-dashboard/tallie-dashboard";
 import {
   DashboardNavigationProvider,
   useDashboardNavigation,
-} from "./navigation";
-import { ThemeProvider } from "./theme-provider";
+} from "@reg/watermelon/tallie-dashboard/navigation";
+import { ThemeProvider } from "@reg/watermelon/tallie-dashboard/theme-provider";
 
 const blankRoutes = new Set([
   "/activity",

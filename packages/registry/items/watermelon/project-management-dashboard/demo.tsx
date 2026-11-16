@@ -1,7 +1,7 @@
 "use client";
 
-import { DashboardLayout } from "./dashboardLayout";
-import { SettingsView } from "./settingsView";
+import { DashboardLayout } from "@reg/watermelon/project-management-dashboard/dashboardLayout";
+import { SettingsView } from "@reg/watermelon/project-management-dashboard/settingsView";
 
 export default function ProjectManagementDashboardDemo() {
     return (

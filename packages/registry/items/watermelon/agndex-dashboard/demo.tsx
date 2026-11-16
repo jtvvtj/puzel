@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
-import DashboardLayout from './dashboard-layout'
-import { ApiKeysPage } from './agndex-dashboard'
-import { BillingPage } from './billing-page'
-import { DashboardPage } from './dashboard-page'
+import DashboardLayout from '@reg/watermelon/agndex-dashboard/dashboard-layout'
+import { ApiKeysPage } from '@reg/watermelon/agndex-dashboard/agndex-dashboard'
+import { BillingPage } from '@reg/watermelon/agndex-dashboard/billing-page'
+import { DashboardPage } from '@reg/watermelon/agndex-dashboard/dashboard-page'
 import {
   DashboardNavigationProvider,
   useDashboardNavigation,
-} from './navigation'
-import { ThemeProvider } from './theme-provider'
+} from '@reg/watermelon/agndex-dashboard/navigation'
+import { ThemeProvider } from '@reg/watermelon/agndex-dashboard/theme-provider'
 
 function DashboardRoute() {
   const { pathname } = useDashboardNavigation()

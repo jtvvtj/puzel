@@ -16,7 +16,6 @@
     "tallie-dashboard.tsx",
     "dashboard-layout.tsx",
     "data.tsx",
-    "demo.tsx",
     "icons.tsx",
     "logo.tsx",
     "navigation.tsx",
@@ -25,6 +24,7 @@
     "topbar.tsx",
     "transaction-details-sheet.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react"
   ],
@@ -40,7 +40,7 @@
   "defaultProps": {},
   "preview": {
     "height": 340,
-    "layout": "centered",
+    "layout": "fill",
     "theme": "both"
   },
   "source": {

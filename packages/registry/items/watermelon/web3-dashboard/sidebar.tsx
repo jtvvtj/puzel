@@ -22,7 +22,7 @@ import {
   SidebarMenuItem,
   SidebarSeparator,
   SidebarTrigger,
-} from "./sidebar";
+} from "@reg/shadcn/sidebar/sidebar";
 import { navSections, utilityItems } from "./data";
 import { cn } from "@reg/lib/utils";
 import LogoIcon from "./logo-icons";

@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
-import DashboardLayout from "./dashboard-layout";
-import { ClassificationContent } from "./astrix-dashboard";
-import { DashboardContent } from "./dashboard-content";
+import DashboardLayout from "@reg/watermelon/astrix-dashboard/dashboard-layout";
+import { ClassificationContent } from "@reg/watermelon/astrix-dashboard/astrix-dashboard";
+import { DashboardContent } from "@reg/watermelon/astrix-dashboard/dashboard-content";
 import {
   DashboardNavigationProvider,
   useDashboardNavigation,
-} from "./navigation";
-import { ReportsContent } from "./reports-content";
-import { ThemeProvider } from "./theme-provider";
+} from "@reg/watermelon/astrix-dashboard/navigation";
+import { ReportsContent } from "@reg/watermelon/astrix-dashboard/reports-content";
+import { ThemeProvider } from "@reg/watermelon/astrix-dashboard/theme-provider";
 
 function DashboardRoute() {
   const { pathname } = useDashboardNavigation();

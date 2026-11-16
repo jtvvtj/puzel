@@ -39,7 +39,6 @@
     "licenseKind": "permissive",
     "author": "Watermelon Platform Contributors"
   },
-  "status": "broken",
-  "addedAt": "2026-11-15",
-  "smokeError": "ErrorBoundary: The requested module '/@fs/ruta/al/proyecto/packages/registry/items/watermelon/dropdown-menu/dropdown-menu.tsx' does not provide an export named 'DropdownMenuPortal'"
+  "status": "ok",
+  "addedAt": "2026-11-15"
 }

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { DashboardLayout } from "./dashboardLayout";
-import { DashboardView } from "./dashboardView";
+import { DashboardLayout } from "@reg/watermelon/hrm/dashboardLayout";
+import { DashboardView } from "@reg/watermelon/hrm/dashboardView";
 
 export default function HrmDashboardDemo() {
     const [currentView, setCurrentView] = useState("Dashboard");

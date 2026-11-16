@@ -11,10 +11,11 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "AnimatedNumber",
+  "exportName": "BentoGrid13",
   "files": [
     "bento-13.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion",
     "react-icons"
@@ -22,28 +23,7 @@
   "registryDependencies": [
     "watermelon/card"
   ],
-  "props": {
-    "value": {
-      "type": "number"
-    },
-    "as": {
-      "type": "select",
-      "options": [
-        "span",
-        "div",
-        "p"
-      ]
-    },
-    "decimals": {
-      "type": "number"
-    },
-    "prefix": {
-      "type": "text"
-    },
-    "suffix": {
-      "type": "text"
-    }
-  },
+  "props": {},
   "defaultProps": {},
   "preview": {
     "height": 340,
@@ -57,7 +37,6 @@
     "licenseKind": "permissive",
     "author": "Watermelon Platform Contributors"
   },
-  "status": "broken",
-  "addedAt": "2026-11-15",
-  "smokeError": "TypeError: Cannot read properties of undefined (reading 'toFixed')\n\nThe above error occurred in the <AnimatedNumber> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'toFi"
+  "status": "ok",
+  "addedAt": "2026-11-15"
 }

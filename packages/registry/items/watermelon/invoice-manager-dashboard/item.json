@@ -16,7 +16,6 @@
     "invoice-manager-dashboard.tsx",
     "dashboardLayout.tsx",
     "data.ts",
-    "demo.tsx",
     "invoiceManagerView.tsx",
     "nav-Tertiary.tsx",
     "nav-footer.tsx",
@@ -26,6 +25,7 @@
     "site-header.tsx",
     "team-switcher.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react"
   ],
@@ -39,17 +39,17 @@
     "watermelon/dropdown-menu",
     "watermelon/input",
     "watermelon/label",
-    "watermelon/popover",
     "watermelon/select",
     "watermelon/table",
     "shadcn/sidebar",
-    "shadcn/pagination"
+    "shadcn/pagination",
+    "shadcn/popover"
   ],
   "props": {},
   "defaultProps": {},
   "preview": {
     "height": 340,
-    "layout": "centered",
+    "layout": "fill",
     "theme": "both"
   },
   "source": {
@@ -59,7 +59,6 @@
     "licenseKind": "permissive",
     "author": "Watermelon Platform Contributors"
   },
-  "status": "broken",
-  "addedAt": "2026-11-15",
-  "smokeError": "ErrorBoundary: The requested module '/@fs/ruta/al/proyecto/packages/registry/items/watermelon/agndex-dashboard/sidebar.tsx' does not provide an export named 'SidebarMenu'"
+  "status": "ok",
+  "addedAt": "2026-11-15"
 }

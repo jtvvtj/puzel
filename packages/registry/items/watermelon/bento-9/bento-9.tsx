@@ -792,3 +792,5 @@ function BentoCard({
 }
 
 export default BentoGrid9;
+
+export { BentoGrid9 }

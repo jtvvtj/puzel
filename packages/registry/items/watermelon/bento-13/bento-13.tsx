@@ -629,3 +629,5 @@ const BentoGrid13 = () => {
 };
 
 export default BentoGrid13;
+
+export { BentoGrid13 }

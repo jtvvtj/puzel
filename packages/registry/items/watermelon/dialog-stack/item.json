@@ -18,6 +18,7 @@
   ],
   "demo": "demo.tsx",
   "dependencies": [
+    "@hugeicons/core-free-icons",
     "@hugeicons/react",
     "lucide-react",
     "motion"
@@ -41,7 +42,6 @@
     "licenseKind": "permissive",
     "author": "Watermelon Platform Contributors"
   },
-  "status": "broken",
-  "addedAt": "2026-11-15",
-  "smokeError": "TypeError: Cannot read properties of undefined (reading 'icon')\n\nThe above error occurred in the <DialogStack> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'icon')\n   "
+  "status": "ok",
+  "addedAt": "2026-11-15"
 }

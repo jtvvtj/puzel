@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
-import DashboardLayout from "./dashboard-layout";
-import { DashboardPage } from "./medesk-dashboard";
+import DashboardLayout from "@reg/watermelon/medesk-dashboard/dashboard-layout";
+import { DashboardPage } from "@reg/watermelon/medesk-dashboard/medesk-dashboard";
 import {
   DashboardNavigationProvider,
   useDashboardNavigation,
-} from "./navigation";
-import { ThemeProvider } from "./theme-provider";
+} from "@reg/watermelon/medesk-dashboard/navigation";
+import { ThemeProvider } from "@reg/watermelon/medesk-dashboard/theme-provider";
 
 const blankRoutes = new Set([
   "/appointment",

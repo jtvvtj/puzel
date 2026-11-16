@@ -1,7 +1,7 @@
 "use client";
 
-import { DashboardLayout } from "./dashboardLayout";
-import { InvoiceManagerView } from "./invoiceManagerView";
+import { DashboardLayout } from "@reg/watermelon/invoice-manager-dashboard/dashboardLayout";
+import { InvoiceManagerView } from "@reg/watermelon/invoice-manager-dashboard/invoiceManagerView";
 
 export default function InvoiceManagerDashboardDemo() {
     return (

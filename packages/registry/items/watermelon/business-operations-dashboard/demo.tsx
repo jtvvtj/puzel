@@ -1,7 +1,7 @@
 "use client";
 
-import { DashboardLayout } from "./dashboardLayout";
-import InvoicesPageView from "./invoicesPageView";
+import { DashboardLayout } from "@reg/watermelon/business-operations-dashboard/dashboardLayout";
+import InvoicesPageView from "@reg/watermelon/business-operations-dashboard/invoicesPageView";
 
 export default function BusinessOperationsDashboardDemo() {
     return (

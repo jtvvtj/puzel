@@ -16,7 +16,6 @@
     "bionis-dashboard.tsx",
     "dashboard-layout.tsx",
     "data.ts",
-    "demo.tsx",
     "icons.tsx",
     "logo.tsx",
     "navigation.tsx",
@@ -26,6 +25,7 @@
     "topbar.tsx",
     "trends-content.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react",
     "recharts"
@@ -45,7 +45,7 @@
   "defaultProps": {},
   "preview": {
     "height": 340,
-    "layout": "centered",
+    "layout": "fill",
     "theme": "both"
   },
   "source": {

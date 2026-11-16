@@ -1,7 +1,7 @@
 "use client";
 
-import { DashboardLayout } from "./dashboardLayout";
-import { KanbanBoardView } from "./kanbanBoardView";
+import { DashboardLayout } from "@reg/watermelon/lead-dashboard/dashboardLayout";
+import { KanbanBoardView } from "@reg/watermelon/lead-dashboard/kanbanBoardView";
 
 export default function LeadDashboardDemo() {
     return (

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { DashboardLayout } from "./dashboardLayout";
-import { DashboardView } from "./dashboardView";
+import { DashboardLayout } from "@reg/watermelon/e-commerce-dashboard/dashboardLayout";
+import { DashboardView } from "@reg/watermelon/e-commerce-dashboard/dashboardView";
 
 export default function EcommerceDashboardDemo() {
     const [currentView, setCurrentView] = useState("Dashboard");
