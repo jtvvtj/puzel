@@ -1,0 +1,38 @@
+{
+  "name": "ex-bump-curve-type-echarts-area-chart",
+  "title": "Ex Bump Curve Type Echarts Area Chart",
+  "description": "Componente Ex Bump Curve Type Echarts Area Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsExampleAreaChart",
+  "files": [
+    "ex-bump-curve-type-echarts-area-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/echarts-area-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

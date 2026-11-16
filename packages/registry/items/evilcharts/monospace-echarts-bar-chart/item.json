@@ -1,0 +1,40 @@
+{
+  "name": "monospace-echarts-bar-chart",
+  "title": "Monospace Echarts Bar Chart",
+  "description": "Monospace sales card whose hairline bars expand on hover, on the ECharts bar chart",
+  "library": "evilcharts",
+  "categories": [
+    "chart",
+    "card",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsMonospaceBarChart",
+  "files": [
+    "monospace-echarts-bar-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/echarts-bar-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

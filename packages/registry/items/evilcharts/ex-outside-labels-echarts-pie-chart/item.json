@@ -1,0 +1,38 @@
+{
+  "name": "ex-outside-labels-echarts-pie-chart",
+  "title": "Ex Outside Labels Echarts Pie Chart",
+  "description": "Componente Ex Outside Labels Echarts Pie Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsExamplePieChart",
+  "files": [
+    "ex-outside-labels-echarts-pie-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/echarts-pie-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

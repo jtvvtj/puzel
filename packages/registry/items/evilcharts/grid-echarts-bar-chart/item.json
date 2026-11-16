@@ -1,0 +1,39 @@
+{
+  "name": "grid-echarts-bar-chart",
+  "title": "Grid Echarts Bar Chart",
+  "description": "Bar chart whose columns are stacks of blocks, on the ECharts blocks variant",
+  "library": "evilcharts",
+  "categories": [
+    "chart",
+    "layout"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsGridBarChart",
+  "files": [
+    "grid-echarts-bar-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/echarts-bar-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

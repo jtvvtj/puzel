@@ -1,0 +1,57 @@
+{
+  "name": "echarts-heatmap-chart",
+  "title": "Echarts Heatmap Chart",
+  "description": "Calendar heatmap component rendered with Apache ECharts — GitHub contribution graph style",
+  "library": "evilcharts",
+  "categories": [
+    "input",
+    "chart"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsHeatmapChart",
+  "files": [
+    "echarts-heatmap-chart.tsx"
+  ],
+  "dependencies": [
+    "echarts",
+    "motion"
+  ],
+  "registryDependencies": [
+    "evilcharts/echarts-chart",
+    "evilcharts/echarts-tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "cellSize": {
+      "type": "number"
+    },
+    "isLoading": {
+      "type": "boolean"
+    },
+    "animation": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

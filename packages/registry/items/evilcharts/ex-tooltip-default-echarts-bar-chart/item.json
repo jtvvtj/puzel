@@ -1,0 +1,39 @@
+{
+  "name": "ex-tooltip-default-echarts-bar-chart",
+  "title": "Ex Tooltip Default Echarts Bar Chart",
+  "description": "Componente Ex Tooltip Default Echarts Bar Chart de EvilCharts.",
+  "library": "evilcharts",
+  "categories": [
+    "chart",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EChartsExampleBarChart",
+  "files": [
+    "ex-tooltip-default-echarts-bar-chart.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "evilcharts/echarts-bar-chart"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://evilcharts.com",
+    "repo": "https://github.com/legions-developer/evilcharts",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Gurbinder"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}
