@@ -81,7 +81,65 @@ security:
     date: 2026-11-14
 ci:
   state: success
-verify: null
+verify:
+  at: 2026-11-16T04:08:36.248Z
+  sha: 33c8ab1dbf6ab4e48b560e1e343d34fc1ee07094
+  packageManager: pnpm
+  strategy: node
+  sandbox: docker
+  installOk: true
+  buildOk: false
+  composeOk: null
+  testOk: null
+  composeHealthy: null
+  durationSec: 364
+  scans:
+    osv:
+      ran: true
+      vulns: 348
+      note: 16 críticas (CVSS ≥ 9) · vía docker
+    gitleaks:
+      ran: true
+      leaks: 0
+      note: sin hallazgos · vía docker
+    semgrep:
+      ran: true
+      findings: 31
+      note: 268 hallazgos totales, 31 ERROR fuera de tests · vía docker
+  tier: T1
+  log: |-
+    osv: 348 vulnerabilidades (16 críticas (CVSS ≥ 9) · vía docker)
+    gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
+    semgrep: 268 hallazgos totales, 31 ERROR fuera de tests · vía docker
+    sandbox docker (node:24-bookworm-slim), gestor pnpm, timeout 900s
+    install: ok · build: falló · test: no ejecutado
+    --- últimas líneas ---
+    + tailwindcss 4.2.4
+    + tsx 4.22.4
+    + turbo 2.11.10
+    + typescript 6.0.2
+    + zod 3.25.76
+
+    Done in 59.3s using pnpm v11.13.1
+    ::install-ok
+
+       • Packages in scope: @supabase/build-icons, @supabase/generator, @supabase/pg-meta, @supabase/vue-blocks, ai-commands, api-types, common, config, design-system, dev-tools, docs, docs-search, e2e-docs, e2e-kb, e2e-shared, e2e-studio, e2e-www, eslint-config-supabase, icons, kb, learn, library, lite-studio, marketing, maybe-turbo, shared-data, studio, tsconfig, ui, ui-patterns, www
+       • Running build in 31 packages
+       • Remote caching disabled
+
+    [ELIFECYCLE] Command failed with exit code 1.
+    ::build-fail
+    $ turbo run build
+
+    Attention:
+    Turborepo now collects completely anonymous telemetry regarding usage.
+    This information is used to shape the Turborepo roadmap and prioritize features.
+    You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+    https://turborepo.dev/docs/telemetry
+
+      x Unable to find package manager binary: cannot find binary path
+      `-> cannot find binary path
+    no sube a T2: no compila; 16 vulnerabilidades críticas; 31 hallazgos Semgrep (ERROR)
 score: 86
 scoreBreakdown:
   stars: 25
