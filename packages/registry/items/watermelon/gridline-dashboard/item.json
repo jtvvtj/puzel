@@ -19,7 +19,6 @@
     "dashboard-shell.tsx",
     "dashboardView.tsx",
     "data.ts",
-    "demo.tsx",
     "flexibility-dashboard.tsx",
     "logo.tsx",
     "modelling-dashboard.tsx",
@@ -28,6 +27,7 @@
     "sidebar-navigation-item.tsx",
     "top-navbar.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react"
   ],
@@ -45,7 +45,7 @@
   "defaultProps": {},
   "preview": {
     "height": 340,
-    "layout": "centered",
+    "layout": "fill",
     "theme": "both"
   },
   "source": {

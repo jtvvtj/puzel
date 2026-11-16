@@ -1,11 +1,11 @@
-import DashboardLayout from './dashboard-layout'
-import { DashboardContent } from './bionis-dashboard'
-import { TrendsContent } from './trends-content'
+import DashboardLayout from '@reg/watermelon/bionis-dashboard/dashboard-layout'
+import { DashboardContent } from '@reg/watermelon/bionis-dashboard/bionis-dashboard'
+import { TrendsContent } from '@reg/watermelon/bionis-dashboard/trends-content'
 import {
   DashboardNavigationProvider,
   useDashboardNavigation,
-} from './navigation'
-import { ThemeProvider } from './theme-provider'
+} from '@reg/watermelon/bionis-dashboard/navigation'
+import { ThemeProvider } from '@reg/watermelon/bionis-dashboard/theme-provider'
 
 function DashboardRoute() {
   const { pathname } = useDashboardNavigation()

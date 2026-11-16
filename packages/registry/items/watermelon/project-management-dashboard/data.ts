@@ -9,17 +9,16 @@ import {
     PieChart,
     Settings,
     Rocket,
-    Trello,
-    Figma,
     Users,
     Zap,
-    Slack,
     NotebookIcon,
     MessageSquare,
     Video,
-    Github,
     type LucideIcon
 } from "lucide-react";
+// lucide-react 1.x ya no trae íconos de marca
+import { SiFigma as Figma, SiGithub as Github, SiTrello as Trello } from "react-icons/si";
+import { FaSlack as Slack } from "react-icons/fa";
 
 export const data = {
     user: {

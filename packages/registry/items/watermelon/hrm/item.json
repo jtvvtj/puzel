@@ -17,9 +17,9 @@
     "dashboardLayout.tsx",
     "dashboardView.tsx",
     "data.ts",
-    "demo.tsx",
     "employee-table.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react",
     "next-themes",

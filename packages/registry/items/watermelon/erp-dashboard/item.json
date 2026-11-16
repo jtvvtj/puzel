@@ -17,12 +17,12 @@
     "app-sidebar.tsx",
     "dashboardLayout.tsx",
     "data.ts",
-    "demo.tsx",
     "mode-toggle.tsx",
     "overview-tab-content.tsx",
     "search-form.tsx",
     "site-header.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react",
     "next-themes",
@@ -50,7 +50,7 @@
   "defaultProps": {},
   "preview": {
     "height": 340,
-    "layout": "centered",
+    "layout": "fill",
     "theme": "both"
   },
   "source": {

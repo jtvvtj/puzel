@@ -16,7 +16,6 @@
     "payment-operations-dashboard.tsx",
     "dashboardLayout.tsx",
     "dashboardView.tsx",
-    "demo.tsx",
     "failed-payment.tsx",
     "header.tsx",
     "nav-footer.tsx",
@@ -28,6 +27,7 @@
     "theme-toggle.tsx",
     "transaction-table.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "@tabler/icons-react",
     "lucide-react",
@@ -53,7 +53,7 @@
   "defaultProps": {},
   "preview": {
     "height": 340,
-    "layout": "centered",
+    "layout": "fill",
     "theme": "both"
   },
   "source": {
@@ -63,7 +63,6 @@
     "licenseKind": "permissive",
     "author": "Watermelon Platform Contributors"
   },
-  "status": "broken",
-  "addedAt": "2026-11-15",
-  "smokeError": "ErrorBoundary: The requested module '/@fs/ruta/al/proyecto/packages/registry/items/watermelon/agndex-dashboard/sidebar.tsx' does not provide an export named 'SidebarGroup'"
+  "status": "ok",
+  "addedAt": "2026-11-15"
 }

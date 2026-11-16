@@ -2,7 +2,7 @@
 import { DashboardSidebar } from './sidebar';
 import './dashboard.css';
 
-import { SidebarInset, SidebarProvider } from './sidebar';
+import { SidebarInset, SidebarProvider } from '@reg/shadcn/sidebar/sidebar';
 import type { CSSProperties } from 'react';
 
 export default function DashboardLayout({children}:{children:React.ReactNode}) {

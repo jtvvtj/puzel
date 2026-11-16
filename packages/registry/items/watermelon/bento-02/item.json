@@ -14,9 +14,9 @@
   "exportName": "Bento2",
   "files": [
     "bento-02.tsx",
-    "demo.tsx",
     "map.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "motion"
   ],

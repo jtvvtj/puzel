@@ -6,7 +6,7 @@ import { ArrowUpRight, Plus, Repeat2, Search } from "lucide-react";
 import { Badge } from "@reg/watermelon/badge/badge";
 import { Button } from "@reg/watermelon/button/button";
 import { Input } from "@reg/watermelon/input/input";
-import { SidebarTrigger } from "./sidebar";
+import { SidebarTrigger } from "@reg/shadcn/sidebar/sidebar";
 import {
   Select,
   SelectContent,

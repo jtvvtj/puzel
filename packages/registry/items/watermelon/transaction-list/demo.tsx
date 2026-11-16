@@ -1,233 +1,62 @@
-import {
-  AnimatePresence,
-  motion,
-  MotionConfig,
-  type Transition,
-} from 'motion/react';
+import { SiSpotify, SiUber, SiNetflix } from 'react-icons/si';
+import { FiShoppingBag } from 'react-icons/fi';
+import { TransactionList, type Transaction } from '@reg/watermelon/transaction-list/transaction-list';
 
-import { useState } from 'react';
-import { ArrowRight, X } from 'lucide-react';
-import useMeasure from 'react-use-measure';
+const transactions: Transaction[] = [
+  {
+    id: 'tx-1',
+    icon: <SiSpotify className="size-5 text-[#1DB954]" />,
+    name: 'Spotify',
+    category: 'Suscripción',
+    amount: '-$6.990',
+    date: '14 nov 2026',
+    time: '09:12',
+    transactionId: 'TRX-82019344',
+    paymentMethod: 'Tarjeta de crédito',
+    cardNumber: '•••• 2041',
+    cardType: 'Visa',
+  },
+  {
+    id: 'tx-2',
+    icon: <SiUber className="size-5" />,
+    name: 'Uber',
+    category: 'Transporte',
+    amount: '-$8.450',
+    date: '13 nov 2026',
+    time: '22:47',
+    transactionId: 'TRX-82011207',
+    paymentMethod: 'Tarjeta de débito',
+    cardNumber: '•••• 7788',
+    cardType: 'Mastercard',
+  },
+  {
+    id: 'tx-3',
+    icon: <FiShoppingBag className="size-5 text-amber-500" />,
+    name: 'Supermercado Líder',
+    category: 'Compras',
+    amount: '-$45.320',
+    date: '12 nov 2026',
+    time: '18:05',
+    transactionId: 'TRX-81998530',
+    paymentMethod: 'Tarjeta de débito',
+    cardNumber: '•••• 7788',
+    cardType: 'Mastercard',
+  },
+  {
+    id: 'tx-4',
+    icon: <SiNetflix className="size-5 text-[#E50914]" />,
+    name: 'Netflix',
+    category: 'Suscripción',
+    amount: '-$10.990',
+    date: '10 nov 2026',
+    time: '07:30',
+    transactionId: 'TRX-81972611',
+    paymentMethod: 'Tarjeta de crédito',
+    cardNumber: '•••• 2041',
+    cardType: 'Visa',
+  },
+];
 
-export interface Transaction {
-  id: string;
-  icon: React.ReactNode;
-  name: string;
-  category: string;
-  amount: string;
-  date: string;
-  time: string;
-  transactionId: string;
-  paymentMethod: string;
-  cardNumber: string;
-  cardType: string;
-}
-
-const springConfig: Transition = {
-  type: 'spring',
-  bounce: 0,
-  duration: 0.6,
-};
-
-const opacityConfig: Transition = {
-  duration: 0.4,
-  ease: [0.19, 1, 0.22, 1],
-};
-
-export function TransactionList({
-  transactions,
-}: {
-  transactions: Transaction[];
-}) {
-  const [open, setOpen] = useState<string | null>(null);
-
-  const [ref, bounds] = useMeasure();
-
-  const selected = transactions.find((t) => t.id === open) ?? null;
-
-  return (
-    <MotionConfig transition={springConfig}>
-      <motion.div
-        className="theme-injected bg-muted border-border flex items-center justify-center overflow-hidden rounded-lg border shadow-sm"
-        animate={{ height: bounds.height > 0 ? bounds.height : 'auto' }}
-      >
-        <div className="p-3" ref={ref}>
-          <AnimatePresence mode="popLayout">
-            {!open && (
-              <motion.div
-                key="collapsed"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={opacityConfig}
-                className="flex w-64 flex-col gap-2"
-              >
-                <span className="text-muted-foreground font-medium">
-                  Transaction
-                </span>
-
-                {transactions.map((item) => (
-                  <TransactionItem
-                    key={item.id}
-                    data={item}
-                    onClick={() => setOpen(item.id)}
-                  />
-                ))}
-
-                <button className="text-foreground flex items-center justify-center gap-1 rounded-sm py-1">
-                  <p className="text-sm">All transactions</p>
-                  <ArrowRight size={14} />
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
-          <AnimatePresence mode="popLayout">
-            {selected && (
-              <motion.div exit={{ opacity: 0,transition:{duration:0.1} }}>
-                <TransactionItemExpanded
-                  data={selected}
-                  onClose={() => setOpen(null)}
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </motion.div>
-    </MotionConfig>
-  );
-}
-
-function TransactionItem({
-  data,
-  onClick,
-}: {
-  data: Transaction;
-  onClick: () => void;
-}) {
-  return (
-    <div className="flex w-64 cursor-pointer gap-2" onClick={onClick}>
-      <motion.div
-        className="bg-foreground flex size-10 shrink-0 items-center justify-center rounded-lg"
-        layoutId={`icon-${data.id}`}
-        layout="position"
-      >
-        <div className="flex items-center justify-center">
-          {data.icon}
-        </div>
-      </motion.div>
-
-      <div className="flex flex-1 flex-col justify-center text-xs">
-        <motion.p
-          className="text-foreground font-semibold"
-          layoutId={`name-${data.id}`}
-          layout="position"
-        >
-          {data.name}
-        </motion.p>
-
-        <motion.p
-          className="text-muted-foreground"
-          layoutId={`category-${data.id}`}
-          layout="position"
-        >
-          {data.category}
-        </motion.p>
-      </div>
-
-      <motion.p
-        className="text-muted-foreground flex items-center text-xs"
-        layoutId={`amount-${data.id}`}
-        layout="position"
-      >
-        {data.amount}
-      </motion.p>
-    </div>
-  );
-}
-
-function TransactionItemExpanded({
-  data,
-  onClose,
-}: {
-  data: Transaction;
-  onClose: () => void;
-}) {
-  return (
-    <div className="flex w-64 flex-col gap-2">
-      <div className="flex justify-between">
-        <motion.div
-          className="bg-foreground flex size-10 items-center justify-center rounded-lg"
-          layoutId={`icon-${data.id}`}
-          layout="position"
-        >
-          {data.icon}
-        </motion.div>
-
-        <div
-          className="bg-muted flex cursor-pointer items-center justify-center self-start rounded-full p-2"
-          onClick={onClose}
-        >
-          <X className="text-foreground size-4" />
-        </div>
-      </div>
-
-      <div className="flex justify-between">
-        <div>
-          <motion.p
-            className="text-foreground font-semibold"
-            layoutId={`name-${data.id}`}
-            layout="position"
-          >
-            {data.name}
-          </motion.p>
-
-          <motion.p
-            className="text-muted-foreground text-sm"
-            layoutId={`category-${data.id}`}
-            layout="position"
-          >
-            {data.category}
-          </motion.p>
-        </div>
-
-        <motion.p
-          layoutId={`amount-${data.id}`}
-          className="text-foreground"
-          layout="position"
-        >
-          {data.amount}
-        </motion.p>
-      </div>
-
-      <motion.div
-        className="flex flex-col gap-2 text-xs"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{
-          ...opacityConfig,
-          delay: 0.1,
-        }}
-      >
-        <div className="border-border border border-dashed" />
-
-        <p className="text-muted-foreground">#{data.transactionId}</p>
-
-        <p className="text-muted-foreground">{data.date}</p>
-
-        <p className="text-muted-foreground">{data.time}</p>
-
-        <div className="border-border border border-dashed" />
-
-        <p className="text-muted-foreground">Paid Via {data.paymentMethod}</p>
-
-        <p className="text-muted-foreground">
-          XXXX {data.cardNumber}{' '}
-          <span className="text-foreground font-bold uppercase italic">
-            {data.cardType}
-          </span>
-        </p>
-      </motion.div>
-    </div>
-  );
+export default function Demo() {
+  return <TransactionList transactions={transactions} />;
 }

@@ -19,7 +19,6 @@
     "dashboard-layout.tsx",
     "dashboardView.tsx",
     "data.ts",
-    "demo.tsx",
     "logo-icons.tsx",
     "markets-panel.tsx",
     "portfolio-panel.tsx",
@@ -29,6 +28,7 @@
     "topbar.tsx",
     "web3-dashboard.mdx.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react",
     "next-themes",
@@ -44,7 +44,8 @@
     "watermelon/input",
     "watermelon/select",
     "watermelon/table",
-    "watermelon/tabs"
+    "watermelon/tabs",
+    "shadcn/sidebar"
   ],
   "props": {
     "symbol": {
@@ -64,7 +65,7 @@
   "defaultProps": {},
   "preview": {
     "height": 340,
-    "layout": "centered",
+    "layout": "fill",
     "theme": "both"
   },
   "source": {
@@ -74,7 +75,6 @@
     "licenseKind": "permissive",
     "author": "Watermelon Platform Contributors"
   },
-  "status": "broken",
-  "addedAt": "2026-11-15",
-  "smokeError": "TypeError: Cannot read properties of undefined (reading 'slice')\n\nThe above error occurred in the <AssetBadge> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading 'slice')\n  "
+  "status": "ok",
+  "addedAt": "2026-11-15"
 }

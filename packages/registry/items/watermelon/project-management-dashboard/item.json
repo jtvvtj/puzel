@@ -16,7 +16,6 @@
     "project-management-dashboard.tsx",
     "dashboardLayout.tsx",
     "data.ts",
-    "demo.tsx",
     "nav-apps.tsx",
     "nav-main.tsx",
     "nav-management.tsx",
@@ -25,8 +24,10 @@
     "search-form.tsx",
     "settingsView.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
-    "lucide-react"
+    "lucide-react",
+    "react-icons"
   ],
   "registryDependencies": [
     "watermelon/avatar",
@@ -46,7 +47,7 @@
   "defaultProps": {},
   "preview": {
     "height": 340,
-    "layout": "centered",
+    "layout": "fill",
     "theme": "both"
   },
   "source": {

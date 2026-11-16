@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { DashboardLayout } from "./dashboardLayout";
-import { InvoiceView } from "./invoicePageView";
+import { DashboardLayout } from "@reg/watermelon/invoice-generator-dashboard/dashboardLayout";
+import { InvoiceView } from "@reg/watermelon/invoice-generator-dashboard/invoicePageView";
 
 export default function InvoiceGeneratorDashboardDemo() {
     const [currentView, setCurrentView] = useState("Invoice");

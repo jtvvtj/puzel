@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { DashboardLayout } from "./dashboardLayout";
-import DashboardPageView from "./erp-dashboard";
+import { DashboardLayout } from "@reg/watermelon/erp-dashboard/dashboardLayout";
+import DashboardPageView from "@reg/watermelon/erp-dashboard/erp-dashboard";
 
 export default function ErpDashboardDemo() {
     const [currentView, setCurrentView] = useState("Dashboard");

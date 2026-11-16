@@ -16,13 +16,13 @@
     "invoice-generator-dashboard.tsx",
     "dashboardLayout.tsx",
     "data.ts",
-    "demo.tsx",
     "invoicePageView.tsx",
     "mode-toggle.tsx",
     "search-form.tsx",
     "site-header.tsx",
     "version-switcher.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react",
     "next-themes"
@@ -48,7 +48,7 @@
   "defaultProps": {},
   "preview": {
     "height": 340,
-    "layout": "centered",
+    "layout": "fill",
     "theme": "both"
   },
   "source": {

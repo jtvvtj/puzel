@@ -18,10 +18,10 @@
     "KanbanColumn.tsx",
     "dashboardLayout.tsx",
     "data.ts",
-    "demo.tsx",
     "kanbanBoardView.tsx",
     "site-header.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "@dnd-kit/core",
     "@dnd-kit/sortable",
@@ -47,7 +47,7 @@
   "defaultProps": {},
   "preview": {
     "height": 340,
-    "layout": "centered",
+    "layout": "fill",
     "theme": "both"
   },
   "source": {
@@ -57,7 +57,6 @@
     "licenseKind": "permissive",
     "author": "Watermelon Platform Contributors"
   },
-  "status": "broken",
-  "addedAt": "2026-11-15",
-  "smokeError": "ErrorBoundary: The requested module '/@fs/ruta/al/proyecto/packages/registry/items/watermelon/agndex-dashboard/sidebar.tsx' does not provide an export named 'Sidebar'"
+  "status": "ok",
+  "addedAt": "2026-11-15"
 }

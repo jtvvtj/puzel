@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { DashboardLayout } from "./dashboardLayout";
-import { WorkspaceLayout } from "./workspace-layout";
-import { MailList } from "./mail-list";
-import { mails } from "./data";
-import { MailViewer } from "./mail-viewer";
+import { DashboardLayout } from "@reg/watermelon/mail-dashboard/dashboardLayout";
+import { WorkspaceLayout } from "@reg/watermelon/mail-dashboard/workspace-layout";
+import { MailList } from "@reg/watermelon/mail-dashboard/mail-list";
+import { mails } from "@reg/watermelon/mail-dashboard/data";
+import { MailViewer } from "@reg/watermelon/mail-dashboard/mail-viewer";
 import { IconMail } from "@tabler/icons-react";
 
 function EmptyState() {

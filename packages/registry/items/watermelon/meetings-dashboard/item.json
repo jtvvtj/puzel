@@ -19,9 +19,9 @@
     "SidebarFilters.tsx",
     "app-sidebar.tsx",
     "dashboardLayout.tsx",
-    "data.ts",
-    "demo.tsx"
+    "data.ts"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "@tabler/icons-react",
     "lucide-react"
@@ -51,7 +51,7 @@
   "defaultProps": {},
   "preview": {
     "height": 340,
-    "layout": "centered",
+    "layout": "fill",
     "theme": "both"
   },
   "source": {
