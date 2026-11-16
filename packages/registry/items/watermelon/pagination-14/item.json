@@ -1,0 +1,41 @@
+{
+  "name": "pagination-14",
+  "title": "Pagination 14",
+  "description": "Pagination 14. Pagination is used to guide users through a series of related content.",
+  "library": "watermelon",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Pagination14",
+  "files": [
+    "pagination-14.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "watermelon/pagination",
+    "watermelon/select"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

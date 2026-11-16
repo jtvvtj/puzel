@@ -1,0 +1,46 @@
+{
+  "name": "fund-widget",
+  "title": "Fund Widget",
+  "description": "An animated fund widget featuring smooth 3D transforms and progressive blur effects.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard",
+    "3d",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FundWidget",
+  "files": [
+    "fund-widget.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "initialIndex": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "add-cash-disclosure",
+  "title": "Add Cash Disclosure",
+  "description": "Disclosure panel explaining add-cash details, limits, fees, and confirmation.",
+  "library": "watermelon",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AddCashDisclosure",
+  "files": [
+    "add-cash-disclosure.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

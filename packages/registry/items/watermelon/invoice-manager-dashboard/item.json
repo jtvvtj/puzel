@@ -1,0 +1,64 @@
+{
+  "name": "invoice-manager-dashboard",
+  "title": "Invoice Manager Dashboard",
+  "description": "Componente Invoice Manager Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AppSidebar",
+  "files": [
+    "invoice-manager-dashboard.tsx",
+    "dashboardLayout.tsx",
+    "data.ts",
+    "demo.tsx",
+    "invoiceManagerView.tsx",
+    "nav-Tertiary.tsx",
+    "nav-footer.tsx",
+    "nav-main.tsx",
+    "nav-secondary.tsx",
+    "search-form.tsx",
+    "site-header.tsx",
+    "team-switcher.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "watermelon/agndex-dashboard",
+    "watermelon/avatar",
+    "watermelon/breadcrumb",
+    "watermelon/button",
+    "watermelon/checkbox",
+    "watermelon/collapsible",
+    "watermelon/dialog",
+    "watermelon/dropdown-menu",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/pagination",
+    "watermelon/popover",
+    "watermelon/select",
+    "watermelon/table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "navigation-2",
+  "title": "Navigation 2",
+  "description": "Componente Navigation 2 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Navigation2",
+  "files": [
+    "navigation-2.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "shadcn/navigation-menu",
+    "watermelon/accordion",
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/sheet"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

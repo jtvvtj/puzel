@@ -1,0 +1,46 @@
+{
+  "name": "swap-form",
+  "title": "Swap Form",
+  "description": "A dynamic authentication form that transitions between Sign In and Sign Up modes with elegant blur and scale effects.",
+  "library": "watermelon",
+  "categories": [
+    "auth",
+    "form",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SwapForm",
+  "files": [
+    "swap-form.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "isSignIn": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

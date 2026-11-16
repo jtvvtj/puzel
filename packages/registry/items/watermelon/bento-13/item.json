@@ -1,0 +1,62 @@
+{
+  "name": "bento-13",
+  "title": "Bento 13",
+  "description": "Componente Bento 13 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "feature"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedNumber",
+  "files": [
+    "bento-13.tsx"
+  ],
+  "dependencies": [
+    "motion",
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/card"
+  ],
+  "props": {
+    "value": {
+      "type": "number"
+    },
+    "as": {
+      "type": "select",
+      "options": [
+        "span",
+        "div",
+        "p"
+      ]
+    },
+    "decimals": {
+      "type": "number"
+    },
+    "prefix": {
+      "type": "text"
+    },
+    "suffix": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

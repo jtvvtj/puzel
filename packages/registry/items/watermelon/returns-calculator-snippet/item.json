@@ -1,0 +1,50 @@
+{
+  "name": "returns-calculator-snippet",
+  "title": "Returns Calculator Snippet",
+  "description": "A responsive returns calculator card snippet that lets users quickly estimate investment outcomes, featuring clear inputs, smooth interactions, and instant visual feedback for confident decision-making.",
+  "library": "watermelon",
+  "categories": [
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ReturnsCalculator",
+  "files": [
+    "returns-calculator-snippet.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@number-flow/react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "initialMonthly": {
+      "type": "number"
+    },
+    "initialRate": {
+      "type": "number"
+    },
+    "initialYears": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

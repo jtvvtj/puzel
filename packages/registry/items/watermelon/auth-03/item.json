@@ -1,0 +1,69 @@
+{
+  "name": "auth-03",
+  "title": "Auth 03",
+  "description": "Componente Auth 03 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "auth"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Auth3",
+  "files": [
+    "auth-03.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/separator",
+    "watermelon/tabs"
+  ],
+  "props": {
+    "brandName": {
+      "type": "text"
+    },
+    "brandDescriptor": {
+      "type": "text"
+    },
+    "dividerText": {
+      "type": "text"
+    },
+    "signInLabel": {
+      "type": "text"
+    },
+    "signUpLabel": {
+      "type": "text"
+    },
+    "forgotPasswordText": {
+      "type": "text"
+    },
+    "termsHref": {
+      "type": "text"
+    },
+    "privacyHref": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

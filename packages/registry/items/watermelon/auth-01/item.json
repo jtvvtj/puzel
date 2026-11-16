@@ -1,0 +1,89 @@
+{
+  "name": "auth-01",
+  "title": "Auth 01",
+  "description": "Componente Auth 01 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "auth"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Auth1",
+  "files": [
+    "auth-01.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/input",
+    "watermelon/separator"
+  ],
+  "props": {
+    "brandName": {
+      "type": "text"
+    },
+    "brandDescriptor": {
+      "type": "text"
+    },
+    "badgeText": {
+      "type": "text"
+    },
+    "heading": {
+      "type": "text"
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "emailLabel": {
+      "type": "text"
+    },
+    "emailPlaceholder": {
+      "type": "text"
+    },
+    "passwordLabel": {
+      "type": "text"
+    },
+    "passwordPlaceholder": {
+      "type": "text"
+    },
+    "submitLabel": {
+      "type": "text"
+    },
+    "dividerText": {
+      "type": "text"
+    },
+    "forgotPasswordText": {
+      "type": "text"
+    },
+    "bottomPromptText": {
+      "type": "text"
+    },
+    "bottomPromptLinkText": {
+      "type": "text"
+    },
+    "footerNote": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

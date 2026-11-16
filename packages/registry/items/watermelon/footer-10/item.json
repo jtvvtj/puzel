@@ -1,0 +1,77 @@
+{
+  "name": "footer-10",
+  "title": "Footer 10",
+  "description": "Componente Footer 10 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "footer"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer10",
+  "files": [
+    "footer-10.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [
+    "watermelon/input"
+  ],
+  "props": {
+    "bannerTagline": {
+      "type": "text"
+    },
+    "bannerHeading": {
+      "type": "text"
+    },
+    "bannerCtaLabel": {
+      "type": "text"
+    },
+    "bannerCtaHref": {
+      "type": "text"
+    },
+    "bannerBackgroundImage": {
+      "type": "color"
+    },
+    "contactLabel": {
+      "type": "text"
+    },
+    "contactEmail": {
+      "type": "text"
+    },
+    "contactEmailHref": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "newsletterPlaceholder": {
+      "type": "text"
+    },
+    "brandName": {
+      "type": "text"
+    },
+    "copyright": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

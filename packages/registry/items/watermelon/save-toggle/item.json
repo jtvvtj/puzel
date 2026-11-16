@@ -1,0 +1,55 @@
+{
+  "name": "save-toggle",
+  "title": "Save Toggle",
+  "description": "An animated save toggle button that smoothly transitions between multiple states.",
+  "library": "watermelon",
+  "categories": [
+    "button",
+    "toggle"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SaveToggle",
+  "files": [
+    "save-toggle.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "next-themes",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "idleText": {
+      "type": "text"
+    },
+    "savedText": {
+      "type": "text"
+    },
+    "loadingDuration": {
+      "type": "number"
+    },
+    "successDuration": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "task-management-dashboard",
+  "title": "Task Management Dashboard",
+  "description": "Componente Task Management Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AppSidebar",
+  "files": [
+    "task-management-dashboard.tsx",
+    "dashboardLayout.tsx",
+    "data.ts",
+    "demo.tsx",
+    "nav-main.tsx",
+    "nav-secondary.tsx",
+    "nav-user.tsx",
+    "tasksPageView.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react",
+    "next-themes"
+  ],
+  "registryDependencies": [
+    "watermelon/agndex-dashboard",
+    "watermelon/avatar",
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/dialog",
+    "watermelon/dropdown-menu",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/popover",
+    "watermelon/separator",
+    "watermelon/tabs",
+    "watermelon/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

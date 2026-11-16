@@ -1,0 +1,71 @@
+{
+  "name": "hero-28",
+  "title": "Hero 28",
+  "description": "Componente Hero 28 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "hero"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Hero28",
+  "files": [
+    "hero-28.tsx",
+    "logo-icon.tsx"
+  ],
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "watermelon/button"
+  ],
+  "props": {
+    "titleLine1Start": {
+      "type": "text"
+    },
+    "titleLine1Highlight": {
+      "type": "text"
+    },
+    "titleLine1End": {
+      "type": "text"
+    },
+    "titleLine2": {
+      "type": "text"
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "primaryActionText": {
+      "type": "text"
+    },
+    "secondaryActionText": {
+      "type": "text"
+    },
+    "socialProofText": {
+      "type": "text"
+    },
+    "backgroundImage": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

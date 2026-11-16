@@ -1,0 +1,52 @@
+{
+  "name": "widget-5",
+  "title": "Widget 5",
+  "description": "Componente Widget 5 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RevenueOverviewWidget",
+  "files": [
+    "widget-5.tsx"
+  ],
+  "dependencies": [
+    "react-icons",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "watermelon/button",
+    "watermelon/card"
+  ],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "metricLabel": {
+      "type": "text"
+    },
+    "ctaLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}

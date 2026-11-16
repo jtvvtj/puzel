@@ -1,0 +1,58 @@
+{
+  "name": "footer-11",
+  "title": "Footer 11",
+  "description": "Componente Footer 11 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "footer"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Footer11",
+  "files": [
+    "footer-11.tsx",
+    "logo-icon.tsx"
+  ],
+  "dependencies": [
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "badgeText": {
+      "type": "text"
+    },
+    "heading": {
+      "type": "text"
+    },
+    "contactLabel": {
+      "type": "text"
+    },
+    "contactEmail": {
+      "type": "text"
+    },
+    "contactEmailHref": {
+      "type": "text"
+    },
+    "brandName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-15"
+}
