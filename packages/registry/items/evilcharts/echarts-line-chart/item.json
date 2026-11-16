@@ -60,8 +60,7 @@
     "licenseKind": "permissive",
     "author": "Gurbinder"
   },
-  "status": "broken",
+  "status": "ok",
   "addedAt": "2026-11-15",
-  "smokeError": "TypeError: Cannot read properties of undefined (reading '0')\n\nThe above error occurred in the <EChartsLineChart> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n TypeError: Cannot read properties of undefined (reading '0')\n    ",
   "demo": "demo.tsx"
 }
