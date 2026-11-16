@@ -1,0 +1,118 @@
+{
+  "name": "lottie-celebration",
+  "title": "Celebración con confeti Lottie",
+  "description": "Explosión de confeti, onda expansiva y estrella que salta para logros, metas o compras completadas.",
+  "library": "tgh-lottie",
+  "categories": [
+    "feedback",
+    "effect"
+  ],
+  "tags": [
+    "lottie",
+    "confeti",
+    "celebración",
+    "logro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LottieCelebration",
+  "files": [
+    "lottie-celebration.tsx",
+    "animation.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lottie-react"
+  ],
+  "registryDependencies": [
+    "tgh-lottie/lottie-player"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "¡Meta alcanzada!"
+    },
+    "message": {
+      "type": "textarea",
+      "label": "Mensaje",
+      "default": "Completaste 30 días seguidos de entrenamiento. ¡Sigue así!"
+    },
+    "starColor": {
+      "type": "color",
+      "label": "Estrella",
+      "default": "#f59e0b"
+    },
+    "color1": {
+      "type": "color",
+      "label": "Confeti 1",
+      "default": "#f43f5e"
+    },
+    "color2": {
+      "type": "color",
+      "label": "Confeti 2",
+      "default": "#22c55e"
+    },
+    "color3": {
+      "type": "color",
+      "label": "Confeti 3",
+      "default": "#3b82f6"
+    },
+    "color4": {
+      "type": "color",
+      "label": "Confeti 4",
+      "default": "#a855f7"
+    },
+    "pieces": {
+      "type": "number",
+      "label": "Piezas de confeti",
+      "default": 28,
+      "min": 6,
+      "max": 60,
+      "step": 1
+    },
+    "size": {
+      "type": "number",
+      "label": "Tamaño (px)",
+      "default": 260,
+      "min": 120,
+      "max": 480,
+      "step": 4
+    },
+    "loop": {
+      "type": "boolean",
+      "label": "En bucle",
+      "default": false
+    },
+    "replayLabel": {
+      "type": "text",
+      "label": "Botón repetir",
+      "default": "¡Otra vez!"
+    },
+    "speed": {
+      "type": "number",
+      "label": "Velocidad",
+      "default": 1,
+      "min": 0.25,
+      "max": 3,
+      "step": 0.25
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/tgh-lottie/lottie-celebration",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tgh"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
