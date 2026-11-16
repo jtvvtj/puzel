@@ -1,0 +1,44 @@
+{
+  "name": "gooey-svg-filter-pixel-trail",
+  "title": "Gooey Svg Filter Pixel Trail Demo",
+  "description": "Variante de Gooey Svg Filter (Fancy Components).",
+  "library": "fancy",
+  "categories": [
+    "cursor"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GooeyDemo",
+  "files": [
+    "gooey-svg-filter-pixel-trail.tsx",
+    "use-detect-browser.ts",
+    "use-screen-size.ts"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "fancy/gooey-svg-filter",
+    "fancy/pixel-trail"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/gooey-svg-filter",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

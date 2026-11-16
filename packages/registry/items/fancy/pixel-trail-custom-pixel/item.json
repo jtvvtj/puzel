@@ -1,0 +1,42 @@
+{
+  "name": "pixel-trail-custom-pixel",
+  "title": "Pixel Trail Custom Pixel Demo",
+  "description": "Variante de Pixel Trail (Fancy Components).",
+  "library": "fancy",
+  "categories": [
+    "cursor"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PixelTrailDemo",
+  "files": [
+    "pixel-trail-custom-pixel.tsx",
+    "use-screen-size.ts"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "fancy/pixel-trail"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/pixel-trail",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

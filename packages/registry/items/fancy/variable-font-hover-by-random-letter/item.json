@@ -1,0 +1,40 @@
+{
+  "name": "variable-font-hover-by-random-letter",
+  "title": "Variable Font Hover By Random Letter",
+  "description": "Componente Variable Font Hover By Random Letter de Fancy Components.",
+  "library": "fancy",
+  "categories": [
+    "text-animation",
+    "effect"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VariableFontHoverByRandomLetter",
+  "files": [
+    "variable-font-hover-by-random-letter.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/variable-font-hover-by-random-letter",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "box-carousel-autoplay",
+  "title": "Box Carousel Autoplay Demo",
+  "description": "Variante de Box Carousel (Fancy Components).",
+  "library": "fancy",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BoxCarouselDemo",
+  "files": [
+    "box-carousel-autoplay.tsx",
+    "use-screen-size.ts"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "fancy/box-carousel"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/box-carousel",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "untested",
+  "addedAt": "2026-11-16"
+}
