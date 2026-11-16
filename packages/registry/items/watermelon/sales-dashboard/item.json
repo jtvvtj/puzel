@@ -22,7 +22,6 @@
     "data.ts",
     "deal-card.tsx",
     "dealsboardView.tsx",
-    "demo.tsx",
     "nav-main.tsx",
     "nav-pipelines.tsx",
     "nav-reporting.tsx",
@@ -32,6 +31,7 @@
     "team-switcher.tsx",
     "types.ts"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react",
     "react-router-dom"

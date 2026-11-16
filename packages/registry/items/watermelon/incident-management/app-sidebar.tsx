@@ -38,7 +38,7 @@ import {
   SidebarMenuSubItem,
   SidebarRail,
   SidebarTrigger,
-} from "@reg/watermelon/agndex-dashboard/sidebar"
+} from "@reg/shadcn/sidebar/sidebar"
 import { SearchForm } from "./search-form"
 import {
   Collapsible,

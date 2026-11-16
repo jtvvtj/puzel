@@ -36,7 +36,7 @@ import {
 import {
     SidebarTrigger,
     useSidebar,
-} from "@reg/watermelon/agndex-dashboard/sidebar";
+} from "@reg/shadcn/sidebar/sidebar";
 import {
     ComposedChart,
     Bar,

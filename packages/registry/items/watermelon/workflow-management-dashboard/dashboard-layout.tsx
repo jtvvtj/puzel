@@ -1,6 +1,6 @@
 "use client";
 import { AppSidebar } from "./workflow-management-dashboard";
-import { SidebarProvider } from "@reg/watermelon/agndex-dashboard/sidebar";
+import { SidebarProvider } from "@reg/shadcn/sidebar/sidebar";
 
 export const DashboardLayout = ({
   children,

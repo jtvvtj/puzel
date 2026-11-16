@@ -16,7 +16,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@reg/watermelon/agndex-dashboard/sidebar";
+} from "@reg/shadcn/sidebar/sidebar";
 import { useState } from "react";
 
 export function TeamSwitcher({

@@ -10,7 +10,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from "@reg/watermelon/agndex-dashboard/sidebar";
+} from "@reg/shadcn/sidebar/sidebar";
 import { NavMain } from "./nav-main";
 import { NavApps } from "./nav-products";
 import { NavSecondary } from "./nav-options";

@@ -16,7 +16,6 @@
     "workflow-management-dashboard.tsx",
     "dashboard-layout.tsx",
     "dashboardView.tsx",
-    "demo.tsx",
     "header.tsx",
     "nav-footer.tsx",
     "nav-main.tsx",
@@ -32,6 +31,7 @@
     "theme-toggle.tsx",
     "use-mobile.ts"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "@tabler/icons-react",
     "cmdk",
@@ -41,7 +41,6 @@
   ],
   "registryDependencies": [
     "shadcn/scroll-area",
-    "watermelon/agndex-dashboard",
     "watermelon/avatar",
     "watermelon/badge",
     "watermelon/button",
@@ -56,13 +55,14 @@
     "watermelon/switch",
     "watermelon/tabs",
     "watermelon/textarea",
-    "watermelon/tooltip"
+    "watermelon/tooltip",
+    "shadcn/sidebar"
   ],
   "props": {},
   "defaultProps": {},
   "preview": {
     "height": 340,
-    "layout": "centered",
+    "layout": "fill",
     "theme": "both"
   },
   "source": {

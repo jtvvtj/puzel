@@ -1,6 +1,6 @@
 import { Settings } from "lucide-react";
 import { Separator } from "@reg/watermelon/separator/separator";
-import { SidebarTrigger } from "@reg/watermelon/agndex-dashboard/sidebar";
+import { SidebarTrigger } from "@reg/shadcn/sidebar/sidebar";
 import { Tabs, TabsList, TabsTrigger } from "@reg/watermelon/tabs/tabs";
 import { ModeToggle } from "./theme-toggle";
 import { Button } from "@reg/watermelon/button/button";

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { DashboardLayout } from './dashboardLayout'
-import { ActiveStreamViews } from './incident-management'
+import { DashboardLayout } from '@reg/watermelon/incident-management/dashboardLayout'
+import { ActiveStreamViews } from '@reg/watermelon/incident-management/incident-management'
 
 export default function IncidentManagementDashboardDemo() {
     const [currentView, setCurrentView] = useState("Activity Stream");
