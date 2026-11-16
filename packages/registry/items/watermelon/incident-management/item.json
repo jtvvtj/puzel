@@ -17,19 +17,18 @@
     "app-sidebar.tsx",
     "constants.tsx",
     "dashboardLayout.tsx",
-    "demo.tsx",
     "kanban-column.tsx",
     "search-form.tsx",
     "stream-card.tsx",
     "types.ts"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "@tabler/icons-react",
     "lucide-react",
     "react-router-dom"
   ],
   "registryDependencies": [
-    "watermelon/agndex-dashboard",
     "watermelon/avatar",
     "watermelon/badge",
     "watermelon/button",
@@ -40,13 +39,14 @@
     "watermelon/input",
     "watermelon/label",
     "watermelon/select",
-    "watermelon/tabs"
+    "watermelon/tabs",
+    "shadcn/sidebar"
   ],
   "props": {},
   "defaultProps": {},
   "preview": {
     "height": 340,
-    "layout": "centered",
+    "layout": "fill",
     "theme": "both"
   },
   "source": {

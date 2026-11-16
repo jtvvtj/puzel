@@ -20,7 +20,7 @@ import {
 } from "@reg/watermelon/select/select"
 import { Badge } from "@reg/watermelon/badge/badge"
 import { Button } from "@reg/watermelon/button/button"
-import { SidebarTrigger } from "@reg/watermelon/agndex-dashboard/sidebar"
+import { SidebarTrigger } from "@reg/shadcn/sidebar/sidebar"
 import { KanbanColumn } from "./kanban-column"
 import { detectedCards, acknowledgedCards, investigatingCards, resolvedCards } from "./constants"
 

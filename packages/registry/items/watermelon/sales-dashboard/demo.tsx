@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import DashboardLayout from './dashboardLayout'
-import { DealsBoardView } from './dealsboardView'
-import { CompanyView } from './sales-dashboard'
+import DashboardLayout from '@reg/watermelon/sales-dashboard/dashboardLayout'
+import { DealsBoardView } from '@reg/watermelon/sales-dashboard/dealsboardView'
+import { CompanyView } from '@reg/watermelon/sales-dashboard/sales-dashboard'
 
 export default function SalesDashboardDemo() {
     const [currentView, setCurrentView] = useState("Companies");

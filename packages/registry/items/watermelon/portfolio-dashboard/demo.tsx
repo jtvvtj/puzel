@@ -1,5 +1,5 @@
-import DashboardView from "./dashboardView"
-import DashboardLayout from "./dashboard-layout"
+import DashboardView from "@reg/watermelon/portfolio-dashboard/dashboardView"
+import DashboardLayout from "@reg/watermelon/portfolio-dashboard/dashboard-layout"
 
 export default function Web3DashboardDemo() {
     return (

@@ -17,7 +17,6 @@
     "dashboard-layout.tsx",
     "dashboardView.tsx",
     "data.ts",
-    "demo.tsx",
     "logo-icon.tsx",
     "lower-panels.tsx",
     "policy-card.tsx",
@@ -27,6 +26,7 @@
     "theme-toggle.tsx",
     "topbar.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react",
     "next-themes",

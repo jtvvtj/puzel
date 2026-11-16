@@ -19,7 +19,6 @@
     "dashboard-shell.tsx",
     "dashboardView.tsx",
     "data.ts",
-    "demo.tsx",
     "estimates-content.tsx",
     "job-details-content.tsx",
     "jobs-content.tsx",
@@ -29,6 +28,7 @@
     "top-navbar.tsx",
     "use-mobile.ts"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "@dnd-kit/core",
     "@dnd-kit/modifiers",

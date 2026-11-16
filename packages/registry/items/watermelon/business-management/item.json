@@ -16,16 +16,15 @@
     "business-management.tsx",
     "dashboardLayout.tsx",
     "data.ts",
-    "demo.tsx",
     "timelineView.tsx"
   ],
+  "demo": "demo.tsx",
   "dependencies": [
     "lucide-react",
     "react-router-dom",
     "recharts"
   ],
   "registryDependencies": [
-    "watermelon/agndex-dashboard",
     "watermelon/avatar",
     "watermelon/button",
     "watermelon/card",
@@ -37,13 +36,14 @@
     "watermelon/separator",
     "watermelon/switch",
     "watermelon/table",
-    "watermelon/tabs"
+    "watermelon/tabs",
+    "shadcn/sidebar"
   ],
   "props": {},
   "defaultProps": {},
   "preview": {
     "height": 340,
-    "layout": "centered",
+    "layout": "fill",
     "theme": "both"
   },
   "source": {

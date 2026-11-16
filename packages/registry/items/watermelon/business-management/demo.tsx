@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { DashboardLayout } from './dashboardLayout'
-import { TimelineView } from './timelineView'
+import { DashboardLayout } from '@reg/watermelon/business-management/dashboardLayout'
+import { TimelineView } from '@reg/watermelon/business-management/timelineView'
 
 export default function BusinessManagementDashboardDemo() {
     const [currentView, setCurrentView] = useState("Timeline");
