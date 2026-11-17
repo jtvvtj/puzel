@@ -7,6 +7,7 @@ export default function PaperTextInputDemo() {
   const [correo, setCorreo] = useState('camila@correo')
   const [clave, setClave] = useState('')
   const [oculta, setOculta] = useState(true)
+  const [monto, setMonto] = useState('25.000')
   const correoInvalido = !correo.includes('.')
   return (
     <PaperRoot style={{ gap: 8 }}>
@@ -23,7 +24,7 @@ export default function PaperTextInputDemo() {
         secureTextEntry={oculta}
         right={<TextInput.Icon icon={oculta ? 'eye' : 'eye-off'} onPress={() => setOculta((o) => !o)} />}
       />
-      <TextInput label="Monto" mode="outlined" keyboardType="numeric" defaultValue="25.000" left={<TextInput.Affix text="$" />} />
+      <TextInput label="Monto" mode="outlined" keyboardType="numeric" value={monto} onChangeText={setMonto} left={<TextInput.Affix text="$" />} />
     </PaperRoot>
   )
 }

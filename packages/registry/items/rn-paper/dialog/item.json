@@ -74,6 +74,6 @@
     "author": "Callstack (React Native Paper)",
     "attribution": "Usa el paquete npm react-native-paper de Callstack, licencia MIT."
   },
-  "status": "untested",
+  "status": "ok",
   "addedAt": "2026-11-16"
 }
