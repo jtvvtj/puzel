@@ -73,6 +73,6 @@
     "author": "Nate Wienert (Tamagui)",
     "attribution": "Usa el paquete npm tamagui (y @tamagui/config) de Tamagui, licencia MIT."
   },
-  "status": "untested",
+  "status": "ok",
   "addedAt": "2026-11-16"
 }

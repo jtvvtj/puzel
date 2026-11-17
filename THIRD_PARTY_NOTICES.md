@@ -3,7 +3,7 @@
 <!-- Archivo generado por packages/registry/scripts/notices.ts — no editar a mano. -->
 <!-- Regenerar: pnpm --filter @tgh/registry notices -->
 
-Este repositorio incluye código de **43 librerías de terceros** (8.863 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
+Este repositorio incluye código de **48 librerías de terceros** (9.634 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
 
 > [!WARNING]
 > **Aceternity UI**, **Animate UI**, **React Bits** tienen licencias **restringidas**: se pueden usar dentro de aplicaciones, pero no redistribuir ni vender los componentes en sí. Por eso el Studio los marca como «Uso privado» y el exportador del canvas advierte y los señala en el README y THIRD_PARTY_NOTICES del proyecto exportado.
@@ -18,44 +18,49 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | [Aceternity UI](#aceternity-ui) | 117 | Aceternity UI License | Restringida (uso privado, no redistribuir) | <https://ui.aceternity.com> |
 | [Animata](#animata) | 202 | MIT | Permisiva | <https://github.com/codse/animata> |
 | [Animate UI](#animate-ui) | 132 | MIT + Commons Clause | Restringida (uso privado, no redistribuir) | <https://github.com/imskyleen/animate-ui> |
-| [Blocks.so](#blocksso) | 58 | MIT | Permisiva | <https://github.com/ephraimduncan/blocks> |
+| [Blocks.so](#blocksso) | 79 | MIT | Permisiva | <https://github.com/ephraimduncan/blocks> |
 | [BoldKit](#boldkit) | 90 | MIT | Permisiva | <https://github.com/ANIBIT14/boldkit> |
 | [Cnippet UI](#cnippet-ui) | 163 | MIT | Permisiva | <https://github.com/cnippet-dev/ui-cnippet> |
 | [coss ui](#coss-ui) | 586 | MIT | Permisiva | <https://github.com/cosscom/ui> |
 | [Cult UI](#cult-ui) | 114 | MIT | Permisiva | <https://github.com/nolly-studio/cult-ui> |
-| [Dashboard Blocks](#dashboard-blocks) | 335 | MIT | Permisiva | <https://github.com/LGLabGreg/dashboardblocks> |
-| [Dice UI](#dice-ui) | 139 | MIT | Permisiva | <https://github.com/sadmann7/diceui> |
+| [daisyUI](#daisyui) | 353 | MIT | Permisiva | <https://github.com/saadeghi/daisyui> |
+| [Dashboard Blocks](#dashboard-blocks) | 343 | MIT | Permisiva | <https://github.com/LGLabGreg/dashboardblocks> |
+| [Dice UI](#dice-ui) | 146 | MIT | Permisiva | <https://github.com/sadmann7/diceui> |
 | [Eldora UI](#eldora-ui) | 51 | MIT | Permisiva | <https://github.com/karthikmudunuri/eldoraui> |
 | [EvilCharts](#evilcharts) | 302 | MIT | Permisiva | <https://github.com/legions-developer/evilcharts> |
-| [Fancy Components](#fancy-components) | 39 | MIT | Permisiva | <https://github.com/danielpetho/fancy> |
+| [Fancy Components](#fancy-components) | 81 | MIT | Permisiva | <https://github.com/danielpetho/fancy> |
 | [Flowbite](#flowbite) | 554 | MIT | Permisiva | <https://github.com/themesberg/flowbite> |
 | [gluestack-ui](#gluestack-ui) | 44 | MIT | Permisiva | <https://github.com/gluestack/gluestack-ui> |
-| [HextaUI](#hextaui) | 26 | MIT | Permisiva | <https://github.com/preetsuthar17/hextaui> |
+| [HextaUI](#hextaui) | 253 | MIT | Permisiva | <https://github.com/preetsuthar17/hextaui> |
 | [HyperUI](#hyperui) | 289 | MIT | Permisiva | <https://github.com/markmead/hyperui> |
-| [Kibo UI](#kibo-ui) | 87 | MIT | Permisiva | <https://github.com/shadcnblocks/kibo> |
+| [Kibo UI](#kibo-ui) | 88 | MIT | Permisiva | <https://github.com/shadcnblocks/kibo> |
 | [Kokonut UI](#kokonut-ui) | 116 | MIT | Permisiva | <https://github.com/kokonut-labs/kokonutui> |
-| [Lucide Animated](#lucide-animated) | 468 | MIT | Permisiva | <https://github.com/pqoqubbw/icons> |
+| [Lucide Animated](#lucide-animated) | 469 | MIT | Permisiva | <https://github.com/pqoqubbw/icons> |
 | [Magic UI](#magic-ui) | 172 | MIT | Permisiva | <https://github.com/magicuidesign/magicui> |
 | [Mamba UI](#mamba-ui) | 141 | MIT | Permisiva | <https://github.com/Microwawe/mamba-ui> |
 | [Motion Primitives](#motion-primitives) | 33 | MIT | Permisiva | <https://github.com/ibelick/motion-primitives> |
 | [React Bits](#react-bits) | 216 | MIT+Commons-Clause | Restringida (uso privado, no redistribuir) | <https://github.com/DavidHDev/react-bits> |
 | [RetroUI](#retroui) | 53 | MIT | Permisiva | <https://github.com/Logging-Studio/RetroUI> |
-| [ReUI](#reui) | 23 | MIT | Permisiva | <https://github.com/keenthemes/reui> |
+| [ReUI](#reui) | 27 | MIT | Permisiva | <https://github.com/keenthemes/reui> |
+| [React Native Paper](#react-native-paper) | 21 | MIT | Permisiva | <https://github.com/callstack/react-native-paper> |
 | [React Native Reusables](#react-native-reusables) | 31 | MIT | Permisiva | <https://github.com/founded-labs/react-native-reusables> |
-| [shadcn/ui](#shadcnui) | 193 | MIT | Permisiva | <https://github.com/shadcn-ui/ui> |
+| [shadcn/ui](#shadcnui) | 194 | MIT | Permisiva | <https://github.com/shadcn-ui/ui> |
 | [SmoothUI](#smoothui) | 261 | MIT | Permisiva | <https://github.com/educlopez/smoothui> |
-| [Spectrum UI](#spectrum-ui) | 269 | Apache-2.0 | Permisiva | <https://github.com/arihantcodes/spectrum-ui> |
+| [Spectrum UI](#spectrum-ui) | 270 | Apache-2.0 | Permisiva | <https://github.com/arihantcodes/spectrum-ui> |
 | [Systaliko UI](#systaliko-ui) | 101 | MIT | Permisiva | <https://github.com/YoucefBnm/Systaliko-UI> |
 | [Tailark](#tailark) | 189 | MIT | Permisiva | <https://github.com/tailark/blocks> |
 | [Tailblocks](#tailblocks) | 126 | MIT | Permisiva | <https://github.com/mertJF/tailblocks> |
 | [TailGrids](#tailgrids) | 102 | MIT | Permisiva | <https://github.com/TailGrids/tailgrids> |
+| [Tamagui](#tamagui) | 17 | MIT | Permisiva | <https://github.com/tamagui/tamagui> |
+| [tgh Lottie](#tgh-lottie) | 8 | MIT | Permisiva | <https://github.com/jtvvtj/puzel> |
 | [tgh Mobile](#tgh-mobile) | 35 | MIT | Permisiva | <https://github.com/jtvvtj/puzel> |
 | [Tremor](#tremor) | 37 | Apache-2.0 | Permisiva | <https://github.com/tremorlabs/tremor> |
 | [UI Layouts](#ui-layouts) | 267 | MIT | Permisiva | <https://github.com/ui-layouts/uilayouts> |
 | [Uiable](#uiable) | 127 | MIT | Permisiva | <https://github.com/codedthemes/uiable> |
-| [UI TripleD](#ui-tripled) | 152 | MIT | Permisiva | <https://github.com/moumen-soliman/uitripled> |
+| [UI TripleD](#ui-tripled) | 153 | MIT | Permisiva | <https://github.com/moumen-soliman/uitripled> |
 | [Uiverse](#uiverse) | 1310 | MIT | Permisiva | <https://github.com/uiverse-io/galaxy> |
-| [Watermelon UI](#watermelon-ui) | 927 | MIT | Permisiva | <https://github.com/WatermelonCorp/watermelon-platform> |
+| [Vanta.js](#vantajs) | 13 | MIT | Permisiva | <https://github.com/tengbao/vanta> |
+| [Watermelon UI](#watermelon-ui) | 972 | MIT | Permisiva | <https://github.com/WatermelonCorp/watermelon-platform> |
 | [Wigggle UI](#wigggle-ui) | 86 | MIT | Permisiva | <https://github.com/wigggle-ui/ui> |
 
 ## Librerías vendorizadas
@@ -231,7 +236,7 @@ SOFTWARE.
 
 ### Blocks.so
 
-- **Carpeta:** `packages/registry/items/blocks-so/` (58 componentes)
+- **Carpeta:** `packages/registry/items/blocks-so/` (79 componentes)
 - **Sitio:** <https://blocks.so>
 - **Repositorio:** <https://github.com/ephraimduncan/blocks>
 - **Licencia:** MIT — Permisiva
@@ -406,9 +411,47 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 </details>
 
+### daisyUI
+
+- **Carpeta:** `packages/registry/items/daisyui/` (353 componentes)
+- **Sitio:** <https://daisyui.com>
+- **Repositorio:** <https://github.com/saadeghi/daisyui>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Ejemplos HTML de la documentación de daisyUI 5 convertidos a JSX con @tgh/html2jsx. Cada item lleva en styles.css el CSS de daisyUI que usa (compilado con el plugin de daisyUI y aislado bajo .tgh-daisyui, temas light/dark incluidos). Se omiten los ejemplos que dependen de JavaScript propio, el theme-controller y calendar (cally).
+- **Autores:** Pouya Saadeghi
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2020 Pouya Saadeghi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
 ### Dashboard Blocks
 
-- **Carpeta:** `packages/registry/items/dashboardblocks/` (335 componentes)
+- **Carpeta:** `packages/registry/items/dashboardblocks/` (343 componentes)
 - **Sitio:** <https://www.dashboardblocks.com>
 - **Repositorio:** <https://github.com/LGLabGreg/dashboardblocks>
 - **Licencia:** MIT — Permisiva
@@ -445,7 +488,7 @@ SOFTWARE.
 
 ### Dice UI
 
-- **Carpeta:** `packages/registry/items/diceui/` (139 componentes)
+- **Carpeta:** `packages/registry/items/diceui/` (146 componentes)
 - **Sitio:** <https://www.diceui.com>
 - **Repositorio:** <https://github.com/sadmann7/diceui>
 - **Licencia:** MIT — Permisiva
@@ -558,7 +601,7 @@ SOFTWARE.
 
 ### Fancy Components
 
-- **Carpeta:** `packages/registry/items/fancy/` (39 componentes)
+- **Carpeta:** `packages/registry/items/fancy/` (81 componentes)
 - **Sitio:** <https://www.fancycomponents.dev>
 - **Repositorio:** <https://github.com/danielpetho/fancy>
 - **Licencia:** MIT — Permisiva
@@ -673,7 +716,7 @@ SOFTWARE.
 
 ### HextaUI
 
-- **Carpeta:** `packages/registry/items/hextaui/` (26 componentes)
+- **Carpeta:** `packages/registry/items/hextaui/` (253 componentes)
 - **Sitio:** <https://hextaui.com>
 - **Repositorio:** <https://github.com/preetsuthar17/hextaui>
 - **Licencia:** MIT — Permisiva
@@ -748,7 +791,7 @@ SOFTWARE.
 
 ### Kibo UI
 
-- **Carpeta:** `packages/registry/items/kibo-ui/` (87 componentes)
+- **Carpeta:** `packages/registry/items/kibo-ui/` (88 componentes)
 - **Sitio:** <https://www.kibo-ui.com>
 - **Repositorio:** <https://github.com/shadcnblocks/kibo>
 - **Licencia:** MIT — Permisiva
@@ -809,7 +852,7 @@ SOFTWARE.
 
 ### Lucide Animated
 
-- **Carpeta:** `packages/registry/items/lucide-animated/` (468 componentes)
+- **Carpeta:** `packages/registry/items/lucide-animated/` (469 componentes)
 - **Sitio:** <https://lucide-animated.com>
 - **Repositorio:** <https://github.com/pqoqubbw/icons>
 - **Licencia:** MIT — Permisiva
@@ -1046,7 +1089,7 @@ SOFTWARE.
 
 ### ReUI
 
-- **Carpeta:** `packages/registry/items/reui/` (23 componentes)
+- **Carpeta:** `packages/registry/items/reui/` (27 componentes)
 - **Sitio:** <https://reui.io>
 - **Repositorio:** <https://github.com/keenthemes/reui>
 - **Licencia:** MIT — Permisiva
@@ -1066,6 +1109,45 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+</details>
+
+### React Native Paper
+
+- **Carpeta:** `packages/registry/items/rn-paper/` (21 componentes)
+- **Sitio:** <https://callstack.github.io/react-native-paper>
+- **Repositorio:** <https://github.com/callstack/react-native-paper>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Componentes Material Design 3 de Callstack, usados directamente desde el paquete npm react-native-paper. En el Studio corren bajo react-native-web; los íconos Material Community se dibujan con lucide-react (en Expo nativo, Paper usa @expo/vector-icons).
+- **Autores:** Callstack (React Native Paper)
+- **Atribución:** Usa el paquete npm react-native-paper de Callstack, licencia MIT.
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2017 Callstack
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```
 
 </details>
@@ -1111,7 +1193,7 @@ SOFTWARE.
 
 ### shadcn/ui
 
-- **Carpeta:** `packages/registry/items/shadcn/` (193 componentes)
+- **Carpeta:** `packages/registry/items/shadcn/` (194 componentes)
 - **Sitio:** <https://ui.shadcn.com>
 - **Repositorio:** <https://github.com/shadcn-ui/ui>
 - **Licencia:** MIT — Permisiva
@@ -1186,7 +1268,7 @@ SOFTWARE.
 
 ### Spectrum UI
 
-- **Carpeta:** `packages/registry/items/spectrumui/` (269 componentes)
+- **Carpeta:** `packages/registry/items/spectrumui/` (270 componentes)
 - **Sitio:** <https://ui.spectrumhq.in>
 - **Repositorio:** <https://github.com/arihantcodes/spectrum-ui>
 - **Licencia:** Apache-2.0 — Permisiva
@@ -1531,6 +1613,83 @@ THE SOFTWARE.
 MIT License
 
 Copyright (c) 2021 TailGrids
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
+### Tamagui
+
+- **Carpeta:** `packages/registry/items/tamagui/` (17 componentes)
+- **Sitio:** <https://tamagui.dev>
+- **Repositorio:** <https://github.com/tamagui/tamagui>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Componentes universales (web + React Native) del paquete npm tamagui en modo runtime (sin compilador), con la config v6 de @tamagui/config. Los íconos de los ejemplos usan glifos de texto para funcionar igual en web y nativo.
+- **Autores:** Nate Wienert (Tamagui)
+- **Atribución:** Usa el paquete npm tamagui (y @tamagui/config) de Tamagui, licencia MIT.
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+  Copyright (c) 2020 Nate Wienert
+  
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+  
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+  
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+```
+
+</details>
+
+### tgh Lottie
+
+- **Carpeta:** `packages/registry/items/tgh-lottie/` (8 componentes)
+- **Sitio:** <https://github.com/jtvvtj/puzel>
+- **Repositorio:** <https://github.com/jtvvtj/puzel>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Componentes originales de tgh sobre lottie-react: player, loader, éxito, error, estado vacío, celebración, me gusta y carga de archivos. Todas las animaciones Lottie están escritas a mano en código (lottie-player/lottie-kit.ts), sin JSON de terceros, y aceptan colores por props.
+- **Autores:** tgh
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2026 tgh
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -1925,7 +2084,7 @@ SOFTWARE.
 
 ### UI TripleD
 
-- **Carpeta:** `packages/registry/items/uitripled/` (152 componentes)
+- **Carpeta:** `packages/registry/items/uitripled/` (153 componentes)
 - **Sitio:** <https://ui.tripled.work>
 - **Repositorio:** <https://github.com/moumen-soliman/uitripled>
 - **Licencia:** MIT — Permisiva
@@ -1991,9 +2150,34 @@ SOFTWARE.
 
 </details>
 
+### Vanta.js
+
+- **Carpeta:** `packages/registry/items/vanta/` (13 componentes)
+- **Sitio:** <https://www.vantajs.com>
+- **Repositorio:** <https://github.com/tengbao/vanta>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Fondos animados 3D/WebGL de Vanta.js (three.js) envueltos en componentes React. topology y trunk quedan fuera: dependen de p5, que no está instalado.
+- **Autores:** Teng Bao
+- **Atribución:** Wrapper React propio de tgh sobre Vanta.js
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+Copyright 2020 Teng Bao
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+</details>
+
 ### Watermelon UI
 
-- **Carpeta:** `packages/registry/items/watermelon/` (927 componentes)
+- **Carpeta:** `packages/registry/items/watermelon/` (972 componentes)
 - **Sitio:** <https://ui.watermelon.sh>
 - **Repositorio:** <https://github.com/WatermelonCorp/watermelon-platform>
 - **Licencia:** MIT — Permisiva
@@ -2060,20 +2244,26 @@ Paquetes que los componentes importan en tiempo de ejecución (`packages/registr
 
 | Paquete | Versión | Licencia | Repositorio |
 | --- | --- | --- | --- |
+| `@aliimam/icons` | 1.1.3 | MIT | — |
 | `@base-ui/react` | 1.9.0 | MIT | <https://github.com/mui/base-ui> |
 | `@dnd-kit/core` | 6.3.1 | MIT | <https://github.com/clauderic/dnd-kit> |
+| `@dnd-kit/modifiers` | 9.0.0 | MIT | <https://github.com/clauderic/dnd-kit> |
 | `@dnd-kit/sortable` | 10.0.0 | MIT | <https://github.com/clauderic/dnd-kit> |
 | `@dnd-kit/utilities` | 3.2.2 | MIT | <https://github.com/clauderic/dnd-kit> |
+| `@floating-ui/react` | 0.27.20 | MIT | <https://github.com/floating-ui/floating-ui> |
 | `@hookform/resolvers` | 7.0.6 | MIT | <https://github.com/react-hook-form/resolvers> |
 | `@hugeicons/core-free-icons` | 4.4.0 | MIT | <https://github.com/hugeicons/hugeicons> |
 | `@hugeicons/react` | 1.1.10 | MIT | <https://github.com/hugeicons/hugeicons> |
 | `@iconify/react` | 6.0.4 | MIT | <https://github.com/iconify/iconify> |
+| `@internationalized/date` | 3.12.4 | Apache-2.0 | <https://github.com/adobe/react-spectrum/tree/main/packages/@internationalized/date> |
 | `@number-flow/react` | 0.6.2 | MIT | <https://github.com/barvian/number-flow> |
 | `@react-three/drei` | 10.7.9 | MIT | <https://github.com/pmndrs/drei> |
 | `@react-three/fiber` | 9.8.2 | MIT | <https://github.com/pmndrs/react-three-fiber> |
+| `@shadcn/react` | ? | desconocida (no instalada) | — |
 | `@tabler/icons-react` | 3.52.0 | MIT | <https://github.com/tabler/tabler-icons> |
 | `@tailwindcss/forms` | 0.5.11 | MIT | <https://github.com/tailwindlabs/tailwindcss-forms> |
 | `@tailwindcss/typography` | 0.5.20 | MIT | <https://github.com/tailwindlabs/tailwindcss-typography> |
+| `@tamagui/config` | 3.3.3 | MIT | <https://github.com/tamagui/tamagui> |
 | `@tanstack/react-table` | 9.3.1 | MIT | <https://github.com/TanStack/table> |
 | `@tsparticles/engine` | 4.6.0 | MIT | <https://github.com/tsparticles/tsparticles> |
 | `@tsparticles/react` | 4.6.0 | MIT | <https://github.com/tsparticles/tsparticles> |
@@ -2095,9 +2285,11 @@ Paquetes que los componentes importan en tiempo de ejecución (`packages/registr
 | `gsap` | 3.15.1 | Standard 'no charge' license: https://gsap.com/standard-license. | <https://github.com/greensock/GSAP> |
 | `hugeicons-react` | 0.4.0 | CC0-1.0 | <ssh://git@github.com:hugeicons/hugeicons-react> |
 | `input-otp` | 1.5.0 | MIT | <https://github.com/guilhermerodz/input-otp> |
+| `little-date` | 1.2.1 | MIT | <vercel/little-date> |
 | `lottie-react` | 3.1.2 | MIT | <https://github.com/Gamote/lottie-react> |
 | `lucide-react` | 1.72.0 | ISC | <https://github.com/lucide-icons/lucide> |
 | `maath` | 0.10.8 | MIT | — |
+| `marked` | 18.2.0 | MIT | <https://github.com/markedjs/marked> |
 | `matter-js` | 0.20.0 | MIT | <https://github.com/liabru/matter-js> |
 | `motion` | 14.14.0 | MIT | <https://github.com/motiondivision/motion> |
 | `next-themes` | 0.4.6 | MIT | <https://github.com/pacocoursey/next-themes> |
@@ -2105,18 +2297,31 @@ Paquetes que los componentes importan en tiempo de ejecución (`packages/registr
 | `postprocessing` | 6.39.6 | Zlib | <https://github.com/pmndrs/postprocessing> |
 | `radix-ui` | 1.8.1 | MIT | <https://github.com/radix-ui/primitives> |
 | `react` | 19.3.1 | MIT | <https://github.com/react/react> |
+| `react-aria-components` | 1.22.1 | Apache-2.0 | <https://github.com/adobe/react-spectrum> |
 | `react-day-picker` | 10.0.2 | MIT | <https://github.com/gpbl/react-day-picker> |
 | `react-dom` | 19.3.1 | MIT | <https://github.com/react/react> |
+| `react-email` | 6.11.13 | MIT | <https://github.com/resend/react-email> |
 | `react-hook-form` | 7.92.0 | MIT | <https://github.com/react-hook-form/react-hook-form> |
 | `react-icons` | 5.7.0 | MIT | <ssh://git@github.com:react-icons/react-icons> |
+| `react-native-paper` | 5.15.4 | MIT | <https://github.com/callstack/react-native-paper> |
 | `react-native-web` | 0.21.4 | MIT | <https://github.com/necolas/react-native-web> |
+| `react-payment-inputs` | 1.2.0 | MIT | — |
 | `react-qr-code` | 2.2.0 | MIT | <git@github.com:rosskhanas/react-qr-code> |
 | `react-resizable-panels` | 4.22.1 | MIT | <https://github.com/bvaughn/react-resizable-panels> |
+| `react-router-dom` | 7.18.5 | MIT | <https://github.com/remix-run/react-router> |
+| `react-stately` | 3.51.0 | Apache-2.0 | <https://github.com/adobe/react-spectrum> |
 | `react-use-measure` | 2.1.7 | MIT | <https://github.com/pmndrs/react-use-measure> |
 | `recharts` | 3.10.1 | MIT | <https://github.com/recharts/recharts> |
+| `remend` | ? | desconocida (no instalada) | — |
+| `shiki` | 4.6.0 | MIT | <https://github.com/shikijs/shiki> |
 | `sonner` | 2.0.8 | MIT | <https://github.com/emilkowalski/sonner> |
 | `tailwind-merge` | 3.7.0 | MIT | <https://github.com/dcastil/tailwind-merge> |
+| `tamagui` | 3.3.3 | MIT | <https://github.com/tamagui/tamagui> |
 | `three` | 0.187.0 | MIT | <https://github.com/mrdoob/three.js> |
 | `tw-animate-css` | ? | desconocida (no instalada) | — |
+| `use-mask-input` | 3.14.4 | MIT | <https://github.com/eduardoborges/use-mask-input> |
+| `vanta` | 0.5.24 | MIT | <https://github.com/tengbao/vanta> |
 | `vaul` | 1.1.2 | MIT | <https://github.com/emilkowalski/vaul> |
+| `wavesurfer.js` | 8.1.0 | BSD-3-Clause | <git@github.com:katspaugh/wavesurfer.js> |
 | `zod` | 4.6.7 | MIT | <https://github.com/colinhacks/zod> |
+| `zustand` | 5.1.0 | MIT | <https://github.com/pmndrs/zustand> |
