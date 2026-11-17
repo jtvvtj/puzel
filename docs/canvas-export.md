@@ -11,6 +11,10 @@ generación de código en `packages/exporter` (TypeScript puro, corre en el nave
 - **Componentes del libro**: todos los items `ok` del manifest, con búsqueda. Sus `props` de `item.json` se vuelven
   campos de Puck; los `slot` aceptan otros componentes dentro. Solo se aceptan las props declaradas (`RegistryNode`).
 
+Clases de Tailwind escritas a mano (bloques **CustomJSX** o props `className`) se generan en vivo dentro del iframe
+del lienzo con `@tailwindcss/browser`, que solo se carga si el proyecto las usa. El export no lo necesita: el proyecto
+Vite compila sus clases con su propio Tailwind. E2E: `apps/studio/e2e/canvas-tailwind.spec.ts`.
+
 Viewports móvil / tablet / escritorio, autoguardado en `localStorage` (`tgh:canvas:v1`) e import/export del JSON de Puck.
 Los proyectos importados se sanean (`sanitizeData`) antes de cargarse.
 
