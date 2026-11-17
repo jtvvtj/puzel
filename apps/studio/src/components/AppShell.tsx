@@ -49,6 +49,8 @@ export function AppShell() {
     if (paletteOpen || saving) setOverlays(true)
   }, [paletteOpen, saving])
   useEffect(() => {
+    // solo se precargan donde el registry ya se usa; en /apps y /resources se montan al primer uso
+    if (!/^\/(book|canvas)/.test(window.location.pathname)) return
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (h: number) => void }
     if (w.requestIdleCallback) {
       const h = w.requestIdleCallback(() => setOverlays(true), { timeout: 4000 })
