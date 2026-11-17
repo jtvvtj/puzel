@@ -1,4 +1,5 @@
-{
+// data.json original convertido a módulo TS (Vite no parsea JSON con extensión .tsx)
+const data = {
   "user": {
     "name": "Ephraim Duncan",
     "email": "ephraim@duncan.land",
@@ -318,3 +319,5 @@
     }
   ]
 }
+
+export default data

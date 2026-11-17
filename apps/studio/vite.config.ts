@@ -12,6 +12,11 @@ export default defineConfig({
     alias: [
       // runtime "react-native": los items RN se renderizan con react-native-web
       { find: /^react-native$/, replacement: 'react-native-web' },
+      // specs nativas (Flow) de react-native-safe-area-context: en web, un View
+      {
+        find: /^react-native\/Libraries\/Utilities\/codegenNativeComponent$/,
+        replacement: fileURLToPath(new URL('./src/preview/rn-codegen-shim.ts', import.meta.url)),
+      },
       // react-native-paper: sus íconos MDI internos se dibujan con lucide (no hay paquete de íconos RN)
       {
         find: /^@react-native-vector-icons\/material-design-icons$/,
