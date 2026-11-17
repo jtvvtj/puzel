@@ -20,7 +20,6 @@
     "logo-icon.tsx",
     "lower-panels.tsx",
     "policy-card.tsx",
-    "portfolio-dashboard.mdx.tsx",
     "sidebar.tsx",
     "stats.tsx",
     "theme-toggle.tsx",

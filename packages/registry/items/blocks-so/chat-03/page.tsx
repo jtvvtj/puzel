@@ -31,7 +31,7 @@ import {
   type Turn,
 } from './conversation';
 import { ClaudeLogo, OpenAILogo } from './chat-03';
-import data from './data.json' with { type: 'json' };
+import data from './data.json';
 
 const { models, replies } = data;
 const seed = data.threads as Thread[];
