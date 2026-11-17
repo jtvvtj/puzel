@@ -239,7 +239,7 @@ async function makeDaisyCss() {
 }
 
 async function themeCss(): Promise<string> {
-  const themes = (await import('daisyui/theme/object.js')).default as Record<string, Record<string, string>>
+  const themes = (await import('daisyui/theme/object.js')).default as unknown as Record<string, Record<string, string>>
   const svg = readFileSync(join(REG_ROOT, 'node_modules', 'daisyui', 'base', 'svg.css'), 'utf8')
   const noise = /--fx-noise:(url\("[^"]*"\))/.exec(svg)?.[1]
   const decls = (t: Record<string, string>) =>
