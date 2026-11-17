@@ -1,0 +1,43 @@
+{
+  "name": "pixelate-svg-filter-text",
+  "title": "Pixelate Svg Filter Text",
+  "description": "Variante de Pixelate Svg Filter (Fancy Components).",
+  "library": "fancy",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PixelateSVGFilterDemo",
+  "files": [
+    "pixelate-svg-filter-text.tsx"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "fancy/pixelate-svg-filter"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/pixelate-svg-filter",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

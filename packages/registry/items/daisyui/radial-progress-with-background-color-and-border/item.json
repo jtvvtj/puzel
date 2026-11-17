@@ -1,0 +1,48 @@
+{
+  "name": "radial-progress-with-background-color-and-border",
+  "title": "Progreso radial: With background color and border",
+  "description": "Progreso radial de daisyUI (Radial progress). Radial progress can be used to show the progress of a task or to show the passing of time.",
+  "library": "daisyui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "radial-progress"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadialProgressWithBackgroundColorAndBorder",
+  "files": [
+    "radial-progress-with-background-color-and-border.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "70%"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/radial-progress/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,55 @@
+{
+  "name": "sidebar-01",
+  "title": "Sidebar Collapsible Sections",
+  "description": "A sidebar collapsible sections block.",
+  "library": "blocks-so",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "sidebar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sidebar01",
+  "files": [
+    "sidebar-01.tsx",
+    "app-sidebar.tsx",
+    "nav-collapsible.tsx",
+    "nav-footer.tsx",
+    "nav-header.tsx",
+    "nav-main.tsx",
+    "types.ts"
+  ],
+  "dependencies": [
+    "@tabler/icons-react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar",
+    "shadcn/button",
+    "shadcn/collapsible",
+    "shadcn/command",
+    "shadcn/dropdown-menu",
+    "shadcn/sidebar",
+    "shadcn/tooltip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

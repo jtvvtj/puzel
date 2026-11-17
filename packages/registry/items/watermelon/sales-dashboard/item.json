@@ -1,0 +1,70 @@
+{
+  "name": "sales-dashboard",
+  "title": "Sales Dashboard",
+  "description": "Componente Sales Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CompanyView",
+  "files": [
+    "sales-dashboard.tsx",
+    "app-sidebar.tsx",
+    "billing.tsx",
+    "companies-table.tsx",
+    "company-filters.tsx",
+    "dashboardLayout.tsx",
+    "data.ts",
+    "deal-card.tsx",
+    "dealsboardView.tsx",
+    "nav-main.tsx",
+    "nav-pipelines.tsx",
+    "nav-reporting.tsx",
+    "nav-secondary.tsx",
+    "nav-teams.tsx",
+    "site-header.tsx",
+    "team-switcher.tsx",
+    "types.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "react-router-dom"
+  ],
+  "registryDependencies": [
+    "watermelon/avatar",
+    "watermelon/badge",
+    "watermelon/breadcrumb",
+    "watermelon/button",
+    "watermelon/checkbox",
+    "watermelon/dialog",
+    "watermelon/dropdown-menu",
+    "watermelon/input",
+    "watermelon/select",
+    "watermelon/separator",
+    "watermelon/table",
+    "watermelon/tabs",
+    "shadcn/sidebar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

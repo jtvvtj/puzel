@@ -1,0 +1,41 @@
+{
+  "name": "simple-marquee-easing",
+  "title": "Simple Marquee Easing Demo",
+  "description": "Variante de Simple Marquee (Fancy Components).",
+  "library": "fancy",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SimpleMarqueeDemo",
+  "files": [
+    "simple-marquee-easing.tsx"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "fancy/simple-marquee"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/simple-marquee",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

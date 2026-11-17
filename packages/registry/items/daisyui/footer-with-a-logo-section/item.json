@@ -1,0 +1,48 @@
+{
+  "name": "footer-with-a-logo-section",
+  "title": "Footer: Footer with a logo section",
+  "description": "Footer de daisyUI (Footer). Footer can contain logo, copyright notice, and links to other pages.",
+  "library": "daisyui",
+  "categories": [
+    "footer"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "footer"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FooterWithALogoSection",
+  "files": [
+    "footer-with-a-logo-section.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Privacy policy"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/footer/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

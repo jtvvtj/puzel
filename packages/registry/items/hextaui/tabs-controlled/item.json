@@ -1,0 +1,41 @@
+{
+  "name": "tabs-controlled",
+  "title": "Tabs: Controlled",
+  "description": "The Controlled example from the Tabs docs.",
+  "library": "hextaui",
+  "categories": [
+    "tabs"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TabsControlled",
+  "files": [
+    "tabs-controlled.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/tabs"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/tabs",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

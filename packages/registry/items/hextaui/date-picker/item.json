@@ -1,0 +1,54 @@
+{
+  "name": "date-picker",
+  "title": "Date picker",
+  "description": "A button that opens a calendar in a popover, or a bottom sheet on phones, for single dates and ranges.",
+  "library": "hextaui",
+  "categories": [
+    "button",
+    "input",
+    "dialog"
+  ],
+  "tags": [
+    "forms"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DatePicker",
+  "files": [
+    "date-picker.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@tabler/icons-react",
+    "react-day-picker"
+  ],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/calendar",
+    "hextaui/popover",
+    "hextaui/sheet"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/date-picker",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

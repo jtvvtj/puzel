@@ -1,0 +1,53 @@
+{
+  "name": "drawer",
+  "title": "Drawer",
+  "description": "A panel that slides in from any edge and follows your finger, with snap points, a working handle and nested drawers that stack.",
+  "library": "hextaui",
+  "categories": [
+    "dialog",
+    "carousel",
+    "layout"
+  ],
+  "tags": [
+    "overlays"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Drawer",
+  "files": [
+    "drawer.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/number-flow",
+    "hextaui/sheet"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/drawer",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

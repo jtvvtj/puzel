@@ -1,0 +1,9 @@
+{
+  "library": "rn-paper",
+  "title": "React Native Paper",
+  "url": "https://callstack.github.io/react-native-paper",
+  "repo": "https://github.com/callstack/react-native-paper",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Componentes Material Design 3 de Callstack, usados directamente desde el paquete npm react-native-paper. En el Studio corren bajo react-native-web; los íconos Material Community se dibujan con lucide-react (en Expo nativo, Paper usa @expo/vector-icons)."
+}

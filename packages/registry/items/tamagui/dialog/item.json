@@ -1,0 +1,74 @@
+{
+  "name": "dialog",
+  "title": "Dialog",
+  "description": "Diálogo modal de Tamagui con Portal, Overlay, título, descripción y acciones.",
+  "library": "tamagui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "tamagui",
+    "universal"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "TamaguiDialog",
+  "files": [
+    "dialog.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "tamagui"
+  ],
+  "registryDependencies": [
+    "tamagui/provider"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "¿Cerrar sesión?"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Tendrás que volver a ingresar tu correo y contraseña para entrar."
+    },
+    "confirmLabel": {
+      "type": "text",
+      "label": "Confirmar",
+      "default": "Cerrar sesión"
+    },
+    "cancelLabel": {
+      "type": "text",
+      "label": "Cancelar",
+      "default": "Cancelar"
+    },
+    "open": {
+      "type": "boolean",
+      "label": "Abierto",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tamagui.dev/ui/dialog",
+    "repo": "https://github.com/tamagui/tamagui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nate Wienert (Tamagui)",
+    "attribution": "Usa el paquete npm tamagui (y @tamagui/config) de Tamagui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

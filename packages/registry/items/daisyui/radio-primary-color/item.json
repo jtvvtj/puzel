@@ -1,0 +1,42 @@
+{
+  "name": "radio-primary-color",
+  "title": "Radio: Primary color",
+  "description": "Radio de daisyUI (Radio). Radio buttons allow the user to select one option from a set.",
+  "library": "daisyui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "radio"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "RadioPrimaryColor",
+  "files": [
+    "radio-primary-color.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/radio/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

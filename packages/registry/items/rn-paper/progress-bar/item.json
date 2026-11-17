@@ -1,0 +1,72 @@
+{
+  "name": "progress-bar",
+  "title": "ProgressBar",
+  "description": "Barra de progreso MD3 determinada o indeterminada, más ActivityIndicator.",
+  "library": "rn-paper",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "material-design",
+    "md3"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "PaperProgressBar",
+  "files": [
+    "progress-bar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "react-native-paper"
+  ],
+  "registryDependencies": [
+    "rn-paper/provider"
+  ],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Subiendo fotos"
+    },
+    "progress": {
+      "type": "number",
+      "label": "Progreso",
+      "default": 0.64,
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    "indeterminate": {
+      "type": "boolean",
+      "label": "Indeterminada",
+      "default": false
+    },
+    "color": {
+      "type": "color",
+      "label": "Color",
+      "default": ""
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://callstack.github.io/react-native-paper/docs/components/ProgressBar/",
+    "repo": "https://github.com/callstack/react-native-paper",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Callstack (React Native Paper)",
+    "attribution": "Usa el paquete npm react-native-paper de Callstack, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

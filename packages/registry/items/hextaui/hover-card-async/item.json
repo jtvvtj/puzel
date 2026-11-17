@@ -1,0 +1,43 @@
+{
+  "name": "hover-card-async",
+  "title": "Hover card: Loading content",
+  "description": "The Loading content example from the Hover card docs.",
+  "library": "hextaui",
+  "categories": [
+    "loader",
+    "card",
+    "effect"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HoverCardAsync",
+  "files": [
+    "hover-card-async.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/hover-card",
+    "hextaui/skeleton"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/hover-card",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

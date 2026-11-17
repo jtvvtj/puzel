@@ -1,0 +1,53 @@
+{
+  "name": "card-pricing-card",
+  "title": "Tarjeta: Pricing Card",
+  "description": "Tarjeta de daisyUI (Card). Cards are used to group and display content in a way that is easily readable.",
+  "library": "daisyui",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardPricingCard",
+  "files": [
+    "card-pricing-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Premium"
+    },
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Subscribe"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/card/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

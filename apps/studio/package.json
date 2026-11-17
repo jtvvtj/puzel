@@ -19,6 +19,7 @@
     "@codemirror/lang-html": "^6.4.12",
     "@codemirror/lang-javascript": "^6.2.5",
     "@puckeditor/core": "^0.24.0",
+    "@tailwindcss/browser": "^4.3.5",
     "@tanstack/react-router": "^1.170.46",
     "@tgh/exporter": "workspace:*",
     "@tgh/html2jsx": "workspace:*",
@@ -40,6 +41,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
     "@playwright/test": "^1.65.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.0",

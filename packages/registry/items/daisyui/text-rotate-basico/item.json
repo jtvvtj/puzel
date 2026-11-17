@@ -1,0 +1,48 @@
+{
+  "name": "text-rotate-basico",
+  "title": "Texto rotativo: Text Rotate",
+  "description": "Texto rotativo de daisyUI (Text Rotate). Rotates through 3 words, in 10 seconds. Text Rotate can show up to 6 lines of text, one at a time, with an infinite loop animation. Duration is 10 seconds by default. The animation will pause on hover.",
+  "library": "daisyui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "text-rotate"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TextRotateBasico",
+  "files": [
+    "text-rotate-basico.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "THREE"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/text-rotate/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

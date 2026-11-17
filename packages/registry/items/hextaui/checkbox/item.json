@@ -1,0 +1,48 @@
+{
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "A checkbox whose check draws in, with indeterminate parents, groups and labels that share its hover.",
+  "library": "hextaui",
+  "categories": [
+    "toggle",
+    "effect"
+  ],
+  "tags": [
+    "forms"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Checkbox",
+  "files": [
+    "checkbox.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/checkbox",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

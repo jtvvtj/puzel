@@ -19,7 +19,7 @@ pnpm dev          # Studio en http://localhost:5173 (regenera el manifest antes)
 
 | Sección | Qué es |
 | --- | --- |
-| `/book` | Galería de más de 4.500 componentes de ~35 librerías: búsqueda, filtros (categoría, librería, licencia, plataforma, estado), colecciones, preview en vivo (desktop/tablet/móvil, claro/oscuro), props editables, código e instalación |
+| `/book` | Galería de más de 9.600 componentes de 48 librerías (web y React Native: Paper, Tamagui, RN Reusables…): búsqueda, filtros (categoría, librería, licencia, plataforma, estado), colecciones, preview en vivo (desktop/tablet/móvil, claro/oscuro), props editables, código e instalación |
 | `/canvas` | Lienzo con [Puck](https://puckeditor.com): arrastra primitivas y componentes del libro, edita props, cambia de viewport y exporta un proyecto Vite (`pnpm i && pnpm dev`) o una app Expo en ZIP |
 | `/apps` | Catálogo de 7.380 repos indexados (2.372 en tier T1) con score 0–100, tier de verificación y filtros por stack |
 | `/resources` | Más de 100 recursos curados: íconos, ilustraciones, animaciones, fuentes, UI kits de Figma, plantillas y galerías, meta-listas y beneficios para estudiantes, con licencia y tags |

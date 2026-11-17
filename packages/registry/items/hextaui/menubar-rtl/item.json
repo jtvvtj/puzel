@@ -1,0 +1,40 @@
+{
+  "name": "menubar-rtl",
+  "title": "Menubar: Right to left",
+  "description": "The Right to left example from the Menubar docs.",
+  "library": "hextaui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MenubarRtl",
+  "files": [
+    "menubar-rtl.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/menubar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/menubar",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

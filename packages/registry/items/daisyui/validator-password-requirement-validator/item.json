@@ -1,0 +1,49 @@
+{
+  "name": "validator-password-requirement-validator",
+  "title": "Validador: Password requirement validator",
+  "description": "Validador de daisyUI (Validator). Validator class changes the color of form elements to error or success based on input's validation rules.",
+  "library": "daisyui",
+  "categories": [
+    "form",
+    "input"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "validator"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ValidatorPasswordRequirementValidator",
+  "files": [
+    "validator-password-requirement-validator.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Must be more than 8 characters, including"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/validator/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,74 @@
+{
+  "name": "use-vanta",
+  "title": "Vanta: fondo genérico (useVanta)",
+  "description": "Hook useVanta y contenedor VantaBackground compartidos por los efectos de Vanta.js: import dinámico del bundle y de three, THREE explícito, destroy() al desmontar y compatibilidad con three moderno.",
+  "library": "vanta",
+  "categories": [
+    "background",
+    "effect",
+    "3d"
+  ],
+  "tags": [
+    "vanta",
+    "three",
+    "webgl",
+    "hook",
+    "fondo animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VantaBackground",
+  "files": [
+    "use-vanta.ts",
+    "vanta-env.d.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "vanta",
+    "three"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "effect": {
+      "type": "select",
+      "label": "Efecto",
+      "options": [
+        "birds",
+        "cells",
+        "clouds",
+        "clouds2",
+        "dots",
+        "fog",
+        "globe",
+        "halo",
+        "net",
+        "rings",
+        "ripple",
+        "waves"
+      ],
+      "default": "net"
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.vantajs.com",
+    "repo": "https://github.com/tengbao/vanta",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Teng Bao",
+    "attribution": "Wrapper React propio de tgh sobre Vanta.js"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

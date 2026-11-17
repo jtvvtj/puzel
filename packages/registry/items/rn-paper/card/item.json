@@ -1,0 +1,89 @@
+{
+  "name": "card",
+  "title": "Card",
+  "description": "Tarjeta MD3 con portada, título con avatar, contenido y acciones.",
+  "library": "rn-paper",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "material-design",
+    "md3"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "PaperCard",
+  "files": [
+    "card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "react-native-paper"
+  ],
+  "registryDependencies": [
+    "rn-paper/provider"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Ensalada mediterránea"
+    },
+    "subtitle": {
+      "type": "text",
+      "label": "Subtítulo",
+      "default": "Receta · 20 min"
+    },
+    "body": {
+      "type": "textarea",
+      "label": "Texto",
+      "default": "Tomate, pepino, aceitunas, queso feta y aceite de oliva. Ideal para un almuerzo liviano."
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=640&q=80"
+    },
+    "mode": {
+      "type": "select",
+      "label": "Modo",
+      "options": [
+        "elevated",
+        "outlined",
+        "contained"
+      ],
+      "default": "elevated"
+    },
+    "primaryAction": {
+      "type": "text",
+      "label": "Acción principal",
+      "default": "Cocinar"
+    },
+    "secondaryAction": {
+      "type": "text",
+      "label": "Acción secundaria",
+      "default": "Guardar"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://callstack.github.io/react-native-paper/docs/components/Card/",
+    "repo": "https://github.com/callstack/react-native-paper",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Callstack (React Native Paper)",
+    "attribution": "Usa el paquete npm react-native-paper de Callstack, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

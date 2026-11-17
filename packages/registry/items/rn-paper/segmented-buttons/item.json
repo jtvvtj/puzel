@@ -1,0 +1,70 @@
+{
+  "name": "segmented-buttons",
+  "title": "SegmentedButtons",
+  "description": "Botones segmentados MD3 de selección única o múltiple, con íconos.",
+  "library": "rn-paper",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "material-design",
+    "md3"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "PaperSegmentedButtons",
+  "files": [
+    "segmented-buttons.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "react-native-paper"
+  ],
+  "registryDependencies": [
+    "rn-paper/provider"
+  ],
+  "props": {
+    "options": {
+      "type": "text",
+      "label": "Opciones (coma)",
+      "default": "Día, Semana, Mes"
+    },
+    "value": {
+      "type": "text",
+      "label": "Seleccionada",
+      "default": "Semana"
+    },
+    "density": {
+      "type": "select",
+      "label": "Densidad",
+      "options": [
+        "regular",
+        "small",
+        "medium",
+        "high"
+      ],
+      "default": "regular"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://callstack.github.io/react-native-paper/docs/components/SegmentedButtons/",
+    "repo": "https://github.com/callstack/react-native-paper",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Callstack (React Native Paper)",
+    "attribution": "Usa el paquete npm react-native-paper de Callstack, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

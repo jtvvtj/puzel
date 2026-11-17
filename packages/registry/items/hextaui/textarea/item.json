@@ -1,0 +1,65 @@
+{
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "Multi-line text that grows smoothly with what you write between a minimum and maximum number of rows, with counters, validation and a submit shortcut.",
+  "library": "hextaui",
+  "categories": [
+    "text-animation",
+    "input"
+  ],
+  "tags": [
+    "forms"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Textarea",
+  "files": [
+    "textarea.tsx",
+    "motion.ts",
+    "use-autosize.ts",
+    "use-composed-ref.ts",
+    "use-invalid-shake.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "hextaui/field",
+    "hextaui/input"
+  ],
+  "props": {
+    "autoResize": {
+      "type": "boolean"
+    },
+    "minRows": {
+      "type": "number"
+    },
+    "maxRows": {
+      "type": "number"
+    },
+    "submitOnShortcut": {
+      "type": "boolean"
+    },
+    "shake": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/textarea",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

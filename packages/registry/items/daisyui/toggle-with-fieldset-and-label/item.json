@@ -1,0 +1,48 @@
+{
+  "name": "toggle-with-fieldset-and-label",
+  "title": "Interruptor: With fieldset and label",
+  "description": "Interruptor de daisyUI (Toggle). Toggle is a checkbox that is styled to look like a switch button.",
+  "library": "daisyui",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "toggle"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ToggleWithFieldsetAndLabel",
+  "files": [
+    "toggle-with-fieldset-and-label.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Login options"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/toggle/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

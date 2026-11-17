@@ -1,0 +1,46 @@
+{
+  "name": "kanban-board",
+  "title": "Kanban Board",
+  "description": "Interactive Kanban board with drag-and-drop, glassmorphism styling, and task management features",
+  "library": "uitripled",
+  "categories": [
+    "feature"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "KanbanBoard",
+  "files": [
+    "kanban-board.tsx"
+  ],
+  "dependencies": [
+    "@dnd-kit/core",
+    "@dnd-kit/sortable",
+    "@dnd-kit/utilities",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar",
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.tripled.work",
+    "repo": "https://github.com/moumen-soliman/uitripled",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Moumen Soliman"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

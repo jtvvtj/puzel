@@ -1,0 +1,40 @@
+{
+  "name": "onboarding-06",
+  "title": "Onboarding Timeline",
+  "description": "A onboarding timeline block.",
+  "library": "blocks-so",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "onboarding"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Onboarding06",
+  "files": [
+    "onboarding-06.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

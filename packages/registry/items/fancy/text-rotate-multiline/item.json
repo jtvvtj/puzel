@@ -1,0 +1,43 @@
+{
+  "name": "text-rotate-multiline",
+  "title": "Text Rotate Multiline Demo",
+  "description": "Variante de Text Rotate (Fancy Components).",
+  "library": "fancy",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Preview",
+  "files": [
+    "text-rotate-multiline.tsx"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "fancy/text-rotate"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/text-rotate",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

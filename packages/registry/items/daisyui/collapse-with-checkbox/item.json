@@ -1,0 +1,49 @@
+{
+  "name": "collapse-with-checkbox",
+  "title": "Colapsable: Collapse with checkbox",
+  "description": "Colapsable de daisyUI (Collapse). This collapse works with checkbox instead of focus. It needs to get clicked again to get closed.. Collapse is used for showing and hiding content.",
+  "library": "daisyui",
+  "categories": [
+    "faq",
+    "list"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "collapse"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CollapseWithCheckbox",
+  "files": [
+    "collapse-with-checkbox.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Click the \"Sign Up\" button in the top right corner and follow the registration process."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/collapse/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

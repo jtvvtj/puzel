@@ -1,0 +1,42 @@
+{
+  "name": "avatar-basico",
+  "title": "Avatar: Avatar",
+  "description": "Avatar de daisyUI (Avatar). Avatars are used to show a thumbnail representation of an individual or business in the interface.",
+  "library": "daisyui",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "avatar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "AvatarBasico",
+  "files": [
+    "avatar-basico.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/avatar/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "aspect-ratio-broken-image",
+  "title": "Aspect ratio: Broken image",
+  "description": "The Broken image example from the Aspect ratio docs.",
+  "library": "hextaui",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AspectRatioBrokenImage",
+  "files": [
+    "aspect-ratio-broken-image.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "hextaui/aspect-ratio"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/aspect-ratio",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -238,9 +238,12 @@ export function BookPage() {
                   <X className="size-4" />
                 </button>
               ) : (
-                <button type="button" onClick={openPalette} className="absolute top-1/2 right-2 hidden -translate-y-1/2 items-center gap-0.5 rounded-md px-1 py-0.5 hover:bg-accent sm:flex" aria-label="Abrir paleta de comandos">
-                  <Kbd>{modKey}</Kbd>
-                  <Kbd>K</Kbd>
+                <button type="button" onClick={openPalette} className="absolute top-1/2 right-2 hidden -translate-y-1/2 items-center gap-0.5 rounded-md px-1 py-0.5 hover:bg-accent sm:flex" aria-keyshortcuts="Control+K Meta+K">
+                  <span className="sr-only">Abrir la paleta de comandos</span>
+                  <span className="flex items-center gap-0.5" aria-hidden>
+                    <Kbd>{modKey}</Kbd>
+                    <Kbd>K</Kbd>
+                  </span>
                 </button>
               )}
             </label>

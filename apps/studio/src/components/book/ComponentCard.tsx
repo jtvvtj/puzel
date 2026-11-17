@@ -185,7 +185,8 @@ function Thumb({ item, theme }: { item: ManifestEntry; theme: 'light' | 'dark' }
   const src = candidates[k]
   return (
     <>
-      <ThumbFallback item={item} loading={!!src && !loaded} />
+      {/* al cargar la imagen se quita: en oscuro la miniatura va al 90 % y el placeholder se transparentaba */}
+      {!loaded && <ThumbFallback item={item} loading={!!src} />}
       {src && (
         <img
           key={src}

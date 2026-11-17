@@ -1,0 +1,42 @@
+{
+  "name": "text-cursor-proximity-falloff",
+  "title": "Text Cursor Proximity Falloff Demo",
+  "description": "Variante de Text Cursor Proximity (Fancy Components).",
+  "library": "fancy",
+  "categories": [
+    "text-animation",
+    "cursor"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Preview",
+  "files": [
+    "text-cursor-proximity-falloff.tsx"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "fancy/text-cursor-proximity"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/text-cursor-proximity",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

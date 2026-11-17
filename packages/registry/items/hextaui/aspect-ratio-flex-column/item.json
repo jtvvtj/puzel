@@ -1,0 +1,40 @@
+{
+  "name": "aspect-ratio-flex-column",
+  "title": "Aspect ratio: Inside a centered flex column",
+  "description": "The Inside a centered flex column example from the Aspect ratio docs.",
+  "library": "hextaui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AspectRatioFlexColumn",
+  "files": [
+    "aspect-ratio-flex-column.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/aspect-ratio"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/aspect-ratio",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "steps-with-data-content",
+  "title": "Pasos: With data-content",
+  "description": "Pasos de daisyUI (Steps). Steps can be used to show a list of steps in a process.",
+  "library": "daisyui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "steps"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "StepsWithDataContent",
+  "files": [
+    "steps-with-data-content.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Step 1"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/steps/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

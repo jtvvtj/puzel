@@ -1,0 +1,58 @@
+{
+  "name": "toast",
+  "title": "Toast",
+  "description": "Brief messages that stack neatly, expand on hover, swipe away, and turn a loading state into success or error in place.",
+  "library": "hextaui",
+  "categories": [
+    "loader",
+    "feedback",
+    "effect"
+  ],
+  "tags": [
+    "feedback"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Toaster",
+  "files": [
+    "toast.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/spinner"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "limit": {
+      "type": "number"
+    },
+    "timeout": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/toast",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

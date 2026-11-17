@@ -1,0 +1,89 @@
+{
+  "name": "cells",
+  "title": "Vanta Células",
+  "description": "Patrón orgánico de células (Voronoi animado) generado con un shader.",
+  "library": "vanta",
+  "categories": [
+    "background",
+    "effect",
+    "3d"
+  ],
+  "tags": [
+    "vanta",
+    "three",
+    "webgl",
+    "fondo animado",
+    "células",
+    "voronoi",
+    "shader",
+    "orgánico"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VantaCells",
+  "files": [
+    "cells.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "vanta",
+    "three"
+  ],
+  "registryDependencies": [
+    "vanta/use-vanta"
+  ],
+  "props": {
+    "color1": {
+      "type": "color",
+      "label": "Color 1",
+      "default": "#008c8c"
+    },
+    "color2": {
+      "type": "color",
+      "label": "Color 2",
+      "default": "#f2e735"
+    },
+    "size": {
+      "type": "number",
+      "label": "Tamaño",
+      "default": 1.5,
+      "min": 0.2,
+      "max": 5,
+      "step": 0.1
+    },
+    "speed": {
+      "type": "number",
+      "label": "Velocidad",
+      "default": 1,
+      "min": 0,
+      "max": 5,
+      "step": 0.1
+    },
+    "mouseControls": {
+      "type": "boolean",
+      "label": "Reacciona al mouse",
+      "default": true
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.vantajs.com/?effect=cells",
+    "repo": "https://github.com/tengbao/vanta",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Teng Bao"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

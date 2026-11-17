@@ -1,0 +1,55 @@
+{
+  "name": "native-select",
+  "title": "Native select",
+  "description": "The browser's own select, styled to match Input, with a quiet placeholder, Field support and the OS picker on every device.",
+  "library": "hextaui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "forms"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NativeSelect",
+  "files": [
+    "native-select.tsx",
+    "motion.ts",
+    "use-composed-ref.ts",
+    "use-invalid-shake.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "hextaui/input",
+    "hextaui/label"
+  ],
+  "props": {
+    "htmlSize": {
+      "type": "number"
+    },
+    "shake": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/native-select",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

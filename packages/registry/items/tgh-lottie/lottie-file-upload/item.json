@@ -1,0 +1,89 @@
+{
+  "name": "lottie-file-upload",
+  "title": "Carga de archivos Lottie",
+  "description": "Zona para arrastrar o elegir archivos con nube animada, barra de progreso simulada y check de éxito al terminar.",
+  "library": "tgh-lottie",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "lottie",
+    "upload",
+    "subir archivo",
+    "dropzone",
+    "arrastrar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LottieFileUpload",
+  "files": [
+    "lottie-file-upload.tsx",
+    "animation.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lottie-react"
+  ],
+  "registryDependencies": [
+    "tgh-lottie/lottie-player",
+    "tgh-lottie/lottie-success"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Arrastra tus archivos aquí"
+    },
+    "hint": {
+      "type": "text",
+      "label": "Ayuda",
+      "default": "PNG, JPG o PDF · hasta 10 MB"
+    },
+    "accept": {
+      "type": "text",
+      "label": "Tipos aceptados",
+      "default": "image/*,.pdf"
+    },
+    "multiple": {
+      "type": "boolean",
+      "label": "Varios archivos",
+      "default": true
+    },
+    "color": {
+      "type": "color",
+      "label": "Color",
+      "default": "#6366f1"
+    },
+    "cloudColor": {
+      "type": "color",
+      "label": "Nube",
+      "default": "#e0e7ff"
+    },
+    "simulateMs": {
+      "type": "number",
+      "label": "Carga simulada (ms)",
+      "default": 1800,
+      "min": 0,
+      "max": 10000,
+      "step": 100
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/tgh-lottie/lottie-file-upload",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tgh"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

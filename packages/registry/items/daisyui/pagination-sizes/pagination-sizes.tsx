@@ -1,0 +1,61 @@
+export interface PaginationSizesProps {
+  /** Texto */
+  text?: string
+  /** Clase CSS */
+  className?: string
+}
+
+export function PaginationSizes({ text = "1", className }: PaginationSizesProps) {
+  return (
+    <div
+      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      style={{ display: "contents" }}
+    >
+      <div className="join">
+        <button className="join-item btn btn-xs">{text}</button>
+        {" "}
+        <button className="join-item btn btn-xs btn-active">2</button>
+        {" "}
+        <button className="join-item btn btn-xs">3</button>
+        {" "}
+        <button className="join-item btn btn-xs">4</button>
+      </div>
+      <div className="join">
+        <button className="join-item btn btn-sm">1</button>
+        {" "}
+        <button className="join-item btn btn-sm btn-active">2</button>
+        {" "}
+        <button className="join-item btn btn-sm">3</button>
+        {" "}
+        <button className="join-item btn btn-sm">4</button>
+      </div>
+      <div className="join">
+        <button className="join-item btn btn-md">1</button>
+        {" "}
+        <button className="join-item btn btn-md btn-active">2</button>
+        {" "}
+        <button className="join-item btn btn-md">3</button>
+        {" "}
+        <button className="join-item btn btn-md">4</button>
+      </div>
+      <div className="join">
+        <button className="join-item btn btn-lg">1</button>
+        {" "}
+        <button className="join-item btn btn-lg btn-active">2</button>
+        {" "}
+        <button className="join-item btn btn-lg">3</button>
+        {" "}
+        <button className="join-item btn btn-lg">4</button>
+      </div>
+      <div className="join">
+        <button className="join-item btn btn-xl">1</button>
+        {" "}
+        <button className="join-item btn btn-xl btn-active">2</button>
+        {" "}
+        <button className="join-item btn btn-xl">3</button>
+        {" "}
+        <button className="join-item btn btn-xl">4</button>
+      </div>
+    </div>
+  )
+}

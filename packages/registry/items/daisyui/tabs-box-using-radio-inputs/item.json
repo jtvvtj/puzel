@@ -1,0 +1,42 @@
+{
+  "name": "tabs-box-using-radio-inputs",
+  "title": "Pestañas: tabs-box using radio inputs",
+  "description": "Pestañas de daisyUI (Tabs). Tabs can be used to show a list of links in a tabbed format.",
+  "library": "daisyui",
+  "categories": [
+    "tabs"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "tab"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TabsBoxUsingRadioInputs",
+  "files": [
+    "tabs-box-using-radio-inputs.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/tab/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

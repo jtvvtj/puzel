@@ -1,0 +1,102 @@
+{
+  "name": "net",
+  "title": "Vanta Red de nodos",
+  "description": "Nodos 3D conectados por líneas según la distancia; la cámara sigue al mouse.",
+  "library": "vanta",
+  "categories": [
+    "background",
+    "effect",
+    "3d"
+  ],
+  "tags": [
+    "vanta",
+    "three",
+    "webgl",
+    "fondo animado",
+    "red",
+    "nodos",
+    "conexiones",
+    "plexus"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VantaNet",
+  "files": [
+    "net.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "vanta",
+    "three"
+  ],
+  "registryDependencies": [
+    "vanta/use-vanta"
+  ],
+  "props": {
+    "backgroundColor": {
+      "type": "color",
+      "label": "Color de fondo",
+      "default": "#23153c"
+    },
+    "color": {
+      "type": "color",
+      "label": "Color",
+      "default": "#ff3f81"
+    },
+    "points": {
+      "type": "number",
+      "label": "Puntos",
+      "default": 10,
+      "min": 1,
+      "max": 20,
+      "step": 1
+    },
+    "maxDistance": {
+      "type": "number",
+      "label": "Distancia máxima",
+      "default": 20,
+      "min": 10,
+      "max": 40,
+      "step": 1
+    },
+    "spacing": {
+      "type": "number",
+      "label": "Espaciado",
+      "default": 15,
+      "min": 10,
+      "max": 20,
+      "step": 1
+    },
+    "showDots": {
+      "type": "boolean",
+      "label": "Mostrar puntos",
+      "default": true
+    },
+    "mouseControls": {
+      "type": "boolean",
+      "label": "Reacciona al mouse",
+      "default": true
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.vantajs.com/?effect=net",
+    "repo": "https://github.com/tengbao/vanta",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Teng Bao"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

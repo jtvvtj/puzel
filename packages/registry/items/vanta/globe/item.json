@@ -1,0 +1,86 @@
+{
+  "name": "globe",
+  "title": "Vanta Globo de conexiones",
+  "description": "Esfera de puntos conectados por líneas que rota y reacciona al mouse.",
+  "library": "vanta",
+  "categories": [
+    "background",
+    "effect",
+    "3d"
+  ],
+  "tags": [
+    "vanta",
+    "three",
+    "webgl",
+    "fondo animado",
+    "globo",
+    "red",
+    "conexiones",
+    "esfera"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VantaGlobe",
+  "files": [
+    "globe.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "vanta",
+    "three"
+  ],
+  "registryDependencies": [
+    "vanta/use-vanta"
+  ],
+  "props": {
+    "backgroundColor": {
+      "type": "color",
+      "label": "Color de fondo",
+      "default": "#23153c"
+    },
+    "color": {
+      "type": "color",
+      "label": "Color de líneas",
+      "default": "#ff3f81"
+    },
+    "color2": {
+      "type": "color",
+      "label": "Color de puntos",
+      "default": "#ffffff"
+    },
+    "size": {
+      "type": "number",
+      "label": "Tamaño",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.1
+    },
+    "mouseControls": {
+      "type": "boolean",
+      "label": "Reacciona al mouse",
+      "default": true
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.vantajs.com/?effect=globe",
+    "repo": "https://github.com/tengbao/vanta",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Teng Bao"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,94 @@
+{
+  "name": "lottie-player",
+  "title": "Player Lottie",
+  "description": "Reproductor genérico de animaciones Lottie (lottie-react) con bucle, autoplay, velocidad y controles opcionales. Incluye lottie-kit, un mini-kit para escribir animaciones Lottie en código.",
+  "library": "tgh-lottie",
+  "categories": [
+    "media",
+    "effect"
+  ],
+  "tags": [
+    "lottie",
+    "animación",
+    "player",
+    "reproductor"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LottiePlayer",
+  "files": [
+    "lottie-player.tsx",
+    "lottie-kit.ts",
+    "animation.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lottie-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "loop": {
+      "type": "boolean",
+      "label": "En bucle",
+      "default": true
+    },
+    "autoplay": {
+      "type": "boolean",
+      "label": "Reproducir al montar",
+      "default": true
+    },
+    "speed": {
+      "type": "number",
+      "label": "Velocidad",
+      "default": 1,
+      "min": 0.25,
+      "max": 3,
+      "step": 0.25
+    },
+    "size": {
+      "type": "number",
+      "label": "Tamaño (px)",
+      "default": 240,
+      "min": 64,
+      "max": 480,
+      "step": 8
+    },
+    "controls": {
+      "type": "boolean",
+      "label": "Mostrar controles",
+      "default": true
+    },
+    "color": {
+      "type": "color",
+      "label": "Color del orbe (ejemplo)",
+      "default": "#6366f1"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Acento (ejemplo)",
+      "default": "#22d3ee"
+    },
+    "label": {
+      "type": "text",
+      "label": "Texto accesible",
+      "default": "Animación"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/tgh-lottie/lottie-player",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tgh"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

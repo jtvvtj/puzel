@@ -1,0 +1,48 @@
+{
+  "name": "list-third-column-grows",
+  "title": "Lista: List (third column grows)",
+  "description": "Lista de daisyUI (List). List is a vertical layout to display information in rows.",
+  "library": "daisyui",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "list"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ListThirdColumnGrows",
+  "files": [
+    "list-third-column-grows.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Most played songs this week"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/list/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,61 @@
+{
+  "name": "email-05",
+  "title": "Email 05",
+  "description": "A trial ending email counting the days left on a dark panel, with Add a card and what changes on the plan the workspace moves to.",
+  "library": "dashboardblocks",
+  "categories": [
+    "pricing",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Email5",
+  "files": [
+    "email-05.tsx",
+    "format.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/email"
+  ],
+  "props": {
+    "billingUrl": {
+      "type": "text"
+    },
+    "workspace": {
+      "type": "text"
+    },
+    "address": {
+      "type": "text"
+    },
+    "currency": {
+      "type": "text"
+    },
+    "paymentMethod": {
+      "type": "text"
+    },
+    "timeZone": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

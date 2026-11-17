@@ -1,0 +1,113 @@
+{
+  "name": "halo",
+  "title": "Vanta Halo",
+  "description": "Anillo de luz difusa con distorsión de feedback que sigue al mouse.",
+  "library": "vanta",
+  "categories": [
+    "background",
+    "effect",
+    "3d"
+  ],
+  "tags": [
+    "vanta",
+    "three",
+    "webgl",
+    "fondo animado",
+    "halo",
+    "anillo",
+    "luz",
+    "shader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VantaHalo",
+  "files": [
+    "halo.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "vanta",
+    "three"
+  ],
+  "registryDependencies": [
+    "vanta/use-vanta"
+  ],
+  "props": {
+    "backgroundColor": {
+      "type": "color",
+      "label": "Color de fondo",
+      "default": "#131a43"
+    },
+    "baseColor": {
+      "type": "color",
+      "label": "Color base",
+      "default": "#001a59"
+    },
+    "amplitudeFactor": {
+      "type": "number",
+      "label": "Amplitud",
+      "default": 1,
+      "min": 0,
+      "max": 3,
+      "step": 0.1
+    },
+    "size": {
+      "type": "number",
+      "label": "Tamaño",
+      "default": 1,
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1
+    },
+    "xOffset": {
+      "type": "number",
+      "label": "Desplazamiento X",
+      "default": 0,
+      "min": -0.5,
+      "max": 0.5,
+      "step": 0.01
+    },
+    "yOffset": {
+      "type": "number",
+      "label": "Desplazamiento Y",
+      "default": 0,
+      "min": -0.5,
+      "max": 0.5,
+      "step": 0.01
+    },
+    "speed": {
+      "type": "number",
+      "label": "Velocidad",
+      "default": 1,
+      "min": 0,
+      "max": 5,
+      "step": 0.1
+    },
+    "mouseControls": {
+      "type": "boolean",
+      "label": "Reacciona al mouse",
+      "default": true
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.vantajs.com/?effect=halo",
+    "repo": "https://github.com/tengbao/vanta",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Teng Bao"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "label-for-select",
+  "title": "Etiqueta: Label for select",
+  "description": "Etiqueta de daisyUI (Label). Label is used to provide a name or title for an input field. Label can be placed before or after the field.",
+  "library": "daisyui",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "label"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "LabelForSelect",
+  "files": [
+    "label-for-select.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Type"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/label/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

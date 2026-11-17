@@ -1,0 +1,44 @@
+{
+  "name": "empty-avatar-group",
+  "title": "Empty: Avatar group",
+  "description": "The Avatar group example from the Empty docs.",
+  "library": "hextaui",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EmptyAvatarGroup",
+  "files": [
+    "empty-avatar-group.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "hextaui/avatar",
+    "hextaui/button",
+    "hextaui/empty"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/empty",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

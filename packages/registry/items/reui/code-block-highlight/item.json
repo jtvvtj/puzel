@@ -1,0 +1,44 @@
+{
+  "name": "code-block-highlight",
+  "title": "Isomorphic shiki engine and pure helpers for the code block.",
+  "description": "Isomorphic shiki engine and pure helpers for the code block.",
+  "library": "reui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DEFAULT_CODE_BLOCK_THEMES",
+  "files": [
+    "code-block-highlight.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "shiki"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reui.io/docs/components/code-block-highlight",
+    "repo": "https://github.com/keenthemes/reui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Keenthemes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "pagination-extra-small-buttons",
+  "title": "Paginación: Extra small buttons",
+  "description": "Paginación de daisyUI (Pagination). Pagination is a group of buttons that allow the user to navigate between a set of related content.",
+  "library": "daisyui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "pagination"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PaginationExtraSmallButtons",
+  "files": [
+    "pagination-extra-small-buttons.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Page 22"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/pagination/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

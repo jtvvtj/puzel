@@ -19,7 +19,7 @@
   --card-foreground: oklch(0.2 0.008 60);
   --popover: oklch(0.995 0.002 95);
   --popover-foreground: oklch(0.2 0.008 60);
-  --primary: oklch(0.62 0.135 42);
+  --primary: oklch(0.55 0.135 42); /* L 0.62 daba ~3.6:1 con texto blanco; 0.55 pasa AA (≥ 4.5:1) */
   --primary-foreground: oklch(0.99 0.004 95);
   --secondary: oklch(0.955 0.008 90);
   --secondary-foreground: oklch(0.25 0.01 60);

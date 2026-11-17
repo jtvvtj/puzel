@@ -1,0 +1,100 @@
+{
+  "name": "waves",
+  "title": "Vanta Olas",
+  "description": "Superficie de agua low-poly con olas animadas e iluminación.",
+  "library": "vanta",
+  "categories": [
+    "background",
+    "effect",
+    "3d"
+  ],
+  "tags": [
+    "vanta",
+    "three",
+    "webgl",
+    "fondo animado",
+    "olas",
+    "agua",
+    "mar",
+    "low-poly"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VantaWaves",
+  "files": [
+    "waves.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "vanta",
+    "three"
+  ],
+  "registryDependencies": [
+    "vanta/use-vanta"
+  ],
+  "props": {
+    "color": {
+      "type": "color",
+      "label": "Color",
+      "default": "#005588"
+    },
+    "shininess": {
+      "type": "number",
+      "label": "Brillo",
+      "default": 30,
+      "min": 0,
+      "max": 150,
+      "step": 1
+    },
+    "waveHeight": {
+      "type": "number",
+      "label": "Altura de ola",
+      "default": 15,
+      "min": 0,
+      "max": 40,
+      "step": 0.5
+    },
+    "waveSpeed": {
+      "type": "number",
+      "label": "Velocidad de ola",
+      "default": 1,
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    },
+    "zoom": {
+      "type": "number",
+      "label": "Zoom",
+      "default": 1,
+      "min": 0.7,
+      "max": 1.8,
+      "step": 0.05
+    },
+    "mouseControls": {
+      "type": "boolean",
+      "label": "Reacciona al mouse",
+      "default": true
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.vantajs.com/?effect=waves",
+    "repo": "https://github.com/tengbao/vanta",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Teng Bao"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

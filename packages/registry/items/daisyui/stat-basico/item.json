@@ -1,0 +1,49 @@
+{
+  "name": "stat-basico",
+  "title": "Estadística: Stat",
+  "description": "Estadística de daisyUI (Stat). Stat is used to show numbers and data in a block.",
+  "library": "daisyui",
+  "categories": [
+    "dashboard",
+    "card"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "stat"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "StatBasico",
+  "files": [
+    "stat-basico.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "21% more than last month"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/stat/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

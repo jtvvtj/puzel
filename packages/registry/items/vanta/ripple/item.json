@@ -1,0 +1,110 @@
+{
+  "name": "ripple",
+  "title": "Vanta Ondas",
+  "description": "Ondas concéntricas tipo agua generadas con un shader.",
+  "library": "vanta",
+  "categories": [
+    "background",
+    "effect",
+    "3d"
+  ],
+  "tags": [
+    "vanta",
+    "three",
+    "webgl",
+    "fondo animado",
+    "ondas",
+    "agua",
+    "ripple",
+    "shader"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VantaRipple",
+  "files": [
+    "ripple.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "vanta",
+    "three"
+  ],
+  "registryDependencies": [
+    "vanta/use-vanta"
+  ],
+  "props": {
+    "backgroundColor": {
+      "type": "color",
+      "label": "Color de fondo",
+      "default": "#f6f6f6"
+    },
+    "color1": {
+      "type": "color",
+      "label": "Color 1",
+      "default": "#060b25"
+    },
+    "color2": {
+      "type": "color",
+      "label": "Color 2",
+      "default": "#ffffff"
+    },
+    "amplitudeFactor": {
+      "type": "number",
+      "label": "Amplitud",
+      "default": 1,
+      "min": 0,
+      "max": 3,
+      "step": 0.1
+    },
+    "ringFactor": {
+      "type": "number",
+      "label": "Anillos",
+      "default": 4,
+      "min": 0,
+      "max": 10,
+      "step": 0.1
+    },
+    "rotationFactor": {
+      "type": "number",
+      "label": "Rotación",
+      "default": 0.1,
+      "min": 0,
+      "max": 2,
+      "step": 0.01
+    },
+    "speed": {
+      "type": "number",
+      "label": "Velocidad",
+      "default": 1,
+      "min": 0,
+      "max": 5,
+      "step": 0.1
+    },
+    "mouseControls": {
+      "type": "boolean",
+      "label": "Reacciona al mouse",
+      "default": true
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.vantajs.com/?effect=ripple",
+    "repo": "https://github.com/tengbao/vanta",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Teng Bao"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

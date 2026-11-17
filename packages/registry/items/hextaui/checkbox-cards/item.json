@@ -1,0 +1,41 @@
+{
+  "name": "checkbox-cards",
+  "title": "Checkbox: Cards",
+  "description": "The Cards example from the Checkbox docs.",
+  "library": "hextaui",
+  "categories": [
+    "toggle",
+    "card"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CheckboxCards",
+  "files": [
+    "checkbox-cards.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/checkbox"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/checkbox",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

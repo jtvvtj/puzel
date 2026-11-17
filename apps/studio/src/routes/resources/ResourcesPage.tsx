@@ -236,8 +236,11 @@ export function ResourcesPage() {
             <Stat label="categorías" value={CATEGORIES.length} />
             <Stat label="del enunciado" value={assignmentCount} />
             <div className="flex items-center gap-1.5 text-muted-foreground">
-              <BadgeCheck className="size-4 text-emerald-600 dark:text-emerald-400" />
-              Links y licencias verificados en nov. 2026
+              <dt className="sr-only">Verificación</dt>
+              <dd className="flex items-center gap-1.5">
+                <BadgeCheck className="size-4 text-emerald-600 dark:text-emerald-400" aria-hidden />
+                Links y licencias verificados en nov. 2026
+              </dd>
             </div>
           </dl>
         </header>
@@ -553,8 +556,10 @@ function Stat({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex items-baseline gap-1.5">
       <dt className="sr-only">{label}</dt>
-      <dd className="text-lg font-semibold tabular-nums sm:text-xl">{value}</dd>
-      <span className="text-muted-foreground">{label}</span>
+      <dd className="flex items-baseline gap-1.5">
+        <span className="text-lg font-semibold tabular-nums sm:text-xl">{value}</span>
+        <span className="text-muted-foreground" aria-hidden>{label}</span>
+      </dd>
     </div>
   )
 }
@@ -605,7 +610,7 @@ function CategoryChip({ active, onClick, count, children }: { active: boolean; o
       )}
     >
       {children}
-      <span className="tabular-nums opacity-70">{count}</span>
+      <span className="tabular-nums opacity-90">{count}</span>
     </button>
   )
 }
@@ -638,7 +643,7 @@ function SideItem({
     >
       <Icon className="size-4 shrink-0" />
       <span className="min-w-0 flex-1 truncate">{children}</span>
-      <span className="text-xs tabular-nums opacity-70">{count}</span>
+      <span className="text-xs tabular-nums opacity-90">{count}</span>
     </button>
   )
 }

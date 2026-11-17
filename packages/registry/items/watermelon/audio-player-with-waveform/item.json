@@ -1,0 +1,83 @@
+{
+  "name": "audio-player-with-waveform",
+  "title": "Audio Player With Waveform",
+  "description": "Componente Audio Player With Waveform de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "media"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AudioPlayerWithWaveform",
+  "files": [
+    "audio-player-with-waveform.tsx",
+    "use-audio-waveform.ts"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "wavesurfer.js"
+  ],
+  "registryDependencies": [
+    "watermelon/select"
+  ],
+  "props": {
+    "title": {
+      "type": "text"
+    },
+    "artist": {
+      "type": "text"
+    },
+    "showTitle": {
+      "type": "boolean"
+    },
+    "showControls": {
+      "type": "boolean"
+    },
+    "showPlaybackSpeed": {
+      "type": "boolean"
+    },
+    "waveColor": {
+      "type": "color"
+    },
+    "progressColor": {
+      "type": "color"
+    },
+    "height": {
+      "type": "number"
+    },
+    "barWidth": {
+      "type": "number"
+    },
+    "barGap": {
+      "type": "number"
+    },
+    "barRadius": {
+      "type": "number"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "compact"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

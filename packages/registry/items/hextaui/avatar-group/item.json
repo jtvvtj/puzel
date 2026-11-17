@@ -1,0 +1,40 @@
+{
+  "name": "avatar-group",
+  "title": "Avatar: Group",
+  "description": "The Group example from the Avatar docs.",
+  "library": "hextaui",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AvatarGroupDemo",
+  "files": [
+    "avatar-group.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/avatar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/avatar",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

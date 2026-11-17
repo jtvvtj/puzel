@@ -1,0 +1,91 @@
+{
+  "name": "lottie-like-button",
+  "title": "Botón me gusta Lottie",
+  "description": "Botón de \"me gusta\" con corazón que entra con rebote y explota en partículas; contador incluido.",
+  "library": "tgh-lottie",
+  "categories": [
+    "button",
+    "toggle"
+  ],
+  "tags": [
+    "lottie",
+    "corazón",
+    "like",
+    "me gusta",
+    "favorito"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LottieLikeButton",
+  "files": [
+    "lottie-like-button.tsx",
+    "animation.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lottie-react"
+  ],
+  "registryDependencies": [
+    "tgh-lottie/lottie-player"
+  ],
+  "props": {
+    "defaultLiked": {
+      "type": "boolean",
+      "label": "Marcado al inicio",
+      "default": false
+    },
+    "count": {
+      "type": "number",
+      "label": "Contador",
+      "default": 128,
+      "min": 0,
+      "max": 100000,
+      "step": 1
+    },
+    "showCount": {
+      "type": "boolean",
+      "label": "Mostrar contador",
+      "default": true
+    },
+    "color": {
+      "type": "color",
+      "label": "Corazón",
+      "default": "#f43f5e"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Partículas",
+      "default": "#fb923c"
+    },
+    "size": {
+      "type": "number",
+      "label": "Tamaño (px)",
+      "default": 40,
+      "min": 20,
+      "max": 96,
+      "step": 2
+    },
+    "label": {
+      "type": "text",
+      "label": "Texto accesible",
+      "default": "Me gusta"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/tgh-lottie/lottie-like-button",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "tgh"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

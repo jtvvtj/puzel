@@ -1,0 +1,48 @@
+{
+  "name": "chat-with-image",
+  "title": "Burbuja de chat: Chat with image",
+  "description": "Burbuja de chat de daisyUI (Chat bubble). Chat bubbles are used to show one line of conversation and all its data, including the author image, author name, time, etc.",
+  "library": "daisyui",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "chat"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ChatWithImage",
+  "files": [
+    "chat-with-image.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "It was said that you would, destroy the Sith, not join them."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/chat/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

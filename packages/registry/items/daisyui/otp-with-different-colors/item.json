@@ -1,0 +1,43 @@
+{
+  "name": "otp-with-different-colors",
+  "title": "Código OTP: OTP with different colors",
+  "description": "Código OTP de daisyUI (OTP). OTP (One-Time Password) component for inputting verification codes. It's usually 4 to 6 digits long and is used for two-factor authentication (2FA) or passwordless login.",
+  "library": "daisyui",
+  "categories": [
+    "input",
+    "auth"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "otp"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "OtpWithDifferentColors",
+  "files": [
+    "otp-with-different-colors.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/otp/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

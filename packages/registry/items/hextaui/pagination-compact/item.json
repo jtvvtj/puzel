@@ -1,0 +1,40 @@
+{
+  "name": "pagination-compact",
+  "title": "Pagination: Compact",
+  "description": "The Compact example from the Pagination docs.",
+  "library": "hextaui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PaginationCompact",
+  "files": [
+    "pagination-compact.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/pagination"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/pagination",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

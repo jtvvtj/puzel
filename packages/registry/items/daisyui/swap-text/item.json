@@ -1,0 +1,48 @@
+{
+  "name": "swap-text",
+  "title": "Swap: Swap text",
+  "description": "Swap de daisyUI (Swap). Swap allows you to toggle the visibility of two elements using a checkbox or a class name.",
+  "library": "daisyui",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "swap"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SwapText",
+  "files": [
+    "swap-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "OFF"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/swap/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

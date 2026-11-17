@@ -1,0 +1,42 @@
+{
+  "name": "onboarding-03",
+  "title": "Onboarding Steps with Progress",
+  "description": "A onboarding steps with progress block.",
+  "library": "blocks-so",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "onboarding"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Onboarding03",
+  "files": [
+    "onboarding-03.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "shadcn/progress"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}
