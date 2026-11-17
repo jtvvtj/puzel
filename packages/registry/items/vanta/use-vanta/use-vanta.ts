@@ -84,6 +84,21 @@ export function vantaNoiseTexture(size = 256): string {
 }
 
 /**
+ * Vanta se escribió contra three r1xx: three moderno ya no trae `RGBFormat` (lo usa halo) ni las
+ * clases `*BufferGeometry` (birds usa PlaneBufferGeometry). Se agregan como alias.
+ */
+function compatThree(THREE: Record<string, unknown>): Record<string, unknown> {
+  const three: Record<string, unknown> = { ...THREE }
+  if (three.RGBFormat === undefined) three.RGBFormat = three.RGBAFormat
+  for (const k of Object.keys(THREE))
+    if (k.endsWith('Geometry') && k !== 'BufferGeometry') {
+      const legacy = k.replace(/Geometry$/, 'BufferGeometry')
+      if (three[legacy] === undefined) three[legacy] = THREE[k]
+    }
+  return three
+}
+
+/**
  * Monta el efecto `effect` en el div del ref devuelto. Se recrea cuando cambian las opciones
  * (comparadas por valor), y se destruye al desmontar.
  */
@@ -97,14 +112,18 @@ export function useVanta<T extends HTMLElement = HTMLDivElement>(effect: VantaEf
     let cancelled = false
     let instance: VantaInstance | null = null
 
-    Promise.all([LOADERS[effect](), import('three')])
-      .then(([mod, THREE]) => {
+    // dots y birds leen window.THREE al evaluar su bundle: three se carga, se adapta y se publica antes del efecto
+    import('three')
+      .then(async (THREE) => {
+        const three = compatThree(THREE as unknown as Record<string, unknown>)
+        const g = globalThis as { THREE?: unknown }
+        if (!g.THREE) g.THREE = three
+        return [await LOADERS[effect](), three] as const
+      })
+      .then(([mod, three]) => {
         if (cancelled || !ref.current) return
         const factory = pickFactory(mod, effect)
         if (!factory) throw new Error(`[vanta] no se encontró el efecto "${effect}"`)
-        // three moderno ya no trae RGBFormat (lo usa halo): se mapea a RGBA.
-        const three: Record<string, unknown> = { ...THREE }
-        if (three.RGBFormat === undefined) three.RGBFormat = three.RGBAFormat
         instance = factory({
           el,
           THREE: three,
