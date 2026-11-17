@@ -1,11 +1,11 @@
 /**
  * Shim web de `react-native/Libraries/Utilities/codegenNativeComponent`.
  * Lo importan las specs nativas de react-native-safe-area-context (dependencia de react-native-paper);
- * el original está escrito en Flow y no se puede empaquetar. En web basta un View de react-native-web.
+ * el original está escrito en Flow y no se puede empaquetar. En web esas specs no se usan (ganan los
+ * archivos .web.js), así que basta un contenedor neutro.
  */
-import { createElement, type ComponentType } from 'react'
-import { View } from 'react-native-web'
+import { createElement, type ComponentType, type ReactNode } from 'react'
 
-export default function codegenNativeComponent<P extends object>(_name: string): ComponentType<P> {
-  return (props: P) => createElement(View as ComponentType<P>, props)
+export default function codegenNativeComponent(_name: string): ComponentType<{ children?: ReactNode }> {
+  return ({ children }) => createElement('div', { style: { display: 'contents' } }, children)
 }
